@@ -1,0 +1,24 @@
+{
+  "title": "Value Object Pattern",
+  "title_es": "Patrón Value Object",
+  "description": "Runnable Python, JavaScript, and Java examples of the Value Object pattern: immutable domain objects compared by attributes, with construction-time validation and value equality.",
+  "description_es": "Ejemplos ejecutables en Python, JavaScript y Java del Patrón Value Object: objetos de dominio inmutables comparados por atributos, con validación en el constructor e igualdad por valor.",
+  "type": "patterns",
+  "topic": "design",
+  "slug": "value-object-pattern",
+  "source_urls": [
+    "https://stackpractices.com/patterns/value-object-pattern/",
+    "https://stackpractices.com/es/patterns/value-object-pattern/"
+  ],
+  "language": "bilingual",
+  "tags": ["ddd", "value-object", "design-pattern", "immutability", "python", "javascript", "java"],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "value_objects.py",
+    "value_objects.mjs",
+    "package.json",
+    "pom.xml",
+    "src/main/java/ValueObjects.java"
+  ]
+}

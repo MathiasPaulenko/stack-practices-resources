@@ -1,0 +1,30 @@
+{
+  "title": "Write-Through Cache Pattern — Companion Code",
+  "title_es": "Patrón Write-Through Cache — Código complementario",
+  "description": "Runnable write-through cache implementations (Python, TypeScript/Redis): DB-first write order, invalidate-on-cache-failure and a read-through read path, accompanying the Write-Through Cache Pattern resource.",
+  "description_es": "Implementaciones ejecutables de write-through cache (Python, TypeScript/Redis): orden de escritura DB primero, invalidación ante fallo de caché y lectura read-through, que acompañan al recurso del Patrón Write-Through Cache.",
+  "type": "patterns",
+  "topic": "design",
+  "slug": "write-through-cache-pattern",
+  "source_urls": [
+    "https://stackpractices.com/patterns/write-through-cache-pattern/",
+    "https://stackpractices.com/es/patterns/write-through-cache-pattern/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "pattern",
+    "caching",
+    "write-through",
+    "cache-consistency",
+    "redis",
+    "ttl",
+    "python",
+    "typescript"
+  ],
+  "files": [
+    "write_through_cache.py",
+    "write-through-cache.ts",
+    "README.md",
+    "README.es.md"
+  ]
+}

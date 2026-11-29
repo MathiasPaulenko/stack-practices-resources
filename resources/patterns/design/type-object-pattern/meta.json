@@ -1,0 +1,23 @@
+{
+  "title": "Type Object Pattern",
+  "title_es": "Patrón Type Object",
+  "description": "Type Object Pattern implementations in Python, JavaScript, and Java: a MonsterType registry loaded from JSON, with Monster instances referencing shared type data.",
+  "description_es": "Implementaciones del patrón Type Object en Python, JavaScript y Java: un registro de MonsterType cargado desde JSON, con instancias Monster que referencian datos de tipo compartidos.",
+  "type": "patterns",
+  "topic": "design",
+  "slug": "type-object-pattern",
+  "source_urls": [
+    "https://stackpractices.com/patterns/type-object-pattern/",
+    "https://stackpractices.com/es/patterns/type-object-pattern/"
+  ],
+  "language": "multi",
+  "tags": ["design-pattern", "type-object", "game-dev", "data-driven", "python", "javascript", "java"],
+  "files": [
+    "monster_types.json",
+    "type_object.py",
+    "type-object.js",
+    "MonsterTypeRegistry.java",
+    "README.md",
+    "README.es.md"
+  ]
+}

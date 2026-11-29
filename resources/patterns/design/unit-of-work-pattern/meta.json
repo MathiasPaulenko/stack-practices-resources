@@ -1,0 +1,33 @@
+{
+  "title": "Unit of Work Pattern — Companion Files",
+  "title_es": "Patrón Unit of Work — Archivos complementarios",
+  "description": "Runnable Unit of Work implementations: a Python UoW over sqlite3 with identity map and a rollback demo, a single-file Java JDBC demo (User + UnitOfWork + Main) with real transactions via setAutoCommit(false), and a JavaScript version on Node's built-in node:sqlite wrapping changes in BEGIN/COMMIT/ROLLBACK — plus the users table schema.",
+  "description_es": "Implementaciones ejecutables del patrón Unit of Work: un UoW en Python sobre sqlite3 con identity map y demo de rollback, una demo Java en un solo archivo con JDBC (User + UnitOfWork + Main) con transacciones reales vía setAutoCommit(false), y una versión JavaScript sobre node:sqlite integrado en Node que envuelve los cambios en BEGIN/COMMIT/ROLLBACK — más el esquema de la tabla users.",
+  "type": "patterns",
+  "topic": "design",
+  "slug": "unit-of-work-pattern",
+  "source_urls": [
+    "https://stackpractices.com/patterns/unit-of-work-pattern/",
+    "https://stackpractices.com/es/patterns/unit-of-work-pattern/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "unit-of-work",
+    "pattern",
+    "orm",
+    "persistence",
+    "database",
+    "transactions",
+    "python",
+    "java",
+    "javascript"
+  ],
+  "files": [
+    "src/unit_of_work.py",
+    "src/UnitOfWorkDemo.java",
+    "src/unit-of-work.js",
+    "schema.sql",
+    "README.md",
+    "README.es.md"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Voucher Pattern",
+  "title_es": "Patrón Voucher",
+  "description": "Runnable HMAC-signed voucher examples in Python, JavaScript, and Java: issue short-lived tokens with claims, verify signatures and expiry without an identity store lookup.",
+  "description_es": "Ejemplos ejecutables de vouchers firmados con HMAC en Python, JavaScript y Java: emite tokens de corta duración con afirmaciones, verifica firmas y expiración sin consultar el almacén de identidad.",
+  "type": "patterns",
+  "topic": "authentication",
+  "slug": "voucher-pattern",
+  "source_urls": [
+    "https://stackpractices.com/patterns/voucher-pattern/",
+    "https://stackpractices.com/es/patterns/voucher-pattern/"
+  ],
+  "language": "bilingual",
+  "tags": ["voucher-pattern", "security", "hmac", "tokens", "delegation", "python", "javascript", "java"],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "voucher_pattern.py",
+    "voucher_pattern.mjs",
+    "package.json",
+    "src/main/java/VoucherPattern.java"
+  ]
+}
