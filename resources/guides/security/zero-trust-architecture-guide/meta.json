@@ -1,0 +1,30 @@
+{
+  "title": "Zero Trust Architecture — Companion Files",
+  "title_es": "Arquitectura Zero Trust — Archivos complementarios",
+  "description": "Runnable Zero Trust examples: an OPA deny-by-default policy in Rego, a continuous access risk evaluator, and a SPIFFE/SPIRE-style mutual TLS identity simulation.",
+  "description_es": "Ejemplos Zero Trust ejecutables: una política deny-by-default de OPA en Rego, un evaluador de riesgo de acceso continuo y una simulación de identidad TLS mutua estilo SPIFFE/SPIRE.",
+  "type": "guides",
+  "topic": "security",
+  "slug": "zero-trust-architecture-guide",
+  "source_urls": [
+    "https://stackpractices.com/guides/zero-trust-architecture-guide/",
+    "https://stackpractices.com/es/guides/zero-trust-architecture-guide/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "zero-trust",
+    "security",
+    "opa",
+    "rego",
+    "spiffe",
+    "mtls",
+    "python"
+  ],
+  "files": [
+    "access_policy.rego",
+    "risk_evaluator.py",
+    "spiffe_mtls.py",
+    "README.md",
+    "README.es.md"
+  ]
+}
