@@ -1,0 +1,23 @@
+{
+  "title": "Strict TypeScript ESLint Configuration for Production",
+  "title_es": "Configuración Estricta de TypeScript ESLint para Producción",
+  "description": "Production-ready typescript-eslint flat configs: strictTypeChecked with type-aware rules, a faster strict-only variant, a React variant, and a CI workflow that fails on warnings.",
+  "description_es": "Flat configs de typescript-eslint listos para producción: strictTypeChecked con reglas de tipos, una variante strict más rápida, una variante React y un workflow de CI que falla con warnings.",
+  "type": "recipes",
+  "topic": "security",
+  "slug": "typescript-eslint-strict-config",
+  "source_urls": [
+    "https://stackpractices.com/recipes/typescript-eslint-strict-config/",
+    "https://stackpractices.com/es/recipes/typescript-eslint-strict-config/"
+  ],
+  "language": "javascript",
+  "tags": ["typescript", "eslint", "linting", "type-safety", "ci-cd"],
+  "files": [
+    "eslint.config.strict.js",
+    "eslint.config.fast.js",
+    "eslint.config.react.js",
+    "lint.yml",
+    "README.md",
+    "README.es.md"
+  ]
+}

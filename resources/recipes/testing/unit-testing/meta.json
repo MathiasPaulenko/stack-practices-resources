@@ -1,0 +1,35 @@
+{
+  "title": "Unit Testing — Companion Files",
+  "title_es": "Pruebas Unitarias — Archivos complementarios",
+  "description": "Runnable unit test examples: a Python calculator with pytest tests including @pytest.mark.parametrize, a JavaScript calculator with Jest describe/test blocks including test.each, and a Java Calculator with JUnit 5 @Test methods and assertThrows — the same code shown in the recipe, split into source and test files.",
+  "description_es": "Ejemplos ejecutables de pruebas unitarias: una calculadora en Python con tests de pytest incluyendo @pytest.mark.parametrize, una calculadora en JavaScript con bloques describe/test de Jest incluyendo test.each, y una Calculator en Java con métodos @Test de JUnit 5 y assertThrows — el mismo código de la receta, separado en archivos fuente y de test.",
+  "type": "recipes",
+  "topic": "testing",
+  "slug": "unit-testing",
+  "source_urls": [
+    "https://stackpractices.com/recipes/unit-testing/",
+    "https://stackpractices.com/es/recipes/unit-testing/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "unit-testing",
+    "testing",
+    "pytest",
+    "jest",
+    "junit",
+    "tdd",
+    "python",
+    "javascript",
+    "java"
+  ],
+  "files": [
+    "src/calculator.py",
+    "src/test_calculator.py",
+    "src/calculator.js",
+    "src/calculator.test.js",
+    "src/Calculator.java",
+    "src/CalculatorTest.java",
+    "README.md",
+    "README.es.md"
+  ]
+}

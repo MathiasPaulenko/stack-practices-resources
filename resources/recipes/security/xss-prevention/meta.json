@@ -1,0 +1,32 @@
+{
+  "title": "XSS Prevention — Companion Code",
+  "title_es": "Prevención de XSS — Código complementario",
+  "description": "Runnable XSS-prevention snippets: context-aware output escapers (Python), DOMPurify allowlist config + markdown pipeline (TypeScript), and a CSP nonce Flask app, accompanying the Prevent Cross-Site Scripting recipe.",
+  "description_es": "Fragmentos ejecutables de prevención de XSS: escapadores por contexto (Python), configuración allowlist de DOMPurify + pipeline de markdown (TypeScript) y una app Flask con nonces CSP, que acompañan a la receta Prevenir Cross-Site Scripting.",
+  "type": "recipes",
+  "topic": "security",
+  "slug": "xss-prevention",
+  "source_urls": [
+    "https://stackpractices.com/recipes/xss-prevention/",
+    "https://stackpractices.com/es/recipes/xss-prevention/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "security",
+    "xss",
+    "content-security-policy",
+    "dompurify",
+    "html-escaping",
+    "input-sanitization",
+    "python",
+    "typescript",
+    "flask"
+  ],
+  "files": [
+    "context_escapers.py",
+    "sanitize.ts",
+    "csp_nonce_flask.py",
+    "README.md",
+    "README.es.md"
+  ]
+}

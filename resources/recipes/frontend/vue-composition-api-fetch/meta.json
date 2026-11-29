@@ -1,0 +1,24 @@
+{
+  "title": "Data Fetching with Vue 3 Composition API",
+  "title_es": "Obtención de Datos con Vue 3 Composition API",
+  "description": "Runnable Vue 3 composables for data fetching: useFetch with ref/computed/getter URLs, useSearch with debounce, and usePagination — exercised in plain Node with a mocked fetch.",
+  "description_es": "Composables ejecutables de Vue 3 para obtener datos: useFetch con URLs ref/computed/getter, useSearch con debounce y usePagination — ejercidos en Node puro con un fetch simulado.",
+  "type": "recipes",
+  "topic": "frontend",
+  "slug": "vue-composition-api-fetch",
+  "source_urls": [
+    "https://stackpractices.com/recipes/vue-composition-api-fetch/",
+    "https://stackpractices.com/es/recipes/vue-composition-api-fetch/"
+  ],
+  "language": "bilingual",
+  "tags": ["vue", "composition-api", "composables", "data-fetching", "javascript"],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "composables/useFetch.mjs",
+    "composables/useSearch.mjs",
+    "composables/usePagination.mjs",
+    "demo.mjs",
+    "package.json"
+  ]
+}

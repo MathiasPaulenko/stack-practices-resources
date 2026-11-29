@@ -1,0 +1,13 @@
+{
+  "title": "UUID Generation: v4, v7, ULID and NanoID",
+  "title_es": "Generación de UUID: v4, v7, ULID y NanoID",
+  "description": "Runnable UUID generation examples: v4 vs v7 index locality, ULID encoding, NanoID for compact IDs, binary storage and PostgreSQL schema.",
+  "description_es": "Ejemplos ejecutables de generación de UUID: localidad de índice v4 vs v7, encoding ULID, NanoID para IDs compactos, almacenamiento binario y esquema PostgreSQL.",
+  "type": "recipes",
+  "topic": "data",
+  "slug": "uuid-generation",
+  "source_urls": ["https://stackpractices.com/recipes/uuid-generation/"],
+  "language": ["python", "javascript", "sql"],
+  "tags": ["uuid", "ulid", "nanoid", "postgresql", "identifiers"],
+  "files": ["uuid_generation.py", "uuid-generation.js", "schema.sql", "test_uuid_generation.py", "README.md", "README.es.md"]
+}

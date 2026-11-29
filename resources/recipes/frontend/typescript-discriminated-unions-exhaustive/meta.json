@@ -1,0 +1,22 @@
+{
+  "title": "Exhaustive Type Checking with Discriminated Unions",
+  "title_es": "Comprobación Exhaustiva con Uniones Discriminadas",
+  "description": "TypeScript discriminated union examples: a FetchState reducer with never assertion, a React useAsync hook, and a Zod discriminatedUnion schema for runtime validation.",
+  "description_es": "Ejemplos de uniones discriminadas en TypeScript: un reducer FetchState con aserción never, un hook useAsync de React y un esquema z.discriminatedUnion para validación en runtime.",
+  "type": "recipes",
+  "topic": "frontend",
+  "slug": "typescript-discriminated-unions-exhaustive",
+  "source_urls": [
+    "https://stackpractices.com/recipes/typescript-discriminated-unions-exhaustive/",
+    "https://stackpractices.com/es/recipes/typescript-discriminated-unions-exhaustive/"
+  ],
+  "language": "typescript",
+  "tags": ["typescript", "discriminated-unions", "type-safety", "react", "zod"],
+  "files": [
+    "exhaustive-reducer.ts",
+    "use-async.tsx",
+    "zod-discriminated-union.ts",
+    "README.md",
+    "README.es.md"
+  ]
+}

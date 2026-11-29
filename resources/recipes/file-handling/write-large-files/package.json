@@ -1,0 +1,9 @@
+{
+  "name": "write-large-files",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable companion for the StackPractices write-large-files recipe",
+  "scripts": {
+    "start": "node write_csv_pipeline.js"
+  }
+}

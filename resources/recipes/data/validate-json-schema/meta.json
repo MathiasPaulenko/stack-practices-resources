@@ -1,0 +1,28 @@
+{
+  "title": "Validate JSON Schema",
+  "title_es": "Validar JSON Schema",
+  "description": "Runnable Python, JavaScript, and Java examples for validating JSON documents against JSON Schema: required fields, formats, strict mode, and error reporting.",
+  "description_es": "Ejemplos ejecutables en Python, JavaScript y Java para validar documentos JSON contra JSON Schema: campos requeridos, formatos, modo estricto y reporte de errores.",
+  "type": "recipes",
+  "topic": "data",
+  "slug": "validate-json-schema",
+  "source_urls": [
+    "https://stackpractices.com/recipes/validate-json-schema/",
+    "https://stackpractices.com/es/recipes/validate-json-schema/"
+  ],
+  "language": "bilingual",
+  "tags": ["json", "schema", "validation", "python", "javascript", "java", "ajv", "jsonschema"],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "data/user_schema.json",
+    "data/user_valid.json",
+    "data/user_invalid.json",
+    "validate_jsonschema.py",
+    "requirements.txt",
+    "validate_ajv.mjs",
+    "package.json",
+    "pom.xml",
+    "src/main/java/ValidateJsonSchema.java"
+  ]
+}

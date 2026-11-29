@@ -1,0 +1,32 @@
+{
+  "title": "Workflow Engines",
+  "title_es": "Motores de workflows",
+  "description": "Runnable workflow examples: a Temporal order workflow with compensating activities, a standalone workflow-version registry, and a Python state machine for single-service processes.",
+  "description_es": "Ejemplos ejecutables de workflows: un workflow de pedido en Temporal con activities compensatorias, un registro de versiones de workflow independiente y una máquina de estados en Python para procesos de un solo servicio.",
+  "type": "recipes",
+  "topic": "architecture",
+  "slug": "workflow-engine",
+  "source_urls": [
+    "https://stackpractices.com/recipes/workflow-engine/",
+    "https://stackpractices.com/es/recipes/workflow-engine/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "workflow",
+    "temporal",
+    "state-machine",
+    "saga",
+    "orchestration",
+    "typescript",
+    "python"
+  ],
+  "files": [
+    "order-workflow.ts",
+    "activities.ts",
+    "workflow-registry.ts",
+    "order-state-machine.py",
+    "package.json",
+    "README.md",
+    "README.es.md"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Build Reusable Utility Types with Generics",
+  "title_es": "Construir Utility Types Reutilizables con Generics",
+  "description": "A drop-in collection of reusable TypeScript utility types (RequireFields, PickByValue, DeepPartial, DeepReadonly, RouteParams, and more) plus a type-level test file that verifies each one with tsc --strict.",
+  "description_es": "Colección lista para usar de utility types reutilizables de TypeScript (RequireFields, PickByValue, DeepPartial, DeepReadonly, RouteParams y más) más un archivo de pruebas de tipos que verifica cada uno con tsc --strict.",
+  "type": "recipes",
+  "topic": "frontend",
+  "slug": "typescript-utility-types-generics",
+  "source_urls": [
+    "https://stackpractices.com/recipes/typescript-utility-types-generics/",
+    "https://stackpractices.com/es/recipes/typescript-utility-types-generics/"
+  ],
+  "language": "typescript",
+  "tags": ["typescript", "generics", "utility-types", "conditional-types", "type-safety"],
+  "files": [
+    "utility-types.ts",
+    "utility-types.test-d.ts",
+    "README.md",
+    "README.es.md"
+  ]
+}

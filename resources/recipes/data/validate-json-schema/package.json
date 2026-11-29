@@ -1,0 +1,13 @@
+{
+  "name": "validate-json-schema",
+  "version": "1.0.0",
+  "description": "JSON Schema validation examples in Node.js with Ajv",
+  "type": "module",
+  "scripts": {
+    "validate": "node validate_ajv.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

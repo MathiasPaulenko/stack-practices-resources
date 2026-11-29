@@ -1,0 +1,25 @@
+{
+  "title": "Live Database Credentials with HashiCorp Vault",
+  "title_es": "Credenciales en Vivo de Base de Datos con HashiCorp Vault",
+  "description": "Runnable Vault database secrets engine setup: bash provisioning script, Node.js managed connection pool with lease renewal and revocation, and a Python hvac client with AppRole and Kubernetes auth.",
+  "description_es": "Configuración ejecutable del database secrets engine de Vault: script de aprovisionamiento en bash, pool de conexiones gestionado en Node.js con renovación y revocación de leases, y cliente Python hvac con auth AppRole y Kubernetes.",
+  "type": "recipes",
+  "topic": "security",
+  "slug": "vault-dynamic-credentials",
+  "source_urls": [
+    "https://stackpractices.com/recipes/vault-dynamic-credentials/",
+    "https://stackpractices.com/es/recipes/vault-dynamic-credentials/"
+  ],
+  "language": "bilingual",
+  "tags": ["vault", "hashicorp-vault", "database-security", "credentials", "lease", "nodejs", "python", "postgresql"],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "vault-setup.sh",
+    "vault_client.py",
+    "connection_pool.mjs",
+    "docker-compose.yml",
+    "requirements.txt",
+    "package.json"
+  ]
+}

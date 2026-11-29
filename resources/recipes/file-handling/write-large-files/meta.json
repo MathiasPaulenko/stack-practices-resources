@@ -1,0 +1,32 @@
+{
+  "title": "Write Large Files",
+  "title_es": "Escribir Archivos Grandes",
+  "description": "Runnable buffered and streaming write examples: atomic temp+rename writes in Python, a backpressure-aware CSV pipeline in Node, and Java FileChannel/memory-mapped writers.",
+  "description_es": "Ejemplos ejecutables de escritura bufferizada y streaming: escritura atómica con temp+rename en Python, un pipeline CSV con backpressure en Node y escritores FileChannel/memory-mapped en Java.",
+  "type": "recipes",
+  "topic": "file-handling",
+  "slug": "write-large-files",
+  "source_urls": [
+    "https://stackpractices.com/recipes/write-large-files/",
+    "https://stackpractices.com/es/recipes/write-large-files/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "file-handling",
+    "streaming",
+    "buffered-io",
+    "atomic-write",
+    "python",
+    "nodejs",
+    "java"
+  ],
+  "files": [
+    "atomic_write.py",
+    "write_csv_pipeline.js",
+    "LargeFileWriter.java",
+    "atomic-write.sh",
+    "package.json",
+    "README.md",
+    "README.es.md"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Webhooks",
+  "title_es": "Webhooks: Notificaciones HTTP",
+  "description": "Runnable webhook receivers in Flask, Express, and Spring Boot with HMAC-SHA256 signature verification and idempotency hooks.",
+  "description_es": "Receptores de webhook ejecutables en Flask, Express y Spring Boot con verificación de firma HMAC-SHA256 y hooks de idempotencia.",
+  "type": "recipes",
+  "topic": "api",
+  "slug": "webhooks",
+  "source_urls": [
+    "https://stackpractices.com/recipes/webhooks/",
+    "https://stackpractices.com/es/recipes/webhooks/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "webhooks",
+    "hmac",
+    "flask",
+    "express",
+    "spring-boot"
+  ],
+  "files": [
+    "webhook_receiver_flask.py",
+    "webhook_receiver_express.js",
+    "WebhookController.java",
+    "README.md",
+    "README.es.md"
+  ]
+}

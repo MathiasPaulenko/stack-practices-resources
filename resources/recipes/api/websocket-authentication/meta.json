@@ -1,0 +1,32 @@
+{
+  "title": "WebSocket Authentication and Security Patterns",
+  "title_es": "Autenticación y Patrones de Seguridad para WebSockets",
+  "description": "Runnable WebSocket server with ticket-based handshake authentication, origin validation, room-based authorization, per-connection rate limiting, and token re-validation, plus a ticket endpoint and browser client.",
+  "description_es": "Servidor WebSocket ejecutable con autenticación por ticket en el handshake, validación de origen, autorización por salas, rate limiting por conexión y revalidación de tokens, más un endpoint de tickets y un cliente de navegador.",
+  "type": "recipes",
+  "topic": "api",
+  "slug": "websocket-authentication",
+  "source_urls": [
+    "https://stackpractices.com/recipes/websocket-authentication/",
+    "https://stackpractices.com/es/recipes/websocket-authentication/"
+  ],
+  "language": "bilingual",
+  "tags": [
+    "websocket",
+    "authentication",
+    "security",
+    "nodejs",
+    "jwt",
+    "rate-limiting",
+    "real-time"
+  ],
+  "files": [
+    "server.ts",
+    "auth.ts",
+    "ticket-endpoint.ts",
+    "client.ts",
+    "package.json",
+    "README.md",
+    "README.es.md"
+  ]
+}
