@@ -5,7 +5,9 @@
   "description": "Runnable companion for the StackPractices WebSocket authentication recipe",
   "scripts": {
     "start": "tsx server.ts",
-    "start:tickets": "tsx ticket-endpoint.ts"
+    "start:tickets": "tsx ticket-endpoint.ts",
+    "test": "tsx --test server.test.ts client.test.ts ticket-endpoint.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "ws": "^8.18.0"
@@ -13,6 +15,7 @@
   "devDependencies": {
     "tsx": "^4.19.0",
     "@types/node": "^22.0.0",
-    "@types/ws": "^8.5.0"
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.6.0"
   }
 }

@@ -22,8 +22,8 @@ export const ticketServer = createServer(
 
     try {
       const user = await verifyToken(authHeader.slice(7));
-      const ticket = issueTicket(user.id);
-      res.writeHead(200, { 'Content-Type': 'application/json' });
+      const ticket = issueTicket(user.id, user.exp);
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ ticket, ttl: 30 }));
     } catch {
       res.writeHead(401, { 'Content-Type': 'application/json' });
