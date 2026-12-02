@@ -1,8 +1,8 @@
 {
   "title": "WebSocket Authentication and Security Patterns",
   "title_es": "Autenticación y Patrones de Seguridad para WebSockets",
-  "description": "Runnable WebSocket server with ticket-based handshake authentication, origin validation, room-based authorization, per-connection rate limiting, and token re-validation, plus a ticket endpoint and browser client.",
-  "description_es": "Servidor WebSocket ejecutable con autenticación por ticket en el handshake, validación de origen, autorización por salas, rate limiting por conexión y revalidación de tokens, más un endpoint de tickets y un cliente de navegador.",
+  "description": "Runnable WebSocket authentication demo with pre-upgrade single-use ticket and origin validation, room authorization, per-user rate limiting, token re-validation, payload limits, heartbeat cleanup, bearer ticket endpoint, reconnecting browser client, and node:test coverage.",
+  "description_es": "Demo ejecutable de autenticación WebSocket con validación de origen y tickets de un solo uso antes del upgrade, autorización por salas, rate limiting por usuario, revalidación de tokens, límite de payload, heartbeat, endpoint Bearer, cliente con reconexión y tests node:test.",
   "type": "recipes",
   "topic": "api",
   "slug": "websocket-authentication",
@@ -25,7 +25,11 @@
     "auth.ts",
     "ticket-endpoint.ts",
     "client.ts",
+    "server.test.ts",
+    "client.test.ts",
+    "ticket-endpoint.test.ts",
     "package.json",
+    "tsconfig.json",
     "README.md",
     "README.es.md"
   ]
