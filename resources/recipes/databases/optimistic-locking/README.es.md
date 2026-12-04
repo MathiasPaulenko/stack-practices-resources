@@ -10,7 +10,8 @@ Código complementario para [Bloqueo optimista en bases de datos](https://stackp
 | `optimistic_update.js` | JavaScript | Lo mismo en Node.js/Express con wrapper de reintento |
 | `optimistic_update.java` | Java | Ejemplo JPA / Hibernate `@Version` |
 | `batch_update.py` | Python | Bloqueo optimista de múltiples filas en una transacción |
-| `etags.js` | JavaScript | Bloqueo optimista HTTP con ETag / If-Match |
+| `lost_update_demo.py` | Python | Carrera de actualización perdida entre dos clientes en SQLite, con y sin chequeo de versión |
+| `etags.js` | JavaScript | Bloqueo optimista HTTP con ETag / If-Match (GET/PUT/POST) |
 | `README.md` / `README.es.md` | — | Esta documentación |
 
 ## Requisitos

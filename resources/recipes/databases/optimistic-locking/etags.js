@@ -17,6 +17,13 @@ function generateETag(resource) {
   return `"${hash.digest('hex')}"`;
 }
 
+app.post('/products/:id', (req, res) => {
+  const product = { id: req.params.id, ...req.body, version: 1 };
+  products.set(req.params.id, product);
+  res.set('ETag', generateETag(product));
+  res.status(201).json(product);
+});
+
 app.get('/products/:id', (req, res) => {
   const product = products.get(req.params.id);
   if (!product) return res.status(404).json({ error: 'Not found' });

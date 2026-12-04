@@ -10,7 +10,8 @@ Companion code for [Optimistic Locking in Databases](https://stackpractices.com/
 | `optimistic_update.js` | JavaScript | Same in Node.js/Express with retry wrapper |
 | `optimistic_update.java` | Java | JPA / Hibernate `@Version` example |
 | `batch_update.py` | Python | Multi-row optimistic locking in one transaction |
-| `etags.js` | JavaScript | ETag / If-Match HTTP optimistic locking |
+| `lost_update_demo.py` | Python | Two-client lost-update race on SQLite, with and without version check |
+| `etags.js` | JavaScript | ETag / If-Match HTTP optimistic locking (GET/PUT/POST) |
 | `README.md` / `README.es.md` | — | This doc |
 
 ## Requirements
