@@ -107,3 +107,34 @@ def test_ttl_expired_messages_go_to_dlx(channel):
 
     _, _, body = channel.basic_get(queue="test_ttl_dead", auto_ack=True)
     assert body == b"will expire"
+
+
+def test_idempotent_consumer_drops_duplicate(channel):
+    """Processing the same message twice must not double the side effect."""
+    channel.queue_declare(queue="test_idempotent", auto_delete=True)
+    channel.queue_purge(queue="test_idempotent")
+
+    seen_ids = set()
+    side_effects = []
+
+    def process(props, body):
+        if props.message_id in seen_ids:
+            return
+        seen_ids.add(props.message_id)
+        side_effects.append(body)
+
+    props = pika.BasicProperties(message_id="order-123")
+    channel.basic_publish(
+        exchange="", routing_key="test_idempotent",
+        body=b'{"action": "charge"}', properties=props,
+    )
+    channel.basic_publish(
+        exchange="", routing_key="test_idempotent",
+        body=b'{"action": "charge"}', properties=props,
+    )
+
+    for _ in range(2):
+        _, msg_props, body = channel.basic_get(queue="test_idempotent", auto_ack=True)
+        process(msg_props, body)
+
+    assert len(side_effects) == 1

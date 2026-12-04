@@ -18,7 +18,7 @@ def work_queue_consumer(channel):
             ch.basic_ack(delivery_tag=method.delivery_tag)
         except Exception as e:
             print(f"Error: {e}")
-            ch.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
+            ch.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
 
     channel.basic_consume(queue="tasks", on_message_callback=process_task)
     print("Work queue consumer started. Press Ctrl+C to stop.")
