@@ -1,6 +1,6 @@
 # Companion de Arquitectura RabbitMQ
 
-Implementaciones de tipos de exchange, patrones de consumer, clustering y monitoreo de RabbitMQ con tests.
+Implementaciones de tipos de exchange, patrones de consumer, clustering y monitoreo de RabbitMQ 4.x con tests.
 
 ## Archivos
 
@@ -8,7 +8,7 @@ Implementaciones de tipos de exchange, patrones de consumer, clustering y monito
 |---------|----------|-------------|
 | `python_exchanges.py` | Python | Demos de exchanges direct, topic, fanout y headers con pika |
 | `python_consumer_patterns.py` | Python | Patrones work queue, pub/sub y RPC |
-| `python_clustering.py` | Python | Declaración de quorum queue, DLX queue y priority queue |
+| `python_clustering.py` | Python | Declaración de quorum queue con delivery limit, DLX queue y priority queue classic |
 | `python_monitoring.py` | Python | Stats de colas y checking de alertas via Management API |
 | `javascript_rabbitmq.js` | JavaScript | Demos de exchanges con amqplib (Node.js) |
 | `docker-compose.yml` | Docker | Cluster RabbitMQ de 2 nodos con management plugin |
@@ -48,10 +48,10 @@ node javascript_rabbitmq.js
 
 - Los 4 tipos de exchange (direct, topic, fanout, headers)
 - Patrones de consumer (work queue, pub/sub, RPC)
-- Quorum queues con consenso Raft
+- Quorum queues con consenso Raft y manejo de poison con x-delivery-limit
 - Dead letter exchange con TTL y rechazo
-- Priority queues
+- Priority queues classic
 - Publisher confirms
 - Monitoreo via Management API
-- Cluster de 2 nodos con docker-compose
+- Cluster RabbitMQ 4.x de 2 nodos con docker-compose
 - rabbitmq.conf tipo producción
