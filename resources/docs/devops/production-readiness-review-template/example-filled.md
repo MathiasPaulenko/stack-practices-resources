@@ -1,33 +1,28 @@
-# PRR: Real-time Notification Service
+# PRR: notification-service — Go microservice, Tier 1
 
-## Service
-
-- Name: notification-service
-- Type: Microservice (Go)
-- Tier: 1 (Critical for user experience)
-- Review date: 2026-07-11
+> Review date: 2026-07-11 · Release target: 2026-07-20
 
 ## Review Findings
 
-| Item | Finding | Risk | Mitigation | Owner | Due |
-|------|---------|------|------------|-------|-----|
-| Observability | No WebSocket dashboard | Medium | Create dashboard before launch | alice | 2026-07-15 |
-| Alerting | No alert for rejected connections | High | Add alert before launch | bob | 2026-07-14 |
-| Security | JWT validation missing expiry test | High | Add test before launch | carol | 2026-07-14 |
-| Documentation | No rollback runbook | Medium | Write runbook before launch | alice | 2026-07-16 |
-| Operational | On-call not trained on WebSocket | Medium | Training session | platform | 2026-07-18 |
+| Domain | Finding | Risk | Blocks? | Mitigation | Owner | Due |
+|--------|---------|------|---------|------------|-------|-----|
+| Observability | No WebSocket connection dashboard | Medium | No | Dashboard in launch sprint | alice | 07-15 |
+| Alerting | Rejected connections not alerted | High | Yes | Alert wired and tested | bob | 07-14 |
+| Security | JWT validation missing expiry test | High | Yes | Test added to CI | carol | 07-14 |
+| Documentation | No rollback runbook | Medium | No | Runbook + walkthrough | alice | 07-16 |
+| Operational | On-call not trained on WebSocket | Medium | No | Training session | platform | 07-18 |
 
 ## Sign-Off
 
-| Role | Name | Date | Decision |
-|------|------|------|----------|
-| Engineering owner | alice | 2026-07-18 | Conditional approve |
-| Product owner | dave | 2026-07-18 | Approve |
-| Security reviewer | carol | 2026-07-18 | Approve (test added) |
-| SRE / Platform | bob | 2026-07-18 | Conditional approve |
+| Role | Name | Decision |
+|------|------|----------|
+| Engineering owner | alice | Conditional |
+| Product owner | dave | Approve |
+| Security reviewer | carol | Approve — expiry test merged |
+| SRE / Platform | bob | Conditional |
 
 ## Decision
 
-Conditionally approved. Launch permitted after completing the
-3 High-risk items (alerting, security, test). Medium-risk items
-tracked with due dates but do not block launch.
+Conditional pass. Two High findings (alerting, security) block until
+closed — both due before the release target. The three Mediums ship
+tracked with owners and dates.

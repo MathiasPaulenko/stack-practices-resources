@@ -1,34 +1,28 @@
-# PRR: Servicio de Notificaciones en Tiempo Real
+# PRR: notification-service — microservicio Go, Tier 1
 
-## Servicio
+> Fecha de revisión: 2026-07-11 · Objetivo de release: 2026-07-20
 
-- Nombre: notification-service
-- Tipo: Microservicio (Go)
-- Tier: 1 (Crítico para experiencia de usuario)
-- Fecha de revisión: 2026-07-11
+## Hallazgos de la Revisión
 
-## Hallazgos de Revisión
-
-| Item | Hallazgo | Riesgo | Mitigación | Responsable | Fecha |
-|------|----------|--------|------------|-------------|-------|
-| Observabilidad | No hay dashboard de WebSocket | Medio | Crear dashboard antes de lanzar | alice | 2026-07-15 |
-| Alertas | No hay alerta para conexiones rechazadas | Alto | Agregar alerta antes de lanzar | bob | 2026-07-14 |
-| Seguridad | Validación JWT sin test de expiración | Alto | Agregar test antes de lanzar | carol | 2026-07-14 |
-| Documentación | No existe runbook de rollback | Medio | Escribir runbook antes de lanzar | alice | 2026-07-16 |
-| Operacional | On-call no entrenado en WebSocket | Medio | Sesión de capacitación | platform | 2026-07-18 |
+| Dominio | Hallazgo | Riesgo | ¿Bloquea? | Mitigación | Owner | Fecha |
+|---------|----------|--------|-----------|------------|-------|-------|
+| Observabilidad | Sin dashboard de conexiones WebSocket | Medium | No | Dashboard en el sprint de lanzamiento | alice | 07-15 |
+| Alerting | Conexiones rechazadas sin alerta | High | Sí | Alerta cableada y probada | bob | 07-14 |
+| Seguridad | Validación JWT sin test de expiración | High | Sí | Test añadido a CI | carol | 07-14 |
+| Documentación | Sin runbook de rollback | Medium | No | Runbook + walkthrough | alice | 07-16 |
+| Operacional | On-call sin formación en WebSocket | Medium | No | Sesión de formación | platform | 07-18 |
 
 ## Sign-Off
 
-| Rol | Nombre | Fecha | Decisión |
-|-----|--------|-------|----------|
-| Dueño de ingeniería | alice | 2026-07-18 | Aprobar condicional |
-| Product owner | dave | 2026-07-18 | Aprobar |
-| Revisor de seguridad | carol | 2026-07-18 | Aprobar (test agregado) |
-| SRE / Plataforma | bob | 2026-07-18 | Aprobar condicional |
+| Rol | Nombre | Decisión |
+|-----|--------|----------|
+| Owner de ingeniería | alice | Conditional |
+| Product owner | dave | Approve |
+| Revisor de seguridad | carol | Approve — test de expiración mergeado |
+| SRE / Plataforma | bob | Conditional |
 
 ## Decisión
 
-Aprobado condicionalmente. Lanzamiento permitido después de
-completar los 3 items de riesgo Alto (alertas, seguridad, test).
-Items de riesgo Medio rastreados con fechas límite pero no
-bloquean el lanzamiento.
+Pase condicional. Dos hallazgos High (alerting, seguridad) bloquean hasta
+cerrarse — ambos vencen antes del objetivo de release. Los tres Medium
+salen trackeados con owners y fechas.

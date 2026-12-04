@@ -3,105 +3,143 @@
 > Reviewer: ______ | Date: ______ | Status: Pass / Conditional / Fail
 > Service owner: ______ | Team: ______ | Release target: ______
 
+A box only gets checked with an artifact attached — a dashboard link, a runbook URL, a test run. "We have that" doesn't count.
+
 ---
 
 ## 1. Service Definition
 
-- [ ] Service purpose is documented and understood by on-call engineers
-- [ ] Service tier is defined (1 / 2 / 3) and matches operational requirements
-- [ ] Service ownership document is complete and accessible
-- [ ] Dependencies (upstream and downstream) are documented
-- [ ] Data classification is defined (Public / Internal / Confidential / Restricted)
+| Check | Evidence to attach |
+|-------|--------------------|
+| Service purpose documented; on-call understands it |  |
+| Service tier defined (1 / 2 / 3) |  |
+| Upstream and downstream dependencies documented |  |
+| Each dependency marked hard or soft, with its failure impact |  |
+| Data classification set (Public / Internal / Confidential / Restricted) |  |
 
 ## 2. Architecture and Code Quality
 
-- [ ] Architecture is reviewed and approved by a senior engineer or architect
-- [ ] Code follows team standards (linting, formatting, test coverage)
-- [ ] No known security vulnerabilities in dependencies (scanned within 30 days)
-- [ ] Secrets are managed via secret manager, not hardcoded or in config files
-- [ ] No single points of failure without documented mitigations
+| Check | Evidence to attach |
+|-------|--------------------|
+| Architecture reviewed by a senior engineer or architect |  |
+| Code follows team standards: linting, formatting, coverage |  |
+| No known vulnerabilities in dependencies |  |
+| Secrets live in the secret manager, not in config files |  |
+| No single point of failure without a documented mitigation |  |
 
 ## 3. Testing
 
-- [ ] Unit test coverage is above team minimum (usually 70-80%)
-- [ ] Integration tests cover external dependencies and critical paths
-- [ ] Load tests confirm the service handles expected peak traffic
-- [ ] Chaos or failure injection tests verify graceful degradation
-- [ ] End-to-end tests cover the full user journey where applicable
+| Check | Evidence to attach |
+|-------|--------------------|
+| Unit coverage above the team minimum (usually 70–80%) |  |
+| Integration tests cover external dependencies and critical paths |  |
+| Load tests confirm the service handles expected peak traffic |  |
+| Failure injection verifies graceful degradation |  |
+| End-to-end tests cover the user journey |  |
 
 ## 4. Observability
 
-- [ ] Metrics are emitted for request rate, errors, and duration (RED)
-- [ ] Logs are structured, correlated with trace IDs, and queryable
-- [ ] Distributed tracing is configured for cross-service requests
-- [ ] Dashboards exist for service health and key business metrics
-- [ ] Alerting rules are configured with appropriate severity and thresholds
-- [ ] On-call engineers can distinguish between symptoms and causes
+| Check | Evidence to attach |
+|-------|--------------------|
+| RED metrics emitted: rate, errors, duration |  |
+| Logs structured, correlated with trace IDs, queryable |  |
+| Distributed tracing on cross-service calls |  |
+| Dashboards for service health and key business metrics |  |
+| Alerts have severity and thresholds set |  |
+| SLO/SLI targets defined for the service |  |
+| Logs scrub secrets and PII |  |
+| On-call can tell symptoms from causes |  |
 
 ## 5. Reliability and Resilience
 
-- [ ] Health check endpoint exists and is used by load balancers
-- [ ] Circuit breakers or bulkheads protect against cascading failures
-- [ ] Timeouts and retries are configured for external calls
-- [ ] Rate limiting is in place for public or partner-facing endpoints
-- [ ] Database connections are pooled and bounded
-- [ ] The service degrades gracefully when dependencies fail
+| Check | Evidence to attach |
+|-------|--------------------|
+| Health check endpoint used by the load balancer |  |
+| Circuit breakers or bulkheads against cascading failures |  |
+| Timeouts and retries set on external calls |  |
+| Rate limiting on public or partner-facing endpoints |  |
+| Database connections pooled and bounded |  |
+| Service degrades gracefully when dependencies fail |  |
 
 ## 6. Deployment and Release
 
-- [ ] CI/CD pipeline exists and is green
-- [ ] Deployments are automated; no manual production changes required
-- [ ] Canary or staged rollout is configured for high-tier services
-- [ ] Feature flags are available for risky or irreversible changes
-- [ ] Database migrations are backward-compatible or have a tested rollback
-- [ ] Rollback procedure is documented and tested within the last 30 days
+| Check | Evidence to attach |
+|-------|--------------------|
+| CI/CD pipeline exists and is green |  |
+| Deploys automated; no manual production changes |  |
+| Canary or staged rollout for high-tier services |  |
+| Feature flags for risky or irreversible changes |  |
+| Migrations backward-compatible or with a tested rollback |  |
+| Rollback documented and tested within 30 days |  |
 
 ## 7. Security
 
-- [ ] Authentication and authorization are implemented correctly
-- [ ] Input validation and sanitization protect against injection attacks
-- [ ] Encryption in transit (TLS 1.2+) is enforced
-- [ ] Sensitive data is encrypted at rest
-- [ ] Security review is completed for auth, payment, or data-handling changes
-- [ ] Penetration test or security scan results are reviewed and remediated
+| Check | Evidence to attach |
+|-------|--------------------|
+| Authentication and authorization implemented correctly |  |
+| Input validation and sanitization against injection |  |
+| TLS 1.2+ enforced in transit |  |
+| Sensitive data encrypted at rest |  |
+| Security review done for auth, payment, or data-handling changes |  |
+| Penetration test or scan findings remediated |  |
 
 ## 8. Data and State
 
-- [ ] Database schema changes are reviewed for performance impact
-- [ ] Backups are configured and tested (restore verified within 90 days)
-- [ ] Data retention policies are documented and enforced
-- [ ] GDPR / CCPA / compliance requirements are met for user data
-- [ ] Migration scripts are idempotent and reversible where possible
+| Check | Evidence to attach |
+|-------|--------------------|
+| Schema changes reviewed for performance impact |  |
+| Backups configured; restore verified within 90 days |  |
+| Recovery targets set (RPO/RTO) for stateful data |  |
+| Retention policies documented and enforced |  |
+| GDPR / CCPA requirements met for user data |  |
+| Migration scripts idempotent or reversible |  |
 
 ## 9. Documentation
 
-- [ ] README explains how to build, test, and run the service locally
-- [ ] API documentation is current (OpenAPI / Swagger / equivalent)
-- [ ] Runbooks exist for: deployment, rollback, common incidents, and escalation
-- [ ] On-call handoff document is updated with recent changes and risks
-- [ ] Architecture Decision Records (ADRs) cover major design choices
+| Check | Evidence to attach |
+|-------|--------------------|
+| README covers build, test, and run locally |  |
+| API documentation current (OpenAPI or equivalent) |  |
+| Runbooks for deploy, rollback, common incidents, escalation |  |
+| On-call handoff doc updated with recent changes |  |
+| ADRs cover the major design choices |  |
 
 ## 10. Operational Readiness
 
-- [ ] On-call rotation is staffed and trained on this service
-- [ ] Paging alerts reach the right people with useful context
-- [ ] Escalation path is documented and contacts are verified
-- [ ] Runbooks have been tested by someone who did not write the service
-- [ ] Post-deployment verification steps are defined and automated where possible
+| Check | Evidence to attach |
+|-------|--------------------|
+| On-call rotation staffed and trained on this service |  |
+| Paging reaches the right people with useful context |  |
+| Escalation path documented; contacts verified |  |
+| Runbooks tested by someone who didn't write them |  |
+| Support or CX briefed on the launch, known issues, and how to escalate |  |
+| Post-deployment verification defined and automated where possible |  |
 
 ---
 
 ## Review Notes
 
-| Item | Finding | Risk | Mitigation / Action | Owner | Due Date |
-|------|---------|------|---------------------|-------|----------|
-| ______ | ______ | High / Medium / Low | ______ | ______ | ______ |
+| Item | Finding | Risk | Blocks launch? | Mitigation / action | Owner | Due |
+|------|---------|------|----------------|---------------------|-------|-----|
+| ______ | ______ | High / Medium / Low | Yes / No | ______ | ______ | ______ |
+
+Risk rubric:
+
+- **High** — if it fails in the first week, you can't detect it, can't undo it, or can't reach whoever fixes it. Blocks launch: close it, or get written risk acceptance from the service owner and SRE.
+- **Medium** — degrades operability or slows incident response, but a workaround exists. Doesn't block: owner and due date within 30 days.
+- **Low** — annoyance or polish; failure is visible and recoverable. Tracked; revisited at the next re-review.
+
+Decision rules:
+
+- **Fail** — any High without an owner and a date, or the service owner disputes the gap is real. Fix and reschedule.
+- **Conditional** — every High has an owner, a date, and a mitigation the reviewer accepts. Launch allowed; Mediums ship tracked.
+- **Pass** — no open Highs.
 
 ## Sign-Off
 
-| Role | Name | Date | Signature (approve / block) |
-|------|------|------|------------------------------|
-| Engineering owner | ______ | ______ | ______ |
-| Product owner | ______ | ______ | ______ |
-| Security reviewer | ______ | ______ | ______ |
-| SRE / Platform | ______ | ______ | ______ |
+| Role | Name | Date | Decision |
+|------|------|------|----------|
+| Engineering owner | ______ | ______ | Approve / Conditional / Block |
+| Product owner | ______ | ______ | Approve / Conditional / Block |
+| Security reviewer | ______ | ______ | Approve / Conditional / Block |
+| SRE / Platform | ______ | ______ | Approve / Conditional / Block |
