@@ -1,8 +1,8 @@
 {
-  "title": "Code Review Best Practices — Checklists and Comment Examples",
-  "title_es": "Mejores Prácticas de Code Review — Checklists y ejemplos de comentarios",
-  "description": "Printable review checklist by change category (functionality, design, readability, testing, security, performance) plus BAD/GOOD review-comment examples ready to paste into PR templates or team wikis.",
-  "description_es": "Checklist de revisión imprimible por categoría (funcionalidad, diseño, legibilidad, testing, seguridad, rendimiento) más ejemplos de comentarios BIEN/MAL listos para pegar en plantillas de PR o wikis del equipo.",
+  "title": "Risk-Based Code Review — Triage, Scripts, and Public PR Evidence",
+  "title_es": "Code Review Basado en Riesgo — Triage, scripts y evidencia de PRs públicos",
+  "description": "Risk-based review intake checklist, copy-adaptable scripts for difficult review conversations, and verifiable metrics extracted from real public GitHub pull request threads.",
+  "description_es": "Checklist de triage basada en riesgo, scripts adaptables para conversaciones difíciles de revisión y métricas verificables extraídas de hilos públicos reales de GitHub.",
   "type": "guides",
   "topic": "design",
   "slug": "code-review-best-practices-guide",
@@ -11,10 +11,14 @@
     "https://stackpractices.com/es/guides/code-review-best-practices-guide/"
   ],
   "language": "bilingual",
-  "tags": ["code-review", "checklist", "pull-request", "best-practices", "template"],
+  "tags": ["code-review", "pull-request", "risk-based-review", "review-process", "evidence"],
   "files": [
     "src/review-checklist.md",
     "src/comment-examples.md",
+    "src/public-pr-review-cases.json",
+    "assets/review-thread-split-request.png",
+    "assets/review-thread-external-contributor.png",
+    "assets/review-thread-hotfix-follow-up.png",
     "README.md",
     "README.es.md"
   ]

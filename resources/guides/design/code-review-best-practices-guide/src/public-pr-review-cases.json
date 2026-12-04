@@ -1,0 +1,281 @@
+{
+  "extracted_at": "2026-12-04",
+  "extraction_method": "GitHub REST API through gh cli; review timing uses the first non-author, non-bot review, line comment, or issue comment visible in the API.",
+  "caveat": "Comment counts can include automation in repositories with bots; use the human_* fields for process analysis.",
+  "cases": [
+    {
+      "id": "design-scope-decision",
+      "archetype": "Design disagreement resolved by narrowing scope",
+      "repository": "django/django",
+      "number": 21982,
+      "title": "Fixed #35899 -- Allowed multiline template tags.",
+      "url": "https://github.com/django/django/pull/21982",
+      "author": "sarahboyce",
+      "author_association_at_extraction": "CONTRIBUTOR",
+      "outcome": "merged",
+      "metrics": {
+        "created_at": "2026-09-17T10:58:26Z",
+        "merged_at": "2026-10-28T07:57:38Z",
+        "closed_at": "2026-10-28T07:57:38Z",
+        "first_human_response_at": "2026-09-26T19:03:29Z",
+        "first_human_response_minutes": 13445.0,
+        "first_human_response_hours": 224.1,
+        "time_to_merge_hours": 981.0,
+        "time_to_close_hours": 981.0,
+        "changed_files": 15,
+        "additions": 494,
+        "deletions": 45,
+        "review_submissions": 11,
+        "human_review_submissions": 8,
+        "human_reviewers": [
+          "LilyFirefly",
+          "codingjoe",
+          "jacobtylerwalls"
+        ],
+        "review_states": {
+          "APPROVED": 3,
+          "COMMENTED": 8
+        },
+        "line_comments": 18,
+        "issue_comments": 2
+      },
+      "what_blocked_merge": "The predecessor PR #18805 accumulated deep compatibility and design concerns. The replacement PR still went through regex, documentation, deprecation, and edge-case review before approval.",
+      "resolution": "A maintainer closed the original PR in favor of a narrower successor covering only multiline block tokens. The successor merged after three approvals and eighteen line comments.",
+      "lesson": "When a design thread keeps expanding, ownership does not mean winning the argument. It can mean re-scoping the change so the review has a decision it can actually finish.",
+      "follow_up": "https://github.com/django/django/pull/22039",
+      "evidence_quotes": [
+        {
+          "author": "sarahboyce",
+          "url": "https://github.com/django/django/pull/18805#issuecomment-5843879658",
+          "text": "scope has been reduced to only cover multi-line block tokens"
+        },
+        {
+          "author": "sarahboyce",
+          "url": "https://github.com/django/django/pull/18805#issuecomment-5843879658",
+          "text": "Closing this PR in favor of https://github.com/django/django/pull/21982"
+        },
+        {
+          "author": "jacobtylerwalls",
+          "url": "https://github.com/django/django/pull/21982#pullrequestreview-5654812390",
+          "text": "Nicely done, all!"
+        }
+      ]
+    },
+    {
+      "id": "external-contributor",
+      "archetype": "External contributor guided through design feedback",
+      "repository": "microsoft/vscode",
+      "number": 195730,
+      "title": "feature: allow to paste files from the clipboard",
+      "url": "https://github.com/microsoft/vscode/pull/195730",
+      "author": "SimonSiefke",
+      "author_association_at_extraction": "CONTRIBUTOR",
+      "outcome": "merged",
+      "metrics": {
+        "created_at": "2023-10-16T20:34:07Z",
+        "merged_at": "2023-11-03T22:26:31Z",
+        "closed_at": "2023-11-03T22:26:31Z",
+        "first_human_response_at": "2023-10-18T04:04:56Z",
+        "first_human_response_minutes": 1890.8,
+        "first_human_response_hours": 31.5,
+        "time_to_merge_hours": 433.9,
+        "time_to_close_hours": 433.9,
+        "changed_files": 5,
+        "additions": 59,
+        "deletions": 6,
+        "review_submissions": 8,
+        "human_review_submissions": 7,
+        "human_reviewers": [
+          "baldbull69",
+          "bpasero",
+          "lramos15",
+          "lszomoru",
+          "meganrogge"
+        ],
+        "review_states": {
+          "CHANGES_REQUESTED": 1,
+          "COMMENTED": 3,
+          "DISMISSED": 2,
+          "APPROVED": 2
+        },
+        "line_comments": 4,
+        "issue_comments": 10
+      },
+      "what_blocked_merge": "The first implementation broke layering and used a global paste listener. Later, reviewers worried that accidental large pastes could create a harmful user experience.",
+      "resolution": "Merged after the listener moved into the explorer flow and a confirmation dialog with a user-controlled opt-out was added.",
+      "lesson": "The maintainer named the architectural concern instead of just rejecting the patch. The contributor tested assumptions, the team debated the risky edge case, and the final merge acknowledged the contribution.",
+      "follow_up": null,
+      "evidence_quotes": [
+        {
+          "author": "bpasero",
+          "url": "https://github.com/microsoft/vscode/pull/195730#discussion_r1363143646",
+          "text": "this is somewhat of a layer break because the generic workbench should not be knowing about a command from the files contribution layer"
+        },
+        {
+          "author": "SimonSiefke",
+          "url": "https://github.com/microsoft/vscode/pull/195730#discussion_r1364590908",
+          "text": "Great feedback! I made some changes: - The `paste` event listener has been moved to `explorerView.ts`."
+        },
+        {
+          "author": "lramos15",
+          "url": "https://github.com/microsoft/vscode/pull/195730#issuecomment-1793189630",
+          "text": "Thanks so much for the contribution @SimonSiefke! This will be in Monday's insiders release for everyone to try :)"
+        }
+      ]
+    },
+    {
+      "id": "hotfix-follow-up",
+      "archetype": "Hotfix with explicit follow-up",
+      "repository": "vercel/next.js",
+      "number": 69788,
+      "title": "Disable experimental.optimizeServer by default to fix failed server action",
+      "url": "https://github.com/vercel/next.js/pull/69788",
+      "author": "huozhi",
+      "author_association_at_extraction": "CONTRIBUTOR",
+      "outcome": "merged",
+      "metrics": {
+        "created_at": "2024-09-06T13:52:23Z",
+        "merged_at": "2024-09-06T17:08:26Z",
+        "closed_at": "2024-09-06T17:08:26Z",
+        "first_human_response_at": "2024-09-06T14:00:17Z",
+        "first_human_response_minutes": 7.9,
+        "first_human_response_hours": 0.1,
+        "time_to_merge_hours": 3.3,
+        "time_to_close_hours": 3.3,
+        "changed_files": 11,
+        "additions": 146,
+        "deletions": 1,
+        "review_submissions": 4,
+        "human_review_submissions": 3,
+        "human_reviewers": [
+          "ijjk",
+          "lubieowoce"
+        ],
+        "review_states": {
+          "COMMENTED": 3,
+          "APPROVED": 1
+        },
+        "line_comments": 3,
+        "issue_comments": 6
+      },
+      "what_blocked_merge": "Nothing for long: reviewers discussed a test-shape nit, confirmed the failure mode, and approved the mitigation the same day.",
+      "resolution": "Merged in 3.3 hours. Eight days later the author linked PR #70101 as the safer follow-up implementation.",
+      "lesson": "A fast review can be safe when the team narrows the decision, says why the temporary fix exists, and creates a visible path back to the correct implementation.",
+      "follow_up": "https://github.com/vercel/next.js/pull/70101",
+      "evidence_quotes": [
+        {
+          "author": "huozhi",
+          "url": "https://github.com/vercel/next.js/pull/69788#issuecomment-2334338544",
+          "text": "Yea this will be temporary. Since it would take more time on researching the ideal solution as we also want to enable it by default for now. We want to do hotfix for 14.2 quickly so this perf improvement won't crash the app. And once the ideal solution is there, we can re-enable again."
+        },
+        {
+          "author": "huozhi",
+          "url": "https://github.com/vercel/next.js/pull/69788#issuecomment-2351186633",
+          "text": "Got a follow up solution in https://github.com/vercel/next.js/pull/70101 to re-enable the `optimizeServer` config with a more safe transform"
+        }
+      ]
+    },
+    {
+      "id": "mixed-fix-refactor",
+      "archetype": "Mixed fix and refactor",
+      "repository": "kubernetes/kubernetes",
+      "number": 130172,
+      "title": "when a pod fails to allocate partial resources, leading to UnexpectedAdmissionError",
+      "url": "https://github.com/kubernetes/kubernetes/pull/130172",
+      "author": "novahe",
+      "author_association_at_extraction": "CONTRIBUTOR",
+      "outcome": "closed_unmerged",
+      "metrics": {
+        "created_at": "2025-02-14T17:23:49Z",
+        "merged_at": null,
+        "closed_at": "2026-11-23T05:47:05Z",
+        "first_human_response_at": "2025-02-15T11:09:56Z",
+        "first_human_response_minutes": 1066.1,
+        "first_human_response_hours": 17.8,
+        "time_to_merge_hours": null,
+        "time_to_close_hours": 15516.4,
+        "changed_files": 2,
+        "additions": 179,
+        "deletions": 25,
+        "review_submissions": 11,
+        "human_review_submissions": 11,
+        "human_reviewers": [
+          "bart0sh",
+          "ffromani",
+          "swatisehgal"
+        ],
+        "review_states": {
+          "COMMENTED": 11
+        },
+        "line_comments": 19,
+        "issue_comments": 83
+      },
+      "what_blocked_merge": "The reviewer asked to separate the core fix from refactoring and later asked for end-to-end coverage or a clear rationale that existing tests covered the failure chain.",
+      "resolution": "Not merged. The broader architectural concern was moved to issue #137317, but the PR was eventually closed by the stale bot.",
+      "lesson": "A small diff can still be unfocused when it mixes a backportable fix with cleanup. The missing split and missing end-to-end evidence kept the fix alive until automation closed it.",
+      "follow_up": "https://github.com/kubernetes/kubernetes/issues/137317",
+      "evidence_quotes": [
+        {
+          "author": "ffromani",
+          "url": "https://github.com/kubernetes/kubernetes/pull/130172#discussion_r2753020553",
+          "text": "If you resubmit, please split the core fix from the other refactoring you did."
+        },
+        {
+          "author": "swatisehgal",
+          "url": "https://github.com/kubernetes/kubernetes/pull/130172#issuecomment-3934822038",
+          "text": "It would be best to track the broader architectural concern around failed Pods lingering separately. Could you file a follow-up Kubernetes issue to capture that discussion so it doesn’t get lost and can be evaluated independently of this fix?"
+        }
+      ]
+    },
+    {
+      "id": "tooling-cache-risk",
+      "archetype": "Tooling change with operational blast radius",
+      "repository": "rust-lang/rust",
+      "number": 126934,
+      "title": "fix broken build cache caused by rustdoc builds",
+      "url": "https://github.com/rust-lang/rust/pull/126934",
+      "author": "onur-ozkan",
+      "author_association_at_extraction": "CONTRIBUTOR",
+      "outcome": "merged",
+      "metrics": {
+        "created_at": "2024-06-25T08:44:45Z",
+        "merged_at": "2024-06-26T12:05:00Z",
+        "closed_at": "2024-06-26T12:05:00Z",
+        "first_human_response_at": "2024-06-25T09:03:04Z",
+        "first_human_response_minutes": 18.3,
+        "first_human_response_hours": 0.3,
+        "time_to_merge_hours": 27.3,
+        "time_to_close_hours": 27.3,
+        "changed_files": 1,
+        "additions": 9,
+        "deletions": 6,
+        "review_submissions": 4,
+        "human_review_submissions": 2,
+        "human_reviewers": [
+          "RalfJung"
+        ],
+        "review_states": {
+          "COMMENTED": 4
+        },
+        "line_comments": 4,
+        "issue_comments": 18
+      },
+      "what_blocked_merge": "Reviewers wanted the immediate cache fix plus a warning not to add rustflags in the wrong place; the stronger type-level prevention was explicitly deferred.",
+      "resolution": "Merged in 27.3 hours, with follow-up prevention planned outside the hotfix.",
+      "lesson": "A one-file build fix still deserved quick human attention because the failure poisoned the build cache. The review separated the hotfix from the long-term prevention mechanism.",
+      "follow_up": "https://github.com/rust-lang/rust/issues/123177",
+      "evidence_quotes": [
+        {
+          "author": "Kobzol",
+          "url": "https://github.com/rust-lang/rust/pull/126934#issuecomment-2188426446",
+          "text": "But in any case, that's a more of a long-term goal, this PR looks reasonable as a hotfix."
+        },
+        {
+          "author": "onur-ozkan",
+          "url": "https://github.com/rust-lang/rust/pull/126934#discussion_r1652386474",
+          "text": "We definitely need a change that ensures we never end up breaking the cache again (for any tool not just rustdoc)."
+        }
+      ]
+    }
+  ]
+}
