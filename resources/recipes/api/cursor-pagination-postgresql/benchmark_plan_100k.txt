@@ -1,0 +1,19 @@
+OFFSET plan at depth 100,000
+Limit  (cost=8546.90..8548.61 rows=20 width=36) (actual time=12.324..12.327 rows=20 loops=1)
+  Buffers: shared hit=7366
+  ->  Index Scan using idx_posts_active_created_at_id on posts  (cost=0.43..95328.34 rows=1115406 width=36) (actual time=0.033..10.345 rows=100020 loops=1)
+        Filter: (status = 'published'::text)
+        Rows Removed by Filter: 4256
+        Buffers: shared hit=7366
+Planning Time: 0.073 ms
+Execution Time: 12.382 ms
+
+KEYSET plan at depth 100,000
+Limit  (cost=0.43..2.24 rows=20 width=36) (actual time=0.021..0.024 rows=20 loops=1)
+  Buffers: shared hit=4
+  ->  Index Scan using idx_posts_active_created_at_id on posts  (cost=0.43..91911.13 rows=1016870 width=36) (actual time=0.021..0.023 rows=20 loops=1)
+        Index Cond: (ROW(created_at, id) < ROW('2026-01-02 06:22:41+00'::timestamp with time zone, 'bb1c6bc1-780f-45d8-ab07-1ce6cf49cc3d'::uuid))
+        Filter: (status = 'published'::text)
+        Buffers: shared hit=4
+Planning Time: 0.069 ms
+Execution Time: 0.042 ms

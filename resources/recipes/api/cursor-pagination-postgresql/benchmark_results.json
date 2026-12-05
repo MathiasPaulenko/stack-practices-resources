@@ -1,0 +1,35 @@
+{
+  "measured_at": "2026-12-05T02:31:11+00:00",
+  "postgres_version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "row_count": 1200000,
+  "page_size": 20,
+  "runs_per_query": 3,
+  "filter": "status = 'published' AND deleted_at IS NULL",
+  "machine": "local Docker Desktop on Windows, postgres:17-alpine",
+  "results": [
+    {
+      "depth": 0,
+      "offset_ms": 0.032,
+      "keyset_ms": 0.032,
+      "speedup": 1.0
+    },
+    {
+      "depth": 10000,
+      "offset_ms": 1.168,
+      "keyset_ms": 0.023,
+      "speedup": 50.8
+    },
+    {
+      "depth": 100000,
+      "offset_ms": 12.472,
+      "keyset_ms": 0.067,
+      "speedup": 186.1
+    },
+    {
+      "depth": 1000000,
+      "offset_ms": 139.894,
+      "keyset_ms": 0.046,
+      "speedup": 3041.2
+    }
+  ]
+}

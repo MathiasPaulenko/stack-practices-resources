@@ -1,0 +1,10 @@
+{
+  "results": [
+    "PASS duplicate timestamps: 42/42 rows, 0 duplicates, 0 skips",
+    "PASS backward navigation: previous page matches forward page 2 exactly",
+    "PASS NULL sort keys: tuple comparison returned 0/4 NULL rows; coalesced NULL handling returned 4/4",
+    "PASS mixed direction: expanded condition matched 42/42 rows in baseline order",
+    "PASS filter binding: published cursor accepted for published and rejected for draft",
+    "PASS deletes and late inserts: deleted row absent, older late row stayed behind the cursor, 0 duplicates"
+  ]
+}

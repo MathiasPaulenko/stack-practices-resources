@@ -1,8 +1,8 @@
 {
   "title": "Cursor-Based Pagination in PostgreSQL (Keyset vs OFFSET)",
   "title_es": "Paginación por Cursor en PostgreSQL (Keyset vs OFFSET)",
-  "description": "Runnable companion for cursor-based pagination in PostgreSQL. Includes TypeScript repository, Python async implementation, Java JDBC example, and SQL schema with composite indexes.",
-  "description_es": "Companion ejecutable para paginación por cursor en PostgreSQL. Incluye repositorio TypeScript, implementación async en Python, ejemplo JDBC en Java, y esquema SQL con índices compuestos.",
+  "description": "Runnable companion for cursor-based pagination in PostgreSQL. Includes signed cursor implementations, a reproducible OFFSET vs keyset benchmark, and a correctness harness for production edge cases.",
+  "description_es": "Companion ejecutable para paginación por cursor en PostgreSQL. Incluye implementaciones con cursores firmados, benchmark reproducible de OFFSET vs keyset y un harness de corrección para edge cases de producción.",
   "type": "recipes",
   "topic": "api",
   "slug": "cursor-pagination-postgresql",
@@ -10,12 +10,31 @@
     "https://stackpractices.com/recipes/cursor-pagination-postgresql/"
   ],
   "language": "multi",
-  "tags": ["pagination", "cursor", "keyset", "postgresql", "performance", "api", "typescript", "python", "java"],
+  "tags": [
+    "pagination",
+    "cursor",
+    "keyset",
+    "postgresql",
+    "performance",
+    "api",
+    "typescript",
+    "python",
+    "java",
+    "benchmark"
+  ],
   "files": [
     "cursor_pagination.ts",
     "cursor_pagination.py",
     "CursorPagination.java",
     "schema.sql",
+    "benchmark.py",
+    "correctness_test.py",
+    "demo_walk.py",
+    "docker-compose.yml",
+    "requirements.txt",
+    "benchmark_results.json",
+    "benchmark_plan_100k.txt",
+    "correctness_results.json",
     "README.md",
     "README.es.md"
   ]
