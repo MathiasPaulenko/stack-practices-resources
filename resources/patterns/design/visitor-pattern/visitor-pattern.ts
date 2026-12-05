@@ -63,8 +63,23 @@ class PrintVisitor implements ExprVisitor<string> {
   }
 }
 
+class CountNodesVisitor implements ExprVisitor<number> {
+  visitNumber(): number {
+    return 1;
+  }
+  visitAdd(node: AddNode): number {
+    return 1 + node.left.accept(this) + node.right.accept(this);
+  }
+  visitMul(node: MulNode): number {
+    return 1 + node.left.accept(this) + node.right.accept(this);
+  }
+}
+
 // (2 + 3) * 4
 const expr = new MulNode(new AddNode(new NumberNode(2), new NumberNode(3)), new NumberNode(4));
 
-console.log(expr.accept(new PrintVisitor())); // -> ((2 + 3) * 4)
-console.log(expr.accept(new EvalVisitor()));  // -> 20
+console.log(expr.accept(new PrintVisitor()));       // -> ((2 + 3) * 4)
+console.log(expr.accept(new EvalVisitor()));        // -> 20
+console.log(expr.accept(new CountNodesVisitor()));  // -> 5
+
+export {};

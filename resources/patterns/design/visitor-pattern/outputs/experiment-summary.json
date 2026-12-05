@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-05T09:45:43.463914+00:00",
+  "typescript_version": "Version 5.9.3",
+  "method": "tsc --noEmit --strict --target ES2022 --pretty false, one file per style and case",
+  "results": {
+    "baseline": {
+      "classic": {
+        "returncode": 0,
+        "error_count": 0,
+        "output_file": "outputs/baseline-classic-tsc.txt"
+      },
+      "union": {
+        "returncode": 0,
+        "error_count": 0,
+        "output_file": "outputs/baseline-union-tsc.txt"
+      }
+    },
+    "add-node-unpatched": {
+      "classic": {
+        "returncode": 2,
+        "error_count": 12,
+        "output_file": "outputs/add-node-unpatched-classic-tsc.txt"
+      },
+      "union": {
+        "returncode": 2,
+        "error_count": 3,
+        "output_file": "outputs/add-node-unpatched-union-tsc.txt"
+      }
+    },
+    "add-node-patched": {
+      "classic": {
+        "returncode": 0,
+        "error_count": 0,
+        "output_file": "outputs/add-node-patched-classic-tsc.txt"
+      },
+      "union": {
+        "returncode": 0,
+        "error_count": 0,
+        "output_file": "outputs/add-node-patched-union-tsc.txt"
+      }
+    }
+  }
+}

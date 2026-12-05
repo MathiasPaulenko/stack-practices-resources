@@ -1,0 +1,24 @@
+experiment/add-node-unpatched/classic.ts(35,7): error TS2420: Class 'EvalVisitor' incorrectly implements interface 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'EvalVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(41,29): error TS2345: Argument of type 'this' is not assignable to parameter of type 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'EvalVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(41,55): error TS2345: Argument of type 'this' is not assignable to parameter of type 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'EvalVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(45,7): error TS2420: Class 'PrintVisitor' incorrectly implements interface 'ExprVisitor<string>'.
+  Property 'visitSub' is missing in type 'PrintVisitor' but required in type 'ExprVisitor<string>'.
+experiment/add-node-unpatched/classic.ts(51,33): error TS2345: Argument of type 'this' is not assignable to parameter of type 'ExprVisitor<string>'.
+  Property 'visitSub' is missing in type 'PrintVisitor' but required in type 'ExprVisitor<string>'.
+experiment/add-node-unpatched/classic.ts(51,62): error TS2345: Argument of type 'this' is not assignable to parameter of type 'ExprVisitor<string>'.
+  Property 'visitSub' is missing in type 'PrintVisitor' but required in type 'ExprVisitor<string>'.
+experiment/add-node-unpatched/classic.ts(55,7): error TS2420: Class 'CountNodesVisitor' incorrectly implements interface 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'CountNodesVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(61,33): error TS2345: Argument of type 'this' is not assignable to parameter of type 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'CountNodesVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(61,59): error TS2345: Argument of type 'this' is not assignable to parameter of type 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'CountNodesVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(66,25): error TS2345: Argument of type 'EvalVisitor' is not assignable to parameter of type 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'EvalVisitor' but required in type 'ExprVisitor<number>'.
+experiment/add-node-unpatched/classic.ts(67,25): error TS2345: Argument of type 'PrintVisitor' is not assignable to parameter of type 'ExprVisitor<string>'.
+  Property 'visitSub' is missing in type 'PrintVisitor' but required in type 'ExprVisitor<string>'.
+experiment/add-node-unpatched/classic.ts(68,25): error TS2345: Argument of type 'CountNodesVisitor' is not assignable to parameter of type 'ExprVisitor<number>'.
+  Property 'visitSub' is missing in type 'CountNodesVisitor' but required in type 'ExprVisitor<number>'.

@@ -1,0 +1,17 @@
+{
+  "name": "visitor-pattern-companion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Runnable companion for the StackPractices Visitor Pattern resource.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:examples": "tsc visitor-pattern.ts visitor-like.ts --outDir node_modules/.cache/visitor-examples --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck",
+    "run:ts": "npm run build:examples && node node_modules/.cache/visitor-examples/visitor-pattern.js && node node_modules/.cache/visitor-examples/visitor-like.js",
+    "experiment": "python run_experiment.py",
+    "test": "npm run typecheck && npm run run:ts && python visitor_pattern.py && python run_experiment.py"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}
