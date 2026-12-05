@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-05T05:38:40.389+00:00",
+  "fresh_heartbeat": {
+    "status_code": 200,
+    "body": {
+      "heartbeat_age_seconds": 1.631,
+      "scheduler_pid": 3800,
+      "status": "healthy"
+    }
+  },
+  "stale_heartbeat": {
+    "status_code": 503,
+    "body": {
+      "heartbeat_age_seconds": 60.005,
+      "scheduler_pid": 3800,
+      "status": "unhealthy"
+    }
+  },
+  "note": "fresh_heartbeat was produced by production_scheduler.py; stale_heartbeat exercises the same endpoint with a 60-second-old heartbeat file."
+}

@@ -1,0 +1,7 @@
+Execution of job "SlowJob.run (trigger: interval[0:00:01], next run at: 2026-12-05 05:37:09 UTC)" skipped: maximum number of running instances reached (1)
+Execution of job "SlowJob.run (trigger: interval[0:00:01], next run at: 2026-12-05 05:37:10 UTC)" skipped: maximum number of running instances reached (1)
+Execution of job "SlowJob.run (trigger: interval[0:00:01], next run at: 2026-12-05 05:37:12 UTC)" skipped: maximum number of running instances reached (1)
+Execution of job "SlowJob.run (trigger: interval[0:00:01], next run at: 2026-12-05 05:37:13 UTC)" skipped: maximum number of running instances reached (1)
+Execution of job "SlowJob.run (trigger: interval[0:00:01], next run at: 2026-12-05 05:37:15 UTC)" skipped: maximum number of running instances reached (1)
+max_instances=1: accepted=3 rejected=5 executed=3 max_concurrent=1
+max_instances=3: accepted=8 rejected=0 executed=8 max_concurrent=3

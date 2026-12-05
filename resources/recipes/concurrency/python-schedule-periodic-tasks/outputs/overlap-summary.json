@@ -1,0 +1,38 @@
+{
+  "experiment": "overlap_inside_one_scheduler",
+  "apscheduler_version": "3.11.3",
+  "python_version": "3.12.10",
+  "notes": "A submission accepted by the scheduler is not the same thing as an execution; use EXECUTED/MISSED events for the final outcome.",
+  "cases": [
+    {
+      "role": "max_instances_1",
+      "max_instances": 1,
+      "max_concurrent_observed": 1,
+      "thread_ids_observed": 1,
+      "interval_seconds": 1,
+      "job_duration_seconds": 2.5,
+      "window_seconds": 8.4,
+      "accepted_submissions": 3,
+      "rejected_by_max_instances": 5,
+      "executed_runs": 3,
+      "missed_runs": 0,
+      "errors": 0,
+      "scheduled_times_rejected": 5
+    },
+    {
+      "role": "max_instances_3",
+      "max_instances": 3,
+      "max_concurrent_observed": 3,
+      "thread_ids_observed": 3,
+      "interval_seconds": 1,
+      "job_duration_seconds": 2.5,
+      "window_seconds": 8.4,
+      "accepted_submissions": 8,
+      "rejected_by_max_instances": 0,
+      "executed_runs": 8,
+      "missed_runs": 0,
+      "errors": 0,
+      "scheduled_times_rejected": 0
+    }
+  ]
+}

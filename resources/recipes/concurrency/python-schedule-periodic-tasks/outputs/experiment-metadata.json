@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-05T05:14:50.342+00:00",
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "apscheduler_version": "3.11.3",
+  "sqlalchemy_version": "2.0.45",
+  "flask_version": "3.1.2",
+  "experiments": [
+    "overlap_experiment.py",
+    "misfire_experiment.py",
+    "duplicate_processes_experiment.py",
+    "restart_safety_experiment.py"
+  ]
+}

@@ -1,0 +1,16 @@
+{"marker": "seed_start", "observed_at": "2026-12-05T05:13:45.334+00:00", "pid": 48008, "record_type": "process_marker", "role": "seed", "scenario": "coalesce_true_grace10"}
+{"label": "tick", "observed_at": "2026-12-05T05:13:47.346+00:00", "pid": 48008, "record_type": "job_execution", "role": "stored-job", "thread_id": 20392}
+{"event": "executed", "event_code": 4096, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:47.347+00:00", "pid": 48008, "record_type": "scheduler_event", "role": "seed", "scheduled_run_time": "2026-12-05T05:13:47.344+00:00"}
+{"event": "submitted", "event_code": 32768, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:47.354+00:00", "pid": 48008, "record_type": "scheduler_event", "role": "seed", "scheduled_run_times": ["2026-12-05T05:13:47.344+00:00"]}
+{"marker": "seed_crash", "observed_at": "2026-12-05T05:13:47.572+00:00", "pid": 48008, "record_type": "process_marker", "role": "seed", "scenario": "coalesce_true_grace10"}
+{"marker": "resume_start", "observed_at": "2026-12-05T05:13:55.147+00:00", "pid": 14772, "record_type": "process_marker", "role": "resume", "scenario": "coalesce_true_grace10"}
+{"label": "tick", "observed_at": "2026-12-05T05:13:55.159+00:00", "pid": 14772, "record_type": "job_execution", "role": "stored-job", "thread_id": 37232}
+{"event": "executed", "event_code": 4096, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:55.160+00:00", "pid": 14772, "record_type": "scheduler_event", "role": "resume", "scheduled_run_time": "2026-12-05T05:13:53.344+00:00"}
+{"event": "submitted", "event_code": 32768, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:55.167+00:00", "pid": 14772, "record_type": "scheduler_event", "role": "resume", "scheduled_run_times": ["2026-12-05T05:13:53.344+00:00"]}
+{"label": "tick", "observed_at": "2026-12-05T05:13:55.360+00:00", "pid": 14772, "record_type": "job_execution", "role": "stored-job", "thread_id": 37232}
+{"event": "executed", "event_code": 4096, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:55.361+00:00", "pid": 14772, "record_type": "scheduler_event", "role": "resume", "scheduled_run_time": "2026-12-05T05:13:55.344+00:00"}
+{"event": "submitted", "event_code": 32768, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:55.368+00:00", "pid": 14772, "record_type": "scheduler_event", "role": "resume", "scheduled_run_times": ["2026-12-05T05:13:55.344+00:00"]}
+{"label": "tick", "observed_at": "2026-12-05T05:13:57.351+00:00", "pid": 14772, "record_type": "job_execution", "role": "stored-job", "thread_id": 37232}
+{"event": "executed", "event_code": 4096, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:57.352+00:00", "pid": 14772, "record_type": "scheduler_event", "role": "resume", "scheduled_run_time": "2026-12-05T05:13:57.344+00:00"}
+{"event": "submitted", "event_code": 32768, "job_id": "tick", "jobstore": "default", "observed_at": "2026-12-05T05:13:57.358+00:00", "pid": 14772, "record_type": "scheduler_event", "role": "resume", "scheduled_run_times": ["2026-12-05T05:13:57.344+00:00"]}
+{"marker": "resume_stop", "observed_at": "2026-12-05T05:13:59.159+00:00", "pid": 14772, "record_type": "process_marker", "role": "resume", "scenario": "coalesce_true_grace10"}

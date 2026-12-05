@@ -1,0 +1,68 @@
+{
+  "experiment": "missed_runs_and_catchup",
+  "apscheduler_version": "3.11.3",
+  "python_version": "3.12.10",
+  "seed_run_seconds": 2.2,
+  "interval_seconds": 2,
+  "resume_lag_after_first_missed_seconds": 5.5,
+  "resume_window_seconds": 4.0,
+  "notes": "EVENT_JOB_SUBMITTED can contain several candidate run times; EVENT_JOB_EXECUTED and EVENT_JOB_MISSED tell you what actually happened to each one.",
+  "cases": [
+    {
+      "scenario": "coalesce_true_grace10",
+      "coalesce": true,
+      "misfire_grace_time": 10,
+      "offline_seconds_observed": 7.575,
+      "seed_job_runs_before_crash": 1,
+      "resume_job_runs": 3,
+      "catchup_executions": 1,
+      "regular_executions_after_resume": 2,
+      "missed_events": 0,
+      "submitted_batches": 3,
+      "scheduled_times_in_submitted_batches": 3,
+      "largest_submitted_batch": 1
+    },
+    {
+      "scenario": "coalesce_true_grace1",
+      "coalesce": true,
+      "misfire_grace_time": 1,
+      "offline_seconds_observed": 7.531,
+      "seed_job_runs_before_crash": 1,
+      "resume_job_runs": 2,
+      "catchup_executions": 0,
+      "regular_executions_after_resume": 2,
+      "missed_events": 1,
+      "submitted_batches": 3,
+      "scheduled_times_in_submitted_batches": 3,
+      "largest_submitted_batch": 1
+    },
+    {
+      "scenario": "coalesce_false_grace10",
+      "coalesce": false,
+      "misfire_grace_time": 10,
+      "offline_seconds_observed": 7.522,
+      "seed_job_runs_before_crash": 1,
+      "resume_job_runs": 5,
+      "catchup_executions": 3,
+      "regular_executions_after_resume": 2,
+      "missed_events": 0,
+      "submitted_batches": 3,
+      "scheduled_times_in_submitted_batches": 5,
+      "largest_submitted_batch": 3
+    },
+    {
+      "scenario": "coalesce_false_grace1",
+      "coalesce": false,
+      "misfire_grace_time": 1,
+      "offline_seconds_observed": 7.522,
+      "seed_job_runs_before_crash": 1,
+      "resume_job_runs": 2,
+      "catchup_executions": 0,
+      "regular_executions_after_resume": 2,
+      "missed_events": 3,
+      "submitted_batches": 3,
+      "scheduled_times_in_submitted_batches": 5,
+      "largest_submitted_batch": 3
+    }
+  ]
+}

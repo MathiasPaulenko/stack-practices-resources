@@ -1,0 +1,64 @@
+{
+  "experiment": "duplicate_schedulers_in_two_processes",
+  "apscheduler_version": "3.11.3",
+  "python_version": "3.12.10",
+  "worker_count": 2,
+  "window_after_start_seconds": 5.8,
+  "execution_count_by_pid": {
+    "16224": 6,
+    "45988": 6
+  },
+  "scheduled_slots_observed": 6,
+  "slots_executed_by_multiple_pids": 6,
+  "duplicated_slots": [
+    {
+      "scheduled_run_time": "2026-12-05T05:14:44.000+00:00",
+      "pid_count": 2,
+      "pids": [
+        16224,
+        45988
+      ]
+    },
+    {
+      "scheduled_run_time": "2026-12-05T05:14:45.000+00:00",
+      "pid_count": 2,
+      "pids": [
+        16224,
+        45988
+      ]
+    },
+    {
+      "scheduled_run_time": "2026-12-05T05:14:46.000+00:00",
+      "pid_count": 2,
+      "pids": [
+        16224,
+        45988
+      ]
+    },
+    {
+      "scheduled_run_time": "2026-12-05T05:14:47.000+00:00",
+      "pid_count": 2,
+      "pids": [
+        16224,
+        45988
+      ]
+    },
+    {
+      "scheduled_run_time": "2026-12-05T05:14:48.000+00:00",
+      "pid_count": 2,
+      "pids": [
+        16224,
+        45988
+      ]
+    },
+    {
+      "scheduled_run_time": "2026-12-05T05:14:49.000+00:00",
+      "pid_count": 2,
+      "pids": [
+        16224,
+        45988
+      ]
+    }
+  ],
+  "aligned_start_at": "2026-12-05T05:14:44.000+00:00"
+}
