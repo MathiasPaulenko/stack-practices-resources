@@ -1,0 +1,10 @@
+tool,spec,generator,status,exit_code,log
+openapi-generator,openapi-3.0,typescript-axios,pass,0,results/logs/typescript-axios-openapi-3.0.log
+openapi-generator,openapi-3.0,python,pass,0,results/logs/python-openapi-3.0.log
+openapi-generator,openapi-3.0,java,pass,0,results/logs/java-openapi-3.0.log
+openapi-generator,openapi-3.1,typescript-axios,pass,0,results/logs/typescript-axios-openapi-3.1.log
+openapi-generator,openapi-3.1,python,pass,0,results/logs/python-openapi-3.1.log
+openapi-generator,openapi-3.1,java,pass,0,results/logs/java-openapi-3.1.log
+openapi-generator,openapi-3.2,typescript-axios,fail,1,results/logs/typescript-axios-openapi-3.2.log
+openapi-generator,openapi-3.2,python,fail,1,results/logs/python-openapi-3.2.log
+openapi-generator,openapi-3.2,java,fail,1,results/logs/java-openapi-3.2.log

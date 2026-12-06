@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-06",
+  "fixture": "Book Catalog API with auth, RFC 7807 errors, pagination, binary files, polymorphism, deprecation and nullable fields; 3.2 adds nested tags, QUERY and SSE itemSchema.",
+  "columns": [
+    "3.0",
+    "3.1",
+    "3.2"
+  ],
+  "rows": [
+    {
+      "tool": "Redocly CLI 2.87.0 lint",
+      "layer": "lint",
+      "results": {
+        "3.0": "pass",
+        "3.1": "pass",
+        "3.2": "pass"
+      },
+      "note": "exit 0 with pinned ruleset"
+    },
+    {
+      "tool": "Spectral 6.17.1 lint",
+      "layer": "lint",
+      "results": {
+        "3.0": "pass",
+        "3.1": "pass",
+        "3.2": "pass"
+      },
+      "note": "exit 0 with pinned ruleset"
+    },
+    {
+      "tool": "Swagger UI 5.36.0 render",
+      "layer": "render",
+      "results": {
+        "3.0": "pass",
+        "3.1": "pass",
+        "3.2": "pass"
+      },
+      "note": "headless Chrome smoke test; Redoc 3.2 needed one expanding click"
+    },
+    {
+      "tool": "Redoc 3.3.0 render",
+      "layer": "render",
+      "results": {
+        "3.0": "pass",
+        "3.1": "pass",
+        "3.2": "pass"
+      },
+      "note": "headless Chrome smoke test; Redoc 3.2 needed one expanding click"
+    },
+    {
+      "tool": "Scalar 1.87.0 render",
+      "layer": "render",
+      "results": {
+        "3.0": "pass",
+        "3.1": "pass",
+        "3.2": "pass"
+      },
+      "note": "headless Chrome smoke test; Redoc 3.2 needed one expanding click"
+    },
+    {
+      "tool": "openapi-generator 7.28.0 TypeScript",
+      "layer": "codegen",
+      "results": {
+        "3.0": "pass",
+        "3.1": "partial",
+        "3.2": "fail"
+      },
+      "note": "3.1 exits 0 but logs beta support warning"
+    },
+    {
+      "tool": "openapi-generator 7.28.0 Python",
+      "layer": "codegen",
+      "results": {
+        "3.0": "pass",
+        "3.1": "partial",
+        "3.2": "fail"
+      },
+      "note": "3.1 exits 0 but logs beta support warning"
+    },
+    {
+      "tool": "openapi-generator 7.28.0 Java",
+      "layer": "codegen",
+      "results": {
+        "3.0": "pass",
+        "3.1": "partial",
+        "3.2": "fail"
+      },
+      "note": "3.1 exits 0 but logs beta support warning"
+    }
+  ]
+}

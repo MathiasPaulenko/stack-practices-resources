@@ -1,0 +1,67 @@
+{
+  "files": [
+    {
+      "generator": "typescript-axios",
+      "file": "api.ts",
+      "diff": "results/diffs/typescript-book-api-v1-v2.patch",
+      "addedLines": 159,
+      "removedLines": 90
+    },
+    {
+      "generator": "python",
+      "file": "openapi_client/models/book.py",
+      "diff": "results/diffs/python-book-v1-v2.patch",
+      "addedLines": 12,
+      "removedLines": 17
+    },
+    {
+      "generator": "python",
+      "file": "openapi_client/models/ebook_format.py",
+      "diff": "results/diffs/python-ebook-format-v1-v2.patch",
+      "addedLines": 3,
+      "removedLines": 3
+    },
+    {
+      "generator": "python",
+      "file": "openapi_client/api/books_api.py",
+      "diff": "results/diffs/python-books-api-v1-v2.patch",
+      "addedLines": 288,
+      "removedLines": 24
+    },
+    {
+      "generator": "java",
+      "file": "src/main/java/org/openapitools/client/model/Book.java",
+      "diff": "results/diffs/java-book-v1-v2.patch",
+      "addedLines": 58,
+      "removedLines": 68
+    },
+    {
+      "generator": "java",
+      "file": "src/main/java/org/openapitools/client/model/EbookFormat.java",
+      "diff": "results/diffs/java-ebook-format-v1-v2.patch",
+      "addedLines": 5,
+      "removedLines": 3
+    },
+    {
+      "generator": "java",
+      "file": "src/main/java/org/openapitools/client/api/BooksApi.java",
+      "diff": "results/diffs/java-books-api-v1-v2.patch",
+      "addedLines": 183,
+      "removedLines": 51
+    }
+  ],
+  "totals": {
+    "typescript-axios": {
+      "addedLines": 159,
+      "removedLines": 90
+    },
+    "python": {
+      "addedLines": 303,
+      "removedLines": 44
+    },
+    "java": {
+      "addedLines": 246,
+      "removedLines": 122
+    }
+  }
+}

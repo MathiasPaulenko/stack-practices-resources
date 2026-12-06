@@ -1,0 +1,23 @@
+{
+  "name": "openapi-docs-toolchain-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reproducible OpenAPI documentation toolchain fixture for StackPractices.",
+  "scripts": {
+    "fixtures": "python scripts/generate_fixtures.py",
+    "serve": "node javascript_express.js",
+    "lint:redocly": "npx -y @redocly/cli@2.87.0 lint fixtures/openapi-3.0.yaml fixtures/openapi-3.1.yaml fixtures/openapi-3.2.yaml --config redocly_ruleset.yaml",
+    "lint:spectral": "npx -y @stoplight/spectral-cli@6.17.1 lint --ruleset spectral.yaml fixtures/openapi-3.0.yaml fixtures/openapi-3.1.yaml fixtures/openapi-3.2.yaml",
+    "smoke:renderers": "node scripts/smoke_renderers.cjs",
+    "lint:matrix": "python scripts/run_linter_matrix.py",
+    "export:fastapi": "python scripts/export_fastapi_openapi.py --output results/fastapi-openapi.json",
+    "matrix:assets": "python scripts/build_matrix_assets.py",
+    "sdk:diffs": "python scripts/summarize_sdk_diffs.py"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "puppeteer": "26.0.0"
+  }
+}

@@ -1,25 +1,24 @@
-// SpringDoc OpenAPI example — code-first spec generation for Spring Boot.
-//
-// Requires: spring-boot-starter-web + springdoc-openapi-starter-webmvc-ui
-// Run: mvn spring-boot:run
-// Then open http://localhost:8080/swagger-ui/index.html
+package com.stackpractices.openapidocs;
 
-import org.springframework.web.bind.annotation.*;
+import java.util.List;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-
+@SpringBootApplication
 @RestController
-@RequestMapping("/books")
-public class BookController {
-
-    @Operation(summary = "Get book by ID", description = "Returns a single book")
-    @ApiResponse(responseCode = "200", description = "Found the book")
-    @GetMapping("/{id}")
-    public Book getBook(@PathVariable Long id) {
-        return new Book(id, "Clean Code");
+public class BookApiApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(BookApiApplication.class, args);
     }
 
-    record Book(Long id, String title) {}
+    @GetMapping("/books")
+    public Page listBooks(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "20") int limit) {
+        return new Page(List.of(), page, limit, 0);
+    }
+
+    public record Book(String id, String title, String isbn, double price) {}
+    public record Page(List<Book> data, int page, int limit, int total) {}
 }
-// springdoc-openapi auto-generates /v3/api-docs and /swagger-ui/index.html

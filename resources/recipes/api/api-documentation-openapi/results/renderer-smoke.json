@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-06T10:35:03.118Z",
+  "rows": [
+    {
+      "tool": "swagger-ui",
+      "spec": "openapi-3.0.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": false,
+      "streamVisible": false,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "tool": "swagger-ui",
+      "spec": "openapi-3.1.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": false,
+      "streamVisible": false,
+      "errors": []
+    },
+    {
+      "tool": "swagger-ui",
+      "spec": "openapi-3.2.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": true,
+      "streamVisible": true,
+      "errors": []
+    },
+    {
+      "tool": "redoc",
+      "spec": "openapi-3.0.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": false,
+      "streamVisible": false,
+      "errors": []
+    },
+    {
+      "tool": "redoc",
+      "spec": "openapi-3.1.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": false,
+      "streamVisible": false,
+      "errors": []
+    },
+    {
+      "tool": "redoc",
+      "spec": "openapi-3.2.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": true,
+      "streamVisible": true,
+      "errors": []
+    },
+    {
+      "tool": "scalar",
+      "spec": "openapi-3.0.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": false,
+      "streamVisible": false,
+      "errors": []
+    },
+    {
+      "tool": "scalar",
+      "spec": "openapi-3.1.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": false,
+      "streamVisible": false,
+      "errors": []
+    },
+    {
+      "tool": "scalar",
+      "spec": "openapi-3.2.yaml",
+      "status": "pass",
+      "baseVisible": true,
+      "queryVisible": true,
+      "streamVisible": true,
+      "errors": []
+    }
+  ]
+}

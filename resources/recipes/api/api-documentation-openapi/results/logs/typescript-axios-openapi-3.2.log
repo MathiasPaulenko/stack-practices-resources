@@ -1,0 +1,74 @@
+[main] ERROR i.s.parser.SwaggerCompatConverter - failed to read resource listing
+com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'openapi': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]
+	at com.fasterxml.jackson.core.JsonParser._constructReadException(JsonParser.java:2675)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser._reportInvalidToken(ReaderBasedJsonParser.java:3088)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser._handleOddValue(ReaderBasedJsonParser.java:2088)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser.nextToken(ReaderBasedJsonParser.java:780)
+	at com.fasterxml.jackson.databind.ObjectMapper._readTreeAndClose(ObjectMapper.java:5081)
+	at com.fasterxml.jackson.databind.ObjectMapper.readTree(ObjectMapper.java:3349)
+	at io.swagger.parser.SwaggerCompatConverter.readResourceListing(SwaggerCompatConverter.java:209)
+	at io.swagger.parser.SwaggerCompatConverter.read(SwaggerCompatConverter.java:122)
+	at io.swagger.parser.SwaggerCompatConverter.readWithInfo(SwaggerCompatConverter.java:93)
+	at io.swagger.parser.SwaggerParser.readWithInfo(SwaggerParser.java:45)
+	at io.swagger.v3.parser.converter.SwaggerConverter.readLocation(SwaggerConverter.java:81)
+	at io.swagger.parser.OpenAPIParser.readLocation(OpenAPIParser.java:16)
+	at org.openapitools.codegen.config.CodegenConfigurator.toContext(CodegenConfigurator.java:724)
+	at org.openapitools.codegen.config.CodegenConfigurator.toClientOptInput(CodegenConfigurator.java:815)
+	at org.openapitools.codegen.cmd.Generate.execute(Generate.java:618)
+	at org.openapitools.codegen.cmd.OpenApiGeneratorCommand.run(OpenApiGeneratorCommand.java:32)
+	at org.openapitools.codegen.OpenAPIGenerator.main(OpenAPIGenerator.java:66)
+[main] ERROR i.s.parser.SwaggerCompatConverter - failed to read resource listing
+com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'openapi': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]
+	at com.fasterxml.jackson.core.JsonParser._constructReadException(JsonParser.java:2675)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser._reportInvalidToken(ReaderBasedJsonParser.java:3088)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser._handleOddValue(ReaderBasedJsonParser.java:2088)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser.nextToken(ReaderBasedJsonParser.java:780)
+	at com.fasterxml.jackson.databind.ObjectMapper._readTreeAndClose(ObjectMapper.java:5081)
+	at com.fasterxml.jackson.databind.ObjectMapper.readTree(ObjectMapper.java:3349)
+	at io.swagger.parser.SwaggerCompatConverter.readResourceListing(SwaggerCompatConverter.java:209)
+	at io.swagger.parser.SwaggerCompatConverter.read(SwaggerCompatConverter.java:122)
+	at io.swagger.parser.SwaggerCompatConverter.readWithInfo(SwaggerCompatConverter.java:93)
+	at io.swagger.parser.SwaggerParser.readWithInfo(SwaggerParser.java:45)
+	at io.swagger.v3.parser.converter.SwaggerConverter.readLocation(SwaggerConverter.java:81)
+	at io.swagger.parser.OpenAPIParser.readLocation(OpenAPIParser.java:16)
+	at org.openapitools.codegen.config.CodegenConfigurator.toContext(CodegenConfigurator.java:724)
+	at org.openapitools.codegen.config.CodegenConfigurator.toClientOptInput(CodegenConfigurator.java:815)
+	at org.openapitools.codegen.cmd.Generate.execute(Generate.java:618)
+	at org.openapitools.codegen.cmd.OpenApiGeneratorCommand.run(OpenApiGeneratorCommand.java:32)
+	at org.openapitools.codegen.OpenAPIGenerator.main(OpenAPIGenerator.java:66)
+Exception in thread "main" org.openapitools.codegen.SpecValidationException: There were issues with the specification. The option can be disabled via validateSpec (Maven/Gradle) or --skip-validate-spec (CLI).
+ | Error count: 25, Warning count: 0
+Errors: 
+	-attribute swagger is missing
+	-attribute paths.'/books'(get).[limit].schema is unexpected
+	-attribute paths.'/search'.query is unexpected
+	-attribute components is unexpected
+	-attribute paths.'/books/{id}/cover'(put).requestBody is unexpected
+	-attribute paths.'/books/{id}/cover'.[id].type is missing
+	-attribute paths.'/books/{id}/cover'.[id].schema is unexpected
+	-attribute openapi is unexpected
+	-attribute tags.tags.externalDocs.kind is unexpected
+	-attribute paths.'/books'(get).[limit].type is missing
+	-attribute servers is unexpected
+	-attribute paths.'/books'(get).[page].schema is unexpected
+	-attribute info.license.identifier is unexpected
+	-attribute paths.'/books'(get).[page].type is missing
+	-attribute tags.tags.externalDocs.summary is unexpected
+	-attribute tags.tags.externalDocs.parent is unexpected
+	-attribute paths.'/books'(post).requestBody is unexpected
+	-attribute paths.'/books'(post).responses.201.content is unexpected
+	-attribute paths.'/books'(get).responses.200.content is unexpected
+	-attribute paths.'/inventory-events'(get).responses.200.content is unexpected
+	-attribute paths.'/books/{id}/cover'(get).responses.200.content is unexpected
+	-attribute paths.'/books/{id}'(get).responses.200.content is unexpected
+	-attribute $self is unexpected
+	-attribute paths.'/books/{id}'(get).[id].schema is unexpected
+	-attribute paths.'/books/{id}'(get).[id].type is missing
+
+	at org.openapitools.codegen.config.CodegenConfigurator.toContext(CodegenConfigurator.java:755)
+	at org.openapitools.codegen.config.CodegenConfigurator.toClientOptInput(CodegenConfigurator.java:815)
+	at org.openapitools.codegen.cmd.Generate.execute(Generate.java:618)
+	at org.openapitools.codegen.cmd.OpenApiGeneratorCommand.run(OpenApiGeneratorCommand.java:32)
+	at org.openapitools.codegen.OpenAPIGenerator.main(OpenAPIGenerator.java:66)

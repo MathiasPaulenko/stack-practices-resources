@@ -1,14 +1,14 @@
-// Express + swagger-ui-express example — design-first OpenAPI serving.
-//
-// Run: node javascript_express.js
-// Then open http://localhost:3000/api-docs
-
 const express = require('express');
-const swaggerUi = require('swagger-ui-express');
-const YAML = require('yamljs');
+const path = require('path');
 
 const app = express();
-const swaggerDocument = YAML.load('./openapi.yaml');
+const root = __dirname;
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-app.listen(3000);
+app.use(express.static(root));
+
+app.listen(4173, () => {
+  console.log('Fixture server: http://localhost:4173');
+  console.log('Swagger UI: http://localhost:4173/renderers/swagger-ui.html?spec=/fixtures/openapi-3.1.yaml');
+  console.log('Redoc:      http://localhost:4173/renderers/redoc.html?spec=/fixtures/openapi-3.1.yaml');
+  console.log('Scalar:     http://localhost:4173/renderers/scalar.html?spec=/fixtures/openapi-3.1.yaml');
+});

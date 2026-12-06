@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-06",
+  "rows": [
+    {
+      "producer": "FastAPI 0.165.2",
+      "file": "fastapi-openapi.json",
+      "status": "pass",
+      "openapi": "3.1.0",
+      "paths": [
+        "/books"
+      ],
+      "errors": []
+    },
+    {
+      "producer": "SpringDoc 3.2.1",
+      "file": "springdoc-openapi.json",
+      "status": "pass",
+      "openapi": "3.1.0",
+      "paths": [
+        "/books"
+      ],
+      "errors": []
+    }
+  ]
+}

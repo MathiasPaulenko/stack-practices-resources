@@ -1,0 +1,87 @@
+[main] WARN  o.o.codegen.DefaultCodegen - OpenAPI 3.1 support is still in beta. To report an issue related to 3.1 spec, please kindly open an issue in the Github repo: https://github.com/openAPITools/openapi-generator.
+[main] INFO  o.o.codegen.DefaultGenerator - Generating with dryRun=false
+[main] INFO  o.o.c.ignore.CodegenIgnoreProcessor - Output directory (/workspace/results/versioning/java-book-api-v2) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[main] INFO  o.o.codegen.DefaultGenerator - OpenAPI Generator: java (client)
+[main] INFO  o.o.codegen.DefaultGenerator - Generator 'java' is considered stable.
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Environment variable JAVA_POST_PROCESS_FILE not defined so the Java code may not be properly formatted. To define it, try 'export JAVA_POST_PROCESS_FILE="/usr/local/bin/clang-format -i"' (Linux/Mac)
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - NOTE: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[main] INFO  o.o.codegen.InlineModelResolver - Inline schema created as uploadCover_request. To have complete control of the model name, set the `title` field or use the modelNameMapping option (e.g. --model-name-mappings uploadCover_request=NewModel,ModelA=NewModelA in CLI) or inlineSchemaNameMapping option (--inline-schema-name-mappings uploadCover_request=NewModel,ModelA=NewModelA in CLI).
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Processing operation listBooks
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Processing operation createBook
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Processing operation retrieveBook
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Processing operation downloadCover
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Processing operation uploadCover
+[main] INFO  o.o.c.languages.AbstractJavaCodegen - Processing operation getPublication
+[main] INFO  o.o.codegen.DefaultGenerator - Model uploadCover_request not generated since it's marked as unused (due to form parameters) and `skipFormModel` (global property) set to true (default)
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/Book.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/BookTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/Book.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/BookInput.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/BookInputTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/BookInput.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/BookPage.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/BookPageTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/BookPage.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/EbookFormat.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/EbookFormatTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/EbookFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/InventoryEvent.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/InventoryEventTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/InventoryEvent.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/PrintFormat.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/PrintFormatTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/PrintFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/Problem.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/ProblemTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/Problem.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/PublicationFormat.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/model/PublicationFormatTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/PublicationFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/api/BooksApi.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/api/BooksApiTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/BooksApi.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/api/FilesApi.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/test/java/org/openapitools/client/api/FilesApiTest.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/docs/FilesApi.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/pom.xml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/README.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/build.gradle
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/build.sbt
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/settings.gradle
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/gradle.properties
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/AndroidManifest.xml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/.travis.yml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ApiClient.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ServerConfiguration.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ServerVariable.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/.github/workflows/maven.yml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/api/openapi.yaml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/StringUtil.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/auth/HttpBasicAuth.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/auth/HttpBearerAuth.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/auth/ApiKeyAuth.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/gradlew
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/gradlew.bat
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/gradle/wrapper/gradle-wrapper.properties
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/gradle/wrapper/gradle-wrapper.jar
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/git_push.sh
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/.gitignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ApiException.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/Configuration.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/Pair.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/auth/Authentication.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ApiCallback.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ApiResponse.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/JSON.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ProgressRequestBody.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/ProgressResponseBody.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/GzipRequestInterceptor.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/src/main/java/org/openapitools/client/model/AbstractOpenApiSchema.java
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/.openapi-generator-ignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/.openapi-generator/VERSION
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/versioning/java-book-api-v2/.openapi-generator/FILES
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donating to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################

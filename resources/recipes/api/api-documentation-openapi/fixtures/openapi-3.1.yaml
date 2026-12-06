@@ -1,0 +1,308 @@
+openapi: 3.1.1
+info:
+  title: Book Catalog API
+  version: 1.4.0
+  description: Small API with auth, RFC 7807 errors, pagination, files, polymorphism, deprecation and nullable fields.
+  contact:
+    name: StackPractices fixture
+    url: https://stackpractices.com
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+- url: https://api.example.com/v1
+tags:
+- name: books
+- name: files
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      summary: List books
+      description: Returns one page of catalog books.
+      tags:
+      - books
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      responses:
+        '200':
+          description: A page of books
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      operationId: createBook
+      summary: Create a book
+      description: Creates a catalog book.
+      tags:
+      - books
+      security:
+      - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookInput'
+      responses:
+        '201':
+          description: Book created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /books/{id}:
+    get:
+      operationId: getBook
+      summary: Get a deprecated book lookup
+      tags:
+      - books
+      deprecated: true
+      description: Use `/v2/publications/{id}` after the sunset date. The API sends Deprecation and Sunset headers.
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Book found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /books/{id}/cover:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    put:
+      operationId: uploadCover
+      summary: Upload a cover
+      description: Stores a binary cover image for a book.
+      tags:
+      - files
+      security:
+      - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - cover
+              properties:
+                cover:
+                  type: string
+                  contentEncoding: binary
+                  maxLength: 10485760
+      responses:
+        '204':
+          description: Cover stored
+    get:
+      operationId: downloadCover
+      summary: Download a cover
+      description: Returns the binary cover image for a book.
+      tags:
+      - files
+      responses:
+        '200':
+          description: Cover image
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                contentEncoding: binary
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  responses:
+    Unauthorized:
+      description: Authentication failed
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Resource not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: Conflicting resource
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+    Book:
+      type: object
+      required:
+      - id
+      - title
+      - isbn
+      - price
+      - format
+      properties:
+        id:
+          type: string
+          example: bk_123
+        title:
+          type: string
+          example: The Pragmatic Programmer
+        subtitle:
+          type:
+          - string
+          - 'null'
+        isbn:
+          type: string
+          pattern: ^97[89][0-9]{10}$
+        price:
+          type: number
+          minimum: 0
+          exclusiveMinimum: 0
+        format:
+          $ref: '#/components/schemas/PublicationFormat'
+    BookInput:
+      type: object
+      required:
+      - title
+      - isbn
+      - price
+      - format
+      properties:
+        title:
+          type: string
+        subtitle:
+          type:
+          - string
+          - 'null'
+        isbn:
+          type: string
+          pattern: ^97[89][0-9]{10}$
+        price:
+          type: number
+          minimum: 0
+          exclusiveMinimum: 0
+        format:
+          $ref: '#/components/schemas/PublicationFormat'
+    BookPage:
+      type: object
+      required:
+      - data
+      - page
+      - limit
+      - total
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Book'
+        page:
+          type: integer
+          minimum: 1
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+    PublicationFormat:
+      type: object
+      required:
+      - kind
+      discriminator:
+        propertyName: kind
+        mapping:
+          print: '#/components/schemas/PrintFormat'
+          ebook: '#/components/schemas/EbookFormat'
+      oneOf:
+      - $ref: '#/components/schemas/PrintFormat'
+      - $ref: '#/components/schemas/EbookFormat'
+    PrintFormat:
+      type: object
+      required:
+      - kind
+      - pages
+      properties:
+        kind:
+          type: string
+          enum:
+          - print
+        pages:
+          type: integer
+          minimum: 1
+    EbookFormat:
+      type: object
+      required:
+      - kind
+      - drm
+      properties:
+        kind:
+          type: string
+          enum:
+          - ebook
+        drm:
+          type: boolean
+    InventoryEvent:
+      type: object
+      required:
+      - bookId
+      - delta
+      properties:
+        bookId:
+          type: string
+        delta:
+          type: integer
+        reason:
+          type:
+          - string
+          - 'null'

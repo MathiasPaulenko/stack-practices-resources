@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-06T10:17:49.829876+00:00",
+  "rows": [
+    {
+      "tool": "redocly",
+      "version": "2.87.0",
+      "spec": "openapi-3.0.yaml",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "results\\logs\\redocly-openapi-3.0.log"
+    },
+    {
+      "tool": "redocly",
+      "version": "2.87.0",
+      "spec": "openapi-3.1.yaml",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "results\\logs\\redocly-openapi-3.1.log"
+    },
+    {
+      "tool": "redocly",
+      "version": "2.87.0",
+      "spec": "openapi-3.2.yaml",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "results\\logs\\redocly-openapi-3.2.log"
+    },
+    {
+      "tool": "spectral",
+      "version": "6.17.1",
+      "spec": "openapi-3.0.yaml",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "results\\logs\\spectral-openapi-3.0.log"
+    },
+    {
+      "tool": "spectral",
+      "version": "6.17.1",
+      "spec": "openapi-3.1.yaml",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "results\\logs\\spectral-openapi-3.1.log"
+    },
+    {
+      "tool": "spectral",
+      "version": "6.17.1",
+      "spec": "openapi-3.2.yaml",
+      "status": "pass",
+      "exitCode": 0,
+      "log": "results\\logs\\spectral-openapi-3.2.log"
+    }
+  ]
+}
