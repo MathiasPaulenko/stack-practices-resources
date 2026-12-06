@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import textwrap
 from pathlib import Path
 
 IMPLEMENTATION_LABELS = {
@@ -100,7 +101,7 @@ def render(data: dict, lang: str, mobile: bool) -> str:
         width, left, column_width, top, row_height = 1120, 305, 125, 154, 26
         case_font, header_font, body_font = 13, 11.5, 12
 
-    bottom = 108
+    bottom = 122 if mobile else 108
     height = top + len(cases) * row_height + bottom
     grid_width = len(implementations) * column_width
     generated_date = data["generated_at"][:10]
@@ -116,7 +117,7 @@ def render(data: dict, lang: str, mobile: bool) -> str:
     ]
 
     if mobile:
-        subtitle_lines = [text["subtitle"][:78], text["subtitle"][78:156]]
+        subtitle_lines = textwrap.wrap(text["subtitle"], width=64, break_long_words=False)
         for index, line in enumerate(filter(None, subtitle_lines)):
             parts.append(f'<text x="24" y="{57 + index * 15}" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#475569">{esc(line)}</text>')
     else:
@@ -131,7 +132,7 @@ def render(data: dict, lang: str, mobile: bool) -> str:
         label = IMPLEMENTATION_LABELS[implementation][0]
         if mobile:
             parts.append(
-                f'<text x="{x}" y="{top - 12}" transform="rotate(-48 {x} {top - 12})" text-anchor="end" '
+                f'<text x="{x}" y="{top - 12}" transform="rotate(48 {x} {top - 12})" text-anchor="end" '
                 f'font-family="Inter,Arial,sans-serif" font-size="{header_font}" font-weight="700" fill="#334155">{esc(label)}</text>'
             )
         else:
@@ -171,17 +172,23 @@ def render(data: dict, lang: str, mobile: bool) -> str:
         ("#fef3c7", "#d97706", text["mismatch"]),
         ("#fee2e2", "#dc2626", text["error"]),
     ]
-    x_cursor = 24
-    for fill, stroke, label in legend_items:
-        parts.append(f'<rect x="{x_cursor}" y="{legend_y - 12}" width="14" height="14" rx="3" fill="{fill}" stroke="{stroke}"/>')
-        parts.append(f'<text x="{x_cursor + 20}" y="{legend_y}" font-family="Inter,Arial,sans-serif" font-size="{10 if mobile else 12}" fill="#475569">{esc(label)}</text>')
-        x_cursor += (118 if mobile else 205)
-    parts.append(f'<text x="24" y="{legend_y + 24}" font-family="Inter,Arial,sans-serif" font-size="{9.5 if mobile else 11.5}" fill="#64748b">{esc(text["legend"])}</text>')
+    if mobile:
+        legend_positions = [(24, legend_y), (176, legend_y), (24, legend_y + 18)]
+        for (fill, stroke, label), (x_cursor, y_cursor) in zip(legend_items, legend_positions):
+            parts.append(f'<rect x="{x_cursor}" y="{y_cursor - 12}" width="14" height="14" rx="3" fill="{fill}" stroke="{stroke}"/>')
+            parts.append(f'<text x="{x_cursor + 20}" y="{y_cursor}" font-family="Inter,Arial,sans-serif" font-size="10" fill="#475569">{esc(label)}</text>')
+    else:
+        x_cursor = 24
+        for fill, stroke, label in legend_items:
+            parts.append(f'<rect x="{x_cursor}" y="{legend_y - 12}" width="14" height="14" rx="3" fill="{fill}" stroke="{stroke}"/>')
+            parts.append(f'<text x="{x_cursor + 20}" y="{legend_y}" font-family="Inter,Arial,sans-serif" font-size="12" fill="#475569">{esc(label)}</text>')
+            x_cursor += 205
+    parts.append(f'<text x="24" y="{legend_y + (42 if mobile else 24)}" font-family="Inter,Arial,sans-serif" font-size="{9.5 if mobile else 11.5}" fill="#64748b">{esc(text["legend"])}</text>')
 
     if mobile:
-        source_parts = [source[:76], source[76:152]]
+        source_parts = textwrap.wrap(source, width=68, break_long_words=False)
         for index, line in enumerate(filter(None, source_parts)):
-            parts.append(f'<text x="24" y="{legend_y + 47 + index * 13}" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="#64748b">{esc(line)}</text>')
+            parts.append(f'<text x="24" y="{legend_y + 68 + index * 13}" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="#64748b">{esc(line)}</text>')
     else:
         parts.append(f'<text x="24" y="{legend_y + 48}" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748b">{esc(source)}</text>')
 
