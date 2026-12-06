@@ -94,8 +94,8 @@ def render(data: dict, lang: str, mobile: bool) -> str:
     cases = data["cases"]
 
     if mobile:
-        width, left, column_width, top, row_height = 390, 135, 38, 176, 27
-        case_font, header_font, body_font = 9.5, 9, 10
+        width, left, column_width, top, row_height = 390, 145, 37, 180, 34
+        case_font, header_font, body_font = 9.5, 8.8, 10
     else:
         width, left, column_width, top, row_height = 1120, 305, 125, 154, 26
         case_font, header_font, body_font = 13, 11.5, 12
@@ -122,10 +122,9 @@ def render(data: dict, lang: str, mobile: bool) -> str:
     else:
         parts.append(f'<text x="24" y="60" font-family="Inter,Arial,sans-serif" font-size="13" fill="#475569">{esc(text["subtitle"])}</text>')
 
-    parts.extend([
-        f'<text x="24" y="{top - 18}" font-family="Inter,Arial,sans-serif" font-size="{header_font}" font-weight="700" fill="#334155">{esc(text["case"])}</text>',
-        f'<text x="{left - 70}" y="{top - 18}" font-family="Inter,Arial,sans-serif" font-size="{header_font}" font-weight="700" fill="#334155">{esc(text["expected"])}</text>',
-    ])
+    parts.append(f'<text x="24" y="{top - 18}" font-family="Inter,Arial,sans-serif" font-size="{header_font}" font-weight="700" fill="#334155">{esc(text["case"])}</text>')
+    if not mobile:
+        parts.append(f'<text x="{left - 70}" y="{top - 18}" font-family="Inter,Arial,sans-serif" font-size="{header_font}" font-weight="700" fill="#334155">{esc(text["expected"])}</text>')
 
     for column, implementation in enumerate(implementations):
         x = left + column * column_width + column_width / 2
@@ -149,9 +148,13 @@ def render(data: dict, lang: str, mobile: bool) -> str:
         if row % 2 == 0:
             parts.append(f'<rect x="12" y="{y}" width="{width - 24}" height="{row_height}" rx="4" fill="#f8fafc"/>')
         label = MOBILE_CASE_LABELS.get(case["id"], case["id"].replace("_", " ")) if mobile else case["id"].replace("_", " ")
-        parts.append(f'<text x="24" y="{center_y}" font-family="Inter,Arial,sans-serif" font-size="{case_font}" fill="#0f172a">{esc(label)}</text>')
         expected_letter = OUTCOME_LETTERS[case["expected"]]
-        parts.append(f'<text x="{left - 46}" y="{center_y}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="{body_font}" font-weight="700" fill="#64748b">{expected_letter}</text>')
+        if mobile:
+            parts.append(f'<text x="24" y="{y + 14}" font-family="Inter,Arial,sans-serif" font-size="{case_font}" fill="#0f172a">{esc(label)}</text>')
+            parts.append(f'<text x="24" y="{y + 28}" font-family="Inter,Arial,sans-serif" font-size="8" fill="#64748b">{esc(text["expected"])} {expected_letter}</text>')
+        else:
+            parts.append(f'<text x="24" y="{center_y}" font-family="Inter,Arial,sans-serif" font-size="{case_font}" fill="#0f172a">{esc(label)}</text>')
+            parts.append(f'<text x="{left - 46}" y="{center_y}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="{body_font}" font-weight="700" fill="#64748b">{expected_letter}</text>')
 
         for column, implementation in enumerate(implementations):
             result = case["results"][implementation]
