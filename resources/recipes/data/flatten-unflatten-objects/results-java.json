@@ -1,0 +1,329 @@
+{
+  "generated_at" : "2026-12-06T05:55:39.680422474Z",
+  "runtime" : {
+    "java" : "17.0.17",
+    "json-flattener" : "0.18.5"
+  },
+  "cases" : [ {
+    "id" : "plain_nested",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "arrays_of_objects",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "empty_containers",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "numeric_object_keys",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "delimiter_in_key",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "square_brackets_in_key",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "quotes_and_backslash_in_key",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "unicode_keys",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "empty_string_key",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "prototype_pollution_keys",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "root_array",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "explicit_null_array",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "scalar_leaves",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "deep_nesting_within_limit",
+    "operation" : "round_trip",
+    "expected" : "lossless",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "lossless",
+        "match" : true
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : true
+      }
+    }
+  }, {
+    "id" : "depth_limit_exceeded",
+    "operation" : "round_trip",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "DepthLimitError: path depth exceeds 32"
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : false
+      }
+    }
+  }, {
+    "id" : "circular_reference",
+    "operation" : "round_trip",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "CircularReferenceError: circular reference detected"
+      },
+      "json_flattener" : {
+        "outcome" : "unsupported",
+        "match" : false,
+        "detail" : "cyclic object graphs cannot be serialized as JSON input"
+      }
+    }
+  }, {
+    "id" : "root_scalar",
+    "operation" : "round_trip",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "PathContractError: root value must be an object or an array"
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : false
+      }
+    }
+  }, {
+    "id" : "root_empty_object",
+    "operation" : "round_trip",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "PathContractError: empty root containers cannot be represented without metadata"
+      },
+      "json_flattener" : {
+        "outcome" : "lossless",
+        "match" : false
+      }
+    }
+  }, {
+    "id" : "conflict_parent_scalar",
+    "operation" : "unflatten",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "PathConflictError: path conflict at object key a"
+      },
+      "json_flattener" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "ClassCastException: class tools.jackson.databind.node.IntNode cannot be cast to class tools.jackson.databind.node.ObjectNode (tools.jackson.databind.node.IntNod"
+      }
+    }
+  }, {
+    "id" : "conflict_container_type",
+    "operation" : "unflatten",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "PathConflictError: path conflict at object key a"
+      },
+      "json_flattener" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "ClassCastException: class tools.jackson.databind.node.ArrayNode cannot be cast to class tools.jackson.databind.node.ObjectNode (tools.jackson.databind.node.Arra"
+      }
+    }
+  }, {
+    "id" : "sparse_index_gap",
+    "operation" : "unflatten",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "PathConflictError: array paths cannot skip indexes"
+      },
+      "json_flattener" : {
+        "outcome" : "accepted",
+        "match" : false,
+        "detail" : "invalid input was accepted without an error"
+      }
+    }
+  }, {
+    "id" : "nonterminal_nested_value",
+    "operation" : "unflatten",
+    "expected" : "error",
+    "results" : {
+      "java_reference" : {
+        "outcome" : "error",
+        "match" : true,
+        "detail" : "PathContractError: flat values must be JSON scalars or empty containers"
+      },
+      "json_flattener" : {
+        "outcome" : "accepted",
+        "match" : false,
+        "detail" : "invalid input was accepted without an error"
+      }
+    }
+  } ]
+}

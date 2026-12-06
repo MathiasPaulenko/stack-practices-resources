@@ -1,0 +1,13 @@
+{
+  "name": "flatten-unflatten-conformance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Typed-bracket path conformance harness for flatten/unflatten implementations",
+  "scripts": {
+    "test": "node test-flatten.js",
+    "corpus": "node run-corpus.js"
+  },
+  "dependencies": {
+    "flat": "6.0.1"
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "generated_at": "2026-12-06T05:55:19.697Z",
+  "runtime": {
+    "node": "26.13.1",
+    "flat": "6.0.1"
+  },
+  "cases": [
+    {
+      "id": "plain_nested",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "arrays_of_objects",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "empty_containers",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "numeric_object_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "delimiter_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "square_brackets_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "quotes_and_backslash_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "unicode_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "empty_string_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "prototype_pollution_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "root_array",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "explicit_null_array",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "scalar_leaves",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "deep_nesting_within_limit",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "depth_limit_exceeded",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "DepthLimitError: path depth exceeds 32"
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "circular_reference",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "CircularReferenceError: circular reference detected"
+        },
+        "flat_js": {
+          "outcome": "error",
+          "match": true,
+          "detail": "RangeError: Maximum call stack size exceeded"
+        }
+      }
+    },
+    {
+      "id": "root_scalar",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: root value must be an object or an array"
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "root_empty_object",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: empty root containers cannot be represented without metadata"
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "conflict_parent_scalar",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key a"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    },
+    {
+      "id": "conflict_container_type",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key a"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    },
+    {
+      "id": "sparse_index_gap",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: array paths cannot skip indexes"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    },
+    {
+      "id": "nonterminal_nested_value",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: flat values must be JSON scalars or empty containers"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    }
+  ]
+}

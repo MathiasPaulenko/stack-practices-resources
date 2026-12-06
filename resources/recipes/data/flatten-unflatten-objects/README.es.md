@@ -1,40 +1,95 @@
-# Aplanar y Reconstruir Objetos Anidados — Ejemplos Companion
+# Harness de conformidad para paths tipados flatten/unflatten
 
-Ejemplos ejecutables para aplanar y reconstruir objetos anidados en Python, JavaScript y Java.
+Implementaciones de referencia ejecutables y un corpus de conformidad compartido para aplanar y reconstruir datos anidados compatibles con JSON en Python, JavaScript y Java.
 
-## Archivos
+El punto de este companion no es la recursión. Es el contrato del path: las claves de objeto y los índices de array conservan tipos distintos, los caracteres reservados se entrecomillan, los contenedores vacíos son valores terminales explícitos, los conflictos fallan de forma visible, y la entrada profunda o cíclica se rechaza en lugar de corromper la salida.
 
-| Archivo | Lenguaje | Qué hace |
-| --- | --- | --- |
-| `flatten.py` | Python | Aplanar/reconstruir con división de claves por regex |
-| `flatten.js` | JavaScript (Node.js) | Aplanar/reconstruir con división de claves por RegExp |
-| `FlattenUtil.java` | Java | Aplanar/reconstruir con LinkedHashMap y List |
-| `sample.json` | JSON | Objeto anidado de ejemplo para pruebas |
+## Qué incluye
+
+| Archivo | Propósito |
+| --- | --- |
+| `conformance-corpus.json` | 22 casos compartidos con resultados esperados: lossless, error, changed, accepted o unsupported |
+| `flatten.py` | Implementación de referencia Python del contrato typed-bracket |
+| `flatten.js` | Implementación de referencia JavaScript/Node |
+| `FlattenUtil.java` | Implementación de referencia Java |
+| `test_flatten.py` | Tests del contrato en Python |
+| `test-flatten.js` | Tests del contrato en JavaScript |
+| `run_corpus.py` | Ejecuta la referencia Python y `flatten-dict==0.6.0` contra el corpus |
+| `run-corpus.js` | Ejecuta la referencia JavaScript y `flat==6.0.1` contra el corpus |
+| `RunCorpus.java` | Ejecuta la referencia Java y `json-flattener==0.18.5` contra el corpus |
+| `merge_results.py` | Combina los resultados de los tres runtimes en `results.json` y `results-summary.csv` |
+| `generate_matrix_svg.py` | Genera los heatmaps SVG desktop/mobile localizados que usa el artículo |
+| `results.json` | Salida medida combinada de la ejecución documentada |
+| `results-summary.csv` | Matriz compacta de resultados por caso |
+| `conformance-console.txt` | Salida de terminal capturada de la ejecución documentada |
+| `sample.json` | Payload pequeño de caso feliz usado por las demos de cada lenguaje |
+| `requirements.txt` | Pin de dependencia Python |
+| `package.json` | Pin de dependencia Node y scripts |
+| `pom.xml` | Pins de dependencias/build Java |
 
 ## Ejecución
 
 ### Python
 
 ```bash
-python flatten.py
+python -m venv .venv
+# Windows:
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+# Linux/macOS:
+# .venv/bin/python -m pip install -r requirements.txt
+
+python test_flatten.py
+.venv/Scripts/python.exe run_corpus.py
 ```
 
 ### JavaScript
 
 ```bash
-node flatten.js
+npm install
+node test-flatten.js
+node run-corpus.js
 ```
 
 ### Java
 
+Se necesita Java 17+. Si no tienes un JDK local, usa Docker:
+
 ```bash
-javac FlattenUtil.java
-java FlattenUtil
+docker run --rm -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-17 mvn -q compile
+docker run --rm -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=RunCorpus
 ```
 
-## Salida esperada
+En Git Bash de Windows, prefija los comandos con `MSYS_NO_PATHCONV=1` y usa una ruta absoluta de Windows para el volumen si `$PWD` se reescribe mal.
 
-Cada script imprime los pares clave-valor aplanados, el objeto reconstruido, y verifica que el ciclo `flatten(unflatten(flat)) == flat` se cumple.
+### Combinar la evidencia
+
+```bash
+python merge_results.py
+```
+
+Resumen esperado de la ejecución documentada:
+
+```text
+python corpus: 34/44 implementation results match the contract
+javascript corpus: 32/44 implementation results match the contract
+java corpus: 38/44 implementation results match the contract
+merged corpus: 104/132 implementation results match the contract
+```
+
+`conformance-console.txt` contiene la salida capturada. Las tres implementaciones de referencia pasan los 22 casos del contrato; los totales menores vienen de comparar librerías de producción cuyos defaults hacen trade-offs distintos a propósito.
+
+## Regenerar los gráficos del artículo
+
+```bash
+python generate_matrix_svg.py --output-dir <ruta-a-stackpractices-web>/public/assets/images
+```
+
+Escribe SVGs desktop y móvil localizados:
+
+- `flatten-unflatten-conformance-matrix.svg`
+- `flatten-unflatten-conformance-matrix.es.svg`
+- `flatten-unflatten-conformance-matrix-mobile.svg`
+- `flatten-unflatten-conformance-matrix-mobile.es.svg`
 
 ## Fuente
 

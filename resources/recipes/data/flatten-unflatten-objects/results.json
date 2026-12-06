@@ -1,0 +1,755 @@
+{
+  "generated_at": "2026-12-06T05:55:40.042603+00:00",
+  "corpus_version": "1.0.0",
+  "runtimes": {
+    "python": "3.15.2",
+    "flatten-dict": "0.6.0",
+    "node": "26.13.1",
+    "flat": "6.0.1",
+    "java": "17.0.17",
+    "json-flattener": "0.18.5"
+  },
+  "implementations": [
+    "python_reference",
+    "flatten_dict",
+    "javascript_reference",
+    "flat_js",
+    "java_reference",
+    "json_flattener"
+  ],
+  "cases": [
+    {
+      "id": "plain_nested",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "arrays_of_objects",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "empty_containers",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "numeric_object_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "delimiter_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "square_brackets_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "quotes_and_backslash_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "unicode_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "empty_string_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "prototype_pollution_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "root_array",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "explicit_null_array",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "scalar_leaves",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "deep_nesting_within_limit",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "javascript_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "java_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "depth_limit_exceeded",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "DepthLimitError: path depth exceeds 32"
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": false
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "DepthLimitError: path depth exceeds 32"
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": false
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "DepthLimitError: path depth exceeds 32"
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "circular_reference",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "CircularReferenceError: circular reference detected"
+        },
+        "flatten_dict": {
+          "outcome": "error",
+          "match": true,
+          "detail": "RecursionError: maximum recursion depth exceeded"
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "CircularReferenceError: circular reference detected"
+        },
+        "flat_js": {
+          "outcome": "error",
+          "match": true,
+          "detail": "RangeError: Maximum call stack size exceeded"
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "CircularReferenceError: circular reference detected"
+        },
+        "json_flattener": {
+          "outcome": "unsupported",
+          "match": false,
+          "detail": "cyclic object graphs cannot be serialized as JSON input"
+        }
+      }
+    },
+    {
+      "id": "root_scalar",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: root value must be an object or an array"
+        },
+        "flatten_dict": {
+          "outcome": "error",
+          "match": true,
+          "detail": "ValueError: argument type <class 'int'> is not in the flattenalbe types (<class 'collections.abc.Mapping'>, <class 'list'>)"
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: root value must be an object or an array"
+        },
+        "flat_js": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: root value must be an object or an array"
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "root_empty_object",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: empty root containers cannot be represented without metadata"
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": false
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: empty root containers cannot be represented without metadata"
+        },
+        "flat_js": {
+          "outcome": "lossless",
+          "match": false
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: empty root containers cannot be represented without metadata"
+        },
+        "json_flattener": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "conflict_parent_scalar",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key 'a'"
+        },
+        "flatten_dict": {
+          "outcome": "error",
+          "match": true,
+          "detail": "ValueError: duplicated key 'a': key ('a',) already holds a value and key ('a', 'b') would be nested inside it. Pass allow_non_leaf_values=True to nest i"
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key a"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key a"
+        },
+        "json_flattener": {
+          "outcome": "error",
+          "match": true,
+          "detail": "ClassCastException: class tools.jackson.databind.node.IntNode cannot be cast to class tools.jackson.databind.node.ObjectNode (tools.jackson.databind.node.IntNod"
+        }
+      }
+    },
+    {
+      "id": "conflict_container_type",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key 'a'"
+        },
+        "flatten_dict": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key a"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key a"
+        },
+        "json_flattener": {
+          "outcome": "error",
+          "match": true,
+          "detail": "ClassCastException: class tools.jackson.databind.node.ArrayNode cannot be cast to class tools.jackson.databind.node.ObjectNode (tools.jackson.databind.node.Arra"
+        }
+      }
+    },
+    {
+      "id": "sparse_index_gap",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: array paths cannot skip indexes"
+        },
+        "flatten_dict": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: array paths cannot skip indexes"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: array paths cannot skip indexes"
+        },
+        "json_flattener": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    },
+    {
+      "id": "nonterminal_nested_value",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: flat values must be JSON scalars or empty containers"
+        },
+        "flatten_dict": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "javascript_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: flat values must be JSON scalars or empty containers"
+        },
+        "flat_js": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        },
+        "java_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: flat values must be JSON scalars or empty containers"
+        },
+        "json_flattener": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    }
+  ]
+}

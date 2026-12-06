@@ -1,0 +1,358 @@
+{
+  "generated_at": "2026-12-06T05:55:19.622283+00:00",
+  "runtime": {
+    "python": "3.15.2",
+    "flatten-dict": "0.6.0"
+  },
+  "cases": [
+    {
+      "id": "plain_nested",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "arrays_of_objects",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "empty_containers",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "numeric_object_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "delimiter_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "square_brackets_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "quotes_and_backslash_in_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "unicode_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "empty_string_key",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "prototype_pollution_keys",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "root_array",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "explicit_null_array",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "changed",
+          "match": false,
+          "detail": "round-trip completed but the structure changed"
+        }
+      }
+    },
+    {
+      "id": "scalar_leaves",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "deep_nesting_within_limit",
+      "operation": "round_trip",
+      "expected": "lossless",
+      "results": {
+        "python_reference": {
+          "outcome": "lossless",
+          "match": true
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": true
+        }
+      }
+    },
+    {
+      "id": "depth_limit_exceeded",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "DepthLimitError: path depth exceeds 32"
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "circular_reference",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "CircularReferenceError: circular reference detected"
+        },
+        "flatten_dict": {
+          "outcome": "error",
+          "match": true,
+          "detail": "RecursionError: maximum recursion depth exceeded"
+        }
+      }
+    },
+    {
+      "id": "root_scalar",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: root value must be an object or an array"
+        },
+        "flatten_dict": {
+          "outcome": "error",
+          "match": true,
+          "detail": "ValueError: argument type <class 'int'> is not in the flattenalbe types (<class 'collections.abc.Mapping'>, <class 'list'>)"
+        }
+      }
+    },
+    {
+      "id": "root_empty_object",
+      "operation": "round_trip",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: empty root containers cannot be represented without metadata"
+        },
+        "flatten_dict": {
+          "outcome": "lossless",
+          "match": false
+        }
+      }
+    },
+    {
+      "id": "conflict_parent_scalar",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key 'a'"
+        },
+        "flatten_dict": {
+          "outcome": "error",
+          "match": true,
+          "detail": "ValueError: duplicated key 'a': key ('a',) already holds a value and key ('a', 'b') would be nested inside it. Pass allow_non_leaf_values=True to nest i"
+        }
+      }
+    },
+    {
+      "id": "conflict_container_type",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: path conflict at object key 'a'"
+        },
+        "flatten_dict": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    },
+    {
+      "id": "sparse_index_gap",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathConflictError: array paths cannot skip indexes"
+        },
+        "flatten_dict": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    },
+    {
+      "id": "nonterminal_nested_value",
+      "operation": "unflatten",
+      "expected": "error",
+      "results": {
+        "python_reference": {
+          "outcome": "error",
+          "match": true,
+          "detail": "PathContractError: flat values must be JSON scalars or empty containers"
+        },
+        "flatten_dict": {
+          "outcome": "accepted",
+          "match": false,
+          "detail": "invalid input was accepted without an error"
+        }
+      }
+    }
+  ]
+}

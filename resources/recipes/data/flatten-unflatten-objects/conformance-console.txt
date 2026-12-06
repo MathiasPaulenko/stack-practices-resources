@@ -1,0 +1,25 @@
+$ python test_flatten.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+$ node test-flatten.js
+ok - 22 conformance cases follow the contract
+
+$ .venv/Scripts/python.exe run_corpus.py
+python corpus: 34/44 implementation results match the contract
+wrote results-python.json
+
+$ node run-corpus.js
+javascript corpus: 32/44 implementation results match the contract
+wrote results-javascript.json
+
+$ docker run --rm -v <companion>:/work -w /work maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=RunCorpus
+java corpus: 38/44 implementation results match the contract
+wrote results-java.json
+
+$ python merge_results.py
+merged corpus: 104/132 implementation results match the contract
+wrote results.json and results-summary.csv
