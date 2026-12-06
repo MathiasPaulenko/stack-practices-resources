@@ -1,83 +1,79 @@
-# Deployment Checklist: `<Release Name>`
+# Deployment release record — `<service>` `<version>`
 
-## Release Metadata
+Use one record per release. A checkbox is not complete until the evidence column contains a link, ID, measured value, or named decision.
 
-| Field | Value |
-|-------|-------|
-| Service | `name` |
-| Version | `x.y.z` |
-| Branch / Commit | `main@abc1234` |
-| Deployer | `@username` |
-| Date | `YYYY-MM-DD HH:MM UTC` |
-| Ticket / PR | `PROJ-123` |
+## 0. Release identity
 
-## 1. Pre-Deployment
+| Field | Evidence |
+|---|---|
+| Service / version | `<service>` / `<version>` |
+| Environment | `production` |
+| Risk tier | `routine` / `extended` / `first-go-live` |
+| Artifact digest | `sha256:<64-char-digest>` |
+| Commit SHA / PR | `<commit>` / `<pull-request-url>` |
+| Pipeline run | `<pipeline-url>` |
+| Deployer / approver | `<name>` / `<name>` |
+| On-call / rollback owner | `<name>` / `<name>` |
+| Planned window | `<start>` → `<end>` |
 
-### 1.1. Code & Tests
+## 1. Scope and irreversible actions
 
-- [ ] All CI checks pass (lint, unit tests, integration tests)
-- [ ] Code review approved by at least one senior engineer
-- [ ] No unresolved security alerts (Snyk, Dependabot)
-- [ ] Database migrations reviewed for backward compatibility
-- [ ] Feature flags configured and defaulted to off
+- [ ] User-facing or revenue-impacting surface identified: `<scope>`
+- [ ] Irreversible actions listed: emails sent, data written, destructive migrations, external side effects, or `none`
+- [ ] If migration applies, compatibility rule stated: old code can run against the new schema for `<N>` minutes
+- [ ] Rollback target is exact: `<image-tag-or-release>`
+- [ ] Rollback owner agreed before deployment: `<name>`
 
-### 1.2. Infrastructure
+## 2. Pre-deploy evidence
 
-- [ ] Staging environment deployed and validated
-- [ ] Production capacity verified (CPU, memory, disk)
-- [ ] Autoscaling rules reviewed (min / max replicas)
-- [ ] Rollback artifact built and stored (Docker image, AMI)
-- [ ] CDN cache invalidation plan documented (if applicable)
+- [ ] CI passed for the exact commit: `<pipeline-url>`
+- [ ] Artifact digest in registry matches release identity: `<digest-or-registry-url>`
+- [ ] Backup/snapshot ID recorded: `<snapshot-id>`
+- [ ] Last restore test date recorded: `<date>`; owner: `<name>`
+- [ ] Migration ID recorded or `not applicable`: `<migration-id>`
+- [ ] Migration duration measured on production-like data: `<minutes>`; environment: `<staging/snapshot>`
+- [ ] Migration reversibility stated: `reversible` / `forward-fix only` / `not reversible`
+- [ ] Baseline error rate: `<percent>` over `<window>`
+- [ ] Baseline p95/p99 latency: `<ms>` over `<window>`
+- [ ] Business metric baseline: `<metric>` = `<value>` over `<window>`
+- [ ] Rollback trigger written with numbers and time-box: `<trigger>`
+- [ ] Rollback time-box agreed: `<minutes>` minutes
+- [ ] Dashboard/log/query links ready: `<links>`
+- [ ] Stakeholder update handled with the rollout communication template: `<thread-or-ticket-url>`
 
-### 1.3. Communication
+## 3. Execution record
 
-- [ ] Stakeholders notified of deployment window
-- [ ] On-call engineer aware and available
-- [ ] Status page updated to "Maintenance" (if downtime expected)
-- [ ] Customer-facing teams briefed on changes
+| Time (UTC) | Step | Traffic | Evidence / link | Result |
+|---|---:|---:|---|---|
+| `<time>` | start | `0%` | `<link>` | `<result>` |
+| `<time>` | first stage | `<percent>` | `<link>` | `<result>` |
+| `<time>` | promote/hold/rollback | `<percent>` | `<link>` | `<result>` |
 
-## 2. Deployment
+- [ ] Deployment order followed: `<migration-first/code-first/parallel>` because `<reason>`
+- [ ] No manual production change was made outside the recorded pipeline, or the exception is documented here: `<exception>`
 
-### 2.1. Database (if applicable)
+## 4. Verification and observation
 
-- [ ] Migration scripts tested against a copy of production data
-- [ ] Migration run with `ALTER TABLE ... ADD COLUMN` (not destructive ops first)
-- [ ] Migration duration estimated and approved by DBA
-- [ ] Rollback script prepared for destructive changes
+- [ ] Smoke tests passed against production: `<test-run-url>`
+- [ ] Error rate after `<N>` minutes: `<value>` vs baseline `<value>`
+- [ ] p95/p99 after `<N>` minutes: `<value>` vs baseline `<value>`
+- [ ] Business metric after `<N>` minutes: `<value>` vs baseline `<value>`
+- [ ] Logs/traces checked for new error signatures: `<query-url>`
+- [ ] Observation window length chosen from risk tier: `<minutes>`
+- [ ] Feature flag state recorded: `<flag>` = `<state>`
+- [ ] Cleanup or contract step scheduled, if expand-and-contract applies: `<ticket-or-date>`
 
-### 2.2. Application
+## 5. Decision and close-out
 
-- [ ] Deploy using blue/green or canary strategy
-- [ ] Monitor error rate for 5 minutes after each canary increment
-- [ ] Verify health checks return 200 OK
-- [ ] Confirm new pods/containers are receiving traffic
+| Decision | Value |
+|---|---|
+| Final state | `promoted` / `rolled back` / `forward-fixed` |
+| Detection + decision time | `<minutes>` |
+| Rollback execution time, if used | `<minutes>` |
+| Did rollback fit the time-box? | `yes` / `no` / `not used` |
+| Deployer sign-off | `<name, timestamp>` |
+| On-call sign-off | `<name, timestamp>` |
+| Follow-up owner | `<name>` |
+| Post-incident or review link | `<url-or-none>` |
 
-### 2.3. Verification
-
-- [ ] Smoke tests pass against production endpoints
-- [ ] Critical user journeys tested (login, checkout, search)
-- [ ] Logs show no unexpected errors or exceptions
-- [ ] Metrics within baseline (latency p95, error rate, CPU)
-
-## 3. Post-Deployment
-
-### 3.1. Validation
-
-- [ ] Feature flags enabled incrementally (5% → 25% → 100%)
-- [ ] A/B test results monitored (if applicable)
-- [ ] Customer support briefed on new capabilities or changes
-- [ ] Documentation updated (API docs, runbooks, wiki)
-
-### 3.2. Monitoring
-
-- [ ] Dashboards checked for anomalies (traffic, errors, latency)
-- [ ] Alerts firing as expected (no false positives or muted alerts)
-- [ ] Synthetic monitoring passes (Pingdom, Datadog Synthetics)
-- [ ] Error tracking reviewed (Sentry, Rollbar) for new issues
-
-### 3.3. Cleanup
-
-- [ ] Old versions scaled down after stability confirmed (30 min)
-- [ ] Feature branches deleted
-- [ ] Deployment log archived for audit
-- [ ] Status page updated to "Operational"
+Machine-readable companion: keep the same facts in `release-record.yaml` and validate it with `python validate-release-record.py release-record.yaml` before closing the release.

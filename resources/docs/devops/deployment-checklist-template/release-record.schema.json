@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deployment release record",
+  "type": "object",
+  "required": ["release", "owners", "evidence", "backup", "migration", "baseline", "rollback", "post_deploy"],
+  "properties": {
+    "release": {
+      "type": "object",
+      "required": ["service", "version", "environment", "risk_tier", "deployment_date"],
+      "properties": {
+        "service": {"type": "string"},
+        "version": {"type": "string"},
+        "environment": {"type": "string"},
+        "risk_tier": {"enum": ["routine", "extended", "first-go-live"]},
+        "deployment_date": {"type": "string", "format": "date"}
+      }
+    },
+    "owners": {
+      "type": "object",
+      "required": ["deployer", "approver", "on_call", "rollback_owner"],
+      "properties": {
+        "deployer": {"type": "string"},
+        "approver": {"type": "string"},
+        "on_call": {"type": "string"},
+        "rollback_owner": {"type": "string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["artifact_digest", "commit_sha", "pipeline_url"],
+      "properties": {
+        "artifact_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "commit_sha": {"type": "string", "minLength": 7},
+        "pipeline_url": {"type": "string", "format": "uri"}
+      }
+    },
+    "backup": {
+      "type": "object",
+      "required": ["snapshot_id", "restore_tested_at"],
+      "properties": {
+        "snapshot_id": {"type": "string"},
+        "restore_tested_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "migration": {
+      "type": "object",
+      "required": ["applies"],
+      "properties": {
+        "applies": {"type": "boolean"},
+        "id": {"type": "string"},
+        "reversible": {"type": "boolean"},
+        "duration_minutes": {"type": "number", "exclusiveMinimum": 0},
+        "measurement_environment": {"type": "string"}
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "required": ["error_rate_pct", "p95_ms", "business_metric_name", "business_metric_value"],
+      "properties": {
+        "error_rate_pct": {"type": "number", "minimum": 0},
+        "p95_ms": {"type": "number", "exclusiveMinimum": 0},
+        "business_metric_name": {"type": "string"},
+        "business_metric_value": {"type": "number"}
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "required": ["target", "trigger", "time_box_minutes", "validation_query"],
+      "properties": {
+        "target": {"type": "string"},
+        "trigger": {"type": "string"},
+        "time_box_minutes": {"type": "number", "exclusiveMinimum": 0},
+        "validation_query": {"type": "string"}
+      }
+    },
+    "post_deploy": {
+      "type": "object",
+      "required": ["observation_window_minutes", "evidence_links", "deployer_signoff", "on_call_signoff"],
+      "properties": {
+        "observation_window_minutes": {"type": "number", "exclusiveMinimum": 0},
+        "evidence_links": {"type": "array", "minItems": 2, "items": {"type": "string", "format": "uri"}},
+        "deployer_signoff": {"type": "string"},
+        "on_call_signoff": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

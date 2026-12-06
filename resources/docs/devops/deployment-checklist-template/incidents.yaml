@@ -1,0 +1,70 @@
+incidents:
+  - id: knight-capital-2012
+    organization: Knight Capital
+    date: "2012-08-01"
+    source: https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf
+    mechanism: New SMARS code was deployed to seven of eight servers; the eighth still had obsolete Power Peg code reachable by the repurposed flag.
+    observed_impact: Millions of orders were routed over 45 minutes, producing more than 4 million executions in 154 stocks and over 397 million shares; Knight lost more than $460 million.
+    missing_control: fleet-wide artifact/version evidence before release sign-off
+    checklist_fields:
+      - evidence.artifact_digest
+      - post_deploy.evidence_links
+      - post_deploy.on_call_signoff
+    timeline:
+      timezone: America/New_York
+      source_note: Times and impact figures are stated in SEC order 34-70694; no exact stop timestamp is inferred.
+      phases:
+        - id: deployment-window
+          events:
+            - at: "2012-07-27 to 2012-08-01 pre-open"
+              label: staged deployment leaves fleet inconsistent
+              detail: Knight deploys the new SMARS RLP code in stages. One of eight servers does not receive it; obsolete Power Peg code remains reachable, and no second technician review is required.
+        - id: incident-morning
+          events:
+            - at: "08:01-09:30 ET"
+              label: warning before open
+              detail: Automated BNET rejects report "Power Peg disabled"; 97 messages are sent before market open, but they are not designed as system alerts and are generally not reviewed.
+            - at: "09:30 ET"
+              label: market opens with inconsistent fleet
+              detail: The eighth server still runs obsolete Power Peg code when the market opens.
+            - at: "next ~45 min"
+              label: loss accumulates
+              detail: SMARS routes millions of orders, producing more than 4 million executions in 154 stocks and over 397 million shares; the loss exceeds $460 million.
+            - at: "during response"
+              label: corrective action worsens impact
+              detail: Knight uninstalls the new RLP code from the seven correctly deployed servers, causing more parent orders to activate Power Peg.
+  - id: val-town-2025
+    organization: Val Town
+    date: "2025-04-02"
+    source: https://vt-blog.val.run/post-mortem-db-migration
+    mechanism: A backward-incompatible migration completed before the application deployment; old application code crashed against the new schema, and rollback was rejected because the migration state had already advanced.
+    observed_impact: HTTP vals returned 503 errors for about 12 minutes and other val types did not run.
+    missing_control: migration compatibility evidence plus a rollback decision that accounts for irreversible database state
+    checklist_fields:
+      - migration.reversible
+      - migration.duration_minutes
+      - rollback.trigger
+      - rollback.time_box_minutes
+  - id: gitlab-2021-07-29
+    organization: GitLab
+    date: "2021-07-29"
+    source: https://gitlab.com/gitlab-com/gl-infra/production/-/issues/5256
+    mechanism: A production post-deploy migration hit a database deadlock, a retry deadlocked again, and the revert was not successfully deployed until hours later.
+    observed_impact: The migration job failed twice; the revert reached production at 23:14 UTC after the incident began at 15:41 UTC.
+    missing_control: measured migration duration/lock risk and a pre-agreed retry versus revert decision
+    checklist_fields:
+      - migration.duration_minutes
+      - rollback.trigger
+      - owners.rollback_owner
+  - id: open-edx-2023-02-16
+    organization: Open edX
+    date: "2023-02-16"
+    source: https://openedx.atlassian.net/wiki/spaces/AC/pages/3686400047/RCA+Enterprise+partially-applied+licensed+course+enrollment+migration
+    mechanism: A Django/MySQL migration adding a unique UUID field was partially applied; writes during the blue-green deployment produced non-unique values before the constraint was added.
+    observed_impact: The production deployment pipeline was blocked for about two hours and one enterprise learner was temporarily unable to complete enrollment.
+    missing_control: atomic migration decomposition and production-scale evidence rather than staging-only confidence
+    checklist_fields:
+      - migration.id
+      - migration.reversible
+      - migration.measurement_environment
+methodology: Only public incident reports or primary incident records are included. Each row names the mechanism stated by the source and maps it to fields in the release record; impact figures are not extrapolated. Knight timeline entries use only facts explicitly stated in the SEC order; no exact stop time is inferred.

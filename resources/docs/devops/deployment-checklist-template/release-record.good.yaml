@@ -1,0 +1,57 @@
+release:
+  service: api-billing
+  version: v2.4.0
+  environment: production
+  risk_tier: extended
+  deployment_date: "2026-11-29"
+
+owners:
+  deployer: Maya Chen
+  approver: Luis Ortega
+  on_call: Priya Nair
+  rollback_owner: Luis Ortega
+
+evidence:
+  artifact_digest: sha256:7f3c9a42d16f4d5f9d31d04d9320a60f8df116cc4e5a37b44a48a0aa5e33df19
+  commit_sha: 9d41c7e2f8a1b3d4c5e6f708192a3b4c5d6e7f80
+  pipeline_url: https://ci.example.invalid/api-billing/pipelines/48213
+
+backup:
+  snapshot_id: snap-api-billing-20261129-pre-v240
+  restore_tested_at: "2026-11-28T17:35:00Z"
+
+migration:
+  applies: true
+  id: 20261128_add_invoice_dispute_state
+  reversible: true
+  duration_minutes: 6.4
+  measurement_environment: production-like snapshot with 2.1m invoice rows
+
+baseline:
+  error_rate_pct: 0.18
+  p95_ms: 412
+  business_metric_name: successful_invoices_per_minute
+  business_metric_value: 83.5
+
+rollout:
+  strategy: canary
+  steps:
+    - 5 percent for 10 minutes
+    - 25 percent for 20 minutes
+    - 100 percent after sign-off
+
+rollback:
+  target: api-billing:v2.3.2
+  trigger: error rate above 0.75 percent for 3 minutes, p95 above 650 ms for 5 minutes, or successful invoices down more than 15 percent from baseline
+  time_box_minutes: 15
+  validation_query: sum(rate(http_requests_total{service="api-billing",status=~"5.."}[3m])) / sum(rate(http_requests_total{service="api-billing"}[3m]))
+
+post_deploy:
+  observation_window_minutes: 120
+  evidence_links:
+    - https://grafana.example.invalid/d/api-billing-release/overview
+    - https://logs.example.invalid/goto/api-billing-v240-release
+    - https://status.example.invalid/incidents/no-incident-2026-11-29
+  deployer_signoff: Maya Chen, 2026-11-29T18:42:00Z
+  on_call_signoff: Priya Nair, 2026-11-29T18:45:00Z
+  notes: Example record for the template; URLs use the reserved .invalid domain.

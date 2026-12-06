@@ -1,0 +1,40 @@
+release:
+  service: api-billing
+  version: v2.4.0
+  environment: production
+  risk_tier: extended
+  deployment_date: "2026-11-29"
+
+owners:
+  deployer: Maya Chen
+  approver: Luis Ortega
+
+evidence:
+  commit_sha: 9d41c7e2f8a1b3d4c5e6f708192a3b4c5d6e7f80
+
+backup:
+  snapshot_id: snap-api-billing-20261129-pre-v240
+
+migration:
+  applies: true
+  id: 20261128_add_invoice_dispute_state
+  reversible: true
+
+baseline:
+  error_rate_pct: 0.18
+  business_metric_name: successful_invoices_per_minute
+
+rollout:
+  strategy: canary
+  steps:
+    - 5 percent for 10 minutes
+
+rollback:
+  target: api-billing:v2.3.2
+  trigger: rollback if things look bad
+
+post_deploy:
+  observation_window_minutes: 120
+  evidence_links:
+    - https://grafana.example.invalid/d/api-billing-release/overview
+  deployer_signoff: Maya Chen, 2026-11-29T18:42:00Z

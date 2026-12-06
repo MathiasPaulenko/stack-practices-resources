@@ -6,14 +6,33 @@ Archivos descargables de la [Plantilla de Checklist de Despliegue](https://stack
 
 | Archivo | Qué es |
 |---------|--------|
-| `deployment-checklist-template.md` | Checklist markdown en blanco que cubre pre-despliegue, despliegue y post-despliegue. Cópiala en tu wiki o repo y rellénala por release. |
-| `example-filled.md` | La misma checklist rellenada para un release trabajado (`api-billing v2.4.0` con migración de esquema y feature flag). |
-| `canary-deploy.sh` | Script de despliegue canary para Kubernetes + Istio VirtualService. Requiere `BUILD_TAG`; revierte automáticamente si la tasa de error del canary supera el 1%. |
-| `deployment-communication.txt` | Plantilla de texto plano para narrar un despliegue en el canal del equipo, con timestamps y referencia de rollback. |
+| `deployment-checklist-template.md` / `.es.md` | Expediente de release de despliegue centrado en evidencia. Cópialo en tu repo o wiki y rellénalo una vez por release. |
+| `example-filled.md` / `.es.md` | El mismo expediente rellenado para `api-billing v2.4.0`, con duración de migración, métricas baseline, trigger de rollback y sign-off. Las URLs usan `.invalid` porque es un ejemplo trabajado. |
+| `release-record.good.yaml` | Versión machine-readable del ejemplo rellenado. Pasa el validador. |
+| `release-record.bad.yaml` | Registro incompleto usado para probar la salida de error. Es inválido a propósito. |
+| `release-record.schema.json` | JSON Schema que describe el expediente machine-readable. |
+| `validate-release-record.py` | Validador pequeño que falla cuando falta evidencia crítica del release. Requiere Python y PyYAML. |
+| `incidents.yaml` | Incidentes públicos de despliegue mapeados a los controles de la checklist que los exponen. La entrada de Knight Capital incluye datos de cronología de la SEC usados en el visual de incidentes. |
+| `canary-deploy.sh` | Ejemplo legacy opcional para Kubernetes + Istio. Conservarlo solo si encaja con tu plataforma; no es el artefacto principal. |
+| `deployment-communication.txt` | Nota mínima de handoff. Para comunicación completa con stakeholders, usa la plantilla especializada de comunicación de rollout. |
 
 ## Uso
 
-1. Copia `deployment-checklist-template.md` en tu repo o wiki.
-2. Rellena la tabla de metadatos y marca los ítems por release; elimina las secciones que no apliquen (p. ej. Base de Datos en cambios sin estado).
-3. Adapta `canary-deploy.sh` a tu servicio, namespace y herramienta de tráfico (sustituye `virtualservice` por las anotaciones canary de tu ingress si no usas Istio).
-4. Ten `deployment-communication.txt` abierto durante el despliegue y publica actualizaciones a medida que cada paso se completa.
+1. Copia `deployment-checklist-template.es.md` en tu repo o wiki.
+2. Rellena identidad del release, nivel de riesgo, responsables, métricas, trigger de rollback y enlaces de evidencia antes del despliegue.
+3. Conserva los mismos datos en un YAML basado en `release-record.good.yaml`.
+4. Ejecuta el validador antes de cerrar el release:
+
+```bash
+python validate-release-record.py release-record.good.yaml
+```
+
+Resultado esperado:
+
+```text
+PASS release-record.good.yaml
+required evidence present: 18/18
+migration evidence present: 3/3
+```
+
+Una ejecución fallida imprime la evidencia que falta línea a línea. Prueba con `release-record.bad.yaml` si quieres ver el contrato de error.
