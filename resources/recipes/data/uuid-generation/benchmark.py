@@ -166,10 +166,16 @@ def summarize(runs: list[dict]) -> dict:
         }
     v4 = summary["v4"]
     v7 = summary["v7"]
+
+    def ratio(numerator: float, denominator: float) -> float | None:
+        if denominator == 0:
+            return None
+        return round(numerator / denominator, 2)
+
     summary["v4_vs_v7"] = {
-        "insert_time_ratio": round(v4["median_elapsed_ms"] / v7["median_elapsed_ms"], 2),
-        "wal_ratio": round(v4["median_wal_bytes"] / v7["median_wal_bytes"], 2),
-        "index_size_ratio": round(v4["median_index_bytes"] / v7["median_index_bytes"], 2),
+        "insert_time_ratio": ratio(v4["median_elapsed_ms"], v7["median_elapsed_ms"]),
+        "wal_ratio": ratio(v4["median_wal_bytes"], v7["median_wal_bytes"]),
+        "index_size_ratio": ratio(v4["median_index_bytes"], v7["median_index_bytes"]),
     }
     return summary
 
