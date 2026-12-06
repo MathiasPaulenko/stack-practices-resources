@@ -2,7 +2,8 @@
 // Companion to https://stackpractices.com/recipes/uuid-generation/
 // Requires Node.js 20+ and: npm install
 
-import { v4 as uuidv4, v7 as uuidv7, validate, version } from 'uuid';
+import * as crypto from 'node:crypto';
+import { v7 as uuidv7, validate, version } from 'uuid';
 import { ulid } from 'ulid';
 import { nanoid } from 'nanoid';
 
@@ -13,8 +14,8 @@ function uuid7TimestampMs(value) {
   return Number.parseInt(value.replaceAll('-', '').slice(0, 12), 16);
 }
 
-const v4 = uuidv4();
-const v7 = uuidv7();
+const v4 = crypto.randomUUID();
+const v7 = typeof crypto.randomUUIDv7 === 'function' ? crypto.randomUUIDv7() : uuidv7();
 
 console.log('v4:', v4);
 console.log('v7:', v7);

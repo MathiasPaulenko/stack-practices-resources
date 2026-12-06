@@ -10,7 +10,7 @@ The repository has two parts:
 ## Files
 
 - `uuid_generation.py` — UUIDv4, UUIDv7, a Python 3.9–3.13 UUIDv7 fallback, canonical ULID generation, parsing, and 16-byte roundtrip.
-- `uuid-generation.js` — UUIDv4/v7 with `uuid`, ULID with `ulid`, NanoID, and UUIDv7 timestamp extraction.
+- `uuid-generation.js` — native Node UUIDv4/v7 when available, `uuid` fallback, ULID with `ulid`, NanoID, and UUIDv7 timestamp extraction.
 - `UuidV7.java` — JDK 26 `UUID.ofEpochMillis()` example.
 - `schema.sql` — PostgreSQL 18 `uuidv7()` and pre-18 `gen_random_uuid()` examples.
 - `benchmark.py` — PostgreSQL insert/index/WAL benchmark harness.
