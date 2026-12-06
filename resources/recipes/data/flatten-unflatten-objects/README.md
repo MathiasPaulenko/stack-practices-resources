@@ -33,13 +33,10 @@ The point of this companion is not the recursion. It is the path contract: objec
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-# Linux/macOS:
-# .venv/bin/python -m pip install -r requirements.txt
-
+source .venv/bin/activate  # Git Bash on Windows: source .venv/Scripts/activate
+python -m pip install -r requirements.txt
 python test_flatten.py
-.venv/Scripts/python.exe run_corpus.py
+python run_corpus.py
 ```
 
 ### JavaScript
@@ -59,7 +56,12 @@ docker run --rm -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-17 mvn -q 
 docker run --rm -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=RunCorpus
 ```
 
-On Windows Git Bash, prefix the commands with `MSYS_NO_PATHCONV=1` and use an absolute Windows path for the volume if `$PWD` is rewritten incorrectly.
+On Windows Git Bash, use the prefixed variants so MSYS does not rewrite `/work` as a Windows path:
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-17 mvn -q compile
+MSYS_NO_PATHCONV=1 docker run --rm -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=RunCorpus
+```
 
 ### Merge the evidence
 
