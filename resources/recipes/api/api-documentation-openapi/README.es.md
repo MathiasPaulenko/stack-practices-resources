@@ -35,7 +35,7 @@ python scripts/build_matrix_assets.py
 
 ## Ejecutar la matriz de generadores
 
-Los scripts esperan una shell estilo Linux, Java, Maven y espacio suficiente para el jar de OpenAPI Generator. Docker es la forma más fácil de reproducirlos en Windows o macOS:
+Los scripts esperan una shell estilo Linux, Java, Maven y espacio suficiente para el jar de OpenAPI Generator. Docker es la forma más fácil de reproducirlos en Windows o macOS. En Git Bash de Windows, prefija cada `docker run` con `MSYS_NO_PATHCONV=1`; si no, MSYS reescribe `/workspace` como una ruta de Windows y el contenedor ni arranca:
 
 ```bash
 docker run --rm \

@@ -35,7 +35,7 @@ python scripts/build_matrix_assets.py
 
 ## Run the generator matrix
 
-The generator scripts expect a Linux-style shell, Java, Maven, and enough disk space for the OpenAPI Generator jar. Docker is the easiest way to reproduce them on Windows or macOS:
+The generator scripts expect a Linux-style shell, Java, Maven, and enough disk space for the OpenAPI Generator jar. Docker is the easiest way to reproduce them on Windows or macOS. On Windows Git Bash, prefix each `docker run` with `MSYS_NO_PATHCONV=1` — otherwise MSYS rewrites `/workspace` into a Windows path and the container never starts:
 
 ```bash
 docker run --rm \
