@@ -1,0 +1,50 @@
+# Blank deployment release record. Replace every placeholder before using it as evidence.
+release:
+  service: <service>
+  version: <version>
+  environment: <environment>
+  risk_tier: routine  # routine | extended | first-go-live
+  deployment_date: <YYYY-MM-DD>
+
+owners:  # required: named people, not team aliases
+  deployer: <name>
+  approver: <name>
+  on_call: <name>
+  rollback_owner: <name>
+
+evidence:  # required: artifact identity and pipeline run
+  artifact_digest: <sha256:64-lowercase-hex-chars>
+  commit_sha: <commit-sha>
+  pipeline_url: <https://ci.example/pipeline-run>
+
+backup:  # required: snapshot id and restore-test timestamp
+  snapshot_id: <snapshot-id>
+  restore_tested_at: <YYYY-MM-DDTHH:MM:SSZ>
+
+migration:
+  applies: false  # when true, id, reversible, and duration_minutes are required
+  id: <migration-id>
+  reversible: false
+  duration_minutes: 0
+  measurement_environment: <environment-and-data-scale>
+
+baseline:  # required: measured pre-release values
+  error_rate_pct: 0
+  p95_ms: 0
+  business_metric_name: <metric-name>
+  business_metric_value: 0
+
+rollback:  # required: target, numeric trigger, time box, and validation query
+  target: <service:previous-version>
+  trigger: <numeric-threshold-and-time-box>
+  time_box_minutes: 0
+  validation_query: <query-or-check>
+
+post_deploy:  # required: observation window, at least two evidence links, and sign-off
+  observation_window_minutes: 0
+  evidence_links:
+    - <https://dashboard.example/release>
+    - <https://logs.example/release>
+  deployer_signoff: <name-and-timestamp>
+  on_call_signoff: <name-and-timestamp>
+  notes: <optional-notes>

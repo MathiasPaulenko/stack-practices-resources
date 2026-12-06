@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -49,6 +50,23 @@ NUMERIC_FIELDS = {
     "migration_duration_minutes",
 }
 
+POSITIVE_NUMERIC_FIELDS = {
+    "baseline_p95_ms",
+    "rollback_time_box_minutes",
+    "observation_window_minutes",
+    "migration_duration_minutes",
+}
+
+PLACEHOLDER_RE = re.compile(r"<[^<>\r\n]+>")
+
+
+def is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def contains_placeholder(value: Any) -> bool:
+    return isinstance(value, str) and bool(PLACEHOLDER_RE.search(value))
+
 
 def nested_get(data: dict[str, Any], path: tuple[str, str]) -> Any:
     section, key = path
@@ -70,12 +88,18 @@ def validate(data: dict[str, Any]) -> list[str]:
         value = nested_get(data, path)
         if value in (None, "", [], {}):
             errors.append(f"missing {label}")
-        elif label in NUMERIC_FIELDS and not isinstance(value, (int, float)):
+        elif label in NUMERIC_FIELDS and not is_number(value):
             errors.append(f"invalid_type {label}: expected number")
+        elif label in POSITIVE_NUMERIC_FIELDS and value <= 0:
+            errors.append(f"invalid_value {label}: expected positive number")
+        elif contains_placeholder(value):
+            errors.append(f"placeholder {label}: replace template placeholder with release evidence")
 
     links = nested_get(data, ("post_deploy", "evidence_links"))
     if not isinstance(links, list) or len(links) < 2:
         errors.append("missing post_deploy.evidence_links: provide at least 2 links")
+    elif any(not isinstance(link, str) or contains_placeholder(link) for link in links):
+        errors.append("placeholder post_deploy.evidence_links: replace template placeholders with release evidence")
 
     trigger = nested_get(data, ("rollback", "trigger"))
     if isinstance(trigger, str) and not any(char.isdigit() for char in trigger):

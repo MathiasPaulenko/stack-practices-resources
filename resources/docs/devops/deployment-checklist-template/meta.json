@@ -1,8 +1,8 @@
 {
   "title": "Deployment Checklist Template — Companion Resources",
   "title_es": "Plantilla de Checklist de Despliegue — Recursos complementarios",
-  "description": "Evidence-first deployment release record, bilingual worked examples, machine-readable YAML records, a validator, and public incident evidence mapping with Knight Capital timeline facts.",
-  "description_es": "Expediente de release de despliegue centrado en evidencia, ejemplos bilingües trabajados, registros YAML machine-readable, validador y mapeo de incidentes públicos con cronología de Knight Capital.",
+  "description": "Evidence-first deployment release record, bilingual worked examples, blank and filled machine-readable YAML records, a validator, and public incident evidence mapping with Knight Capital timeline facts.",
+  "description_es": "Expediente de release de despliegue centrado en evidencia, ejemplos bilingües trabajados, registros YAML machine-readable en blanco y rellenados, validador y mapeo de incidentes públicos con cronología de Knight Capital.",
   "type": "docs",
   "topic": "devops",
   "slug": "deployment-checklist-template",
@@ -24,6 +24,7 @@
     "deployment-checklist-template.es.md",
     "example-filled.md",
     "example-filled.es.md",
+    "release-record.yaml",
     "release-record.good.yaml",
     "release-record.bad.yaml",
     "release-record.schema.json",
