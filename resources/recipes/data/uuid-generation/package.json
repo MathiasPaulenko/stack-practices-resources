@@ -1,0 +1,13 @@
+{
+  "name": "uuid-generation-companion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node uuid-generation.js"
+  },
+  "dependencies": {
+    "nanoid": "6.0.2",
+    "ulid": "3.0.2",
+    "uuid": "14.0.3"
+  }
+}

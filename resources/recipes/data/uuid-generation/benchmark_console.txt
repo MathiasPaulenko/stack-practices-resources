@@ -1,0 +1,37 @@
+Pregenerating 500,000 v4 and v7 keys...
+Run 1/4: inserting 500,000 v4 keys...
+  12951 ms, 38,606 rows/s, index 18.7 MiB, leaf density 72.38%, fragmentation 50.0%
+Run 2/4: inserting 500,000 v7 keys...
+  12069 ms, 41,428 rows/s, index 15.1 MiB, leaf density 89.98%, fragmentation 0.0%
+Run 3/4: inserting 500,000 v7 keys...
+  12160 ms, 41,120 rows/s, index 15.1 MiB, leaf density 89.98%, fragmentation 0.0%
+Run 4/4: inserting 500,000 v4 keys...
+  12841 ms, 38,938 rows/s, index 18.7 MiB, leaf density 72.38%, fragmentation 50.0%
+{
+  "v4": {
+    "runs": 2,
+    "median_elapsed_ms": 12895.988,
+    "median_rows_per_second": 38772.4,
+    "median_index_bytes": 19636224,
+    "median_wal_bytes": 133134195,
+    "median_avg_leaf_density": 72.38,
+    "median_leaf_fragmentation": 50.0,
+    "median_tree_level": 2
+  },
+  "v7": {
+    "runs": 2,
+    "median_elapsed_ms": 12114.429,
+    "median_rows_per_second": 41273.7,
+    "median_index_bytes": 15785984,
+    "median_wal_bytes": 125089781,
+    "median_avg_leaf_density": 89.98,
+    "median_leaf_fragmentation": 0.0,
+    "median_tree_level": 2
+  },
+  "v4_vs_v7": {
+    "insert_time_ratio": 1.06,
+    "wal_ratio": 1.06,
+    "index_size_ratio": 1.24
+  }
+}
+Wrote benchmark_results.json and benchmark_summary.csv

@@ -1,13 +1,28 @@
 {
-  "title": "UUID Generation: v4, v7, ULID and NanoID",
-  "title_es": "Generación de UUID: v4, v7, ULID y NanoID",
-  "description": "Runnable UUID generation examples: v4 vs v7 index locality, ULID encoding, NanoID for compact IDs, binary storage and PostgreSQL schema.",
-  "description_es": "Ejemplos ejecutables de generación de UUID: localidad de índice v4 vs v7, encoding ULID, NanoID para IDs compactos, almacenamiento binario y esquema PostgreSQL.",
+  "title": "UUID Generation: Runtime Support and PostgreSQL Index Cost",
+  "title_es": "Generación de UUID: soporte por runtime y coste de índice en PostgreSQL",
+  "description": "Runnable UUIDv4/v7 examples plus a reproducible PostgreSQL 18 benchmark measuring insert time, WAL, index size, leaf density, and fragmentation.",
+  "description_es": "Ejemplos ejecutables de UUIDv4/v7 más un benchmark reproducible de PostgreSQL 18 que mide tiempo de inserción, WAL, tamaño de índice, densidad de hojas y fragmentación.",
   "type": "recipes",
   "topic": "data",
   "slug": "uuid-generation",
   "source_urls": ["https://stackpractices.com/recipes/uuid-generation/"],
-  "language": ["python", "javascript", "sql"],
-  "tags": ["uuid", "ulid", "nanoid", "postgresql", "identifiers"],
-  "files": ["uuid_generation.py", "uuid-generation.js", "schema.sql", "test_uuid_generation.py", "README.md", "README.es.md"]
+  "language": ["python", "javascript", "java", "sql"],
+  "tags": ["uuid", "uuidv7", "ulid", "nanoid", "postgresql", "identifiers", "benchmark"],
+  "files": [
+    "uuid_generation.py",
+    "uuid-generation.js",
+    "UuidV7.java",
+    "schema.sql",
+    "benchmark.py",
+    "benchmark_results.json",
+    "benchmark_console.txt",
+    "benchmark_summary.csv",
+    "docker-compose.yml",
+    "requirements.txt",
+    "package.json",
+    "test_uuid_generation.py",
+    "README.md",
+    "README.es.md"
+  ]
 }

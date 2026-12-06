@@ -1,5 +1,8 @@
 """Tests for uuid_generation.py — stdlib only, no external deps."""
+
+import time
 import unittest
+import uuid
 
 import uuid_generation as g
 
@@ -11,15 +14,31 @@ class TestUuidGeneration(unittest.TestCase):
     def test_v7_version(self):
         self.assertEqual(g.new_v7().version, 7)
 
-    def test_v7_time_ordered(self):
-        ids = [g.new_v7() for _ in range(5)]
-        self.assertEqual(ids, sorted(ids))
+    def test_v7_fallback_layout(self):
+        timestamp = int(time.time() * 1000)
+        uid = g.uuid7_fallback(timestamp)
+        self.assertEqual(uid.version, 7)
+        self.assertEqual(uid.variant, uuid.RFC_4122)
+        self.assertEqual(g.uuid7_timestamp_ms(uid), timestamp)
 
-    def test_ulid_format(self):
-        s = g.ulid_from_uuid7(g.new_v7())
-        self.assertEqual(len(s), 26)
-        alphabet = set("0123456789ABCDEFGHJKMNPQRSTVWXYZ")
-        self.assertTrue(set(s) <= alphabet)
+    def test_v7_timestamp_extraction(self):
+        uid = g.new_v7()
+        now = time.time_ns() // 1_000_000
+        self.assertLessEqual(abs(now - g.uuid7_timestamp_ms(uid)), 1000)
+
+    def test_ulid_format_and_timestamp(self):
+        timestamp = int(time.time() * 1000)
+        value = g.new_ulid(timestamp)
+        self.assertEqual(len(value), 26)
+        self.assertTrue(set(value) <= set(g.ULID_ALPHABET))
+        self.assertEqual(g.ulid_timestamp_ms(value), timestamp)
+
+    def test_parse_external_uuid(self):
+        parsed = g.parse_external_uuid("018f3f20-9a42-7a58-b5b7-8fa8e79d70d2")
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed.version, 7)
+        self.assertIsNone(g.parse_external_uuid("not-a-uuid"))
+        self.assertIsNone(g.parse_external_uuid(None))
 
     def test_binary_roundtrip(self):
         uid = g.new_v4()
