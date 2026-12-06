@@ -1,0 +1,35 @@
+[main] WARN  o.o.codegen.DefaultCodegen - OpenAPI 3.1 support is still in beta. To report an issue related to 3.1 spec, please kindly open an issue in the Github repo: https://github.com/openAPITools/openapi-generator.
+[main] INFO  o.o.codegen.DefaultGenerator - Generating with dryRun=false
+[main] INFO  o.o.c.ignore.CodegenIgnoreProcessor - Output directory (/workspace/results/fidelity/typescript-axios-openapi-3.1) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[main] INFO  o.o.codegen.DefaultGenerator - OpenAPI Generator: typescript-axios (client)
+[main] INFO  o.o.codegen.DefaultGenerator - Generator 'typescript-axios' is considered stable.
+[main] INFO  o.o.c.l.AbstractTypeScriptClientCodegen - Hint: Environment variable 'TS_POST_PROCESS_FILE' (optional) not defined. E.g. to format the source code, please try 'export TS_POST_PROCESS_FILE="/usr/local/bin/prettier --write"' (Linux/Mac)
+[main] INFO  o.o.c.l.AbstractTypeScriptClientCodegen - Note: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[main] INFO  o.o.codegen.InlineModelResolver - Inline schema created as uploadCover_request. To have complete control of the model name, set the `title` field or use the modelNameMapping option (e.g. --model-name-mappings uploadCover_request=NewModel,ModelA=NewModelA in CLI) or inlineSchemaNameMapping option (--inline-schema-name-mappings uploadCover_request=NewModel,ModelA=NewModelA in CLI).
+[main] INFO  o.o.codegen.DefaultGenerator - Model uploadCover_request not generated since it's marked as unused (due to form parameters) and `skipFormModel` (global property) set to true (default)
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/Book.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/BookInput.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/BookPage.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/EbookFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/InventoryEvent.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/PrintFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/Problem.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/PublicationFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/BooksApi.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/docs/FilesApi.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/index.ts
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/base.ts
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/common.ts
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/api.ts
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/configuration.ts
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/git_push.sh
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/.gitignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/.npmignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/.openapi-generator-ignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/.openapi-generator/VERSION
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/typescript-axios-openapi-3.1/.openapi-generator/FILES
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donating to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################

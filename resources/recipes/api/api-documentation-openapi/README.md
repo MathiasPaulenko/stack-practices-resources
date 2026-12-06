@@ -57,6 +57,18 @@ python scripts/summarize_sdk_diffs.py
 
 The first matrix writes `results/generator-matrix.csv`. In the measured snapshot, OpenAPI Generator 7.28.0 accepted the 3.0 fixture, generated clients for 3.1 while printing its beta-support warning, and failed before generation on the 3.2 fixture. The raw logs in `results/logs/` are the important part; do not treat a zero exit code as proof of full 3.1 semantics support.
 
+## Measure what the 3.1 beta support actually ships
+
+The 3.1 generation run exits 0 with a beta warning, so the interesting question is whether the generated client is the same client. The fidelity matrix generates TypeScript Axios, Python and Java clients from both the 3.0 and 3.1 fixtures and compares them construct by construct:
+
+```bash
+docker run --rm   -v openapi-docs-m2:/root/.m2   -v "$PWD:/workspace"   -w /workspace   maven:3.9.11-eclipse-temurin-17   bash scripts/run_client_fidelity_matrix.sh
+
+python scripts/compare_client_fidelity.py
+```
+
+`results/client-fidelity.json` has the per-construct verdicts. In the measured snapshot the operation and model surfaces were identical and both TypeScript clients compiled under `tsc --strict` (see `results/logs/tsc-compile-check.log`), but the binary cover endpoints degraded from `File`/`bytes` to plain string typing in all three languages because the generator does not yet map 3.1 `contentEncoding: binary` to binary types. The generated clients live in `results/fidelity/` so the diff can be inspected directly.
+
 ## Verify the SpringDoc producer
 
 ```bash

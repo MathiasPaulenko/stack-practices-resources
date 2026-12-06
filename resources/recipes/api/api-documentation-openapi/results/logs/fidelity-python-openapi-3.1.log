@@ -1,0 +1,70 @@
+[main] WARN  o.o.codegen.DefaultCodegen - OpenAPI 3.1 support is still in beta. To report an issue related to 3.1 spec, please kindly open an issue in the Github repo: https://github.com/openAPITools/openapi-generator.
+[main] INFO  o.o.codegen.DefaultGenerator - Generating with dryRun=false
+[main] INFO  o.o.c.ignore.CodegenIgnoreProcessor - Output directory (/workspace/results/fidelity/python-openapi-3.1) does not exist, or is inaccessible. No file (.openapi-generator-ignore) will be evaluated.
+[main] INFO  o.o.codegen.DefaultGenerator - OpenAPI Generator: python (client)
+[main] INFO  o.o.codegen.DefaultGenerator - Generator 'python' is considered stable.
+[main] INFO  o.o.c.l.AbstractPythonCodegen - Environment variable PYTHON_POST_PROCESS_FILE not defined so the Python code may not be properly formatted. To define it, try 'export PYTHON_POST_PROCESS_FILE="/usr/local/bin/yapf -i"' (Linux/Mac)
+[main] INFO  o.o.c.l.AbstractPythonCodegen - NOTE: To enable file post-processing, 'enablePostProcessFile' must be set to `true` (--enable-post-process-file for CLI).
+[main] INFO  o.o.codegen.InlineModelResolver - Inline schema created as uploadCover_request. To have complete control of the model name, set the `title` field or use the modelNameMapping option (e.g. --model-name-mappings uploadCover_request=NewModel,ModelA=NewModelA in CLI) or inlineSchemaNameMapping option (--inline-schema-name-mappings uploadCover_request=NewModel,ModelA=NewModelA in CLI).
+[main] WARN  o.o.codegen.utils.ModelUtils - Failed to get the schema name: null
+[main] INFO  o.o.codegen.DefaultGenerator - Model uploadCover_request not generated since it's marked as unused (due to form parameters) and `skipFormModel` (global property) set to true (default)
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/book.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_book.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/Book.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/book_input.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_book_input.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/BookInput.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/book_page.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_book_page.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/BookPage.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/ebook_format.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_ebook_format.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/EbookFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/inventory_event.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_inventory_event.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/InventoryEvent.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/print_format.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_print_format.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/PrintFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/problem.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_problem.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/Problem.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/publication_format.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_publication_format.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/PublicationFormat.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/api/books_api.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_books_api.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/BooksApi.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/api/files_api.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/test_files_api.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/docs/FilesApi.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/README.md
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/tox.ini
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test-requirements.txt
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/requirements.txt
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/setup.cfg
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/git_push.sh
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.gitignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.travis.yml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.github/workflows/python.yml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.gitlab-ci.yml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/setup.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/pyproject.toml
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/py.typed
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/configuration.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/__init__.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/models/__init__.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/api/__init__.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/exceptions.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/test/__init__.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/api_client.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/api_response.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/openapi_client/rest.py
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.openapi-generator-ignore
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.openapi-generator/VERSION
+[main] INFO  o.o.codegen.TemplateManager - writing file /workspace/results/fidelity/python-openapi-3.1/.openapi-generator/FILES
+############################################################################################
+# Thanks for using OpenAPI Generator.                                                      #
+# We appreciate your support! Please consider donating to help us maintain this project.   #
+# https://opencollective.com/openapi_generator/donate                                      #
+############################################################################################

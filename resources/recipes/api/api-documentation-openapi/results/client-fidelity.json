@@ -1,0 +1,124 @@
+{
+  "generator": "openapi-generator-cli 7.28.0",
+  "fixtures": [
+    "openapi-3.0.yaml",
+    "openapi-3.1.yaml"
+  ],
+  "typescript": {
+    "3.0": {
+      "interfaces": [
+        "Book",
+        "BookInput",
+        "BookPage",
+        "EbookFormat",
+        "InventoryEvent",
+        "PrintFormat",
+        "Problem"
+      ],
+      "operations": [
+        "createBook",
+        "downloadCover",
+        "getBook",
+        "listBooks",
+        "uploadCover"
+      ],
+      "cover_param_type": "File",
+      "download_return": "File",
+      "nullable_subtitle": true
+    },
+    "3.1": {
+      "interfaces": [
+        "Book",
+        "BookInput",
+        "BookPage",
+        "EbookFormat",
+        "InventoryEvent",
+        "PrintFormat",
+        "Problem"
+      ],
+      "operations": [
+        "createBook",
+        "downloadCover",
+        "getBook",
+        "listBooks",
+        "uploadCover"
+      ],
+      "cover_param_type": "string",
+      "download_return": "string",
+      "nullable_subtitle": true
+    }
+  },
+  "python": {
+    "3.0": {
+      "models": [
+        "book",
+        "book_input",
+        "book_page",
+        "ebook_format",
+        "inventory_event",
+        "print_format",
+        "problem",
+        "publication_format"
+      ],
+      "cover_param_binary": true,
+      "download_returns_bytes": true,
+      "price_gt_validation": true
+    },
+    "3.1": {
+      "models": [
+        "book",
+        "book_input",
+        "book_page",
+        "ebook_format",
+        "inventory_event",
+        "print_format",
+        "problem",
+        "publication_format"
+      ],
+      "cover_param_binary": true,
+      "download_returns_bytes": false,
+      "price_gt_validation": true
+    }
+  },
+  "java": {
+    "3.0": {
+      "cover_param_type": "File",
+      "download_return": "File"
+    },
+    "3.1": {
+      "cover_param_type": "String",
+      "download_return": "String"
+    }
+  },
+  "constructs": [
+    {
+      "construct": "nullable field (3.0 `nullable: true` vs 3.1 `type: [string, 'null']` union)",
+      "survives_in_3_1_client": true,
+      "evidence": "typescript-axios: 'subtitle'?: string | null in both clients"
+    },
+    {
+      "construct": "binary payload (3.0 `format: binary` vs 3.1 `contentEncoding: binary`)",
+      "survives_in_3_1_client": false,
+      "evidence": "typescript-axios cover param: File (3.0) vs string (3.1); java cover param: File (3.0) vs String (3.1); python upload cover union with bytes (3.0) vs plain str (3.1)"
+    },
+    {
+      "construct": "numeric exclusiveMinimum (3.0 boolean vs 3.1 `exclusiveMinimum: 0`)",
+      "survives_in_3_1_client": true,
+      "evidence": "python client: price uses pydantic Field(gt=0) in both clients"
+    },
+    {
+      "construct": "license SPDX identifier (3.1-only metadata)",
+      "survives_in_3_1_client": null,
+      "evidence": "not part of the generated client surface in either version"
+    }
+  ],
+  "operation_surface_identical": true,
+  "model_surface_identical": true,
+  "operations": [
+    "createBook",
+    "downloadCover",
+    "getBook",
+    "listBooks",
+    "uploadCover"
+  ]
+}
