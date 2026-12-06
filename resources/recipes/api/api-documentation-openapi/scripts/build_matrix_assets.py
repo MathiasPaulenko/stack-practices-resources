@@ -53,6 +53,17 @@ def write_json(rows):
     return payload
 
 
+def mobile_label(tool, layer):
+    parts = tool.split(" ", 2)
+    if tool.startswith("openapi-generator"):
+        versioned, variant = tool.rsplit(" ", 1)
+        version = versioned.split(" ")[1]
+        return f"{variant} client", f"generator {version} · {layer}"
+    name = parts[0] if not tool.startswith(("Redocly", "Swagger")) else " ".join(parts[:2])
+    rest = tool[len(name):].strip()
+    return name, rest if rest else layer
+
+
 def esc(text):
     return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
@@ -60,32 +71,40 @@ def esc(text):
 def svg(rows, mobile=False, lang="en"):
     columns = ["3.0", "3.1", "3.2"]
     colors = {"pass": "#2e8b57", "partial": "#c88900", "fail": "#c54242"}
-    labels = {"en": {"title": "OpenAPI version support observed in the fixture lab", "date": "Measured 2026-12-06 · pinned versions", "pass": "pass", "partial": "partial", "fail": "fail"}, "es": {"title": "Soporte observado por versión de OpenAPI en el laboratorio", "date": "Medido el 2026-12-06 · versiones pineadas", "pass": "pasa", "partial": "parcial", "fail": "falla"}}[lang]
+    labels = {"en": {"title": "OpenAPI version support observed in the fixture lab", "mtitle": "OpenAPI version support in the fixture lab", "date": "Measured 2026-12-06 · pinned versions", "pass": "pass", "partial": "partial", "fail": "fail"}, "es": {"title": "Soporte observado por versión de OpenAPI en el laboratorio", "mtitle": "Soporte medido por versión de OpenAPI", "date": "Medido el 2026-12-06 · versiones pineadas", "pass": "pasa", "partial": "parcial", "fail": "falla"}}[lang]
     if mobile:
-        width, row_h, left, top = 390, 68, 12, 78
-        col_w = 92
-        label_w = 120
+        width, row_h, left, top = 390, 68, 10, 78
+        col_w = 82
+        label_w = 134
     else:
         width, row_h, left, top = 1040, 58, 22, 88
         col_w = 145
         label_w = 560
     height = top + row_h * len(rows) + 34
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">', '<style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.tool{font-size:15px}.head{font-size:13px;font-weight:700;fill:#fff}.small{font-size:11px;fill:#526078}.cell{font-size:12px;font-weight:700;fill:#fff}.row{fill:#f8fafc;stroke:#d9e2ec}.alt{fill:#eef3f8}</style>']
-    out.append(f'<text x="{left}" y="28" style="font-size:20px;font-weight:700">{esc(labels["title"])}</text>')
+    title = labels["mtitle"] if mobile else labels["title"]
+    title_size = 16 if mobile else 20
+    out.append(f'<text x="{left}" y="28" style="font-size:{title_size}px;font-weight:700">{esc(title)}</text>')
     out.append(f'<text x="{left}" y="50" class="small">{esc(labels["date"])}</text>')
     x0 = left + label_w
     out.append(f'<rect x="{left}" y="{top-28}" width="{label_w}" height="28" fill="#23324a"/><text x="{left+10}" y="{top-9}" class="head">Tool</text>')
     for i, col in enumerate(columns):
-        out.append(f'<rect x="{x0+i*col_w}" y="{top-28}" width="{col_w}" height="28" fill="#23324a"/><text x="{x0+i*col_w+38}" y="{top-9}" class="head">OpenAPI {col}</text>')
+        head = col if mobile else f"OpenAPI {col}"
+        hx = x0 + i * col_w + (col_w/2 if mobile else 38)
+        anchor = ' text-anchor="middle"' if mobile else ''
+        out.append(f'<rect x="{x0+i*col_w}" y="{top-28}" width="{col_w}" height="28" fill="#23324a"/><text x="{hx}" y="{top-9}"{anchor} class="head">{head}</text>')
     for r, row in enumerate(rows):
         y = top + r * row_h
         cls = "row alt" if r % 2 else "row"
         out.append(f'<rect class="{cls}" x="{left}" y="{y}" width="{label_w+3*col_w}" height="{row_h}"/>')
-        name = row["tool"] if not mobile else row["tool"].replace("openapi-generator 7.28.0 ", "ogen ")
-        if len(name) > (82 if not mobile else 22):
-            name = name[:(79 if not mobile else 20)] + "…"
+        if mobile:
+            name, sub = mobile_label(row["tool"], row["layer"])
+        else:
+            name, sub = row["tool"], row["layer"]
+            if len(name) > 82:
+                name = name[:79] + "…"
         out.append(f'<text x="{left+10}" y="{y+23}" class="tool">{esc(name)}</text>')
-        out.append(f'<text x="{left+10}" y="{y+41}" class="small">{esc(row["layer"])}</text>')
+        out.append(f'<text x="{left+10}" y="{y+41}" class="small">{esc(sub)}</text>')
         for i, col in enumerate(columns):
             status = row["results"][col]
             cx = x0 + i * col_w + col_w/2
