@@ -1,8 +1,8 @@
 {
   "title": "Data Migration Runbook Template",
   "title_es": "Plantilla de Runbook de Migración de Datos",
-  "description": "Production data migration runbook: pre-migration checklist, strategy selection, dry run execution, row-count validation script, rollback procedure, and post-migration actions.",
-  "description_es": "Runbook de migración de datos en producción: checklist pre-migración, selección de estrategia, prueba en seco, script de validación de conteos de filas, procedimiento de rollback y acciones post-migración.",
+  "description": "Production data migration runbook: header with owners and rollback deadline, dry-run gate, execution table with evidence per step, validation layers, rollback procedure, a filled real-world example, and a reproducible pg_dump/pg_restore benchmark.",
+  "description_es": "Runbook de migración de datos en producción: cabecera con responsables y deadline de rollback, puerta de decisión del dry run, tabla de ejecución con evidencia por paso, capas de validación, procedimiento de rollback, ejemplo rellenado realista y benchmark reproducible de pg_dump/pg_restore.",
   "type": "docs",
   "topic": "devops",
   "slug": "data-migration-runbook-template",
@@ -15,7 +15,10 @@
   "tags": ["data-migration", "runbook", "postgresql", "rollback", "validation", "cdc", "etl", "devops"],
   "files": [
     "migration-runbook.md",
+    "example-filled.md",
     "validate-migration.sh",
+    "bench-dump-restore.sh",
+    "bench-results.csv",
     "README.md",
     "README.es.md"
   ]
