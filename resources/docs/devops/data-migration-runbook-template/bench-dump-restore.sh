@@ -25,6 +25,15 @@ set -euo pipefail
 
 CONTAINER=pgbench16-run
 WORKDIR="$(pwd)/bench-out"
+
+# Git Bash on Windows mangles container paths in docker arguments (MSYS path
+# conversion turns /bench/... into C:/Program Files/Git/bench/...). Neutralize
+# it and use a Windows-form host path for the volume mount.
+VOL_SRC="$WORKDIR"
+if [ -n "${MSYSTEM:-}" ]; then
+  export MSYS_NO_PATHCONV=1
+  VOL_SRC="$(mkdir -p "$WORKDIR" && cd "$WORKDIR" && pwd -W)"
+fi
 mkdir -p "$WORKDIR"
 
 cat > "$WORKDIR/inner.sh" <<'INNER'
@@ -179,7 +188,7 @@ chmod +x "$WORKDIR/inner.sh"
 docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
 docker run -d --name "$CONTAINER" --shm-size=2g \
   -e POSTGRES_PASSWORD=bench \
-  -v "$WORKDIR:/bench" postgres:16 >/dev/null
+  -v "$VOL_SRC:/bench" postgres:16 >/dev/null
 
 echo "waiting for postgres..."
 for i in $(seq 1 30); do
