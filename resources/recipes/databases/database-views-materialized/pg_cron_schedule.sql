@@ -1,27 +1,20 @@
--- PostgreSQL: Schedule Materialized View Refresh with pg_cron
+-- PostgreSQL pg_cron extract. pg_cron must already be in shared_preload_libraries.
 
--- Enable pg_cron extension (requires shared_preload_libraries = 'pg_cron')
 CREATE EXTENSION IF NOT EXISTS pg_cron;
 
--- Schedule a daily refresh at 2 AM
 SELECT cron.schedule(
-    'refresh_monthly_revenue_daily',
-    '0 2 * * *',
-    'REFRESH MATERIALIZED VIEW CONCURRENTLY monthly_revenue_mat'
-);
-
--- Schedule a refresh every 15 minutes for near-real-time dashboards
-SELECT cron.schedule(
-    'refresh_hourly_signups',
+    'refresh_daily_revenue_mat',
     '*/15 * * * *',
-    'REFRESH MATERIALIZED VIEW CONCURRENTLY hourly_signups_mat'
+    $job$REFRESH MATERIALIZED VIEW CONCURRENTLY daily_revenue_mat$job$
 );
 
--- List all scheduled jobs
-SELECT jobid, schedule, command, active FROM cron.job;
+SELECT jobid, jobname, schedule, command, active
+FROM cron.job
+WHERE jobname = 'refresh_daily_revenue_mat';
 
--- Unschedule a job by name
-SELECT cron.unschedule('refresh_monthly_revenue_daily');
-
--- Unschedule a job by ID
-SELECT cron.unschedule(42);
+-- pg_cron records job outcome in cron.job_run_details. The lab also keeps its
+-- own materialized_view_refresh_log so applications can show "data as of".
+SELECT jobid, runid, status, return_message, start_time, end_time
+FROM cron.job_run_details
+ORDER BY runid DESC
+LIMIT 10;

@@ -1,39 +1,65 @@
-# Vistas de Base de Datos & Vistas Materializadas — Companion
+# Laboratorio de vistas y vistas materializadas
 
-Ejemplos SQL ejecutables para la receta de StackPractices
-[Crear y usar vistas y vistas materializadas](https://stackpractices.com/es/recipes/database-views-materialized/).
+Código complementario de la receta de StackPractices sobre vistas y vistas materializadas.
 
-## Archivos
+Es un laboratorio Docker reproducible, no una colección de fragmentos de sintaxis. Carga el mismo reporte lógico en PostgreSQL, SQL Server y MySQL, y mide qué cambia cuando ese reporte es una vista normal, una materialized view de PostgreSQL, una indexed view de SQL Server o una summary table de MySQL.
 
-| Archivo | Base de datos | Descripción |
-|---------|---------------|-------------|
-| `postgresql_views.sql` | PostgreSQL | Vistas regulares, vistas materializadas, refresh CONCURRENTLY, control de acceso |
-| `sqlserver_indexed_view.sql` | SQL Server | SCHEMABINDING, clustered index, NOEXPAND |
-| `mysql_simulated_mv.sql` | MySQL | Vista materializada simulada con tabla + triggers |
-| `pg_cron_schedule.sql` | PostgreSQL | Programar refreshes con pg_cron |
+## Qué cubre
 
-## Inicio rápido
+- **PostgreSQL 16.16**: vista normal, materialized view, refresh bloqueante vs concurrente, `WITH NO DATA`, requisitos inválidos de índice único, staleness, tamaño de objetos y tabla de log de refreshes.
+- **SQL Server 2022 Developer Edition**: vista normal, indexed view con `SCHEMABINDING`, el error real de `COUNT_BIG(*)`, tiempo de lectura con `NOEXPAND` y costo de escritura antes/después de crear la indexed view.
+- **MySQL 8.4**: vista normal, summary table, rebuild con swap atómico usando `RENAME TABLE`, comportamiento de lectores durante el swap, staleness y amplificación de escritura con triggers para un agregado aditivo más simple.
 
-### PostgreSQL
+La receta menciona MariaDB porque operativamente tiene la misma forma —no hay materialized views nativas—, pero el contenedor medido es MySQL 8.4.
 
-```bash
-psql -d tu_database -f postgresql_views.sql
-psql -d tu_database -f pg_cron_schedule.sql
-```
+## Requisitos
 
-### SQL Server
+- Docker con Docker Compose
+- Python 3.12+
+- Paquetes de `requirements.txt`
 
 ```bash
-sqlcmd -S tu_server -d tu_database -i sqlserver_indexed_view.sql
+python -m pip install -r requirements.txt
 ```
 
-### MySQL
+SQL Server necesita memoria suficiente para el contenedor oficial. El laboratorio completo levanta tres bases de datos a la vez.
+
+## Ejecutarlo
 
 ```bash
-mysql -u root -p tu_database < mysql_simulated_mv.sql
+bash scripts/run-lab.sh
 ```
 
-## Fuente
+El script recrea los contenedores, ejecuta los tres experimentos, regenera el dataset de evidencia y los SVG, y elimina el proyecto Docker Compose al salir. En Git Bash de Windows usa `py -3.12` automáticamente si está disponible; si no, usa `python3`. Podés overridearlo con `PYTHON_BIN`.
 
-- [Receta (EN)](https://stackpractices.com/recipes/database-views-materialized/)
-- [Receta (ES)](https://stackpractices.com/es/recipes/database-views-materialized/)
+## Archivos importantes
+
+- `results/postgres-results.json` — timings medidos de PostgreSQL, muestras de lectores durante refresh, tamaños, filas de staleness y errores de requisitos.
+- `results/postgres-errors.txt` — errores exactos de PostgreSQL para índice único faltante/parcial/expresión y para una materialized view no poblada.
+- `results/mysql-results.json` — timings de MySQL para vista/summary table, muestras de lectores durante el swap atómico y costo de escritura con triggers.
+- `results/sqlserver-results.json` — timings de SQL Server, ratio de escritura, edición y el error capturado de `COUNT_BIG(*)`.
+- `results/evidence-matrix.json` — dataset normalizado usado por el artículo.
+- `results/evidence-matrix.md` — matriz operativa en Markdown.
+- `results/dbviews-refresh-timeline*.svg` — visualización de refresh bloqueante vs concurrente en PostgreSQL, desktop/mobile y EN/ES.
+- `results/dbviews-write-cost*.svg` — ratios de costo en el write path, desktop/mobile y EN/ES.
+- `results/dbviews-operational-matrix*.svg` — matriz operativa comparativa, desktop/mobile y EN/ES.
+
+## Resultados medidos que conviene leer dos veces
+
+No son benchmarks universales. Son evidencia reproducible de contenedores Docker locales, medidos el 2026-12-07 con 500.000 orders y 1.000.000 order items.
+
+- Vista normal PostgreSQL: **842ms**; lectura de materialized view: **1,23ms**.
+- Refresh bloqueante PostgreSQL: **741ms**, con una lectura concurrente esperando **737ms**. Refresh concurrente: **690ms**, con latencia máxima de lectura de **1,5ms** y sin errores.
+- Vista normal SQL Server: **145ms**; lectura de indexed view con `NOEXPAND`: **1,66ms**. El batch de 5.000 orders/10.000 items fue **1,44x** más lento después de crear la indexed view.
+- Vista normal MySQL: **1.506ms**; lectura de summary table: **1,35ms**. Rebuild más swap atómico llevó **1.211ms**; los lectores no tuvieron errores, aunque la ventana de metadata lock llevó la lectura máxima a **51ms**.
+- El mantenimiento con triggers de un agregado aditivo más simple hizo el batch de 5.000 inserts **2,15x** más lento.
+
+## Mapa de archivos
+
+- `docker-compose.yml` — contenedores PostgreSQL 16, MySQL 8.4 y SQL Server 2022.
+- `experiments/postgres_lab.py` — harness de medición PostgreSQL.
+- `experiments/mysql_lab.py` — harness de medición MySQL.
+- `experiments/sqlserver_lab.py` — harness de medición SQL Server.
+- `scripts/run-lab.sh` — runner completo.
+- `scripts/build-evidence.py` — dataset normalizado y generador de SVG.
+- `postgresql_views.sql`, `sqlserver_indexed_view.sql`, `mysql_simulated_mv.sql`, `pg_cron_schedule.sql` — extractos SQL cortos para lectores que solo necesitan un motor. La evidencia medida viene de `experiments/` y `results/`.

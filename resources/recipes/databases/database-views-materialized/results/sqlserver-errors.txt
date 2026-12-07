@@ -1,0 +1,2 @@
+grouped_indexed_view_without_count_big:
+(10138, b"Cannot create index on view 'labdb.dbo.BadNoCountBig' because its select list does not include a proper use of COUNT_BIG. Consider adding COUNT_BIG(*) to select list.DB-Lib error message 20018, severity 16:\nGeneral SQL Server error: Check messages from the SQL Server\n")

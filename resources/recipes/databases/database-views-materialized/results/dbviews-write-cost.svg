@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="390" viewBox="0 0 1180 390" role="img" aria-labelledby="title desc">
+<title id="title">Write cost of maintaining precomputed database results</title>
+<desc id="desc">Bar chart comparing write time with and without the maintained result object in each measured database.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">Who pays on the write path?</text>
+<text x="24" y="63" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start">Same batch shape · ratio = write time with maintained result / without it · measured 2026-12-07</text>
+<text x="312" y="140" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">PostgreSQL materialized view</text>
+<rect x="330" y="115" width="318.9048766759514" height="34" rx="6" fill="#38bdf8"/>
+<text x="660.9048766759514" y="138" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">1.03x</text>
+<text x="330" y="172" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">maintenance deferred to refresh</text>
+<text x="312" y="232" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">SQL Server indexed view</text>
+<rect x="330" y="207" width="445.090909090909" height="34" rx="6" fill="#f59e0b"/>
+<text x="787.090909090909" y="230" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">1.44x</text>
+<text x="330" y="264" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">maintained synchronously</text>
+<text x="312" y="324" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">MySQL trigger summary</text>
+<rect x="330" y="299" width="664.5454545454545" height="34" rx="6" fill="#fb7185"/>
+<text x="1006.5454545454545" y="322" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">2.15x</text>
+<text x="330" y="356" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">optional near-real-time variant</text>
+<line x1="484.5454545454545" y1="95" x2="484.5454545454545" y2="344" stroke="#334155"/>
+<text x="484.5454545454545" y="348" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">0.5x</text>
+<line x1="639.090909090909" y1="95" x2="639.090909090909" y2="344" stroke="#334155"/>
+<text x="639.090909090909" y="348" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">1.0x</text>
+<line x1="793.6363636363636" y1="95" x2="793.6363636363636" y2="344" stroke="#334155"/>
+<text x="793.6363636363636" y="348" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">1.5x</text>
+<line x1="948.1818181818181" y1="95" x2="948.1818181818181" y2="344" stroke="#334155"/>
+<text x="948.1818181818181" y="348" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">2.0x</text>
+<text x="24" y="372" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">PostgreSQL measured the same insert batch before/after creating the matview; MySQL measures triggers, not the safer rebuild+swap default.</text>
+</svg>

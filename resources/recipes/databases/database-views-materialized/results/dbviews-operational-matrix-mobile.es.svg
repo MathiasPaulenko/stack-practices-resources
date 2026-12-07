@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="900" viewBox="0 0 640 900" role="img" aria-labelledby="title desc">
+<title id="title">Measured operational matrix for materialized report tables</title>
+<desc id="desc">Mobile card layout of the operational comparison.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="20" y="34" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start">La diferencia operativa es la verdadera feature</text>
+<text x="20" y="58" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">Medido en Docker · 500 mil orders / 1M items</text>
+<rect x="18" y="82" width="604" height="255" rx="12" fill="#1e293b"/>
+<text x="34" y="110" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">PostgreSQL</text>
+<text x="34" y="137" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Objeto</text>
+<text x="34" y="153" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">vista materializada nativa</text>
+<text x="34" y="176" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Mantenimiento</text>
+<text x="34" y="192" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">refresh manual; bloqueante 741ms, concurrent 690ms</text>
+<text x="34" y="215" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Lectores</text>
+<text x="34" y="231" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">blocking refresh made one read wait 737ms; CONCURRENTLY max</text>
+<text x="34" y="247" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">1.5ms</text>
+<text x="34" y="270" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Escrituras</text>
+<text x="34" y="286" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">batch ratio 1.03x; cost deferred to refresh</text>
+<text x="34" y="309" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Frescura</text>
+<text x="34" y="325" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">desfasada hasta refresh; no hay last_refreshed_at incorporado</text>
+<rect x="18" y="352" width="604" height="255" rx="12" fill="#1e293b"/>
+<text x="34" y="380" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">SQL Server</text>
+<text x="34" y="407" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Objeto</text>
+<text x="34" y="423" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">vista indexada</text>
+<text x="34" y="446" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Mantenimiento</text>
+<text x="34" y="462" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">sincrónicamente; índice clustered inicial medido en 79ms</text>
+<text x="34" y="485" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Lectores</text>
+<text x="34" y="501" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">sin ventana de refresh; consistencia mantenida con las tablas base</text>
+<text x="34" y="524" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Escrituras</text>
+<text x="34" y="540" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">batch ratio 1.44x in the lab</text>
+<text x="34" y="563" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Frescura</text>
+<text x="34" y="579" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">actualizada tras cada escritura confirmada</text>
+<rect x="18" y="622" width="604" height="255" rx="12" fill="#1e293b"/>
+<text x="34" y="650" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">MySQL / MariaDB</text>
+<text x="34" y="677" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Objeto</text>
+<text x="34" y="693" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">summary table que controlás</text>
+<text x="34" y="716" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Mantenimiento</text>
+<text x="34" y="732" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">rebuild+atomic swap measured 1211ms; rename step 56ms</text>
+<text x="34" y="755" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Lectores</text>
+<text x="34" y="771" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">0 reader errors; lectura máx. 51ms</text>
+<text x="34" y="794" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Escrituras</text>
+<text x="34" y="810" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">rebuild does not tax writes; optional triggers measured 2.15x</text>
+<text x="34" y="833" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start">Frescura</text>
+<text x="34" y="849" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">desfasada hasta rebuild salvo triggers</text>
+</svg>

@@ -1,0 +1,15 @@
+GroupAggregate (actual rows=164 loops=1)
+  Group Key: ((date_trunc('day'::text, o.created_at))::date)
+  ->  Sort (actual rows=804000 loops=1)
+        Sort Key: ((date_trunc('day'::text, o.created_at))::date), o.order_id
+        Sort Method: external merge  Disk: 27648kB
+        ->  Hash Join (actual rows=804000 loops=1)
+              Hash Cond: (oi.order_id = o.order_id)
+              ->  Seq Scan on order_items oi (actual rows=1004000 loops=1)
+              ->  Hash (actual rows=402000 loops=1)
+                    Buckets: 262144  Batches: 4  Memory Usage: 6746kB
+                    ->  Seq Scan on orders o (actual rows=402000 loops=1)
+                          Filter: (status = 'completed'::text)
+                          Rows Removed by Filter: 100000
+Planning Time: 0.237 ms
+Execution Time: 687.796 ms

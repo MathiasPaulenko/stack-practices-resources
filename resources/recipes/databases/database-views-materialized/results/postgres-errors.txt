@@ -1,0 +1,15 @@
+concurrently_without_unique_index:
+cannot refresh materialized view "public.mv_requirement_test" concurrently
+HINT:  Create a unique index with no WHERE clause on one or more columns of the materialized view.
+
+concurrently_with_partial_unique_index:
+cannot refresh materialized view "public.mv_requirement_test" concurrently
+HINT:  Create a unique index with no WHERE clause on one or more columns of the materialized view.
+
+concurrently_with_expression_unique_index:
+cannot refresh materialized view "public.mv_requirement_test" concurrently
+HINT:  Create a unique index with no WHERE clause on one or more columns of the materialized view.
+
+select_unscannable_with_no_data:
+materialized view "mv_unscannable_test" has not been populated
+HINT:  Use the REFRESH MATERIALIZED VIEW command.

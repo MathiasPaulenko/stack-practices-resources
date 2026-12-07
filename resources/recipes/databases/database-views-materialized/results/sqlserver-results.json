@@ -1,0 +1,28 @@
+{
+  "engine": "SQL Server",
+  "image": "mcr.microsoft.com/mssql/server:2022-latest",
+  "dataset": {
+    "orders": 500000,
+    "order_items": 1000000
+  },
+  "started_at": "2026-12-07T11:13:53Z",
+  "measured_on": "Developer edition container; automatic indexed-view matching is edition-dependent",
+  "version": "16.0.4315.2",
+  "edition": "Developer Edition (64-bit)",
+  "seed_ms": 3975.88,
+  "regular_view_ms": 144.61,
+  "write_without_indexed_view_ms": 64.64,
+  "create_indexed_view_ms": 79.02,
+  "indexed_view_noexpand_ms": 1.66,
+  "write_with_indexed_view_ms": 93.29,
+  "write_ratio": 1.44,
+  "indexed_view_rows": 164,
+  "orders_rows": 510000,
+  "errors": [
+    {
+      "label": "grouped_indexed_view_without_count_big",
+      "error": "(10138, b\"Cannot create index on view 'labdb.dbo.BadNoCountBig' because its select list does not include a proper use of COUNT_BIG. Consider adding COUNT_BIG(*) to select list.DB-Lib error message 20018, severity 16:\\nGeneral SQL Server error: Check messages from the SQL Server\\n\")"
+    }
+  ],
+  "artifact_note": "The write comparison inserts 5,000 orders plus 10,000 items before and after creating the indexed view on the same base tables. SQL Server maintains indexed views synchronously; there is no refresh command."
+}

@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-07T11:13:57Z",
+  "dataset": {
+    "orders": 500000,
+    "order_items": 1000000
+  },
+  "versions": {
+    "postgresql": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "mysql": "8.4.13",
+    "sqlserver": "16.0.4315.2 Developer Edition (64-bit)"
+  },
+  "postgresql": {
+    "regular_view_ms": 841.68,
+    "matview_read_ms": 1.23,
+    "create_matview_ms": 695.74,
+    "blocking_refresh_ms": 740.73,
+    "concurrent_refresh_ms": 689.58,
+    "blocking_max_read_ms": 736.84,
+    "concurrent_max_read_ms": 1.46,
+    "write_ratio": 1.03,
+    "sizes": {
+      "orders_bytes": 53403648,
+      "order_items_bytes": 129703936,
+      "daily_revenue_mat_bytes": 49152,
+      "daily_revenue_mat_rows": 205
+    }
+  },
+  "mysql": {
+    "regular_view_ms": 1506.06,
+    "summary_read_ms": 1.35,
+    "create_summary_ms": 1444.16,
+    "atomic_rebuild_total_ms": 1211.15,
+    "atomic_rename_ms": 56.11,
+    "reader_errors": 0,
+    "trigger_write_ratio": 2.15
+  },
+  "sqlserver": {
+    "regular_view_ms": 144.61,
+    "indexed_view_noexpand_ms": 1.66,
+    "create_indexed_view_ms": 79.02,
+    "write_ratio": 1.44,
+    "count_big_error": "(10138, b\"Cannot create index on view 'labdb.dbo.BadNoCountBig' because its select list does not include a proper use of COUNT_BIG. Consider adding COUNT_BIG(*) to select list.DB-Lib error message 20018, severity 16:\\nGeneral SQL Server error: Check messages from the SQL Server\\n\")"
+  },
+  "matrix_rows": [
+    {
+      "engine": "PostgreSQL",
+      "object": "native materialized view",
+      "maintenance": "manual refresh; blocking 741ms, concurrent 690ms",
+      "readers": "blocking refresh made one read wait 737ms; CONCURRENTLY max 1.5ms",
+      "writers": "batch ratio 1.03x; cost deferred to refresh",
+      "freshness": "stale until refresh; no built-in last_refreshed_at"
+    },
+    {
+      "engine": "SQL Server",
+      "object": "indexed view",
+      "maintenance": "synchronous; initial clustered index measured 79ms",
+      "readers": "no refresh window; consistency maintained with base tables",
+      "writers": "batch ratio 1.44x in the lab",
+      "freshness": "current after each committed write"
+    },
+    {
+      "engine": "MySQL / MariaDB",
+      "object": "summary table you own",
+      "maintenance": "rebuild+atomic swap measured 1211ms; rename step 56ms",
+      "readers": "0 reader errors; max read 51ms",
+      "writers": "rebuild does not tax writes; optional triggers measured 2.15x",
+      "freshness": "stale until rebuild unless triggers maintain it"
+    }
+  ],
+  "write_rows": [
+    {
+      "engine": "PostgreSQL materialized view",
+      "ratio": 1.0317510715986664,
+      "note": "maintenance deferred to refresh",
+      "color": "#38bdf8"
+    },
+    {
+      "engine": "SQL Server indexed view",
+      "ratio": 1.44,
+      "note": "maintained synchronously",
+      "color": "#f59e0b"
+    },
+    {
+      "engine": "MySQL trigger summary",
+      "ratio": 2.15,
+      "note": "optional near-real-time variant",
+      "color": "#fb7185"
+    }
+  ]
+}
