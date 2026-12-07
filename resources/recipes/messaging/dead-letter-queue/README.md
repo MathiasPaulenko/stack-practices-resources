@@ -33,6 +33,18 @@ bash scripts/run-lab.sh
 
 The script recreates the local containers, runs the four experiments, and leaves the measured artifacts in `results/`. It removes the Docker Compose project when it exits.
 
+## Regenerate the management console captures
+
+The RabbitMQ triage screenshots in `results/` are not manual artifacts. `scripts/capture-rabbitmq-triage.py` starts the `rabbitmq` service, dead-letters the poison message with scripted rejections, and crops two pieces of evidence from the management console at `http://localhost:15672` with headless Chromium:
+
+```bash
+python -m pip install pika playwright Pillow
+python -m playwright install chromium
+python scripts/capture-rabbitmq-triage.py
+```
+
+The script removes the Compose project when it finishes; pass `--keep-up` to leave RabbitMQ running for manual inspection (login `guest`/`guest`).
+
 ## Important output files
 
 - `results/rabbitmq-result.json` — observed deliveries, `x-delivery-count`, and the real `x-death` headers.
@@ -42,6 +54,9 @@ The script recreates the local containers, runs the four experiments, and leaves
 - `results/evidence-matrix.json` — normalized dataset used by the article.
 - `results/evidence-matrix.md` — the comparison table in Markdown.
 - `results/dlq-capability-matrix.svg` and `results/dlq-capability-matrix-mobile.svg` — visualizations generated from the measured dataset. The `.es.svg` variants contain the same evidence with Spanish labels.
+- `results/dlq-replay-flow.svg` and `results/dlq-replay-flow-mobile.svg` — the replay-loop diagram with its re-poisoning points, plus `.es.svg` variants. This one is an operational model, not measured output.
+- `results/rabbitmq-triage-dlq-message.webp` — the dead-lettered message in the management console with the `x-death` array expanded.
+- `results/rabbitmq-triage-queue-depth.webp` — the queues overview with the DLQ holding the poison message.
 
 ## Measured results worth reading twice
 
@@ -58,5 +73,7 @@ The share-group lab also exposes a single-broker Kafka trap: without `share.coor
 - `experiments/kafka/src/main/java/com/stackpractices/dlq/ShareGroupDlqExperiment.java` — share consumer that explicitly rejects the poison record.
 - `scripts/run-lab.sh` — end-to-end runner.
 - `scripts/build-evidence-matrix.py` — dataset and SVG generator.
+- `scripts/build-replay-flow-diagram.py` — replay-loop diagram generator.
+- `scripts/capture-rabbitmq-triage.py` — scripted management-console capture.
 
 The root-level `sqs-dlq-setup.sh`, `rabbitmq_dlq_consumer.py`, and `kafka_dlq_consumer.js` files are smaller standalone examples kept for readers who only need one broker. The measured evidence comes from `experiments/` and `results/`.
