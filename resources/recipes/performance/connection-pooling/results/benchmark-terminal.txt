@@ -1,0 +1,50 @@
+connection pooling lab · operations=240 concurrency=12
+clients and services run in the same Docker network; local-container evidence, not a universal benchmark
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource postgres --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python postgres direct mean=24.762ms p95=29.905ms throughput=476.51ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource postgres --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python postgres pooled mean=11.877ms p95=15.37ms throughput=981.0ops/s unique_connections=12 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource mysql --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python mysql    direct mean=10.977ms p95=14.353ms throughput=1060.26ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource mysql --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python mysql    pooled mean=7.17ms p95=9.764ms throughput=1613.04ops/s unique_connections=12 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource redis --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python redis    direct mean=15.202ms p95=21.03ms throughput=772.75ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource redis --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python redis    pooled mean=3.102ms p95=5.08ms throughput=3433.37ops/s unique_connections=12 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource http --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python http     direct mean=9.35ms p95=13.136ms throughput=1125.21ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-python-client python/bench_pool.py --resource http --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+python http     pooled mean=6.844ms p95=12.387ms throughput=1579.74ops/s unique_connections=12 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource postgres --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   postgres direct mean=13.47ms p95=15.159ms throughput=884.81ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource postgres --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   postgres pooled mean=1.448ms p95=2.666ms throughput=8258.73ops/s unique_connections=12 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource mysql --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   mysql    direct mean=7.533ms p95=8.776ms throughput=1563.42ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource mysql --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   mysql    pooled mean=1.576ms p95=2.875ms throughput=7580.13ops/s unique_connections=12 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource redis --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   redis    direct mean=5.884ms p95=7.006ms throughput=2022.66ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource redis --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   redis    pooled mean=0.243ms p95=0.523ms throughput=28933.17ops/s unique_connections=1 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource http --mode direct --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   http     direct mean=13.464ms p95=6.246ms throughput=235.31ops/s unique_connections=240 errors=0
+
+$ docker run --rm --network connection-pooling-lab -v $PWD/results:/app/results -e PGHOST=postgres -e PGPORT=5432 -e MYSQL_HOST=mysql -e MYSQL_PORT=3306 -e REDIS_HOST=redis -e REDIS_PORT=6379 -e HTTP_BASE_URL=http://http-target:8000 connection-pooling-node-client src/bench_pool.js --resource http --mode pooled --operations 240 --concurrency 12 --output /app/results/benchmark-results.jsonl
+node   http     pooled mean=1.504ms p95=1.91ms throughput=7762ops/s unique_connections=12 errors=0

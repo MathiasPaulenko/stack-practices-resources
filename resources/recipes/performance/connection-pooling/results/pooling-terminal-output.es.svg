@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+<title id="title">Salida capturada del benchmark y del agotamiento</title>
+<desc id="desc">Terminal-style rendering of measured stdout excerpts from the reproducible lab.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Salida capturada del benchmark y del agotamiento</text>
+<text x="24" y="62" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">extractos de stdout · generado desde los archivos reales del laboratorio</text>
+<rect x="22" y="82" width="1056" height="505" rx="12" fill="#020617" stroke="#334155"/>
+<text x="44" y="112" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python postgres direct mean=24.762ms p95=29.905ms throughput=476.51ops/s unique_connections=240 errors=0</text>
+<text x="44" y="132" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python postgres pooled mean=11.877ms p95=15.37ms throughput=981.0ops/s unique_connections=12 errors=0</text>
+<text x="44" y="152" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python mysql    direct mean=10.977ms p95=14.353ms throughput=1060.26ops/s unique_connections=240 errors=0</text>
+<text x="44" y="172" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python mysql    pooled mean=7.17ms p95=9.764ms throughput=1613.04ops/s unique_connections=12 errors=0</text>
+<text x="44" y="192" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python redis    direct mean=15.202ms p95=21.03ms throughput=772.75ops/s unique_connections=240 errors=0</text>
+<text x="44" y="212" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python redis    pooled mean=3.102ms p95=5.08ms throughput=3433.37ops/s unique_connections=12 errors=0</text>
+<text x="44" y="232" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python http     direct mean=9.35ms p95=13.136ms throughput=1125.21ops/s unique_connections=240 errors=0</text>
+<text x="44" y="252" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">python http     pooled mean=6.844ms p95=12.387ms throughput=1579.74ops/s unique_connections=12 errors=0</text>
+<text x="44" y="272" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">node   postgres direct mean=13.47ms p95=15.159ms throughput=884.81ops/s unique_connections=240 errors=0</text>
+<text x="44" y="292" fill="#a7f3d0" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">node   postgres pooled mean=1.448ms p95=2.666ms throughput=8258.73ops/s unique_connections=12 errors=0</text>
+<text x="44" y="312" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start"></text>
+<text x="44" y="332" fill="#7dd3fc" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">$ exhaustion demos</text>
+<text x="44" y="352" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">errors: 4</text>
+<text x="44" y="372" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">error_types: ['PoolTimeout']</text>
+<text x="44" y="392" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">third_checkout: PoolTimeout: couldn't get a connection after 0.40 sec</text>
+<text x="44" y="412" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">third_checkout: PoolError: Failed getting connection; pool exhausted</text>
+<text x="44" y="432" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">errors: 4</text>
+<text x="44" y="452" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">error_types: ['ConnectionError']</text>
+<text x="44" y="472" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">unique_connection_ids: 2</text>
+<text x="44" y="492" fill="#cbd5e1" font-family="Consolas,monospace" font-size="13" font-weight="400" text-anchor="start">wall_ms: 3609.6</text>
+</svg>

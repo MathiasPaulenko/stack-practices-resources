@@ -1,0 +1,124 @@
+[
+  {
+    "scenario": "postgres psycopg_pool max_size=2 timeout=0.4s concurrency=6",
+    "successes": 2,
+    "errors": 4,
+    "error_types": [
+      "PoolTimeout"
+    ],
+    "max_ms": 1211.7,
+    "rows": [
+      {
+        "ok": true,
+        "ms": 1211.6649489998963,
+        "connection_id": 774
+      },
+      {
+        "ok": true,
+        "ms": 1211.3435609999215,
+        "connection_id": 775
+      },
+      {
+        "ok": false,
+        "ms": 400.2905229999669,
+        "error": "PoolTimeout",
+        "detail": "couldn't get a connection after 0.40 sec"
+      },
+      {
+        "ok": false,
+        "ms": 400.1383840000017,
+        "error": "PoolTimeout",
+        "detail": "couldn't get a connection after 0.40 sec"
+      },
+      {
+        "ok": false,
+        "ms": 400.167393999709,
+        "error": "PoolTimeout",
+        "detail": "couldn't get a connection after 0.40 sec"
+      },
+      {
+        "ok": false,
+        "ms": 400.1755790000061,
+        "error": "PoolTimeout",
+        "detail": "couldn't get a connection after 0.40 sec"
+      }
+    ]
+  },
+  {
+    "scenario": "postgres two borrowed connections never returned",
+    "third_checkout": "PoolTimeout: couldn't get a connection after 0.40 sec",
+    "after_returning": "checkout succeeds again"
+  },
+  {
+    "scenario": "mysql connector pool_size=2 with both connections checked out",
+    "third_checkout": "PoolError: Failed getting connection; pool exhausted",
+    "after_returning": "checkout succeeds again"
+  },
+  {
+    "scenario": "redis-py BlockingConnectionPool max_connections=2 timeout=0.5s concurrency=6 with BLPOP",
+    "successes": 2,
+    "errors": 4,
+    "error_types": [
+      "ConnectionError"
+    ],
+    "max_ms": 2061.0,
+    "rows": [
+      {
+        "ok": true,
+        "ms": 2061.0068229998433
+      },
+      {
+        "ok": true,
+        "ms": 2060.5106059997524
+      },
+      {
+        "ok": false,
+        "ms": 500.22663800018563,
+        "error": "ConnectionError",
+        "detail": "No connection available."
+      },
+      {
+        "ok": false,
+        "ms": 500.1351959999738,
+        "error": "ConnectionError",
+        "detail": "No connection available."
+      },
+      {
+        "ok": false,
+        "ms": 500.14392999992197,
+        "error": "ConnectionError",
+        "detail": "No connection available."
+      },
+      {
+        "ok": false,
+        "ms": 500.17612600004213,
+        "error": "ConnectionError",
+        "detail": "No connection available."
+      }
+    ]
+  },
+  {
+    "scenario": "urllib3 HTTPAdapter pool_maxsize=2 pool_block=true concurrency=6",
+    "unique_connection_ids": 2,
+    "connection_ids": [
+      578,
+      579
+    ],
+    "wall_ms": 3609.6,
+    "max_request_ms": 3607.2
+  },
+  {
+    "scenario": "urllib3 HTTPAdapter pool_maxsize=2 pool_block=false concurrency=6",
+    "unique_connection_ids": 6,
+    "connection_ids": [
+      582,
+      583,
+      584,
+      585,
+      586,
+      587
+    ],
+    "wall_ms": 1207.2,
+    "max_request_ms": 1204.8
+  }
+]

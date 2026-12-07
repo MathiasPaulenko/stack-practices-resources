@@ -1,0 +1,8 @@
+Dockerized Maven validation
+
+command: MSYS_NO_PATHCONV=1 docker run --rm -v "$PWD/java:/workspace" -w /workspace maven:3.9.11-eclipse-temurin-21 mvn -q -DskipTests package
+exit_code: 0
+validated_at: 2026-12-07T15:03:04.687896+00:00
+artifact: java/target/connection-pooling-lab-1.0.0.jar
+artifact_sha256: 3462f9739697ef7fb61ace7b4615dbb651e1205e69c4b7dff06d02008b8cd05e
+note: Maven runs quietly because of -q; the exit code and generated artifact are the validation evidence.

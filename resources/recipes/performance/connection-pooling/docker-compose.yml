@@ -1,0 +1,68 @@
+networks:
+  lab:
+    name: connection-pooling-lab
+
+services:
+  postgres:
+    image: postgres:16.11
+    networks: [lab]
+    container_name: connection-pooling-postgres
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    ports:
+      - "55432:5432"
+    volumes:
+      - ./init/postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d bench"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mysql:
+    image: mysql:8.4.7
+    networks: [lab]
+    container_name: connection-pooling-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: localdev
+      MYSQL_DATABASE: bench
+      MYSQL_USER: bench
+      MYSQL_PASSWORD: bench
+    ports:
+      - "33306:3306"
+    volumes:
+      - ./init/mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -ubench -pbench --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  redis:
+    image: redis:8.2.2
+    networks: [lab]
+    container_name: connection-pooling-redis
+    ports:
+      - "56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  http-target:
+    image: python:3.12.12-slim
+    networks: [lab]
+    container_name: connection-pooling-http-target
+    command: ["python", "/app/http_server.py", "--port", "8000"]
+    ports:
+      - "18080:8000"
+    volumes:
+      - ./http_server.py:/app/http_server.py:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/fast', timeout=2).read()\""]
+      interval: 2s
+      timeout: 3s
+      retries: 20
