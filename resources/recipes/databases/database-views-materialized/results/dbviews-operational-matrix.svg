@@ -2,7 +2,7 @@
 <title id="title">Measured operational matrix for materialized report tables</title>
 <desc id="desc">Matrix comparing PostgreSQL materialized views, SQL Server indexed views, and MySQL summary tables.</desc>
 <rect width="100%" height="100%" fill="#0f172a"/>
-<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">The operational difference is the real feature</text>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">The operational difference is the deciding factor</text>
 <text x="24" y="63" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start">Measured in Docker on 2026-12-07 · same logical report, 500k orders / 1M items</text>
 <rect x="20" y="92" width="1280" height="44" rx="8" fill="#1e293b"/>
 <text x="34" y="120" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start">Engine</text>

@@ -1,6 +1,7 @@
 """Build the measured database-views dataset and SVG evidence visualizations."""
 import json
 import math
+import re
 import time
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -188,21 +189,73 @@ def build_matrix(pg, mysql, sqlserver):
             "freshness": "stale until rebuild unless triggers maintain it",
         },
     ]
+    pg_ratio = pg["write_with_matview_ms"] / pg["write_without_matview_ms"]
+    es_rows = [
+        {
+            "engine": "PostgreSQL",
+            "object": "vista materializada nativa",
+            "maintenance": f"refresh manual; bloqueante {pg['refreshes'][0]['refresh_ms']:.0f}ms, concurrente {pg['refreshes'][1]['refresh_ms']:.0f}ms",
+            "readers": f"el refresh bloqueante hizo esperar una lectura {pg['refreshes'][0]['reader_max_ms']:.0f}ms; CONCURRENTLY máx. {pg['refreshes'][1]['reader_max_ms']:.1f}ms",
+            "writers": f"ratio de batch {pg_ratio:.2f}x; costo diferido al refresh",
+            "freshness": "desfasada hasta refresh; no hay last_refreshed_at incorporado",
+        },
+        {
+            "engine": "SQL Server",
+            "object": "vista indexada",
+            "maintenance": f"sincrónico; índice clustered inicial medido en {sqlserver['create_indexed_view_ms']:.0f}ms",
+            "readers": "sin ventana de refresh; consistencia mantenida con las tablas base",
+            "writers": f"ratio de batch {sqlserver['write_ratio']:.2f}x en el laboratorio",
+            "freshness": "actualizada tras cada escritura confirmada",
+        },
+        {
+            "engine": "MySQL / MariaDB",
+            "object": "summary table propia",
+            "maintenance": f"rebuild+swap atómico medido en {mysql['atomic_rebuild']['total_ms']:.0f}ms; rename {mysql['atomic_rebuild']['rename_ms']:.0f}ms",
+            "readers": f"{len(mysql['atomic_rebuild']['reader_errors'])} errores de lectura; lectura máx. {mysql['atomic_rebuild']['reader_max_ms']:.0f}ms",
+            "writers": f"rebuild no castiga escrituras; triggers opcionales midieron {mysql['trigger_write_ratio']:.2f}x",
+            "freshness": "desfasada hasta rebuild salvo triggers",
+        },
+    ]
     columns = ["object", "maintenance", "readers", "writers", "freshness"]
-    headings = ["Object", "Maintenance", "Readers", "Writers", "Freshness"]
+    labels = {
+        "en": {
+            "headings": ["Object", "Maintenance", "Readers", "Writers", "Freshness"],
+            "engine": "Engine",
+            "title": "Measured operational matrix for materialized report tables",
+            "desc": "Matrix comparing PostgreSQL materialized views, SQL Server indexed views, and MySQL summary tables.",
+            "mobile_desc": "Mobile card layout of the operational comparison.",
+            "headline": "The operational difference is the deciding factor",
+            "sub_desktop": "Measured in Docker on 2026-12-07 · same logical report, 500k orders / 1M items",
+            "sub_mobile": "Measured in Docker · 500k orders / 1M items",
+            "foot": "SQL Server edition note: the lab used Developer Edition; automatic indexed-view matching depends on edition/environment.",
+        },
+        "es": {
+            "headings": ["Objeto", "Mantenimiento", "Lectores", "Escrituras", "Frescura"],
+            "engine": "Motor",
+            "title": "Matriz operativa medida para tablas de reportes materializados",
+            "desc": "Matriz que compara vistas materializadas PostgreSQL, indexed views SQL Server y summary tables MySQL.",
+            "mobile_desc": "Tarjetas móviles de la comparación operativa.",
+            "headline": "La diferencia operativa es la parte decisiva",
+            "sub_desktop": "Medido en Docker el 2026-12-07 · mismo reporte lógico, 500 mil orders / 1M items",
+            "sub_mobile": "Medido en Docker · 500 mil orders / 1M items",
+            "foot": "Nota de edición SQL Server: el laboratorio usó Developer Edition; el matching automático depende de edición/entorno.",
+        },
+    }
 
-    def desktop():
+    def desktop(data_rows, locale):
+        t = labels[locale]
+        headings = t["headings"]
         width, height = 1320, 520
-        parts = svg_header(width, height, "Measured operational matrix for materialized report tables", "Matrix comparing PostgreSQL materialized views, SQL Server indexed views, and MySQL summary tables.")
-        parts.append(txt(24, 38, "The operational difference is the real feature", 24, "#f8fafc", "700"))
-        parts.append(txt(24, 63, "Measured in Docker on 2026-12-07 · same logical report, 500k orders / 1M items", 13, "#94a3b8"))
+        parts = svg_header(width, height, t["title"], t["desc"])
+        parts.append(txt(24, 38, t["headline"], 24, "#f8fafc", "700"))
+        parts.append(txt(24, 63, t["sub_desktop"], 13, "#94a3b8"))
         x0, y0, label_w, col_w, row_h = 20, 92, 150, 220, 116
         parts.append(f'<rect x="{x0}" y="{y0}" width="{width-40}" height="44" rx="8" fill="#1e293b"/>')
-        parts.append(txt(x0+14, y0+28, "Engine", 12, "#93c5fd", "700"))
+        parts.append(txt(x0+14, y0+28, t["engine"], 12, "#93c5fd", "700"))
         for i, h in enumerate(headings):
             parts.append(txt(x0+label_w+i*col_w+12, y0+28, h, 12, "#93c5fd", "700"))
         y = y0 + 50
-        for row in rows:
+        for row in data_rows:
             parts.append(f'<rect x="{x0}" y="{y}" width="{width-40}" height="{row_h-8}" rx="8" fill="#111c2e"/>')
             parts.append(txt(x0+14, y+32, row["engine"], 15, "#f8fafc", "700"))
             for i, key in enumerate(columns):
@@ -211,17 +264,19 @@ def build_matrix(pg, mysql, sqlserver):
                 for j, line in enumerate(lines):
                     parts.append(txt(xx, y+25+j*18, line, 11, "#cbd5e1"))
             y += row_h
-        parts.append(txt(24, height-22, "SQL Server edition note: the lab used Developer Edition; automatic indexed-view matching depends on edition/environment.", 11, "#94a3b8"))
+        parts.append(txt(24, height-22, t["foot"], 11, "#94a3b8"))
         parts.append("</svg>")
         return "\n".join(parts)
 
-    def mobile():
+    def mobile(data_rows, locale):
+        t = labels[locale]
+        headings = t["headings"]
         width, height = 640, 900
-        parts = svg_header(width, height, "Measured operational matrix for materialized report tables", "Mobile card layout of the operational comparison.")
-        parts.append(txt(20, 34, "The operational difference is the real feature", 20, "#f8fafc", "700"))
-        parts.append(txt(20, 58, "Measured in Docker · 500k orders / 1M items", 12, "#94a3b8"))
+        parts = svg_header(width, height, t["title"], t["mobile_desc"])
+        parts.append(txt(20, 34, t["headline"], 20, "#f8fafc", "700"))
+        parts.append(txt(20, 58, t["sub_mobile"], 12, "#94a3b8"))
         y = 82
-        for row in rows:
+        for row in data_rows:
             parts.append(f'<rect x="18" y="{y}" width="{width-36}" height="255" rx="12" fill="#1e293b"/>')
             parts.append(txt(34, y+28, row["engine"], 17, "#f8fafc", "700"))
             yy = y + 55
@@ -236,12 +291,18 @@ def build_matrix(pg, mysql, sqlserver):
         parts.append("</svg>")
         return "\n".join(parts)
 
-    write(RESULTS / "dbviews-operational-matrix.svg", desktop())
-    write(RESULTS / "dbviews-operational-matrix-mobile.svg", mobile())
+    write(RESULTS / "dbviews-operational-matrix.svg", desktop(rows, "en"))
+    write(RESULTS / "dbviews-operational-matrix-mobile.svg", mobile(rows, "en"))
+    write(RESULTS / "dbviews-operational-matrix.es.svg", desktop(es_rows, "es"))
+    write(RESULTS / "dbviews-operational-matrix-mobile.es.svg", mobile(es_rows, "es"))
     return rows
 
 
 TRANSLATIONS = {
+    "PostgreSQL refresh blocking measured with a concurrent reader": "Bloqueo de refresh PostgreSQL medido con un lector concurrente",
+    "Line chart comparing read latency while REFRESH MATERIALIZED VIEW runs with and without CONCURRENTLY.": "Gráfico de latencia de lectura mientras REFRESH MATERIALIZED VIEW corre con y sin CONCURRENTLY.",
+    "Write cost of maintaining precomputed database results": "Costo de escritura de mantener resultados precomputados",
+    "Bar chart comparing write time with and without the maintained result object in each measured database.": "Gráfico de barras del tiempo de escritura con y sin el objeto mantenido en cada base medida.",
     "What happens to readers during PostgreSQL refresh?": "¿Qué les pasa a los lectores durante el refresh de PostgreSQL?",
     "500k orders · 1M order items · PostgreSQL 16.16 container · measured 2026-12-07": "500 mil orders · 1M order items · contenedor PostgreSQL 16.16 · medido el 2026-12-07",
     "refresh": "refresh",
@@ -279,11 +340,20 @@ TRANSLATIONS = {
 }
 
 
+def localize_decimal_text(text):
+    def replace_in_text_node(match):
+        content = re.sub(r"(?<=\d)\.(?=\d)", ",", match.group(1))
+        return f">{content}<"
+
+    localized = re.sub(r">([^<>]+)<", replace_in_text_node, text)
+    return localized.replace("PostgreSQL 16,16", "PostgreSQL 16.16")
+
+
 def translate_file(source, target):
     text = source.read_text(encoding="utf-8")
     for en, es in sorted(TRANSLATIONS.items(), key=lambda kv: len(kv[0]), reverse=True):
         text = text.replace(en, es)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(localize_decimal_text(text), encoding="utf-8")
 
 
 def main():
@@ -339,9 +409,11 @@ def main():
         md.append(f"| {row['engine']} | {row['object']} | {row['maintenance']} | {row['readers']} | {row['writers']} | {row['freshness']} |")
     write(RESULTS / "evidence-matrix.md", "\n".join(md) + "\n")
 
-    for stem in ["dbviews-refresh-timeline", "dbviews-write-cost", "dbviews-operational-matrix"]:
+    for stem in ["dbviews-refresh-timeline", "dbviews-write-cost"]:
         translate_file(RESULTS / f"{stem}.svg", RESULTS / f"{stem}.es.svg")
         translate_file(RESULTS / f"{stem}-mobile.svg", RESULTS / f"{stem}-mobile.es.svg")
+    for path in RESULTS.glob("dbviews-*.es.svg"):
+        path.write_text(localize_decimal_text(path.read_text(encoding="utf-8")), encoding="utf-8")
     print("built evidence matrix and SVG visualizations")
 
 
