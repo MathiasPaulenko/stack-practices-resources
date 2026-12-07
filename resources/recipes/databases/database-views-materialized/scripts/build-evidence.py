@@ -98,23 +98,277 @@ def build_refresh_timeline(pg):
     write(RESULTS / "dbviews-refresh-timeline-mobile.svg", chart(640, 555, True))
 
 
+def build_read_cost(pg, mysql, sqlserver):
+    rows = [
+        {"engine": "PostgreSQL", "object": "regular_view", "ms": pg["regular_view_ms"], "kind": "regular"},
+        {"engine": "PostgreSQL", "object": "matview", "ms": pg["matview_read_ms"], "kind": "stored"},
+        {"engine": "SQL Server", "object": "regular_view", "ms": sqlserver["regular_view_ms"], "kind": "regular"},
+        {"engine": "SQL Server", "object": "indexed_view", "ms": sqlserver["indexed_view_noexpand_ms"], "kind": "stored"},
+        {"engine": "MySQL", "object": "regular_view", "ms": mysql["regular_view_ms"], "kind": "regular"},
+        {"engine": "MySQL", "object": "summary_table", "ms": mysql["summary_read_ms"], "kind": "stored"},
+    ]
+    object_labels = {
+        "regular_view": {"en": "regular view", "es": "vista normal"},
+        "matview": {"en": "materialized view", "es": "materialized view"},
+        "indexed_view": {"en": "indexed view (NOEXPAND)", "es": "indexed view (NOEXPAND)"},
+        "summary_table": {"en": "summary table", "es": "summary table"},
+    }
+    labels = {
+        "en": {
+            "title": "How much does one report read cost?",
+            "mobile_title": "Read cost per report execution",
+            "desc": "Horizontal bar chart comparing regular-view reads with stored or indexed results on a log scale.",
+            "subtitle": "Same logical report · 500k orders / 1M items · log scale",
+            "mobile_subtitle": "500k orders / 1M items · log scale",
+            "regular": "re-executed query",
+            "stored": "stored/indexed result",
+            "foot": "Log scale. Compare object behavior within each engine, not engines against each other.",
+            "mobile_foot": "Log scale. Compare objects within each engine.",
+        },
+        "es": {
+            "title": "¿Cuánto cuesta leer el reporte una vez?",
+            "mobile_title": "Costo de lectura por ejecución",
+            "desc": "Barras horizontales que comparan lecturas de vistas normales con resultados almacenados o indexados en escala logarítmica.",
+            "subtitle": "Mismo reporte lógico · 500 mil orders / 1M items · escala logarítmica",
+            "mobile_subtitle": "500 mil orders / 1M items · escala logarítmica",
+            "regular": "query re-ejecutada",
+            "stored": "resultado almacenado/indexado",
+            "foot": "Escala logarítmica. Compará objetos dentro de cada motor, no motores entre sí.",
+            "mobile_foot": "Escala logarítmica. Compará objetos dentro de cada motor.",
+        },
+    }
+
+    def chart(width, height, mobile, locale):
+        t = labels[locale]
+        title = t["mobile_title"] if mobile else t["title"]
+        subtitle = t["mobile_subtitle"] if mobile else t["subtitle"]
+        parts = svg_header(width, height, t["title"], t["desc"])
+        parts.append(txt(24 if not mobile else 20, 38 if not mobile else 34, title, 24 if not mobile else 20, "#f8fafc", "700"))
+        parts.append(txt(24 if not mobile else 20, 63 if not mobile else 58, subtitle, 13 if not mobile else 12, "#94a3b8"))
+
+        lo, hi = math.log10(0.8), math.log10(2000)
+        if mobile:
+            bar_x, max_w, y, row_h = 28, 520, 98, 68
+        else:
+            bar_x, max_w, y, row_h = 390, 680, 100, 52
+
+        def sx(value):
+            return bar_x + ((math.log10(max(value, 0.8)) - lo) / (hi - lo)) * max_w
+
+        for tick in [1, 10, 100, 1000]:
+            xx = sx(tick)
+            parts.append(f'<line x1="{xx:.1f}" y1="88" x2="{xx:.1f}" y2="{height-68}" stroke="#334155"/>')
+            parts.append(txt(xx, height - 48, f"{tick}ms", 11, "#94a3b8", "400", "middle"))
+
+        for row in rows:
+            object_name = object_labels[row["object"]][locale]
+            color = "#fb7185" if row["kind"] == "regular" else "#38bdf8"
+            value = f"{row['ms']:.2f}ms"
+            bar_w = max(3, sx(row["ms"]) - bar_x)
+            if mobile:
+                parts.append(txt(28, y, f"{row['engine']} · {object_name}", 13, "#f8fafc", "700"))
+                parts.append(f'<rect x="{bar_x}" y="{y+12}" width="{bar_w:.1f}" height="20" rx="4" fill="{color}"/>')
+                parts.append(txt(bar_x + bar_w + 8, y + 27, value, 12, "#e2e8f0", "700"))
+            else:
+                parts.append(txt(bar_x - 18, y + 19, f"{row['engine']} · {object_name}", 14, "#f8fafc", "700", "end"))
+                parts.append(f'<rect x="{bar_x}" y="{y}" width="{bar_w:.1f}" height="26" rx="5" fill="{color}"/>')
+                parts.append(txt(bar_x + bar_w + 10, y + 19, value, 13, "#e2e8f0", "700"))
+            y += row_h
+
+        legend_y = height - 28 if not mobile else height - 24
+        if not mobile:
+            parts.append(f'<rect x="780" y="72" width="12" height="12" rx="2" fill="#fb7185"/>')
+            parts.append(txt(798, 83, t["regular"], 11, "#94a3b8"))
+            parts.append(f'<rect x="950" y="72" width="12" height="12" rx="2" fill="#38bdf8"/>')
+            parts.append(txt(968, 83, t["stored"], 11, "#94a3b8"))
+            parts.append(txt(24, legend_y, t["foot"], 11, "#94a3b8"))
+        else:
+            parts.append(txt(20, legend_y, t["mobile_foot"], 11, "#94a3b8"))
+        parts.append("</svg>")
+        return "\n".join(parts)
+
+    write(RESULTS / "dbviews-read-cost.svg", chart(1180, 480, False, "en"))
+    write(RESULTS / "dbviews-read-cost-mobile.svg", chart(640, 590, True, "en"))
+    write(RESULTS / "dbviews-read-cost.es.svg", chart(1180, 480, False, "es"))
+    write(RESULTS / "dbviews-read-cost-mobile.es.svg", chart(640, 590, True, "es"))
+    return rows
+
+
+def build_mysql_swap_timeline(mysql):
+    atomic = mysql["atomic_rebuild"]
+    samples = atomic["reader_samples"]
+    max_sample = max(samples, key=lambda s: s["read_ms"])
+    labels = {
+        "en": {
+            "title": "MySQL atomic swap: what readers actually saw",
+            "mobile_title": "MySQL swap: reader impact",
+            "desc": "Line chart of individual read latencies while a MySQL summary table is rebuilt and atomically renamed.",
+            "subtitle": "137 reader samples during rebuild+RENAME TABLE · MySQL 8.4.13",
+            "mobile_subtitle": "137 samples during rebuild+rename · MySQL 8.4.13",
+            "max": "max",
+            "samples": "samples",
+            "errors": "errors",
+            "time_axis": "time since reader thread started (ms)",
+            "foot": "Log scale. The isolated 51ms spike lines up with the atomic rename/metadata-lock boundary; no read failed.",
+            "mobile_foot": "Log scale. One 51ms spike near rename; no read failed.",
+        },
+        "es": {
+            "title": "Swap atómico MySQL: lo que vieron los lectores",
+            "mobile_title": "Swap MySQL: efecto en lectores",
+            "desc": "Gráfico de latencias individuales de lectura mientras una summary table MySQL se reconstruye y renombra atómicamente.",
+            "subtitle": "137 muestras de lectura durante rebuild+RENAME TABLE · MySQL 8.4.13",
+            "mobile_subtitle": "137 muestras durante rebuild+rename · MySQL 8.4.13",
+            "max": "máx.",
+            "samples": "muestras",
+            "errors": "errores",
+            "time_axis": "tiempo desde el inicio del lector (ms)",
+            "foot": "Escala logarítmica. El pico aislado de 51ms coincide con el rename atómico/metadata lock; ninguna lectura falló.",
+            "mobile_foot": "Escala logarítmica. Un pico de 51ms cerca del rename; ninguna lectura falló.",
+        },
+    }
+
+    def chart(width, height, mobile, locale):
+        t = labels[locale]
+        title = t["mobile_title"] if mobile else t["title"]
+        subtitle = t["mobile_subtitle"] if mobile else t["subtitle"]
+        parts = svg_header(width, height, t["title"], t["desc"])
+        parts.append(txt(24 if not mobile else 20, 38 if not mobile else 34, title, 24 if not mobile else 20, "#f8fafc", "700"))
+        parts.append(txt(24 if not mobile else 20, 63 if not mobile else 58, subtitle, 13 if not mobile else 12, "#94a3b8"))
+
+        left = 82 if not mobile else 58
+        right = width - 38
+        top = 100 if not mobile else 92
+        bottom = height - 82
+        max_t = 1700
+        lo, hi = math.log10(0.5), math.log10(100)
+
+        def sx(value):
+            return left + (value / max_t) * (right - left)
+
+        def sy(value):
+            return bottom - ((math.log10(max(value, 0.5)) - lo) / (hi - lo)) * (bottom - top)
+
+        parts.append(f'<rect x="{left-22}" y="{top-20}" width="{right-left+44}" height="{bottom-top+58}" rx="12" fill="#1e293b"/>')
+        for tick in [1, 10, 50]:
+            yy = sy(tick)
+            parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{right}" y2="{yy:.1f}" stroke="#334155"/>')
+            parts.append(txt(left - 8, yy + 4, f"{tick}ms", 10, "#94a3b8", "400", "end"))
+        x_ticks = [0, 250, 500, 750, 1000, 1250, 1500] if not mobile else [0, 500, 1000, 1500]
+        for tick in x_ticks:
+            xx = sx(tick)
+            parts.append(f'<line x1="{xx:.1f}" y1="{bottom}" x2="{xx:.1f}" y2="{bottom+5}" stroke="#64748b"/>')
+            parts.append(txt(xx, bottom + 22, str(tick), 10, "#94a3b8", "400", "middle"))
+        parts.append(txt((left + right) / 2, bottom + 40, t["time_axis"], 10, "#94a3b8", "400", "middle"))
+
+        points = " ".join(f"{sx(s['t_ms']):.1f},{sy(s['read_ms']):.1f}" for s in samples)
+        parts.append(f'<polyline points="{points}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+        mx, my = sx(max_sample["t_ms"]), sy(max_sample["read_ms"])
+        parts.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="5" fill="#fb7185"/>')
+        label = f"{t['max']} {max_sample['read_ms']:.2f}ms · {max_sample['t_ms']:.0f}ms"
+        parts.append(txt(mx - 8, my - 12, label, 11, "#f8fafc", "700", "end"))
+        stats = f"{len(samples)} {t['samples']} · {len(atomic['reader_errors'])} {t['errors']}"
+        parts.append(txt(right, top - 6, stats, 11, "#e2e8f0", "700", "end"))
+        parts.append(txt(24 if not mobile else 20, height - 18, t["mobile_foot"] if mobile else t["foot"], 11, "#94a3b8"))
+        parts.append("</svg>")
+        return "\n".join(parts)
+
+    write(RESULTS / "dbviews-mysql-swap-timeline.svg", chart(1180, 430, False, "en"))
+    write(RESULTS / "dbviews-mysql-swap-timeline-mobile.svg", chart(640, 455, True, "en"))
+    write(RESULTS / "dbviews-mysql-swap-timeline.es.svg", chart(1180, 430, False, "es"))
+    write(RESULTS / "dbviews-mysql-swap-timeline-mobile.es.svg", chart(640, 455, True, "es"))
+    return {"samples": len(samples), "max_read_ms": atomic["reader_max_ms"], "errors": len(atomic["reader_errors"])}
+
+
+def build_storage_compression(pg):
+    sizes = pg["sizes"]
+    rows = [
+        {"name": "orders", "bytes": sizes["orders_bytes"], "color": "#fb7185"},
+        {"name": "order_items", "bytes": sizes["order_items_bytes"], "color": "#f59e0b"},
+        {"name": "daily_revenue_mat", "bytes": sizes["daily_revenue_mat_bytes"], "color": "#38bdf8"},
+    ]
+    labels = {
+        "en": {
+            "title": "What does the stored aggregate replace?",
+            "mobile_title": "Stored aggregate size",
+            "desc": "Log-scale bar chart comparing PostgreSQL base-table storage with the materialized aggregate storage.",
+            "subtitle": "pg_total_relation_size · includes indexes · log scale",
+            "foot": "The 48KiB materialized result stores 205 day rows. This is compression by aggregation, not a storage-format benchmark.",
+            "mobile_foot": "48KiB result · 205 day rows · aggregation, not compression format.",
+        },
+        "es": {
+            "title": "¿Qué reemplaza el agregado almacenado?",
+            "mobile_title": "Tamaño del agregado almacenado",
+            "desc": "Barras en escala logarítmica que comparan storage de tablas base PostgreSQL con el agregado materializado.",
+            "subtitle": "pg_total_relation_size · incluye índices · escala logarítmica",
+            "foot": "El resultado materializado de 48KiB guarda 205 filas por día. Es compresión por agregación, no un benchmark de formato de storage.",
+            "mobile_foot": "Resultado de 48KiB · 205 filas por día · agregación, no formato de compresión.",
+        },
+    }
+
+    def fmt_bytes(value):
+        if value >= 1024 * 1024:
+            amount = f"{value / (1024 * 1024):.1f}".rstrip("0").rstrip(".")
+            return f"{amount}MiB"
+        return f"{value / 1024:.0f}KiB"
+
+    def chart(width, height, mobile, locale):
+        t = labels[locale]
+        title = t["mobile_title"] if mobile else t["title"]
+        parts = svg_header(width, height, t["title"], t["desc"])
+        parts.append(txt(24 if not mobile else 20, 38 if not mobile else 34, title, 24 if not mobile else 20, "#f8fafc", "700"))
+        parts.append(txt(24 if not mobile else 20, 63 if not mobile else 58, t["subtitle"], 13 if not mobile else 12, "#94a3b8"))
+        lo, hi = math.log10(32 * 1024), math.log10(160 * 1024 * 1024)
+        bar_x, max_w = (230, 780) if not mobile else (150, 400)
+        y, row_h = (112, 72) if not mobile else (105, 78)
+
+        def sx(value):
+            return bar_x + ((math.log10(value) - lo) / (hi - lo)) * max_w
+
+        for tick in [64 * 1024, 1024 * 1024, 16 * 1024 * 1024, 128 * 1024 * 1024]:
+            xx = sx(tick)
+            parts.append(f'<line x1="{xx:.1f}" y1="90" x2="{xx:.1f}" y2="{height-64}" stroke="#334155"/>')
+            parts.append(txt(xx, height - 44, fmt_bytes(tick), 10, "#94a3b8", "400", "middle"))
+
+        for row in rows:
+            parts.append(txt(bar_x - 14, y + 21, row["name"], 14 if not mobile else 12, "#f8fafc", "700", "end"))
+            bar_w = max(3, sx(row["bytes"]) - bar_x)
+            parts.append(f'<rect x="{bar_x}" y="{y}" width="{bar_w:.1f}" height="28" rx="5" fill="{row["color"]}"/>')
+            parts.append(txt(bar_x + bar_w + 10, y + 20, fmt_bytes(row["bytes"]), 13 if not mobile else 12, "#e2e8f0", "700"))
+            y += row_h
+        parts.append(txt(24 if not mobile else 20, height - 18, t["mobile_foot"] if mobile else t["foot"], 11, "#94a3b8"))
+        parts.append("</svg>")
+        return "\n".join(parts)
+
+    write(RESULTS / "dbviews-storage-compression.svg", chart(1180, 360, False, "en"))
+    write(RESULTS / "dbviews-storage-compression-mobile.svg", chart(640, 390, True, "en"))
+    write(RESULTS / "dbviews-storage-compression.es.svg", chart(1180, 360, False, "es"))
+    write(RESULTS / "dbviews-storage-compression-mobile.es.svg", chart(640, 390, True, "es"))
+    return rows
+
+
 def build_write_chart(pg, mysql, sqlserver):
     rows = [
         {
             "engine": "PostgreSQL materialized view",
             "ratio": pg["write_with_matview_ms"] / pg["write_without_matview_ms"],
+            "before_ms": pg["write_without_matview_ms"],
+            "after_ms": pg["write_with_matview_ms"],
             "note": "maintenance deferred to refresh",
             "color": "#38bdf8",
         },
         {
             "engine": "SQL Server indexed view",
             "ratio": sqlserver["write_ratio"],
+            "before_ms": sqlserver["write_without_indexed_view_ms"],
+            "after_ms": sqlserver["write_with_indexed_view_ms"],
             "note": "maintained synchronously",
             "color": "#f59e0b",
         },
         {
             "engine": "MySQL trigger summary",
             "ratio": mysql["trigger_write_ratio"],
+            "before_ms": mysql["trigger_insert_baseline_ms"],
+            "after_ms": mysql["trigger_insert_with_trigger_ms"],
             "note": "optional near-real-time variant",
             "color": "#fb7185",
         },
@@ -139,7 +393,7 @@ def build_write_chart(pg, mysql, sqlserver):
                 parts.append(txt(38, y + 30, row["engine"], 16, "#f8fafc", "700"))
                 parts.append(f'<rect x="38" y="{y+50}" width="{bar_w}" height="24" rx="5" fill="{row["color"]}"/>')
                 parts.append(txt(38 + bar_w + 10, y + 68, f"{row['ratio']:.2f}x", 15, "#f8fafc", "700"))
-                parts.append(txt(38, y + 94, row["note"], 12, "#94a3b8"))
+                parts.append(txt(38, y + 94, f"{row['note']} · {row['before_ms']:.2f}ms → {row['after_ms']:.2f}ms", 12, "#94a3b8"))
                 y += 128
         else:
             x0, y0, row_h = 330, 100, 82
@@ -150,7 +404,7 @@ def build_write_chart(pg, mysql, sqlserver):
                 parts.append(txt(x0 - 18, y + 25, row["engine"], 15, "#f8fafc", "700", "end"))
                 parts.append(f'<rect x="{x0}" y="{y}" width="{bar_w}" height="34" rx="6" fill="{row["color"]}"/>')
                 parts.append(txt(x0 + bar_w + 12, y + 23, f"{row['ratio']:.2f}x", 17, "#f8fafc", "700"))
-                parts.append(txt(x0, y + 57, row["note"], 12, "#94a3b8"))
+                parts.append(txt(x0, y + 57, f"{row['note']} · {row['before_ms']:.2f}ms → {row['after_ms']:.2f}ms", 12, "#94a3b8"))
             for tick in [0.5, 1.0, 1.5, 2.0]:
                 x = x0 + max_w * tick / max_ratio
                 parts.append(f'<line x1="{x}" y1="95" x2="{x}" y2="{y0+2*row_h+45}" stroke="#334155"/>')
@@ -349,8 +603,12 @@ TRANSLATIONS = {
 
 
 def localize_decimal_text(text):
+    def replace_decimal(match):
+        token = match.group(0)
+        return token.replace(".", ",", 1) if token.count(".") == 1 else token
+
     def replace_in_text_node(match):
-        content = re.sub(r"(?<=\d)\.(?=\d)", ",", match.group(1))
+        content = re.sub(r"\d+(?:\.\d+)+", replace_decimal, match.group(1))
         return f">{content}<"
 
     localized = re.sub(r">([^<>]+)<", replace_in_text_node, text)
@@ -369,6 +627,9 @@ def main():
     mysql = load("mysql-results.json")
     sqlserver = load("sqlserver-results.json")
     build_refresh_timeline(pg)
+    read_rows = build_read_cost(pg, mysql, sqlserver)
+    mysql_swap = build_mysql_swap_timeline(mysql)
+    storage_rows = build_storage_compression(pg)
     write_rows = build_write_chart(pg, mysql, sqlserver)
     matrix_rows = build_matrix(pg, mysql, sqlserver)
 
@@ -408,6 +669,9 @@ def main():
             "count_big_error": sqlserver["errors"][0]["error"],
         },
         "matrix_rows": matrix_rows,
+        "read_rows": read_rows,
+        "mysql_swap": mysql_swap,
+        "storage_rows": storage_rows,
         "write_rows": write_rows,
     }
     write(RESULTS / "evidence-matrix.json", json.dumps(dataset, indent=2))

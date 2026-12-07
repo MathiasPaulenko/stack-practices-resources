@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:34:48Z",
+  "generated_at": "2026-12-07T13:07:46Z",
   "dataset": {
     "orders": 500000,
     "order_items": 1000000
@@ -67,22 +67,88 @@
       "freshness": "stale until rebuild unless triggers maintain it"
     }
   ],
+  "read_rows": [
+    {
+      "engine": "PostgreSQL",
+      "object": "regular_view",
+      "ms": 841.68,
+      "kind": "regular"
+    },
+    {
+      "engine": "PostgreSQL",
+      "object": "matview",
+      "ms": 1.23,
+      "kind": "stored"
+    },
+    {
+      "engine": "SQL Server",
+      "object": "regular_view",
+      "ms": 144.61,
+      "kind": "regular"
+    },
+    {
+      "engine": "SQL Server",
+      "object": "indexed_view",
+      "ms": 1.66,
+      "kind": "stored"
+    },
+    {
+      "engine": "MySQL",
+      "object": "regular_view",
+      "ms": 1506.06,
+      "kind": "regular"
+    },
+    {
+      "engine": "MySQL",
+      "object": "summary_table",
+      "ms": 1.35,
+      "kind": "stored"
+    }
+  ],
+  "mysql_swap": {
+    "samples": 137,
+    "max_read_ms": 51.22,
+    "errors": 0
+  },
+  "storage_rows": [
+    {
+      "name": "orders",
+      "bytes": 53403648,
+      "color": "#fb7185"
+    },
+    {
+      "name": "order_items",
+      "bytes": 129703936,
+      "color": "#f59e0b"
+    },
+    {
+      "name": "daily_revenue_mat",
+      "bytes": 49152,
+      "color": "#38bdf8"
+    }
+  ],
   "write_rows": [
     {
       "engine": "PostgreSQL materialized view",
       "ratio": 1.0317510715986664,
+      "before_ms": 62.99,
+      "after_ms": 64.99,
       "note": "maintenance deferred to refresh",
       "color": "#38bdf8"
     },
     {
       "engine": "SQL Server indexed view",
       "ratio": 1.44,
+      "before_ms": 64.64,
+      "after_ms": 93.29,
       "note": "maintained synchronously",
       "color": "#f59e0b"
     },
     {
       "engine": "MySQL trigger summary",
       "ratio": 2.15,
+      "before_ms": 27.3,
+      "after_ms": 58.59,
       "note": "optional near-real-time variant",
       "color": "#fb7185"
     }

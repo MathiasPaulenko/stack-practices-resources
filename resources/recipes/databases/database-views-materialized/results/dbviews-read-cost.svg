@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="480" viewBox="0 0 1180 480" role="img" aria-labelledby="title desc">
+<title id="title">How much does one report read cost?</title>
+<desc id="desc">Horizontal bar chart comparing regular-view reads with stored or indexed results on a log scale.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">How much does one report read cost?</text>
+<text x="24" y="63" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start">Same logical report · 500k orders / 1M items · log scale</text>
+<line x1="409.4" y1="88" x2="409.4" y2="412" stroke="#334155"/>
+<text x="409.3937528847758" y="432" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">1ms</text>
+<line x1="609.5" y1="88" x2="609.5" y2="412" stroke="#334155"/>
+<text x="609.5150023078206" y="432" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">10ms</text>
+<line x1="809.6" y1="88" x2="809.6" y2="412" stroke="#334155"/>
+<text x="809.6362517308654" y="432" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">100ms</text>
+<line x1="1009.8" y1="88" x2="1009.8" y2="412" stroke="#334155"/>
+<text x="1009.7575011539103" y="432" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">1000ms</text>
+<text x="372" y="119" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">PostgreSQL · regular view</text>
+<rect x="390" y="100" width="604.8" height="26" rx="5" fill="#fb7185"/>
+<text x="1004.7778267903896" y="119" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">841.68ms</text>
+<text x="372" y="171" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">PostgreSQL · materialized view</text>
+<rect x="390" y="152" width="37.4" height="26" rx="5" fill="#38bdf8"/>
+<text x="437.3856761155462" y="171" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">1.23ms</text>
+<text x="372" y="223" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">SQL Server · regular view</text>
+<rect x="390" y="204" width="451.7" height="26" rx="5" fill="#fb7185"/>
+<text x="851.6953409087936" y="223" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">144.61ms</text>
+<text x="372" y="275" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">SQL Server · indexed view (NOEXPAND)</text>
+<rect x="390" y="256" width="63.4" height="26" rx="5" fill="#38bdf8"/>
+<text x="463.4420584714691" y="275" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">1.66ms</text>
+<text x="372" y="327" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">MySQL · regular view</text>
+<rect x="390" y="308" width="655.3" height="26" rx="5" fill="#fb7185"/>
+<text x="1055.3475192448402" y="327" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">1506.06ms</text>
+<text x="372" y="379" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">MySQL · summary table</text>
+<rect x="390" y="360" width="45.5" height="26" rx="5" fill="#38bdf8"/>
+<text x="445.4763094780103" y="379" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">1.35ms</text>
+<rect x="780" y="72" width="12" height="12" rx="2" fill="#fb7185"/>
+<text x="798" y="83" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">re-executed query</text>
+<rect x="950" y="72" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="968" y="83" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">stored/indexed result</text>
+<text x="24" y="452" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">Log scale. Compare object behavior within each engine, not engines against each other.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="title desc">
+<title id="title">What does the stored aggregate replace?</title>
+<desc id="desc">Log-scale bar chart comparing PostgreSQL base-table storage with the materialized aggregate storage.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="20" y="34" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start">Stored aggregate size</text>
+<text x="20" y="58" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">pg_total_relation_size · includes indexes · log scale</text>
+<line x1="182.5" y1="90" x2="182.5" y2="326" stroke="#334155"/>
+<text x="182.46245205455864" y="346" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">64KiB</text>
+<line x1="312.3" y1="90" x2="312.3" y2="326" stroke="#334155"/>
+<text x="312.3122602727932" y="346" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">1MiB</text>
+<line x1="442.2" y1="90" x2="442.2" y2="326" stroke="#334155"/>
+<text x="442.1620684910277" y="346" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">16MiB</text>
+<line x1="539.5" y1="90" x2="539.5" y2="326" stroke="#334155"/>
+<text x="539.5494246547037" y="346" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">128MiB</text>
+<text x="136" y="126" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">orders</text>
+<rect x="150" y="105" width="346.4" height="28" rx="5" fill="#fb7185"/>
+<text x="506.38848328711924" y="125" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start">50.9MiB</text>
+<text x="136" y="204" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">order_items</text>
+<rect x="150" y="183" width="387.9" height="28" rx="5" fill="#f59e0b"/>
+<text x="547.9473058890376" y="203" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start">123.7MiB</text>
+<text x="136" y="282" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="end">daily_revenue_mat</text>
+<rect x="150" y="261" width="19.0" height="28" rx="5" fill="#38bdf8"/>
+<text x="178.98931713337527" y="281" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start">48KiB</text>
+<text x="20" y="372" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">48KiB result · 205 day rows · aggregation, not compression format.</text>
+</svg>

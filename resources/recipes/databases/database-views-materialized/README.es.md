@@ -32,6 +32,13 @@ bash scripts/run-lab.sh
 
 El script recrea los contenedores, ejecuta los tres experimentos, regenera el dataset de evidencia y los SVG, y elimina el proyecto Docker Compose al salir. En Git Bash de Windows usa `py -3.12` automáticamente si está disponible; si no, usa `python3`. Podés overridearlo con `PYTHON_BIN`.
 
+Para regenerar los archivos derivados sin volver a levantar las bases y comprobar sus campos de evidencia obligatorios:
+
+```bash
+python scripts/build-evidence.py
+python scripts/test-build-evidence.py
+```
+
 ## Archivos importantes
 
 - `results/postgres-results.json` — timings medidos de PostgreSQL, muestras de lectores durante refresh, tamaños, filas de staleness y errores de requisitos.
@@ -40,8 +47,11 @@ El script recrea los contenedores, ejecuta los tres experimentos, regenera el da
 - `results/sqlserver-results.json` — timings de SQL Server, ratio de escritura, edición y el error capturado de `COUNT_BIG(*)`.
 - `results/evidence-matrix.json` — dataset normalizado usado por el artículo.
 - `results/evidence-matrix.md` — matriz operativa en Markdown.
+- `results/dbviews-read-cost*.svg` — costo de lectura de vista normal vs materialized/indexed/summary, desktop/mobile y EN/ES.
 - `results/dbviews-refresh-timeline*.svg` — visualización de refresh bloqueante vs concurrente en PostgreSQL, desktop/mobile y EN/ES.
-- `results/dbviews-write-cost*.svg` — ratios de costo en el write path, desktop/mobile y EN/ES.
+- `results/dbviews-mysql-swap-timeline*.svg` — latencia de lectores durante el rebuild+swap atómico de MySQL, desktop/mobile y EN/ES.
+- `results/dbviews-write-cost*.svg` — ratios de costo en el write path y tiempos absolutos de batch, desktop/mobile y EN/ES.
+- `results/dbviews-storage-compression*.svg` — storage de tablas base PostgreSQL vs agregado materializado, desktop/mobile y EN/ES.
 - `results/dbviews-operational-matrix*.svg` — matriz operativa comparativa, desktop/mobile y EN/ES.
 
 ## Resultados medidos que conviene leer dos veces
@@ -62,4 +72,5 @@ No son benchmarks universales. Son evidencia reproducible de contenedores Docker
 - `experiments/sqlserver_lab.py` — harness de medición SQL Server.
 - `scripts/run-lab.sh` — runner completo.
 - `scripts/build-evidence.py` — dataset normalizado y generador de SVG.
+- `scripts/test-build-evidence.py` — checks de regresión para los archivos de evidencia generados.
 - `postgresql_views.sql`, `sqlserver_indexed_view.sql`, `mysql_simulated_mv.sql`, `pg_cron_schedule.sql` — extractos SQL cortos para lectores que solo necesitan un motor. La evidencia medida viene de `experiments/` y `results/`.

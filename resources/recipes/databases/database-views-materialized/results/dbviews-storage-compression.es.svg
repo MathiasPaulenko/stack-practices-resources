@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="360" viewBox="0 0 1180 360" role="img" aria-labelledby="title desc">
+<title id="title">¿Qué reemplaza el agregado almacenado?</title>
+<desc id="desc">Barras en escala logarítmica que comparan storage de tablas base PostgreSQL con el agregado materializado.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">¿Qué reemplaza el agregado almacenado?</text>
+<text x="24" y="63" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start">pg_total_relation_size · incluye índices · escala logarítmica</text>
+<line x1="293.3" y1="90" x2="293.3" y2="296" stroke="#334155"/>
+<text x="293.3017815063894" y="316" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">64KiB</text>
+<line x1="546.5" y1="90" x2="546.5" y2="296" stroke="#334155"/>
+<text x="546.5089075319468" y="316" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">1MiB</text>
+<line x1="799.7" y1="90" x2="799.7" y2="296" stroke="#334155"/>
+<text x="799.716033557504" y="316" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">16MiB</text>
+<line x1="989.6" y1="90" x2="989.6" y2="296" stroke="#334155"/>
+<text x="989.621378076672" y="316" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">128MiB</text>
+<text x="216" y="133" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">orders</text>
+<rect x="230" y="112" width="675.5" height="28" rx="5" fill="#fb7185"/>
+<text x="915.4575424098825" y="132" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">50,9MiB</text>
+<text x="216" y="205" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">order_items</text>
+<rect x="230" y="184" width="756.5" height="28" rx="5" fill="#f59e0b"/>
+<text x="996.4972464836234" y="204" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">123,7MiB</text>
+<text x="216" y="277" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end">daily_revenue_mat</text>
+<rect x="230" y="256" width="37.0" height="28" rx="5" fill="#38bdf8"/>
+<text x="277.02916841008175" y="276" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">48KiB</text>
+<text x="24" y="342" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">El resultado materializado de 48KiB guarda 205 filas por día. Es compresión por agregación, no un benchmark de formato de storage.</text>
+</svg>

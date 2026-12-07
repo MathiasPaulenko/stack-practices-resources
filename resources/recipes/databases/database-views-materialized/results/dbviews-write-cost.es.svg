@@ -7,15 +7,15 @@
 <text x="312" y="125" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">Vista materializada PostgreSQL</text>
 <rect x="330" y="100" width="318.9048766759514" height="34" rx="6" fill="#38bdf8"/>
 <text x="660.9048766759514" y="123" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">1,03x</text>
-<text x="330" y="157" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">mantenimiento diferido al refresh</text>
+<text x="330" y="157" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">mantenimiento diferido al refresh · 62,99ms → 64,99ms</text>
 <text x="312" y="207" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">Vista indexada SQL Server</text>
 <rect x="330" y="182" width="445.090909090909" height="34" rx="6" fill="#f59e0b"/>
 <text x="787.090909090909" y="205" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">1,44x</text>
-<text x="330" y="239" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">mantenida sincrónicamente</text>
+<text x="330" y="239" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">mantenida sincrónicamente · 64,64ms → 93,29ms</text>
 <text x="312" y="289" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end">Resumen MySQL con triggers</text>
 <rect x="330" y="264" width="664.5454545454545" height="34" rx="6" fill="#fb7185"/>
 <text x="1006.5454545454545" y="287" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start">2,15x</text>
-<text x="330" y="321" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">variante opcional casi en tiempo real</text>
+<text x="330" y="321" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">variante opcional casi en tiempo real · 27,30ms → 58,59ms</text>
 <line x1="484.5454545454545" y1="95" x2="484.5454545454545" y2="309" stroke="#334155"/>
 <text x="484.5454545454545" y="348" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="middle">0,5x</text>
 <line x1="639.090909090909" y1="95" x2="639.090909090909" y2="309" stroke="#334155"/>

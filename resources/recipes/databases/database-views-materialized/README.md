@@ -32,6 +32,13 @@ bash scripts/run-lab.sh
 
 The script recreates the containers, runs the three experiments, regenerates the evidence dataset and SVGs, and removes the Docker Compose project when it exits. On Windows Git Bash it uses `py -3.12` automatically when available; otherwise it uses `python3`. Set `PYTHON_BIN` to override.
 
+To regenerate the derived files without rerunning the databases and check their required evidence fields:
+
+```bash
+python scripts/build-evidence.py
+python scripts/test-build-evidence.py
+```
+
 ## Important output files
 
 - `results/postgres-results.json` — measured PostgreSQL timings, refresh-reader samples, sizes, staleness rows, and requirement errors.
@@ -40,8 +47,11 @@ The script recreates the containers, runs the three experiments, regenerates the
 - `results/sqlserver-results.json` — SQL Server timings, write ratio, edition, and the captured `COUNT_BIG(*)` error.
 - `results/evidence-matrix.json` — normalized dataset used by the article.
 - `results/evidence-matrix.md` — the operational matrix in Markdown.
+- `results/dbviews-read-cost*.svg` — regular-view vs materialized/indexed/summary read cost, desktop/mobile and EN/ES.
 - `results/dbviews-refresh-timeline*.svg` — PostgreSQL blocking vs concurrent refresh visualization, desktop/mobile and EN/ES.
-- `results/dbviews-write-cost*.svg` — write-path cost ratios, desktop/mobile and EN/ES.
+- `results/dbviews-mysql-swap-timeline*.svg` — reader latency during the MySQL rebuild+atomic swap, desktop/mobile and EN/ES.
+- `results/dbviews-write-cost*.svg` — write-path cost ratios and absolute batch times, desktop/mobile and EN/ES.
+- `results/dbviews-storage-compression*.svg` — PostgreSQL base-table vs materialized-aggregate storage, desktop/mobile and EN/ES.
 - `results/dbviews-operational-matrix*.svg` — operational comparison matrix, desktop/mobile and EN/ES.
 
 ## Measured results worth reading twice
@@ -62,4 +72,5 @@ These numbers are reproducibility evidence, not universal benchmarks. They come 
 - `experiments/sqlserver_lab.py` — SQL Server measurement harness.
 - `scripts/run-lab.sh` — end-to-end runner.
 - `scripts/build-evidence.py` — normalized dataset and SVG generator.
+- `scripts/test-build-evidence.py` — regression checks for the generated evidence files.
 - `postgresql_views.sql`, `sqlserver_indexed_view.sql`, `mysql_simulated_mv.sql`, `pg_cron_schedule.sql` — short SQL extracts for readers who only need one engine. The measured evidence comes from `experiments/` and `results/`.
