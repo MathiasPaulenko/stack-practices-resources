@@ -10,6 +10,7 @@ Companion files for the [Data Migration Runbook Template](https://stackpractices
 | `example-filled.md` | Markdown | The same runbook filled end to end for a realistic 80 GB PostgreSQL 14 → 16 migration, with estimates, actuals, and evidence |
 | `validate-migration.sh` | Bash | Row-count comparison between source and target PostgreSQL databases, table by table |
 | `bench-dump-restore.sh` | Bash + Docker | Reproducible benchmark: measures `pg_dump`/`pg_restore` timing at three scales with restore parallelism 1/2/4/8 |
+| `corruption-lab.sh` | Bash + Docker | Validation-layer experiment: injects six controlled corruptions (truncation, mojibake, tz shift, precision loss, NULLs, deleted rows) and measures which validation layer catches which — writes `results/corruption-matrix.json` |
 | `bench-results.csv` | CSV | The measurements behind the timings published on StackPractices, with hardware and methodology notes below |
 
 ## Quick start
@@ -42,6 +43,14 @@ bash bench-dump-restore.sh
 ```
 
 Requires Docker and nothing else: the script spins up a throwaway `postgres:16` container, generates a 4-table dataset at three scales (~0.25 / ~1 / ~3 GiB), times `pg_dump` (custom format serial, directory format `-j1`/`-j4`/`-j8`) and `pg_restore -j1/2/4/8`, writes `bench-results.csv`, and removes the container. Expect 20-30 minutes depending on hardware.
+
+### 4. Reproduce the corruption lab
+
+```bash
+bash corruption-lab.sh
+```
+
+~2 minutes, Docker only. Builds a 500-row source table (multibyte UTF-8, timestamptz, numerics), copies it with one controlled corruption per variant, and measures detection per validation layer. Output: `results/corruption-matrix.json`. The measured matrix behind the validation section is committed in `results/` — re-run to verify on your own hardware.
 
 ## Published measurements (2026-12-07)
 

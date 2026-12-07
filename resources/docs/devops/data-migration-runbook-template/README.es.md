@@ -10,6 +10,7 @@ Archivos complementarios de la [Plantilla de Runbook de Migración de Datos](htt
 | `example-filled.md` | Markdown | El mismo runbook rellenado de principio a fin para una migración realista de 80 GB PostgreSQL 14 → 16, con estimaciones, tiempos reales y evidencia |
 | `validate-migration.sh` | Bash | Comparación de conteos de filas entre bases de datos PostgreSQL origen y destino, tabla por tabla |
 | `bench-dump-restore.sh` | Bash + Docker | Benchmark reproducible: mide tiempos de `pg_dump`/`pg_restore` a tres escalas con paralelismo de restore 1/2/4/8 |
+| `corruption-lab.sh` | Bash + Docker | Experimento de capas de validación: inyecta seis corrupciones controladas (truncamiento, mojibake, desplazamiento de tz, pérdida de precisión, NULLs, filas eliminadas) y mide qué capa detecta cuál — escribe `results/corruption-matrix.json` |
 | `bench-results.csv` | CSV | Las mediciones detrás de los tiempos publicados en StackPractices, con notas de hardware y metodología abajo |
 
 ## Inicio rápido
@@ -42,6 +43,14 @@ bash bench-dump-restore.sh
 ```
 
 Solo necesitas Docker: el script levanta un contenedor desechable `postgres:16`, genera un dataset de 4 tablas a tres escalas (~0,25 / ~1 / ~3 GiB), mide `pg_dump` (formato custom en serie, formato directorio `-j1`/`-j4`/`-j8`) y `pg_restore -j1/2/4/8`, escribe `bench-results.csv` y elimina el contenedor. Cuenta con 20-30 minutos según el hardware.
+
+### 4. Reproduce el lab de corrupción
+
+```bash
+bash corruption-lab.sh
+```
+
+~2 minutos, solo Docker. Construye una tabla origen de 500 filas (UTF-8 multibyte, timestamptz, numéricos), la copia con una corrupción controlada por variante y mide la detección por capa de validación. Salida: `results/corruption-matrix.json`. La matriz medida detrás de la sección de validación está commiteada en `results/` — re-ejecuta para verificar en tu propio hardware.
 
 ## Mediciones publicadas (2026-12-07)
 

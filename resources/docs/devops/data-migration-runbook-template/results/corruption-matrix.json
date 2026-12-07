@@ -1,0 +1,88 @@
+{
+  "experiment": "validation-layer detection matrix",
+  "measured": "2026-12-07",
+  "environment": "postgres:16 docker, 500 rows, deterministic generation",
+  "source_rows": 500,
+  "cases": [
+    {
+      "case": "pristine",
+      "rows": 500,
+      "layers": {
+        "row_count": { "detected": false },
+        "checksum":  { "detected": false },
+        "probes":    { "detected": false, "null_probe": false, "domain_probe": false, "range_probe": false }
+      },
+      "detail": { "null_count": 0, "max_len_name": 40, "max_len_email": 46 }
+    }
+    ,
+    {
+      "case": "trunc",
+      "rows": 500,
+      "layers": {
+        "row_count": { "detected": false },
+        "checksum":  { "detected": true },
+        "probes":    { "detected": true, "null_probe": false, "domain_probe": true, "range_probe": false }
+      },
+      "detail": { "null_count": 0, "max_len_name": 20, "max_len_email": 24 }
+    }
+    ,
+    {
+      "case": "mojibake",
+      "rows": 500,
+      "layers": {
+        "row_count": { "detected": false },
+        "checksum":  { "detected": true },
+        "probes":    { "detected": false, "null_probe": false, "domain_probe": false, "range_probe": false }
+      },
+      "detail": { "null_count": 0, "max_len_name": 40, "max_len_email": 46 }
+    }
+    ,
+    {
+      "case": "tzshift",
+      "rows": 500,
+      "layers": {
+        "row_count": { "detected": false },
+        "checksum":  { "detected": true },
+        "probes":    { "detected": true, "null_probe": false, "domain_probe": false, "range_probe": true }
+      },
+      "detail": { "null_count": 0, "max_len_name": 40, "max_len_email": 46 }
+    }
+    ,
+    {
+      "case": "precision",
+      "rows": 500,
+      "layers": {
+        "row_count": { "detected": false },
+        "checksum":  { "detected": true },
+        "probes":    { "detected": false, "null_probe": false, "domain_probe": false, "range_probe": false }
+      },
+      "detail": { "null_count": 0, "max_len_name": 40, "max_len_email": 46 }
+    }
+    ,
+    {
+      "case": "nulls",
+      "rows": 500,
+      "layers": {
+        "row_count": { "detected": false },
+        "checksum":  { "detected": true },
+        "probes":    { "detected": true, "null_probe": true, "domain_probe": false, "range_probe": false }
+      },
+      "detail": { "null_count": 25, "max_len_name": 40, "max_len_email": 46 }
+    }
+    ,
+    {
+      "case": "deleted",
+      "rows": 475,
+      "layers": {
+        "row_count": { "detected": true },
+        "checksum":  { "detected": true },
+        "probes":    { "detected": true, "null_probe": false, "domain_probe": false, "range_probe": true }
+      },
+      "detail": { "null_count": 0, "max_len_name": 40, "max_len_email": 46 }
+    }
+  ],
+  "notes": {
+    "multibyte_notes_in_source": 166,
+    "checksum_impl": "per-row md5 over concatenated columns (NULL notes coalesced to <NULL>, NULL emails propagate NULL -> row dropped from chain by string_agg), ordered by id, chained with md5(string_agg)"
+  }
+}
