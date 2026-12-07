@@ -41,7 +41,7 @@ The script recreates the local containers, runs the four experiments, and leaves
 - `results/kafka-share-dlq-output.txt` — the broker-written share-group DLQ record with `__dlq.errors.*` headers.
 - `results/evidence-matrix.json` — normalized dataset used by the article.
 - `results/evidence-matrix.md` — the comparison table in Markdown.
-- `results/dlq-capability-matrix.svg` and `results/dlq-capability-matrix-mobile.svg` — visualizations generated from the measured dataset.
+- `results/dlq-capability-matrix.svg` and `results/dlq-capability-matrix-mobile.svg` — visualizations generated from the measured dataset. The `.es.svg` variants contain the same evidence with Spanish labels.
 
 ## Measured results worth reading twice
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" role="img" aria-labelledby="title desc">
+<title id="title">Measured dead-letter queue behavior across brokers</title>
+<desc id="desc">A matrix comparing payload preservation, replay path and ordering effects measured with the same poison message.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="20" y="34" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700">¿Qué sobrevivió al experimento del mensaje tóxico?</text>
+<text x="20" y="60" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="13">Mismo payload de pedido inválido · SQS/LocalStack, RabbitMQ 4, Kafka 4.4.0 · medido el 2026-12-07</text>
+<rect x="250" y="75" width="275" height="34" rx="8" fill="#1e293b"/>
+<text x="264" y="97" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Payload copiado</text>
+<rect x="535" y="75" width="275" height="34" rx="8" fill="#1e293b"/>
+<text x="549" y="97" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Ruta de replay</text>
+<rect x="820" y="75" width="275" height="34" rx="8" fill="#1e293b"/>
+<text x="834" y="97" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Efecto en el orden</text>
+<rect x="20" y="95" width="215" height="106" rx="10" fill="#1e293b"/>
+<text x="34" y="123" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">SQS standard</text>
+<text x="34" y="144" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11">redrive broker-native</text>
+<rect x="250" y="95" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="268" cy="117" r="6" fill="#22c55e"/>
+<text x="264" y="137" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copiado</text>
+<rect x="535" y="95" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="553" cy="117" r="6" fill="#22c55e"/>
+<text x="549" y="137" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">redrive nativo en AWS</text>
+<rect x="820" y="95" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="838" cy="117" r="6" fill="#fb7185"/>
+<text x="834" y="137" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">sin orden estricto en colas standard</text>
+<rect x="20" y="215" width="215" height="106" rx="10" fill="#1e293b"/>
+<text x="34" y="243" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">RabbitMQ quorum</text>
+<text x="34" y="264" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11">DLX broker-native por política</text>
+<rect x="250" y="215" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="268" cy="237" r="6" fill="#22c55e"/>
+<text x="264" y="257" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copiado</text>
+<rect x="535" y="215" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="553" cy="237" r="6" fill="#f59e0b"/>
+<text x="549" y="257" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">republicación manual</text>
+<rect x="820" y="215" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="838" cy="237" r="6" fill="#fb7185"/>
+<text x="834" y="257" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">sale de la secuencia original de la cola</text>
+<rect x="20" y="335" width="215" height="106" rx="10" fill="#1e293b"/>
+<text x="34" y="363" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">Kafka consumer group</text>
+<text x="34" y="384" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11">DLT gestionado por cliente</text>
+<rect x="250" y="335" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="268" cy="357" r="6" fill="#f59e0b"/>
+<text x="264" y="377" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copiado solo si el cliente lo copia</text>
+<rect x="535" y="335" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="553" cy="357" r="6" fill="#f59e0b"/>
+<text x="549" y="377" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">republicación manual</text>
+<rect x="820" y="335" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="838" cy="357" r="6" fill="#fb7185"/>
+<text x="834" y="377" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">publicar en el DLT avanza el offset</text>
+<text x="834" y="392" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">y rompe el orden por key</text>
+<rect x="20" y="455" width="215" height="106" rx="10" fill="#1e293b"/>
+<text x="34" y="483" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">Kafka share group</text>
+<text x="34" y="504" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11">broker-side DLQ</text>
+<text x="34" y="519" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="11">(share.version=2)</text>
+<rect x="250" y="455" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="268" cy="477" r="6" fill="#f59e0b"/>
+<text x="264" y="497" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copiado porque</text>
+<text x="264" y="512" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">errors.deadletterqueue.copy.record.enable=true</text>
+<rect x="535" y="455" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="553" cy="477" r="6" fill="#f59e0b"/>
+<text x="549" y="497" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">republicación manual</text>
+<rect x="820" y="455" width="275" height="106" rx="10" fill="#0f172a" stroke="#334155"/>
+<circle cx="838" cy="477" r="6" fill="#fb7185"/>
+<text x="834" y="497" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">los share groups son colas por registro,</text>
+<text x="834" y="512" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">no particiones ordenadas</text>
+<text x="20" y="605" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="11">Fuente: outputs reproducibles del companion en results/ · verde=nativo/copiado, ámbar=manual, rojo=riesgo de orden</text>
+</svg>

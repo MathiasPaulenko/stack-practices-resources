@@ -87,7 +87,44 @@ def main() -> None:
 
     write_svg(rows, RESULTS / "dlq-capability-matrix.svg", mobile=False)
     write_svg(rows, RESULTS / "dlq-capability-matrix-mobile.svg", mobile=True)
+    translate_svg(RESULTS / "dlq-capability-matrix.svg", RESULTS / "dlq-capability-matrix.es.svg")
+    translate_svg(RESULTS / "dlq-capability-matrix-mobile.svg", RESULTS / "dlq-capability-matrix-mobile.es.svg")
     print("built evidence-matrix.json, evidence-matrix.md and SVG visualizations")
+
+
+SPANISH_SVG_TEXT = {
+    "What survived the poison-message experiment?": "¿Qué sobrevivió al experimento del mensaje tóxico?",
+    "Same schema-invalid order payload · SQS/LocalStack, RabbitMQ 4, Kafka 4.4.0 · measured 2026-12-07": "Mismo payload de pedido inválido · SQS/LocalStack, RabbitMQ 4, Kafka 4.4.0 · medido el 2026-12-07",
+    "Payload copied": "Payload copiado",
+    "Replay path": "Ruta de replay",
+    "Ordering effect": "Efecto en el orden",
+    "broker-native redrive": "redrive broker-native",
+    "broker-native DLX by policy": "DLX broker-native por política",
+    "client-managed DLT": "DLT gestionado por cliente",
+    "copied only if the client copies it": "copiado solo si el cliente lo copia",
+    "copied because": "copiado porque",
+    "copied": "copiado",
+    "native redrive in AWS": "redrive nativo en AWS",
+    "manual republish": "republicación manual",
+    "no strict ordering in standard queues": "sin orden estricto en colas standard",
+    "message leaves the original queue sequence": "sale de la secuencia original de la cola",
+    "publishing to the DLT lets the source": "publicar en el DLT avanza el offset",
+    "offset advance and breaks key order": "y rompe el orden por key",
+    "publishing to the DLT lets the source offset advance and": "publicar en el DLT avanza el offset",
+    "breaks key order": "y rompe el orden por key",
+    "share groups are per-record work queues,": "los share groups son colas por registro,",
+    "not ordered partitions": "no particiones ordenadas",
+    "share groups are per-record work queues, not ordered": "los share groups son colas por registro,",
+    "partitions": "no particiones ordenadas",
+    "Source: reproducible companion lab outputs in results/ · green=native/copied, amber=manual, red=ordering risk": "Fuente: outputs reproducibles del companion en results/ · verde=nativo/copiado, ámbar=manual, rojo=riesgo de orden",
+}
+
+
+def translate_svg(source: Path, target: Path) -> None:
+    text = source.read_text(encoding="utf-8")
+    for english, spanish in sorted(SPANISH_SVG_TEXT.items(), key=lambda item: len(item[0]), reverse=True):
+        text = text.replace(english, spanish)
+    target.write_text(text, encoding="utf-8")
 
 
 def cell_status(row: dict, key: str) -> tuple[str, str]:

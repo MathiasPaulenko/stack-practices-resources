@@ -41,7 +41,7 @@ El script recrea los contenedores locales, ejecuta los cuatro experimentos y dej
 - `results/kafka-share-dlq-output.txt` — registro DLQ escrito por el broker con headers `__dlq.errors.*`.
 - `results/evidence-matrix.json` — dataset normalizado usado por el artículo.
 - `results/evidence-matrix.md` — tabla comparativa en Markdown.
-- `results/dlq-capability-matrix.svg` y `results/dlq-capability-matrix-mobile.svg` — visualizaciones generadas desde el dataset medido.
+- `results/dlq-capability-matrix.svg` y `results/dlq-capability-matrix-mobile.svg` — visualizaciones generadas desde el dataset medido. Las variantes `.es.svg` contienen la misma evidencia con etiquetas en español.
 
 ## Resultados medidos que conviene releer
 
