@@ -142,7 +142,7 @@ def build_write_chart(pg, mysql, sqlserver):
                 parts.append(txt(38, y + 94, row["note"], 12, "#94a3b8"))
                 y += 128
         else:
-            x0, y0, row_h = 330, 115, 92
+            x0, y0, row_h = 330, 100, 82
             max_w = 680
             for i, row in enumerate(rows):
                 y = y0 + i * row_h
