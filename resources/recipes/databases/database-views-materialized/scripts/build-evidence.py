@@ -56,8 +56,10 @@ def build_refresh_timeline(pg):
             "PostgreSQL refresh blocking measured with a concurrent reader",
             "Line chart comparing read latency while REFRESH MATERIALIZED VIEW runs with and without CONCURRENTLY.",
         )
-        parts.append(txt(24, 38, "What happens to readers during PostgreSQL refresh?", 24, "#f8fafc", "700"))
-        parts.append(txt(24, 63, "500k orders · 1M order items · PostgreSQL 16.16 container · measured 2026-12-07", 13, "#94a3b8"))
+        title = "PostgreSQL refresh: reader impact" if mobile else "What happens to readers during PostgreSQL refresh?"
+        subtitle = "500k orders · PostgreSQL 16.16 · measured 2026-12-07" if mobile else "500k orders · 1M order items · PostgreSQL 16.16 container · measured 2026-12-07"
+        parts.append(txt(24, 38, title, 24, "#f8fafc", "700"))
+        parts.append(txt(24, 63, subtitle, 13, "#94a3b8"))
         panel_h = 165 if mobile else 285
         panels = [(blocking, "REFRESH MATERIALIZED VIEW", "#fb7185"), (concurrent, "REFRESH MATERIALIZED VIEW CONCURRENTLY", "#38bdf8")]
         y_positions = [100, 315] if mobile else [100, 100]
@@ -87,7 +89,7 @@ def build_refresh_timeline(pg):
             parts.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
             max_read = item["reader_max_ms"]
             parts.append(txt(x + 10, y + panel_h + 16, f"refresh {item['refresh_ms']:.0f}ms · max read {max_read:.1f}ms · no reader errors", 11, "#e2e8f0"))
-        foot = "Log scale. The blocking run had one read waiting almost the full refresh; CONCURRENTLY kept reads at baseline."
+        foot = "Log scale. Blocking refresh stalled one reader; CONCURRENTLY stayed at baseline." if mobile else "Log scale. The blocking run had one read waiting almost the full refresh; CONCURRENTLY kept reads at baseline."
         parts.append(txt(24, height - 18, foot, 12, "#94a3b8"))
         parts.append("</svg>")
         return "\n".join(parts)
@@ -125,8 +127,9 @@ def build_write_chart(pg, mysql, sqlserver):
             "Write cost of maintaining precomputed database results",
             "Bar chart comparing write time with and without the maintained result object in each measured database.",
         )
+        subtitle = "Ratio = write time with maintained result / without it · measured 2026-12-07" if mobile else "Same batch shape · ratio = write time with maintained result / without it · measured 2026-12-07"
         parts.append(txt(24, 38, "Who pays on the write path?", 24, "#f8fafc", "700"))
-        parts.append(txt(24, 63, "Same batch shape · ratio = write time with maintained result / without it · measured 2026-12-07", 13, "#94a3b8"))
+        parts.append(txt(24, 63, subtitle, 13, "#94a3b8"))
         max_ratio = 2.2
         if mobile:
             y = 105
@@ -152,7 +155,7 @@ def build_write_chart(pg, mysql, sqlserver):
                 x = x0 + max_w * tick / max_ratio
                 parts.append(f'<line x1="{x}" y1="95" x2="{x}" y2="{y0+2*row_h+45}" stroke="#334155"/>')
                 parts.append(txt(x, height - 42, f"{tick:.1f}x", 11, "#94a3b8", "400", "middle"))
-        foot = "PostgreSQL measured the same insert batch before/after creating the matview; MySQL measures triggers, not the safer rebuild+swap default."
+        foot = "PostgreSQL compares before/after matview creation; MySQL measures optional triggers." if mobile else "PostgreSQL measured the same insert batch before/after creating the matview; MySQL measures triggers, not the safer rebuild+swap default."
         parts.append(txt(24, height - 18, foot, 12, "#94a3b8"))
         parts.append("</svg>")
         return "\n".join(parts)
@@ -299,6 +302,11 @@ def build_matrix(pg, mysql, sqlserver):
 
 
 TRANSLATIONS = {
+    "PostgreSQL refresh: reader impact": "PostgreSQL refresh: efecto en lectores",
+    "500k orders · PostgreSQL 16.16 · measured 2026-12-07": "500 mil orders · PostgreSQL 16.16 · medido 2026-12-07",
+    "Log scale. Blocking refresh stalled one reader; CONCURRENTLY stayed at baseline.": "Escala logarítmica. El refresh bloqueante frenó lecturas; CONCURRENTLY no lo hizo.",
+    "Ratio = write time with maintained result / without it · measured 2026-12-07": "Ratio = escritura con resultado mantenido / sin él · medido 2026-12-07",
+    "PostgreSQL compares before/after matview creation; MySQL measures optional triggers.": "PostgreSQL compara antes/después de la matview; MySQL mide triggers opcionales.",
     "PostgreSQL refresh blocking measured with a concurrent reader": "Bloqueo de refresh PostgreSQL medido con un lector concurrente",
     "Line chart comparing read latency while REFRESH MATERIALIZED VIEW runs with and without CONCURRENTLY.": "Gráfico de latencia de lectura mientras REFRESH MATERIALIZED VIEW corre con y sin CONCURRENTLY.",
     "Write cost of maintaining precomputed database results": "Costo de escritura de mantener resultados precomputados",
