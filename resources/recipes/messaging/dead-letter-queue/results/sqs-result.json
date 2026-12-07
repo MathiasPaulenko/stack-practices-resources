@@ -1,0 +1,40 @@
+{
+  "broker": "Amazon SQS",
+  "mode": "standard queue + redrive policy (LocalStack)",
+  "input_file": "fixtures/poison-order.json",
+  "trigger": "ApproximateReceiveCount exceeded maxReceiveCount=3",
+  "max_receive_count": 3,
+  "receives_observed": [
+    {
+      "receive_count": 1,
+      "action": "not deleted; visibility timeout expires"
+    },
+    {
+      "receive_count": 2,
+      "action": "not deleted; visibility timeout expires"
+    },
+    {
+      "receive_count": 3,
+      "action": "not deleted; visibility timeout expires"
+    }
+  ],
+  "dlq_message": {
+    "message_id": "809491e6-a604-42bf-9a64-f9168e535c7e",
+    "approximate_receive_count": "4",
+    "message_attributes": {
+      "lab_message_id": {
+        "StringValue": "lab-poison-sqs-001",
+        "DataType": "String"
+      },
+      "error_expected": {
+        "StringValue": "schema_validation",
+        "DataType": "String"
+      }
+    },
+    "payload": "{\"order_id\": null, \"customer_id\": \"CUST-42\", \"total\": 129.90}"
+  },
+  "broker_moves_message": true,
+  "payload_copied": true,
+  "ordering_note": "standard queues do not promise strict ordering; FIFO dead-lettering breaks per-group sequencing",
+  "localstack_caveat": "mechanics executed against LocalStack; retention semantics are documented from AWS rather than re-measured locally"
+}

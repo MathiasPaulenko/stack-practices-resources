@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="980" viewBox="0 0 640 980" role="img" aria-labelledby="title desc">
+<title id="title">Measured dead-letter queue behavior across brokers</title>
+<desc id="desc">A matrix comparing payload preservation, replay path and ordering effects measured with the same poison message.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="20" y="34" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700">What survived the poison-message experiment?</text>
+<text x="20" y="60" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="13">Same schema-invalid order payload · SQS/LocalStack, RabbitMQ 4, Kafka 4.4.0 · measured 2026-12-07</text>
+<rect x="20" y="95" width="600" height="196" rx="12" fill="#1e293b"/>
+<text x="36" y="123" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700">SQS standard</text>
+<text x="36" y="144" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="12">broker-native redrive</text>
+<circle cx="42" cy="169" r="5" fill="#22c55e"/>
+<text x="56" y="173" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Payload copied</text>
+<text x="56" y="190" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copied</text>
+<circle cx="42" cy="206" r="5" fill="#22c55e"/>
+<text x="56" y="210" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Replay path</text>
+<text x="56" y="227" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">native redrive in AWS</text>
+<circle cx="42" cy="243" r="5" fill="#fb7185"/>
+<text x="56" y="247" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Ordering effect</text>
+<text x="56" y="264" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">no strict ordering in standard queues</text>
+<rect x="20" y="305" width="600" height="196" rx="12" fill="#1e293b"/>
+<text x="36" y="333" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700">RabbitMQ quorum</text>
+<text x="36" y="354" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="12">broker-native DLX by policy</text>
+<circle cx="42" cy="379" r="5" fill="#22c55e"/>
+<text x="56" y="383" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Payload copied</text>
+<text x="56" y="400" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copied</text>
+<circle cx="42" cy="416" r="5" fill="#f59e0b"/>
+<text x="56" y="420" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Replay path</text>
+<text x="56" y="437" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">manual republish</text>
+<circle cx="42" cy="453" r="5" fill="#fb7185"/>
+<text x="56" y="457" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Ordering effect</text>
+<text x="56" y="474" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">message leaves the original queue sequence</text>
+<rect x="20" y="515" width="600" height="196" rx="12" fill="#1e293b"/>
+<text x="36" y="543" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700">Kafka consumer group</text>
+<text x="36" y="564" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="12">client-managed DLT</text>
+<circle cx="42" cy="589" r="5" fill="#f59e0b"/>
+<text x="56" y="593" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Payload copied</text>
+<text x="56" y="610" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copied only if the client copies it</text>
+<circle cx="42" cy="626" r="5" fill="#f59e0b"/>
+<text x="56" y="630" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Replay path</text>
+<text x="56" y="647" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">manual republish</text>
+<circle cx="42" cy="663" r="5" fill="#fb7185"/>
+<text x="56" y="667" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Ordering effect</text>
+<text x="56" y="684" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">publishing to the DLT lets the source offset advance and</text>
+<text x="56" y="701" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">breaks key order</text>
+<rect x="20" y="725" width="600" height="196" rx="12" fill="#1e293b"/>
+<text x="36" y="753" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700">Kafka share group</text>
+<text x="36" y="774" fill="#93c5fd" font-family="Inter,Arial,sans-serif" font-size="12">broker-side DLQ (share.version=2)</text>
+<circle cx="42" cy="799" r="5" fill="#f59e0b"/>
+<text x="56" y="803" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Payload copied</text>
+<text x="56" y="820" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">copied because</text>
+<text x="56" y="837" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">errors.deadletterqueue.copy.record.enable=true</text>
+<circle cx="42" cy="853" r="5" fill="#f59e0b"/>
+<text x="56" y="857" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Replay path</text>
+<text x="56" y="874" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">manual republish</text>
+<circle cx="42" cy="890" r="5" fill="#fb7185"/>
+<text x="56" y="894" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Ordering effect</text>
+<text x="56" y="911" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">share groups are per-record work queues, not ordered</text>
+<text x="56" y="928" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="11">partitions</text>
+<text x="20" y="965" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="11">Source: reproducible companion lab outputs in results/ · green=native/copied, amber=manual, red=ordering risk</text>
+</svg>

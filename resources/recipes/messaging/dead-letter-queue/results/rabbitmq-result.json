@@ -1,0 +1,55 @@
+{
+  "broker": "RabbitMQ",
+  "mode": "quorum queue + policy DLX",
+  "input_file": "fixtures/poison-order.json",
+  "trigger": "delivery count reached policy delivery-limit=3",
+  "deliveries_observed": 4,
+  "delivery_outcomes": [
+    {
+      "delivery": 1,
+      "redelivered": false,
+      "x_delivery_count": null,
+      "action": "basic_reject(requeue=True)"
+    },
+    {
+      "delivery": 2,
+      "redelivered": true,
+      "x_delivery_count": 1,
+      "action": "basic_reject(requeue=True)"
+    },
+    {
+      "delivery": 3,
+      "redelivered": true,
+      "x_delivery_count": 2,
+      "action": "basic_reject(requeue=True)"
+    },
+    {
+      "delivery": 4,
+      "redelivered": true,
+      "x_delivery_count": 3,
+      "action": "basic_reject(requeue=True)"
+    }
+  ],
+  "dlq_message": {
+    "message_id": "lab-poison-rabbitmq-001",
+    "routing_key": "lab.orders.dlq",
+    "x_death": [
+      {
+        "count": 1,
+        "reason": "delivery_limit",
+        "queue": "lab.orders",
+        "time": "2026-12-07 02:14:50+00:00",
+        "exchange": "",
+        "routing-keys": [
+          "lab.orders"
+        ]
+      }
+    ],
+    "x_first_death_queue": "lab.orders",
+    "x_first_death_reason": "delivery_limit",
+    "payload": "{\"order_id\": null, \"customer_id\": \"CUST-42\", \"total\": 129.90}\r\n"
+  },
+  "broker_moves_message": true,
+  "payload_copied": true,
+  "ordering_note": "the dead-lettered message leaves the quorum queue sequence; replay appends it when republished"
+}

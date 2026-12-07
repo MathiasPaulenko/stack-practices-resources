@@ -1,0 +1,4 @@
+Dynamic configs for group dlq-lab-share are:
+  errors.deadletterqueue.copy.record.enable=true sensitive=false synonyms={DYNAMIC_GROUP_CONFIG:errors.deadletterqueue.copy.record.enable=true, DEFAULT_CONFIG:errors.deadletterqueue.copy.record.enable=false}
+  errors.deadletterqueue.topic.name=dlq.lab-orders-share sensitive=false synonyms={DYNAMIC_GROUP_CONFIG:errors.deadletterqueue.topic.name=dlq.lab-orders-share, DEFAULT_CONFIG:errors.deadletterqueue.topic.name=}
+  share.auto.offset.reset=earliest sensitive=false synonyms={DYNAMIC_GROUP_CONFIG:share.auto.offset.reset=earliest, DEFAULT_CONFIG:share.auto.offset.reset=latest}

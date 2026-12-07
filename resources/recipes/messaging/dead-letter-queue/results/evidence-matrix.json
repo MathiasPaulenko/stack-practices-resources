@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-07",
+  "input": "fixtures/poison-order.json",
+  "versions": {
+    "rabbitmq": "rabbitmq:4-management-alpine",
+    "kafka": "apache/kafka:4.4.0",
+    "localstack": "localstack/localstack:4.11.1"
+  },
+  "kafka_share_feature": "Feature: share.version                             SupportedMinVersion: 0                SupportedMaxVersion: 2                FinalizedVersionLevel: 2                Epoch: 264",
+  "rows": [
+    {
+      "system": "SQS standard",
+      "shape": "broker-native redrive",
+      "measured_trigger": "ApproximateReceiveCount exceeded maxReceiveCount=3",
+      "metadata": "message attributes survive; receive count observed as 4 in the DLQ under LocalStack",
+      "payload": "copied",
+      "replay": "native redrive in AWS; manual in the lab",
+      "ordering": "no strict ordering in standard queues",
+      "evidence": "measured in LocalStack; AWS retention behavior documented separately"
+    },
+    {
+      "system": "RabbitMQ quorum",
+      "shape": "broker-native DLX by policy",
+      "measured_trigger": "delivery count reached policy delivery-limit=3; fourth delivery carried x-delivery-count=3",
+      "metadata": "x-death, x-first-death-queue, x-first-death-reason",
+      "payload": "copied",
+      "replay": "manual republish",
+      "ordering": "message leaves the original queue sequence",
+      "evidence": "measured in RabbitMQ 4"
+    },
+    {
+      "system": "Kafka consumer group",
+      "shape": "client-managed DLT",
+      "measured_trigger": "application validation failure after retry budget",
+      "metadata": "custom error.type/error.message/original.* headers",
+      "payload": "copied only if the client copies it",
+      "replay": "manual republish; consumer offsets decide whether replay is seen",
+      "ordering": "publishing to the DLT lets the source offset advance and breaks key order",
+      "evidence": "measured in Kafka 4.4.0"
+    },
+    {
+      "system": "Kafka share group",
+      "shape": "broker-side DLQ (share.version=2)",
+      "measured_trigger": "explicit AcknowledgeType.REJECT; delivery-count exhaustion also applies",
+      "metadata": "__dlq.errors.topic/partition/offset/group/delivery.count/message",
+      "payload": "copied because errors.deadletterqueue.copy.record.enable=true",
+      "replay": "manual republish",
+      "ordering": "share groups are per-record work queues, not ordered partitions",
+      "evidence": "measured in Kafka 4.4.0"
+    }
+  ],
+  "raw_outputs": {
+    "kafka_classic": "Partition:0\tOffset:0\terror.type:schema_validation,error.message:order_id is required,original.topic:lab-orders-classic,original.partition:0,original.offset:0,retry.count:3\t{\"order_id\": null, \"customer_id\": \"CUST-42\", \"total\": 129.90}",
+    "kafka_share": "Partition:0\tOffset:0\t__dlq.errors.topic:lab-orders-share,__dlq.errors.partition:0,__dlq.errors.offset:0,__dlq.errors.group:dlq-lab-share,__dlq.errors.delivery.count:1,__dlq.errors.message:Offset rejected by client.\t{\"order_id\": null, \"customer_id\": \"CUST-42\", \"total\": 129.90}"
+  }
+}

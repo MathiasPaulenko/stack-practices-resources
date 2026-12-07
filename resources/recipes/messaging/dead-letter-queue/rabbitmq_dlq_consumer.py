@@ -1,52 +1,54 @@
-"""RabbitMQ dead-letter exchange setup and consumer (pika).
+"""Small standalone RabbitMQ DLX consumer example using pika.
 
-Declares a dead-letter exchange (DLX) plus its queue, binds the main queue
-to it, and rejects unrecoverable messages with requeue=False so RabbitMQ
-routes them to the DLQ.
-
+The reproducible quorum-queue experiment lives in experiments/rabbitmq_dlx_experiment.py.
+This file shows the simpler argument-based wiring for a single broker example.
 Requires: pip install pika
 """
+
+import json
 
 import pika
 
 
 class UnrecoverableError(Exception):
-    """Raised when a message can never succeed (bad schema, missing reference)."""
+    """Raised when a message can never succeed."""
 
 
 def process_order(body: bytes) -> None:
-    """Placeholder business logic — replace with the real handler."""
-    raise NotImplementedError
+    order = json.loads(body)
+    if order.get("order_id") is None:
+        raise UnrecoverableError("order_id is required")
+    # Replace this branch with the real handler.
 
 
 def main() -> None:
-    connection = pika.BlockingConnection(pika.ConnectionParameters('localhost'))
+    connection = pika.BlockingConnection(pika.ConnectionParameters("localhost"))
     channel = connection.channel()
 
-    # Dead-letter exchange (DLX) and its queue
-    channel.exchange_declare(exchange='orders.dlx', exchange_type='direct')
-    channel.queue_declare(queue='orders-dlq', durable=True)
-    channel.queue_bind(queue='orders-dlq', exchange='orders.dlx', routing_key='failed')
+    channel.exchange_declare(exchange="orders.dlx", exchange_type="direct", durable=True)
+    channel.queue_declare(queue="orders-dlq", durable=True)
+    channel.queue_bind(queue="orders-dlq", exchange="orders.dlx", routing_key="failed")
 
-    # Main queue routes rejected or expired messages to the DLX
+    # x-args are fine for a fixed example. Prefer a RabbitMQ policy when the
+    # dead-letter wiring must change without recreating the queue.
     args = {
-        'x-dead-letter-exchange': 'orders.dlx',
-        'x-dead-letter-routing-key': 'failed',
-        'x-message-ttl': 300000,  # 5 minutes
+        "x-dead-letter-exchange": "orders.dlx",
+        "x-dead-letter-routing-key": "failed",
     }
-    channel.queue_declare(queue='orders', durable=True, arguments=args)
+    channel.queue_declare(queue="orders", durable=True, arguments=args)
 
     def handle_message(ch, method, properties, body):
         try:
             process_order(body)
             ch.basic_ack(delivery_tag=method.delivery_tag)
         except UnrecoverableError:
-            # requeue=False sends the message to the DLX
+            ch.basic_reject(delivery_tag=method.delivery_tag, requeue=False)
+        except json.JSONDecodeError:
             ch.basic_reject(delivery_tag=method.delivery_tag, requeue=False)
 
-    channel.basic_consume(queue='orders', on_message_callback=handle_message)
+    channel.basic_consume(queue="orders", on_message_callback=handle_message)
     channel.start_consuming()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

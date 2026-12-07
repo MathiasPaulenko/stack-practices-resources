@@ -1,14 +1,35 @@
-// Kafka dead-letter topic with KafkaJS.
-// Kafka has no broker-level DLQ; the consumer publishes to a separate topic
-// after retries are exhausted, carrying enough headers to debug and replay.
+// Kafka dead-letter topic with KafkaJS for classic consumer groups.
+// Classic consumer groups have no broker-managed DLQ: the client decides when
+// the retry budget is exhausted and publishes the record to a separate topic.
+// Kafka share groups are a different model; KafkaJS does not implement them here.
 //
 // Requires: npm install kafkajs
 
 const { Kafka } = require('kafkajs');
 
+const MAX_ATTEMPTS = 3;
+
 async function processOrder(order) {
-  // Placeholder business logic — replace with the real handler.
-  throw new Error('not implemented');
+  if (order.order_id == null) {
+    const error = new Error('order_id is required');
+    error.permanent = true;
+    throw error;
+  }
+  // Replace this branch with the real handler.
+}
+
+async function processWithRetry(order) {
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      await processOrder(order);
+      return;
+    } catch (err) {
+      if (err.permanent || attempt === MAX_ATTEMPTS) {
+        err.attempts = attempt;
+        throw err;
+      }
+    }
+  }
 }
 
 async function main() {
@@ -23,9 +44,8 @@ async function main() {
   await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {
       try {
-        await processOrder(JSON.parse(message.value.toString()));
+        await processWithRetry(JSON.parse(message.value.toString()));
       } catch (err) {
-        // Publish to the DLQ with enough context to debug and replay
         await producer.send({
           topic: 'orders-dlq',
           messages: [{
@@ -37,7 +57,7 @@ async function main() {
               'original.topic': topic,
               'original.partition': String(partition),
               'original.offset': String(message.offset),
-              'retry.count': '3'
+              'retry.count': String(err.attempts || MAX_ATTEMPTS)
             }
           }]
         });
