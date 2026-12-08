@@ -10,7 +10,7 @@ This repository is the measurement lab behind the guide. It builds the same smal
 npm install
 ```
 
-The published run used Node.js v26.13.1 on Windows 11. Exact package versions are pinned in `package.json`; the measurement JSON also records the dependency set and generation date.
+The published run used Node.js v26.13.1 on Windows 11. The waterfall capture also needs Chrome, Edge, or Chromium; set `CHROME_PATH` if the binary is not in a standard location. Exact package versions are pinned in `package.json`; the measurement JSON also records the dependency set and generation date.
 
 Vite is version 8.3.8 in this lab, which means the Vite column is the current rolldown-powered production pipeline, not classic Rollup internals. The bare Rollup column uses Rollup 4.68.9 directly. Treat cross-tool differences as pipeline differences, not as a pure benchmark of compiler quality.
 
@@ -20,7 +20,9 @@ Vite is version 8.3.8 in this lab, which means the Vite column is the current ro
 npm run build:matrix       # 48 production builds -> results/bundle-matrix.json
 npm run build:cache-churn  # one-line change, with and without a vendor chunk
 npm run diff:regression    # webpack before/after stats diff
-npm run build:charts       # regenerate the SVG evidence graphics
+npm run build:charts       # regenerate the matrix/cache SVG evidence
+npm run capture:waterfall    # real browser Resource Timing capture for 1 vs 40 chunks
+npm run build:regression-treemap # regression treemap from webpack stats
 ```
 
 Or run everything:
@@ -35,6 +37,7 @@ Generated build output goes to `dist/` and is ignored by git. The committed evid
 - `bundle-matrix-files.json` — file-level detail behind every row.
 - `cache-churn.json` — content-hash reuse and invalidated bytes after a one-line app change.
 - `regression-diff.json` plus the two webpack stats files — source-size deltas used to locate a regression.
+- `chunk-waterfall.json` — real browser Resource Timing entries for the 1-chunk and 40-chunk report routes. The local harness adds 20 ms of controlled server latency so request waves are visible; treat timings as laboratory values, while request count and fan-out are the durable evidence.
 - `bundle-*.svg` — charts generated from those JSON files, in English and Spanish, desktop and mobile compositions.
 
 ## What the fixture is

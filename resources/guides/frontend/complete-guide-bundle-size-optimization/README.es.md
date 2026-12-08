@@ -10,7 +10,7 @@ Este repositorio es el laboratorio de medición detrás de la guía. Compila el 
 npm install
 ```
 
-La corrida publicada usó Node.js v26.13.1 en Windows 11. Las versiones exactas están fijadas en `package.json`; el JSON de medición también registra el conjunto de dependencias y la fecha de generación.
+La corrida publicada usó Node.js v26.13.1 en Windows 11. La captura del waterfall también necesita Chrome, Edge o Chromium; define `CHROME_PATH` si el binario no está en una ubicación estándar. Las versiones exactas están fijadas en `package.json`; el JSON de medición también registra el conjunto de dependencias y la fecha de generación.
 
 Vite es la versión 8.3.8 en este laboratorio, así que la columna de Vite representa la pipeline de producción actual basada en rolldown, no los internos clásicos de Rollup. La columna de Rollup usa Rollup 4.68.9 directamente. Interpreta las diferencias entre herramientas como diferencias de pipeline, no como un benchmark puro de calidad de compilador.
 
@@ -20,7 +20,9 @@ Vite es la versión 8.3.8 en este laboratorio, así que la columna de Vite repre
 npm run build:matrix       # 48 builds de producción -> results/bundle-matrix.json
 npm run build:cache-churn  # cambio de una línea, con y sin vendor chunk
 npm run diff:regression    # diff before/after de stats de webpack
-npm run build:charts       # regenera los gráficos SVG de evidencia
+npm run build:charts       # regenera los SVG de matriz/cache
+npm run capture:waterfall    # captura Resource Timing real de 1 vs 40 chunks
+npm run build:regression-treemap # treemap de regresión desde stats de webpack
 ```
 
 O ejecuta todo:
@@ -35,6 +37,7 @@ El output generado va a `dist/` y está ignorado por git. La evidencia commitead
 - `bundle-matrix-files.json` — detalle archivo por archivo detrás de cada fila.
 - `cache-churn.json` — reutilización por content-hash y bytes invalidados tras un cambio de una línea.
 - `regression-diff.json` más los dos archivos de stats de webpack — deltas de tamaño fuente usados para localizar una regresión.
+- `chunk-waterfall.json` — entradas reales de Resource Timing para las rutas de 1 chunk y 40 chunks. El harness local añade 20 ms de latencia controlada para hacer visibles las oleadas; los tiempos son valores de laboratorio, mientras el conteo y fan-out de requests son la evidencia durable.
 - `bundle-*.svg` — gráficos generados desde esos JSON, en inglés y español, con composición desktop y móvil.
 
 ## Qué es el fixture

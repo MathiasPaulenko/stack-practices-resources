@@ -1,8 +1,8 @@
 {
   "hash": "ce8456dcd60609411e4d",
   "version": "5.113.0",
-  "time": 255,
-  "builtAt": 1796723736383,
+  "time": 258,
+  "builtAt": 1796736658752,
   "publicPath": "auto",
   "outputPath": "D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\frontend\\complete-guide-bundle-size-optimization\\dist\\regression\\before",
   "assetsByChunkName": {
@@ -4118,8 +4118,8 @@
       "cacheable": true,
       "optional": false,
       "orphan": false,
-      "issuer": "javascript/esm|D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\frontend\\complete-guide-bundle-size-optimization\\node_modules\\date-fns\\getWeekYear.mjs",
-      "issuerName": "./node_modules/date-fns/getWeekYear.mjs",
+      "issuer": "javascript/esm|D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\frontend\\complete-guide-bundle-size-optimization\\node_modules\\date-fns\\getISOWeekYear.mjs",
+      "issuerName": "./node_modules/date-fns/getISOWeekYear.mjs",
       "issuerPath": [
         {
           "identifier": "javascript/esm|D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\frontend\\complete-guide-bundle-size-optimization\\src\\entries\\regression-before.js",
@@ -4137,16 +4137,16 @@
           "id": 465
         },
         {
-          "identifier": "javascript/esm|D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\frontend\\complete-guide-bundle-size-optimization\\node_modules\\date-fns\\getWeekYear.mjs",
-          "name": "./node_modules/date-fns/getWeekYear.mjs",
-          "id": 220
+          "identifier": "javascript/esm|D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\frontend\\complete-guide-bundle-size-optimization\\node_modules\\date-fns\\getISOWeekYear.mjs",
+          "name": "./node_modules/date-fns/getISOWeekYear.mjs",
+          "id": 961
         }
       ],
       "failed": false,
       "errors": 0,
       "warnings": 0,
       "id": 840,
-      "issuerId": 220,
+      "issuerId": 961,
       "chunks": [
         792
       ],

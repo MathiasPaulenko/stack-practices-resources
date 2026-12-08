@@ -1,6 +1,6 @@
 {
   "methodology": {
-    "generatedAt": "2026-12-08T09:55:30.306Z",
+    "generatedAt": "2026-12-08T13:30:52.776Z",
     "node": "v26.13.1",
     "npmDependencies": {
       "@bundle-lab/barrel-pure": "file:fixture-packages/barrel-pure",
@@ -39,7 +39,7 @@
       "gzipInitialBytes": 104684,
       "brotliInitialBytes": 82606,
       "lazyBytes": 0,
-      "buildMs": 1963
+      "buildMs": 3268
     },
     {
       "scenario": "baseline-static",
@@ -54,7 +54,7 @@
       "gzipInitialBytes": 47787,
       "brotliInitialBytes": 42581,
       "lazyBytes": 0,
-      "buildMs": 187
+      "buildMs": 275
     },
     {
       "scenario": "baseline-static",
@@ -69,7 +69,7 @@
       "gzipInitialBytes": 45523,
       "brotliInitialBytes": 40530,
       "lazyBytes": 0,
-      "buildMs": 1219
+      "buildMs": 1199
     },
     {
       "scenario": "dependency-swap",
@@ -84,7 +84,7 @@
       "gzipInitialBytes": 11450,
       "brotliInitialBytes": 10359,
       "lazyBytes": 0,
-      "buildMs": 484
+      "buildMs": 426
     },
     {
       "scenario": "dependency-swap",
@@ -99,7 +99,7 @@
       "gzipInitialBytes": 12229,
       "brotliInitialBytes": 11038,
       "lazyBytes": 0,
-      "buildMs": 127
+      "buildMs": 181
     },
     {
       "scenario": "dependency-swap",
@@ -114,7 +114,7 @@
       "gzipInitialBytes": 11347,
       "brotliInitialBytes": 10257,
       "lazyBytes": 0,
-      "buildMs": 1377
+      "buildMs": 1136
     },
     {
       "scenario": "route-split",
@@ -129,7 +129,7 @@
       "gzipInitialBytes": 2281,
       "brotliInitialBytes": 1986,
       "lazyBytes": 382440,
-      "buildMs": 1847
+      "buildMs": 1505
     },
     {
       "scenario": "route-split",
@@ -144,7 +144,7 @@
       "gzipInitialBytes": 1158,
       "brotliInitialBytes": 1015,
       "lazyBytes": 137482,
-      "buildMs": 210
+      "buildMs": 165
     },
     {
       "scenario": "route-split",
@@ -159,7 +159,7 @@
       "gzipInitialBytes": 394,
       "brotliInitialBytes": 297,
       "lazyBytes": 135733,
-      "buildMs": 1386
+      "buildMs": 1122
     },
     {
       "scenario": "route-split-swap",
@@ -174,7 +174,7 @@
       "gzipInitialBytes": 2286,
       "brotliInitialBytes": 2003,
       "lazyBytes": 39889,
-      "buildMs": 512
+      "buildMs": 380
     },
     {
       "scenario": "route-split-swap",
@@ -189,7 +189,7 @@
       "gzipInitialBytes": 1160,
       "brotliInitialBytes": 1004,
       "lazyBytes": 37718,
-      "buildMs": 136
+      "buildMs": 139
     },
     {
       "scenario": "route-split-swap",
@@ -204,7 +204,7 @@
       "gzipInitialBytes": 393,
       "brotliInitialBytes": 303,
       "lazyBytes": 36103,
-      "buildMs": 1370
+      "buildMs": 1101
     },
     {
       "scenario": "route-split-swap-vendor",
@@ -219,7 +219,7 @@
       "gzipInitialBytes": 2629,
       "brotliInitialBytes": 2285,
       "lazyBytes": 39889,
-      "buildMs": 491
+      "buildMs": 385
     },
     {
       "scenario": "route-split-swap-vendor",
@@ -234,7 +234,7 @@
       "gzipInitialBytes": 1238,
       "brotliInitialBytes": 1084,
       "lazyBytes": 37806,
-      "buildMs": 142
+      "buildMs": 140
     },
     {
       "scenario": "route-split-swap-vendor",
@@ -249,7 +249,7 @@
       "gzipInitialBytes": 394,
       "brotliInitialBytes": 303,
       "lazyBytes": 36212,
-      "buildMs": 1316
+      "buildMs": 1066
     },
     {
       "scenario": "split-1",
@@ -264,7 +264,7 @@
       "gzipInitialBytes": 1887,
       "brotliInitialBytes": 1656,
       "lazyBytes": 1340,
-      "buildMs": 124
+      "buildMs": 90
     },
     {
       "scenario": "split-1",
@@ -279,7 +279,7 @@
       "gzipInitialBytes": 1017,
       "brotliInitialBytes": 884,
       "lazyBytes": 2181,
-      "buildMs": 25
+      "buildMs": 32
     },
     {
       "scenario": "split-1",
@@ -294,7 +294,7 @@
       "gzipInitialBytes": 251,
       "brotliInitialBytes": 177,
       "lazyBytes": 1139,
-      "buildMs": 116
+      "buildMs": 92
     },
     {
       "scenario": "split-8",
@@ -309,7 +309,7 @@
       "gzipInitialBytes": 2285,
       "brotliInitialBytes": 1979,
       "lazyBytes": 6502,
-      "buildMs": 152
+      "buildMs": 122
     },
     {
       "scenario": "split-8",
@@ -324,7 +324,7 @@
       "gzipInitialBytes": 1321,
       "brotliInitialBytes": 1158,
       "lazyBytes": 2929,
-      "buildMs": 38
+      "buildMs": 33
     },
     {
       "scenario": "split-8",
@@ -339,7 +339,7 @@
       "gzipInitialBytes": 413,
       "brotliInitialBytes": 320,
       "lazyBytes": 1873,
-      "buildMs": 128
+      "buildMs": 106
     },
     {
       "scenario": "split-40",
@@ -354,7 +354,7 @@
       "gzipInitialBytes": 3300,
       "brotliInitialBytes": 2713,
       "lazyBytes": 29180,
-      "buildMs": 274
+      "buildMs": 251
     },
     {
       "scenario": "split-40",
@@ -369,7 +369,7 @@
       "gzipInitialBytes": 2094,
       "brotliInitialBytes": 1760,
       "lazyBytes": 4657,
-      "buildMs": 73
+      "buildMs": 67
     },
     {
       "scenario": "split-40",
@@ -384,7 +384,7 @@
       "gzipInitialBytes": 919,
       "brotliInitialBytes": 730,
       "lazyBytes": 4457,
-      "buildMs": 217
+      "buildMs": 197
     },
     {
       "scenario": "duplicate-date-fns",
@@ -399,7 +399,7 @@
       "gzipInitialBytes": 8914,
       "brotliInitialBytes": 7594,
       "lazyBytes": 0,
-      "buildMs": 382
+      "buildMs": 357
     },
     {
       "scenario": "duplicate-date-fns",
@@ -414,7 +414,7 @@
       "gzipInitialBytes": 9572,
       "brotliInitialBytes": 8170,
       "lazyBytes": 0,
-      "buildMs": 85
+      "buildMs": 530
     },
     {
       "scenario": "duplicate-date-fns",
@@ -429,7 +429,7 @@
       "gzipInitialBytes": 8783,
       "brotliInitialBytes": 7494,
       "lazyBytes": 0,
-      "buildMs": 1281
+      "buildMs": 1017
     },
     {
       "scenario": "dedupe-date-fns",
@@ -444,7 +444,7 @@
       "gzipInitialBytes": 5727,
       "brotliInitialBytes": 5092,
       "lazyBytes": 0,
-      "buildMs": 233
+      "buildMs": 187
     },
     {
       "scenario": "dedupe-date-fns",
@@ -459,7 +459,7 @@
       "gzipInitialBytes": 5951,
       "brotliInitialBytes": 5280,
       "lazyBytes": 0,
-      "buildMs": 61
+      "buildMs": 56
     },
     {
       "scenario": "dedupe-date-fns",
@@ -474,7 +474,7 @@
       "gzipInitialBytes": 5755,
       "brotliInitialBytes": 5123,
       "lazyBytes": 0,
-      "buildMs": 592
+      "buildMs": 474
     },
     {
       "scenario": "tree-unmarked",
@@ -489,7 +489,7 @@
       "gzipInitialBytes": 207,
       "brotliInitialBytes": 142,
       "lazyBytes": 0,
-      "buildMs": 59
+      "buildMs": 67
     },
     {
       "scenario": "tree-unmarked",
@@ -504,7 +504,7 @@
       "gzipInitialBytes": 213,
       "brotliInitialBytes": 146,
       "lazyBytes": 0,
-      "buildMs": 16
+      "buildMs": 13
     },
     {
       "scenario": "tree-unmarked",
@@ -519,7 +519,7 @@
       "gzipInitialBytes": 196,
       "brotliInitialBytes": 136,
       "lazyBytes": 0,
-      "buildMs": 74
+      "buildMs": 75
     },
     {
       "scenario": "tree-pure",
@@ -534,7 +534,7 @@
       "gzipInitialBytes": 153,
       "brotliInitialBytes": 101,
       "lazyBytes": 0,
-      "buildMs": 57
+      "buildMs": 60
     },
     {
       "scenario": "tree-pure",
@@ -549,7 +549,7 @@
       "gzipInitialBytes": 159,
       "brotliInitialBytes": 106,
       "lazyBytes": 0,
-      "buildMs": 16
+      "buildMs": 14
     },
     {
       "scenario": "tree-pure",
@@ -564,7 +564,7 @@
       "gzipInitialBytes": 142,
       "brotliInitialBytes": 98,
       "lazyBytes": 0,
-      "buildMs": 70
+      "buildMs": 63
     },
     {
       "scenario": "tree-side-effect",
@@ -579,7 +579,7 @@
       "gzipInitialBytes": 4528,
       "brotliInitialBytes": 2328,
       "lazyBytes": 0,
-      "buildMs": 125
+      "buildMs": 111
     },
     {
       "scenario": "tree-side-effect",
@@ -594,7 +594,7 @@
       "gzipInitialBytes": 4548,
       "brotliInitialBytes": 2237,
       "lazyBytes": 0,
-      "buildMs": 34
+      "buildMs": 30
     },
     {
       "scenario": "tree-side-effect",
@@ -609,7 +609,7 @@
       "gzipInitialBytes": 4510,
       "brotliInitialBytes": 2267,
       "lazyBytes": 0,
-      "buildMs": 125
+      "buildMs": 122
     },
     {
       "scenario": "polyfill-none",
@@ -624,7 +624,7 @@
       "gzipInitialBytes": 184,
       "brotliInitialBytes": 147,
       "lazyBytes": 0,
-      "buildMs": 56
+      "buildMs": 52
     },
     {
       "scenario": "polyfill-none",
@@ -639,7 +639,7 @@
       "gzipInitialBytes": 179,
       "brotliInitialBytes": 126,
       "lazyBytes": 0,
-      "buildMs": 17
+      "buildMs": 14
     },
     {
       "scenario": "polyfill-none",
@@ -654,7 +654,7 @@
       "gzipInitialBytes": 171,
       "brotliInitialBytes": 117,
       "lazyBytes": 0,
-      "buildMs": 66
+      "buildMs": 62
     },
     {
       "scenario": "polyfill-targeted",
@@ -669,7 +669,7 @@
       "gzipInitialBytes": 5209,
       "brotliInitialBytes": 4649,
       "lazyBytes": 0,
-      "buildMs": 193
+      "buildMs": 187
     },
     {
       "scenario": "polyfill-targeted",
@@ -699,7 +699,7 @@
       "gzipInitialBytes": 5984,
       "brotliInitialBytes": 5264,
       "lazyBytes": 0,
-      "buildMs": 254
+      "buildMs": 208
     },
     {
       "scenario": "polyfill-stable",
@@ -714,7 +714,7 @@
       "gzipInitialBytes": 73497,
       "brotliInitialBytes": 62650,
       "lazyBytes": 0,
-      "buildMs": 1655
+      "buildMs": 1395
     },
     {
       "scenario": "polyfill-stable",
@@ -729,7 +729,7 @@
       "gzipInitialBytes": 77281,
       "brotliInitialBytes": 65523,
       "lazyBytes": 0,
-      "buildMs": 329
+      "buildMs": 328
     },
     {
       "scenario": "polyfill-stable",
@@ -744,7 +744,7 @@
       "gzipInitialBytes": 82519,
       "brotliInitialBytes": 69078,
       "lazyBytes": 0,
-      "buildMs": 2805
+      "buildMs": 2196
     }
   ]
 }

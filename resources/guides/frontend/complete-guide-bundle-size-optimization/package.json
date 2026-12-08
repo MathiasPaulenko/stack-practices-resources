@@ -9,7 +9,10 @@
     "build:cache-churn": "node scripts/build-cache-churn.mjs",
     "diff:regression": "node scripts/diff-regression.mjs",
     "build:charts": "node scripts/build-charts.mjs",
-    "measure": "npm run build:matrix && npm run build:cache-churn && npm run diff:regression && npm run build:charts"
+    "capture:waterfall": "node scripts/capture-waterfall.mjs",
+    "build:regression-treemap": "node scripts/build-regression-treemap.mjs",
+    "build:evidence": "npm run capture:waterfall && npm run build:regression-treemap",
+    "measure": "npm run build:matrix && npm run build:cache-churn && npm run diff:regression && npm run build:charts && npm run build:evidence"
   },
   "dependencies": {
     "@bundle-lab/barrel-pure": "file:fixture-packages/barrel-pure",
