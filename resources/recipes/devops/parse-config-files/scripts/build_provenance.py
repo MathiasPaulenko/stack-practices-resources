@@ -20,7 +20,7 @@ def flatten(value, prefix=()):
 
 def display(value):
     if isinstance(value, list):
-        return "[" + ", ".join(str(x).replace("https://", "").replace("http://", "") for x in value) + "]"
+        return "[" + ", ".join(str(x) for x in value) + "]"
     if value is True:
         return "true"
     if value is False:
@@ -111,19 +111,25 @@ def desktop(lang):
 
 def mobile(lang):
     t = labels[lang]
-    width, height = 430, 810
+    width, height = 430, 1000
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(t["title"])}">',
              '<rect width="100%" height="100%" fill="#fff"/>',
              f'<text x="18" y="28" font-family="Inter,Arial" font-size="19" font-weight="700" fill="#172033">{esc(t["title"])}</text>',
              f'<text x="18" y="49" font-family="Inter,Arial" font-size="11" fill="#5d6b82">{esc(t["mobile_note"])}</text>']
     for i, row in enumerate(rows):
-        y = 74 + i * 72
+        y = 74 + i * 92
         color = colors[row["source"]]
         label = source_labels[lang][row["source"]]
-        parts.append(f'<rect x="14" y="{y}" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>')
-        parts.append(f'<text x="26" y="{y+20}" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">{esc(row["path"])}</text>')
-        final = row["final"] if len(str(row["final"])) <= 32 else str(row["final"])[:30] + "…"
-        parts.append(f'<text x="26" y="{y+42}" font-family="Inter,Arial" font-size="11" fill="#475467">final: {esc(final)}</text>')
+        parts.append(f'<rect x="14" y="{y}" width="402" height="82" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>')
+        parts.append(f'<text x="26" y="{y+19}" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">{esc(row["path"])}</text>')
+        if row["source"] == "prod overlay":
+            detail = f'base: {row["base"]} → prod: {row["overlay"]}'
+        elif row["source"] == "environment":
+            detail = f'{row["base"]} → env'
+        else:
+            detail = f'base: {row["base"]}'
+        parts.append(f'<text x="26" y="{y+40}" font-family="Inter,Arial" font-size="10" fill="#667085">{esc(detail)}</text>')
+        parts.append(f'<text x="26" y="{y+61}" font-family="Inter,Arial" font-size="11" fill="#475467">final: {esc(row["final"])}</text>')
         parts.append(f'<rect x="326" y="{y+12}" width="76" height="24" rx="12" fill="{color}" opacity="0.92"/>')
         parts.append(f'<text x="364" y="{y+28}" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">{label}</text>')
     parts.append('</svg>')

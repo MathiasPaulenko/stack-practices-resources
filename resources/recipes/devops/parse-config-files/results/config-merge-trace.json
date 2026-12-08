@@ -6,9 +6,9 @@
   "rows": [
     {
       "path": "allowedOrigins",
-      "base": "[localhost:3000]",
-      "overlay": "[app.example.com]",
-      "final": "[app.example.com]",
+      "base": "[http://localhost:3000]",
+      "overlay": "[https://app.example.com]",
+      "final": "[https://app.example.com]",
       "source": "prod overlay"
     },
     {
