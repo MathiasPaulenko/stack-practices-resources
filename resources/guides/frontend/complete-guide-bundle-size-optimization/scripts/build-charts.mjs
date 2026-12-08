@@ -93,8 +93,9 @@ function svg(width, height, aria, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(aria)}"><rect width="100%" height="100%" fill="#ffffff"/>${body}</svg>\n`;
 }
 
-function fmtKiB(bytes) {
-  return `${(bytes / 1024).toFixed(bytes >= 10240 ? 0 : 1)}`;
+function fmtKiB(bytes, lang = 'en') {
+  const formatted = (bytes / 1024).toFixed(bytes >= 10240 ? 0 : 1);
+  return lang === 'es' ? formatted.replace('.', ',') : formatted;
 }
 
 function dateFrom(matrix) {
@@ -140,8 +141,8 @@ function coreChart(matrix, lang, mobile) {
       const initialX = logX(row.initialBytes, min, max, left, chartWidth);
       body += `<rect x="${left}" y="${y}" width="${Math.max(2, totalX - left)}" height="9" rx="2" fill="${colors.total}" opacity="0.72"/>`;
       body += `<rect x="${left}" y="${y + 11}" width="${Math.max(2, initialX - left)}" height="9" rx="2" fill="${colors.initial}"/>`;
-      body += text(totalX + 6, y + 8, `${fmtKiB(row.totalBytes)} ${l.total}`, { size: mobile ? 9 : 10, fill: colors.muted });
-      body += text(initialX + 6, y + 19, `${fmtKiB(row.initialBytes)} ${l.initial}`, { size: mobile ? 9 : 10, fill: colors.initial, weight: 700 });
+      body += text(totalX + 6, y + 8, `${fmtKiB(row.totalBytes, lang)} ${l.total}`, { size: mobile ? 9 : 10, fill: colors.muted });
+      body += text(initialX + 6, y + 19, `${fmtKiB(row.initialBytes, lang)} ${l.initial}`, { size: mobile ? 9 : 10, fill: colors.initial, weight: 700 });
     });
   });
 
@@ -149,7 +150,7 @@ function coreChart(matrix, lang, mobile) {
   for (const tick of [1024, 10240, 102400, 380000]) {
     const x = logX(tick, min, max, left, chartWidth);
     body += `<line x1="${x}" y1="86" x2="${x}" y2="${axisY + 4}" stroke="${colors.grid}"/>`;
-    body += text(x, axisY + 20, `${fmtKiB(tick)} ${l.kib}`, { size: 10, anchor: 'middle' });
+    body += text(x, axisY + 20, `${fmtKiB(tick, lang)} ${l.kib}`, { size: 10, anchor: 'middle' });
   }
   return svg(width, height, l.splitTitle, body);
 }
@@ -180,7 +181,7 @@ function chunkChart(matrix, lang, mobile) {
     const value = (max / 4) * step;
     const y = yFor(value);
     body += `<line x1="${left}" y1="${y}" x2="${left + chartWidth}" y2="${y}" stroke="${colors.grid}"/>`;
-    body += text(left - 8, y + 4, fmtKiB(value), { size: 10, anchor: 'end' });
+    body += text(left - 8, y + 4, fmtKiB(value, lang), { size: 10, anchor: 'end' });
   }
 
   bundlers.forEach((bundler) => {
@@ -191,7 +192,7 @@ function chunkChart(matrix, lang, mobile) {
     body += `<polyline points="${points.map((point) => `${point.x},${point.y}`).join(' ')}" fill="none" stroke="${colors[bundler]}" stroke-width="3" stroke-linejoin="round"/>`;
     for (const point of points) {
       body += `<circle cx="${point.x}" cy="${point.y}" r="4.5" fill="${colors[bundler]}"/>`;
-      body += text(point.x, point.y - 9, fmtKiB(point.row.totalBytes), { size: mobile ? 9 : 10, anchor: 'middle', fill: colors[bundler], weight: 700 });
+      body += text(point.x, point.y - 9, fmtKiB(point.row.totalBytes, lang), { size: mobile ? 9 : 10, anchor: 'middle', fill: colors[bundler], weight: 700 });
     }
   });
 
@@ -233,15 +234,15 @@ function cacheChart(cache, lang, mobile) {
     }
     body += `<rect x="${left}" y="${y}" width="${Math.max(2, xFor(row.totalBytesV2) - left)}" height="12" rx="2" fill="${colors.total}" opacity="0.55"/>`;
     body += `<rect x="${left}" y="${y + 15}" width="${Math.max(2, xFor(row.invalidatedBytes) - left)}" height="12" rx="2" fill="${colors.warning}"/>`;
-    body += text(xFor(row.totalBytesV2) + 6, y + 10, `${fmtKiB(row.totalBytesV2)} total`, { size: mobile ? 9 : 10 });
-    body += text(xFor(row.invalidatedBytes) + 6, y + 25, `${fmtKiB(row.invalidatedBytes)} ${lang === 'es' ? 'invalidado' : 'invalid'}`, { size: mobile ? 9 : 10, fill: colors.warning, weight: 700 });
+    body += text(xFor(row.totalBytesV2) + 6, y + 10, `${fmtKiB(row.totalBytesV2, lang)} total`, { size: mobile ? 9 : 10 });
+    body += text(xFor(row.invalidatedBytes) + 6, y + 25, `${fmtKiB(row.invalidatedBytes, lang)} ${lang === 'es' ? 'invalidado' : 'invalid'}`, { size: mobile ? 9 : 10, fill: colors.warning, weight: 700 });
   });
 
   const axisY = top + rows.length * (mobile ? 58 : 43) + 8;
   for (const tick of [0, 5120, 10240, 15360]) {
     const x = xFor(tick);
     body += `<line x1="${x}" y1="92" x2="${x}" y2="${axisY}" stroke="${colors.grid}"/>`;
-    body += text(x, axisY + 18, `${fmtKiB(tick)}`, { size: 10, anchor: 'middle' });
+    body += text(x, axisY + 18, `${fmtKiB(tick, lang)}`, { size: 10, anchor: 'middle' });
   }
   body += text(20, height - 18, l.kib, { size: 10 });
   return svg(width, height, l.cacheTitle, body);
