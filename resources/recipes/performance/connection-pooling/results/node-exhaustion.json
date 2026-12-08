@@ -25,11 +25,11 @@
     "scenario": "undici Agent connections=2 concurrency=6 slow=1200ms",
     "unique_connection_ids": 2,
     "connection_ids": [
-      589,
-      590
+      590,
+      591
     ],
-    "wall_ms": 3611.1,
-    "max_request_ms": 3608.1,
+    "wall_ms": 3612.4,
+    "max_request_ms": 3609.1,
     "note": "excess requests wait for a connection instead of opening more sockets"
   }
 ]

@@ -1,10 +1,10 @@
 | Client | Resource | Direct mean | Pooled/shared mean | Speedup | Direct IDs | Pooled/shared IDs |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| node | postgres | 13.470ms | 1.448ms | 9.3x | 240 | 12 |
-| node | mysql | 7.533ms | 1.576ms | 4.78x | 240 | 12 |
-| node | redis | 5.884ms | 0.243ms | 24.21x | 240 | 1 |
-| node | http | 13.464ms | 1.504ms | 8.95x | 240 | 12 |
-| python | postgres | 24.762ms | 11.877ms | 2.08x | 240 | 12 |
-| python | mysql | 10.977ms | 7.170ms | 1.53x | 240 | 12 |
-| python | redis | 15.202ms | 3.102ms | 4.9x | 240 | 12 |
-| python | http | 9.350ms | 6.844ms | 1.37x | 240 | 12 |
+| node | postgres | 14.131ms | 1.898ms | 7.45x | 240 | 12 |
+| node | mysql | 9.153ms | 1.542ms | 5.94x | 240 | 12 |
+| node | redis | 6.055ms | 0.234ms | 25.88x | 240 | 1 |
+| node | http | 16.901ms | 1.479ms | 11.43x | 240 | 12 |
+| python | postgres | 27.130ms | 12.575ms | 2.16x | 240 | 12 |
+| python | mysql | 11.944ms | 7.826ms | 1.53x | 240 | 12 |
+| python | redis | 15.730ms | 3.233ms | 4.87x | 240 | 12 |
+| python | http | 10.183ms | 7.075ms | 1.44x | 240 | 12 |

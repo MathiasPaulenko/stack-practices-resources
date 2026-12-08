@@ -1,4 +1,4 @@
-node exhaustion demo · 2026-12-07
+node exhaustion demo · 2026-12-08
 services: postgres:16.11, redis:8.2.2, local HTTP target
 
 $ node-postgres max=2 connectionTimeoutMillis=500 concurrency=6
@@ -15,8 +15,8 @@ $ ioredis one shared client concurrency=12
 
 $ undici Agent connections=2 concurrency=6 slow=1200ms
   unique_connection_ids: 2
-  connection_ids: [589,590]
-  wall_ms: 3611.1
-  max_request_ms: 3608.1
+  connection_ids: [590,591]
+  wall_ms: 3612.4
+  max_request_ms: 3609.1
   note: excess requests wait for a connection instead of opening more sockets
 

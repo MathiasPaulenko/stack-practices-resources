@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+<title id="title">Saturación de HikariCP capturada con HikariPoolMXBean</title>
+<desc id="desc">Terminal-style rendering of the real Java example output showing HikariCP pool metrics under contention.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Saturación de HikariCP capturada con HikariPoolMXBean</text>
+<text x="24" y="62" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">salida real · maximumPoolSize=4 · 8 tareas concurrentes · pg_sleep(1s) · red compose</text>
+<rect x="22" y="82" width="1056" height="315" rx="12" fill="#020617" stroke="#334155"/>
+<text x="44" y="116" fill="#a7f3d0" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">postgres backend pid: 2126</text>
+<text x="44" y="138" fill="#7dd3fc" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">hikari saturation demo: maximumPoolSize=4 tasks=8 pg_sleep(1s)</text>
+<text x="44" y="160" fill="#cbd5e1" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">t=150ms active=4 idle=0 waiting=4</text>
+<text x="44" y="182" fill="#cbd5e1" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">t=305ms active=4 idle=0 waiting=4</text>
+<text x="44" y="204" fill="#cbd5e1" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">t=455ms active=4 idle=0 waiting=4</text>
+<text x="44" y="226" fill="#cbd5e1" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">t=606ms active=4 idle=0 waiting=4</text>
+<text x="44" y="248" fill="#a7f3d0" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">completed=8 distinct_backend_pids=4 wall_ms=2086</text>
+<text x="44" y="270" fill="#a7f3d0" font-family="Consolas,monospace" font-size="14" font-weight="400" text-anchor="start">http status: 200</text>
+</svg>

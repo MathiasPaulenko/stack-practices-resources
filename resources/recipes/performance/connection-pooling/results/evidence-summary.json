@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:49:45.036358+00:00",
+  "generated_at": "2026-12-08T00:16:12.765096+00:00",
   "environment": {
     "postgres": "postgres:16.11",
     "mysql": "mysql:8.4.7",
@@ -20,20 +20,287 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 24.762,
-      "measured_at": "2026-12-07T14:49:13.015735+00:00",
+      "mean_ms": 27.13,
+      "measured_at": "2026-12-08T00:13:55.445989+00:00",
       "mode": "direct",
       "operations": 240,
-      "p50_ms": 24.859,
-      "p95_ms": 29.905,
+      "p50_ms": 27.091,
+      "p95_ms": 31.918,
       "pool_size": null,
       "resource": "postgres",
-      "server_connection_samples": 0,
-      "server_peak_connections": null,
+      "server_connection_samples": 53,
+      "server_connection_timeline": [
+        [
+          19.4,
+          5,
+          5
+        ],
+        [
+          27.8,
+          5,
+          5
+        ],
+        [
+          36.3,
+          5,
+          5
+        ],
+        [
+          46.8,
+          5,
+          5
+        ],
+        [
+          57.7,
+          5,
+          5
+        ],
+        [
+          74.2,
+          5,
+          5
+        ],
+        [
+          84.9,
+          5,
+          5
+        ],
+        [
+          93.6,
+          5,
+          5
+        ],
+        [
+          103.0,
+          5,
+          5
+        ],
+        [
+          113.1,
+          5,
+          5
+        ],
+        [
+          122.5,
+          5,
+          5
+        ],
+        [
+          131.8,
+          5,
+          5
+        ],
+        [
+          145.2,
+          5,
+          5
+        ],
+        [
+          155.5,
+          5,
+          5
+        ],
+        [
+          164.7,
+          5,
+          5
+        ],
+        [
+          174.9,
+          5,
+          5
+        ],
+        [
+          183.3,
+          5,
+          5
+        ],
+        [
+          195.1,
+          5,
+          5
+        ],
+        [
+          205.7,
+          5,
+          5
+        ],
+        [
+          217.4,
+          5,
+          5
+        ],
+        [
+          228.6,
+          5,
+          5
+        ],
+        [
+          237.8,
+          5,
+          5
+        ],
+        [
+          247.9,
+          5,
+          5
+        ],
+        [
+          256.9,
+          5,
+          5
+        ],
+        [
+          267.8,
+          5,
+          5
+        ],
+        [
+          276.8,
+          5,
+          5
+        ],
+        [
+          285.4,
+          5,
+          5
+        ],
+        [
+          294.5,
+          5,
+          5
+        ],
+        [
+          306.2,
+          5,
+          5
+        ],
+        [
+          315.3,
+          5,
+          5
+        ],
+        [
+          325.7,
+          5,
+          5
+        ],
+        [
+          335.9,
+          5,
+          5
+        ],
+        [
+          345.0,
+          5,
+          5
+        ],
+        [
+          357.1,
+          5,
+          5
+        ],
+        [
+          369.3,
+          5,
+          5
+        ],
+        [
+          381.4,
+          5,
+          5
+        ],
+        [
+          391.9,
+          5,
+          5
+        ],
+        [
+          403.1,
+          5,
+          5
+        ],
+        [
+          412.9,
+          5,
+          5
+        ],
+        [
+          423.5,
+          5,
+          5
+        ],
+        [
+          435.1,
+          5,
+          5
+        ],
+        [
+          444.8,
+          5,
+          5
+        ],
+        [
+          452.5,
+          5,
+          5
+        ],
+        [
+          463.3,
+          5,
+          5
+        ],
+        [
+          476.0,
+          5,
+          5
+        ],
+        [
+          486.4,
+          5,
+          5
+        ],
+        [
+          495.5,
+          5,
+          5
+        ],
+        [
+          505.1,
+          5,
+          5
+        ],
+        [
+          513.3,
+          5,
+          5
+        ],
+        [
+          521.4,
+          5,
+          5
+        ],
+        [
+          533.9,
+          5,
+          5
+        ],
+        [
+          545.4,
+          5,
+          5
+        ],
+        [
+          552.8,
+          5,
+          5
+        ]
+      ],
+      "server_peak_connections": 5,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 476.51,
+      "throughput_ops_per_sec": 433.04,
       "unique_connection_ids": 240,
-      "wall_ms": 503.66,
+      "wall_ms": 554.23,
       "warmup_operations": 24
     },
     {
@@ -41,20 +308,147 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 11.877,
-      "measured_at": "2026-12-07T14:49:14.069549+00:00",
+      "mean_ms": 12.575,
+      "measured_at": "2026-12-08T00:13:56.683302+00:00",
       "mode": "pooled",
       "operations": 240,
-      "p50_ms": 11.615,
-      "p95_ms": 15.37,
+      "p50_ms": 12.261,
+      "p95_ms": 16.234,
       "pool_size": 12,
       "resource": "postgres",
-      "server_connection_samples": 0,
-      "server_peak_connections": null,
+      "server_connection_samples": 25,
+      "server_connection_timeline": [
+        [
+          20.1,
+          12,
+          12
+        ],
+        [
+          30.7,
+          12,
+          12
+        ],
+        [
+          39.7,
+          12,
+          12
+        ],
+        [
+          50.6,
+          12,
+          12
+        ],
+        [
+          60.3,
+          12,
+          12
+        ],
+        [
+          74.5,
+          12,
+          12
+        ],
+        [
+          84.6,
+          12,
+          12
+        ],
+        [
+          93.7,
+          12,
+          12
+        ],
+        [
+          104.4,
+          12,
+          12
+        ],
+        [
+          114.2,
+          12,
+          12
+        ],
+        [
+          123.0,
+          12,
+          12
+        ],
+        [
+          131.5,
+          12,
+          12
+        ],
+        [
+          140.5,
+          12,
+          12
+        ],
+        [
+          149.8,
+          12,
+          12
+        ],
+        [
+          160.2,
+          12,
+          12
+        ],
+        [
+          171.0,
+          12,
+          12
+        ],
+        [
+          181.5,
+          12,
+          12
+        ],
+        [
+          191.1,
+          12,
+          12
+        ],
+        [
+          201.1,
+          12,
+          12
+        ],
+        [
+          210.6,
+          12,
+          12
+        ],
+        [
+          219.5,
+          12,
+          12
+        ],
+        [
+          228.0,
+          12,
+          12
+        ],
+        [
+          240.7,
+          12,
+          12
+        ],
+        [
+          249.1,
+          12,
+          12
+        ],
+        [
+          257.1,
+          12,
+          12
+        ]
+      ],
+      "server_peak_connections": 12,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 981.0,
+      "throughput_ops_per_sec": 928.12,
       "unique_connection_ids": 12,
-      "wall_ms": 244.65,
+      "wall_ms": 258.59,
       "warmup_operations": 24
     },
     {
@@ -62,20 +456,18 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 10.977,
-      "measured_at": "2026-12-07T14:49:15.091022+00:00",
+      "mean_ms": 11.944,
+      "measured_at": "2026-12-08T00:13:57.793035+00:00",
       "mode": "direct",
       "operations": 240,
-      "p50_ms": 10.898,
-      "p95_ms": 14.353,
+      "p50_ms": 11.835,
+      "p95_ms": 15.992,
       "pool_size": null,
       "resource": "mysql",
-      "server_connection_samples": 0,
-      "server_peak_connections": null,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 1060.26,
+      "throughput_ops_per_sec": 978.05,
       "unique_connection_ids": 240,
-      "wall_ms": 226.36,
+      "wall_ms": 245.39,
       "warmup_operations": 24
     },
     {
@@ -83,20 +475,18 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 7.17,
-      "measured_at": "2026-12-07T14:49:16.081655+00:00",
+      "mean_ms": 7.826,
+      "measured_at": "2026-12-08T00:13:58.830671+00:00",
       "mode": "pooled",
       "operations": 240,
-      "p50_ms": 7.067,
-      "p95_ms": 9.764,
+      "p50_ms": 7.618,
+      "p95_ms": 10.564,
       "pool_size": 12,
       "resource": "mysql",
-      "server_connection_samples": 0,
-      "server_peak_connections": null,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 1613.04,
+      "throughput_ops_per_sec": 1479.22,
       "unique_connection_ids": 12,
-      "wall_ms": 148.79,
+      "wall_ms": 162.25,
       "warmup_operations": 24
     },
     {
@@ -104,19 +494,19 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 15.202,
-      "measured_at": "2026-12-07T14:49:17.218388+00:00",
+      "mean_ms": 15.73,
+      "measured_at": "2026-12-08T00:14:00.055343+00:00",
       "mode": "direct",
       "operations": 240,
-      "p50_ms": 14.59,
-      "p95_ms": 21.03,
+      "p50_ms": 15.322,
+      "p95_ms": 23.228,
       "pool_size": null,
       "resource": "redis",
-      "server_connections_created": 265,
+      "server_connections_created": 266,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 772.75,
+      "throughput_ops_per_sec": 742.37,
       "unique_connection_ids": 240,
-      "wall_ms": 310.58,
+      "wall_ms": 323.29,
       "warmup_operations": 24
     },
     {
@@ -124,19 +514,19 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 3.102,
-      "measured_at": "2026-12-07T14:49:18.187358+00:00",
+      "mean_ms": 3.233,
+      "measured_at": "2026-12-08T00:14:01.026214+00:00",
       "mode": "pooled",
       "operations": 240,
-      "p50_ms": 2.985,
-      "p95_ms": 5.08,
+      "p50_ms": 3.152,
+      "p95_ms": 5.414,
       "pool_size": 12,
       "resource": "redis",
       "server_connections_created": 13,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 3433.37,
+      "throughput_ops_per_sec": 3257.31,
       "unique_connection_ids": 12,
-      "wall_ms": 69.9,
+      "wall_ms": 73.68,
       "warmup_operations": 24
     },
     {
@@ -144,19 +534,19 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 9.35,
-      "measured_at": "2026-12-07T14:49:19.195709+00:00",
+      "mean_ms": 10.183,
+      "measured_at": "2026-12-08T00:14:02.179360+00:00",
       "mode": "direct",
       "operations": 240,
-      "p50_ms": 9.1,
-      "p95_ms": 13.136,
+      "p50_ms": 9.89,
+      "p95_ms": 14.869,
       "pool_size": null,
       "resource": "http",
       "server_connections_created": 263,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 1125.21,
+      "throughput_ops_per_sec": 1020.17,
       "unique_connection_ids": 240,
-      "wall_ms": 213.29,
+      "wall_ms": 235.26,
       "warmup_operations": 24
     },
     {
@@ -164,23 +554,23 @@
       "concurrency": 12,
       "error_samples": [],
       "errors": 0,
-      "mean_ms": 6.844,
-      "measured_at": "2026-12-07T14:49:20.150849+00:00",
+      "mean_ms": 7.075,
+      "measured_at": "2026-12-08T00:14:03.159302+00:00",
       "mode": "pooled",
       "operations": 240,
-      "p50_ms": 6.384,
-      "p95_ms": 12.387,
+      "p50_ms": 6.698,
+      "p95_ms": 12.944,
       "pool_size": 12,
       "resource": "http",
-      "server_connections_created": 11,
+      "server_connections_created": 12,
       "successful_operations": 240,
-      "throughput_ops_per_sec": 1579.74,
+      "throughput_ops_per_sec": 1500.97,
       "unique_connection_ids": 12,
-      "wall_ms": 151.92,
+      "wall_ms": 159.9,
       "warmup_operations": 24
     },
     {
-      "measured_at": "2026-12-07T14:49:21.338Z",
+      "measured_at": "2026-12-08T00:14:04.384Z",
       "client": "node",
       "resource": "postgres",
       "mode": "direct",
@@ -189,18 +579,18 @@
       "concurrency": 12,
       "pool_size": null,
       "warmup_operations": 24,
-      "wall_ms": 271.24,
-      "throughput_ops_per_sec": 884.81,
-      "mean_ms": 13.47,
-      "p50_ms": 13.532,
-      "p95_ms": 15.159,
+      "wall_ms": 285.91,
+      "throughput_ops_per_sec": 839.42,
+      "mean_ms": 14.131,
+      "p50_ms": 14.268,
+      "p95_ms": 15.628,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 240,
       "client_metrics": {}
     },
     {
-      "measured_at": "2026-12-07T14:49:22.048Z",
+      "measured_at": "2026-12-08T00:14:05.169Z",
       "client": "node",
       "resource": "postgres",
       "mode": "pooled",
@@ -209,11 +599,11 @@
       "concurrency": 12,
       "pool_size": 12,
       "warmup_operations": 24,
-      "wall_ms": 29.06,
-      "throughput_ops_per_sec": 8258.73,
-      "mean_ms": 1.448,
-      "p50_ms": 1.347,
-      "p95_ms": 2.666,
+      "wall_ms": 38.08,
+      "throughput_ops_per_sec": 6302.67,
+      "mean_ms": 1.898,
+      "p50_ms": 1.719,
+      "p95_ms": 3.436,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 12,
@@ -224,7 +614,7 @@
       }
     },
     {
-      "measured_at": "2026-12-07T14:49:22.902Z",
+      "measured_at": "2026-12-08T00:14:06.210Z",
       "client": "node",
       "resource": "mysql",
       "mode": "direct",
@@ -233,18 +623,18 @@
       "concurrency": 12,
       "pool_size": null,
       "warmup_operations": 24,
-      "wall_ms": 153.51,
-      "throughput_ops_per_sec": 1563.42,
-      "mean_ms": 7.533,
-      "p50_ms": 7.604,
-      "p95_ms": 8.776,
+      "wall_ms": 187.08,
+      "throughput_ops_per_sec": 1282.84,
+      "mean_ms": 9.153,
+      "p50_ms": 9.295,
+      "p95_ms": 10.606,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 240,
       "client_metrics": {}
     },
     {
-      "measured_at": "2026-12-07T14:49:23.614Z",
+      "measured_at": "2026-12-08T00:14:07.008Z",
       "client": "node",
       "resource": "mysql",
       "mode": "pooled",
@@ -253,18 +643,18 @@
       "concurrency": 12,
       "pool_size": 12,
       "warmup_operations": 24,
-      "wall_ms": 31.66,
-      "throughput_ops_per_sec": 7580.13,
-      "mean_ms": 1.576,
-      "p50_ms": 1.456,
-      "p95_ms": 2.875,
+      "wall_ms": 30.98,
+      "throughput_ops_per_sec": 7745.95,
+      "mean_ms": 1.542,
+      "p50_ms": 1.402,
+      "p95_ms": 2.781,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 12,
       "client_metrics": {}
     },
     {
-      "measured_at": "2026-12-07T14:49:24.397Z",
+      "measured_at": "2026-12-08T00:14:07.854Z",
       "client": "node",
       "resource": "redis",
       "mode": "direct",
@@ -273,11 +663,11 @@
       "concurrency": 12,
       "pool_size": null,
       "warmup_operations": 24,
-      "wall_ms": 118.66,
-      "throughput_ops_per_sec": 2022.66,
-      "mean_ms": 5.884,
-      "p50_ms": 6.113,
-      "p95_ms": 7.006,
+      "wall_ms": 122.16,
+      "throughput_ops_per_sec": 1964.58,
+      "mean_ms": 6.055,
+      "p50_ms": 6.119,
+      "p95_ms": 7.457,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 240,
@@ -286,7 +676,7 @@
       }
     },
     {
-      "measured_at": "2026-12-07T14:49:25.081Z",
+      "measured_at": "2026-12-08T00:14:08.603Z",
       "client": "node",
       "resource": "redis",
       "mode": "pooled",
@@ -295,11 +685,11 @@
       "concurrency": 12,
       "pool_size": 12,
       "warmup_operations": 24,
-      "wall_ms": 8.29,
-      "throughput_ops_per_sec": 28933.17,
-      "mean_ms": 0.243,
-      "p50_ms": 0.204,
-      "p95_ms": 0.523,
+      "wall_ms": 7.69,
+      "throughput_ops_per_sec": 31207.57,
+      "mean_ms": 0.234,
+      "p50_ms": 0.193,
+      "p95_ms": 0.553,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 1,
@@ -308,7 +698,7 @@
       }
     },
     {
-      "measured_at": "2026-12-07T14:49:27.778Z",
+      "measured_at": "2026-12-08T00:14:11.362Z",
       "client": "node",
       "resource": "http",
       "mode": "direct",
@@ -317,18 +707,18 @@
       "concurrency": 12,
       "pool_size": null,
       "warmup_operations": 24,
-      "wall_ms": 1019.93,
-      "throughput_ops_per_sec": 235.31,
-      "mean_ms": 13.464,
-      "p50_ms": 5.136,
-      "p95_ms": 6.246,
+      "wall_ms": 1028.07,
+      "throughput_ops_per_sec": 233.45,
+      "mean_ms": 16.901,
+      "p50_ms": 4.126,
+      "p95_ms": 6.01,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 240,
       "client_metrics": {}
     },
     {
-      "measured_at": "2026-12-07T14:49:29.539Z",
+      "measured_at": "2026-12-08T00:14:13.150Z",
       "client": "node",
       "resource": "http",
       "mode": "pooled",
@@ -337,11 +727,11 @@
       "concurrency": 12,
       "pool_size": 12,
       "warmup_operations": 24,
-      "wall_ms": 30.92,
-      "throughput_ops_per_sec": 7762,
-      "mean_ms": 1.504,
-      "p50_ms": 1.56,
-      "p95_ms": 1.91,
+      "wall_ms": 30.32,
+      "throughput_ops_per_sec": 7915.14,
+      "mean_ms": 1.479,
+      "p50_ms": 1.322,
+      "p95_ms": 2.822,
       "errors": 0,
       "error_samples": [],
       "unique_connection_ids": 12,
@@ -352,13 +742,13 @@
     {
       "client": "node",
       "resource": "postgres",
-      "direct_mean_ms": 13.47,
-      "pooled_mean_ms": 1.448,
-      "latency_speedup": 9.3,
-      "direct_p95_ms": 15.159,
-      "pooled_p95_ms": 2.666,
-      "direct_throughput": 884.81,
-      "pooled_throughput": 8258.73,
+      "direct_mean_ms": 14.131,
+      "pooled_mean_ms": 1.898,
+      "latency_speedup": 7.45,
+      "direct_p95_ms": 15.628,
+      "pooled_p95_ms": 3.436,
+      "direct_throughput": 839.42,
+      "pooled_throughput": 6302.67,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,
@@ -370,13 +760,13 @@
     {
       "client": "node",
       "resource": "mysql",
-      "direct_mean_ms": 7.533,
-      "pooled_mean_ms": 1.576,
-      "latency_speedup": 4.78,
-      "direct_p95_ms": 8.776,
-      "pooled_p95_ms": 2.875,
-      "direct_throughput": 1563.42,
-      "pooled_throughput": 7580.13,
+      "direct_mean_ms": 9.153,
+      "pooled_mean_ms": 1.542,
+      "latency_speedup": 5.94,
+      "direct_p95_ms": 10.606,
+      "pooled_p95_ms": 2.781,
+      "direct_throughput": 1282.84,
+      "pooled_throughput": 7745.95,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,
@@ -388,13 +778,13 @@
     {
       "client": "node",
       "resource": "redis",
-      "direct_mean_ms": 5.884,
-      "pooled_mean_ms": 0.243,
-      "latency_speedup": 24.21,
-      "direct_p95_ms": 7.006,
-      "pooled_p95_ms": 0.523,
-      "direct_throughput": 2022.66,
-      "pooled_throughput": 28933.17,
+      "direct_mean_ms": 6.055,
+      "pooled_mean_ms": 0.234,
+      "latency_speedup": 25.88,
+      "direct_p95_ms": 7.457,
+      "pooled_p95_ms": 0.553,
+      "direct_throughput": 1964.58,
+      "pooled_throughput": 31207.57,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 1,
       "connection_reduction": 240.0,
@@ -406,13 +796,13 @@
     {
       "client": "node",
       "resource": "http",
-      "direct_mean_ms": 13.464,
-      "pooled_mean_ms": 1.504,
-      "latency_speedup": 8.95,
-      "direct_p95_ms": 6.246,
-      "pooled_p95_ms": 1.91,
-      "direct_throughput": 235.31,
-      "pooled_throughput": 7762,
+      "direct_mean_ms": 16.901,
+      "pooled_mean_ms": 1.479,
+      "latency_speedup": 11.43,
+      "direct_p95_ms": 6.01,
+      "pooled_p95_ms": 2.822,
+      "direct_throughput": 233.45,
+      "pooled_throughput": 7915.14,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,
@@ -424,13 +814,13 @@
     {
       "client": "python",
       "resource": "postgres",
-      "direct_mean_ms": 24.762,
-      "pooled_mean_ms": 11.877,
-      "latency_speedup": 2.08,
-      "direct_p95_ms": 29.905,
-      "pooled_p95_ms": 15.37,
-      "direct_throughput": 476.51,
-      "pooled_throughput": 981.0,
+      "direct_mean_ms": 27.13,
+      "pooled_mean_ms": 12.575,
+      "latency_speedup": 2.16,
+      "direct_p95_ms": 31.918,
+      "pooled_p95_ms": 16.234,
+      "direct_throughput": 433.04,
+      "pooled_throughput": 928.12,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,
@@ -442,13 +832,13 @@
     {
       "client": "python",
       "resource": "mysql",
-      "direct_mean_ms": 10.977,
-      "pooled_mean_ms": 7.17,
+      "direct_mean_ms": 11.944,
+      "pooled_mean_ms": 7.826,
       "latency_speedup": 1.53,
-      "direct_p95_ms": 14.353,
-      "pooled_p95_ms": 9.764,
-      "direct_throughput": 1060.26,
-      "pooled_throughput": 1613.04,
+      "direct_p95_ms": 15.992,
+      "pooled_p95_ms": 10.564,
+      "direct_throughput": 978.05,
+      "pooled_throughput": 1479.22,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,
@@ -460,13 +850,13 @@
     {
       "client": "python",
       "resource": "redis",
-      "direct_mean_ms": 15.202,
-      "pooled_mean_ms": 3.102,
-      "latency_speedup": 4.9,
-      "direct_p95_ms": 21.03,
-      "pooled_p95_ms": 5.08,
-      "direct_throughput": 772.75,
-      "pooled_throughput": 3433.37,
+      "direct_mean_ms": 15.73,
+      "pooled_mean_ms": 3.233,
+      "latency_speedup": 4.87,
+      "direct_p95_ms": 23.228,
+      "pooled_p95_ms": 5.414,
+      "direct_throughput": 742.37,
+      "pooled_throughput": 3257.31,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,
@@ -478,13 +868,13 @@
     {
       "client": "python",
       "resource": "http",
-      "direct_mean_ms": 9.35,
-      "pooled_mean_ms": 6.844,
-      "latency_speedup": 1.37,
-      "direct_p95_ms": 13.136,
-      "pooled_p95_ms": 12.387,
-      "direct_throughput": 1125.21,
-      "pooled_throughput": 1579.74,
+      "direct_mean_ms": 10.183,
+      "pooled_mean_ms": 7.075,
+      "latency_speedup": 1.44,
+      "direct_p95_ms": 14.869,
+      "pooled_p95_ms": 12.944,
+      "direct_throughput": 1020.17,
+      "pooled_throughput": 1500.97,
       "direct_unique_connections": 240,
       "pooled_unique_connections": 12,
       "connection_reduction": 20.0,

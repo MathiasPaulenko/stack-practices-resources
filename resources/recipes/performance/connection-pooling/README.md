@@ -1,4 +1,4 @@
-﻿# Connection Pooling for Databases and HTTP Clients
+# Connection Pooling for Databases and HTTP Clients
 
 Companion evidence lab for the StackPractices recipe:
 https://stackpractices.com/recipes/connection-pooling/
@@ -78,6 +78,16 @@ The `MSYS_NO_PATHCONV=1` prefix is harmless on Linux/macOS and prevents Git Bash
 
 The build output is stored in `results/java-build.txt` when run through the maintenance command used for this lab.
 
+## Java execution evidence
+
+The example also runs against the live Compose network. It saturates the HikariCP pool (maximumPoolSize=4, 8 concurrent tasks, `pg_sleep(1s)`) and prints real `HikariPoolMXBean` snapshots while threads queue:
+
+```bash
+python scripts/run_java_example.py
+```
+
+The output is stored in `results/java-run.txt` and rendered into `results/pooling-java-run*.svg`. Maven dependencies are cached in the `connection-pooling-m2` Docker volume so repeat runs are fast.
+
 ## Evidence files
 
 | File | Contents |
@@ -89,6 +99,10 @@ The build output is stored in `results/java-build.txt` when run through the main
 | `results/node-exhaustion.txt` / `.json` | Node pool-exhaustion and shared-client experiments |
 | `results/pooling-measured-impact*.svg` | Data-derived desktop/mobile charts in English and Spanish |
 | `results/pooling-terminal-output*.svg` | Terminal-style evidence captures generated from the lab output |
+| `results/pooling-connection-churn*.svg` | Server-side `pg_stat_activity` time series during direct vs pooled PostgreSQL runs |
+| `results/pooling-http-waterfall*.svg` | Per-request waterfall of six slow requests through a size-two urllib3 pool, `pool_block` true vs false |
+| `results/pooling-java-run*.svg` | Terminal-style capture of the real HikariCP saturation run |
+| `results/java-run.txt` | Real output of the HikariCP/OkHttp example running against the Compose network |
 | `results/java-build.txt` | Dockerized Maven validation log |
 
 ## Repository layout

@@ -1,0 +1,15 @@
+java HikariCP/OkHttp example against the compose network
+image: maven:3.9.11-eclipse-temurin-21 · mvn compile exec:java
+
+postgres backend pid: 2126
+hikari saturation demo: maximumPoolSize=4 tasks=8 pg_sleep(1s)
+t=150ms active=4 idle=0 waiting=4
+t=305ms active=4 idle=0 waiting=4
+t=455ms active=4 idle=0 waiting=4
+t=606ms active=4 idle=0 waiting=4
+completed=8 distinct_backend_pids=4 wall_ms=2086
+http status: 200
+http body: {"ok":true,"connection_id":253,"sleep_ms":0}
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.

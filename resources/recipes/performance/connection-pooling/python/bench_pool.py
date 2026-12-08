@@ -27,6 +27,7 @@ PG_CONNINFO = (
     f"user={os.getenv('PGUSER', 'bench')} "
     f"password={os.getenv('PGPASSWORD', 'bench')}"
 )
+PG_BENCH_CONNINFO = PG_CONNINFO + " application_name=pool_bench"
 MYSQL_CONFIG = {
     "host": os.getenv("MYSQL_HOST", "127.0.0.1"),
     "port": int(os.getenv("MYSQL_PORT", "33306")),
@@ -66,28 +67,23 @@ def run_parallel(work, operations, concurrency):
     return latencies, connection_ids, errors, wall_ms
 
 
-def sample_postgres_connections(stop_event, samples):
+def sample_postgres_connections(stop_event, samples, reference_started):
+    # The sampler connects without the pool_bench application_name, so the
+    # filtered count never includes its own probe connection.
     try:
+        seen_pids = set()
         with psycopg.connect(PG_CONNINFO, connect_timeout=3) as conn:
             while not stop_event.is_set():
                 with conn.cursor() as cur:
-                    cur.execute("SELECT count(*) FROM pg_stat_activity WHERE datname = 'bench'")
-                    samples.append(cur.fetchone()[0])
-                time.sleep(0.01)
-    except Exception:
-        pass
-
-
-def sample_mysql_connections(stop_event, samples):
-    try:
-        conn = mysql.connector.connect(**MYSQL_CONFIG)
-        cursor = conn.cursor()
-        while not stop_event.is_set():
-            cursor.execute("SHOW GLOBAL STATUS LIKE 'Threads_connected'")
-            samples.append(int(cursor.fetchone()[1]))
-            time.sleep(0.01)
-        cursor.close()
-        conn.close()
+                    cur.execute(
+                        "SELECT pid FROM pg_stat_activity "
+                        "WHERE datname = 'bench' AND application_name = 'pool_bench'"
+                    )
+                    pids = {row[0] for row in cur.fetchall()}
+                    seen_pids.update(pids)
+                    elapsed_ms = (time.perf_counter() - reference_started) * 1000
+                    samples.append([round(elapsed_ms, 1), len(pids), len(seen_pids)])
+                time.sleep(0.005)
     except Exception:
         pass
 
@@ -96,7 +92,7 @@ def postgres_operation_factory(mode, pool):
     def work(_index):
         started = time.perf_counter()
         if mode == "direct":
-            with psycopg.connect(PG_CONNINFO, connect_timeout=3) as conn:
+            with psycopg.connect(PG_BENCH_CONNINFO, connect_timeout=3) as conn:
                 with conn.cursor() as cur:
                     cur.execute("SELECT pg_backend_pid()")
                     connection_id = cur.fetchone()[0]
@@ -187,7 +183,7 @@ def benchmark(resource, mode, operations, concurrency, pool_size, warmup):
     if resource == "postgres":
         if mode == "pooled":
             pool = psycopg_pool.ConnectionPool(
-                PG_CONNINFO,
+                PG_BENCH_CONNINFO,
                 min_size=pool_size,
                 max_size=pool_size,
                 timeout=5,
@@ -229,6 +225,15 @@ def benchmark(resource, mode, operations, concurrency, pool_size, warmup):
     if warmup_operations:
         run_parallel(work, warmup_operations, concurrency)
 
+    if resource == "postgres":
+        reference_started = time.perf_counter()
+        sampler = threading.Thread(
+            target=sample_postgres_connections,
+            args=(stop_event, samples, reference_started),
+            daemon=True,
+        )
+        sampler.start()
+
     latencies, connection_ids, errors, wall_ms = run_parallel(work, operations, concurrency)
 
     stop_event.set()
@@ -268,10 +273,12 @@ def benchmark(resource, mode, operations, concurrency, pool_size, warmup):
         "unique_connection_ids": len(set(connection_ids)),
     }
 
-    if resource in {"postgres", "mysql"}:
+    if resource == "postgres":
+        counts = [row[1] for row in samples]
         result["server_connection_samples"] = len(samples)
-        result["server_peak_connections"] = max(samples) if samples else None
-    else:
+        result["server_peak_connections"] = max(counts) if counts else None
+        result["server_connection_timeline"] = samples
+    elif resource in {"redis", "http"}:
         # The two stats probes also open HTTP connections; subtract them for HTTP.
         adjustment = 2 if resource == "http" else 0
         result["server_connections_created"] = max(0, (server_after or 0) - (server_before or 0) - adjustment)

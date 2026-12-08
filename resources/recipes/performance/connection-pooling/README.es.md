@@ -1,4 +1,4 @@
-﻿# Connection Pooling para bases de datos y clientes HTTP
+# Connection Pooling para bases de datos y clientes HTTP
 
 Laboratorio de evidencia companion de la receta de StackPractices:
 https://stackpractices.com/es/recipes/connection-pooling/
@@ -78,6 +78,16 @@ El prefijo `MSYS_NO_PATHCONV=1` no molesta en Linux/macOS y evita que Git Bash e
 
 La salida de compilación queda en `results/java-build.txt` cuando se ejecuta con el comando de mantenimiento usado en este laboratorio.
 
+## Evidencia de ejecución Java
+
+El ejemplo también corre contra la red Compose en vivo. Satura el pool HikariCP (maximumPoolSize=4, 8 tareas concurrentes, `pg_sleep(1s)`) e imprime snapshots reales de `HikariPoolMXBean` mientras los threads esperan:
+
+```bash
+python scripts/run_java_example.py
+```
+
+La salida queda en `results/java-run.txt` y se renderiza en `results/pooling-java-run*.svg`. Las dependencias Maven se cachean en el volumen Docker `connection-pooling-m2` para que las corridas siguientes sean rápidas.
+
 ## Archivos de evidencia
 
 | Archivo | Contenido |
@@ -89,6 +99,10 @@ La salida de compilación queda en `results/java-build.txt` cuando se ejecuta co
 | `results/node-exhaustion.txt` / `.json` | Experimentos de agotamiento y cliente compartido en Node |
 | `results/pooling-measured-impact*.svg` | Gráficos desktop/mobile derivados de datos, en inglés y español |
 | `results/pooling-terminal-output*.svg` | Capturas estilo terminal generadas desde la salida del laboratorio |
+| `results/pooling-connection-churn*.svg` | Serie temporal de `pg_stat_activity` server-side durante corridas directas vs pooled de PostgreSQL |
+| `results/pooling-http-waterfall*.svg` | Waterfall por request de seis requests lentas a través de un pool urllib3 de tamaño dos, `pool_block` true vs false |
+| `results/pooling-java-run*.svg` | Captura estilo terminal de la corrida real de saturación HikariCP |
+| `results/java-run.txt` | Salida real del ejemplo HikariCP/OkHttp corriendo contra la red Compose |
 | `results/java-build.txt` | Log de validación con Maven dockerizado |
 
 ## Estructura del repositorio

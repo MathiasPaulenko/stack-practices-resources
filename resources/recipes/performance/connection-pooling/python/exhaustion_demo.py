@@ -145,19 +145,23 @@ def demo_http_block(block):
     session = requests.Session()
     adapter = HTTPAdapter(pool_connections=1, pool_maxsize=2, pool_block=block)
     session.mount("http://", adapter)
+    reference_started = time.perf_counter()
 
-    def task(_):
-        started = time.perf_counter()
+    def task(index):
+        request_started = time.perf_counter()
         response = session.get(f"{HTTP_BASE_URL}/slow?ms=1200", timeout=8)
         response.raise_for_status()
+        request_finished = time.perf_counter()
         return {
-            "ms": (time.perf_counter() - started) * 1000,
+            "index": index,
+            "start_ms": round((request_started - reference_started) * 1000, 1),
+            "end_ms": round((request_finished - reference_started) * 1000, 1),
+            "ms": (request_finished - request_started) * 1000,
             "connection_id": response.json()["connection_id"],
         }
 
-    started = time.perf_counter()
     rows = parallel(task, 6)
-    wall_ms = (time.perf_counter() - started) * 1000
+    wall_ms = (time.perf_counter() - reference_started) * 1000
     session.close()
     return {
         "scenario": f"urllib3 HTTPAdapter pool_maxsize=2 pool_block={str(block).lower()} concurrency=6",
@@ -165,6 +169,7 @@ def demo_http_block(block):
         "connection_ids": sorted({row["connection_id"] for row in rows}),
         "wall_ms": round(wall_ms, 1),
         "max_request_ms": round(max(row["ms"] for row in rows), 1),
+        "requests": sorted(rows, key=lambda row: row["index"]),
     }
 
 
@@ -177,7 +182,7 @@ def render(results):
     for item in results:
         lines.append(f"$ {item['scenario']}")
         for key, value in item.items():
-            if key not in {"scenario", "rows"}:
+            if key not in {"scenario", "rows", "requests"}:
                 lines.append(f"  {key}: {value}")
         lines.append("")
     return "\n".join(lines)

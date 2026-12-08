@@ -28,7 +28,7 @@ public final class HikariOkHttpExample {
         config.setPassword(System.getenv().getOrDefault("PGPASSWORD", "bench"));
         config.setMaximumPoolSize(4);
         config.setMinimumIdle(4);
-        config.setConnectionTimeout(500);
+        config.setConnectionTimeout(2_000);
         config.setIdleTimeout(10_000);
         config.setMaxLifetime(30_000);
         config.addDataSourceProperty("prepareThreshold", "5");
@@ -44,9 +44,48 @@ public final class HikariOkHttpExample {
                 }
             }
 
-            System.out.println("hikari active: " + dataSource.getHikariPoolMXBean().getActiveConnections());
-            System.out.println("hikari idle: " + dataSource.getHikariPoolMXBean().getIdleConnections());
-            System.out.println("hikari waiting: " + dataSource.getHikariPoolMXBean().getThreadsAwaitingConnection());
+            System.out.println("hikari saturation demo: maximumPoolSize=4 tasks=8 pg_sleep(1s)");
+            java.util.Set<Integer> backendPids = java.util.concurrent.ConcurrentHashMap.newKeySet();
+            java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newFixedThreadPool(8);
+            java.util.concurrent.CountDownLatch startGate = new java.util.concurrent.CountDownLatch(1);
+            java.util.List<java.util.concurrent.Future<?>> futures = new java.util.ArrayList<>();
+            for (int task = 0; task < 8; task++) {
+                futures.add(executor.submit(() -> {
+                    try {
+                        startGate.await();
+                        try (Connection connection = dataSource.getConnection();
+                             PreparedStatement statement = connection.prepareStatement("SELECT pg_backend_pid(), pg_sleep(1)")) {
+                            try (ResultSet rows = statement.executeQuery()) {
+                                rows.next();
+                                backendPids.add(rows.getInt(1));
+                            }
+                        }
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                    } catch (java.sql.SQLException sql) {
+                        throw new IllegalStateException("saturation query failed", sql);
+                    }
+                }));
+            }
+            long saturationStarted = System.nanoTime();
+            startGate.countDown();
+            for (int sample = 1; sample <= 4; sample++) {
+                Thread.sleep(150);
+                long elapsedMs = (System.nanoTime() - saturationStarted) / 1_000_000;
+                System.out.println("t=" + elapsedMs + "ms active="
+                    + dataSource.getHikariPoolMXBean().getActiveConnections()
+                    + " idle=" + dataSource.getHikariPoolMXBean().getIdleConnections()
+                    + " waiting=" + dataSource.getHikariPoolMXBean().getThreadsAwaitingConnection());
+            }
+            try {
+                for (java.util.concurrent.Future<?> future : futures) {
+                    future.get();
+                }
+            } finally {
+                executor.shutdownNow();
+            }
+            System.out.println("completed=8 distinct_backend_pids=" + backendPids.size()
+                + " wall_ms=" + ((System.nanoTime() - saturationStarted) / 1_000_000));
         }
 
         ConnectionPool httpPool = new ConnectionPool(4, 5, TimeUnit.MINUTES);

@@ -1,11 +1,11 @@
-python exhaustion demo · 2026-12-07
+python exhaustion demo · 2026-12-08
 services: postgres:16.11, mysql:8.4.7, redis:8.2.2, local HTTP target
 
 $ postgres psycopg_pool max_size=2 timeout=0.4s concurrency=6
   successes: 2
   errors: 4
   error_types: ['PoolTimeout']
-  max_ms: 1211.7
+  max_ms: 1211.4
 
 $ postgres two borrowed connections never returned
   third_checkout: PoolTimeout: couldn't get a connection after 0.40 sec
@@ -19,16 +19,16 @@ $ redis-py BlockingConnectionPool max_connections=2 timeout=0.5s concurrency=6 w
   successes: 2
   errors: 4
   error_types: ['ConnectionError']
-  max_ms: 2061.0
+  max_ms: 2007.1
 
 $ urllib3 HTTPAdapter pool_maxsize=2 pool_block=true concurrency=6
   unique_connection_ids: 2
-  connection_ids: [578, 579]
-  wall_ms: 3609.6
-  max_request_ms: 3607.2
+  connection_ids: [579, 580]
+  wall_ms: 3609.3
+  max_request_ms: 3608.0
 
 $ urllib3 HTTPAdapter pool_maxsize=2 pool_block=false concurrency=6
   unique_connection_ids: 6
   connection_ids: [582, 583, 584, 585, 586, 587]
-  wall_ms: 1207.2
-  max_request_ms: 1204.8
+  wall_ms: 1206.2
+  max_request_ms: 1203.7

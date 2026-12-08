@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" role="img" aria-labelledby="title desc">
+<title id="title">Seis requests de 1.2s a través de un pool urllib3 de dos conexiones</title>
+<desc id="desc">Waterfall of six concurrent slow requests through a size-two HTTP connection pool, comparing blocking and non-blocking modes.</desc>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="24" y="38" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">Seis requests de 1.2s a través de un pool urllib3 de dos conexiones</text>
+<text x="24" y="62" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" text-anchor="start">inicio/fin medido por request en la demo de agotamiento · pool_maxsize=2 · concurrencia=6</text>
+<line x1="40.0" y1="95" x2="40.0" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="40.0" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">0.0s</text>
+<line x1="214.3" y1="95" x2="214.3" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="214.30698849977364" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">0.6s</text>
+<line x1="388.6" y1="95" x2="388.6" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="388.6139769995473" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">1.2s</text>
+<line x1="562.9" y1="95" x2="562.9" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="562.9209654993209" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">1.8s</text>
+<line x1="737.2" y1="95" x2="737.2" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="737.2279539990946" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">2.4s</text>
+<line x1="911.5" y1="95" x2="911.5" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="911.5349424988682" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">3.0s</text>
+<line x1="1085.8" y1="95" x2="1085.8" y2="465" stroke="#1e293b" stroke-width="1"/>
+<text x="1085.8419309986418" y="480" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="middle">3.6s</text>
+<text x="40" y="122" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">pool_block=true — las requests se serializan en 2 sockets</text>
+<rect x="40.1" y="130.0" width="350.0" height="14.5" rx="3" fill="#38bdf8"/>
+<rect x="40.1" y="153.3" width="1048.2" height="14.5" rx="3" fill="#fb7185"/>
+<rect x="40.3" y="176.7" width="699.1" height="14.5" rx="3" fill="#fb7185"/>
+<rect x="40.6" y="200.0" width="349.7" height="14.5" rx="3" fill="#fb7185"/>
+<rect x="40.8" y="223.3" width="698.4" height="14.5" rx="3" fill="#38bdf8"/>
+<rect x="41.2" y="246.7" width="1047.2" height="14.5" rx="3" fill="#38bdf8"/>
+<line x1="1088.5" y1="126" x2="1088.5" y2="276" stroke="#f8fafc" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="1094.5436893203885" y="142" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="start">wall 3609ms</text>
+<text x="40" y="310" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="start">pool_block=false — urllib3 abre 6 sockets y el límite se evapora</text>
+<rect x="40.1" y="318.0" width="349.7" height="14.5" rx="3" fill="#38bdf8"/>
+<rect x="40.2" y="341.3" width="349.6" height="14.5" rx="3" fill="#fb7185"/>
+<rect x="40.4" y="364.7" width="349.6" height="14.5" rx="3" fill="#a7f3d0"/>
+<rect x="40.6" y="388.0" width="349.6" height="14.5" rx="3" fill="#f472b6"/>
+<rect x="40.7" y="411.3" width="349.4" height="14.5" rx="3" fill="#fbbf24"/>
+<rect x="41.0" y="434.7" width="349.3" height="14.5" rx="3" fill="#c4b5fd"/>
+<line x1="390.4" y1="314" x2="390.4" y2="464" stroke="#f8fafc" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="396.4151492140449" y="330" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" text-anchor="start">wall 1206ms</text>
+<text x="24" y="508" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" text-anchor="start">El color identifica el connection id backend. Bloquear es más lento para el caller pero respeta el presupuesto de conexiones; no bloquear es más rápido rompiéndolo.</text>
+</svg>

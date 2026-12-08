@@ -6,39 +6,39 @@
     "error_types": [
       "PoolTimeout"
     ],
-    "max_ms": 1211.7,
+    "max_ms": 1211.4,
     "rows": [
       {
         "ok": true,
-        "ms": 1211.6649489998963,
-        "connection_id": 774
+        "ms": 1211.4287570000215,
+        "connection_id": 785
       },
       {
         "ok": true,
-        "ms": 1211.3435609999215,
-        "connection_id": 775
+        "ms": 1211.1922440000171,
+        "connection_id": 784
       },
       {
         "ok": false,
-        "ms": 400.2905229999669,
+        "ms": 400.2099279999811,
         "error": "PoolTimeout",
         "detail": "couldn't get a connection after 0.40 sec"
       },
       {
         "ok": false,
-        "ms": 400.1383840000017,
+        "ms": 400.1473220000662,
         "error": "PoolTimeout",
         "detail": "couldn't get a connection after 0.40 sec"
       },
       {
         "ok": false,
-        "ms": 400.167393999709,
+        "ms": 400.1565439999695,
         "error": "PoolTimeout",
         "detail": "couldn't get a connection after 0.40 sec"
       },
       {
         "ok": false,
-        "ms": 400.1755790000061,
+        "ms": 400.1668219999601,
         "error": "PoolTimeout",
         "detail": "couldn't get a connection after 0.40 sec"
       }
@@ -61,37 +61,37 @@
     "error_types": [
       "ConnectionError"
     ],
-    "max_ms": 2061.0,
+    "max_ms": 2007.1,
     "rows": [
       {
         "ok": true,
-        "ms": 2061.0068229998433
+        "ms": 2007.1201070001052
       },
       {
         "ok": true,
-        "ms": 2060.5106059997524
+        "ms": 2006.7390840000598
       },
       {
         "ok": false,
-        "ms": 500.22663800018563,
+        "ms": 500.1913969999805,
         "error": "ConnectionError",
         "detail": "No connection available."
       },
       {
         "ok": false,
-        "ms": 500.1351959999738,
+        "ms": 500.1362909999898,
         "error": "ConnectionError",
         "detail": "No connection available."
       },
       {
         "ok": false,
-        "ms": 500.14392999992197,
+        "ms": 500.1180410000643,
         "error": "ConnectionError",
         "detail": "No connection available."
       },
       {
         "ok": false,
-        "ms": 500.17612600004213,
+        "ms": 500.14766399999644,
         "error": "ConnectionError",
         "detail": "No connection available."
       }
@@ -101,11 +101,55 @@
     "scenario": "urllib3 HTTPAdapter pool_maxsize=2 pool_block=true concurrency=6",
     "unique_connection_ids": 2,
     "connection_ids": [
-      578,
-      579
+      579,
+      580
     ],
-    "wall_ms": 3609.6,
-    "max_request_ms": 3607.2
+    "wall_ms": 3609.3,
+    "max_request_ms": 3608.0,
+    "requests": [
+      {
+        "index": 0,
+        "start_ms": 0.2,
+        "end_ms": 1205.1,
+        "ms": 1204.8828629999662,
+        "connection_id": 579
+      },
+      {
+        "index": 1,
+        "start_ms": 0.4,
+        "end_ms": 3608.4,
+        "ms": 3607.987494999975,
+        "connection_id": 580
+      },
+      {
+        "index": 2,
+        "start_ms": 0.9,
+        "end_ms": 2407.3,
+        "ms": 2406.43164100004,
+        "connection_id": 580
+      },
+      {
+        "index": 3,
+        "start_ms": 2.1,
+        "end_ms": 1205.7,
+        "ms": 1203.54329099996,
+        "connection_id": 580
+      },
+      {
+        "index": 4,
+        "start_ms": 2.8,
+        "end_ms": 2406.9,
+        "ms": 2404.1813100000127,
+        "connection_id": 579
+      },
+      {
+        "index": 5,
+        "start_ms": 4.0,
+        "end_ms": 3608.7,
+        "ms": 3604.6674030000077,
+        "connection_id": 579
+      }
+    ]
   },
   {
     "scenario": "urllib3 HTTPAdapter pool_maxsize=2 pool_block=false concurrency=6",
@@ -118,7 +162,51 @@
       586,
       587
     ],
-    "wall_ms": 1207.2,
-    "max_request_ms": 1204.8
+    "wall_ms": 1206.2,
+    "max_request_ms": 1203.7,
+    "requests": [
+      {
+        "index": 0,
+        "start_ms": 0.2,
+        "end_ms": 1203.8,
+        "ms": 1203.675282000063,
+        "connection_id": 582
+      },
+      {
+        "index": 1,
+        "start_ms": 0.7,
+        "end_ms": 1204.1,
+        "ms": 1203.374556999961,
+        "connection_id": 583
+      },
+      {
+        "index": 2,
+        "start_ms": 1.3,
+        "end_ms": 1204.7,
+        "ms": 1203.3682799999497,
+        "connection_id": 584
+      },
+      {
+        "index": 3,
+        "start_ms": 2.0,
+        "end_ms": 1205.5,
+        "ms": 1203.5545999999613,
+        "connection_id": 587
+      },
+      {
+        "index": 4,
+        "start_ms": 2.3,
+        "end_ms": 1205.0,
+        "ms": 1202.718531999949,
+        "connection_id": 585
+      },
+      {
+        "index": 5,
+        "start_ms": 3.3,
+        "end_ms": 1205.6,
+        "ms": 1202.3783410000988,
+        "connection_id": 586
+      }
+    ]
   }
 ]
