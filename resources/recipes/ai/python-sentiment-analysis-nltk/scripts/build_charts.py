@@ -87,7 +87,7 @@ def benchmark_chart(lang, mobile):
             )
 
     if mobile:
-        width, height = 430, 600
+        width, height = 430, 450
         bar_x, bar_max_w = 20, 250
         row_h, group_gap = 56, 30
         label_size = 11
