@@ -14,7 +14,15 @@ source .venv/bin/activate  # .venv\Scripts\activate en Windows
 pip install -r requirements.txt
 ```
 
-Probado con Python 3.12 y NLTK 3.10.4 el 2026-12-08. Los scripts descargan
+La corrida canónica detrás de cada número publicado usó **Python 3.12.10 y
+NLTK 3.10.4 exactamente** (Windows 11, AMD64), el 2026-12-08 —el par de
+versiones queda registrado en el campo `environment` de cada `results/*.json`,
+para que puedas comparar tu propia corrida—. `requirements.txt` declara el
+rango permisivo `nltk>=3.10,<4` a propósito: está pensado para adaptar el
+código a tu pipeline, no para reproducir los números publicados. El léxico de
+VADER se distribuye dentro de NLTK, así que otra versión de NLTK puede
+significar otro léxico y otros scores; si necesitas las cifras exactas de la
+página, instala primero `nltk==3.10.4`. Los scripts descargan
 los corpus de NLTK necesarios (`vader_lexicon`, `twitter_samples`,
 `movie_reviews`, `product_reviews_1`, `punkt`, `stopwords`, `wordnet`) en la
 primera ejecución.

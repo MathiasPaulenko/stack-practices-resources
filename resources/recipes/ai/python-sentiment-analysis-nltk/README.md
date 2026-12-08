@@ -14,7 +14,15 @@ source .venv/bin/activate  # .venv\Scripts\activate on Windows
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.12 and NLTK 3.10.4 on 2026-12-08. The scripts download
+The canonical run behind every published number used **Python 3.12.10 and
+NLTK 3.10.4 exactly** (Windows 11, AMD64), on 2026-12-08 — the version pair is
+recorded in the `environment` field of every `results/*.json` file, so you can
+compare your own run against it. `requirements.txt` declares the permissive
+range `nltk>=3.10,<4` on purpose: it is meant for adapting the code to your own
+pipeline, not for reproducing the published numbers. VADER's lexicon ships
+inside NLTK, so a different NLTK version can mean a different lexicon and
+different scores; if you need the exact figures on the page, install
+`nltk==3.10.4` first. The scripts download
 the required NLTK corpora (`vader_lexicon`, `twitter_samples`, `movie_reviews`,
 `product_reviews_1`, `punkt`, `stopwords`, `wordnet`) on first run.
 
