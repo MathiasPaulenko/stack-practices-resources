@@ -6,6 +6,16 @@
 # - security-admin-kubernetes-prod-manage
 # Apply with: kubectl apply -f kubernetes-rbac.yaml
 
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-payments-dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-payments
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:

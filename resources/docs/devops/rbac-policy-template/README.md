@@ -32,7 +32,7 @@ The useful unit here is not just the policy document. It is the loop: role matri
 
 | File | What it is |
 |------|------------|
-| `kubernetes-rbac.yaml` | Kubernetes Roles, RoleBindings, ClusterRole, and ClusterRoleBinding derived from the matrix rows. |
+| `kubernetes-rbac.yaml` | Test namespaces plus Kubernetes Roles, RoleBindings, ClusterRole, and ClusterRoleBinding derived from the matrix rows. |
 | `aws-iam-boundary-policy.json` | AWS permissions boundary: maximum permissions for the operator role, not a grant by itself. |
 | `aws-iam-operator-identity-policy.json` | Identity-based policy for the operator role. Effective access is the intersection with the boundary. |
 | `aws-iam-role-trust-policy.json` | Example trust policy placeholder for creating the operator role. Replace the principal ARN before use. |

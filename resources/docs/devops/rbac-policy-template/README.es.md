@@ -32,7 +32,7 @@ La unidad útil no es solo el documento de política. Es el ciclo completo: matr
 
 | Archivo | Qué es |
 |---------|--------|
-| `kubernetes-rbac.yaml` | Roles, RoleBindings, ClusterRole y ClusterRoleBinding de Kubernetes derivados de filas de la matriz. |
+| `kubernetes-rbac.yaml` | Namespaces de prueba más Roles, RoleBindings, ClusterRole y ClusterRoleBinding de Kubernetes derivados de filas de la matriz. |
 | `aws-iam-boundary-policy.json` | Permissions boundary de AWS: máximo de permisos para el rol operator, no una concesión por sí mismo. |
 | `aws-iam-operator-identity-policy.json` | Política identity-based para el rol operator. El acceso efectivo es la intersección con el boundary. |
 | `aws-iam-role-trust-policy.json` | Trust policy de ejemplo para crear el rol operator. Reemplaza el ARN del principal antes de usarla. |
