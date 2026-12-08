@@ -1,0 +1,2 @@
+role_id,role_name,subject_type,owner,system,environment,access_level,default_for_role,approval_required,approver,mfa_required,data_classification,provisioning_method,review_cadence_days,business_justification,expiry_or_exception,notes
+[role-system-env-access],[role name],[human|service],[owning team],[system],[prod|nonprod],[read|write|approve|manage|admin],[yes|no],[yes|no],[approver role],[yes|no],[classification],[provisioning method],[days],[business reason],[none or exception + expiry],[notes]

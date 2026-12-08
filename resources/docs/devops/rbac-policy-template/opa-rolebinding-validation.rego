@@ -1,8 +1,13 @@
-# OPA policy: validate role bindings against forbidden roles
 package k8srequiredrolebindings
 
 violation[{"msg": msg}] {
-  input.review.object.roleRef.name == "cluster-admin"
-  not input.review.object.subjects[_].name in input.parameters.allowedGroups
-  msg := sprintf("cluster-admin role cannot be bound to %v", [input.review.object.subjects[_].name])
+  input.review.object.roleRef.name == input.parameters.forbiddenRoles[_]
+  subject := input.review.object.subjects[_]
+  not subject_allowed(subject)
+  msg := sprintf("%v cannot be bound to %v", [input.review.object.roleRef.name, subject.name])
+}
+
+subject_allowed(subject) {
+  subject.kind == "Group"
+  subject.name == input.parameters.allowedGroups[_]
 }

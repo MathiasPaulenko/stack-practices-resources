@@ -1,0 +1,9 @@
+$ opa eval -i opa-test-input-denied.json -d opa-rolebinding-validation.rego --format pretty data.k8srequiredrolebindings.violation
+[
+  {
+    "msg": "cluster-admin cannot be bound to contractors"
+  }
+]
+
+$ opa eval -i opa-test-input-allowed.json -d opa-rolebinding-validation.rego --format pretty data.k8srequiredrolebindings.violation
+[]

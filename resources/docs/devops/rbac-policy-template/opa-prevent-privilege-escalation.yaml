@@ -1,16 +1,54 @@
-# OPA Gatekeeper constraint: block cluster-admin bindings outside platform/security teams
-# Requires a ConstraintTemplate that enforces opa-rolebinding-validation.rego
-apiVersion: constraints.gatekeeper.sh/v1
+# Complete OPA Gatekeeper ConstraintTemplate + constraint for blocking cluster-admin bindings
+# outside explicitly allowed platform/security groups.
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8srequiredrolebindings
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sRequiredRoleBindings
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            forbiddenRoles:
+              type: array
+              items:
+                type: string
+            allowedGroups:
+              type: array
+              items:
+                type: string
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8srequiredrolebindings
+
+        violation[{"msg": msg}] {
+          input.review.object.roleRef.name == input.parameters.forbiddenRoles[_]
+          subject := input.review.object.subjects[_]
+          not subject_allowed(subject)
+          msg := sprintf("%v cannot be bound to %v", [input.review.object.roleRef.name, subject.name])
+        }
+
+        subject_allowed(subject) {
+          subject.kind == "Group"
+          subject.name == input.parameters.allowedGroups[_]
+        }
+---
+apiVersion: constraints.gatekeeper.sh/v1beta1
 kind: K8sRequiredRoleBindings
 metadata:
   name: prevent-privilege-escalation
 spec:
+  enforcementAction: deny
   match:
     kinds:
       - apiGroups: ["rbac.authorization.k8s.io"]
         kinds: ["RoleBinding", "ClusterRoleBinding"]
   parameters:
-    # Block bindings to cluster-admin for non-platform namespaces
     forbiddenRoles:
       - cluster-admin
     allowedGroups:

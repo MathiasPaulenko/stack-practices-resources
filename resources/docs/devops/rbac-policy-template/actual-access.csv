@@ -1,0 +1,13 @@
+user,subject_type,role_name,system,environment,access_level,last_used_days,expires_at
+alice,human,viewer,github,prod,read,3,
+alice,human,developer,github,nonprod,write,2,
+alice,human,developer,kubernetes,nonprod,write,9,
+bob,human,operator,kubernetes,prod,write,5,
+bob,human,release-approver,github,prod,approve,8,
+carol,human,viewer,grafana,prod,read,44,
+dana,human,security-admin,aws,prod,admin,2,
+eve,human,auditor,aws,prod,read,12,
+frank,human,contractor,github,nonprod,write,20,2027-03-31
+deploy-bot,service,deploy-bot,kubernetes,prod,write,1,
+legacy-ci,service,deploy-bot,aws,prod,write,190,
+temp-support,human,contractor,aws,prod,read,130,

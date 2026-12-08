@@ -1,0 +1,30 @@
+{
+  "review": {
+    "kind": {
+      "kind": "ClusterRoleBinding"
+    },
+    "object": {
+      "metadata": {
+        "name": "contractor-cluster-admin"
+      },
+      "roleRef": {
+        "name": "cluster-admin"
+      },
+      "subjects": [
+        {
+          "kind": "Group",
+          "name": "contractors"
+        }
+      ]
+    }
+  },
+  "parameters": {
+    "forbiddenRoles": [
+      "cluster-admin"
+    ],
+    "allowedGroups": [
+      "platform-team",
+      "security-team"
+    ]
+  }
+}

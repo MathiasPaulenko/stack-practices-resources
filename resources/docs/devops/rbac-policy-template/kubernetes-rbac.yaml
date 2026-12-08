@@ -1,11 +1,42 @@
-# Kubernetes RBAC example: read-only developers + platform RBAC manager
+# Kubernetes RBAC artifacts derived from rbac-matrix.example.csv
+# Matrix rows covered here:
+# - developer-kubernetes-nonprod-write
+# - developer-kubernetes-prod-read
+# - operator-kubernetes-prod-write
+# - security-admin-kubernetes-prod-manage
 # Apply with: kubectl apply -f kubernetes-rbac.yaml
 
-# Role: developer-read-only
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: developer-read-only
+  name: developer-nonprod-write
+  namespace: team-payments-dev
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developers-nonprod-write
+  namespace: team-payments-dev
+subjects:
+  - kind: Group
+    name: team-payments-developers
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: developer-nonprod-write
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: developer-prod-read
   namespace: team-payments
 rules:
   - apiGroups: [""]
@@ -15,11 +46,10 @@ rules:
     resources: ["deployments", "replicasets"]
     verbs: ["get", "list", "watch"]
 ---
-# RoleBinding: bind developers to the role
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: developers-read-only
+  name: developers-prod-read
   namespace: team-payments
 subjects:
   - kind: Group
@@ -27,18 +57,57 @@ subjects:
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
-  name: developer-read-only
+  name: developer-prod-read
   apiGroup: rbac.authorization.k8s.io
 ---
-# ClusterRole: platform team manages RBAC objects cluster-wide
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: operator-prod-write
+  namespace: team-payments
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: operators-prod-write
+  namespace: team-payments
+subjects:
+  - kind: Group
+    name: team-payments-operators
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: operator-prod-write
+  apiGroup: rbac.authorization.k8s.io
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
   name: rbac-object-manager
 rules:
-  - apiGroups: [""]
-    resources: ["namespaces"]
-    verbs: ["get", "list", "watch"]
   - apiGroups: ["rbac.authorization.k8s.io"]
     resources: ["roles", "rolebindings"]
-    verbs: ["get", "list", "watch", "create", "update", "delete"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: security-admins-rbac-object-manager
+subjects:
+  - kind: Group
+    name: security-admins
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: rbac-object-manager
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,19 @@
+role_id,role_name,subject_type,owner,system,environment,access_level,default_for_role,approval_required,approver,mfa_required,data_classification,provisioning_method,review_cadence_days,business_justification,expiry_or_exception,notes
+viewer-identity-prod-read,viewer,human,iam-team,identity,prod,read,yes,yes,manager,yes,internal,idp-group-sync,90,organization wide read access,none,default workforce visibility
+viewer-github-prod-read,viewer,human,engineering-platform,github,prod,read,yes,yes,manager,yes,internal,idp-group-sync,90,read source code and pull requests,none,default workforce visibility
+viewer-grafana-prod-read,viewer,human,platform-team,grafana,prod,read,yes,yes,manager,yes,internal,idp-group-sync,90,read production dashboards,none,default workforce visibility
+developer-github-nonprod-write,developer,human,engineering-platform,github,nonprod,write,yes,yes,manager,yes,internal,idp-group-sync,90,develop application features,none,feature teams
+developer-kubernetes-nonprod-write,developer,human,platform-team,kubernetes,nonprod,write,yes,yes,manager,yes,internal,namespace-binding,90,deploy test workloads,none,namespace team-payments-dev
+developer-kubernetes-prod-read,developer,human,platform-team,kubernetes,prod,read,yes,yes,manager,yes,confidential,namespace-binding,90,investigate production incidents,none,read only in team-payments
+developer-postgres-nonprod-write,developer,human,data-team,postgres,nonprod,write,yes,yes,manager,yes,confidential,idp-group-sync,90,test schema changes,none,no production data
+operator-kubernetes-prod-write,operator,human,platform-team,kubernetes,prod,write,no,yes,team-lead,yes,confidential,namespace-binding,90,deploy production services,none,production changes require ticket
+operator-aws-prod-write,operator,human,platform-team,aws,prod,write,no,yes,team-lead,yes,confidential,aws-sso,90,operate deployment infrastructure,none,identity policy capped by boundary
+operator-grafana-prod-manage,operator,human,platform-team,grafana,prod,manage,no,yes,team-lead,yes,internal,idp-group-sync,90,maintain alerts and dashboards,none,alertmanager included
+release-approver-github-prod-approve,release-approver,human,engineering-platform,github,prod,approve,no,yes,engineering-manager,yes,confidential,idp-group-sync,90,approve production releases,none,cannot combine with operator
+security-admin-aws-prod-admin,security-admin,human,security-team,aws,prod,admin,no,yes,security-manager,yes,critical,aws-sso,30,manage IAM guardrails,none,privileged identity only
+security-admin-kubernetes-prod-manage,security-admin,human,security-team,kubernetes,prod,manage,no,yes,security-manager,yes,critical,clusterrolebinding,30,maintain RBAC objects,none,privileged identity only
+auditor-aws-prod-read,auditor,human,compliance-team,aws,prod,read,no,yes,compliance-officer,yes,critical,aws-sso,90,collect audit evidence,none,no write access
+auditor-postgres-prod-read,auditor,human,data-team,postgres,prod,read,no,yes,compliance-officer,yes,critical,iam-db-auth,90,review financial records,none,no write access
+contractor-github-nonprod-write,contractor,human,engineering-platform,github,nonprod,write,no,yes,manager,yes,internal,manual,30,legacy migration engagement,EX-2026-014 expires 2027-03-31,time bound contractor access
+deploy-bot-kubernetes-prod-write,deploy-bot,service,platform-team,kubernetes,prod,write,no,yes,platform-owner,no,confidential,service-account,90,deploy pipeline production releases,none,service account owned by platform team
+deploy-bot-aws-prod-write,deploy-bot,service,platform-team,aws,prod,write,no,yes,platform-owner,no,confidential,service-account,90,publish deployment artifacts,none,service account owned by platform team

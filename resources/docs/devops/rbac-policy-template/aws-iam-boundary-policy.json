@@ -2,41 +2,36 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "AllowS3ReadWrite",
+      "Sid": "BoundaryAllowOnlyDeploymentServices",
       "Effect": "Allow",
       "Action": [
-        "s3:GetObject",
-        "s3:PutObject",
-        "s3:ListBucket"
+        "s3:*",
+        "logs:*",
+        "cloudwatch:*",
+        "eks:Describe*",
+        "eks:List*",
+        "eks:Update*"
       ],
-      "Resource": [
-        "arn:aws:s3:::team-payments-data",
-        "arn:aws:s3:::team-payments-data/*"
-      ]
+      "Resource": "*"
     },
     {
-      "Sid": "DenyDeleteBucket",
+      "Sid": "BoundaryDenyIAMOrganizationAndAccountChanges",
+      "Effect": "Deny",
+      "Action": [
+        "iam:*",
+        "organizations:*",
+        "account:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BoundaryDenyBucketDeletion",
       "Effect": "Deny",
       "Action": [
         "s3:DeleteBucket",
         "s3:DeleteBucketPolicy"
       ],
       "Resource": "*"
-    },
-    {
-      "Sid": "RequireMFAForSensitiveActions",
-      "Effect": "Deny",
-      "Action": [
-        "iam:CreateAccessKey",
-        "iam:DeleteAccessKey",
-        "iam:AttachUserPolicy"
-      ],
-      "Resource": "*",
-      "Condition": {
-        "BoolIfExists": {
-          "aws:MultiFactorAuthPresent": "false"
-        }
-      }
     }
   ]
 }

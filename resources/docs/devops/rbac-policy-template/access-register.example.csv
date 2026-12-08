@@ -1,0 +1,6 @@
+requested_at,user,role_granted,system,approver,ticket,provisioned_at,expires_or_review
+2026-11-18,alice@example.com,developer,github,manager-rivera,SEC-1201,2026-11-18,2027-02-18
+2026-11-20,bob@example.com,operator,kubernetes,team-lead-chen,SEC-1214,2026-11-20,2027-02-20
+2026-11-21,bob@example.com,release-approver,github,engineering-manager,SEC-1220,2026-11-21,2027-02-21
+2026-11-25,frank-contractor@example.com,contractor,github,manager-rivera,EX-2026-014,2026-11-25,2027-03-31
+2026-12-01,deploy-bot,deploy-bot,kubernetes,platform-owner,SEC-1240,2026-12-01,2027-03-01

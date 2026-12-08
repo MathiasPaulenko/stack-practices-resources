@@ -1,0 +1,12 @@
+RBAC matrix validation — 2026-12-08
+Matrix: rbac-matrix.example.csv (18 rows)
+PASS matrix rows: required fields, owners, approvers, expiries and cadences are valid
+PASS admin concentration: 5.6% of matrix rows (threshold 10%)
+Actual access: actual-access.csv (12 grants)
+Drift findings:
+FAIL unexpected-grant: temp-support has contractor/aws/prod/read, which is not in the matrix
+FAIL contractor-expiry: temp-support has contractor access with no expires_at
+FAIL sod-conflict: bob holds operator + release-approver (deploy and approve the same production release)
+WARN unused-assignment: legacy-ci has not used deploy-bot/aws/prod/write in 190 days
+WARN unused-assignment: temp-support has not used contractor/aws/prod/read in 130 days
+Result: FAIL — 3 failed checks, 2 warnings

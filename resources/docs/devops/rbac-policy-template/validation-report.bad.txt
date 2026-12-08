@@ -1,0 +1,8 @@
+RBAC matrix validation — 2026-12-08
+Matrix: rbac-matrix.bad.csv (18 rows)
+FAIL security-admin-aws-prod-admin: approval is required but approver is blank
+FAIL contractor-github-nonprod-write: exception expired on 2026-10-01
+FAIL deploy-bot-kubernetes-prod-write: owner is blank
+FAIL deploy-bot-kubernetes-prod-write: business_justification is blank
+FAIL admin concentration is 11.1% of matrix rows (threshold 10%)
+Result: FAIL — 5 failed checks, 0 warnings

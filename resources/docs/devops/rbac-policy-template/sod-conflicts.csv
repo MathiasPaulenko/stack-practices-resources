@@ -1,0 +1,6 @@
+role_a,role_b,conflict,resolution
+operator,release-approver,deploy and approve the same production release,split duties across people or require peer approval
+security-admin,auditor,manage controls and certify those controls,assign audit to an independent team
+developer,release-approver,write code and approve its production release,require an independent approver
+contractor,release-approver,temporary staff approving production changes,never allow this pair; use an employee approver
+admin,any,superset role makes other roles redundant,time-bound admin and review every use
