@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="390" viewBox="0 0 820 390" role="img" aria-label="Qué atrapa cada validador">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="20" y="28" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#172033">Qué atrapa cada validador</text>
-<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">Misma fixture YAML rota · medido el 2026-12-08</text>
+<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">Fixtures YAML compartidas · medido el 2026-12-08</text>
 <text x="216.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">campo</text>
 <text x="216.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">requerido</text>
 <text x="312.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">claves</text>
@@ -79,4 +79,4 @@
 <text x="600.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
 <rect x="652" y="308" width="88" height="42" rx="7" fill="#b54708" opacity="0.92"/>
 <text x="696.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">parcial</text>
-<text x="20" y="372" font-family="Inter,Arial" font-size="11" fill="#667085">“partial” = línea/columna en errores de binding YAML, no en violations de schema.</text></svg>
+<text x="20" y="372" font-family="Inter,Arial" font-size="11" fill="#667085">“parcial” = línea/columna en binding YAML, no en violaciones de schema.</text></svg>

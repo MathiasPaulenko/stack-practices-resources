@@ -11,6 +11,7 @@ The point is not to benchmark speed. The lab measures behavior: coercion, unknow
 - `fixtures/probe.unknown.yaml`: typo/unknown-key probe.
 - `fixtures/probe.semantic.yaml`: schema errors without YAML type-drift noise.
 - `fixtures/config.base.yaml` + `config.prod.yaml`: layering and environment-substitution example.
+- `fixtures/config.empty.yaml`: empty overlay used when rendering errors for the broken fixture.
 - `validators/`: equivalent validators for Python, Node.js, Java, and Go.
 - `scripts/run_experiment.py`: runs the matrix and writes `results/runs.json` plus one transcript per run.
 - `scripts/build_matrix.py`: regenerates `results/matrix.json` and the SVG heatmaps.

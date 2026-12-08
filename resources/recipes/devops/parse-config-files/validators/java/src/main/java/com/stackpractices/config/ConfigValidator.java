@@ -14,10 +14,13 @@ import jakarta.validation.constraints.Size;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class ConfigValidator {
     public static class DatabaseConfig {
@@ -37,6 +40,14 @@ public final class ConfigValidator {
         @Valid @NotNull public DatabaseConfig database;
     }
 
+    private static Map<String, String> errorMap(String path, String type, String message) {
+        Map<String, String> error = new LinkedHashMap<>();
+        error.put("path", path);
+        error.put("type", type);
+        error.put("message", message);
+        return error;
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length != 1) {
             System.err.println("usage: ConfigValidator <fixture>");
@@ -47,7 +58,7 @@ public final class ConfigValidator {
         ObjectMapper mapper = name.endsWith(".json") ? new ObjectMapper() : new ObjectMapper(new YAMLFactory());
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
         ObjectMapper json = new ObjectMapper();
-        Map<String, Object> payload = new HashMap<>();
+        Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("validator", "java-jackson-jakarta");
         payload.put("fixture", name);
 
@@ -59,20 +70,24 @@ public final class ConfigValidator {
             if (message.length() > 220) message = message.substring(0, 220) + "...";
             System.out.println("PARSE_ERROR " + error.getClass().getSimpleName() + ": " + message);
             payload.put("status", "parse-error");
-            payload.put("errors", List.of(Map.of("path", "", "type", error.getClass().getSimpleName(), "message", message)));
+            payload.put("errors", List.of(errorMap("", error.getClass().getSimpleName(), message)));
             System.out.println("RESULT_JSON=" + json.writeValueAsString(payload));
             System.exit(2);
             return;
         }
 
+        Logger.getLogger("org.hibernate.validator").setLevel(Level.WARNING);
         Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
         Set<jakarta.validation.ConstraintViolation<AppConfig>> violations = validator.validate(config);
+        List<jakarta.validation.ConstraintViolation<AppConfig>> sortedViolations = violations.stream()
+            .sorted(Comparator.comparing(violation -> violation.getPropertyPath().toString()))
+            .toList();
         List<Map<String, String>> errors = new ArrayList<>();
-        for (jakarta.validation.ConstraintViolation<AppConfig> violation : violations) {
-            errors.add(Map.of("path", violation.getPropertyPath().toString(), "type", "constraint", "message", violation.getMessage()));
+        for (jakarta.validation.ConstraintViolation<AppConfig> violation : sortedViolations) {
+            errors.add(errorMap(violation.getPropertyPath().toString(), "constraint", violation.getMessage()));
         }
         if (!List.of("dev", "staging", "prod").contains(config.environment)) {
-            errors.add(Map.of("path", "environment", "type", "constraint", "message", "must be one of dev, staging, prod"));
+            errors.add(errorMap("environment", "constraint", "must be one of dev, staging, prod"));
         }
         if (errors.isEmpty()) {
             System.out.println("STATUS=valid appName=" + config.appName + " port=" + config.database.port);

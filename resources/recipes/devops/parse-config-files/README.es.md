@@ -11,6 +11,7 @@ No mide velocidad. Mide comportamiento: coerción, claves desconocidas, campos a
 - `fixtures/probe.unknown.yaml`: sonda de typos/claves desconocidas.
 - `fixtures/probe.semantic.yaml`: errores de schema sin ruido de coerción YAML.
 - `fixtures/config.base.yaml` + `config.prod.yaml`: ejemplo de capas y sustitución de entorno.
+- `fixtures/config.empty.yaml`: overlay vacío usado para renderizar errores de la fixture rota.
 - `validators/`: validadores equivalentes para Python, Node.js, Java y Go.
 - `scripts/run_experiment.py`: ejecuta la matriz y escribe `results/runs.json` más una transcripción por corrida.
 - `scripts/build_matrix.py`: regenera `results/matrix.json` y los heatmaps SVG.

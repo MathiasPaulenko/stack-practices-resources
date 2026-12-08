@@ -1,5 +1,5 @@
+import importlib.metadata
 import json
-import os
 import re
 import subprocess
 import sys
@@ -29,6 +29,29 @@ def run(name, command, cwd=ROOT):
     return payload
 
 
+def dependency_versions():
+    lock_path = ROOT / "validators/node/package-lock.json"
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    packages = lock.get("packages", {})
+    try:
+        node_version = subprocess.check_output(["node", "--version"], text=True).strip().lstrip("v")
+    except Exception:
+        node_version = "unknown"
+    return {
+        "python": sys.version.split()[0],
+        "pydantic": importlib.metadata.version("pydantic"),
+        "pyyaml": importlib.metadata.version("PyYAML"),
+        "node": node_version,
+        "zod": packages.get("node_modules/zod", {}).get("version", "unknown"),
+        "yamljs": packages.get("node_modules/yaml", {}).get("version", "unknown"),
+        "javaImage": "maven:3.9.11-eclipse-temurin-17",
+        "jackson": "2.18.2",
+        "hibernateValidator": "8.0.1.Final",
+        "goImage": "golang:1.25-alpine",
+        "yamlv3": "3.0.1",
+    }
+
+
 def main():
     RESULTS.mkdir(exist_ok=True)
     runs = []
@@ -45,30 +68,18 @@ def main():
         java_cmd = [
             "docker", "run", "--rm", "-v", f"{root_windows}:/work", "-v", m2,
             "-w", "/work/validators/java", "maven:3.9.11-eclipse-temurin-17",
-            "mvn", "-q", "exec:java", "-Dexec.mainClass=com.stackpractices.config.ConfigValidator", f"-Dexec.args={fixture_in_container}",
+            "mvn", "-q", "compile", "exec:java", "-Dexec.mainClass=com.stackpractices.config.ConfigValidator", f"-Dexec.args={fixture_in_container}",
         ]
         runs.append(run(f"java-{Path(fixture).name.replace('.' , '-')}", java_cmd))
         go_cmd = [
             "docker", "run", "--rm", "-v", f"{root_windows}:/work", "-v", gomod,
-            "-w", "/work/validators/go", "golang:1.25-alpine", "go", "run", "validate_config.go", fixture_in_container,
+            "-w", "/work/validators/go", "golang:1.25-alpine", "sh", "-c", f"go build -o /tmp/validate validate_config.go && /tmp/validate {fixture_in_container}",
         ]
         runs.append(run(f"go-{Path(fixture).name.replace('.' , '-')}", go_cmd))
 
     manifest = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "versions": {
-            "python": "3.15.2",
-            "pydantic": "2.14.3",
-            "pyyaml": "6.0.3",
-            "node": "26.13.1",
-            "zod": "see validators/node/package-lock.json",
-            "yamljs": "see validators/node/package-lock.json",
-            "javaImage": "maven:3.9.11-eclipse-temurin-17",
-            "jackson": "2.18.2",
-            "hibernateValidator": "8.0.1.Final",
-            "goImage": "golang:1.25-alpine",
-            "yamlv3": "3.0.1",
-        },
+        "versions": dependency_versions(),
         "runs": runs,
     }
     (RESULTS / "runs.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

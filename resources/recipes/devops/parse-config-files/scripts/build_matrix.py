@@ -65,25 +65,41 @@ labels = {"yes": ("yes", "sí"), "no": ("no", "no"), "partial": ("partial", "par
 def svg(lang="en", mobile=False):
     es = lang == "es"
     title = "Qué atrapa cada validador" if es else "What each validator catches"
-    subtitle = "Misma fixture YAML rota · medido el 2026-12-08" if es else "Same broken YAML fixture · measured 2026-12-08"
+    subtitle = "Fixtures YAML compartidas · medido el 2026-12-08" if es else "Shared YAML fixtures · measured 2026-12-08"
     width, height = (430, 610) if mobile else (820, 390)
-    left = 168 if not mobile else 118
-    top = 92
-    cw = 96 if not mobile else 48
-    rh = 54 if not mobile else 76
+    left = 168 if not mobile else 20
+    top = 92 if not mobile else 100
+    cw = 96 if not mobile else 64
+    rh = 54 if not mobile else 92
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{title}">',
              '<rect width="100%" height="100%" fill="#ffffff"/>',
              f'<text x="20" y="28" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#172033">{title}</text>',
              f'<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">{subtitle}</text>']
+    mobile_cols = {
+        "missing": ("missing", "ausente"),
+        "unknown": ("unknown", "desconoc."),
+        "port": ("quoted int", "entero"),
+        "bool": ("quoted bool", "booleano"),
+        "errors": ("errors", "errores"),
+        "linecol": ("line/col", "línea/col"),
+    }
     for c, (key, en, eslabel) in enumerate(COLS):
-        label = eslabel if es else en
         x = left + c * cw + cw / 2
-        for j, line in enumerate(label.split("\n")):
-            parts.append(f'<text x="{x}" y="{70+j*11}" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">{line}</text>')
+        if mobile:
+            label = mobile_cols[key][1 if es else 0]
+            parts.append(f'<text x="{x}" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">{label}</text>')
+        else:
+            label = eslabel if es else en
+            for j, line in enumerate(label.split("\n")):
+                parts.append(f'<text x="{x}" y="{70+j*11}" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">{line}</text>')
     for r, (key, enname, esname) in enumerate(ROWS):
         y = top + r * rh
         name = esname if es else enname
-        parts.append(f'<text x="20" y="{y+29}" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">{name}</text>')
+        cell_y = y + 28 if mobile else y
+        label_y = y + 16 if mobile else y + 29
+        rect_height = 48 if mobile else 42
+        text_offset = 30 if mobile else 26
+        parts.append(f'<text x="20" y="{label_y}" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">{name}</text>')
         for c, (col, _, _) in enumerate(COLS):
             val = data[key][col]
             x = left + c * cw
@@ -92,9 +108,9 @@ def svg(lang="en", mobile=False):
             else:
                 fill = colors[val]
                 text = labels[val][1 if es else 0]
-            parts.append(f'<rect x="{x+4}" y="{y}" width="{cw-8}" height="42" rx="7" fill="{fill}" opacity="0.92"/>')
-            parts.append(f'<text x="{x+cw/2}" y="{y+26}" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">{text}</text>')
-    note = "“partial” = línea/columna en errores de binding YAML, no en violations de schema." if es else "“partial” = line/column in YAML binding errors, not schema violations."
+            parts.append(f'<rect x="{x+4}" y="{cell_y}" width="{cw-8}" height="{rect_height}" rx="7" fill="{fill}" opacity="0.92"/>')
+            parts.append(f'<text x="{x+cw/2}" y="{cell_y+text_offset}" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">{text}</text>')
+    note = "“parcial” = línea/columna en binding YAML, no en violaciones de schema." if es else "“partial” = line/column in YAML binding errors, not schema violations."
     parts.append(f'<text x="20" y="{height-18}" font-family="Inter,Arial" font-size="11" fill="#667085">{note}</text></svg>')
     return "\n".join(parts)
 

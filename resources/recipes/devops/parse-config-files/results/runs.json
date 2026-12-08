@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-08T01:41:20.926570+00:00",
+  "generatedAt": "2026-12-08T02:17:02.523266+00:00",
   "versions": {
     "python": "3.15.2",
     "pydantic": "2.14.3",
     "pyyaml": "6.0.3",
     "node": "26.13.1",
-    "zod": "see validators/node/package-lock.json",
-    "yamljs": "see validators/node/package-lock.json",
+    "zod": "4.6.7",
+    "yamljs": "2.9.1",
     "javaImage": "maven:3.9.11-eclipse-temurin-17",
     "jackson": "2.18.2",
     "hibernateValidator": "8.0.1.Final",
@@ -444,12 +444,12 @@
       "command": "node validators/node/validate_config.js fixtures/probe.semantic.yaml"
     },
     {
-      "fixture": "config.valid.yaml",
       "validator": "java-jackson-jakarta",
-      "errors": [],
+      "fixture": "config.valid.yaml",
       "status": "valid",
+      "errors": [],
       "exitCode": 0,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.valid.yaml"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q compile exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.valid.yaml"
     },
     {
       "validator": "go-yaml-v3-strict",
@@ -457,15 +457,15 @@
       "status": "valid",
       "errors": [],
       "exitCode": 0,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/config.valid.yaml"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine sh -c go build -o /tmp/validate validate_config.go && /tmp/validate ../../fixtures/config.valid.yaml"
     },
     {
-      "fixture": "config.valid.json",
       "validator": "java-jackson-jakarta",
-      "errors": [],
+      "fixture": "config.valid.json",
       "status": "valid",
+      "errors": [],
       "exitCode": 0,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.valid.json"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q compile exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.valid.json"
     },
     {
       "validator": "go-yaml-v3-strict",
@@ -473,31 +473,31 @@
       "status": "valid",
       "errors": [],
       "exitCode": 0,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/config.valid.json"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine sh -c go build -o /tmp/validate validate_config.go && /tmp/validate ../../fixtures/config.valid.json"
     },
     {
+      "validator": "java-jackson-jakarta",
       "fixture": "config.broken.yaml",
-      "validator": "java-jackson-jakarta",
+      "status": "invalid",
       "errors": [
         {
+          "path": "database.password",
           "type": "constraint",
-          "message": "must not be blank",
-          "path": "database.username"
+          "message": "size must be between 8 and 2147483647"
         },
         {
+          "path": "database.username",
           "type": "constraint",
-          "message": "size must be between 8 and 2147483647",
-          "path": "database.password"
+          "message": "must not be blank"
         },
         {
+          "path": "environment",
           "type": "constraint",
-          "message": "must be one of dev, staging, prod",
-          "path": "environment"
+          "message": "must be one of dev, staging, prod"
         }
       ],
-      "status": "invalid",
       "exitCode": 1,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.broken.yaml"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q compile exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.broken.yaml"
     },
     {
       "validator": "go-yaml-v3-strict",
@@ -510,22 +510,22 @@
           "message": "yaml: unmarshal errors:\n  line 5: cannot unmarshal !!str `false` into bool\n  line 10: cannot unmarshal !!str `5432` into int"
         }
       ],
-      "exitCode": 1,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/config.broken.yaml"
+      "exitCode": 2,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine sh -c go build -o /tmp/validate validate_config.go && /tmp/validate ../../fixtures/config.broken.yaml"
     },
     {
-      "fixture": "probe.unknown.yaml",
       "validator": "java-jackson-jakarta",
+      "fixture": "probe.unknown.yaml",
+      "status": "parse-error",
       "errors": [
         {
           "path": "",
-          "message": "Unrecognized field \"poolSize\" (class com.stackpractices.config.ConfigValidator$DatabaseConfig), not marked as ignorable (4 known properties: \"host\", \"port\", \"password\", \"username\"])  at [Source: (File); line: 11, column:...",
-          "type": "UnrecognizedPropertyException"
+          "type": "UnrecognizedPropertyException",
+          "message": "Unrecognized field \"poolSize\" (class com.stackpractices.config.ConfigValidator$DatabaseConfig), not marked as ignorable (4 known properties: \"host\", \"port\", \"password\", \"username\"])  at [Source: (File); line: 11, column:..."
         }
       ],
-      "status": "parse-error",
       "exitCode": 2,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/probe.unknown.yaml"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q compile exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/probe.unknown.yaml"
     },
     {
       "validator": "go-yaml-v3-strict",
@@ -538,17 +538,18 @@
           "message": "yaml: unmarshal errors:\n  line 11: field poolSize not found in type main.DatabaseConfig\n  line 12: field extraKey not found in type main.AppConfig"
         }
       ],
-      "exitCode": 1,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/probe.unknown.yaml"
+      "exitCode": 2,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine sh -c go build -o /tmp/validate validate_config.go && /tmp/validate ../../fixtures/probe.unknown.yaml"
     },
     {
-      "fixture": "probe.semantic.yaml",
       "validator": "java-jackson-jakarta",
+      "fixture": "probe.semantic.yaml",
+      "status": "invalid",
       "errors": [
         {
-          "path": "database.username",
+          "path": "database.password",
           "type": "constraint",
-          "message": "must not be blank"
+          "message": "size must be between 8 and 2147483647"
         },
         {
           "path": "database.port",
@@ -556,9 +557,9 @@
           "message": "must be less than or equal to 65535"
         },
         {
-          "path": "database.password",
+          "path": "database.username",
           "type": "constraint",
-          "message": "size must be between 8 and 2147483647"
+          "message": "must not be blank"
         },
         {
           "path": "environment",
@@ -566,9 +567,8 @@
           "message": "must be one of dev, staging, prod"
         }
       ],
-      "status": "invalid",
       "exitCode": 1,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/probe.semantic.yaml"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q compile exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/probe.semantic.yaml"
     },
     {
       "validator": "go-yaml-v3-strict",
@@ -597,7 +597,7 @@
         }
       ],
       "exitCode": 1,
-      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/probe.semantic.yaml"
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine sh -c go build -o /tmp/validate validate_config.go && /tmp/validate ../../fixtures/probe.semantic.yaml"
     }
   ]
 }

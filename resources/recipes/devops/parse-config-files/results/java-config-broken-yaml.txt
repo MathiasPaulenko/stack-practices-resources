@@ -1,7 +1,5 @@
-ERROR path=database.username msg=must not be blank
 ERROR path=database.password msg=size must be between 8 and 2147483647
+ERROR path=database.username msg=must not be blank
 ERROR path=environment msg=must be one of dev, staging, prod
 STATUS=invalid errors=3
-RESULT_JSON={"fixture":"config.broken.yaml","validator":"java-jackson-jakarta","errors":[{"type":"constraint","message":"must not be blank","path":"database.username"},{"type":"constraint","message":"size must be between 8 and 2147483647","path":"database.password"},{"type":"constraint","message":"must be one of dev, staging, prod","path":"environment"}],"status":"invalid"}
-Dec 08, 2026 1:41:02 AM org.hibernate.validator.internal.util.Version <clinit>
-INFO: HV000001: Hibernate Validator 8.0.1.Final
+RESULT_JSON={"validator":"java-jackson-jakarta","fixture":"config.broken.yaml","status":"invalid","errors":[{"path":"database.password","type":"constraint","message":"size must be between 8 and 2147483647"},{"path":"database.username","type":"constraint","message":"must not be blank"},{"path":"environment","type":"constraint","message":"must be one of dev, staging, prod"}]}

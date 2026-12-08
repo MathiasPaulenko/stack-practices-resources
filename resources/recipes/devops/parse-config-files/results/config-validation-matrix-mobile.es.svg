@@ -1,82 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="610" viewBox="0 0 430 610" role="img" aria-label="Qué atrapa cada validador">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="20" y="28" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#172033">Qué atrapa cada validador</text>
-<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">Misma fixture YAML rota · medido el 2026-12-08</text>
-<text x="142.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">campo</text>
-<text x="142.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">requerido</text>
-<text x="190.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">claves</text>
-<text x="190.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">desconocidas</text>
-<text x="238.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">entero entre</text>
-<text x="238.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">comillas</text>
-<text x="286.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">booleano entre</text>
-<text x="286.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">comillas</text>
-<text x="334.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">errores semánticos</text>
-<text x="334.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">acumulados</text>
-<text x="382.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">línea/columna</text>
-<text x="382.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">en errores</text>
-<text x="20" y="121" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Python · Pydantic lax</text>
-<rect x="122" y="92" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="142.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="170" y="92" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="190.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="218" y="92" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="238.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<rect x="266" y="92" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="286.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<rect x="314" y="92" width="40" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="334.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
-<rect x="362" y="92" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="382.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<text x="20" y="197" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Python · Pydantic strict</text>
-<rect x="122" y="168" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="142.0" y="194" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="170" y="168" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="190.0" y="194" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="218" y="168" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="238.0" y="194" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="266" y="168" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="286.0" y="194" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="314" y="168" width="40" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="334.0" y="194" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
-<rect x="362" y="168" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="382.0" y="194" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<text x="20" y="273" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">JavaScript · Zod strict</text>
-<rect x="122" y="244" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="142.0" y="270" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="170" y="244" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="190.0" y="270" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="218" y="244" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="238.0" y="270" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="266" y="244" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="286.0" y="270" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="314" y="244" width="40" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="334.0" y="270" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
-<rect x="362" y="244" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="382.0" y="270" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<text x="20" y="349" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Java · Jackson + Jakarta</text>
-<rect x="122" y="320" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="142.0" y="346" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="170" y="320" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="190.0" y="346" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="218" y="320" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="238.0" y="346" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<rect x="266" y="320" width="40" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="286.0" y="346" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
-<rect x="314" y="320" width="40" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="334.0" y="346" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
-<rect x="362" y="320" width="40" height="42" rx="7" fill="#b54708" opacity="0.92"/>
-<text x="382.0" y="346" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">parcial</text>
-<text x="20" y="425" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Go · yaml.v3 KnownFields</text>
-<rect x="122" y="396" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="142.0" y="422" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="170" y="396" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="190.0" y="422" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="218" y="396" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="238.0" y="422" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="266" y="396" width="40" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="286.0" y="422" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
-<rect x="314" y="396" width="40" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="334.0" y="422" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
-<rect x="362" y="396" width="40" height="42" rx="7" fill="#b54708" opacity="0.92"/>
-<text x="382.0" y="422" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">parcial</text>
-<text x="20" y="592" font-family="Inter,Arial" font-size="11" fill="#667085">“partial” = línea/columna en errores de binding YAML, no en violations de schema.</text></svg>
+<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">Fixtures YAML compartidas · medido el 2026-12-08</text>
+<text x="52.0" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">ausente</text>
+<text x="116.0" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">desconoc.</text>
+<text x="180.0" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">entero</text>
+<text x="244.0" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">booleano</text>
+<text x="308.0" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">errores</text>
+<text x="372.0" y="76" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">línea/col</text>
+<text x="20" y="116" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Python · Pydantic lax</text>
+<rect x="24" y="128" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="52.0" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="88" y="128" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="116.0" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="152" y="128" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="180.0" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="216" y="128" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="244.0" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="280" y="128" width="56" height="48" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="308.0" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="344" y="128" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="372.0" y="158" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="20" y="208" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Python · Pydantic strict</text>
+<rect x="24" y="220" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="52.0" y="250" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="88" y="220" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="116.0" y="250" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="152" y="220" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="180.0" y="250" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="216" y="220" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="244.0" y="250" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="280" y="220" width="56" height="48" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="308.0" y="250" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="344" y="220" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="372.0" y="250" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="20" y="300" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">JavaScript · Zod strict</text>
+<rect x="24" y="312" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="52.0" y="342" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="88" y="312" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="116.0" y="342" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="152" y="312" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="180.0" y="342" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="216" y="312" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="244.0" y="342" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="280" y="312" width="56" height="48" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="308.0" y="342" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="344" y="312" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="372.0" y="342" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="20" y="392" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Java · Jackson + Jakarta</text>
+<rect x="24" y="404" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="52.0" y="434" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="88" y="404" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="116.0" y="434" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="152" y="404" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="180.0" y="434" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="216" y="404" width="56" height="48" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="244.0" y="434" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="280" y="404" width="56" height="48" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="308.0" y="434" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="344" y="404" width="56" height="48" rx="7" fill="#b54708" opacity="0.92"/>
+<text x="372.0" y="434" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">parcial</text>
+<text x="20" y="484" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Go · yaml.v3 KnownFields</text>
+<rect x="24" y="496" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="52.0" y="526" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="88" y="496" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="116.0" y="526" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="152" y="496" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="180.0" y="526" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="216" y="496" width="56" height="48" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="244.0" y="526" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">sí</text>
+<rect x="280" y="496" width="56" height="48" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="308.0" y="526" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="344" y="496" width="56" height="48" rx="7" fill="#b54708" opacity="0.92"/>
+<text x="372.0" y="526" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">parcial</text>
+<text x="20" y="592" font-family="Inter,Arial" font-size="11" fill="#667085">“parcial” = línea/columna en binding YAML, no en violaciones de schema.</text></svg>
