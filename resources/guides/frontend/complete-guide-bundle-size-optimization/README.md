@@ -23,6 +23,8 @@ npm run diff:regression    # webpack before/after stats diff
 npm run build:charts       # regenerate the matrix/cache SVG evidence
 npm run capture:waterfall    # real browser Resource Timing capture for 1 vs 40 chunks
 npm run build:regression-treemap # regression treemap from webpack stats
+npm run build:compression-chart # minified vs gzip vs Brotli chart
+npm run build:churn-filemap   # file-level cache invalidation map
 ```
 
 Or run everything:
@@ -37,7 +39,7 @@ Generated build output goes to `dist/` and is ignored by git. The committed evid
 - `bundle-matrix-files.json` — file-level detail behind every row.
 - `cache-churn.json` — content-hash reuse and invalidated bytes after a one-line app change.
 - `regression-diff.json` plus the two webpack stats files — source-size deltas used to locate a regression.
-- `chunk-waterfall.json` — real browser Resource Timing entries for the 1-chunk and 40-chunk report routes. The local harness adds 20 ms of controlled server latency so request waves are visible; treat timings as laboratory values, while request count and fan-out are the durable evidence.
+- `chunk-waterfall.json` — real browser Resource Timing entries for the 1-, 8-, and 40-chunk report routes. The local harness adds 20 ms of controlled server latency so request waves are visible; treat timings as laboratory values, while request count and fan-out are the durable evidence.
 - `bundle-*.svg` — charts generated from those JSON files, in English and Spanish, desktop and mobile compositions.
 
 ## What the fixture is

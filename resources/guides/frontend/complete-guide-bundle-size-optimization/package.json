@@ -11,7 +11,9 @@
     "build:charts": "node scripts/build-charts.mjs",
     "capture:waterfall": "node scripts/capture-waterfall.mjs",
     "build:regression-treemap": "node scripts/build-regression-treemap.mjs",
-    "build:evidence": "npm run capture:waterfall && npm run build:regression-treemap",
+    "build:compression-chart": "node scripts/build-compression-chart.mjs",
+    "build:churn-filemap": "node scripts/build-churn-filemap.mjs",
+    "build:evidence": "npm run capture:waterfall && npm run build:regression-treemap && npm run build:compression-chart && npm run build:churn-filemap",
     "measure": "npm run build:matrix && npm run build:cache-churn && npm run diff:regression && npm run build:charts && npm run build:evidence"
   },
   "dependencies": {

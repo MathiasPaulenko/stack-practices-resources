@@ -16,6 +16,7 @@ const labels = {
     mobileTitle: 'Forty chunks become requests',
     sub: `Local browser capture · ${controlledLatencyMs} ms controlled server latency · measured {date}`,
     one: '1 dynamic chunk',
+    eight: '8 dynamic chunks',
     forty: '40 dynamic chunks',
     requests: 'requests',
     initial: 'initial/document',
@@ -27,6 +28,7 @@ const labels = {
     mobileTitle: 'Cuarenta chunks se vuelven requests',
     sub: `Captura local de navegador · latencia controlada de ${controlledLatencyMs} ms · medido {date}`,
     one: '1 chunk dinámico',
+    eight: '8 chunks dinámicos',
     forty: '40 chunks dinámicos',
     requests: 'requests',
     initial: 'inicial/documento',
@@ -187,20 +189,20 @@ function fmtKiB(bytes, lang) {
 function waterfallChart(data, lang, mobile) {
   const l = labels[lang];
   const width = mobile ? 430 : 980;
-  const height = mobile ? 800 : 560;
+  const height = mobile ? 1010 : 560;
   const maxEnd = Math.max(...data.captures.flatMap((capture) => capture.entries.map((entry) => entry.startTime + entry.duration)));
-  const panelWidth = mobile ? width - 44 : (width - 92) / 2;
-  const panelHeight = mobile ? 250 : 370;
+  const panelWidth = mobile ? width - 44 : (width - 108) / 3;
+  const panelHeight = mobile ? 240 : 370;
   let body = text(20, 30, mobile ? l.mobileTitle : l.title, { size: mobile ? 16 : 20, fill: '#0f172a', weight: 700 });
   body += text(20, 53, l.sub.replace('{date}', data.methodology.generatedAt.slice(0, 10)), { size: mobile ? 10 : 11 });
   body += `<rect x="20" y="68" width="16" height="9" rx="2" fill="#2563eb"/>${text(42, 76, l.initial, { size: 10 })}`;
   body += `<rect x="150" y="68" width="16" height="9" rx="2" fill="#f97316"/>${text(172, 76, l.lazy, { size: 10 })}`;
 
   data.captures.forEach((capture, index) => {
-    const x0 = mobile ? 24 : 24 + index * (panelWidth + 44);
-    const y0 = mobile ? 102 + index * 340 : 104;
+    const x0 = mobile ? 24 : 24 + index * (panelWidth + 30);
+    const y0 = mobile ? 102 + index * 295 : 104;
     const bytes = capture.entries.reduce((sum, entry) => sum + (entry.encodedBodySize || entry.transferSize || 0), 0);
-    const label = capture.scenario === 'split-1' ? l.one : l.forty;
+    const label = { 'split-1': l.one, 'split-8': l.eight, 'split-40': l.forty }[capture.scenario];
     body += text(x0, y0, `${label}: ${capture.entries.length} ${l.requests} · ${fmtKiB(bytes, lang)} KiB`, { size: mobile ? 12 : 13, fill: '#0f172a', weight: 700 });
     const chartY = y0 + 20;
     const chartH = panelHeight;
@@ -232,7 +234,7 @@ async function main() {
   const serverState = await startHarness();
   const captures = [];
   try {
-    for (const scenario of ['split-1', 'split-40']) captures.push(await captureScenario(serverState, scenario, chrome));
+    for (const scenario of ['split-1', 'split-8', 'split-40']) captures.push(await captureScenario(serverState, scenario, chrome));
   } finally {
     await new Promise((resolve) => serverState.server.close(resolve));
   }

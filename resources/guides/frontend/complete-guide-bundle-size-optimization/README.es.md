@@ -23,6 +23,8 @@ npm run diff:regression    # diff before/after de stats de webpack
 npm run build:charts       # regenera los SVG de matriz/cache
 npm run capture:waterfall    # captura Resource Timing real de 1 vs 40 chunks
 npm run build:regression-treemap # treemap de regresión desde stats de webpack
+npm run build:compression-chart # gráfico minificado vs gzip vs Brotli
+npm run build:churn-filemap   # mapa de invalidación de caché por archivo
 ```
 
 O ejecuta todo:
@@ -37,7 +39,7 @@ El output generado va a `dist/` y está ignorado por git. La evidencia commitead
 - `bundle-matrix-files.json` — detalle archivo por archivo detrás de cada fila.
 - `cache-churn.json` — reutilización por content-hash y bytes invalidados tras un cambio de una línea.
 - `regression-diff.json` más los dos archivos de stats de webpack — deltas de tamaño fuente usados para localizar una regresión.
-- `chunk-waterfall.json` — entradas reales de Resource Timing para las rutas de 1 chunk y 40 chunks. El harness local añade 20 ms de latencia controlada para hacer visibles las oleadas; los tiempos son valores de laboratorio, mientras el conteo y fan-out de requests son la evidencia durable.
+- `chunk-waterfall.json` — entradas reales de Resource Timing para las rutas de 1, 8 y 40 chunks. El harness local añade 20 ms de latencia controlada para hacer visibles las oleadas; los tiempos son valores de laboratorio, mientras el conteo y fan-out de requests son la evidencia durable.
 - `bundle-*.svg` — gráficos generados desde esos JSON, en inglés y español, con composición desktop y móvil.
 
 ## Qué es el fixture
