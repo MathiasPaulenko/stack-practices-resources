@@ -1,0 +1,26 @@
+{
+  "experiment": "throughput",
+  "date": "2026-12-08",
+  "environment": {
+    "python": "3.12.10",
+    "nltk": "3.10.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "cpu_count": 32
+  },
+  "note": "single process, single analyzer instance; measure on your own hardware before sizing",
+  "short_text": {
+    "texts": 10000,
+    "seconds": 0.56,
+    "texts_per_second": 17858,
+    "avg_chars": 69,
+    "source": "twitter_samples"
+  },
+  "long_documents": {
+    "texts": 2000,
+    "seconds": 3.985,
+    "texts_per_second": 502,
+    "avg_chars": 3893,
+    "source": "movie_reviews"
+  }
+}

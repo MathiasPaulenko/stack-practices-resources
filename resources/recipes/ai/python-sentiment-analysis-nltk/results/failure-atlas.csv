@@ -1,0 +1,27 @@
+category,text,expected,predicted,compound,pos,neu,neg,correct,why_it_matters
+negation,The battery does not last a full day,negative,neutral,0.0,0.0,1.0,0.0,False,negation flipping a positive lexicon word
+negation_contraction,I don't like the keyboard at all,negative,negative,-0.2755,0.0,0.703,0.297,True,"contraction negation, common in informal text"
+negation_positive_flip,The support team is not bad at all,positive,positive,0.6757,0.481,0.519,0.0,True,negated negative reads as mild praise
+intensifier,The screen is very good,positive,positive,0.4927,0.444,0.556,0.0,True,booster word should raise intensity
+diminisher,The screen is somewhat good,positive,positive,0.3832,0.395,0.605,0.0,True,downtoner should keep polarity but weaken it
+all_caps,I LOVE this camera,positive,positive,0.7125,0.712,0.288,0.0,True,capitalization signals emphasis in informal text
+punctuation_emphasis,I love this camera!!!,positive,positive,0.7249,0.717,0.283,0.0,True,exclamation marks boost intensity
+emoticon,The update fixed everything :),positive,positive,0.4588,0.429,0.571,0.0,True,western emoticon carries positive valence
+emoji_unicode,I love it 😍,positive,positive,0.6369,0.808,0.192,0.0,True,unicode emoji coverage is partial in the lexicon
+emoji_unicode_isolated,😍,positive,neutral,0.0,0.0,0.0,0.0,False,"unicode emoji alone, no other sentiment words"
+hashtag_isolated,#BAD,negative,neutral,0.0,0.0,1.0,0.0,False,"hashtag alone, no other sentiment words"
+hashtag,"#BAD service, avoid this company",negative,negative,-0.296,0.0,0.645,0.355,True,the official API docs note hashtags are ignored
+sarcasm,"Great, another update that deletes all my settings",negative,positive,0.6249,0.369,0.631,0.0,False,positive words used sarcastically
+single_word,Terrible,negative,negative,-0.4767,0.0,0.0,1.0,True,"one-word input, common in short-form feedback"
+mixed_aspects,The camera is excellent but the battery is terrible,negative,negative,-0.4215,0.174,0.519,0.307,True,the but-shift should favor the second clause
+domain_slang,This laptop is sick,positive,negative,-0.5106,0.0,0.476,0.524,False,slang positive that reads as a negative lexicon word
+but_shift,"The price is high, but the quality is outstanding",positive,positive,0.7579,0.407,0.593,0.0,True,mixed sentence where the post-but clause wins
+comparative,It is better than the previous model,positive,positive,0.4404,0.326,0.674,0.0,True,comparative praise without strong lexicon words
+empty_string,,neutral,neutral,0.0,0.0,0.0,0.0,True,edge case: no input at all
+factual_spec,The phone has a 6.1 inch screen,neutral,neutral,0.0,0.0,1.0,0.0,True,factual specification without opinion
+question_complaint,Why does this app keep crashing?,negative,neutral,0.0,0.0,1.0,0.0,False,complaint phrased as a question
+strong_negative,Worst purchase I have ever made,negative,negative,-0.6249,0.0,0.494,0.506,True,strong negative lexicon
+strong_positive,Absolutely fantastic customer service,positive,positive,0.5984,0.565,0.435,0.0,True,strong positive lexicon with intensifier
+never_been,I have never been this happy with a purchase,positive,positive,0.657,0.422,0.578,0.0,True,negation inside a positive construction
+mild_negative,The instructions were a bit confusing,negative,negative,-0.2263,0.0,0.678,0.322,True,"mild complaint, easy to under-score"
+neutral_factual_event,I bought it on Tuesday and it arrived on Friday,neutral,neutral,0.0,0.0,1.0,0.0,True,narrative without evaluation

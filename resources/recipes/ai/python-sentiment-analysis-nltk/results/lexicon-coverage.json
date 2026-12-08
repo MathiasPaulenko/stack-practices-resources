@@ -1,0 +1,89 @@
+{
+  "experiment": "lexicon-coverage",
+  "date": "2026-12-08",
+  "environment": {
+    "python": "3.12.10",
+    "nltk": "3.10.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "cpu_count": 32
+  },
+  "metric": "fraction of alphabetic tokens present in the VADER lexicon; content_coverage excludes english stopwords",
+  "twitter_samples": {
+    "total_tokens": 102288,
+    "covered_tokens": 12110,
+    "coverage": 0.1184,
+    "content_tokens": 61186,
+    "covered_content_tokens": 11656,
+    "content_coverage": 0.1905
+  },
+  "product_reviews": {
+    "total_tokens": 60816,
+    "covered_tokens": 4580,
+    "coverage": 0.0753,
+    "content_tokens": 30199,
+    "covered_content_tokens": 4412,
+    "content_coverage": 0.1461
+  },
+  "top_out_of_lexicon": {
+    "twitter": [
+      "http",
+      "n't",
+      "https",
+      "follow",
+      "u",
+      "get",
+      "day",
+      "back",
+      "know",
+      "amp",
+      "see",
+      "one",
+      "time",
+      "na",
+      "today"
+    ],
+    "product": [
+      "player",
+      "n't",
+      "camera",
+      "one",
+      "phone",
+      "use",
+      "would",
+      "get",
+      "software",
+      "dvd",
+      "battery",
+      "quality",
+      "ipod",
+      "also",
+      "buy"
+    ]
+  },
+  "domain_terms": {
+    "buggy": -2.0,
+    "crash": -2.5,
+    "crashes": -2.5,
+    "responsive": 1.8,
+    "intuitive": 1.9,
+    "laggy": -2.2
+  },
+  "domain_probe": [
+    {
+      "text": "The app is buggy and crashes often",
+      "before_compound": 0.0,
+      "after_compound": -0.7579
+    },
+    {
+      "text": "The interface is responsive and intuitive",
+      "before_compound": 0.0,
+      "after_compound": 0.6908
+    },
+    {
+      "text": "Everything feels laggy since the update",
+      "before_compound": 0.0,
+      "after_compound": -0.4939
+    }
+  ]
+}

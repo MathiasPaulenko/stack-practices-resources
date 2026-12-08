@@ -1,39 +1,66 @@
-# Sentiment Analysis with Python and NLTK — Companion Resources
+# VADER as a measurable production baseline
 
-Runnable examples for the [Sentiment Analysis with Python and NLTK](https://stackpractices.com/recipes/python-sentiment-analysis-nltk/) recipe.
+Companion code for [Sentiment Analysis with Python and NLTK](https://stackpractices.com/recipes/python-sentiment-analysis-nltk/) on StackPractices.
 
-## Files
+This is not a collection of usage snippets. It is the benchmark lab behind the
+recipe: every number on the page is produced by these scripts, on public NLTK
+corpora, with the methodology declared in the output JSON.
 
-| File | Description |
-| ------ | ------------- |
-| `sentiment_basic.py` | Basic VADER sentiment scoring |
-| `classify_sentiment.py` | Classify text into positive/negative/neutral labels |
-| `csv_batch.py` | Batch process sentiment scoring from a CSV file |
-| `custom_lexicon.py` | Customize VADER lexicon with domain-specific words |
-| `sentiment_over_time.py` | Track sentiment trends over time |
-| `requirements.txt` | Python dependencies (nltk) |
-
-## Quick Start
+## Setup
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate  # .venv\Scripts\activate on Windows
 pip install -r requirements.txt
-python sentiment_basic.py
-python classify_sentiment.py
-python custom_lexicon.py
-python sentiment_over_time.py
 ```
 
-For CSV batch processing, create a `reviews.csv` with a `review` column:
+Tested with Python 3.12 and NLTK 3.10.4 on 2026-12-08. The scripts download
+the required NLTK corpora (`vader_lexicon`, `twitter_samples`, `movie_reviews`,
+`product_reviews_1`, `punkt`, `stopwords`, `wordnet`) on first run.
+
+## Reproduce the numbers
+
+Run everything from the `scripts/` folder:
 
 ```bash
-python csv_batch.py
-# Output: scored.csv with sentiment and compound columns
+cd scripts
+
+python quickstart.py            # the five-minute baseline, real output
+python run_benchmark.py         # raw vs preprocessed on 3 corpora -> results/benchmark.json
+python failure_atlas.py         # 26 hand-labeled probes -> results/failure-atlas.{json,csv}
+python threshold_sweep.py       # cutoff selection on validation, evaluated on test
+python lexicon_coverage.py      # what the lexicon covers, domain terms before/after
+python csv_batch.py             # batch pipeline over the included reviews.csv fixture
+python throughput_benchmark.py  # texts/sec on your machine, not ours
+python build_charts.py          # regenerates the SVG evidence graphics
 ```
 
-## Key Points
+Each script prints a transcript and writes versioned output into `results/`.
+The transcripts in this repo are the ones quoted on the page.
 
-- Use the `compound` score for classification (range -1 to +1).
-- Default thresholds: +0.05 for positive, -0.05 for negative.
-- Customize the lexicon with domain-specific words for better accuracy.
-- VADER is English-only; for Spanish use `pysentimiento`.
-- Score long documents paragraph by paragraph, not as a whole.
+## What each experiment answers
+
+| Script | Question |
+| --- | --- |
+| `run_benchmark.py` | Does tutorial-style preprocessing (lowercase, stopwords, punctuation, lemmatize) help or hurt a lexicon model? Does scoring long documents whole beat sentence averaging? |
+| `failure_atlas.py` | Exactly which behaviors work — negation, intensifiers, caps, emoticons — and which fail: sarcasm, domain slang, hashtags, unicode emoji, morphology gaps. |
+| `threshold_sweep.py` | Is ±0.05 the right cutoff for your data, and what does moving it cost in coverage? |
+| `lexicon_coverage.py` | How much of your corpus is invisible to the lexicon, and what does a domain update actually change? |
+| `throughput_benchmark.py` | Can VADER keep up with your volume as a lightweight streaming baseline? |
+
+## Data
+
+- `data/probes.csv` — 26 hand-labeled probes, one behavior per row, with the
+  reason each case matters. Isolation rows (`#BAD` alone, `😍` alone) separate
+  lexicon blindness from lucky passes.
+- `data/reviews.csv` — 12-row fixture for the batch pipeline, including an
+  empty row, unicode, caps and sarcasm, so the example runs with zero setup.
+
+## Caveats
+
+- Gold labels are binary positive/negative; neutral predictions count as
+  errors. Real traffic has a neutral class these corpora lack.
+- `product_reviews_1` labels are weak: derived from same-sign feature
+  annotations (Hu & Liu 2004). Treat those numbers as a stress test, not gold.
+- Throughput is a single-process measurement on one machine. Measure on your
+  own hardware before sizing anything.

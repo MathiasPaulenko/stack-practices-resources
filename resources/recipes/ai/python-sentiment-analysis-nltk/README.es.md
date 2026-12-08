@@ -1,39 +1,70 @@
-# Análisis de Sentimiento con Python y NLTK — Recursos Companion
+# VADER como baseline de producción medible
 
-Ejemplos ejecutables para la receta [Análisis de Sentimiento con Python y NLTK](https://stackpractices.com/es/recipes/python-sentiment-analysis-nltk/).
+Código companion de [Análisis de sentimiento con Python y NLTK](https://stackpractices.com/es/recipes/python-sentiment-analysis-nltk/) en StackPractices.
 
-## Archivos
+Esto no es una colección de snippets de uso. Es el laboratorio de benchmark
+detrás de la receta: cada número de la página lo producen estos scripts, sobre
+corpus públicos de NLTK, con la metodología declarada en los JSON de salida.
 
-| Archivo | Descripción |
-| --------- | ------------- |
-| `sentiment_basic.py` | Scoring básico de sentimiento con VADER |
-| `classify_sentiment.py` | Clasifica texto en etiquetas positivo/negativo/neutral |
-| `csv_batch.py` | Procesamiento en lote de sentimiento desde CSV |
-| `custom_lexicon.py` | Personaliza el léxico de VADER con palabras de dominio |
-| `sentiment_over_time.py` | Trackea tendencias de sentimiento en el tiempo |
-| `requirements.txt` | Dependencias de Python (nltk) |
-
-## Inicio Rápido
+## Instalación
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate  # .venv\Scripts\activate en Windows
 pip install -r requirements.txt
-python sentiment_basic.py
-python classify_sentiment.py
-python custom_lexicon.py
-python sentiment_over_time.py
 ```
 
-Para procesamiento CSV, crea un `reviews.csv` con una columna `review`:
+Probado con Python 3.12 y NLTK 3.10.4 el 2026-12-08. Los scripts descargan
+los corpus de NLTK necesarios (`vader_lexicon`, `twitter_samples`,
+`movie_reviews`, `product_reviews_1`, `punkt`, `stopwords`, `wordnet`) en la
+primera ejecución.
+
+## Reproducir los números
+
+Ejecuta todo desde la carpeta `scripts/`:
 
 ```bash
-python csv_batch.py
-# Output: scored.csv con columnas sentiment y compound
+cd scripts
+
+python quickstart.py            # la baseline de cinco minutos, salida real
+python run_benchmark.py         # crudo vs preprocesado en 3 corpus -> results/benchmark.json
+python failure_atlas.py         # 26 probes etiquetados a mano -> results/failure-atlas.{json,csv}
+python threshold_sweep.py       # selección del cutoff en validación, evaluado en test
+python lexicon_coverage.py      # qué cubre el léxico, términos de dominio antes/después
+python csv_batch.py             # pipeline en lote sobre el fixture reviews.csv incluido
+python throughput_benchmark.py  # textos/seg en tu máquina, no en la nuestra
+python build_charts.py          # regenera los SVG de evidencia
 ```
 
-## Puntos Clave
+Cada script imprime un transcript y escribe salidas versionadas en `results/`.
+Los transcripts de este repo son los que cita la página.
 
-- Usa el score `compound` para clasificar (rango -1 a +1).
-- Thresholds por defecto: +0.05 para positivo, -0.05 para negativo.
-- Customiza el léxico con palabras de tu dominio para mejor accuracy.
-- VADER es solo inglés; para español usa `pysentimiento`.
-- Puntúa documentos largos párrafo por párrafo, no como un todo.
+## Qué responde cada experimento
+
+| Script | Pregunta |
+| --- | --- |
+| `run_benchmark.py` | ¿El preprocessing típico de tutoriales (minúsculas, stopwords, puntuación, lematización) ayuda o daña a un modelo de léxico? ¿Puntuar documentos largos enteros supera a promediar frases? |
+| `failure_atlas.py` | Qué comportamientos funcionan exactamente —negación, intensificadores, mayúsculas, emoticonos— y cuáles fallan: sarcasmo, jerga de dominio, hashtags, emoji Unicode, huecos de morfología. |
+| `threshold_sweep.py` | ¿Es ±0,05 el cutoff correcto para tus datos y qué cuesta moverlo en cobertura? |
+| `lexicon_coverage.py` | Cuánto de tu corpus es invisible para el léxico y qué cambia de verdad una actualización de dominio. |
+| `throughput_benchmark.py` | ¿Puede VADER seguir tu volumen como baseline ligera de streaming? |
+
+## Datos
+
+- `data/probes.csv` — 26 probes etiquetados a mano, un comportamiento por fila,
+  con el motivo de cada caso. Las filas de aislamiento (`#BAD` solo, `😍` solo)
+  separan la ceguera del léxico de los aciertos de suerte.
+- `data/reviews.csv` — fixture de 12 filas para el pipeline en lote, con una
+  fila vacía, Unicode, mayúsculas y sarcasmo, para que el ejemplo corra sin
+  preparación.
+
+## Caveats
+
+- Las etiquetas gold son binarias positivo/negativo; las predicciones neutral
+  cuentan como errores. El tráfico real tiene una clase neutral que estos
+  corpus no tienen.
+- Las etiquetas de `product_reviews_1` son débiles: derivadas de anotaciones
+  de features con un mismo signo (Hu & Liu 2004). Trata esos números como
+  prueba de estrés, no como gold.
+- El throughput es una medición en un solo proceso y una sola máquina. Mide en
+  tu propio hardware antes de dimensionar nada.

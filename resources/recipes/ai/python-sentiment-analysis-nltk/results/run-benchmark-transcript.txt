@@ -1,0 +1,14 @@
+corpus sizes: twitter=10000 movies=2000 product_weak=1699
+product weak-label stats: {'kept': 1699, 'mixed_or_unary': 28, 'unannotated': 2255}
+twitter_samples        raw          acc=0.8029 macroF1=0.8332 coverage=0.9209
+twitter_samples        preprocessed acc=0.4584 macroF1=0.5317 coverage=0.6687
+movie_reviews          raw          acc=0.6350 macroF1=0.6213 coverage=0.9995
+movie_reviews          preprocessed acc=0.6015 macroF1=0.5797 coverage=0.9915
+product_reviews_weak   raw          acc=0.6786 macroF1=0.7123 coverage=0.8117
+product_reviews_weak   preprocessed acc=0.6410 macroF1=0.6558 coverage=0.8022
+movie_reviews document   acc=0.6350 coverage=0.9995
+movie_reviews sent-mean  acc=0.4925 coverage=0.7220
+twitter length 1-5 words  n=1951 acc=0.8129
+twitter length 6-15 words n=5412 acc=0.8003
+twitter length 16+ words  n=2637 acc=0.8009
+wrote results/benchmark.json

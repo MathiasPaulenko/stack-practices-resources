@@ -1,0 +1,10 @@
+twitter_samples coverage: all tokens 0.1184, content words 0.1905 (11656/61186)
+product reviews coverage: all tokens 0.0753, content words 0.1461 (4412/30199)
+top out-of-lexicon twitter tokens: ['http', "n't", 'https', 'follow', 'u', 'get', 'day', 'back', 'know', 'amp', 'see', 'one', 'time', 'na', 'today']
+top out-of-lexicon product tokens: ['player', "n't", 'camera', 'one', 'phone', 'use', 'would', 'get', 'software', 'dvd', 'battery', 'quality', 'ipod', 'also', 'buy']
+
+domain lexicon before/after (controlled probe):
+  +0.0000 -> -0.7579 | The app is buggy and crashes often
+  +0.0000 -> +0.6908 | The interface is responsive and intuitive
+  +0.0000 -> -0.4939 | Everything feels laggy since the update
+wrote results/lexicon-coverage.json

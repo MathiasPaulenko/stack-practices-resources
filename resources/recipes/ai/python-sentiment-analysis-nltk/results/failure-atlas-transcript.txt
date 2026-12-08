@@ -1,0 +1,29 @@
+MISS negation                 expected=negative got=neutral  compound=+0.0000 | The battery does not last a full day
+ok   negation_contraction     expected=negative got=negative compound=-0.2755 | I don't like the keyboard at all
+ok   negation_positive_flip   expected=positive got=positive compound=+0.6757 | The support team is not bad at all
+ok   intensifier              expected=positive got=positive compound=+0.4927 | The screen is very good
+ok   diminisher               expected=positive got=positive compound=+0.3832 | The screen is somewhat good
+ok   all_caps                 expected=positive got=positive compound=+0.7125 | I LOVE this camera
+ok   punctuation_emphasis     expected=positive got=positive compound=+0.7249 | I love this camera!!!
+ok   emoticon                 expected=positive got=positive compound=+0.4588 | The update fixed everything :)
+ok   emoji_unicode            expected=positive got=positive compound=+0.6369 | I love it 😍
+MISS emoji_unicode_isolated   expected=positive got=neutral  compound=+0.0000 | 😍
+MISS hashtag_isolated         expected=negative got=neutral  compound=+0.0000 | #BAD
+ok   hashtag                  expected=negative got=negative compound=-0.2960 | #BAD service, avoid this company
+MISS sarcasm                  expected=negative got=positive compound=+0.6249 | Great, another update that deletes all my settings
+ok   single_word              expected=negative got=negative compound=-0.4767 | Terrible
+ok   mixed_aspects            expected=negative got=negative compound=-0.4215 | The camera is excellent but the battery is terrible
+MISS domain_slang             expected=positive got=negative compound=-0.5106 | This laptop is sick
+ok   but_shift                expected=positive got=positive compound=+0.7579 | The price is high, but the quality is outstanding
+ok   comparative              expected=positive got=positive compound=+0.4404 | It is better than the previous model
+ok   empty_string             expected=neutral  got=neutral  compound=+0.0000 | 
+ok   factual_spec             expected=neutral  got=neutral  compound=+0.0000 | The phone has a 6.1 inch screen
+MISS question_complaint       expected=negative got=neutral  compound=+0.0000 | Why does this app keep crashing?
+ok   strong_negative          expected=negative got=negative compound=-0.6249 | Worst purchase I have ever made
+ok   strong_positive          expected=positive got=positive compound=+0.5984 | Absolutely fantastic customer service
+ok   never_been               expected=positive got=positive compound=+0.6570 | I have never been this happy with a purchase
+ok   mild_negative            expected=negative got=negative compound=-0.2263 | The instructions were a bit confusing
+ok   neutral_factual_event    expected=neutral  got=neutral  compound=+0.0000 | I bought it on Tuesday and it arrived on Friday
+
+20/26 correct, 6 misses
+wrote results/failure-atlas.json and results/failure-atlas.csv
