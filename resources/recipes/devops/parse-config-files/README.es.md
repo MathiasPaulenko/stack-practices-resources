@@ -15,6 +15,7 @@ No mide velocidad. Mide comportamiento: coerción, claves desconocidas, campos a
 - `validators/`: validadores equivalentes para Python, Node.js, Java y Go.
 - `scripts/run_experiment.py`: ejecuta la matriz y escribe `results/runs.json` más una transcripción por corrida.
 - `scripts/build_matrix.py`: regenera `results/matrix.json` y los heatmaps SVG.
+- `scripts/build_provenance.py`: regenera `results/config-merge-trace.json` y los SVG de procedencia del merge.
 
 ## Ejecutarlo
 
@@ -37,6 +38,7 @@ Java y Go corren en imágenes Docker pineadas; no hace falta instalar JDK ni Go 
 ```bash
 python scripts/run_experiment.py
 python scripts/build_matrix.py
+python scripts/build_provenance.py
 ```
 
 El experimento usó estas versiones el 2026-12-08: Python 3.15.2, Pydantic 2.14.3, PyYAML 6.0.3, Node.js 26.13.1, Zod según `validators/node/package-lock.json`, `maven:3.9.11-eclipse-temurin-17`, Jackson 2.18.2, Hibernate Validator 8.0.1.Final, `golang:1.25-alpine` y yaml.v3 3.0.1.

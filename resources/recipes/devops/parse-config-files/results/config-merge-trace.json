@@ -1,0 +1,78 @@
+{
+  "fixtures": [
+    "config.base.yaml",
+    "config.prod.yaml"
+  ],
+  "rows": [
+    {
+      "path": "allowedOrigins",
+      "base": "[localhost:3000]",
+      "overlay": "[app.example.com]",
+      "final": "[app.example.com]",
+      "source": "prod overlay"
+    },
+    {
+      "path": "appName",
+      "base": "orders-api",
+      "overlay": "\u2014",
+      "final": "orders-api",
+      "source": "base"
+    },
+    {
+      "path": "country",
+      "base": "NO",
+      "overlay": "\u2014",
+      "final": "NO",
+      "source": "base"
+    },
+    {
+      "path": "debug",
+      "base": "true",
+      "overlay": "false",
+      "final": "false",
+      "source": "prod overlay"
+    },
+    {
+      "path": "environment",
+      "base": "dev",
+      "overlay": "prod",
+      "final": "prod",
+      "source": "prod overlay"
+    },
+    {
+      "path": "version",
+      "base": "3.10",
+      "overlay": "\u2014",
+      "final": "3.10",
+      "source": "base"
+    },
+    {
+      "path": "database.host",
+      "base": "localhost",
+      "overlay": "db.internal",
+      "final": "db.internal",
+      "source": "prod overlay"
+    },
+    {
+      "path": "database.password",
+      "base": "${DB_PASSWORD}",
+      "overlay": "\u2014",
+      "final": "<redacted>",
+      "source": "environment"
+    },
+    {
+      "path": "database.port",
+      "base": "5432",
+      "overlay": "5433",
+      "final": "5433",
+      "source": "prod overlay"
+    },
+    {
+      "path": "database.username",
+      "base": "orders_app",
+      "overlay": "\u2014",
+      "final": "orders_app",
+      "source": "base"
+    }
+  ]
+}

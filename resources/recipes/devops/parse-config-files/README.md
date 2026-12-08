@@ -15,6 +15,7 @@ The point is not to benchmark speed. The lab measures behavior: coercion, unknow
 - `validators/`: equivalent validators for Python, Node.js, Java, and Go.
 - `scripts/run_experiment.py`: runs the matrix and writes `results/runs.json` plus one transcript per run.
 - `scripts/build_matrix.py`: regenerates `results/matrix.json` and the SVG heatmaps.
+- `scripts/build_provenance.py`: regenerates `results/config-merge-trace.json` and the merge-provenance SVGs.
 
 ## Run it
 
@@ -37,6 +38,7 @@ Java and Go run in pinned Docker images, so local JDK/Go installs are not requir
 ```bash
 python scripts/run_experiment.py
 python scripts/build_matrix.py
+python scripts/build_provenance.py
 ```
 
 The experiment used these versions on 2026-12-08: Python 3.15.2, Pydantic 2.14.3, PyYAML 6.0.3, Node.js 26.13.1, Zod from `validators/node/package-lock.json`, `maven:3.9.11-eclipse-temurin-17`, Jackson 2.18.2, Hibernate Validator 8.0.1.Final, `golang:1.25-alpine`, and yaml.v3 3.0.1.

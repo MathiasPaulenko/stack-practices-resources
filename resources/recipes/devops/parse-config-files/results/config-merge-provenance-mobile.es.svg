@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="810" viewBox="0 0 430 810" role="img" aria-label="De dónde sale la configuración efectiva">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="18" y="28" font-family="Inter,Arial" font-size="19" font-weight="700" fill="#172033">De dónde sale la configuración efectiva</text>
+<text x="18" y="49" font-family="Inter,Arial" font-size="11" fill="#5d6b82">base → overlay prod → sustitución de entorno</text>
+<rect x="14" y="74" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="94" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">allowedOrigins</text>
+<text x="26" y="116" font-family="Inter,Arial" font-size="11" fill="#475467">final: [app.example.com]</text>
+<rect x="326" y="86" width="76" height="24" rx="12" fill="#16803c" opacity="0.92"/>
+<text x="364" y="102" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">prod</text>
+<rect x="14" y="146" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="166" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">appName</text>
+<text x="26" y="188" font-family="Inter,Arial" font-size="11" fill="#475467">final: orders-api</text>
+<rect x="326" y="158" width="76" height="24" rx="12" fill="#175cd3" opacity="0.92"/>
+<text x="364" y="174" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">base</text>
+<rect x="14" y="218" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="238" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">country</text>
+<text x="26" y="260" font-family="Inter,Arial" font-size="11" fill="#475467">final: NO</text>
+<rect x="326" y="230" width="76" height="24" rx="12" fill="#175cd3" opacity="0.92"/>
+<text x="364" y="246" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">base</text>
+<rect x="14" y="290" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="310" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">debug</text>
+<text x="26" y="332" font-family="Inter,Arial" font-size="11" fill="#475467">final: false</text>
+<rect x="326" y="302" width="76" height="24" rx="12" fill="#16803c" opacity="0.92"/>
+<text x="364" y="318" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">prod</text>
+<rect x="14" y="362" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="382" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">environment</text>
+<text x="26" y="404" font-family="Inter,Arial" font-size="11" fill="#475467">final: prod</text>
+<rect x="326" y="374" width="76" height="24" rx="12" fill="#16803c" opacity="0.92"/>
+<text x="364" y="390" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">prod</text>
+<rect x="14" y="434" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="454" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">version</text>
+<text x="26" y="476" font-family="Inter,Arial" font-size="11" fill="#475467">final: 3.10</text>
+<rect x="326" y="446" width="76" height="24" rx="12" fill="#175cd3" opacity="0.92"/>
+<text x="364" y="462" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">base</text>
+<rect x="14" y="506" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="526" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">database.host</text>
+<text x="26" y="548" font-family="Inter,Arial" font-size="11" fill="#475467">final: db.internal</text>
+<rect x="326" y="518" width="76" height="24" rx="12" fill="#16803c" opacity="0.92"/>
+<text x="364" y="534" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">prod</text>
+<rect x="14" y="578" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="598" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">database.password</text>
+<text x="26" y="620" font-family="Inter,Arial" font-size="11" fill="#475467">final: &lt;redacted&gt;</text>
+<rect x="326" y="590" width="76" height="24" rx="12" fill="#6941c6" opacity="0.92"/>
+<text x="364" y="606" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">entorno</text>
+<rect x="14" y="650" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="670" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">database.port</text>
+<text x="26" y="692" font-family="Inter,Arial" font-size="11" fill="#475467">final: 5433</text>
+<rect x="326" y="662" width="76" height="24" rx="12" fill="#16803c" opacity="0.92"/>
+<text x="364" y="678" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">prod</text>
+<rect x="14" y="722" width="402" height="62" rx="8" fill="#f8fafc" stroke="#e4e7ec"/>
+<text x="26" y="742" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#24314a">database.username</text>
+<text x="26" y="764" font-family="Inter,Arial" font-size="11" fill="#475467">final: orders_app</text>
+<rect x="326" y="734" width="76" height="24" rx="12" fill="#175cd3" opacity="0.92"/>
+<text x="364" y="750" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="#fff">base</text>
+</svg>
