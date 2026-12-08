@@ -59,7 +59,7 @@ opa eval -i opa-test-input-allowed.json -d opa-rolebinding-validation.rego --for
 
 ## Cómo usarlo
 
-1. Copia `rbac-matrix.blank.csv` y rellena una fila por cada concesión rol/sistema/entorno/nivel.
+1. Copia `rbac-matrix.blank.csv` como `rbac-matrix.csv` y rellena una fila por cada concesión rol/sistema/entorno/nivel.
 2. Define los pares prohibidos en `sod-conflicts.csv`.
 3. Copia `rbac-policy-template.md` en tu repositorio de políticas y reemplaza los marcadores.
 4. Adapta los artefactos de Kubernetes y AWS para que implementen filas de tu matriz, no ejemplos genéricos.

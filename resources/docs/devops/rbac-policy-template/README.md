@@ -59,7 +59,7 @@ opa eval -i opa-test-input-allowed.json -d opa-rolebinding-validation.rego --for
 
 ## How to use
 
-1. Copy `rbac-matrix.blank.csv` and fill one row per role/system/environment/access-level grant.
+1. Copy `rbac-matrix.blank.csv` as `rbac-matrix.csv` and fill one row per role/system/environment/access-level grant.
 2. Define forbidden role pairs in `sod-conflicts.csv`.
 3. Copy `rbac-policy-template.md` into your policy repository and replace the bracketed placeholders.
 4. Adapt the Kubernetes and AWS artifacts so they implement rows from your matrix, not generic examples.
