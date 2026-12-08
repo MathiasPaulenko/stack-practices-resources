@@ -32,6 +32,7 @@ python threshold_sweep.py       # cutoff selection on validation, evaluated on t
 python lexicon_coverage.py      # what the lexicon covers, domain terms before/after
 python csv_batch.py             # batch pipeline over the included reviews.csv fixture
 python throughput_benchmark.py  # texts/sec on your machine, not ours
+python score_distribution.py    # where the 10,000 compounds actually land
 python build_charts.py          # regenerates the SVG evidence graphics
 ```
 
@@ -45,6 +46,7 @@ The transcripts in this repo are the ones quoted on the page.
 | `run_benchmark.py` | Does tutorial-style preprocessing (lowercase, stopwords, punctuation, lemmatize) help or hurt a lexicon model? Does scoring long documents whole beat sentence averaging? |
 | `failure_atlas.py` | Exactly which behaviors work — negation, intensifiers, caps, emoticons — and which fail: sarcasm, domain slang, hashtags, unicode emoji, morphology gaps. |
 | `threshold_sweep.py` | Is ±0.05 the right cutoff for your data, and what does moving it cost in coverage? |
+| `score_distribution.py` | Why is the validation curve flat — where do compounds land, how much traffic does the cutoff even affect, and are errors symmetric? |
 | `lexicon_coverage.py` | How much of your corpus is invisible to the lexicon, and what does a domain update actually change? |
 | `throughput_benchmark.py` | Can VADER keep up with your volume as a lightweight streaming baseline? |
 

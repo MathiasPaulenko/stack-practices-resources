@@ -1,0 +1,4 @@
+n=10000 zero=605 (6.0%) inside |c|<0.05: 7.9%
+inside |c|<0.01: 6.2%  |c|>=0.5: 51.5%
+by_class: {"positive": {"mean_compound": 0.5798, "share_opposite_sign": 0.0368}, "negative": {"mean_compound": -0.2659, "share_opposite_sign": 0.1992}}
+histogram peak bin count=1026; wrote score-distribution.json

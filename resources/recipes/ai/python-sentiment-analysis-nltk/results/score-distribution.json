@@ -1,0 +1,70 @@
+{
+  "experiment": "compound score distribution, twitter_samples raw text",
+  "date": "2026-12-08",
+  "environment": {
+    "python": "3.12.10",
+    "nltk": "3.10.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "cpu_count": 32
+  },
+  "n": 10000,
+  "bin_width": 0.05,
+  "bin_edges_start": -1.0,
+  "histogram": [
+    6,
+    42,
+    81,
+    141,
+    197,
+    251,
+    188,
+    239,
+    195,
+    212,
+    207,
+    1026,
+    212,
+    78,
+    101,
+    137,
+    133,
+    93,
+    134,
+    66,
+    725,
+    102,
+    72,
+    78,
+    85,
+    122,
+    382,
+    111,
+    156,
+    832,
+    219,
+    261,
+    370,
+    365,
+    532,
+    472,
+    496,
+    460,
+    353,
+    68
+  ],
+  "share_exactly_zero": 0.0605,
+  "share_inside_default_band_0.05": 0.0791,
+  "share_inside_chosen_band_0.01": 0.0616,
+  "share_extreme_abs_gte_0.5": 0.5148,
+  "by_class": {
+    "positive": {
+      "mean_compound": 0.5798,
+      "share_opposite_sign": 0.0368
+    },
+    "negative": {
+      "mean_compound": -0.2659,
+      "share_opposite_sign": 0.1992
+    }
+  }
+}

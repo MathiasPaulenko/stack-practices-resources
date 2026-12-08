@@ -33,6 +33,7 @@ python threshold_sweep.py       # selección del cutoff en validación, evaluado
 python lexicon_coverage.py      # qué cubre el léxico, términos de dominio antes/después
 python csv_batch.py             # pipeline en lote sobre el fixture reviews.csv incluido
 python throughput_benchmark.py  # textos/seg en tu máquina, no en la nuestra
+python score_distribution.py    # dónde caen realmente los 10.000 compounds
 python build_charts.py          # regenera los SVG de evidencia
 ```
 
@@ -46,6 +47,7 @@ Los transcripts de este repo son los que cita la página.
 | `run_benchmark.py` | ¿El preprocessing típico de tutoriales (minúsculas, stopwords, puntuación, lematización) ayuda o daña a un modelo de léxico? ¿Puntuar documentos largos enteros supera a promediar frases? |
 | `failure_atlas.py` | Qué comportamientos funcionan exactamente —negación, intensificadores, mayúsculas, emoticonos— y cuáles fallan: sarcasmo, jerga de dominio, hashtags, emoji Unicode, huecos de morfología. |
 | `threshold_sweep.py` | ¿Es ±0,05 el cutoff correcto para tus datos y qué cuesta moverlo en cobertura? |
+| `score_distribution.py` | ¿Por qué la curva de validación es plana — dónde caen los compounds, a cuánto tráfico afecta el cutoff y son los errores simétricos? |
 | `lexicon_coverage.py` | Cuánto de tu corpus es invisible para el léxico y qué cambia de verdad una actualización de dominio. |
 | `throughput_benchmark.py` | ¿Puede VADER seguir tu volumen como baseline ligera de streaming? |
 

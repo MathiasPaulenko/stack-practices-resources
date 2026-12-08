@@ -36,6 +36,30 @@ LABELS = {
         "default": "default ±0.05",
         "chosen": "chosen {t}",
         "threshold": "symmetric threshold",
+        "spec_title": "26 hand-labeled probes on the compound scale",
+        "spec_sub": "one behavior per probe, threshold ±0.05 · measured {date}",
+        "spec_sub_mobile": "Threshold ±0.05 · measured {date}",
+        "spec_correct": "correct",
+        "spec_miss": "miss",
+        "spec_zero": "exactly 0.0000 — coverage failures (#BAD, unicode emoji, crashing, does not last)",
+        "spec_zero_mobile": "exactly 0.0000 — coverage failures",
+        "spec_sarcasm": "sarcasm +0.62",
+        "spec_sick": "“sick” -0.51",
+        "spec_counts": "{correct} correct · {miss} misses",
+        "len_title": "Length changes the problem, not the model",
+        "len_sub": "accuracy bars, coverage dots, threshold ±0.05 · measured {date}",
+        "len_sub_mobile": "Threshold ±0.05 · measured {date}",
+        "len_tweets": "tweets by length — stable",
+        "len_movies": "movie_reviews by scoring unit — sentence-averaging hurts",
+        "len_doc": "whole document",
+        "len_sent": "sentence average",
+        "dist_title": "Where tweet compounds actually land",
+        "dist_sub": "histogram of 10,000 twitter_samples compounds, bin width 0.05 · measured {date}",
+        "dist_sub_mobile": "10,000 tweets, bin width 0.05 · {date}",
+        "dist_band": "default neutral band ±0.05 — only {share} of tweets",
+        "dist_zero": "{share} exactly 0.0000 (no lexicon hit)",
+        "dist_extreme": "{share} at |compound| ≥ 0.5",
+        "dist_count": "tweets",
     },
     "es": {
         "bench_title": "El preprocessing de bag-of-words destruye la señal de VADER",
@@ -55,6 +79,30 @@ LABELS = {
         "default": "default ±0,05",
         "chosen": "elegido {t}",
         "threshold": "umbral simétrico",
+        "spec_title": "26 probes etiquetados a mano en la escala de compound",
+        "spec_sub": "un comportamiento por probe, umbral ±0,05 · medido el {date}",
+        "spec_sub_mobile": "Umbral ±0,05 · medido el {date}",
+        "spec_correct": "correcto",
+        "spec_miss": "fallo",
+        "spec_zero": "exactamente 0,0000 — fallos de cobertura (#BAD, emoji unicode, crashing, does not last)",
+        "spec_zero_mobile": "exactamente 0,0000 — fallos de cobertura",
+        "spec_sarcasm": "sarcasmo +0,62",
+        "spec_sick": "“sick” -0,51",
+        "spec_counts": "{correct} correctos · {miss} fallos",
+        "len_title": "La longitud cambia el problema, no el modelo",
+        "len_sub": "barras de accuracy, puntos de cobertura, umbral ±0,05 · medido el {date}",
+        "len_sub_mobile": "Umbral ±0,05 · medido el {date}",
+        "len_tweets": "tweets por longitud — estable",
+        "len_movies": "movie_reviews por unidad de scoring — promediar frases perjudica",
+        "len_doc": "documento entero",
+        "len_sent": "promedio de frases",
+        "dist_title": "Dónde caen realmente los compounds de los tweets",
+        "dist_sub": "histograma de 10.000 compounds de twitter_samples, bin de 0,05 · medido el {date}",
+        "dist_sub_mobile": "10.000 tweets, bin de 0,05 · {date}",
+        "dist_band": "banda neutral default ±0,05 — solo el {share} de los tweets",
+        "dist_zero": "{share} exactamente 0,0000 (sin acierto de léxico)",
+        "dist_extreme": "{share} en |compound| ≥ 0,5",
+        "dist_count": "tweets",
     },
 }
 
@@ -226,6 +274,14 @@ def main():
             name = f"vader-threshold-sweep{mob}{suffix}.svg"
             (RESULTS / name).write_text(svg, encoding="utf-8")
             outputs[name] = (w, h)
+            from charts_extra import distribution_chart, length_chart, spectrum_chart
+
+            date = json.loads((RESULTS / "benchmark.json").read_text(encoding="utf-8"))["date"]
+            for func, base in ((spectrum_chart, "vader-probe-spectrum"), (length_chart, "vader-length-experiment"), (distribution_chart, "vader-compound-distribution")):
+                svg, w, h = func(lang, mobile, date)
+                name = f"{base}{mob}{suffix}.svg"
+                (RESULTS / name).write_text(svg, encoding="utf-8")
+                outputs[name] = (w, h)
     for name, size in sorted(outputs.items()):
         print(name, size)
 
