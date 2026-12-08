@@ -1,0 +1,13 @@
+emitted JS: 22712 -> 25615 bytes (+2903)
+
+top module deltas (webpack stats source bytes):
++8218	node_modules/date-fns/formatDistance.mjs
++2313	node_modules/date-fns/differenceInMonths.mjs
++1501	node_modules/date-fns/compareAsc.mjs
++1270	node_modules/date-fns/differenceInSeconds.mjs
++1183	node_modules/date-fns/differenceInCalendarMonths.mjs
++1024	node_modules/date-fns/differenceInMilliseconds.mjs
++965	node_modules/date-fns/endOfMonth.mjs
++913	node_modules/date-fns/isLastDayOfMonth.mjs
++857	node_modules/date-fns/endOfDay.mjs
++330	src/entries/regression-after.js

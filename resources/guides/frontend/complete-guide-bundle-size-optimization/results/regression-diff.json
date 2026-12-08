@@ -1,0 +1,86 @@
+{
+  "methodology": {
+    "generatedAt": "2026-12-08T09:55:36.584Z",
+    "node": "v26.13.1",
+    "caveat": "webpack stats module sizes are source sizes before final minification; use them to find the offender, then verify the transferred delta on emitted files"
+  },
+  "emittedBytes": {
+    "before": 22712,
+    "after": 25615,
+    "delta": 2903
+  },
+  "topDeltas": [
+    {
+      "module": "node_modules/date-fns/formatDistance.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 8218,
+      "deltaBytes": 8218
+    },
+    {
+      "module": "node_modules/date-fns/differenceInMonths.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 2313,
+      "deltaBytes": 2313
+    },
+    {
+      "module": "node_modules/date-fns/compareAsc.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 1501,
+      "deltaBytes": 1501
+    },
+    {
+      "module": "node_modules/date-fns/differenceInSeconds.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 1270,
+      "deltaBytes": 1270
+    },
+    {
+      "module": "node_modules/date-fns/differenceInCalendarMonths.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 1183,
+      "deltaBytes": 1183
+    },
+    {
+      "module": "node_modules/date-fns/differenceInMilliseconds.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 1024,
+      "deltaBytes": 1024
+    },
+    {
+      "module": "node_modules/date-fns/endOfMonth.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 965,
+      "deltaBytes": 965
+    },
+    {
+      "module": "node_modules/date-fns/isLastDayOfMonth.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 913,
+      "deltaBytes": 913
+    },
+    {
+      "module": "node_modules/date-fns/endOfDay.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 857,
+      "deltaBytes": 857
+    },
+    {
+      "module": "src/entries/regression-after.js",
+      "beforeBytes": 0,
+      "afterBytes": 330,
+      "deltaBytes": 330
+    },
+    {
+      "module": "node_modules/date-fns/_lib/getRoundingMethod.mjs",
+      "beforeBytes": 0,
+      "afterBytes": 229,
+      "deltaBytes": 229
+    },
+    {
+      "module": "src/entries/regression-before.js",
+      "beforeBytes": 190,
+      "afterBytes": 0,
+      "deltaBytes": -190
+    }
+  ]
+}

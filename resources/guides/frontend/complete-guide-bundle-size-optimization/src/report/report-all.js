@@ -1,0 +1,44 @@
+import { renderSlice01 } from './slice-01.js';
+import { renderSlice02 } from './slice-02.js';
+import { renderSlice03 } from './slice-03.js';
+import { renderSlice04 } from './slice-04.js';
+import { renderSlice05 } from './slice-05.js';
+import { renderSlice06 } from './slice-06.js';
+import { renderSlice07 } from './slice-07.js';
+import { renderSlice08 } from './slice-08.js';
+import { renderSlice09 } from './slice-09.js';
+import { renderSlice10 } from './slice-10.js';
+import { renderSlice11 } from './slice-11.js';
+import { renderSlice12 } from './slice-12.js';
+import { renderSlice13 } from './slice-13.js';
+import { renderSlice14 } from './slice-14.js';
+import { renderSlice15 } from './slice-15.js';
+import { renderSlice16 } from './slice-16.js';
+import { renderSlice17 } from './slice-17.js';
+import { renderSlice18 } from './slice-18.js';
+import { renderSlice19 } from './slice-19.js';
+import { renderSlice20 } from './slice-20.js';
+import { renderSlice21 } from './slice-21.js';
+import { renderSlice22 } from './slice-22.js';
+import { renderSlice23 } from './slice-23.js';
+import { renderSlice24 } from './slice-24.js';
+import { renderSlice25 } from './slice-25.js';
+import { renderSlice26 } from './slice-26.js';
+import { renderSlice27 } from './slice-27.js';
+import { renderSlice28 } from './slice-28.js';
+import { renderSlice29 } from './slice-29.js';
+import { renderSlice30 } from './slice-30.js';
+import { renderSlice31 } from './slice-31.js';
+import { renderSlice32 } from './slice-32.js';
+import { renderSlice33 } from './slice-33.js';
+import { renderSlice34 } from './slice-34.js';
+import { renderSlice35 } from './slice-35.js';
+import { renderSlice36 } from './slice-36.js';
+import { renderSlice37 } from './slice-37.js';
+import { renderSlice38 } from './slice-38.js';
+import { renderSlice39 } from './slice-39.js';
+import { renderSlice40 } from './slice-40.js';
+
+export function renderReport() {
+  return `<ul>${renderSlice01() + renderSlice02() + renderSlice03() + renderSlice04() + renderSlice05() + renderSlice06() + renderSlice07() + renderSlice08() + renderSlice09() + renderSlice10() + renderSlice11() + renderSlice12() + renderSlice13() + renderSlice14() + renderSlice15() + renderSlice16() + renderSlice17() + renderSlice18() + renderSlice19() + renderSlice20() + renderSlice21() + renderSlice22() + renderSlice23() + renderSlice24() + renderSlice25() + renderSlice26() + renderSlice27() + renderSlice28() + renderSlice29() + renderSlice30() + renderSlice31() + renderSlice32() + renderSlice33() + renderSlice34() + renderSlice35() + renderSlice36() + renderSlice37() + renderSlice38() + renderSlice39() + renderSlice40()}</ul>`;
+}

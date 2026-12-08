@@ -1,0 +1,219 @@
+{
+  "methodology": {
+    "generatedAt": "2026-12-08T09:55:35.493Z",
+    "node": "v26.13.1",
+    "cacheRule": "a file counts as reusable only when its content-hash filename is identical across both builds; changed filenames count as bytes a returning browser must download again"
+  },
+  "comparisons": [
+    {
+      "bundler": "webpack",
+      "strategy": "single-bundle",
+      "change": "single user-visible version string changed from 1.0.0 to 1.0.1",
+      "v1Files": [
+        {
+          "file": "assets/main.68feb5e59f1f8c4c6ffe.js",
+          "bytes": 15401,
+          "gzipBytes": 5558,
+          "brotliBytes": 5135
+        }
+      ],
+      "v2Files": [
+        {
+          "file": "assets/main.f31d06e3b346776ae3c2.js",
+          "bytes": 15401,
+          "gzipBytes": 5558,
+          "brotliBytes": 5135
+        }
+      ],
+      "totalBytesV2": 15401,
+      "unchangedBytes": 0,
+      "invalidatedBytes": 15401,
+      "invalidatedGzipBytes": 5558,
+      "invalidatedBrotliBytes": 5135,
+      "invalidatedFileCount": 1
+    },
+    {
+      "bundler": "webpack",
+      "strategy": "vendor-chunk",
+      "change": "single user-visible version string changed from 1.0.0 to 1.0.1",
+      "v1Files": [
+        {
+          "file": "assets/main.be05b0c8287f287b8c01.js",
+          "bytes": 876,
+          "gzipBytes": 569,
+          "brotliBytes": 470
+        },
+        {
+          "file": "assets/runtime.91cd7130b9f9d582479e.js",
+          "bytes": 1176,
+          "gzipBytes": 636,
+          "brotliBytes": 566
+        },
+        {
+          "file": "assets/vendor.e2a19b0bc09441b06248.js",
+          "bytes": 14808,
+          "gzipBytes": 5199,
+          "brotliBytes": 4841
+        }
+      ],
+      "v2Files": [
+        {
+          "file": "assets/main.f216162f4e59cbb07fa1.js",
+          "bytes": 876,
+          "gzipBytes": 569,
+          "brotliBytes": 470
+        },
+        {
+          "file": "assets/runtime.91cd7130b9f9d582479e.js",
+          "bytes": 1176,
+          "gzipBytes": 636,
+          "brotliBytes": 566
+        },
+        {
+          "file": "assets/vendor.e2a19b0bc09441b06248.js",
+          "bytes": 14808,
+          "gzipBytes": 5199,
+          "brotliBytes": 4841
+        }
+      ],
+      "totalBytesV2": 16860,
+      "unchangedBytes": 15984,
+      "invalidatedBytes": 876,
+      "invalidatedGzipBytes": 569,
+      "invalidatedBrotliBytes": 470,
+      "invalidatedFileCount": 1
+    },
+    {
+      "bundler": "vite",
+      "strategy": "single-bundle",
+      "change": "single user-visible version string changed from 1.0.0 to 1.0.1",
+      "v1Files": [
+        {
+          "file": "assets/main-AQwgg5R3.js",
+          "bytes": 16003,
+          "gzipBytes": 6061,
+          "brotliBytes": 5532
+        }
+      ],
+      "v2Files": [
+        {
+          "file": "assets/main-DDefE-yt.js",
+          "bytes": 16003,
+          "gzipBytes": 6061,
+          "brotliBytes": 5533
+        }
+      ],
+      "totalBytesV2": 16003,
+      "unchangedBytes": 0,
+      "invalidatedBytes": 16003,
+      "invalidatedGzipBytes": 6061,
+      "invalidatedBrotliBytes": 5533,
+      "invalidatedFileCount": 1
+    },
+    {
+      "bundler": "vite",
+      "strategy": "vendor-chunk",
+      "change": "single user-visible version string changed from 1.0.0 to 1.0.1",
+      "v1Files": [
+        {
+          "file": "assets/main-C1e4syKQ.js",
+          "bytes": 683,
+          "gzipBytes": 495,
+          "brotliBytes": 399
+        },
+        {
+          "file": "assets/vendor-CIEVS7Gq.js",
+          "bytes": 15316,
+          "gzipBytes": 5603,
+          "brotliBytes": 5174
+        }
+      ],
+      "v2Files": [
+        {
+          "file": "assets/main-Cmgo07xu.js",
+          "bytes": 683,
+          "gzipBytes": 495,
+          "brotliBytes": 399
+        },
+        {
+          "file": "assets/vendor-CIEVS7Gq.js",
+          "bytes": 15316,
+          "gzipBytes": 5603,
+          "brotliBytes": 5174
+        }
+      ],
+      "totalBytesV2": 15999,
+      "unchangedBytes": 15316,
+      "invalidatedBytes": 683,
+      "invalidatedGzipBytes": 495,
+      "invalidatedBrotliBytes": 399,
+      "invalidatedFileCount": 1
+    },
+    {
+      "bundler": "rollup",
+      "strategy": "single-bundle",
+      "change": "single user-visible version string changed from 1.0.0 to 1.0.1",
+      "v1Files": [
+        {
+          "file": "assets/main-CyVl14SM.js",
+          "bytes": 14966,
+          "gzipBytes": 5412,
+          "brotliBytes": 5030
+        }
+      ],
+      "v2Files": [
+        {
+          "file": "assets/main-Cc1eUjoL.js",
+          "bytes": 14966,
+          "gzipBytes": 5412,
+          "brotliBytes": 5030
+        }
+      ],
+      "totalBytesV2": 14966,
+      "unchangedBytes": 0,
+      "invalidatedBytes": 14966,
+      "invalidatedGzipBytes": 5412,
+      "invalidatedBrotliBytes": 5030,
+      "invalidatedFileCount": 1
+    },
+    {
+      "bundler": "rollup",
+      "strategy": "vendor-chunk",
+      "change": "single user-visible version string changed from 1.0.0 to 1.0.1",
+      "v1Files": [
+        {
+          "file": "assets/main-C7KTpAkx.js",
+          "bytes": 665,
+          "gzipBytes": 480,
+          "brotliBytes": 383
+        },
+        {
+          "file": "assets/vendor-C4XPdsj5.js",
+          "bytes": 14354,
+          "gzipBytes": 5029,
+          "brotliBytes": 4676
+        }
+      ],
+      "v2Files": [
+        {
+          "file": "assets/main-xNPeVhfL.js",
+          "bytes": 665,
+          "gzipBytes": 481,
+          "brotliBytes": 383
+        },
+        {
+          "file": "assets/vendor-C4XPdsj5.js",
+          "bytes": 14354,
+          "gzipBytes": 5029,
+          "brotliBytes": 4676
+        }
+      ],
+      "totalBytesV2": 15019,
+      "unchangedBytes": 14354,
+      "invalidatedBytes": 665,
+      "invalidatedGzipBytes": 481,
+      "invalidatedBrotliBytes": 383,
+      "invalidatedFileCount": 1
+    }
+  ]
+}
