@@ -21,6 +21,7 @@ LABELS = {
     "en": {
         "bench_title": "Preprocessing for bag-of-words destroys VADER's signal",
         "bench_sub": "Accuracy (bar) and coverage (dot) · binary gold labels, threshold ±0.05 · measured {date}",
+        "bench_sub_mobile": "Binary gold, threshold ±0.05 · measured {date}",
         "twitter": "twitter_samples (10,000 short social posts)",
         "movies": "movie_reviews (2,000 long documents)",
         "product": "product reviews (1,699 weakly labeled sentences)",
@@ -30,6 +31,7 @@ LABELS = {
         "cov": "coverage",
         "sweep_title": "Picking the compound cutoff on validation data",
         "sweep_sub": "twitter_samples validation split (2,500 rows), seed 42 · measured {date}",
+        "sweep_sub_mobile": "Validation split (2,500 rows), seed 42 · {date}",
         "macro": "macro-F1",
         "default": "default ±0.05",
         "chosen": "chosen {t}",
@@ -38,6 +40,7 @@ LABELS = {
     "es": {
         "bench_title": "El preprocessing de bag-of-words destruye la señal de VADER",
         "bench_sub": "Accuracy (barra) y cobertura (punto) · etiquetas binarias, umbral ±0,05 · medido el {date}",
+        "bench_sub_mobile": "Etiquetas binarias, umbral ±0,05 · medido el {date}",
         "twitter": "twitter_samples (10.000 posts sociales cortos)",
         "movies": "movie_reviews (2.000 documentos largos)",
         "product": "reviews de producto (1.699 frases con etiqueta débil)",
@@ -47,12 +50,18 @@ LABELS = {
         "cov": "cobertura",
         "sweep_title": "Elección del cutoff de compound con datos de validación",
         "sweep_sub": "split de validación de twitter_samples (2.500 filas), seed 42 · medido el {date}",
+        "sweep_sub_mobile": "Split de validación (2.500 filas), seed 42 · {date}",
         "macro": "macro-F1",
         "default": "default ±0,05",
         "chosen": "elegido {t}",
         "threshold": "umbral simétrico",
     },
 }
+
+
+def fmtnum(value, lang, digits=2):
+    s = f"{value:.{digits}f}"
+    return s.replace(".", ",") if lang == "es" else s
 
 
 def esc(text):
@@ -102,7 +111,7 @@ def benchmark_chart(lang, mobile):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(labels["bench_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         text(20, 30, labels["bench_title"], 17 if mobile else 19, weight=700),
-        text(20, 52, labels["bench_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
+        text(20, 52, labels["bench_sub_mobile" if mobile else "bench_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
     ]
     legend_y = 74
     parts.append(f'<rect x="20" y="{legend_y - 9}" width="22" height="10" rx="2" fill="{BLUE}"/>')
@@ -133,7 +142,7 @@ def benchmark_chart(lang, mobile):
         else:
             parts.append(text(bar_x - 10, cy + 9, row["config"], 11, fill=MUTED, anchor="end"))
         parts.append(f'<rect x="{bar_x}" y="{cy}" width="{acc_w}" height="18" rx="3" fill="{row["color"]}" opacity="0.92"/>')
-        value = f"{row['accuracy']:.2f}"
+        value = fmtnum(row["accuracy"], lang)
         parts.append(text(bar_x + acc_w + 8, cy + 13, value, 11, weight=700, fill=row["color"]))
         parts.append(f'<circle cx="{cov_x}" cy="{cy + 9}" r="4.5" fill="{INK}"/>')
         if mobile:
@@ -168,7 +177,7 @@ def sweep_chart(lang, mobile):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(labels["sweep_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         text(20, 30, labels["sweep_title"], 16 if mobile else 19, weight=700),
-        text(20, 52, labels["sweep_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
+        text(20, 52, labels["sweep_sub_mobile" if mobile else "sweep_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
     ]
     legend_y = 76
     parts.append(f'<line x1="20" y1="{legend_y - 4}" x2="44" y2="{legend_y - 4}" stroke="{BLUE}" stroke-width="2.5"/>')
@@ -180,11 +189,11 @@ def sweep_chart(lang, mobile):
     for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
         x, _ = xy(frac * 0.5, 0)
         parts.append(f'<line x1="{x}" y1="{top_c}" x2="{x}" y2="{top_c + plot_h}" stroke="#e4e9f0"/>')
-        parts.append(text(x, top_c + plot_h + 18, f"{frac * 0.5:.2f}", 10, fill=MUTED, anchor="middle"))
+        parts.append(text(x, top_c + plot_h + 18, fmtnum(frac * 0.5, lang), 10, fill=MUTED, anchor="middle"))
     for val in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
         _, y = xy(0, val)
         parts.append(f'<line x1="{left}" y1="{y}" x2="{left + plot_w}" y2="{y}" stroke="#eef1f6"/>')
-        parts.append(text(left - 8, y + 4, f"{val:.1f}", 10, fill=MUTED, anchor="end"))
+        parts.append(text(left - 8, y + 4, fmtnum(val, lang, 1), 10, fill=MUTED, anchor="end"))
     parts.append(text(left + plot_w / 2, top_c + plot_h + 40, labels["threshold"], 10, fill=MUTED, anchor="middle"))
 
     def polyline(key, color):
@@ -194,7 +203,7 @@ def sweep_chart(lang, mobile):
     parts.append(polyline("coverage", GREEN))
     parts.append(polyline("macro_f1", BLUE))
 
-    for marker, color, label in ((0.05, GRAY, labels["default"]), (chosen, RED, labels["chosen"].format(t=f"{chosen:.2f}"))):
+    for marker, color, label in ((0.05, GRAY, labels["default"]), (chosen, RED, labels["chosen"].format(t=fmtnum(chosen, lang)))):
         x, _ = xy(marker, 0)
         parts.append(f'<line x1="{x}" y1="{top_c}" x2="{x}" y2="{top_c + plot_h}" stroke="{color}" stroke-width="1.6" stroke-dasharray="5,4"/>')
         parts.append(text(x, top_c - 8, label, 10, fill=color, anchor="middle"))
