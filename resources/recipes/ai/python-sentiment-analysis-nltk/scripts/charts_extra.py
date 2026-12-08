@@ -61,7 +61,7 @@ def spectrum_chart(lang, mobile, date):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{total_h}" viewBox="0 0 {width} {total_h}" role="img" aria-label="{esc(labels["spec_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        text(20, 30, labels["spec_title"], 16 if mobile else 19, weight=700),
+        text(20, 30, labels["spec_title_mobile" if mobile else "spec_title"], 15 if mobile else 19, weight=700),
         text(20, 52, labels["spec_sub_mobile" if mobile else "spec_sub"].format(date=date), 10 if mobile else 11, fill=MUTED),
     ]
     legend_y = 76
@@ -89,8 +89,7 @@ def spectrum_chart(lang, mobile, date):
     sar_x = x_of(0.6249)
     sick_x = x_of(-0.5106)
     parts.append(text(round(sar_x, 1), lane_top - 12, labels["spec_sarcasm"], 10 if mobile else 11, fill=RED, anchor="middle"))
-    parts.append(text(round(sick_x, 1), ann_y + 20, labels["spec_sick"], 10 if mobile else 11, fill=RED, anchor="middle"))
-    parts.append(f'<line x1="{round(sick_x, 1)}" y1="{ann_y + 6}" x2="{round(sick_x, 1)}" y2="{ann_y + 14}" stroke="{RED}" stroke-width="1"/>')
+    parts.append(text(round(sick_x, 1), lane_top - 12, labels["spec_sick"], 10 if mobile else 11, fill=RED, anchor="middle"))
     parts.append("</svg>")
     return "".join(parts), width, total_h
 
@@ -105,12 +104,12 @@ def length_chart(lang, mobile, date):
     width = 430 if mobile else 820
     panel_gap = 40
     if mobile:
-        height = 620
+        height = 470
         pw = width - 60
         panel_x = [30, 30]
-        panel_y = [100, 360]
+        panel_y = [100, 336]
     else:
-        height = 340
+        height = 268
         pw = (width - 60 - panel_gap) / 2
         panel_x = [30, 30 + pw + panel_gap]
         panel_y = [100, 100]
@@ -118,7 +117,7 @@ def length_chart(lang, mobile, date):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(labels["len_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        text(20, 30, labels["len_title"], 16 if mobile else 19, weight=700),
+        text(20, 30, labels["len_title_mobile" if mobile else "len_title"], 15 if mobile else 19, weight=700),
         text(20, 52, labels["len_sub_mobile" if mobile else "len_sub"].format(date=date), 10 if mobile else 11, fill=MUTED),
     ]
     legend_y = 76
@@ -127,31 +126,31 @@ def length_chart(lang, mobile, date):
     parts.append(f'<circle cx="110" cy="{legend_y - 4}" r="4.5" fill="{INK}"/>')
     parts.append(text(120, legend_y, labels["cov"], 10, fill=MUTED))
 
-    bar_max = pw - 110
-    row_h = 44 if mobile else 40
+    bar_max = pw
+    row_h = 42 if mobile else 40
+
+    def bar_row(px, y, label, res, color):
+        acc_w = max(2, round(res["accuracy"] * bar_max))
+        row = [text(px, y + 10, label, 10 if mobile else 11, fill=MUTED)]
+        by = y + 14
+        row.append(f'<rect x="{px}" y="{by}" width="{acc_w}" height="18" rx="3" fill="{color}" opacity="0.92"/>')
+        row.append(text(px + acc_w - 8, by + 13, fmtnum(res["accuracy"], lang), 11, weight=700, fill="#ffffff", anchor="end"))
+        cov_x = px + round(res["coverage"] * bar_max)
+        row.append(f'<circle cx="{cov_x}" cy="{by + 9}" r="4.5" fill="{INK}" stroke="#ffffff" stroke-width="1.5"/>')
+        return "".join(row)
+
     px, py = panel_x[0], panel_y[0]
     parts.append(text(px, py - 8, labels["len_tweets"], 12 if mobile else 13, weight=600, fill="#24314a"))
-    y = py + 14
+    y = py + 10
     for bucket, res in buckets.items():
-        acc_w = max(2, round(res["accuracy"] * bar_max))
-        parts.append(text(px, y + 13, bucket, 10 if mobile else 11, fill=MUTED))
-        parts.append(f'<rect x="{px + 80}" y="{y}" width="{acc_w}" height="18" rx="3" fill="{BLUE}" opacity="0.92"/>')
-        parts.append(text(px + 80 + acc_w + 8, y + 13, fmtnum(res["accuracy"], lang), 11, weight=700, fill=BLUE))
-        cov_x = px + 80 + round(res["coverage"] * bar_max)
-        parts.append(f'<circle cx="{cov_x}" cy="{y + 9}" r="4.5" fill="{INK}"/>')
+        parts.append(bar_row(px, y, bucket, res, BLUE))
         y += row_h
 
     px, py = panel_x[1], panel_y[1]
     parts.append(text(px, py - 8, labels["len_movies"], 12 if mobile else 13, weight=600, fill="#24314a"))
-    y = py + 14
+    y = py + 10
     for key, label_key, color in (("document", "len_doc", BLUE), ("sentence-mean", "len_sent", RED)):
-        res = longdoc[key]
-        acc_w = max(2, round(res["accuracy"] * bar_max))
-        parts.append(text(px, y + 13, labels[label_key], 10 if mobile else 11, fill=MUTED))
-        parts.append(f'<rect x="{px + 80}" y="{y}" width="{acc_w}" height="18" rx="3" fill="{color}" opacity="0.92"/>')
-        parts.append(text(px + 80 + acc_w + 8, y + 13, fmtnum(res["accuracy"], lang), 11, weight=700, fill=color))
-        cov_x = px + 80 + round(res["coverage"] * bar_max)
-        parts.append(f'<circle cx="{cov_x}" cy="{y + 9}" r="4.5" fill="{INK}"/>')
+        parts.append(bar_row(px, y, labels[label_key], longdoc[key], color))
         y += row_h
     parts.append("</svg>")
     return "".join(parts), width, height
@@ -176,7 +175,7 @@ def distribution_chart(lang, mobile, date):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(labels["dist_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        text(20, 30, labels["dist_title"], 16 if mobile else 19, weight=700),
+        text(20, 30, labels["dist_title_mobile" if mobile else "dist_title"], 15 if mobile else 19, weight=700),
         text(20, 52, labels["dist_sub_mobile" if mobile else "dist_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
     ]
     band_l, band_r = x_of(-0.05), x_of(0.05)

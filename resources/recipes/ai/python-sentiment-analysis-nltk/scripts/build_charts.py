@@ -20,6 +20,7 @@ GRAY = "#98a2b3"
 LABELS = {
     "en": {
         "bench_title": "Preprocessing for bag-of-words destroys VADER's signal",
+        "bench_title_mobile": "Bag-of-words cleaning destroys the signal",
         "bench_sub": "Accuracy (bar) and coverage (dot) · binary gold labels, threshold ±0.05 · measured {date}",
         "bench_sub_mobile": "Binary gold, threshold ±0.05 · measured {date}",
         "twitter": "twitter_samples (10,000 short social posts)",
@@ -30,6 +31,7 @@ LABELS = {
         "acc": "accuracy",
         "cov": "coverage",
         "sweep_title": "Picking the compound cutoff on validation data",
+        "sweep_title_mobile": "Picking the compound cutoff on validation data",
         "sweep_sub": "twitter_samples validation split (2,500 rows), seed 42 · measured {date}",
         "sweep_sub_mobile": "Validation split (2,500 rows), seed 42 · {date}",
         "macro": "macro-F1",
@@ -37,6 +39,7 @@ LABELS = {
         "chosen": "chosen {t}",
         "threshold": "symmetric threshold",
         "spec_title": "26 hand-labeled probes on the compound scale",
+        "spec_title_mobile": "26 hand-labeled probes on the compound scale",
         "spec_sub": "one behavior per probe, threshold ±0.05 · measured {date}",
         "spec_sub_mobile": "Threshold ±0.05 · measured {date}",
         "spec_correct": "correct",
@@ -47,6 +50,7 @@ LABELS = {
         "spec_sick": "“sick” -0.51",
         "spec_counts": "{correct} correct · {miss} misses",
         "len_title": "Length changes the problem, not the model",
+        "len_title_mobile": "Length changes the problem, not the model",
         "len_sub": "accuracy bars, coverage dots, threshold ±0.05 · measured {date}",
         "len_sub_mobile": "Threshold ±0.05 · measured {date}",
         "len_tweets": "tweets by length — stable",
@@ -54,6 +58,7 @@ LABELS = {
         "len_doc": "whole document",
         "len_sent": "sentence average",
         "dist_title": "Where tweet compounds actually land",
+        "dist_title_mobile": "Where tweet compounds actually land",
         "dist_sub": "histogram of 10,000 twitter_samples compounds, bin width 0.05 · measured {date}",
         "dist_sub_mobile": "10,000 tweets, bin width 0.05 · {date}",
         "dist_band": "default neutral band ±0.05 — only {share} of tweets",
@@ -63,6 +68,7 @@ LABELS = {
     },
     "es": {
         "bench_title": "El preprocessing de bag-of-words destruye la señal de VADER",
+        "bench_title_mobile": "El preprocessing destruye la señal de VADER",
         "bench_sub": "Accuracy (barra) y cobertura (punto) · etiquetas binarias, umbral ±0,05 · medido el {date}",
         "bench_sub_mobile": "Etiquetas binarias, umbral ±0,05 · medido el {date}",
         "twitter": "twitter_samples (10.000 posts sociales cortos)",
@@ -73,6 +79,7 @@ LABELS = {
         "acc": "accuracy",
         "cov": "cobertura",
         "sweep_title": "Elección del cutoff de compound con datos de validación",
+        "sweep_title_mobile": "Elección del cutoff en validación",
         "sweep_sub": "split de validación de twitter_samples (2.500 filas), seed 42 · medido el {date}",
         "sweep_sub_mobile": "Split de validación (2.500 filas), seed 42 · {date}",
         "macro": "macro-F1",
@@ -80,6 +87,7 @@ LABELS = {
         "chosen": "elegido {t}",
         "threshold": "umbral simétrico",
         "spec_title": "26 probes etiquetados a mano en la escala de compound",
+        "spec_title_mobile": "26 probes etiquetados en la escala de compound",
         "spec_sub": "un comportamiento por probe, umbral ±0,05 · medido el {date}",
         "spec_sub_mobile": "Umbral ±0,05 · medido el {date}",
         "spec_correct": "correcto",
@@ -90,13 +98,15 @@ LABELS = {
         "spec_sick": "“sick” -0,51",
         "spec_counts": "{correct} correctos · {miss} fallos",
         "len_title": "La longitud cambia el problema, no el modelo",
+        "len_title_mobile": "La longitud cambia el problema, no el modelo",
         "len_sub": "barras de accuracy, puntos de cobertura, umbral ±0,05 · medido el {date}",
         "len_sub_mobile": "Umbral ±0,05 · medido el {date}",
         "len_tweets": "tweets por longitud — estable",
-        "len_movies": "movie_reviews por unidad de scoring — promediar frases perjudica",
+        "len_movies": "movie_reviews: promediar frases perjudica",
         "len_doc": "documento entero",
         "len_sent": "promedio de frases",
         "dist_title": "Dónde caen realmente los compounds de los tweets",
+        "dist_title_mobile": "Dónde caen los compounds de los tweets",
         "dist_sub": "histograma de 10.000 compounds de twitter_samples, bin de 0,05 · medido el {date}",
         "dist_sub_mobile": "10.000 tweets, bin de 0,05 · {date}",
         "dist_band": "banda neutral default ±0,05 — solo el {share} de los tweets",
@@ -158,7 +168,7 @@ def benchmark_chart(lang, mobile):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(labels["bench_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        text(20, 30, labels["bench_title"], 17 if mobile else 19, weight=700),
+        text(20, 30, labels["bench_title_mobile" if mobile else "bench_title"], 15 if mobile else 19, weight=700),
         text(20, 52, labels["bench_sub_mobile" if mobile else "bench_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
     ]
     legend_y = 74
@@ -224,7 +234,7 @@ def sweep_chart(lang, mobile):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(labels["sweep_title"])}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        text(20, 30, labels["sweep_title"], 16 if mobile else 19, weight=700),
+        text(20, 30, labels["sweep_title_mobile" if mobile else "sweep_title"], 15 if mobile else 19, weight=700),
         text(20, 52, labels["sweep_sub_mobile" if mobile else "sweep_sub"].format(date=data["date"]), 10 if mobile else 11, fill=MUTED),
     ]
     legend_y = 76
