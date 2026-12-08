@@ -14,6 +14,9 @@ const copy = {
     caveat: 'Treemap areas are source bytes before final minification; use them to find the offender, then verify emitted bytes',
     caveatMobile: 'Source-byte areas; verify the final delta in emitted bytes.',
     other: 'smaller helpers',
+    helpersLabel: 'date-fns helpers',
+    modules: 'modules',
+    emittedWord: 'emitted',
   },
   es: {
     title: 'Un import arrastra un subárbol de dependencias',
@@ -23,6 +26,9 @@ const copy = {
     caveat: 'Las áreas son bytes fuente antes de minificar; sirven para encontrar al responsable y luego verificar bytes emitidos',
     caveatMobile: 'Áreas en bytes fuente; verifica el delta final emitido.',
     other: 'helpers menores',
+    helpersLabel: 'helpers de date-fns',
+    modules: 'módulos',
+    emittedWord: 'emitidos',
   },
 };
 
@@ -43,6 +49,10 @@ function svg(width, height, aria, body) {
 function fmtKiB(bytes, lang, digits = 1) {
   const formatted = (bytes / 1024).toFixed(digits);
   return lang === 'es' ? formatted.replace('.', ',') : formatted;
+}
+
+function fmtInt(value, lang) {
+  return new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US').format(value);
 }
 
 function shortName(name) {
@@ -103,7 +113,7 @@ function treemap(diff, lang, mobile) {
   let body = text(20, 31, mobile ? l.mobileTitle : l.title, { size: mobile ? 16 : 20, fill: '#0f172a', weight: 700 });
   body += text(20, 54, l.sub.replace('{date}', diff.methodology.generatedAt.slice(0, 10)), { size: mobile ? 10 : 11 });
   body += `<rect x="20" y="70" width="16" height="10" rx="2" fill="#f97316"/>${text(42, 79, 'formatDistance', { size: 10, weight: 700 })}`;
-  body += `<rect x="${mobile ? 150 : 150}" y="70" width="16" height="10" rx="2" fill="#3b82f6"/>${text(mobile ? 172 : 172, 79, 'date-fns helpers', { size: 10 })}`;
+  body += `<rect x="${mobile ? 150 : 150}" y="70" width="16" height="10" rx="2" fill="#3b82f6"/>${text(mobile ? 172 : 172, 79, l.helpersLabel, { size: 10 })}`;
   if (mobile) {
     body += text(20, 99, `${fmtKiB(total, lang)} KiB · ${l.emitted}: +${fmtKiB(diff.emittedBytes.delta, lang)} KiB`, { size: 10, fill: '#0f172a', weight: 700 });
   } else {
@@ -126,7 +136,7 @@ function treemap(diff, lang, mobile) {
     }
   }
   body += text(20, height - 38, mobile ? l.caveatMobile : l.caveat, { size: mobile ? 9 : 10, fill: '#64748b' });
-  body += text(20, height - 17, `${l.other}: ${rows.length - 1} modules · emitted ${diff.emittedBytes.before} → ${diff.emittedBytes.after} bytes`, { size: mobile ? 9 : 10, fill: '#64748b' });
+  body += text(20, height - 17, `${l.other}: ${rows.length - 1} ${l.modules} · ${l.emittedWord} ${fmtInt(diff.emittedBytes.before, lang)} → ${fmtInt(diff.emittedBytes.after, lang)} bytes`, { size: mobile ? 9 : 10, fill: '#64748b' });
   return svg(width, height, mobile ? l.mobileTitle : l.title, body);
 }
 
