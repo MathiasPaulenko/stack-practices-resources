@@ -10,7 +10,8 @@ The useful unit here is not just the policy document. It is the loop: role matri
 
 | File | What it is |
 |------|------------|
-| `rbac-matrix.blank.csv` | Blank role matrix with the required column layout. Start here. |
+| `rbac-matrix.blank.csv` | Blank role matrix with the required column layout. Start here. Opens directly in Excel or Google Sheets. |
+| `rbac-matrix.quickstart.csv` | The blank matrix with the first three rows filled in, so you can compare an empty row with a finished one before writing your own. |
 | `rbac-matrix.example.csv` | Filled matrix for a fictional 40-person SaaS company. This is the good fixture. |
 | `rbac-matrix.bad.csv` | Same matrix with intentional failures: missing approver, expired exception, missing service-account ownership, high admin concentration. |
 | `rbac-matrix.schema.json` | JSON Schema describing the matrix fields. |

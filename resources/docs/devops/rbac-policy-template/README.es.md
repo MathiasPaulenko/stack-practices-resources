@@ -10,7 +10,8 @@ La unidad útil no es solo el documento de política. Es el ciclo completo: matr
 
 | Archivo | Qué es |
 |---------|--------|
-| `rbac-matrix.blank.csv` | Matriz de roles en blanco con las columnas requeridas. Empieza aquí. |
+| `rbac-matrix.blank.csv` | Matriz de roles en blanco con las columnas requeridas. Empieza aquí. Se abre directo en Excel o Google Sheets. |
+| `rbac-matrix.quickstart.csv` | La matriz en blanco con las tres primeras filas ya rellenas, para comparar una fila vacía con una terminada antes de escribir las tuyas. |
 | `rbac-matrix.example.csv` | Matriz rellenada para una SaaS ficticia de 40 personas. Es el fixture correcto. |
 | `rbac-matrix.bad.csv` | La misma matriz con fallos intencionados: aprobador ausente, excepción expirada, cuenta de servicio sin dueño y concentración alta de admin. |
 | `rbac-matrix.schema.json` | JSON Schema que describe los campos de la matriz. |
