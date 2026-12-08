@@ -40,6 +40,8 @@ The useful unit here is not just the policy document. It is the loop: role matri
 | `opa-rolebinding-validation.rego` | Standalone Rego source for the Gatekeeper rule. |
 | `opa-test-input-denied.json` / `opa-test-input-allowed.json` | Admission-review-shaped inputs used to test the Rego rule locally. |
 | `validation-report.opa.txt` | Captured `opa eval` output: denied contractor binding, empty violation set for the allowed security group. |
+| `kubectl-verify-output.txt` | Transcript of the live kind-cluster verification (`kubectl apply` plus `auth can-i` checks), captured 2026-12-08. |
+| `generate_evidence_svgs.py` | Generates the access-matrix heatmap and drift chart SVGs embedded in the article from the real CSVs, reusing the validator logic. Run with `python generate_evidence_svgs.py --output-dir out`. |
 
 ## Run the validator
 

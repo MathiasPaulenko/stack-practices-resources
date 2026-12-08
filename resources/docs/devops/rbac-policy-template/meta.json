@@ -10,8 +10,25 @@
     "en": "https://stackpractices.com/docs/rbac-policy-template/",
     "es": "https://stackpractices.com/es/docs/rbac-policy-template/"
   },
-  "language": ["markdown", "csv", "json", "yaml", "python", "rego"],
-  "tags": ["rbac", "access-control", "iam", "kubernetes", "aws", "opa", "security", "template", "validation"],
+  "language": [
+    "markdown",
+    "csv",
+    "json",
+    "yaml",
+    "python",
+    "rego"
+  ],
+  "tags": [
+    "rbac",
+    "access-control",
+    "iam",
+    "kubernetes",
+    "aws",
+    "opa",
+    "security",
+    "template",
+    "validation"
+  ],
   "files": [
     "rbac-policy-template.md",
     "rbac-matrix.blank.csv",
@@ -34,6 +51,8 @@
     "opa-test-input-denied.json",
     "opa-test-input-allowed.json",
     "validation-report.opa.txt",
+    "generate_evidence_svgs.py",
+    "kubectl-verify-output.txt",
     "README.md",
     "README.es.md"
   ]

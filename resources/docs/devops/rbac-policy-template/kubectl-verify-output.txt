@@ -1,0 +1,26 @@
+# RBAC Kubernetes enforcement verification — captured 2026-12-08
+# Environment: kind v0.30.0 cluster 'rbac-verify' (kindest/node:v1.34.0), Docker 29.10.1, kubectl client v1.36.1 / server v1.34.0, Windows
+
+$ kubectl apply -f kubernetes-rbac.yaml
+namespace/team-payments-dev created
+namespace/team-payments created
+role.rbac.authorization.k8s.io/developer-nonprod-write created
+rolebinding.rbac.authorization.k8s.io/developers-nonprod-write created
+role.rbac.authorization.k8s.io/developer-prod-read created
+rolebinding.rbac.authorization.k8s.io/developers-prod-read created
+role.rbac.authorization.k8s.io/operator-prod-write created
+rolebinding.rbac.authorization.k8s.io/operators-prod-write created
+clusterrole.rbac.authorization.k8s.io/rbac-object-manager created
+clusterrolebinding.rbac.authorization.k8s.io/security-admins-rbac-object-manager created
+
+$ kubectl auth can-i get pods --as=developer@example.com --as-group=team-payments-developers -n team-payments
+yes
+
+$ kubectl auth can-i create pods --as=developer@example.com --as-group=team-payments-developers -n team-payments
+no
+
+$ kubectl auth can-i create deployments --as=operator@example.com --as-group=team-payments-operators -n team-payments
+yes
+
+$ kubectl auth can-i create rolebindings --as=dana-security@example.com --as-group=security-admins -n team-payments
+yes

@@ -40,6 +40,8 @@ La unidad útil no es solo el documento de política. Es el ciclo completo: matr
 | `opa-rolebinding-validation.rego` | Fuente Rego standalone de la regla de Gatekeeper. |
 | `opa-test-input-denied.json` / `opa-test-input-allowed.json` | Inputs con forma de admission review usados para probar la regla Rego localmente. |
 | `validation-report.opa.txt` | Salida capturada de `opa eval`: binding de contractor denegado, conjunto de violaciones vacío para el grupo de seguridad permitido. |
+| `kubectl-verify-output.txt` | Transcripción de la verificación live en clúster kind (`kubectl apply` más comprobaciones `auth can-i`), capturada el 2026-12-08. |
+| `generate_evidence_svgs.py` | Genera los SVG del heatmap de la matriz y del gráfico de desvíos incrustados en el artículo desde los CSV reales, reutilizando la lógica del validador. Ejecuta con `python generate_evidence_svgs.py --output-dir out`. |
 
 ## Ejecutar el validador
 
