@@ -1,0 +1,9 @@
+appName: orders-api
+version: "3.10"
+country: "NO"
+environment: production
+debug: false
+database:
+  host: db.internal
+  port: 70000
+  password: short

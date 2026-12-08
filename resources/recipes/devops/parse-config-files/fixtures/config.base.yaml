@@ -1,0 +1,12 @@
+appName: orders-api
+version: "3.10"
+country: "NO"
+environment: dev
+debug: true
+allowedOrigins:
+  - http://localhost:3000
+database:
+  host: localhost
+  port: 5432
+  username: orders_app
+  password: ${DB_PASSWORD}

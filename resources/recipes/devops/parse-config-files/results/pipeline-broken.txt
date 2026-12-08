@@ -1,0 +1,7 @@
+ERROR config.broken.yaml:2:10 version — Input should be a valid string; input=3.1
+ERROR config.broken.yaml:3:10 country — Input should be a valid string; input=False
+ERROR config.broken.yaml:4:14 environment — Input should be 'dev', 'staging' or 'prod'; input='production'
+ERROR config.broken.yaml:5:8 debug — Input should be a valid boolean; input='false'
+ERROR config.broken.yaml:10:9 database.port — Input should be a valid integer; input='5432'
+ERROR config.broken.yaml:9:3 database.username — Field required; input={'host': 'db.internal', 'port': '5432', 'password': 'short'}
+ERROR config.broken.yaml:11:13 database.password — String should have at least 8 characters; input='short'

@@ -1,0 +1,8 @@
+ERROR path=database.username msg=must not be blank
+ERROR path=database.port msg=must be less than or equal to 65535
+ERROR path=database.password msg=size must be between 8 and 2147483647
+ERROR path=environment msg=must be one of dev, staging, prod
+STATUS=invalid errors=4
+RESULT_JSON={"fixture":"probe.semantic.yaml","validator":"java-jackson-jakarta","errors":[{"path":"database.username","type":"constraint","message":"must not be blank"},{"path":"database.port","type":"constraint","message":"must be less than or equal to 65535"},{"path":"database.password","type":"constraint","message":"size must be between 8 and 2147483647"},{"path":"environment","type":"constraint","message":"must be one of dev, staging, prod"}],"status":"invalid"}
+Dec 08, 2026 1:41:16 AM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 8.0.1.Final

@@ -1,0 +1,2 @@
+STATUS=valid mode=lax appName=orders-api port=5432
+RESULT_JSON={"validator": "python-pydantic-lax", "fixture": "config.valid.yaml", "status": "valid", "errors": [], "config": {"appName": "orders-api", "version": "3.10", "country": "NO", "environment": "prod", "debug": false, "allowedOrigins": ["https://app.example.com"], "database": {"host": "db.internal", "port": 5432, "username": "orders_app", "password": "dev-only-password"}}}

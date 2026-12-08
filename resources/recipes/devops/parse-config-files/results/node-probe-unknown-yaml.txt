@@ -1,0 +1,4 @@
+ERROR path=database code=unrecognized_keys msg=Unrecognized key: "poolSize"
+ERROR path=(root) code=unrecognized_keys msg=Unrecognized key: "extraKey"
+RESULT_JSON={"validator":"javascript-zod-strict","fixture":"probe.unknown.yaml","status":"invalid","errors":[{"path":"database","type":"unrecognized_keys","message":"Unrecognized key: \"poolSize\""},{"path":"(root)","type":"unrecognized_keys","message":"Unrecognized key: \"extraKey\""}]}
+STATUS=invalid errors=2

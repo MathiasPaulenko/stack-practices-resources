@@ -1,0 +1,8 @@
+ERROR path=version code=invalid_type msg=Invalid input: expected string, received number
+ERROR path=environment code=invalid_value msg=Invalid option: expected one of "dev"|"staging"|"prod"
+ERROR path=debug code=invalid_type msg=Invalid input: expected boolean, received string
+ERROR path=database.port code=invalid_type msg=Invalid input: expected number, received string
+ERROR path=database.username code=invalid_type msg=Invalid input: expected string, received undefined
+ERROR path=database.password code=too_small msg=Too small: expected string to have >=8 characters
+RESULT_JSON={"validator":"javascript-zod-strict","fixture":"config.broken.yaml","status":"invalid","errors":[{"path":"version","type":"invalid_type","message":"Invalid input: expected string, received number"},{"path":"environment","type":"invalid_value","message":"Invalid option: expected one of \"dev\"|\"staging\"|\"prod\""},{"path":"debug","type":"invalid_type","message":"Invalid input: expected boolean, received string"},{"path":"database.port","type":"invalid_type","message":"Invalid input: expected number, received string"},{"path":"database.username","type":"invalid_type","message":"Invalid input: expected string, received undefined"},{"path":"database.password","type":"too_small","message":"Too small: expected string to have >=8 characters"}]}
+STATUS=invalid errors=6

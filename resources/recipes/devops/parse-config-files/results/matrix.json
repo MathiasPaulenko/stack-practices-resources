@@ -1,0 +1,42 @@
+{
+  "python-lax": {
+    "missing": "yes",
+    "unknown": "yes",
+    "port": "no",
+    "bool": "no",
+    "errors": "4",
+    "linecol": "no"
+  },
+  "python-strict": {
+    "missing": "yes",
+    "unknown": "yes",
+    "port": "yes",
+    "bool": "yes",
+    "errors": "4",
+    "linecol": "no"
+  },
+  "node": {
+    "missing": "yes",
+    "unknown": "yes",
+    "port": "yes",
+    "bool": "yes",
+    "errors": "4",
+    "linecol": "no"
+  },
+  "java": {
+    "missing": "yes",
+    "unknown": "yes",
+    "port": "no",
+    "bool": "no",
+    "errors": "4",
+    "linecol": "partial"
+  },
+  "go": {
+    "missing": "yes",
+    "unknown": "yes",
+    "port": "yes",
+    "bool": "yes",
+    "errors": "4",
+    "linecol": "partial"
+  }
+}

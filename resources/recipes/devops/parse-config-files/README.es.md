@@ -1,51 +1,60 @@
-# Parsear y Validar Archivos de Config — Companion
+# Parse Config Files — laboratorio de validación
 
-Ejemplos ejecutables para la receta de StackPractices
-[Parsear y Validar Configuración YAML/JSON](https://stackpractices.com/es/recipes/parse-config-files/).
+Companion reproducible de la receta de StackPractices sobre validación de configuración al arranque. Ejecuta las mismas fixtures YAML/JSON en Python/Pydantic, JavaScript/Zod, Java/Jackson+Jakarta Validation y Go/yaml.v3, y guarda la salida cruda en `results/`.
 
-## Archivos
+No mide velocidad. Mide comportamiento: coerción, claves desconocidas, campos ausentes, acumulación de errores, línea/columna en errores machine-readable y códigos de salida.
 
-| Archivo | Lenguaje | Descripción |
-|---------|----------|-------------|
-| `config.yaml` | YAML | Config de ejemplo con sustitución de env vars |
-| `config.json` | JSON | Config de ejemplo en formato JSON |
-| `load_config.py` | Python | Validación con Pydantic y sustitución de env vars |
-| `load_config.js` | JavaScript | Validación de schema con Zod |
-| `ConfigLoader.java` | Java | Jackson + Jakarta Validation |
-| `load_config.go` | Go | Struct tags + validación manual |
+## Estructura
 
-## Inicio rápido
+- `fixtures/config.valid.yaml` y `config.valid.json`: configuración válida equivalente.
+- `fixtures/config.broken.yaml`: un archivo con type drift, enum inválido, un campo ausente y password corto.
+- `fixtures/probe.unknown.yaml`: sonda de typos/claves desconocidas.
+- `fixtures/probe.semantic.yaml`: errores de schema sin ruido de coerción YAML.
+- `fixtures/config.base.yaml` + `config.prod.yaml`: ejemplo de capas y sustitución de entorno.
+- `validators/`: validadores equivalentes para Python, Node.js, Java y Go.
+- `scripts/run_experiment.py`: ejecuta la matriz y escribe `results/runs.json` más una transcripción por corrida.
+- `scripts/build_matrix.py`: regenera `results/matrix.json` y los heatmaps SVG.
 
-### Python
+## Ejecutarlo
 
-```bash
-pip install pydantic pyyaml
-python load_config.py
-```
-
-### JavaScript
+Dependencias de Python:
 
 ```bash
-npm install yaml zod
-node load_config.js
+python -m pip install -r validators/python/requirements.txt
 ```
 
-### Java
+Dependencias de Node:
 
 ```bash
-javac -cp "jackson-databind:jackson-yaml:jakarta-validation-api" ConfigLoader.java
-java -cp ".:jackson-databind:jackson-yaml:jakarta-validation-api" ConfigLoader
+cd validators/node
+npm ci
+cd ../../
 ```
 
-### Go
+Java y Go corren en imágenes Docker pineadas; no hace falta instalar JDK ni Go localmente. Docker debe estar activo.
 
 ```bash
-go mod init config-loader
-go get gopkg.in/yaml.v3
-go run load_config.go
+python scripts/run_experiment.py
+python scripts/build_matrix.py
 ```
 
-## Fuente
+El experimento usó estas versiones el 2026-12-08: Python 3.15.2, Pydantic 2.14.3, PyYAML 6.0.3, Node.js 26.13.1, Zod según `validators/node/package-lock.json`, `maven:3.9.11-eclipse-temurin-17`, Jackson 2.18.2, Hibernate Validator 8.0.1.Final, `golang:1.25-alpine` y yaml.v3 3.0.1.
 
-- [Receta (EN)](https://stackpractices.com/recipes/parse-config-files/)
-- [Receta (ES)](https://stackpractices.com/es/recipes/parse-config-files/)
+## Ejemplo trabajado del pipeline
+
+Valida la configuración base/producción después de resolver el placeholder del secreto:
+
+```bash
+DB_PASSWORD=dev-only-password \
+python validators/python/config_pipeline.py fixtures/config.base.yaml fixtures/config.prod.yaml
+```
+
+Resultado esperado: `database.host` queda en `db.internal`, `database.port` en `5433` y la password aparece redacted. La salida exacta está en `results/pipeline-effective.txt`.
+
+Genera errores accionables para la fixture rota:
+
+```bash
+python validators/python/config_pipeline.py fixtures/config.broken.yaml fixtures/config.empty.yaml
+```
+
+El código de salida esperado es 1. La salida incluye archivo, línea, columna, path e input problemático; ver `results/pipeline-broken.txt`.

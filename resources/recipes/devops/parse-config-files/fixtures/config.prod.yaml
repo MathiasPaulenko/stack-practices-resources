@@ -1,0 +1,7 @@
+environment: prod
+debug: false
+allowedOrigins:
+  - https://app.example.com
+database:
+  host: db.internal
+  port: 5433

@@ -1,0 +1,7 @@
+ERROR path=environment msg=must be one of dev, staging, prod
+ERROR path=database.port msg=must be between 1 and 65535
+ERROR path=database.username msg=must not be empty
+ERROR path=database.password msg=must be at least 8 characters
+STATUS=invalid errors=4
+RESULT_JSON={"validator":"go-yaml-v3-strict","fixture":"probe.semantic.yaml","status":"invalid","errors":[{"path":"environment","type":"constraint","message":"must be one of dev, staging, prod"},{"path":"database.port","type":"constraint","message":"must be between 1 and 65535"},{"path":"database.username","type":"constraint","message":"must not be empty"},{"path":"database.password","type":"constraint","message":"must be at least 8 characters"}]}
+exit status 1

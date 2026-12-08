@@ -1,0 +1,6 @@
+ERROR path=environment type=literal_error input='production' msg=Input should be 'dev', 'staging' or 'prod'
+ERROR path=database.port type=less_than_equal input=70000 msg=Input should be less than or equal to 65535
+ERROR path=database.username type=missing input={'host': 'db.internal', 'port': 70000, 'password': 'short'} msg=Field required
+ERROR path=database.password type=string_too_short input='short' msg=String should have at least 8 characters
+RESULT_JSON={"validator": "python-pydantic-strict", "fixture": "probe.semantic.yaml", "status": "invalid", "errors": [{"path": "environment", "type": "literal_error", "message": "Input should be 'dev', 'staging' or 'prod'", "input": "'production'"}, {"path": "database.port", "type": "less_than_equal", "message": "Input should be less than or equal to 65535", "input": "70000"}, {"path": "database.username", "type": "missing", "message": "Field required", "input": "{'host': 'db.internal', 'port': 70000, 'password': 'short'}"}, {"path": "database.password", "type": "string_too_short", "message": "String should have at least 8 characters", "input": "'short'"}]}
+STATUS=invalid errors=4 mode=strict

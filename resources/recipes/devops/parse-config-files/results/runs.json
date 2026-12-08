@@ -1,0 +1,603 @@
+{
+  "generatedAt": "2026-12-08T01:41:20.926570+00:00",
+  "versions": {
+    "python": "3.15.2",
+    "pydantic": "2.14.3",
+    "pyyaml": "6.0.3",
+    "node": "26.13.1",
+    "zod": "see validators/node/package-lock.json",
+    "yamljs": "see validators/node/package-lock.json",
+    "javaImage": "maven:3.9.11-eclipse-temurin-17",
+    "jackson": "2.18.2",
+    "hibernateValidator": "8.0.1.Final",
+    "goImage": "golang:1.25-alpine",
+    "yamlv3": "3.0.1"
+  },
+  "runs": [
+    {
+      "validator": "python-pydantic-lax",
+      "fixture": "config.valid.yaml",
+      "status": "valid",
+      "errors": [],
+      "config": {
+        "appName": "orders-api",
+        "version": "3.10",
+        "country": "NO",
+        "environment": "prod",
+        "debug": false,
+        "allowedOrigins": [
+          "https://app.example.com"
+        ],
+        "database": {
+          "host": "db.internal",
+          "port": 5432,
+          "username": "orders_app",
+          "password": "dev-only-password"
+        }
+      },
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/config.valid.yaml --mode lax"
+    },
+    {
+      "validator": "python-pydantic-strict",
+      "fixture": "config.valid.yaml",
+      "status": "valid",
+      "errors": [],
+      "config": {
+        "appName": "orders-api",
+        "version": "3.10",
+        "country": "NO",
+        "environment": "prod",
+        "debug": false,
+        "allowedOrigins": [
+          "https://app.example.com"
+        ],
+        "database": {
+          "host": "db.internal",
+          "port": 5432,
+          "username": "orders_app",
+          "password": "dev-only-password"
+        }
+      },
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/config.valid.yaml --mode strict"
+    },
+    {
+      "validator": "javascript-zod-strict",
+      "fixture": "config.valid.yaml",
+      "status": "valid",
+      "errors": [],
+      "config": {
+        "appName": "orders-api",
+        "version": "3.10",
+        "country": "NO",
+        "environment": "prod",
+        "debug": false,
+        "allowedOrigins": [
+          "https://app.example.com"
+        ],
+        "database": {
+          "host": "db.internal",
+          "port": 5432,
+          "username": "orders_app",
+          "password": "dev-only-password"
+        }
+      },
+      "exitCode": 0,
+      "command": "node validators/node/validate_config.js fixtures/config.valid.yaml"
+    },
+    {
+      "validator": "python-pydantic-lax",
+      "fixture": "config.valid.json",
+      "status": "valid",
+      "errors": [],
+      "config": {
+        "appName": "orders-api",
+        "version": "3.10",
+        "country": "NO",
+        "environment": "prod",
+        "debug": false,
+        "allowedOrigins": [
+          "https://app.example.com"
+        ],
+        "database": {
+          "host": "db.internal",
+          "port": 5432,
+          "username": "orders_app",
+          "password": "dev-only-password"
+        }
+      },
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/config.valid.json --mode lax"
+    },
+    {
+      "validator": "python-pydantic-strict",
+      "fixture": "config.valid.json",
+      "status": "valid",
+      "errors": [],
+      "config": {
+        "appName": "orders-api",
+        "version": "3.10",
+        "country": "NO",
+        "environment": "prod",
+        "debug": false,
+        "allowedOrigins": [
+          "https://app.example.com"
+        ],
+        "database": {
+          "host": "db.internal",
+          "port": 5432,
+          "username": "orders_app",
+          "password": "dev-only-password"
+        }
+      },
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/config.valid.json --mode strict"
+    },
+    {
+      "validator": "javascript-zod-strict",
+      "fixture": "config.valid.json",
+      "status": "valid",
+      "errors": [],
+      "config": {
+        "appName": "orders-api",
+        "version": "3.10",
+        "country": "NO",
+        "environment": "prod",
+        "debug": false,
+        "allowedOrigins": [
+          "https://app.example.com"
+        ],
+        "database": {
+          "host": "db.internal",
+          "port": 5432,
+          "username": "orders_app",
+          "password": "dev-only-password"
+        }
+      },
+      "exitCode": 0,
+      "command": "node validators/node/validate_config.js fixtures/config.valid.json"
+    },
+    {
+      "validator": "python-pydantic-lax",
+      "fixture": "config.broken.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "version",
+          "type": "string_type",
+          "message": "Input should be a valid string",
+          "input": "3.1"
+        },
+        {
+          "path": "country",
+          "type": "string_type",
+          "message": "Input should be a valid string",
+          "input": "False"
+        },
+        {
+          "path": "environment",
+          "type": "literal_error",
+          "message": "Input should be 'dev', 'staging' or 'prod'",
+          "input": "'production'"
+        },
+        {
+          "path": "database.username",
+          "type": "missing",
+          "message": "Field required",
+          "input": "{'host': 'db.internal', 'port': '5432', 'password': 'short'}"
+        },
+        {
+          "path": "database.password",
+          "type": "string_too_short",
+          "message": "String should have at least 8 characters",
+          "input": "'short'"
+        }
+      ],
+      "exitCode": 1,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/config.broken.yaml --mode lax"
+    },
+    {
+      "validator": "python-pydantic-strict",
+      "fixture": "config.broken.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "version",
+          "type": "string_type",
+          "message": "Input should be a valid string",
+          "input": "3.1"
+        },
+        {
+          "path": "country",
+          "type": "string_type",
+          "message": "Input should be a valid string",
+          "input": "False"
+        },
+        {
+          "path": "environment",
+          "type": "literal_error",
+          "message": "Input should be 'dev', 'staging' or 'prod'",
+          "input": "'production'"
+        },
+        {
+          "path": "debug",
+          "type": "bool_type",
+          "message": "Input should be a valid boolean",
+          "input": "'false'"
+        },
+        {
+          "path": "database.port",
+          "type": "int_type",
+          "message": "Input should be a valid integer",
+          "input": "'5432'"
+        },
+        {
+          "path": "database.username",
+          "type": "missing",
+          "message": "Field required",
+          "input": "{'host': 'db.internal', 'port': '5432', 'password': 'short'}"
+        },
+        {
+          "path": "database.password",
+          "type": "string_too_short",
+          "message": "String should have at least 8 characters",
+          "input": "'short'"
+        }
+      ],
+      "exitCode": 1,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/config.broken.yaml --mode strict"
+    },
+    {
+      "validator": "javascript-zod-strict",
+      "fixture": "config.broken.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "version",
+          "type": "invalid_type",
+          "message": "Invalid input: expected string, received number"
+        },
+        {
+          "path": "environment",
+          "type": "invalid_value",
+          "message": "Invalid option: expected one of \"dev\"|\"staging\"|\"prod\""
+        },
+        {
+          "path": "debug",
+          "type": "invalid_type",
+          "message": "Invalid input: expected boolean, received string"
+        },
+        {
+          "path": "database.port",
+          "type": "invalid_type",
+          "message": "Invalid input: expected number, received string"
+        },
+        {
+          "path": "database.username",
+          "type": "invalid_type",
+          "message": "Invalid input: expected string, received undefined"
+        },
+        {
+          "path": "database.password",
+          "type": "too_small",
+          "message": "Too small: expected string to have >=8 characters"
+        }
+      ],
+      "exitCode": 1,
+      "command": "node validators/node/validate_config.js fixtures/config.broken.yaml"
+    },
+    {
+      "validator": "python-pydantic-lax",
+      "fixture": "probe.unknown.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "database.poolSize",
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted",
+          "input": "0"
+        },
+        {
+          "path": "extraKey",
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted",
+          "input": "True"
+        }
+      ],
+      "exitCode": 1,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/probe.unknown.yaml --mode lax"
+    },
+    {
+      "validator": "python-pydantic-strict",
+      "fixture": "probe.unknown.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "database.poolSize",
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted",
+          "input": "0"
+        },
+        {
+          "path": "extraKey",
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted",
+          "input": "True"
+        }
+      ],
+      "exitCode": 1,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/probe.unknown.yaml --mode strict"
+    },
+    {
+      "validator": "javascript-zod-strict",
+      "fixture": "probe.unknown.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "database",
+          "type": "unrecognized_keys",
+          "message": "Unrecognized key: \"poolSize\""
+        },
+        {
+          "path": "(root)",
+          "type": "unrecognized_keys",
+          "message": "Unrecognized key: \"extraKey\""
+        }
+      ],
+      "exitCode": 1,
+      "command": "node validators/node/validate_config.js fixtures/probe.unknown.yaml"
+    },
+    {
+      "validator": "python-pydantic-lax",
+      "fixture": "probe.semantic.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "environment",
+          "type": "literal_error",
+          "message": "Input should be 'dev', 'staging' or 'prod'",
+          "input": "'production'"
+        },
+        {
+          "path": "database.port",
+          "type": "less_than_equal",
+          "message": "Input should be less than or equal to 65535",
+          "input": "70000"
+        },
+        {
+          "path": "database.username",
+          "type": "missing",
+          "message": "Field required",
+          "input": "{'host': 'db.internal', 'port': 70000, 'password': 'short'}"
+        },
+        {
+          "path": "database.password",
+          "type": "string_too_short",
+          "message": "String should have at least 8 characters",
+          "input": "'short'"
+        }
+      ],
+      "exitCode": 1,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/probe.semantic.yaml --mode lax"
+    },
+    {
+      "validator": "python-pydantic-strict",
+      "fixture": "probe.semantic.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "environment",
+          "type": "literal_error",
+          "message": "Input should be 'dev', 'staging' or 'prod'",
+          "input": "'production'"
+        },
+        {
+          "path": "database.port",
+          "type": "less_than_equal",
+          "message": "Input should be less than or equal to 65535",
+          "input": "70000"
+        },
+        {
+          "path": "database.username",
+          "type": "missing",
+          "message": "Field required",
+          "input": "{'host': 'db.internal', 'port': 70000, 'password': 'short'}"
+        },
+        {
+          "path": "database.password",
+          "type": "string_too_short",
+          "message": "String should have at least 8 characters",
+          "input": "'short'"
+        }
+      ],
+      "exitCode": 1,
+      "command": "C:\\Python315\\python.exe validators/python/validate_config.py fixtures/probe.semantic.yaml --mode strict"
+    },
+    {
+      "validator": "javascript-zod-strict",
+      "fixture": "probe.semantic.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "environment",
+          "type": "invalid_value",
+          "message": "Invalid option: expected one of \"dev\"|\"staging\"|\"prod\""
+        },
+        {
+          "path": "database.port",
+          "type": "too_big",
+          "message": "Too big: expected number to be <=65535"
+        },
+        {
+          "path": "database.username",
+          "type": "invalid_type",
+          "message": "Invalid input: expected string, received undefined"
+        },
+        {
+          "path": "database.password",
+          "type": "too_small",
+          "message": "Too small: expected string to have >=8 characters"
+        }
+      ],
+      "exitCode": 1,
+      "command": "node validators/node/validate_config.js fixtures/probe.semantic.yaml"
+    },
+    {
+      "fixture": "config.valid.yaml",
+      "validator": "java-jackson-jakarta",
+      "errors": [],
+      "status": "valid",
+      "exitCode": 0,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.valid.yaml"
+    },
+    {
+      "validator": "go-yaml-v3-strict",
+      "fixture": "config.valid.yaml",
+      "status": "valid",
+      "errors": [],
+      "exitCode": 0,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/config.valid.yaml"
+    },
+    {
+      "fixture": "config.valid.json",
+      "validator": "java-jackson-jakarta",
+      "errors": [],
+      "status": "valid",
+      "exitCode": 0,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.valid.json"
+    },
+    {
+      "validator": "go-yaml-v3-strict",
+      "fixture": "config.valid.json",
+      "status": "valid",
+      "errors": [],
+      "exitCode": 0,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/config.valid.json"
+    },
+    {
+      "fixture": "config.broken.yaml",
+      "validator": "java-jackson-jakarta",
+      "errors": [
+        {
+          "type": "constraint",
+          "message": "must not be blank",
+          "path": "database.username"
+        },
+        {
+          "type": "constraint",
+          "message": "size must be between 8 and 2147483647",
+          "path": "database.password"
+        },
+        {
+          "type": "constraint",
+          "message": "must be one of dev, staging, prod",
+          "path": "environment"
+        }
+      ],
+      "status": "invalid",
+      "exitCode": 1,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/config.broken.yaml"
+    },
+    {
+      "validator": "go-yaml-v3-strict",
+      "fixture": "config.broken.yaml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "path": "",
+          "type": "*yaml.TypeError",
+          "message": "yaml: unmarshal errors:\n  line 5: cannot unmarshal !!str `false` into bool\n  line 10: cannot unmarshal !!str `5432` into int"
+        }
+      ],
+      "exitCode": 1,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/config.broken.yaml"
+    },
+    {
+      "fixture": "probe.unknown.yaml",
+      "validator": "java-jackson-jakarta",
+      "errors": [
+        {
+          "path": "",
+          "message": "Unrecognized field \"poolSize\" (class com.stackpractices.config.ConfigValidator$DatabaseConfig), not marked as ignorable (4 known properties: \"host\", \"port\", \"password\", \"username\"])  at [Source: (File); line: 11, column:...",
+          "type": "UnrecognizedPropertyException"
+        }
+      ],
+      "status": "parse-error",
+      "exitCode": 2,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/probe.unknown.yaml"
+    },
+    {
+      "validator": "go-yaml-v3-strict",
+      "fixture": "probe.unknown.yaml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "path": "",
+          "type": "*yaml.TypeError",
+          "message": "yaml: unmarshal errors:\n  line 11: field poolSize not found in type main.DatabaseConfig\n  line 12: field extraKey not found in type main.AppConfig"
+        }
+      ],
+      "exitCode": 1,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/probe.unknown.yaml"
+    },
+    {
+      "fixture": "probe.semantic.yaml",
+      "validator": "java-jackson-jakarta",
+      "errors": [
+        {
+          "path": "database.username",
+          "type": "constraint",
+          "message": "must not be blank"
+        },
+        {
+          "path": "database.port",
+          "type": "constraint",
+          "message": "must be less than or equal to 65535"
+        },
+        {
+          "path": "database.password",
+          "type": "constraint",
+          "message": "size must be between 8 and 2147483647"
+        },
+        {
+          "path": "environment",
+          "type": "constraint",
+          "message": "must be one of dev, staging, prod"
+        }
+      ],
+      "status": "invalid",
+      "exitCode": 1,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-m2:/root/.m2 -w /work/validators/java maven:3.9.11-eclipse-temurin-17 mvn -q exec:java -Dexec.mainClass=com.stackpractices.config.ConfigValidator -Dexec.args=../../fixtures/probe.semantic.yaml"
+    },
+    {
+      "validator": "go-yaml-v3-strict",
+      "fixture": "probe.semantic.yaml",
+      "status": "invalid",
+      "errors": [
+        {
+          "path": "environment",
+          "type": "constraint",
+          "message": "must be one of dev, staging, prod"
+        },
+        {
+          "path": "database.port",
+          "type": "constraint",
+          "message": "must be between 1 and 65535"
+        },
+        {
+          "path": "database.username",
+          "type": "constraint",
+          "message": "must not be empty"
+        },
+        {
+          "path": "database.password",
+          "type": "constraint",
+          "message": "must be at least 8 characters"
+        }
+      ],
+      "exitCode": 1,
+      "command": "docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/parse-config-files:/work -v parse-config-go-mod:/go/pkg/mod -w /work/validators/go golang:1.25-alpine go run validate_config.go ../../fixtures/probe.semantic.yaml"
+    }
+  ]
+}

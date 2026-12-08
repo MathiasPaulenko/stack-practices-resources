@@ -1,0 +1,5 @@
+PARSE_ERROR *yaml.TypeError: yaml: unmarshal errors:
+  line 11: field poolSize not found in type main.DatabaseConfig
+  line 12: field extraKey not found in type main.AppConfig
+RESULT_JSON={"validator":"go-yaml-v3-strict","fixture":"probe.unknown.yaml","status":"parse-error","errors":[{"path":"","type":"*yaml.TypeError","message":"yaml: unmarshal errors:\n  line 11: field poolSize not found in type main.DatabaseConfig\n  line 12: field extraKey not found in type main.AppConfig"}]}
+exit status 2

@@ -1,0 +1,4 @@
+STATUS=valid appName=orders-api port=5432
+RESULT_JSON={"fixture":"config.valid.yaml","validator":"java-jackson-jakarta","errors":[],"status":"valid"}
+Dec 08, 2026 1:40:36 AM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 8.0.1.Final

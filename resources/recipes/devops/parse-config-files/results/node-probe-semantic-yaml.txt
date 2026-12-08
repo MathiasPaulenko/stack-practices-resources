@@ -1,0 +1,6 @@
+ERROR path=environment code=invalid_value msg=Invalid option: expected one of "dev"|"staging"|"prod"
+ERROR path=database.port code=too_big msg=Too big: expected number to be <=65535
+ERROR path=database.username code=invalid_type msg=Invalid input: expected string, received undefined
+ERROR path=database.password code=too_small msg=Too small: expected string to have >=8 characters
+RESULT_JSON={"validator":"javascript-zod-strict","fixture":"probe.semantic.yaml","status":"invalid","errors":[{"path":"environment","type":"invalid_value","message":"Invalid option: expected one of \"dev\"|\"staging\"|\"prod\""},{"path":"database.port","type":"too_big","message":"Too big: expected number to be <=65535"},{"path":"database.username","type":"invalid_type","message":"Invalid input: expected string, received undefined"},{"path":"database.password","type":"too_small","message":"Too small: expected string to have >=8 characters"}]}
+STATUS=invalid errors=4

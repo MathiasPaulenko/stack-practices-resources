@@ -1,0 +1,9 @@
+ERROR path=version type=string_type input=3.1 msg=Input should be a valid string
+ERROR path=country type=string_type input=False msg=Input should be a valid string
+ERROR path=environment type=literal_error input='production' msg=Input should be 'dev', 'staging' or 'prod'
+ERROR path=debug type=bool_type input='false' msg=Input should be a valid boolean
+ERROR path=database.port type=int_type input='5432' msg=Input should be a valid integer
+ERROR path=database.username type=missing input={'host': 'db.internal', 'port': '5432', 'password': 'short'} msg=Field required
+ERROR path=database.password type=string_too_short input='short' msg=String should have at least 8 characters
+RESULT_JSON={"validator": "python-pydantic-strict", "fixture": "config.broken.yaml", "status": "invalid", "errors": [{"path": "version", "type": "string_type", "message": "Input should be a valid string", "input": "3.1"}, {"path": "country", "type": "string_type", "message": "Input should be a valid string", "input": "False"}, {"path": "environment", "type": "literal_error", "message": "Input should be 'dev', 'staging' or 'prod'", "input": "'production'"}, {"path": "debug", "type": "bool_type", "message": "Input should be a valid boolean", "input": "'false'"}, {"path": "database.port", "type": "int_type", "message": "Input should be a valid integer", "input": "'5432'"}, {"path": "database.username", "type": "missing", "message": "Field required", "input": "{'host': 'db.internal', 'port': '5432', 'password': 'short'}"}, {"path": "database.password", "type": "string_too_short", "message": "String should have at least 8 characters", "input": "'short'"}]}
+STATUS=invalid errors=7 mode=strict

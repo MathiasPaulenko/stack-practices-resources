@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="390" viewBox="0 0 820 390" role="img" aria-label="What each validator catches">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="28" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#172033">What each validator catches</text>
+<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">Same broken YAML fixture · measured 2026-12-08</text>
+<text x="216.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">missing</text>
+<text x="216.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">required</text>
+<text x="312.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">unknown</text>
+<text x="312.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">keys</text>
+<text x="408.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">quoted</text>
+<text x="408.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">integer</text>
+<text x="504.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">string</text>
+<text x="504.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">boolean</text>
+<text x="600.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">semantic errors</text>
+<text x="600.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">accumulated</text>
+<text x="696.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">line/column</text>
+<text x="696.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">in machine errors</text>
+<text x="20" y="121" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Python · Pydantic lax</text>
+<rect x="172" y="92" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="216.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="268" y="92" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="312.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="364" y="92" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="408.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="460" y="92" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="504.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="556" y="92" width="88" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="600.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="652" y="92" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="696.0" y="118" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="20" y="175" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Python · Pydantic strict</text>
+<rect x="172" y="146" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="216.0" y="172" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="268" y="146" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="312.0" y="172" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="364" y="146" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="408.0" y="172" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="460" y="146" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="504.0" y="172" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="556" y="146" width="88" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="600.0" y="172" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="652" y="146" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="696.0" y="172" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="20" y="229" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">JavaScript · Zod strict</text>
+<rect x="172" y="200" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="216.0" y="226" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="268" y="200" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="312.0" y="226" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="364" y="200" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="408.0" y="226" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="460" y="200" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="504.0" y="226" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="556" y="200" width="88" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="600.0" y="226" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="652" y="200" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="696.0" y="226" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="20" y="283" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Java · Jackson + Jakarta</text>
+<rect x="172" y="254" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="216.0" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="268" y="254" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="312.0" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="364" y="254" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="408.0" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="460" y="254" width="88" height="42" rx="7" fill="#b42318" opacity="0.92"/>
+<text x="504.0" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<rect x="556" y="254" width="88" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="600.0" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="652" y="254" width="88" height="42" rx="7" fill="#b54708" opacity="0.92"/>
+<text x="696.0" y="280" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">partial</text>
+<text x="20" y="337" font-family="Inter,Arial" font-size="12" font-weight="600" fill="#24314a">Go · yaml.v3 KnownFields</text>
+<rect x="172" y="308" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="216.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="268" y="308" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="312.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="364" y="308" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="408.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="460" y="308" width="88" height="42" rx="7" fill="#16803c" opacity="0.92"/>
+<text x="504.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<rect x="556" y="308" width="88" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
+<text x="600.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">4</text>
+<rect x="652" y="308" width="88" height="42" rx="7" fill="#b54708" opacity="0.92"/>
+<text x="696.0" y="334" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">partial</text>
+<text x="20" y="372" font-family="Inter,Arial" font-size="11" fill="#667085">“partial” = line/column in YAML binding errors, not schema violations.</text></svg>

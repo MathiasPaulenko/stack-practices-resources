@@ -1,0 +1,16 @@
+{
+  "appName": "orders-api",
+  "version": "3.10",
+  "country": "NO",
+  "environment": "prod",
+  "debug": false,
+  "allowedOrigins": [
+    "https://app.example.com"
+  ],
+  "database": {
+    "host": "db.internal",
+    "port": 5433,
+    "username": "orders_app",
+    "password": "<redacted>"
+  }
+}

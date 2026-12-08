@@ -1,0 +1,4 @@
+ERROR path=database.poolSize type=extra_forbidden input=0 msg=Extra inputs are not permitted
+ERROR path=extraKey type=extra_forbidden input=True msg=Extra inputs are not permitted
+RESULT_JSON={"validator": "python-pydantic-lax", "fixture": "probe.unknown.yaml", "status": "invalid", "errors": [{"path": "database.poolSize", "type": "extra_forbidden", "message": "Extra inputs are not permitted", "input": "0"}, {"path": "extraKey", "type": "extra_forbidden", "message": "Extra inputs are not permitted", "input": "True"}]}
+STATUS=invalid errors=2 mode=lax
