@@ -27,12 +27,15 @@ const labels = {
     splitTitle: 'Splitting moves bytes; dependency swaps remove them',
     splitTitleMobile: 'Splitting moves bytes; swaps remove them',
     splitSub: 'Minified uncompressed bytes by scenario · log scale · measured {date} · lower is better',
+    splitSubMobile: 'Minified bytes · log scale · measured {date}',
     chunkTitle: 'Forty chunks cost bytes before the network even starts',
     chunkTitleMobile: '40 chunks cost bytes before the network',
     chunkSub: 'Same report code split into 1, 8, or 40 dynamic chunks · total minified JavaScript',
+    chunkSubMobile: 'Same report code in 1, 8, or 40 chunks · minified JS',
     cacheTitle: 'A vendor chunk did not shrink the build; it shrank the redeploy',
     cacheTitleMobile: 'Vendor chunks shrink the redeploy',
     cacheSub: 'Bytes a returning browser must download after changing one user-visible version string',
+    cacheSubMobile: 'Bytes downloaded after a one-line version change',
     single: 'single bundle',
     vendor: 'vendor chunk',
     invalidated: 'invalidated on redeploy',
@@ -52,12 +55,15 @@ const labels = {
     splitTitle: 'El splitting mueve bytes; cambiar dependencias los elimina',
     splitTitleMobile: 'Splitting mueve bytes; cambiar deps los elimina',
     splitSub: 'Bytes minificados sin comprimir por escenario · escala logarítmica · medido {date} · menos es mejor',
+    splitSubMobile: 'Bytes minificados · escala log · medido {date}',
     chunkTitle: 'Cuarenta chunks cuestan bytes antes incluso de tocar la red',
     chunkTitleMobile: '40 chunks cuestan bytes antes de la red',
     chunkSub: 'El mismo código de reporte dividido en 1, 8 o 40 chunks dinámicos · JavaScript minificado total',
+    chunkSubMobile: 'El mismo reporte en 1, 8 o 40 chunks · JS minificado',
     cacheTitle: 'El vendor chunk no encogió el build; encogió el redespliegue',
     cacheTitleMobile: 'El vendor chunk encoge el redespliegue',
     cacheSub: 'Bytes que un navegador recurrente debe descargar tras cambiar una cadena visible de versión',
+    cacheSubMobile: 'Bytes descargados tras cambiar una línea de versión',
     single: 'bundle único',
     vendor: 'vendor chunk',
     invalidated: 'invalidado al redesplegar',
@@ -112,7 +118,7 @@ function coreChart(matrix, lang, mobile) {
   const min = 500;
   const max = 380000;
   let body = text(20, 30, mobile ? l.splitTitleMobile : l.splitTitle, { size: mobile ? 15 : 19, fill: colors.text, weight: 700 });
-  body += text(20, 52, l.splitSub.replace('{date}', dateFrom(matrix)), { size: mobile ? 10 : 11 });
+  body += text(20, 52, (mobile ? l.splitSubMobile : l.splitSub).replace('{date}', dateFrom(matrix)), { size: mobile ? 10 : 11 });
   body += `<rect x="20" y="66" width="18" height="9" rx="2" fill="${colors.initial}"/>${text(44, 74, l.initial, { size: 10 })}`;
   body += `<rect x="${mobile ? 124 : 132}" y="66" width="18" height="9" rx="2" fill="${colors.total}"/>${text(mobile ? 148 : 156, 74, l.total, { size: 10 })}`;
 
@@ -163,7 +169,7 @@ function chunkChart(matrix, lang, mobile) {
   const xFor = (index) => left + (index / 2) * chartWidth;
   const yFor = (bytes) => top + chartHeight - (bytes / max) * chartHeight;
   let body = text(20, 30, mobile ? l.chunkTitleMobile : l.chunkTitle, { size: mobile ? 15 : 19, fill: colors.text, weight: 700 });
-  body += text(20, 52, `${l.chunkSub} · ${l.measured} ${dateFrom(matrix)}`, { size: mobile ? 10 : 11 });
+  body += text(20, 52, `${mobile ? l.chunkSubMobile : l.chunkSub} · ${l.measured} ${dateFrom(matrix)}`, { size: mobile ? 10 : 11 });
 
   bundlers.forEach((bundler, index) => {
     const x = 20 + index * (mobile ? 104 : 118);
@@ -211,7 +217,7 @@ function cacheChart(cache, lang, mobile) {
     rows.push(cache.comparisons.find((row) => row.bundler === bundler && row.strategy === 'vendor-chunk'));
   }
   let body = text(20, 30, mobile ? l.cacheTitleMobile : l.cacheTitle, { size: mobile ? 15 : 19, fill: colors.text, weight: 700 });
-  body += text(20, 52, `${l.cacheSub} · ${l.measured} ${cache.methodology.generatedAt.slice(0, 10)}`, { size: mobile ? 10 : 11 });
+  body += text(20, 52, `${mobile ? l.cacheSubMobile : l.cacheSub} · ${l.measured} ${cache.methodology.generatedAt.slice(0, 10)}`, { size: mobile ? 10 : 11 });
   body += `<rect x="20" y="66" width="18" height="9" rx="2" fill="${colors.total}"/>${text(44, 74, l.total, { size: 10 })}`;
   body += `<rect x="${mobile ? 116 : 112}" y="66" width="18" height="9" rx="2" fill="${colors.warning}"/>${text(mobile ? 140 : 136, 74, l.invalidated, { size: 10 })}`;
 
