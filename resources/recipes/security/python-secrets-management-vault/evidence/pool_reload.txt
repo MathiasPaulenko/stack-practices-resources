@@ -1,0 +1,11 @@
+== attempt 1: the naive pattern — mutate engine.url, dispose ==
+initial connect as v-token-app-read-PG4QCXBXZUPpnwhfe9...  OK
+after rotation connect: FAILS — the pool still uses the OLD credentials
+  (psycopg2.OperationalError) connection to server at "postgres" (172.23.0.2), port 5432 failed: FATAL
+why: pool._creator is frozen at create_engine() — mutating engine.url is a no-op for connections
+
+== attempt 2: creator callable reading current creds ==
+rotated: refreshed creds, dispose(), revoked old lease
+queries through rotation window: 49 ok (10 before rotation started), 0 errors
+zero errors — the pool picked up new credentials on the next connect after dispose
+pool now authenticates as: v-token-app-read-zUKoIYbhBLRgGbbrR3sU-17...

@@ -1,0 +1,43 @@
+GET /v1/sys/metrics?format=prometheus -> HTTP 200, 620 lines
+
+selected lines matching core/token/lease/database/runtime:
+  vault_database_Close{quantile="0.5"} NaN
+  vault_database_Close{quantile="0.9"} NaN
+  vault_database_Close{quantile="0.99"} NaN
+  vault_database_Close_sum 0.09675200283527374
+  vault_database_Close_count 1
+  vault_database_DeleteUser{quantile="0.5"} 20.002986907958984
+  vault_database_DeleteUser{quantile="0.9"} 20.893571853637695
+  vault_database_DeleteUser{quantile="0.99"} 38.76954650878906
+  vault_database_DeleteUser_sum 668.1554260253906
+  vault_database_DeleteUser_count 32
+  vault_database_Initialize{quantile="0.5"} NaN
+  vault_database_Initialize{quantile="0.9"} NaN
+  vault_database_Initialize{quantile="0.99"} NaN
+  vault_database_Initialize_sum 7.51619815826416
+  vault_database_Initialize_count 2
+  vault_database_NewUser{quantile="0.5"} 6.729051113128662
+  vault_database_NewUser{quantile="0.9"} 7.533699989318848
+  vault_database_NewUser{quantile="0.99"} 9.229755401611328
+  vault_database_NewUser_sum 215.08209323883057
+  vault_database_NewUser_count 32
+  vault_database_UpdateUser{quantile="0.5"} NaN
+  vault_database_UpdateUser{quantile="0.9"} NaN
+  vault_database_UpdateUser{quantile="0.99"} NaN
+  vault_database_UpdateUser_sum 3.54286789894104
+  vault_database_UpdateUser_count 1
+  vault_database_pgx_Close{quantile="0.5"} NaN
+  vault_database_pgx_Close{quantile="0.9"} NaN
+  vault_database_pgx_Close{quantile="0.99"} NaN
+  vault_database_pgx_Close_sum 0.13379299640655518
+  vault_database_pgx_Close_count 1
+  vault_database_pgx_DeleteUser{quantile="0.5"} 20.012575149536133
+  vault_database_pgx_DeleteUser{quantile="0.9"} 20.91126251220703
+  vault_database_pgx_DeleteUser{quantile="0.99"} 38.812049865722656
+  vault_database_pgx_DeleteUser_sum 668.7665615081787
+  vault_database_pgx_DeleteUser_count 32
+  vault_database_pgx_Initialize{quantile="0.5"} NaN
+  vault_database_pgx_Initialize{quantile="0.9"} NaN
+  vault_database_pgx_Initialize{quantile="0.99"} NaN
+  vault_database_pgx_Initialize_sum 7.560409069061279
+  vault_database_pgx_Initialize_count 2

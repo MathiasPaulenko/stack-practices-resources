@@ -1,0 +1,19 @@
+== step 1: generate dynamic credential ==
+lease_id:        database/creds/app-readonly/i6XBQLHg02kv8wEmGqzh67qf
+lease_duration:  300s
+username:        v-token-app-read-BtJKvgb5IO31TZXdv5MT-1796822180
+generation took: 9.7 ms
+pg_roles row:    rolname=v-token-app-read-BtJKvgb5IO31TZXdv5MT-1796822180  rolvaliduntil=2026-12-09 13:21:25+00:00
+
+== step 2: connect with the credential and run a query ==
+query result:    ('v-token-app-read-BtJKvgb5IO31TZXdv5MT-1796822180', datetime.datetime(2026, 12, 9, 13, 16, 20, 250976, tzinfo=datetime.timezone.utc))
+
+== step 3: renew the lease and watch VALID UNTIL move ==
+renewed lease:   +1800s granted by vault
+VALID UNTIL before: 2026-12-09 13:21:25+00:00
+VALID UNTIL after:  2026-12-09 13:46:25+00:00
+moved forward:   1500s
+
+== step 4: revoke the lease, role disappears ==
+pg_roles lookup after revoke: None
+connect after revoke: OperationalError: connection to server at "postgres" (172.23.0.2), port 5432 failed: FATAL:  password authentication failed for user "v-token-app-read-BtJKvgb5IO31TZXdv5MT-1796822180"

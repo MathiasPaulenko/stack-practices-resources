@@ -1,70 +1,49 @@
-# Gestión de Secretos en Python con HashiCorp Vault
+# HashiCorp Vault + Python — laboratorio verificado del ciclo de vida
 
-Código companion de la receta de StackPractices
-[Gestiona Secretos de Aplicación con HashiCorp Vault y Python](https://stackpractices.com/es/recipes/python-secrets-management-vault/).
+Laboratorio de evidencia ejecutable para la receta de StackPractices
+[Gestiona secretos de aplicación con HashiCorp Vault y Python](https://stackpractices.com/es/recipes/python-secrets-management-vault/).
 
-## Requisitos
+Cada salida mostrada en la página la producen los scripts de `lab/` contra un
+Vault dev real y PostgreSQL 16, y queda commiteada en `evidence/`.
 
-- Python 3.11+
-- [HashiCorp Vault CLI](https://developer.hashicorp.com/vault/install) (para el dev server usado en tests)
-- Docker (opcional, para el dev server con `docker-compose.yml`)
+## Estructura
 
-## Instalación
+- `docker-compose.yml` — Vault 1.18 dev + PostgreSQL 16 + runner Python
+- `lab/setup_vault.py` — setup idempotente: engine database, role, policy, AppRole, seed KV
+- `lab/exp_kv.py` — versionado KV v2, soft-delete, undelete → `evidence/kv_versioning.txt`
+- `lab/exp_lifecycle.py` — ciclo de vida de credenciales dinámicas con evidencia en `pg_roles` → `evidence/lifecycle.txt`
+- `lab/exp_failures.py` — credenciales revocadas, tokens expirados → `evidence/failures.txt`
+- `lab/exp_vault_down.py` — comportamiento con Vault caído → `evidence/vault_down.txt`
+- `lab/exp_pool_reload.py` — rotación de credenciales en un pool SQLAlchemy, patrón ingenuo vs correcto → `evidence/pool_reload.txt`
+- `lab/exp_churn.py` — latencia de generación de credenciales, n=30 → `evidence/churn.txt` / `churn.json`
+- `lab/exp_metrics.py` — scrape real de `/v1/sys/metrics` → `evidence/metrics_excerpt.txt` / `metrics_full.txt`
+- `lab/exp_approle.py` — login AppRole y límite de policy → `evidence/approle.txt`
+- `lab/vault_secret_manager.py` — wrapper thread-safe: renueva en uso, re-fetch al fallar
+- `lab/test_vault.py` — tests de integración contra el lab → `evidence/pytest_output.txt`
 
-```bash
-pip install -r requirements.txt
-```
-
-## Levantar el dev server de Vault
-
-Opción A — CLI local:
-
-```bash
-vault server -dev -dev-root-token-id=root
-export VAULT_ADDR=http://127.0.0.1:8200
-export VAULT_TOKEN=root
-```
-
-Opción B — Docker Compose:
+## Ejecutarlo
 
 ```bash
-docker compose up -d
-export VAULT_ADDR=http://127.0.0.1:8200
-export VAULT_TOKEN=root
+docker compose up -d --build
+docker compose exec lab python setup_vault.py
+docker compose exec lab python exp_lifecycle.py
+docker compose exec lab python -m pytest test_vault.py -v
 ```
 
-## Archivos
-
-| Archivo | Propósito |
-| --- | --- |
-| `vault_client.py` | Helper de conexión |
-| `static_secrets.py` | KV v2: guardar, leer, listar |
-| `dynamic_secrets.py` | Configuración del database secrets engine y generación de credenciales |
-| `lease_management.py` | Renovación y revocación de leases |
-| `vault_secret_manager.py` | Wrapper thread-safe con auto-renovación |
-| `approle_auth.py` | Autenticación AppRole |
-| `transit_encrypt.py` | Encriptación con motor Transit |
-| `kubernetes_auth.py` | Autenticación Kubernetes desde un pod |
-| `test_vault.py` | Suite de pytest (requiere el dev server) |
-
-## Ejecutar los tests
+Para el experimento de Vault caído: ejecuta la fase 1, para el contenedor, ejecuta la fase 2:
 
 ```bash
-pytest test_vault.py -v
+docker compose exec lab python exp_vault_down.py
+docker compose stop vault
+docker compose exec lab python exp_vault_down.py --phase2
+docker compose start vault
 ```
 
-## Ejecutar los ejemplos
+Ojo: el dev server guarda todo en memoria — reiniciar Vault borra la configuración
+del engine, así que re-ejecuta `setup_vault.py` tras cada reinicio.
 
-```bash
-python vault_client.py
-python static_secrets.py
-python dynamic_secrets.py
-python transit_encrypt.py
-```
+## Entorno de la evidencia commiteada
 
-## Notas de producción
-
-- Nunca uses el token `root` en producción. Usá AppRole o Kubernetes auth.
-- Habilitá audit logging (`vault audit enable file file_path=/var/log/vault/audit.log`).
-- Usá mTLS entre la aplicación y Vault.
-- Cacheá secretos localmente con un TTL corto para sobrevivir a cortes de Vault.
+Capturada el 2026-12-09 con Vault 1.18.5 (modo dev), PostgreSQL 16 (alpine),
+Python 3.12, hvac 2.3.0, SQLAlchemy 2.0.36, psycopg2 2.9.10 en Docker Desktop.
+Las latencias son de laboratorio de un solo nodo — orientativas en orden de magnitud, no benchmarks.

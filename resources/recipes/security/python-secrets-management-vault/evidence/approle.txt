@@ -1,0 +1,11 @@
+role_id:   5283aab0-155d-45a6-c65e-213cd97544ef
+secret_id: ee64fc4c... (rotated per deploy in production)
+token:     hvs.CAESIKWC...  policies=['app-readonly', 'default']  ttl=600s
+
+== token can do what the policy allows ==
+read database/creds/app-readonly: OK (username v-approle-app-read-Dwal56qnRYD...)
+read secret/app/payments: OK (keys: ['stripe_key', 'webhook_secret'])
+
+== and nothing else ==
+list sys/mounts: 403 Forbidden — policy boundary enforced
+write secret/app/payments: 403 Forbidden — read-only as designed

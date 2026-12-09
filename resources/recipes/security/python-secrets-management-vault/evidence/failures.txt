@@ -1,0 +1,9 @@
+== failure 1: revocation kills live pooled connections ==
+connection open, SELECT 1 works: (1,)
+lease revoked: database/creds/app-readonly/JBBuysNCttda6FcSdngQe7qH
+same connection after revoke: SELECT 1 -> (1,) (session survives!)
+new connection after revoke: OperationalError: connection to server at "postgres" (172.23.0.2), port 5432 failed: FATAL:  password authentication failed for user "v-token-app-read-3ueRsbL5qZbQB5StIuiA-1796822250"
+
+== failure 2: expired vault token ==
+token created with ttl=3s: ...jY4Rzg
+read with expired token: hvac.exceptions.Forbidden (HTTP 403): 2 errors occurred:

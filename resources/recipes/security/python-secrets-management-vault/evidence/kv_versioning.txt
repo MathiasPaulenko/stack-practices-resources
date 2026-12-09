@@ -1,0 +1,11 @@
+== write v1, overwrite with v2 (fresh path per run: app/demo-kv) ==
+current read:    version=2  value=key-version-2
+pinned version 1: key-version-1  (old versions stay readable)
+
+== soft delete latest, then read ==
+read after delete: hvac.exceptions.InvalidPath — even though v1 still exists,
+  reading without version 404s because latest is soft-deleted
+but pinned version 1 still reads fine: key-version-1
+
+== undelete latest ==
+read after undelete: version=2  value=key-version-2

@@ -1,0 +1,13 @@
+== vault is DOWN. what the app sees ==
+generate new creds: requests.exceptions.ConnectionError
+  first line: HTTPConnectionPool(host='vault', port=8200): Max retries exceeded with url: /v1/database/creds/app-readonly (C
+renew existing lease: ConnectionError — renewal fails too
+
+consequence: a credential already fetched keeps working in postgres
+until its VALID UNTIL passes — vault being down does not revoke anything.
+
+verification: with vault DOWN, a credential issued before the outage still
+connects to postgres fine (SELECT 1 works) — the failure mode is purely
+"can't mint or renew", not "existing access dies".
+note: in docker compose, stopping vault also removes its DNS entry — the
+error surface is DNS resolution, same class as any network partition.

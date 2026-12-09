@@ -1,0 +1,9 @@
+dynamic credential generation latency, n=30, vault dev + postgres 16 on docker desktop
+min:    6.8 ms
+median: 7.9 ms
+mean:   7.9 ms
+p90:    8.8 ms
+max:    11.1 ms
+
+at median latency and 1 credential per app start: negligible.
+at 1 credential per REQUEST with ttl=60s: every request pays ~8 ms + postgres CREATE ROLE churn.

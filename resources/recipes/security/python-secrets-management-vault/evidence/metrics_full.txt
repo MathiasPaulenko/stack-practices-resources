@@ -1,0 +1,620 @@
+# HELP core_leadership_lost Total time that a high-availability cluster node last maintained leadership
+# TYPE core_leadership_lost summary
+core_leadership_lost{quantile="0.5"} NaN
+core_leadership_lost{quantile="0.9"} NaN
+core_leadership_lost{quantile="0.99"} NaN
+core_leadership_lost_sum 0
+core_leadership_lost_count 0
+# HELP core_leadership_setup_failed Time taken by the most recent leadership setup failure
+# TYPE core_leadership_setup_failed summary
+core_leadership_setup_failed{quantile="0.5"} NaN
+core_leadership_setup_failed{quantile="0.9"} NaN
+core_leadership_setup_failed{quantile="0.99"} NaN
+core_leadership_setup_failed_sum 0
+core_leadership_setup_failed_count 0
+# HELP core_step_down Time required to step down cluster leadership
+# TYPE core_step_down summary
+core_step_down{quantile="0.5"} NaN
+core_step_down{quantile="0.9"} NaN
+core_step_down{quantile="0.99"} NaN
+core_step_down_sum 0
+core_step_down_count 0
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{quantile="0"} 8.7832e-05
+go_gc_duration_seconds{quantile="0.25"} 8.7832e-05
+go_gc_duration_seconds{quantile="0.5"} 0.000209544
+go_gc_duration_seconds{quantile="0.75"} 0.000209544
+go_gc_duration_seconds{quantile="1"} 0.000209544
+go_gc_duration_seconds_sum 0.000297376
+go_gc_duration_seconds_count 2
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes 9.223372036854776e+18
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines 243
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{version="go1.23.6"} 1
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes 7.7317176e+07
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 9.206184e+07
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes 1.502372e+06
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total 100577
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes 3.916328e+06
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes 7.7317176e+07
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes 3.620864e+06
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes 8.1133568e+07
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects 299530
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes 3.555328e+06
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes 8.4754432e+07
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds 1.7968221198210418e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total 400107
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes 38400
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes 46800
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes 796960
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes 799680
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes 1.09609552e+08
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes 4.818876e+06
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes 3.2768e+06
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes 3.2768e+06
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes 9.9115288e+07
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads 32
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads 31
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 0.83
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 162389
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 217319
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 10
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.7946624e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.7968221191e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.672495104e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19
+# HELP vault_barrier_delete vault_barrier_delete
+# TYPE vault_barrier_delete summary
+vault_barrier_delete{quantile="0.5"} 0.009879999794065952
+vault_barrier_delete{quantile="0.9"} 0.016150999814271927
+vault_barrier_delete{quantile="0.99"} 0.027350999414920807
+vault_barrier_delete_sum 0.5808320009382442
+vault_barrier_delete_count 70
+# HELP vault_barrier_estimated_encryptions vault_barrier_estimated_encryptions
+# TYPE vault_barrier_estimated_encryptions counter
+vault_barrier_estimated_encryptions{term="1"} 122
+# HELP vault_barrier_get vault_barrier_get
+# TYPE vault_barrier_get summary
+vault_barrier_get{quantile="0.5"} 0.004550000187009573
+vault_barrier_get{quantile="0.9"} 0.021640999242663383
+vault_barrier_get{quantile="0.99"} 0.030280999839305878
+vault_barrier_get_sum 5.542352004325949
+vault_barrier_get_count 666
+# HELP vault_barrier_list vault_barrier_list
+# TYPE vault_barrier_list summary
+vault_barrier_list{quantile="0.5"} NaN
+vault_barrier_list{quantile="0.9"} NaN
+vault_barrier_list{quantile="0.99"} NaN
+vault_barrier_list_sum 0.0791419999441132
+vault_barrier_list_count 52
+# HELP vault_barrier_put vault_barrier_put
+# TYPE vault_barrier_put summary
+vault_barrier_put{quantile="0.5"} 0.010870000347495079
+vault_barrier_put{quantile="0.9"} 0.02932099997997284
+vault_barrier_put{quantile="0.99"} 0.0660720020532608
+vault_barrier_put_sum 1.633993997471407
+vault_barrier_put_count 120
+# HELP vault_cache_hit vault_cache_hit
+# TYPE vault_cache_hit counter
+vault_cache_hit 508
+# HELP vault_cache_miss vault_cache_miss
+# TYPE vault_cache_miss counter
+vault_cache_miss 119
+# HELP vault_cache_write vault_cache_write
+# TYPE vault_cache_write counter
+vault_cache_write 52
+# HELP vault_core_active vault_core_active
+# TYPE vault_core_active gauge
+vault_core_active{cluster="vault-cluster-491d65df"} 1
+# HELP vault_core_check_token vault_core_check_token
+# TYPE vault_core_check_token summary
+vault_core_check_token{quantile="0.5"} 0.03900099918246269
+vault_core_check_token{quantile="0.9"} 0.05569100007414818
+vault_core_check_token{quantile="0.99"} 0.0792120024561882
+vault_core_check_token_sum 4.401142038870603
+vault_core_check_token_count 89
+# HELP vault_core_fetch_acl_and_token vault_core_fetch_acl_and_token
+# TYPE vault_core_fetch_acl_and_token summary
+vault_core_fetch_acl_and_token{quantile="0.5"} 0.008910000324249268
+vault_core_fetch_acl_and_token{quantile="0.9"} 0.014170999638736248
+vault_core_fetch_acl_and_token{quantile="0.99"} 0.02259100042283535
+vault_core_fetch_acl_and_token_sum 0.8115870007313788
+vault_core_fetch_acl_and_token_count 89
+# HELP vault_core_handle_request vault_core_handle_request
+# TYPE vault_core_handle_request summary
+vault_core_handle_request{quantile="0.5"} 9.732976913452148
+vault_core_handle_request{quantile="0.9"} 20.90384864807129
+vault_core_handle_request{quantile="0.99"} 39.31584167480469
+vault_core_handle_request_sum 1040.1940222904086
+vault_core_handle_request_count 89
+# HELP vault_core_in_flight_requests vault_core_in_flight_requests
+# TYPE vault_core_in_flight_requests gauge
+vault_core_in_flight_requests{cluster="vault-cluster-491d65df"} 1
+# HELP vault_core_locked_users vault_core_locked_users
+# TYPE vault_core_locked_users gauge
+vault_core_locked_users 0
+# HELP vault_core_mount_table_num_entries vault_core_mount_table_num_entries
+# TYPE vault_core_mount_table_num_entries gauge
+vault_core_mount_table_num_entries{cluster="vault-cluster-491d65df",local="false",type="auth"} 2
+vault_core_mount_table_num_entries{cluster="vault-cluster-491d65df",local="false",type="logical"} 4
+vault_core_mount_table_num_entries{cluster="vault-cluster-491d65df",local="true",type="auth"} 0
+vault_core_mount_table_num_entries{cluster="vault-cluster-491d65df",local="true",type="logical"} 1
+# HELP vault_core_mount_table_size vault_core_mount_table_size
+# TYPE vault_core_mount_table_size gauge
+vault_core_mount_table_size{cluster="vault-cluster-491d65df",local="false",type="auth"} 382
+vault_core_mount_table_size{cluster="vault-cluster-491d65df",local="false",type="logical"} 638
+vault_core_mount_table_size{cluster="vault-cluster-491d65df",local="true",type="auth"} 56
+vault_core_mount_table_size{cluster="vault-cluster-491d65df",local="true",type="logical"} 300
+# HELP vault_core_performance_standby vault_core_performance_standby
+# TYPE vault_core_performance_standby gauge
+vault_core_performance_standby{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_post_unseal vault_core_post_unseal
+# TYPE vault_core_post_unseal summary
+vault_core_post_unseal{quantile="0.5"} NaN
+vault_core_post_unseal{quantile="0.9"} NaN
+vault_core_post_unseal{quantile="0.99"} NaN
+vault_core_post_unseal_sum 10.261697769165039
+vault_core_post_unseal_count 2
+# HELP vault_core_pre_seal vault_core_pre_seal
+# TYPE vault_core_pre_seal summary
+vault_core_pre_seal{quantile="0.5"} NaN
+vault_core_pre_seal{quantile="0.9"} NaN
+vault_core_pre_seal{quantile="0.99"} NaN
+vault_core_pre_seal_sum 0.14307299256324768
+vault_core_pre_seal_count 1
+# HELP vault_core_replication_build_progress vault_core_replication_build_progress
+# TYPE vault_core_replication_build_progress gauge
+vault_core_replication_build_progress{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_build_total vault_core_replication_build_total
+# TYPE vault_core_replication_build_total gauge
+vault_core_replication_build_total{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_dr_primary vault_core_replication_dr_primary
+# TYPE vault_core_replication_dr_primary gauge
+vault_core_replication_dr_primary{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_dr_secondary vault_core_replication_dr_secondary
+# TYPE vault_core_replication_dr_secondary gauge
+vault_core_replication_dr_secondary{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_performance_primary vault_core_replication_performance_primary
+# TYPE vault_core_replication_performance_primary gauge
+vault_core_replication_performance_primary{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_performance_secondary vault_core_replication_performance_secondary
+# TYPE vault_core_replication_performance_secondary gauge
+vault_core_replication_performance_secondary{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_reindex_stage vault_core_replication_reindex_stage
+# TYPE vault_core_replication_reindex_stage gauge
+vault_core_replication_reindex_stage{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_replication_write_undo_logs vault_core_replication_write_undo_logs
+# TYPE vault_core_replication_write_undo_logs gauge
+vault_core_replication_write_undo_logs{cluster="vault-cluster-491d65df"} 0
+# HELP vault_core_unseal vault_core_unseal
+# TYPE vault_core_unseal summary
+vault_core_unseal{quantile="0.5"} NaN
+vault_core_unseal{quantile="0.9"} NaN
+vault_core_unseal{quantile="0.99"} NaN
+vault_core_unseal_sum 4.256296157836914
+vault_core_unseal_count 1
+# HELP vault_core_unsealed vault_core_unsealed
+# TYPE vault_core_unsealed gauge
+vault_core_unsealed{cluster=""} 0
+vault_core_unsealed{cluster="vault-cluster-491d65df"} 1
+# HELP vault_database_Close vault_database_Close
+# TYPE vault_database_Close summary
+vault_database_Close{quantile="0.5"} NaN
+vault_database_Close{quantile="0.9"} NaN
+vault_database_Close{quantile="0.99"} NaN
+vault_database_Close_sum 0.09675200283527374
+vault_database_Close_count 1
+# HELP vault_database_DeleteUser vault_database_DeleteUser
+# TYPE vault_database_DeleteUser summary
+vault_database_DeleteUser{quantile="0.5"} 20.002986907958984
+vault_database_DeleteUser{quantile="0.9"} 20.893571853637695
+vault_database_DeleteUser{quantile="0.99"} 38.76954650878906
+vault_database_DeleteUser_sum 668.1554260253906
+vault_database_DeleteUser_count 32
+# HELP vault_database_Initialize vault_database_Initialize
+# TYPE vault_database_Initialize summary
+vault_database_Initialize{quantile="0.5"} NaN
+vault_database_Initialize{quantile="0.9"} NaN
+vault_database_Initialize{quantile="0.99"} NaN
+vault_database_Initialize_sum 7.51619815826416
+vault_database_Initialize_count 2
+# HELP vault_database_NewUser vault_database_NewUser
+# TYPE vault_database_NewUser summary
+vault_database_NewUser{quantile="0.5"} 6.729051113128662
+vault_database_NewUser{quantile="0.9"} 7.533699989318848
+vault_database_NewUser{quantile="0.99"} 9.229755401611328
+vault_database_NewUser_sum 215.08209323883057
+vault_database_NewUser_count 32
+# HELP vault_database_UpdateUser vault_database_UpdateUser
+# TYPE vault_database_UpdateUser summary
+vault_database_UpdateUser{quantile="0.5"} NaN
+vault_database_UpdateUser{quantile="0.9"} NaN
+vault_database_UpdateUser{quantile="0.99"} NaN
+vault_database_UpdateUser_sum 3.54286789894104
+vault_database_UpdateUser_count 1
+# HELP vault_database_pgx_Close vault_database_pgx_Close
+# TYPE vault_database_pgx_Close summary
+vault_database_pgx_Close{quantile="0.5"} NaN
+vault_database_pgx_Close{quantile="0.9"} NaN
+vault_database_pgx_Close{quantile="0.99"} NaN
+vault_database_pgx_Close_sum 0.13379299640655518
+vault_database_pgx_Close_count 1
+# HELP vault_database_pgx_DeleteUser vault_database_pgx_DeleteUser
+# TYPE vault_database_pgx_DeleteUser summary
+vault_database_pgx_DeleteUser{quantile="0.5"} 20.012575149536133
+vault_database_pgx_DeleteUser{quantile="0.9"} 20.91126251220703
+vault_database_pgx_DeleteUser{quantile="0.99"} 38.812049865722656
+vault_database_pgx_DeleteUser_sum 668.7665615081787
+vault_database_pgx_DeleteUser_count 32
+# HELP vault_database_pgx_Initialize vault_database_pgx_Initialize
+# TYPE vault_database_pgx_Initialize summary
+vault_database_pgx_Initialize{quantile="0.5"} NaN
+vault_database_pgx_Initialize{quantile="0.9"} NaN
+vault_database_pgx_Initialize{quantile="0.99"} NaN
+vault_database_pgx_Initialize_sum 7.560409069061279
+vault_database_pgx_Initialize_count 2
+# HELP vault_database_pgx_NewUser vault_database_pgx_NewUser
+# TYPE vault_database_pgx_NewUser summary
+vault_database_pgx_NewUser{quantile="0.5"} 6.7406768798828125
+vault_database_pgx_NewUser{quantile="0.9"} 7.550500869750977
+vault_database_pgx_NewUser{quantile="0.99"} 9.297257423400879
+vault_database_pgx_NewUser_sum 215.61931848526
+vault_database_pgx_NewUser_count 32
+# HELP vault_database_pgx_UpdateUser vault_database_pgx_UpdateUser
+# TYPE vault_database_pgx_UpdateUser summary
+vault_database_pgx_UpdateUser{quantile="0.5"} NaN
+vault_database_pgx_UpdateUser{quantile="0.9"} NaN
+vault_database_pgx_UpdateUser{quantile="0.99"} NaN
+vault_database_pgx_UpdateUser_sum 3.5761890411376953
+vault_database_pgx_UpdateUser_count 1
+# HELP vault_expire_num_irrevocable_leases vault_expire_num_irrevocable_leases
+# TYPE vault_expire_num_irrevocable_leases gauge
+vault_expire_num_irrevocable_leases 0
+# HELP vault_expire_num_leases vault_expire_num_leases
+# TYPE vault_expire_num_leases gauge
+vault_expire_num_leases 2
+# HELP vault_expire_register vault_expire_register
+# TYPE vault_expire_register summary
+vault_expire_register{quantile="0.5"} 0.08078200370073318
+vault_expire_register{quantile="0.9"} 0.10849300026893616
+vault_expire_register{quantile="0.99"} 0.14026300609111786
+vault_expire_register_sum 2.4510690085589886
+vault_expire_register_count 32
+# HELP vault_expire_register_auth vault_expire_register_auth
+# TYPE vault_expire_register_auth summary
+vault_expire_register_auth{quantile="0.5"} NaN
+vault_expire_register_auth{quantile="0.9"} NaN
+vault_expire_register_auth{quantile="0.99"} NaN
+vault_expire_register_auth_sum 0.11497200280427933
+vault_expire_register_auth_count 1
+# HELP vault_expire_renew vault_expire_renew
+# TYPE vault_expire_renew summary
+vault_expire_renew{quantile="0.5"} NaN
+vault_expire_renew{quantile="0.9"} NaN
+vault_expire_renew{quantile="0.99"} NaN
+vault_expire_renew_sum 3.8117949962615967
+vault_expire_renew_count 1
+# HELP vault_expire_revoke vault_expire_revoke
+# TYPE vault_expire_revoke summary
+vault_expire_revoke{quantile="0.5"} 20.183780670166016
+vault_expire_revoke{quantile="0.9"} 21.076845169067383
+vault_expire_revoke{quantile="0.99"} 39.16313934326172
+vault_expire_revoke_sum 674.6895766705275
+vault_expire_revoke_count 33
+# HELP vault_expire_revoke_by_token vault_expire_revoke_by_token
+# TYPE vault_expire_revoke_by_token summary
+vault_expire_revoke_by_token{quantile="0.5"} NaN
+vault_expire_revoke_by_token{quantile="0.9"} NaN
+vault_expire_revoke_by_token{quantile="0.99"} NaN
+vault_expire_revoke_by_token_sum 0.05029100179672241
+vault_expire_revoke_by_token_count 1
+# HELP vault_expire_revoke_common vault_expire_revoke_common
+# TYPE vault_expire_revoke_common summary
+vault_expire_revoke_common{quantile="0.5"} 20.175519943237305
+vault_expire_revoke_common{quantile="0.9"} 21.072416305541992
+vault_expire_revoke_common{quantile="0.99"} 39.12928009033203
+vault_expire_revoke_common_sum 674.5208446327597
+vault_expire_revoke_common_count 34
+# HELP vault_policy_get_policy vault_policy_get_policy
+# TYPE vault_policy_get_policy summary
+vault_policy_get_policy{quantile="0.5"} 0.002560999942943454
+vault_policy_get_policy{quantile="0.9"} 0.0037700000684708357
+vault_policy_get_policy{quantile="0.99"} 0.005549999885261059
+vault_policy_get_policy_sum 0.5301339943544008
+vault_policy_get_policy_count 97
+# HELP vault_policy_set_policy vault_policy_set_policy
+# TYPE vault_policy_set_policy summary
+vault_policy_set_policy{quantile="0.5"} NaN
+vault_policy_set_policy{quantile="0.9"} NaN
+vault_policy_set_policy{quantile="0.99"} NaN
+vault_policy_set_policy_sum 0.04913200065493584
+vault_policy_set_policy_count 2
+# HELP vault_rollback_attempt vault_rollback_attempt
+# TYPE vault_rollback_attempt summary
+vault_rollback_attempt{quantile="0.5"} NaN
+vault_rollback_attempt{quantile="0.9"} NaN
+vault_rollback_attempt{quantile="0.99"} NaN
+vault_rollback_attempt_sum 0.821350010111928
+vault_rollback_attempt_count 7
+# HELP vault_rollback_inflight vault_rollback_inflight
+# TYPE vault_rollback_inflight gauge
+vault_rollback_inflight 3
+# HELP vault_rollback_queued vault_rollback_queued
+# TYPE vault_rollback_queued gauge
+vault_rollback_queued 0
+# HELP vault_rollback_waiting vault_rollback_waiting
+# TYPE vault_rollback_waiting summary
+vault_rollback_waiting{quantile="0.5"} NaN
+vault_rollback_waiting{quantile="0.9"} NaN
+vault_rollback_waiting{quantile="0.99"} NaN
+vault_rollback_waiting_sum 0.17959099635481834
+vault_rollback_waiting_count 6
+# HELP vault_route_create_auth_approle_ vault_route_create_auth_approle_
+# TYPE vault_route_create_auth_approle_ summary
+vault_route_create_auth_approle_{quantile="0.5"} NaN
+vault_route_create_auth_approle_{quantile="0.9"} NaN
+vault_route_create_auth_approle_{quantile="0.99"} NaN
+vault_route_create_auth_approle__sum 0.07787200063467026
+vault_route_create_auth_approle__count 1
+# HELP vault_route_create_database_ vault_route_create_database_
+# TYPE vault_route_create_database_ summary
+vault_route_create_database_{quantile="0.5"} NaN
+vault_route_create_database_{quantile="0.9"} NaN
+vault_route_create_database_{quantile="0.99"} NaN
+vault_route_create_database__sum 4.247132919728756
+vault_route_create_database__count 2
+# HELP vault_route_create_secret_ vault_route_create_secret_
+# TYPE vault_route_create_secret_ summary
+vault_route_create_secret_{quantile="0.5"} NaN
+vault_route_create_secret_{quantile="0.9"} NaN
+vault_route_create_secret_{quantile="0.99"} NaN
+vault_route_create_secret__sum 0.31329700350761414
+vault_route_create_secret__count 2
+# HELP vault_route_delete_secret_ vault_route_delete_secret_
+# TYPE vault_route_delete_secret_ summary
+vault_route_delete_secret_{quantile="0.5"} NaN
+vault_route_delete_secret_{quantile="0.9"} NaN
+vault_route_delete_secret_{quantile="0.99"} NaN
+vault_route_delete_secret__sum 0.11180300265550613
+vault_route_delete_secret__count 1
+# HELP vault_route_read_database_ vault_route_read_database_
+# TYPE vault_route_read_database_ summary
+vault_route_read_database_{quantile="0.5"} 6.85736083984375
+vault_route_read_database_{quantile="0.9"} 7.680853843688965
+vault_route_read_database_{quantile="0.99"} 9.519392013549805
+vault_route_read_database__sum 219.50616979599
+vault_route_read_database__count 32
+# HELP vault_route_read_secret_ vault_route_read_secret_
+# TYPE vault_route_read_secret_ summary
+vault_route_read_secret_{quantile="0.5"} NaN
+vault_route_read_secret_{quantile="0.9"} NaN
+vault_route_read_secret_{quantile="0.99"} NaN
+vault_route_read_secret__sum 0.3903280086815357
+vault_route_read_secret__count 4
+# HELP vault_route_read_sys_ vault_route_read_sys_
+# TYPE vault_route_read_sys_ summary
+vault_route_read_sys_{quantile="0.5"} NaN
+vault_route_read_sys_{quantile="0.9"} NaN
+vault_route_read_sys_{quantile="0.99"} NaN
+vault_route_read_sys__sum 0.30529700964689255
+vault_route_read_sys__count 3
+# HELP vault_route_renew_database_ vault_route_renew_database_
+# TYPE vault_route_renew_database_ summary
+vault_route_renew_database_{quantile="0.5"} NaN
+vault_route_renew_database_{quantile="0.9"} NaN
+vault_route_renew_database_{quantile="0.99"} NaN
+vault_route_renew_database__sum 3.6677019596099854
+vault_route_renew_database__count 1
+# HELP vault_route_revoke_database_ vault_route_revoke_database_
+# TYPE vault_route_revoke_database_ summary
+vault_route_revoke_database_{quantile="0.5"} 20.064435958862305
+vault_route_revoke_database_{quantile="0.9"} 20.969104766845703
+vault_route_revoke_database_{quantile="0.99"} 38.90864181518555
+vault_route_revoke_database__sum 670.6128177642822
+vault_route_revoke_database__count 32
+# HELP vault_route_rollback vault_route_rollback
+# TYPE vault_route_rollback summary
+vault_route_rollback{quantile="0.5"} NaN
+vault_route_rollback{quantile="0.9"} NaN
+vault_route_rollback{quantile="0.99"} NaN
+vault_route_rollback_sum 0.6878350274637341
+vault_route_rollback_count 7
+# HELP vault_route_update_auth_token_ vault_route_update_auth_token_
+# TYPE vault_route_update_auth_token_ summary
+vault_route_update_auth_token_{quantile="0.5"} NaN
+vault_route_update_auth_token_{quantile="0.9"} NaN
+vault_route_update_auth_token_{quantile="0.99"} NaN
+vault_route_update_auth_token__sum 0.2753260061144829
+vault_route_update_auth_token__count 2
+# HELP vault_route_update_database_ vault_route_update_database_
+# TYPE vault_route_update_database_ summary
+vault_route_update_database_{quantile="0.5"} NaN
+vault_route_update_database_{quantile="0.9"} NaN
+vault_route_update_database_{quantile="0.99"} NaN
+vault_route_update_database__sum 3.9333029873669147
+vault_route_update_database__count 2
+# HELP vault_route_update_secret_ vault_route_update_secret_
+# TYPE vault_route_update_secret_ summary
+vault_route_update_secret_{quantile="0.5"} NaN
+vault_route_update_secret_{quantile="0.9"} NaN
+vault_route_update_secret_{quantile="0.99"} NaN
+vault_route_update_secret__sum 0.12313299998641014
+vault_route_update_secret__count 2
+# HELP vault_route_update_sys_ vault_route_update_sys_
+# TYPE vault_route_update_sys_ summary
+vault_route_update_sys_{quantile="0.5"} 20.20446014404297
+vault_route_update_sys_{quantile="0.9"} 21.091035842895508
+vault_route_update_sys_{quantile="0.99"} 39.19409942626953
+vault_route_update_sys__sum 802.0020949393511
+vault_route_update_sys__count 38
+# HELP vault_runtime_alloc_bytes vault_runtime_alloc_bytes
+# TYPE vault_runtime_alloc_bytes gauge
+vault_runtime_alloc_bytes 7.7298632e+07
+# HELP vault_runtime_free_count vault_runtime_free_count
+# TYPE vault_runtime_free_count gauge
+vault_runtime_free_count 100577
+# HELP vault_runtime_gc_pause_ns vault_runtime_gc_pause_ns
+# TYPE vault_runtime_gc_pause_ns summary
+vault_runtime_gc_pause_ns{quantile="0.5"} NaN
+vault_runtime_gc_pause_ns{quantile="0.9"} NaN
+vault_runtime_gc_pause_ns{quantile="0.99"} NaN
+vault_runtime_gc_pause_ns_sum 297376
+vault_runtime_gc_pause_ns_count 2
+# HELP vault_runtime_heap_objects vault_runtime_heap_objects
+# TYPE vault_runtime_heap_objects gauge
+vault_runtime_heap_objects 299433
+# HELP vault_runtime_malloc_count vault_runtime_malloc_count
+# TYPE vault_runtime_malloc_count gauge
+vault_runtime_malloc_count 400010
+# HELP vault_runtime_num_goroutines vault_runtime_num_goroutines
+# TYPE vault_runtime_num_goroutines gauge
+vault_runtime_num_goroutines 238
+# HELP vault_runtime_sys_bytes vault_runtime_sys_bytes
+# TYPE vault_runtime_sys_bytes gauge
+vault_runtime_sys_bytes 9.9115288e+07
+# HELP vault_runtime_total_gc_pause_ns vault_runtime_total_gc_pause_ns
+# TYPE vault_runtime_total_gc_pause_ns gauge
+vault_runtime_total_gc_pause_ns 297376
+# HELP vault_runtime_total_gc_runs vault_runtime_total_gc_runs
+# TYPE vault_runtime_total_gc_runs gauge
+vault_runtime_total_gc_runs 2
+# HELP vault_seal_decrypt vault_seal_decrypt
+# TYPE vault_seal_decrypt counter
+vault_seal_decrypt{seal_wrapper_name="shamir"} 1
+# HELP vault_seal_decrypt_time vault_seal_decrypt_time
+# TYPE vault_seal_decrypt_time summary
+vault_seal_decrypt_time{seal_wrapper_name="shamir",quantile="0.5"} NaN
+vault_seal_decrypt_time{seal_wrapper_name="shamir",quantile="0.9"} NaN
+vault_seal_decrypt_time{seal_wrapper_name="shamir",quantile="0.99"} NaN
+vault_seal_decrypt_time_sum{seal_wrapper_name="shamir"} 0.014260999858379364
+vault_seal_decrypt_time_count{seal_wrapper_name="shamir"} 1
+# HELP vault_seal_encrypt vault_seal_encrypt
+# TYPE vault_seal_encrypt counter
+vault_seal_encrypt{seal_wrapper_name="shamir"} 1
+# HELP vault_seal_encrypt_time vault_seal_encrypt_time
+# TYPE vault_seal_encrypt_time summary
+vault_seal_encrypt_time{seal_wrapper_name="shamir",quantile="0.5"} NaN
+vault_seal_encrypt_time{seal_wrapper_name="shamir",quantile="0.9"} NaN
+vault_seal_encrypt_time{seal_wrapper_name="shamir",quantile="0.99"} NaN
+vault_seal_encrypt_time_sum{seal_wrapper_name="shamir"} 0.024529999122023582
+vault_seal_encrypt_time_count{seal_wrapper_name="shamir"} 1
+# HELP vault_secret_lease_creation vault_secret_lease_creation
+# TYPE vault_secret_lease_creation counter
+vault_secret_lease_creation{cluster="vault-cluster-491d65df",creation_ttl="10m",mount_point="database/",namespace="root",secret_engine="database"} 32
+# HELP vault_token_create vault_token_create
+# TYPE vault_token_create summary
+vault_token_create{quantile="0.5"} NaN
+vault_token_create{quantile="0.9"} NaN
+vault_token_create{quantile="0.99"} NaN
+vault_token_create_sum 0.34488798677921295
+vault_token_create_count 2
+# HELP vault_token_createAccessor vault_token_createAccessor
+# TYPE vault_token_createAccessor summary
+vault_token_createAccessor{quantile="0.5"} NaN
+vault_token_createAccessor{quantile="0.9"} NaN
+vault_token_createAccessor{quantile="0.99"} NaN
+vault_token_createAccessor_sum 0.035711999982595444
+vault_token_createAccessor_count 2
+# HELP vault_token_create_root vault_token_create_root
+# TYPE vault_token_create_root counter
+vault_token_create_root 2
+# HELP vault_token_creation vault_token_creation
+# TYPE vault_token_creation counter
+vault_token_creation{auth_method="token",cluster="vault-cluster-491d65df",creation_ttl="1m",mount_point="auth/token/",namespace="root",token_type="service"} 1
+# HELP vault_token_lookup vault_token_lookup
+# TYPE vault_token_lookup summary
+vault_token_lookup{quantile="0.5"} 0.055511001497507095
+vault_token_lookup{quantile="0.9"} 0.08486200124025345
+vault_token_lookup{quantile="0.99"} 0.21235500276088715
+vault_token_lookup_sum 6.691294005140662
+vault_token_lookup_count 155
+# HELP vault_token_revoke_tree vault_token_revoke_tree
+# TYPE vault_token_revoke_tree summary
+vault_token_revoke_tree{quantile="0.5"} NaN
+vault_token_revoke_tree{quantile="0.9"} NaN
+vault_token_revoke_tree{quantile="0.99"} NaN
+vault_token_revoke_tree_sum 0.10451299697160721
+vault_token_revoke_tree_count 1
+# HELP vault_token_store vault_token_store
+# TYPE vault_token_store summary
+vault_token_store{quantile="0.5"} NaN
+vault_token_store{quantile="0.9"} NaN
+vault_token_store{quantile="0.99"} NaN
+vault_token_store_sum 0.007040000054985285
+vault_token_store_count 1

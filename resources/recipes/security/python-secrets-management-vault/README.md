@@ -1,70 +1,49 @@
-# Python Secrets Management with HashiCorp Vault
+# HashiCorp Vault + Python — verified lifecycle lab
 
-Companion code for the StackPractices recipe
+Runnable evidence lab for the StackPractices recipe
 [Manage Application Secrets with HashiCorp Vault and Python](https://stackpractices.com/recipes/python-secrets-management-vault/).
 
-## Requirements
+Every output shown on the page is produced by the scripts in `lab/` against a real
+Vault dev server and PostgreSQL 16, and committed under `evidence/`.
 
-- Python 3.11+
-- [HashiCorp Vault CLI](https://developer.hashicorp.com/vault/install) (for the dev server used in tests)
-- Docker (optional, for the `docker-compose.yml` dev server)
+## Layout
 
-## Setup
+- `docker-compose.yml` — Vault 1.18 dev server + PostgreSQL 16 + Python runner
+- `lab/setup_vault.py` — idempotent setup: database engine, role, policy, AppRole, KV seed
+- `lab/exp_kv.py` — KV v2 versioning, soft-delete, undelete → `evidence/kv_versioning.txt`
+- `lab/exp_lifecycle.py` — dynamic credential lifecycle with `pg_roles` evidence → `evidence/lifecycle.txt`
+- `lab/exp_failures.py` — revoked credentials, expired tokens → `evidence/failures.txt`
+- `lab/exp_vault_down.py` — Vault outage behavior → `evidence/vault_down.txt`
+- `lab/exp_pool_reload.py` — credential rotation through a SQLAlchemy pool, naive vs correct pattern → `evidence/pool_reload.txt`
+- `lab/exp_churn.py` — credential generation latency, n=30 → `evidence/churn.txt` / `churn.json`
+- `lab/exp_metrics.py` — real `/v1/sys/metrics` scrape → `evidence/metrics_excerpt.txt` / `metrics_full.txt`
+- `lab/exp_approle.py` — AppRole login and policy boundary → `evidence/approle.txt`
+- `lab/vault_secret_manager.py` — thread-safe wrapper: renew-at-use, re-fetch on failure
+- `lab/test_vault.py` — integration tests against the live lab → `evidence/pytest_output.txt`
 
-```bash
-pip install -r requirements.txt
-```
-
-## Run the dev Vault server
-
-Option A — local CLI:
-
-```bash
-vault server -dev -dev-root-token-id=root
-export VAULT_ADDR=http://127.0.0.1:8200
-export VAULT_TOKEN=root
-```
-
-Option B — Docker Compose:
+## Run it
 
 ```bash
-docker compose up -d
-export VAULT_ADDR=http://127.0.0.1:8200
-export VAULT_TOKEN=root
+docker compose up -d --build
+docker compose exec lab python setup_vault.py
+docker compose exec lab python exp_lifecycle.py
+docker compose exec lab python -m pytest test_vault.py -v
 ```
 
-## Files
-
-| File | Purpose |
-| --- | --- |
-| `vault_client.py` | Connection helper |
-| `static_secrets.py` | KV v2 store, read, list |
-| `dynamic_secrets.py` | Database secrets engine setup and credential generation |
-| `lease_management.py` | Lease renewal and revocation |
-| `vault_secret_manager.py` | Thread-safe wrapper with auto-renewal |
-| `approle_auth.py` | AppRole authentication |
-| `transit_encrypt.py` | Transit engine encrypt/decrypt |
-| `kubernetes_auth.py` | Kubernetes authentication from a pod |
-| `test_vault.py` | pytest suite (requires the dev server) |
-
-## Run the tests
+For the Vault-outage experiment, run phase 1, stop the vault container, run phase 2:
 
 ```bash
-pytest test_vault.py -v
+docker compose exec lab python exp_vault_down.py
+docker compose stop vault
+docker compose exec lab python exp_vault_down.py --phase2
+docker compose start vault
 ```
 
-## Run the examples
+Note: the dev server stores everything in memory — restarting vault wipes the
+engine configuration, so re-run `setup_vault.py` after a restart.
 
-```bash
-python vault_client.py
-python static_secrets.py
-python dynamic_secrets.py
-python transit_encrypt.py
-```
+## Environment of the committed evidence
 
-## Production notes
-
-- Never use the `root` token in production. Use AppRole or Kubernetes auth.
-- Enable audit logging (`vault audit enable file file_path=/var/log/vault/audit.log`).
-- Use mTLS between the application and Vault.
-- Cache secrets locally with a short TTL to survive Vault outages.
+Captured 2026-12-09 with Vault 1.18.5 (dev mode), PostgreSQL 16 (alpine),
+Python 3.12, hvac 2.3.0, SQLAlchemy 2.0.36, psycopg2 2.9.10 on Docker Desktop.
+Latencies are single-node lab numbers — order-of-magnitude indicative, not benchmarks.

@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 8 items
+
+test_vault.py::TestDynamicCredentials::test_generated_credential_connects PASSED [ 12%]
+test_vault.py::TestDynamicCredentials::test_revoked_credential_cannot_connect PASSED [ 25%]
+test_vault.py::TestDynamicCredentials::test_renewal_extends_validity PASSED [ 37%]
+test_vault.py::TestVaultSecretManager::test_first_call_fetches PASSED    [ 50%]
+test_vault.py::TestVaultSecretManager::test_cached_within_ttl PASSED     [ 62%]
+test_vault.py::TestVaultSecretManager::test_close_revokes_lease PASSED   [ 75%]
+test_vault.py::TestKV::test_versioning PASSED                            [ 87%]
+test_vault.py::TestKV::test_soft_delete_hides_latest_but_keeps_pinned PASSED [100%]
+
+=============================== warnings summary ===============================
+test_vault.py::TestKV::test_versioning
+  /app/test_vault.py:77: DeprecationWarning: The raise_on_deleted_version parameter will change its default value to False in hvac v3.0.0. The current default of True will presere previous behavior. To use the old behavior with no warning, explicitly set this value to True. See https://github.com/hvac/hvac/pull/907
+    current = vault_client.secrets.kv.v2.read_secret_version(path=path)
+

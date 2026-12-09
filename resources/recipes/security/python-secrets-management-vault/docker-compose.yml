@@ -1,7 +1,7 @@
 services:
   vault:
     image: hashicorp/vault:1.18
-    container_name: vault-dev
+    container_name: vault-lab
     ports:
       - "8200:8200"
     environment:
@@ -10,3 +10,43 @@ services:
     cap_add:
       - IPC_LOCK
     command: server -dev
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://127.0.0.1:8200/v1/sys/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: vault-lab-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres-admin-pw
+      POSTGRES_DB: appdb
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d appdb"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  lab:
+    build: ./lab
+    container_name: vault-lab-runner
+    depends_on:
+      vault:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      VAULT_ADDR: "http://vault:8200"
+      VAULT_TOKEN: "root"
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: postgres-admin-pw
+      PGDATABASE: appdb
+    volumes:
+      - ./lab:/app
+      - ./evidence:/evidence
+    command: sleep infinity
