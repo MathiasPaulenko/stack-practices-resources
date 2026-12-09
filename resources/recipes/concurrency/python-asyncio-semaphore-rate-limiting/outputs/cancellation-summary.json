@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "case": "async-with-cancelled-waiter-or-body",
+      "permit_available_after_cancellation": true
+    },
+    {
+      "case": "async-with-exception-in-body",
+      "permit_available_after_exception": true
+    },
+    {
+      "case": "manual-acquire-without-finally",
+      "permit_available_after_manual_cleanup": true,
+      "permit_available_without_release": false
+    },
+    {
+      "case": "bounded-semaphore-double-release",
+      "error": "BoundedSemaphore released too many times",
+      "raised_value_error": true
+    },
+    {
+      "case": "acquisition-timeout-under-saturation",
+      "permit_available_after_release": true,
+      "shed_load": true
+    }
+  ],
+  "expectations": {
+    "acquisition-timeout-under-saturation": "caller sheds load instead of waiting forever",
+    "async-with-cancelled-waiter-or-body": "permit returns",
+    "async-with-exception-in-body": "permit returns",
+    "bounded-semaphore-double-release": "ValueError",
+    "manual-acquire-without-finally": "permit does not return until manually released"
+  },
+  "probe_timeout_s": 0.15
+}

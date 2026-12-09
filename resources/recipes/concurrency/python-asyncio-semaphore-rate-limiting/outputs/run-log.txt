@@ -1,0 +1,54 @@
+running control experiment
+control unlimited-no-reject r1: 0.12s max-in-flight=60 429=0
+control unlimited r1: 0.12s max-in-flight=11 429=50
+control semaphore r1: 0.64s max-in-flight=10 429=0
+control connector-limit r1: 0.65s max-in-flight=10 429=0
+control rate-limiter r1: 3.75s max-in-flight=2 429=0
+control semaphore+rate-limiter r1: 3.75s max-in-flight=2 429=0
+control bounded-queue r1: 0.65s max-in-flight=10 429=0
+control unlimited-no-reject r2: 0.12s max-in-flight=60 429=0
+control unlimited r2: 0.12s max-in-flight=11 429=50
+control semaphore r2: 0.66s max-in-flight=10 429=0
+control connector-limit r2: 0.65s max-in-flight=10 429=0
+control rate-limiter r2: 3.75s max-in-flight=2 429=0
+control semaphore+rate-limiter r2: 3.75s max-in-flight=2 429=0
+control bounded-queue r2: 0.65s max-in-flight=10 429=0
+control unlimited-no-reject r3: 0.13s max-in-flight=60 429=0
+control unlimited r3: 0.12s max-in-flight=11 429=50
+control semaphore r3: 0.65s max-in-flight=10 429=0
+control connector-limit r3: 0.65s max-in-flight=10 429=0
+control rate-limiter r3: 3.75s max-in-flight=2 429=0
+control semaphore+rate-limiter r3: 3.76s max-in-flight=2 429=0
+control bounded-queue r3: 0.65s max-in-flight=10 429=0
+running latency experiment
+latency semaphore 50ms r1: start-rate=193.1/s max-in-flight=10
+latency rate-limiter 50ms r1: start-rate=16.1/s max-in-flight=1
+latency semaphore 200ms r1: start-rate=56.6/s max-in-flight=10
+latency rate-limiter 200ms r1: start-rate=16.1/s max-in-flight=4
+latency semaphore 50ms r2: start-rate=189.7/s max-in-flight=10
+latency rate-limiter 50ms r2: start-rate=16.1/s max-in-flight=1
+latency semaphore 200ms r2: start-rate=56.7/s max-in-flight=10
+latency rate-limiter 200ms r2: start-rate=16.1/s max-in-flight=4
+latency semaphore 50ms r3: start-rate=189.5/s max-in-flight=10
+latency rate-limiter 50ms r3: start-rate=16.1/s max-in-flight=1
+latency semaphore 200ms r3: start-rate=55.2/s max-in-flight=10
+latency rate-limiter 200ms r3: start-rate=16.2/s max-in-flight=4
+running memory/task-creation experiment
+memory gather-task-per-item r1: peak-delta=3.95 MiB tasks=3000
+memory bounded-queue-worker-pool r1: peak-delta=0.02 MiB tasks=10
+memory gather-task-per-item r2: peak-delta=3.95 MiB tasks=3000
+memory bounded-queue-worker-pool r2: peak-delta=0.02 MiB tasks=10
+memory gather-task-per-item r3: peak-delta=3.95 MiB tasks=3000
+memory bounded-queue-worker-pool r3: peak-delta=0.02 MiB tasks=10
+running per-host experiment
+per-host shared-semaphore r1: fast-finish=0.75s slow-finish=0.63s
+per-host per-host-semaphores r1: fast-finish=0.25s slow-finish=1.24s
+per-host connector-per-host r1: fast-finish=0.24s slow-finish=1.24s
+per-host shared-semaphore r2: fast-finish=0.74s slow-finish=0.62s
+per-host per-host-semaphores r2: fast-finish=0.24s slow-finish=1.23s
+per-host connector-per-host r2: fast-finish=0.25s slow-finish=1.23s
+per-host shared-semaphore r3: fast-finish=0.74s slow-finish=0.62s
+per-host per-host-semaphores r3: fast-finish=0.25s slow-finish=1.23s
+per-host connector-per-host r3: fast-finish=0.24s slow-finish=1.23s
+running cancellation/permit experiment
+cancellation permit checks written

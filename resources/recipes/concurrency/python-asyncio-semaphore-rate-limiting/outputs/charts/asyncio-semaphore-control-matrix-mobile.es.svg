@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="850" viewBox="0 0 640 850" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="40.0" font-size="22" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Seis controles de fan-out medidos</text>
+<text x="40.0" y="71.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">60 requests contra un endpoint local de 100 ms. El servidor frágil devuelve 429 por encima</text>
+<text x="40.0" y="89.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">de 10 requests en vuelo.</text>
+<text x="235.0" y="126.0" font-size="13" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">máximo observado en vuelo</text>
+<text x="30.0" y="158.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">sin límite — sonda</text>
+<text x="30.0" y="177.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">0.12s · 481/s · 60 tasks</text>
+<rect x="235.0" y="145.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="145.0" width="375.0" height="18.0" fill="#dc2626" rx="4" opacity="1.0" />
+<text x="617.0" y="159.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">60</text>
+<rect x="235.0" y="171.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="171.0" width="0.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="169.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×0</text>
+<text x="30.0" y="216.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">sin límite — frágil</text>
+<text x="30.0" y="235.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">0.12s · 514/s · 60 tasks</text>
+<rect x="235.0" y="203.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="203.0" width="68.8" height="18.0" fill="#dc2626" rx="4" opacity="1.0" />
+<text x="310.8" y="217.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">11</text>
+<rect x="235.0" y="229.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="229.0" width="375.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="227.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×50</text>
+<text x="30.0" y="274.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Semaphore(10)</text>
+<text x="30.0" y="293.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">0.65s · 93/s · 60 tasks</text>
+<rect x="235.0" y="261.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="261.0" width="62.5" height="18.0" fill="#2563eb" rx="4" opacity="1.0" />
+<text x="304.5" y="275.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">10</text>
+<rect x="235.0" y="287.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="287.0" width="0.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="285.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×0</text>
+<text x="30.0" y="332.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">TCPConnector(limit=10)</text>
+<text x="30.0" y="351.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">0.65s · 93/s · 60 tasks</text>
+<rect x="235.0" y="319.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="319.0" width="62.5" height="18.0" fill="#2563eb" rx="4" opacity="1.0" />
+<text x="304.5" y="333.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">10</text>
+<rect x="235.0" y="345.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="345.0" width="0.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="343.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×0</text>
+<text x="30.0" y="390.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">limiter estricto, objetivo 20/s</text>
+<text x="30.0" y="409.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">3.75s · 16/s · 60 tasks</text>
+<rect x="235.0" y="377.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="377.0" width="12.5" height="18.0" fill="#2563eb" rx="4" opacity="1.0" />
+<text x="254.5" y="391.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">2</text>
+<rect x="235.0" y="403.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="403.0" width="0.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="401.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×0</text>
+<text x="30.0" y="448.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Semaphore + limiter estricto</text>
+<text x="30.0" y="467.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">3.75s · 16/s · 60 tasks</text>
+<rect x="235.0" y="435.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="435.0" width="12.5" height="18.0" fill="#2563eb" rx="4" opacity="1.0" />
+<text x="254.5" y="449.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">2</text>
+<rect x="235.0" y="461.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="461.0" width="0.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="459.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×0</text>
+<text x="30.0" y="506.0" font-size="13" fill="#172033" font-weight="600" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">cola acotada, 10 workers</text>
+<text x="30.0" y="525.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">0.65s · 92/s · 10 tasks</text>
+<rect x="235.0" y="493.0" width="375.0" height="18.0" fill="#f8fafc" rx="4" opacity="1.0" />
+<rect x="235.0" y="493.0" width="62.5" height="18.0" fill="#2563eb" rx="4" opacity="1.0" />
+<text x="304.5" y="507.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">10</text>
+<rect x="235.0" y="519.0" width="375.0" height="10.0" fill="#f8fafc" rx="3" opacity="1.0" />
+<rect x="235.0" y="519.0" width="0.0" height="10.0" fill="#ea580c" rx="3" opacity="1.0" />
+<text x="608.0" y="517.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">429 ×0</text>
+<line x1="235.0" y1="136.0" x2="235.0" y2="540.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="235.0" y="560.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0</text>
+<line x1="297.5" y1="136.0" x2="297.5" y2="540.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="297.5" y="560.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">10</text>
+<line x1="422.5" y1="136.0" x2="422.5" y2="540.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="422.5" y="560.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">30</text>
+<line x1="610.0" y1="136.0" x2="610.0" y2="540.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="610.0" y="560.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">60</text>
+<line x1="297.5" y1="136.0" x2="297.5" y2="540.0" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" />
+<text x="235.0" y="108.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">máximo observado en vuelo / 429</text>
+<text x="40.0" y="828.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Fuente: harness local aiohttp, mediana de 3 ejecuciones, generado el 2026-12-09. Microbenchmark, no una garantía de producción.</text>
+</svg>

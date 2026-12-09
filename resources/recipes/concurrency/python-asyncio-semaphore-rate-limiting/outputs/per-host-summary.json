@@ -1,0 +1,41 @@
+[
+  {
+    "duration_median_s": 0.739,
+    "errors_total": 0,
+    "fast_finish_max_s": 0.748,
+    "fast_finish_median_s": 0.739,
+    "fast_finish_min_s": 0.739,
+    "fast_mean_acquire_wait_median_ms": 646.124,
+    "fast_server_max_in_flight_median": 10.0,
+    "mechanism": "shared-semaphore",
+    "repetitions": 3,
+    "slow_finish_median_s": 0.616,
+    "slow_server_max_in_flight_median": 10.0
+  },
+  {
+    "duration_median_s": 1.233,
+    "errors_total": 0,
+    "fast_finish_max_s": 0.247,
+    "fast_finish_median_s": 0.245,
+    "fast_finish_min_s": 0.244,
+    "fast_mean_acquire_wait_median_ms": 90.316,
+    "fast_server_max_in_flight_median": 5.0,
+    "mechanism": "per-host-semaphores",
+    "repetitions": 3,
+    "slow_finish_median_s": 1.233,
+    "slow_server_max_in_flight_median": 5.0
+  },
+  {
+    "duration_median_s": 1.235,
+    "errors_total": 0,
+    "fast_finish_max_s": 0.245,
+    "fast_finish_median_s": 0.245,
+    "fast_finish_min_s": 0.244,
+    "fast_mean_acquire_wait_median_ms": 0.0,
+    "fast_server_max_in_flight_median": 5.0,
+    "mechanism": "connector-per-host",
+    "repetitions": 3,
+    "slow_finish_median_s": 1.235,
+    "slow_server_max_in_flight_median": 5.0
+  }
+]

@@ -1,31 +1,54 @@
-# asyncio.Semaphore: Limitar Llamadas API Concurrentes en Python
+# Laboratorio de control de fan-out con asyncio.Semaphore
 
-Código companion para la [receta de StackPractices](https://stackpractices.com/es/recipes/python-asyncio-semaphore-rate-limiting/).
+Código companion de la [receta de StackPractices](https://stackpractices.com/es/recipes/python-asyncio-semaphore-rate-limiting/).
+
+No es una colección de snippets simulados sobre semáforos. Es un harness cliente/servidor local que mide qué cambia cuando el mismo workload se controla sin límite, con `asyncio.Semaphore`, `aiohttp.TCPConnector`, un `aiolimiter.AsyncLimiter` estricto y una cola acotada con worker pool.
 
 ## Requisitos
 
 - Python 3.11+
-- Sin dependencias externas para los patrones 1, 3, 4, 5, 6, 7 (solo stdlib)
-- El patrón 2 es simulado (sin llamadas HTTP reales)
+- Dependencias en `requirements.txt`
+- No llama a ninguna API ni servicio externo; los servidores son procesos locales de `aiohttp` en `127.0.0.1`
 
-## Ejecución
+## Ejecutar todo el laboratorio
 
 ```bash
-python semaphore_examples.py 1   # Semáforo Básico
-python semaphore_examples.py 2   # Limitación de Tasa en API
-python semaphore_examples.py 3   # Limitador de Cubo de Tokens
-python semaphore_examples.py 4   # Limitación por Host
-python semaphore_examples.py 5   # Pool de Conexiones de BD
-python semaphore_examples.py 6   # Ajuste Dinámico de Concurrencia
-python semaphore_examples.py 7   # Semáforo con Timeout
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python run_all.py
+python make_charts.py
 ```
 
-## Patrones
+La ejecución tarda menos de un minuto en un escritorio normal. Gran parte de ese tiempo es intencional: el rate limiter estricto espacia los inicios en vez de terminar el lote lo antes posible.
 
-1. **Semáforo Básico** — 10 workers con máximo 3 concurrentes
-2. **Limitación de Tasa en API** — 20 URLs con máximo 5 concurrentes (simulado)
-3. **Limitador de Cubo de Tokens** — 10 peticiones a 5/seg con capacidad de burst 10
-4. **Limitación por Host** — semáforo separado por hostname, máximo 2 por host
-5. **Pool de Conexiones de BD** — 30 queries con máximo 10 concurrentes (simulado)
-6. **Ajuste Dinámico de Concurrencia** — semáforo adaptativo que sube con éxitos
-7. **Semáforo con Timeout** — 10 tareas con timeout de 0.1s, algunas intencionalmente lentas
+`python semaphore_examples.py` ejecuta una smoke test pequeña del patrón canónico con semáforo, sin repetir toda la matriz.
+
+## Qué se mide
+
+| Experimento | Script | Pregunta |
+|---|---|---|
+| Matriz de control | `control_experiment.py` | ¿Cómo difieren fan-out ilimitado, semáforo, connector limit, rate limiter estricto, combinación y cola acotada en requests en vuelo, 429, duración, throughput, espera de adquisición y número de tasks? |
+| Inversión de latencia | `latency_experiment.py` | ¿Un semáforo fijo sigue imponiendo la misma tasa de inicio cuando la latencia del endpoint pasa de 50 ms a 200 ms? |
+| Memoria por creación de tasks | `memory_experiment.py` | ¿Un semáforo evita que `gather` cree una task por item de entrada? |
+| Aislamiento ante host lento | `per_host_experiment.py` | ¿Qué pasa con un endpoint rápido cuando el trabajo lento se envía primero bajo un cupo compartido, semáforos por host o `TCPConnector(limit_per_host=5)`? |
+| Conservación de permisos | `cancellation_experiment.py` | ¿Vuelven los permisos tras cancelación y excepciones? ¿Qué pasa con acquire manual, doble release y timeout de adquisición? |
+
+Los eventos crudos de requests están en CSV bajo `outputs/`; las medianas y rangos agregados están en JSON. `outputs/run-log.txt` es la salida de consola exacta de la ejecución commiteada. `outputs/experiment-metadata.json` registra Python, plataforma, versiones de dependencias y metodología.
+
+## Evidencia generada
+
+`make_charts.py` lee solo los JSON agregados y genera los SVG de `outputs/charts/` en inglés y español, en variantes desktop y móvil:
+
+- `asyncio-semaphore-control-matrix*.svg`
+- `asyncio-semaphore-rate-latency*.svg`
+- `asyncio-semaphore-memory-tasks*.svg`
+- `asyncio-semaphore-slow-host*.svg`
+
+Los gráficos son artefactos reproducibles, no ilustraciones dibujadas a mano.
+
+## Caveats de interpretación
+
+Son microbenchmarks locales. Sirven para comparar mecanismos bajo latencia controlada; no son promesas de throughput para una red de producción. El limiter estricto se configuró con un objetivo de 20 inicios/segundo, pero la tasa observada en la máquina Windows de prueba fue de unos 16 inicios/segundo por la temporización del scheduler. Eso es aceptable en un rate limiter —es un control de techo, no una garantía de throughput— y el artículo usa los valores medidos.
+
+El experimento de memoria usa `tracemalloc`, así que mide allocations de objetos Python rastreados por el intérprete, no RSS total. El workload usa unidades de trabajo diminutas a propósito para aislar la creación de tasks y objetos de cola.

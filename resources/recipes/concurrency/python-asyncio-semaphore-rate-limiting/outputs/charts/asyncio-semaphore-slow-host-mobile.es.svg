@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="40.0" font-size="22" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">El aislamiento por host protege el carril</text>
+<text x="40.0" y="69.0" font-size="22" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">rápido, con un coste</text>
+<text x="40.0" y="100.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">20 requests lentas se encolan antes que 20 rápidas. Host lento: 300 ms; host rápido: 50 ms.</text>
+<line x1="105.0" y1="540.0" x2="580.0" y2="540.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="95.0" y="544.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">0</text>
+<line x1="105.0" y1="471.6" x2="580.0" y2="471.6" stroke="#dbe2ea" stroke-width="1" />
+<text x="95.0" y="475.6" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">0.25</text>
+<line x1="105.0" y1="403.2" x2="580.0" y2="403.2" stroke="#dbe2ea" stroke-width="1" />
+<text x="95.0" y="407.2" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">0.5</text>
+<line x1="105.0" y1="334.8" x2="580.0" y2="334.8" stroke="#dbe2ea" stroke-width="1" />
+<text x="95.0" y="338.8" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">0.75</text>
+<line x1="105.0" y1="266.4" x2="580.0" y2="266.4" stroke="#dbe2ea" stroke-width="1" />
+<text x="95.0" y="270.4" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">1</text>
+<line x1="105.0" y1="198.0" x2="580.0" y2="198.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="95.0" y="202.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">1.25</text>
+<rect x="138.0" y="337.8" width="39.2" height="202.2" fill="#0891b2" rx="5" opacity="1.0" />
+<text x="157.6" y="329.8" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0.74s</text>
+<rect x="191.2" y="371.5" width="39.2" height="168.5" fill="#7c3aed" rx="5" opacity="1.0" />
+<text x="210.8" y="363.5" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0.62s</text>
+<text x="184.2" y="570.0" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">Semaphore(10) compartido</text>
+<rect x="296.3" y="473.0" width="39.2" height="67.0" fill="#0891b2" rx="5" opacity="1.0" />
+<text x="315.9" y="465.0" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0.24s</text>
+<rect x="349.5" y="202.7" width="39.2" height="337.3" fill="#7c3aed" rx="5" opacity="1.0" />
+<text x="369.1" y="194.7" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">1.23s</text>
+<text x="342.5" y="570.0" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">semáforos por host</text>
+<rect x="454.7" y="473.0" width="39.2" height="67.0" fill="#0891b2" rx="5" opacity="1.0" />
+<text x="474.2" y="465.0" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0.24s</text>
+<rect x="507.8" y="202.1" width="39.2" height="337.9" fill="#7c3aed" rx="5" opacity="1.0" />
+<text x="527.4" y="194.1" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">1.24s</text>
+<text x="500.8" y="570.0" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">limit_per_host=5</text>
+<rect x="40.0" y="606.0" width="14.0" height="14.0" fill="#0891b2" rx="3" opacity="1.0" />
+<text x="62.0" y="618.0" font-size="12" fill="#172033" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">carril rápido terminado</text>
+<rect x="300.0" y="606.0" width="14.0" height="14.0" fill="#7c3aed" rx="3" opacity="1.0" />
+<text x="322.0" y="618.0" font-size="12" fill="#172033" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">carril lento terminado</text>
+<text x="40.0" y="668.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Fuente: harness local aiohttp, mediana de 3 ejecuciones, generado el 2026-12-09. Microbenchmark, no una garantía de producción.</text>
+</svg>

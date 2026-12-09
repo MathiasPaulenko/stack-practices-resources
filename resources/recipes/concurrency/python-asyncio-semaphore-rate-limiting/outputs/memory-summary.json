@@ -1,0 +1,20 @@
+[
+  {
+    "items_per_run": 3000,
+    "peak_traced_mib_max": 3.9519,
+    "peak_traced_mib_median": 3.9459,
+    "peak_traced_mib_min": 3.9459,
+    "repetitions": 3,
+    "shape": "gather-task-per-item",
+    "tasks_created": 3000
+  },
+  {
+    "items_per_run": 3000,
+    "peak_traced_mib_max": 0.0197,
+    "peak_traced_mib_median": 0.0197,
+    "peak_traced_mib_min": 0.0197,
+    "repetitions": 3,
+    "shape": "bounded-queue-worker-pool",
+    "tasks_created": 10
+  }
+]

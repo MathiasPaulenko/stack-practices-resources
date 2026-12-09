@@ -1,0 +1,54 @@
+[
+  {
+    "completion_throughput_median_rps": 16.101,
+    "duration_median_s": 3.727,
+    "errors_total": 0,
+    "latency_ms": 50,
+    "mechanism": "rate-limiter",
+    "p95_acquire_wait_median_ms": 3480.066,
+    "repetitions": 3,
+    "server_max_in_flight_median": 1.0,
+    "start_rate_max_rps": 16.148,
+    "start_rate_median_rps": 16.103,
+    "start_rate_min_rps": 16.102
+  },
+  {
+    "completion_throughput_median_rps": 15.512,
+    "duration_median_s": 3.868,
+    "errors_total": 0,
+    "latency_ms": 200,
+    "mechanism": "rate-limiter",
+    "p95_acquire_wait_median_ms": 3481.39,
+    "repetitions": 3,
+    "server_max_in_flight_median": 4.0,
+    "start_rate_max_rps": 16.188,
+    "start_rate_median_rps": 16.096,
+    "start_rate_min_rps": 16.083
+  },
+  {
+    "completion_throughput_median_rps": 160.798,
+    "duration_median_s": 0.373,
+    "errors_total": 0,
+    "latency_ms": 50,
+    "mechanism": "semaphore",
+    "p95_acquire_wait_median_ms": 308.92,
+    "repetitions": 3,
+    "server_max_in_flight_median": 10.0,
+    "start_rate_max_rps": 193.133,
+    "start_rate_median_rps": 189.744,
+    "start_rate_min_rps": 189.508
+  },
+  {
+    "completion_throughput_median_rps": 47.702,
+    "duration_median_s": 1.258,
+    "errors_total": 0,
+    "latency_ms": 200,
+    "mechanism": "semaphore",
+    "p95_acquire_wait_median_ms": 1039.618,
+    "repetitions": 3,
+    "server_max_in_flight_median": 10.0,
+    "start_rate_max_rps": 56.681,
+    "start_rate_median_rps": 56.65,
+    "start_rate_min_rps": 55.2
+  }
+]

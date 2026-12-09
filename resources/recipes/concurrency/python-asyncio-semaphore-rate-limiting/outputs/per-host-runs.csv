@@ -1,0 +1,10 @@
+mechanism,repetition,requests,duration_s,fast_finish_s,slow_finish_s,fast_server_max_in_flight,slow_server_max_in_flight,errors,fast_mean_acquire_wait_ms,slow_mean_acquire_wait_ms
+shared-semaphore,1,40,0.748,0.748,0.625,10,10,0,655.28,155.896
+per-host-semaphores,1,40,1.237,0.247,1.237,5,5,0,90.316,462.825
+connector-per-host,1,40,1.238,0.245,1.238,5,5,0,0.0,0.0
+shared-semaphore,2,40,0.739,0.739,0.616,10,10,0,645.523,152.993
+per-host-semaphores,2,40,1.233,0.244,1.233,5,5,0,89.97,460.883
+connector-per-host,2,40,1.235,0.245,1.235,5,5,0,0.0,0.0
+shared-semaphore,3,40,0.739,0.739,0.616,10,10,0,646.124,152.935
+per-host-semaphores,3,40,1.233,0.245,1.233,5,5,0,90.578,461.449
+connector-per-host,3,40,1.23,0.244,1.23,5,5,0,0.0,0.0

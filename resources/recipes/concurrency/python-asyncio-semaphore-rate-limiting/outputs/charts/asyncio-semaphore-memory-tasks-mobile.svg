@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="40.0" font-size="22" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">A semaphore does not bound task creation</text>
+<text x="40.0" y="71.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">3,000 logical items. Peak Python allocations measured with tracemalloc; this excludes</text>
+<text x="40.0" y="89.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">interpreter and OS memory.</text>
+<line x1="235.0" y1="130.0" x2="235.0" y2="352.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="235.0" y="378.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0.01</text>
+<line x1="335.0" y1="130.0" x2="335.0" y2="352.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="335.0" y="378.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">0.1</text>
+<line x1="435.0" y1="130.0" x2="435.0" y2="352.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="435.0" y="378.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">1</text>
+<line x1="535.0" y1="130.0" x2="535.0" y2="352.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="535.0" y="378.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">10</text>
+<text x="40.0" y="170.0" font-size="14" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">gather: task per item</text>
+<text x="40.0" y="192.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">3000 tasks created</text>
+<rect x="235.0" y="150.0" width="300.0" height="34.0" fill="#f8fafc" rx="5" opacity="1.0" />
+<rect x="235.0" y="150.0" width="259.6" height="34.0" fill="#ea580c" rx="5" opacity="1.0" />
+<text x="504.6" y="173.0" font-size="13" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">3.95 MiB</text>
+<text x="40.0" y="288.0" font-size="14" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">bounded queue: 10 workers</text>
+<text x="40.0" y="310.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">10 tasks created</text>
+<rect x="235.0" y="268.0" width="300.0" height="34.0" fill="#f8fafc" rx="5" opacity="1.0" />
+<rect x="235.0" y="268.0" width="29.4" height="34.0" fill="#059669" rx="5" opacity="1.0" />
+<text x="274.4" y="291.0" font-size="13" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">0.02 MiB</text>
+<text x="235.0" y="410.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">peak traced MiB (log scale)</text>
+<text x="40.0" y="538.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Source: local aiohttp harness, median of 3 runs, generated 2026-12-09. Microbenchmark, not a production guarantee.</text>
+</svg>

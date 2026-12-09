@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40.0" y="46.0" font-size="28" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">The same semaphore changes rate when latency changes</text>
+<text x="40.0" y="83.0" font-size="14" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Measured start rate for 60 requests. The limiter target was 20 starts/second; Windows timer scheduling pulled the observed value below</text>
+<text x="40.0" y="104.0" font-size="14" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">the target.</text>
+<line x1="120.0" y1="440.0" x2="1065.0" y2="440.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="110.0" y="444.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">0</text>
+<line x1="120.0" y1="412.4" x2="1065.0" y2="412.4" stroke="#dbe2ea" stroke-width="1" />
+<text x="110.0" y="416.4" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">20</text>
+<line x1="120.0" y1="371.0" x2="1065.0" y2="371.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="110.0" y="375.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">50</text>
+<line x1="120.0" y1="302.0" x2="1065.0" y2="302.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="110.0" y="306.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">100</text>
+<line x1="120.0" y1="233.0" x2="1065.0" y2="233.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="110.0" y="237.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">150</text>
+<line x1="120.0" y1="164.0" x2="1065.0" y2="164.0" stroke="#dbe2ea" stroke-width="1" />
+<text x="110.0" y="168.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">200</text>
+<line x1="120.0" y1="412.4" x2="1065.0" y2="412.4" stroke="#059669" stroke-width="2" stroke-dasharray="6 4" />
+<text x="1061.0" y="405.4" font-size="11" fill="#059669" font-weight="400" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif">target 20/s</text>
+<rect x="261.2" y="178.2" width="86.0" height="261.8" fill="#2563eb" rx="5" opacity="1.0" />
+<text x="304.2" y="170.2" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">189.7/s</text>
+<rect x="365.2" y="417.8" width="86.0" height="22.2" fill="#7c3aed" rx="5" opacity="1.0" />
+<text x="408.2" y="409.8" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">16.1/s</text>
+<text x="356.2" y="470.0" font-size="13" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">50 ms latency</text>
+<rect x="733.8" y="361.8" width="86.0" height="78.2" fill="#2563eb" rx="5" opacity="1.0" />
+<text x="776.8" y="353.8" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">56.6/s</text>
+<rect x="837.8" y="417.8" width="86.0" height="22.2" fill="#7c3aed" rx="5" opacity="1.0" />
+<text x="880.8" y="409.8" font-size="12" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">16.1/s</text>
+<text x="828.8" y="470.0" font-size="13" fill="#172033" font-weight="700" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif">200 ms latency</text>
+<rect x="40.0" y="506.0" width="14.0" height="14.0" fill="#2563eb" rx="3" opacity="1.0" />
+<text x="62.0" y="518.0" font-size="12" fill="#172033" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Semaphore(10)</text>
+<rect x="190.0" y="506.0" width="14.0" height="14.0" fill="#7c3aed" rx="3" opacity="1.0" />
+<text x="212.0" y="518.0" font-size="12" fill="#172033" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">AsyncLimiter strict</text>
+<text x="40.0" y="568.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Source: local aiohttp harness, median of 3 runs, generated 2026-12-09. Microbenchmark, not a production guarantee.</text>
+</svg>
