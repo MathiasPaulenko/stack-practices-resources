@@ -6,11 +6,12 @@ after your existing login flow has verified the first factor.
 """
 
 import base64
+import hashlib
 import io
 import os
 
 import qrcode
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel
 
 from totp_service import TOTPService
@@ -71,10 +72,12 @@ def create_challenge(body: ChallengeRequest):
 
 
 @app.post("/2fa/verify")
-def verify(body: VerifyRequest, response: Response):
+def verify(body: VerifyRequest, response: Response, request: Request):
     if not service.consume_challenge(body.challenge_id, body.user_id):
         raise HTTPException(status_code=401, detail="invalid_or_expired_challenge")
-    result = service.verify(body.user_id, body.token, rate_limit_key=f"user:{body.user_id}")
+    client_ip = request.client.host if request.client else "unknown"
+    rate_key = hashlib.sha256(f"{body.user_id}|{client_ip}".encode()).hexdigest()[:32]
+    result = service.verify(body.user_id, body.token, rate_limit_key=rate_key)
     if result.status == "accepted":
         return {"status": "accepted"}
     if result.status == "rate_limited":

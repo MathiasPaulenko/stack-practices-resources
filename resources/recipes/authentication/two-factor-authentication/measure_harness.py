@@ -82,6 +82,11 @@ def run_json_command(command: list[str], cwd: Path = ROOT) -> dict:
 def java_probe() -> dict:
     maven = os.environ.get("MVN") or shutil.which("mvn")
     if maven is None:
+        committed = RESULTS / "java_totp.json"
+        if committed.exists():
+            probe = json.loads(committed.read_text(encoding="utf-8"))
+            probe["reused_committed_result"] = "mvn not on PATH"
+            return probe
         return {"skipped": "mvn not on PATH; committed results were measured with Maven 3.9.9 and JDK 21"}
     subprocess.run([maven, "-q", "-DskipTests", "compile"], cwd=ROOT, check=True)
     return run_json_command([maven, "-q", "exec:java"], cwd=ROOT)

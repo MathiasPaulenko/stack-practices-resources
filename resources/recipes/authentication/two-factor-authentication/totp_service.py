@@ -126,7 +126,7 @@ class TOTPService:
     @staticmethod
     def _hash_backup_code(code: str) -> str:
         normalized = code.replace("-", "").replace(" ", "").upper()
-        return hashlib.sha256(normalized.encode("ascii")).hexdigest()
+        return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
     @staticmethod
     def generate_backup_code() -> str:
