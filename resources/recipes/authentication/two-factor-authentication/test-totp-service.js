@@ -34,4 +34,9 @@ function enabledService() {
   assert.deepEqual(statuses, ['invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'rate_limited']);
 }
 
-console.log('3 Node service scenarios passed');
+{
+  const { service, epoch } = enabledService();
+  assert.equal(service.verify('u1', '１２３４５６', { epoch: epoch + 60 }).status, 'invalid');
+}
+
+console.log('4 Node service scenarios passed');

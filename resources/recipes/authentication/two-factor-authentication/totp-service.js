@@ -63,7 +63,7 @@ class TOTPService {
 
   static hashBackupCode(code) {
     const normalized = code.replaceAll('-', '').replaceAll(' ', '').toUpperCase();
-    return crypto.createHash('sha256').update(normalized, 'ascii').digest('hex');
+    return crypto.createHash('sha256').update(normalized, 'utf8').digest('hex');
   }
 
   static generateBackupCode() {
