@@ -408,7 +408,8 @@ def acquire_wait_chart(lang: str, mobile: bool) -> str:
     )
     parts: list[str] = []
     header_bottom = add_header(parts, title, subtitle, width)
-    left, top = 90, int(max(125, header_bottom + 42))
+    left = 190 if not mobile else 165
+    top = int(max(125, header_bottom + 42))
     chart_w, chart_h = width - left - 55, height - top - 125
     max_ms = 3500
     for tick in range(0, 3501, 500):
@@ -431,9 +432,11 @@ def acquire_wait_chart(lang: str, mobile: bool) -> str:
             p95 = values[min(len(values)-1, math.ceil(len(values)*0.95)-1)]
             for value, weight in ((p50, 700), (p95, 400)):
                 x = left + chart_w * value / max_ms
-                parts.append(line(x, cy - 23, x, cy + 23, color, width=2))
-                parts.append(text(x, cy - 30, f"p50 {value/1000:.2f}s" if weight == 700 else f"p95 {value/1000:.2f}s", 10, color=color, weight=weight, anchor="middle"))
-    parts.append(text(left + chart_w / 2, height - 38, "wait before the request may start (ms scale shown as seconds)" if lang == "en" else "espera antes de poder iniciar la request", 11, color=COLORS["muted"], anchor="middle"))
+                parts.append(line(x, cy - 23, x, cy + 23, color, width=2, dash="4 3" if weight == 700 else None))
+                if weight == 400:
+                    anchor = "end" if value > 3000 else "middle"
+                    parts.append(text(x, cy - 30, f"p95 {value/1000:.2f}s", 10, color=color, weight=700, anchor=anchor))
+    parts.append(text(left + chart_w / 2, height - 38, "wait before the request may start; dashed/solid markers are p50/p95" if lang == "en" else "espera antes de poder iniciar la request; marcadores discontinuos/sólidos: p50/p95", 11, color=COLORS["muted"], anchor="middle"))
     add_source(parts, lang, width, height)
     return svg_document(width, height, parts)
 
