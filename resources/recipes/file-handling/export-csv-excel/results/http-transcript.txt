@@ -1,0 +1,22 @@
+ttfb csv rows=20000: {'status': 200, 'ttfb_seconds': 0.018, 'total_seconds': 0.084, 'bytes_read': 2657578, 'connection_died_mid_body': False}
+ttfb xlsx rows=20000: {'status': 200, 'ttfb_seconds': 0.296, 'total_seconds': 0.298, 'bytes_read': 8394553, 'connection_died_mid_body': False}
+complete csv rows=200000: {'status': 200, 'ttfb_seconds': 0.022, 'total_seconds': 0.518, 'bytes_read': 26981607, 'connection_died_mid_body': False}
+truncated csv failAt=50000: {'status': 200, 'ttfb_seconds': 0.016, 'total_seconds': 0.14, 'bytes_read': 6540428, 'connection_died_mid_body': True}
+abort: client closed after 65536 bytes of a 500000-row export
+--- server log ---
+{"event":"listening","t":1796776075806,"port":3939}
+{"event":"export-start","t":1796776076221,"rows":20000}
+{"event":"row-source-closed","t":1796776076293,"rowsRead":20000}
+{"event":"export-finish","t":1796776076294,"rows":20000}
+{"event":"xlsx-generation-start","t":1796776076358,"rows":20000}
+{"event":"xlsx-generation-done","t":1796776076589,"rows":20000,"bytes":8394553}
+{"event":"export-start","t":1796776076609,"rows":200000}
+{"event":"row-source-closed","t":1796776077109,"rowsRead":200000}
+{"event":"export-finish","t":1796776077109,"rows":200000}
+{"event":"export-start","t":1796776077123,"rows":200000}
+{"event":"injected-db-error","t":1796776077248,"rowsRead":50000}
+{"event":"row-source-closed","t":1796776077249,"rowsRead":50000}
+{"event":"pipeline-error","t":1796776077250,"message":"simulated database failure mid-stream","headersSent":true}
+{"event":"export-start","t":1796776077263,"rows":500000}
+{"event":"row-source-closed","t":1796776077268,"rowsRead":1500}
+{"event":"pipeline-error","t":1796776077268,"message":"The iterator does not provide a 'throw' method.","headersSent":true}

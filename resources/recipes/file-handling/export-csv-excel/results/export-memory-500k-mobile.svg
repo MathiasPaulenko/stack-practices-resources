@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" width="640" height="510" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="640" height="510" fill="#ffffff"/>
+<text x="24" y="36" font-size="18" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Peak memory exporting 500,000 rows, measured per implementation</text>
+<text x="24" y="58" font-size="11" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Peak RSS includes each runtime baseline (JVM ~150 MB, Node ~40 MB, Python ~15 MB). Shape matters more tha</text>
+<text x="24" y="74" font-size="11" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">n absolutes.</text>
+<line x1="210.0" y1="104" x2="210.0" y2="450" stroke="#dbe3ea"/>
+<text x="210.0" y="470" font-size="11" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0</text>
+<line x1="271.53846153846155" y1="104" x2="271.53846153846155" y2="450" stroke="#dbe3ea"/>
+<text x="271.53846153846155" y="470" font-size="11" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">500 MB</text>
+<line x1="333.0769230769231" y1="104" x2="333.0769230769231" y2="450" stroke="#dbe3ea"/>
+<text x="333.0769230769231" y="470" font-size="11" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1.0 GB</text>
+<line x1="394.6153846153846" y1="104" x2="394.6153846153846" y2="450" stroke="#dbe3ea"/>
+<text x="394.6153846153846" y="470" font-size="11" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1.5 GB</text>
+<line x1="456.1538461538462" y1="104" x2="456.1538461538462" y2="450" stroke="#dbe3ea"/>
+<text x="456.1538461538462" y="470" font-size="11" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">2.0 GB</text>
+<line x1="517.6923076923076" y1="104" x2="517.6923076923076" y2="450" stroke="#dbe3ea"/>
+<text x="517.6923076923076" y="470" font-size="11" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">2.5 GB</text>
+<text x="200" y="131.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">python/csv-stream</text>
+<rect x="210" y="116" width="3.0" height="20" fill="#0e7a4f" opacity="0.85"/>
+<text x="221.04893636923077" y="131.0" font-size="11.5" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">25 MB</text>
+<text x="200" y="165.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">python/csv-buffered</text>
+<rect x="210" y="150" width="40.1" height="20" fill="#0e7a4f" opacity="0.85"/>
+<text x="258.13122166153846" y="165.0" font-size="11.5" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">326 MB</text>
+<text x="200" y="199.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">python/pandas-memory</text>
+<rect x="210" y="184" width="52.9" height="20" fill="#0e7a4f" opacity="0.85"/>
+<text x="270.8779736615385" y="199.0" font-size="11.5" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">430 MB</text>
+<text x="200" y="233.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">python/openpyxl-memory</text>
+<rect x="210" y="218" width="190.0" height="20" fill="#a01e64" opacity="0.85"/>
+<text x="407.96416196923076" y="233.0" font-size="11.5" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">1.5 GB</text>
+<text x="200" y="267.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">python/openpyxl-writeonly</text>
+<rect x="210" y="252" width="6.1" height="20" fill="#a01e64" opacity="0.85"/>
+<text x="224.14778092307694" y="267.0" font-size="11.5" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">50 MB</text>
+<text x="200" y="301.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">node/fastcsv-stream</text>
+<rect x="210" y="286" width="18.4" height="20" fill="#0e7a4f" opacity="0.85"/>
+<text x="236.37326966153847" y="301.0" font-size="11.5" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">149 MB</text>
+<text x="200" y="335.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">node/xlsx-memory</text>
+<rect x="210" y="320" width="355.7" height="20" fill="#a01e64" opacity="0.85"/>
+<text x="573.6578225230769" y="335.0" font-size="11.5" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">2.9 GB</text>
+<text x="200" y="369.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">java/csv-stream</text>
+<rect x="210" y="354" width="89.2" height="20" fill="#0e7a4f" opacity="0.85"/>
+<text x="307.16525686153847" y="369.0" font-size="11.5" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">724 MB</text>
+<text x="200" y="403.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">java/sxssf-stream</text>
+<rect x="210" y="388" width="95.0" height="20" fill="#a01e64" opacity="0.85"/>
+<text x="313.0392989538461" y="403.0" font-size="11.5" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">772 MB</text>
+<text x="200" y="437.0" font-size="11.5" fill="#1c2530" text-anchor="end" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">java/xssf-memory</text>
+<rect x="210" y="422" width="822.7" height="20" fill="#a01e64" opacity="0.85"/>
+<text x="1040.7218038153846" y="437.0" font-size="11.5" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">6.7 GB</text>
+<text x="210" y="500" font-size="10.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Source: results/benchmark-results.json · measured 2026-12-09 · stack-practices-resources</text>
+</svg>

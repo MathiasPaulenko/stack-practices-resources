@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="24" y="36" font-size="18" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Cuándo llega realmente el primer byte al cliente</text>
+<text x="24" y="60" font-size="11" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Mismo endpoint, mismas 20.000 filas. Largo de barra = tiempo total; el segmento coloreado es el</text>
+<text x="24" y="76" font-size="11" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"> tiempo hasta el primer byte.</text>
+<text x="24" y="108" font-size="13" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">CSV en streaming</text>
+<rect x="24" y="118" width="32.5" height="42" fill="#0e7a4f"/>
+<rect x="56.5" y="118" width="119.2" height="42" fill="#0e7a4f" opacity="0.28"/>
+<line x1="56.5" y1="114" x2="56.5" y2="164" stroke="#0e7a4f" stroke-width="2.5"/>
+<text x="64.50762660158634" y="106" font-size="12" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">primer byte a los 18 ms</text>
+<text x="183.70225747406954" y="143.0" font-size="11.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">termina a los 84 ms</text>
+<text x="24" y="224" font-size="13" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">XLSX (SheetJS, luego enviar)</text>
+<rect x="24" y="234" width="534.6" height="42" fill="#a01e64"/>
+<rect x="558.6" y="234" width="3.6" height="42" fill="#a01e64" opacity="0.28"/>
+<line x1="558.6" y1="230" x2="558.6" y2="280" stroke="#a01e64" stroke-width="2.5"/>
+<text x="550.5698596705308" y="298" font-size="12" fill="#a01e64" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">primer byte a los 296 ms</text>
+<text x="570.1818181818181" y="259.0" font-size="11.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">termina a los 298 ms</text>
+<text x="291.2849298352654" y="259.0" font-size="11" fill="#ffffff" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">aún no se envía nada — el zip tiene que cerrarse antes</text>
+<rect x="24" y="306" width="14" height="10" fill="#1c2530"/>
+<text x="44" y="316" font-size="11.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">generando + sin enviar nada</text>
+<rect x="274" y="306" width="14" height="10" fill="#1c2530" opacity="0.28"/>
+<text x="294" y="316" font-size="11.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">bytes fluyendo al cliente</text>
+<text x="24" y="350" font-size="10.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Fuente: results/http-results.json · medido el 2026-12-09 · stack-practices-resources</text>
+</svg>

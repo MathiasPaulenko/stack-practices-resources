@@ -1,0 +1,239 @@
+{
+  "measured_at": "2026-12-09T00:29:51+00:00",
+  "machine": {
+    "os": "Windows 11",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "logical_cpus": 32,
+    "ram_bytes": 66063589376
+  },
+  "versions": {
+    "python": "3.15.2",
+    "node": "v26.13.1",
+    "java": "openjdk version \"21.0.9\" 2025-10-21",
+    "pandas": "3.1.2",
+    "openpyxl": "3.1.5"
+  },
+  "methodology": "Each implementation runs as a fresh subprocess exporting the same rows from export-fixture.sqlite. Wall time measured around the subprocess; peak RSS sampled every 15ms externally with psutil (process + children). Output file size recorded, then the file is deleted. JVM runs with -Xmx6g so heap limits do not distort the comparison; RSS includes each runtime's baseline, so compare shapes within a runtime before comparing absolutes across runtimes.",
+  "runs": [
+    {
+      "label": "python/csv-stream",
+      "rows": 500000,
+      "wall_seconds": 1.366,
+      "peak_rss_bytes": 24772608,
+      "returncode": 0,
+      "output_bytes": 68300261,
+      "rows_per_second": 366117,
+      "format": "csv"
+    },
+    {
+      "label": "python/csv-buffered",
+      "rows": 500000,
+      "wall_seconds": 1.471,
+      "peak_rss_bytes": 326066176,
+      "returncode": 0,
+      "output_bytes": 68300261,
+      "rows_per_second": 339856,
+      "format": "csv"
+    },
+    {
+      "label": "python/pandas-memory",
+      "rows": 500000,
+      "wall_seconds": 2.221,
+      "peak_rss_bytes": 429633536,
+      "returncode": 0,
+      "output_bytes": 68300261,
+      "rows_per_second": 225098,
+      "format": "csv"
+    },
+    {
+      "label": "python/openpyxl-memory",
+      "rows": 500000,
+      "wall_seconds": 22.57,
+      "peak_rss_bytes": 1543458816,
+      "returncode": 0,
+      "output_bytes": 26533812,
+      "rows_per_second": 22153,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/openpyxl-writeonly",
+      "rows": 500000,
+      "wall_seconds": 21.401,
+      "peak_rss_bytes": 49950720,
+      "returncode": 0,
+      "output_bytes": 26534117,
+      "rows_per_second": 23364,
+      "format": "xlsx"
+    },
+    {
+      "label": "node/fastcsv-stream",
+      "rows": 500000,
+      "wall_seconds": 2.386,
+      "peak_rss_bytes": 149282816,
+      "returncode": 0,
+      "output_bytes": 67790477,
+      "rows_per_second": 209546,
+      "format": "csv"
+    },
+    {
+      "label": "node/xlsx-memory",
+      "rows": 500000,
+      "wall_seconds": 8.465,
+      "peak_rss_bytes": 2889719808,
+      "returncode": 0,
+      "output_bytes": 216819031,
+      "rows_per_second": 59066,
+      "format": "xlsx"
+    },
+    {
+      "label": "java/csv-stream",
+      "rows": 500000,
+      "wall_seconds": 1.252,
+      "peak_rss_bytes": 724467712,
+      "returncode": 0,
+      "output_bytes": 68303177,
+      "rows_per_second": 399293,
+      "format": "csv"
+    },
+    {
+      "label": "java/xssf-memory",
+      "rows": 500000,
+      "wall_seconds": 24.335,
+      "peak_rss_bytes": 6684614656,
+      "returncode": 0,
+      "output_bytes": 24964275,
+      "rows_per_second": 20547,
+      "format": "xlsx"
+    },
+    {
+      "label": "java/sxssf-stream",
+      "rows": 500000,
+      "wall_seconds": 5.005,
+      "peak_rss_bytes": 772194304,
+      "returncode": 0,
+      "output_bytes": 26611357,
+      "rows_per_second": 99905,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/csv-stream",
+      "rows": 50000,
+      "wall_seconds": 0.179,
+      "peak_rss_bytes": 25055232,
+      "returncode": 0,
+      "output_bytes": 6725589,
+      "rows_per_second": 279462,
+      "format": "csv"
+    },
+    {
+      "label": "python/pandas-memory",
+      "rows": 50000,
+      "wall_seconds": 0.599,
+      "peak_rss_bytes": 122347520,
+      "returncode": 0,
+      "output_bytes": 6725589,
+      "rows_per_second": 83503,
+      "format": "csv"
+    },
+    {
+      "label": "python/openpyxl-memory",
+      "rows": 50000,
+      "wall_seconds": 2.301,
+      "peak_rss_bytes": 200470528,
+      "returncode": 0,
+      "output_bytes": 2645404,
+      "rows_per_second": 21729,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/openpyxl-writeonly",
+      "rows": 50000,
+      "wall_seconds": 2.001,
+      "peak_rss_bytes": 49909760,
+      "returncode": 0,
+      "output_bytes": 2645394,
+      "rows_per_second": 24993,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/csv-stream",
+      "rows": 100000,
+      "wall_seconds": 0.296,
+      "peak_rss_bytes": 24801280,
+      "returncode": 0,
+      "output_bytes": 13474941,
+      "rows_per_second": 337719,
+      "format": "csv"
+    },
+    {
+      "label": "python/pandas-memory",
+      "rows": 100000,
+      "wall_seconds": 0.76,
+      "peak_rss_bytes": 155504640,
+      "returncode": 0,
+      "output_bytes": 13474941,
+      "rows_per_second": 131608,
+      "format": "csv"
+    },
+    {
+      "label": "python/openpyxl-memory",
+      "rows": 100000,
+      "wall_seconds": 4.772,
+      "peak_rss_bytes": 343273472,
+      "returncode": 0,
+      "output_bytes": 5288103,
+      "rows_per_second": 20956,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/openpyxl-writeonly",
+      "rows": 100000,
+      "wall_seconds": 3.745,
+      "peak_rss_bytes": 50229248,
+      "returncode": 0,
+      "output_bytes": 5288026,
+      "rows_per_second": 26699,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/csv-stream",
+      "rows": 250000,
+      "wall_seconds": 0.668,
+      "peak_rss_bytes": 24915968,
+      "returncode": 0,
+      "output_bytes": 34039299,
+      "rows_per_second": 374033,
+      "format": "csv"
+    },
+    {
+      "label": "python/pandas-memory",
+      "rows": 250000,
+      "wall_seconds": 1.288,
+      "peak_rss_bytes": 258482176,
+      "returncode": 0,
+      "output_bytes": 34039299,
+      "rows_per_second": 194064,
+      "format": "csv"
+    },
+    {
+      "label": "python/openpyxl-memory",
+      "rows": 250000,
+      "wall_seconds": 11.919,
+      "peak_rss_bytes": 795672576,
+      "returncode": 0,
+      "output_bytes": 13254727,
+      "rows_per_second": 20975,
+      "format": "xlsx"
+    },
+    {
+      "label": "python/openpyxl-writeonly",
+      "rows": 250000,
+      "wall_seconds": 10.121,
+      "peak_rss_bytes": 50188288,
+      "returncode": 0,
+      "output_bytes": 13254707,
+      "rows_per_second": 24701,
+      "format": "xlsx"
+    }
+  ]
+}

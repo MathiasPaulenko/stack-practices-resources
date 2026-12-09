@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" width="1180" height="620" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="1180" height="620" fill="#ffffff"/>
+<text x="90" y="34" font-size="22" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Memoria pico exportando usuarios desde SQLite, medida</text>
+<text x="90" y="60" font-size="13" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Mismas filas de 8 columnas, misma máquina. Muestreo RSS externo de cada subproceso, intervalo de 15 ms.</text>
+<line x1="90" y1="514.6797971382276" x2="1150" y2="514.6797971382276" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="518.6797971382276" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">25</text>
+<line x1="90" y1="448.45319809215175" x2="1150" y2="448.45319809215175" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="452.45319809215175" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">50</text>
+<line x1="90" y1="382.2265990460759" x2="1150" y2="382.2265990460759" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="386.2265990460759" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100</text>
+<line x1="90" y1="294.6797971382276" x2="1150" y2="294.6797971382276" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="298.6797971382276" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">250</text>
+<line x1="90" y1="228.45319809215175" x2="1150" y2="228.45319809215175" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="232.45319809215175" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">500</text>
+<line x1="90" y1="162.22659904607588" x2="1150" y2="162.22659904607588" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="166.22659904607588" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1000</text>
+<line x1="90" y1="96.0" x2="1150" y2="96.0" stroke="#dbe3ea" stroke-width="1"/>
+<text x="82" y="100.0" font-size="11" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">2000</text>
+<line x1="90.0" y1="96" x2="90.0" y2="536" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="90.0" y="556" font-size="11.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">50K</text>
+<line x1="207.77777777777777" y1="96" x2="207.77777777777777" y2="536" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="207.77777777777777" y="556" font-size="11.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100K</text>
+<line x1="561.1111111111111" y1="96" x2="561.1111111111111" y2="536" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="561.1111111111111" y="556" font-size="11.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">250K</text>
+<line x1="1150.0" y1="96" x2="1150.0" y2="536" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="1150.0" y="556" font-size="11.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">500K</text>
+<text x="620.0" y="580" font-size="12.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">filas exportadas</text>
+<text x="22" y="88" font-size="12.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">RSS pico, MB (escala log)</text>
+<rect x="114" y="95" width="14" height="4" fill="#a01e64"/>
+<text x="134" y="100" font-size="12" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl workbook normal</text>
+<rect x="114" y="117" width="14" height="4" fill="#b3451e"/>
+<text x="134" y="122" font-size="12" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas.to_csv (DataFrame completo)</text>
+<rect x="114" y="139" width="14" height="4" fill="#1e62b3"/>
+<text x="134" y="144" font-size="12" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl write_only</text>
+<rect x="114" y="161" width="14" height="4" fill="#0e7a4f"/>
+<text x="134" y="166" font-size="12" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">csv.writer en streaming</text>
+<path d="M90.0,514.5 L207.8,515.4 L561.1,515.0 L1150.0,515.6" fill="none" stroke="#0e7a4f" stroke-width="2.5"/>
+<circle cx="90.0" cy="514.5" r="3.5" fill="#0e7a4f"/>
+<circle cx="207.8" cy="515.4" r="3.5" fill="#0e7a4f"/>
+<circle cx="561.1" cy="515.0" r="3.5" fill="#0e7a4f"/>
+<circle cx="1150.0" cy="515.6" r="3.5" fill="#0e7a4f"/>
+<text x="1144.0" y="505.55281834467246" font-size="11.5" fill="#0e7a4f" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">25 MB</text>
+<path d="M90.0,363.0 L207.8,340.0 L561.1,291.5 L1150.0,242.9" fill="none" stroke="#b3451e" stroke-width="2.5"/>
+<circle cx="90.0" cy="363.0" r="3.5" fill="#b3451e"/>
+<circle cx="207.8" cy="340.0" r="3.5" fill="#b3451e"/>
+<circle cx="561.1" cy="291.5" r="3.5" fill="#b3451e"/>
+<circle cx="1150.0" cy="242.9" r="3.5" fill="#b3451e"/>
+<text x="1144.0" y="232.94500080235014" font-size="11.5" fill="#b3451e" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">430 MB</text>
+<path d="M90.0,315.8 L207.8,264.4 L561.1,184.1 L1150.0,120.8" fill="none" stroke="#a01e64" stroke-width="2.5"/>
+<circle cx="90.0" cy="315.8" r="3.5" fill="#a01e64"/>
+<circle cx="207.8" cy="264.4" r="3.5" fill="#a01e64"/>
+<circle cx="561.1" cy="184.1" r="3.5" fill="#a01e64"/>
+<circle cx="1150.0" cy="120.8" r="3.5" fill="#a01e64"/>
+<text x="1144.0" y="110.75768898669617" font-size="11.5" fill="#a01e64" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">1.5 GB</text>
+<path d="M90.0,448.6 L207.8,448.0 L561.1,448.1 L1150.0,448.5" fill="none" stroke="#1e62b3" stroke-width="2.5"/>
+<circle cx="90.0" cy="448.6" r="3.5" fill="#1e62b3"/>
+<circle cx="207.8" cy="448.0" r="3.5" fill="#1e62b3"/>
+<circle cx="561.1" cy="448.1" r="3.5" fill="#1e62b3"/>
+<circle cx="1150.0" cy="448.5" r="3.5" fill="#1e62b3"/>
+<text x="1144.0" y="438.54741347022065" font-size="11.5" fill="#1e62b3" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">50 MB</text>
+<text x="1142" y="537.5528183446725" font-size="11.5" fill="#0e7a4f" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">streaming: plano a cualquier tamaño</text>
+<text x="90" y="608" font-size="10.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Fuente: results/benchmark-results.json · medido el 2026-12-09 · stack-practices-resources</text>
+</svg>

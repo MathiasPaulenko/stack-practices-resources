@@ -1,14 +1,15 @@
 {
-  "name": "export-csv-excel-companion",
-  "version": "1.0.0",
-  "description": "CSV and Excel export examples in JavaScript",
-  "main": "export_excel.js",
+  "name": "export-csv-excel-lab",
+  "version": "2.0.0",
+  "description": "Measured lab: streaming CSV vs XLSX exports — benchmark harness and reference endpoint",
+  "private": true,
   "scripts": {
-    "start": "node export_excel.js"
+    "bench:node": "node node/bench_export.cjs",
+    "serve": "node node/export_server.cjs"
   },
   "dependencies": {
-    "fast-csv": "^5.0.0",
-    "xlsx": "^0.18.5",
-    "express": "^4.18.0"
+    "express": "^4.21.2",
+    "fast-csv": "^5.0.2",
+    "xlsx": "^0.18.5"
   }
 }

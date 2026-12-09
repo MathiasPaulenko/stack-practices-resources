@@ -1,0 +1,32 @@
+== prefix matrix: every OWASP dangerous start is caught ==
+[ok] detects '=1+1'
+[ok] detects '+1+1'
+[ok] detects '-1+1'
+[ok] detects '@SUM(A'
+[ok] detects '\t=1+1'
+[ok] detects '\r=1+1'
+[ok] detects '\n=1+1'
+[ok] detects '＝1+1'
+[ok] detects '＋1+1'
+[ok] detects '－1+1'
+[ok] detects '＠1+1'
+
+== safe values pass through untouched ==
+[ok] negative number object untouched
+[ok] empty string untouched
+[ok] normal text untouched
+[ok] leading space before = is not a formula start
+
+== machine mode is byte-identical ==
+[ok] machine mode round-trips exact data
+
+== spreadsheet mode: dangerous cells gain a leading tab ==
+[ok] dangerous cell is tab-prefixed after round-trip
+[ok] safe cell in same row unchanged
+[ok] spreadsheet output matches exact expectation cell by cell
+
+== the trade-off, demonstrated ==
+[ok] spreadsheet output differs from input (this is the price)
+[ok] machine output is identical (no protection, no corruption)
+
+all checks passed

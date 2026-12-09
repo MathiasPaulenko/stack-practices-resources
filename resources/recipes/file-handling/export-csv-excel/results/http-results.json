@@ -1,0 +1,54 @@
+{
+  "measured_at": "2026-12-09T00:27:55+00:00",
+  "tests": {
+    "ttfb": {
+      "rows": 20000,
+      "csv_streaming": {
+        "status": 200,
+        "ttfb_seconds": 0.018,
+        "total_seconds": 0.084,
+        "bytes_read": 2657578,
+        "connection_died_mid_body": false
+      },
+      "xlsx_buffered": {
+        "status": 200,
+        "ttfb_seconds": 0.296,
+        "total_seconds": 0.298,
+        "bytes_read": 8394553,
+        "connection_died_mid_body": false
+      },
+      "reading": "CSV first byte arrives in a fraction of the total time because rows flow as they are read. XLSX first byte only arrives after the whole workbook is generated, because the zip must close before any valid bytes exist."
+    },
+    "midstream_failure": {
+      "rows_requested": 200000,
+      "fail_at_row": 50000,
+      "complete": {
+        "status": 200,
+        "ttfb_seconds": 0.022,
+        "total_seconds": 0.518,
+        "bytes_read": 26981607,
+        "connection_died_mid_body": false
+      },
+      "truncated": {
+        "status": 200,
+        "ttfb_seconds": 0.016,
+        "total_seconds": 0.14,
+        "bytes_read": 6540428,
+        "connection_died_mid_body": true
+      },
+      "reading": "Both responses are HTTP 200. The truncated one carries roughly a quarter of the bytes, and there is no in-band signal that it is incomplete \u2014 the client cannot tell unless the export format carries a row count, marker or manifest."
+    },
+    "client_abort": {
+      "rows_requested": 500000,
+      "bytes_read_before_abort": 65536,
+      "reading": "row-source-closed rowsRead in the server log shows how far the query got. With pipeline the source stream is destroyed when the response closes, so the query stops instead of scanning half a million rows nobody will download.",
+      "server_row_source_closed_events": [
+        20000,
+        200000,
+        50000,
+        1500
+      ],
+      "rows_read_on_aborted_export": 1500
+    }
+  }
+}

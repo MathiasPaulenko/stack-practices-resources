@@ -1,49 +1,55 @@
-# Exportar Datos a CSV y Excel — Companion
+# Laboratorio de exportación CSV/Excel — medido, no afirmado
 
-Repositorio companion para la [receta Exportar Datos a CSV y Excel](https://stackpractices.com/es/recipes/export-csv-excel/).
+Companion de la receta de StackPractices [Exportar CSV en streaming vs XLSX a escala, medido](https://stackpractices.com/es/recipes/export-csv-excel/). Cada número de la página sale de ejecutar este harness. Nada aquí es ilustrativo: si un script se menciona, corre y produce la salida publicada.
 
-## Contenido
+## Qué mide
 
-| Archivo | Lenguaje | Descripción |
-| --- | --- | --- |
-| `export_csv.py` | Python | Exportación CSV/Excel con pandas, streaming, ZIP y fórmulas |
-| `sanitize_csv.py` | Python | Utilidades de sanitización CSV injection con tests |
-| `export_excel.js` | JavaScript | Exportación CSV/Excel con fast-csv, xlsx y endpoint Express streaming |
-| `ExportExcel.java` | Java | Exportación CSV/Excel con Apache Commons CSV y POI (incl. SXSSF) |
-| `requirements.txt` | Python | Dependencias |
-| `package.json` | Node.js | Dependencias |
-| `pom.xml` | Java | Dependencias Maven |
+- Memoria pico (RSS muestreado externamente) y tiempo de ejecución exportando las mismas 500.000 filas como CSV o XLSX en Python, Node.js y Java.
+- Forma de escalado de memoria (plana vs lineal) entre 50K/100K/250K/500K filas.
+- Tiempo hasta el primer byte de un endpoint CSV en streaming vs uno XLSX sobre HTTP real.
+- Qué pasa de verdad cuando la fuente de filas muere a mitad de stream (archivo truncado, estado 200) y cuando el cliente cuelga antes de tiempo (la query se detiene).
+- Sanitización de inyección CSV como dos modos de contrato verificados con round-trip.
 
-## Inicio Rápido
+## Estructura
 
-### Python
-
-```bash
-pip install -r requirements.txt
-python export_csv.py
-python sanitize_csv.py  # ejecutar tests de sanitización
+```
+scripts/make_fixture.py      fixture SQLite determinista (seed 42)
+scripts/run_benchmarks.py    runner de subprocesos, muestreo RSS externo, escribe results/
+scripts/run_http_tests.py    tests TTFB / fallo mid-stream / aborto de cliente
+scripts/make_charts.py       regenera la evidencia SVG desde results
+python/bench_export.py       csv-stream, csv-buffered, pandas-memory, openpyxl-memory, openpyxl-writeonly
+python/sanitize.py           modos machine/spreadsheet de inyección (OWASP 2026)
+node/bench_export.cjs        fastcsv-stream, xlsx-memory
+node/export_server.cjs       endpoint de referencia instrumentado (Express + pipeline)
+java/ExportBench.java        csv-stream, xssf-memory, sxssf-stream (Commons CSV + POI)
+tests/test_sanitize.py       tests de round-trip + matriz de prefijos
+results/                     evidencia commiteada: JSON, transcripts, SVGs
 ```
 
-### JavaScript
+## Reproducir
 
 ```bash
-npm install
-node export_excel.js
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Windows
+npm install                                                             # fast-csv, xlsx, express
+
+python scripts/make_fixture.py --rows 500000
+python scripts/run_benchmarks.py
+python scripts/run_http_tests.py
+python tests/test_sanitize.py
+python scripts/make_charts.py
 ```
 
-### Java
+Java necesita un JDK 17+ (`java`/`javac` en PATH, o define `EXPORT_JAVA_HOME`) y los jars de `java/lib/` — versiones fijadas en `pom.xml`; el runner compila con `javac` directamente, sin Maven. El fixture (68 MB) se genera, no se commitea.
 
-```bash
-mvn compile
-mvn exec:java -Dexec.mainClass="ExportExcel"
-```
+## Entorno medido
 
-## Características Clave
+Windows, 32 CPUs lógicas, 66 GB RAM, Python 3.15.2, Node 26.13.1, Java 21 (JBR), pandas 3.1.2, openpyxl 3.1.5, fast-csv 5.0.x, Apache POI 5.3.0, Commons CSV 1.11.0. Versiones exactas y metodología embebidas en `results/benchmark-results.json`. Son las formas de una máquina — reejecuta en la tuya antes de citar números.
 
-- **Exportación en memoria**: pandas `to_csv`, SheetJS `XLSX.writeFile`, Apache POI `XSSFWorkbook`
-- **Exportación streaming**: Python `csv.writer` con generador, Node.js `fast-csv` pipe, Java `SXSSFWorkbook` con ventana deslizante
-- **Sanitización CSV injection**: Prefijar `=`, `+`, `-`, `@` con comilla simple
-- **Endpoint Express**: CSV streaming con manejo de errores y abort signal
-- **Excel multi-hoja**: pandas `ExcelWriter` con motor `openpyxl`
-- **Exportación ZIP**: Múltiples archivos CSV como un solo archivo ZIP
-- **Fórmulas Excel**: `openpyxl` escritura de fórmulas con `=SUM()`
+## Resultados clave (2026-12-09)
+
+- La memoria del CSV en streaming es plana (25 MB en Python a cualquier tamaño); todo lo que materializa filas crece linealmente — el workbook openpyxl normal llega a 1,5 GB a 500K filas, `write_only` se queda en 50 MB.
+- Java con `-Xmx512m`: Commons CSV en streaming y SXSSF completan 500K filas; XSSF muere con `OutOfMemoryError` (`results/java-lowmem.json`).
+- SheetJS escribe entradas zip sin comprimir por defecto — `{ compression: true }` bajó el XML de la hoja de 21,1 MB a 6,9 MB en la verificación.
+- HTTP: primer byte del CSV en streaming a los 18 ms de una respuesta de 84 ms; primer byte del XLSX a los 296 ms de 298 ms — no existe nada válido antes de que el zip se cierre.
+- Fallo de base de datos a mitad de stream: estado 200, archivo truncado de 6,5 MB contra 27 MB completo.
+- Aborto de cliente tras 64 KB: con `pipeline()` el servidor dejó de leer en la fila 1.500 de 500.000.
