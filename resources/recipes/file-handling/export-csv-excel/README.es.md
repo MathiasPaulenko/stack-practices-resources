@@ -53,5 +53,6 @@ Windows, 32 CPUs lógicas, 66 GB RAM, Python 3.15.2, Node 26.13.1, Java 21 (JBR)
 - Java con `-Xmx512m`: Commons CSV en streaming y SXSSF completan 500K filas; XSSF muere con `OutOfMemoryError` (`results/java-lowmem.json`).
 - SheetJS escribe entradas zip sin comprimir por defecto — `{ compression: true }` bajó el XML de la hoja de 21,1 MB a 6,9 MB en la verificación.
 - HTTP: primer byte del CSV en streaming a los 18 ms de una respuesta de 84 ms; primer byte del XLSX a los 296 ms de 298 ms — no existe nada válido antes de que el zip se cierre.
+- Escalado TTFB: medianas de 3 repeticiones por tamaño — CSV en streaming plano a 15-20 ms de 5K a 200K filas, XLSX buffered creciendo de 72 ms a ~1,5 s. El crecimiento es aproximadamente lineal, no estrictamente monótono; los datasets de una sola corrida son demasiado ruidosos para afirmaciones de tendencia.
 - Fallo de base de datos a mitad de stream: estado 200, archivo truncado de 6,5 MB contra 27 MB completo.
 - Aborto de cliente tras 64 KB: con `pipeline()` el servidor dejó de leer en la fila 1.500 de 500.000.

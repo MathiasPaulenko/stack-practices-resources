@@ -1,80 +1,265 @@
 {
-  "measured_at": "2026-12-09T00:53:49+00:00",
-  "note": "TTFB scaling on the lab reference endpoints: CSV streaming vs buffered SheetJS XLSX, same machine.",
+  "measured_at": "2026-12-09T01:13:49+00:00",
+  "methodology": "TTFB scaling on the lab reference endpoints: CSV streaming vs buffered SheetJS XLSX, same machine. Published figures are medians of 3 repetitions per size and format; every repetition is recorded in this file.",
   "runs": [
     {
       "rows": 5000,
+      "reps": 3,
       "csv_streaming": {
-        "status": 200,
-        "ttfb_seconds": 0.006,
-        "total_seconds": 0.033,
-        "bytes_read": 658237
+        "median_ttfb_seconds": 0.0163,
+        "median_total_seconds": 0.0367,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0163,
+            "total_seconds": 0.0421,
+            "bytes_read": 658237
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0186,
+            "total_seconds": 0.0367,
+            "bytes_read": 658237
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0029,
+            "total_seconds": 0.0192,
+            "bytes_read": 658237
+          }
+        ]
       },
       "xlsx_buffered": {
-        "status": 200,
-        "ttfb_seconds": 0.142,
-        "total_seconds": 0.142,
-        "bytes_read": 2078275
+        "median_ttfb_seconds": 0.0723,
+        "median_total_seconds": 0.0727,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.1649,
+            "total_seconds": 0.1654,
+            "bytes_read": 2078275
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0694,
+            "total_seconds": 0.0699,
+            "bytes_read": 2078275
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0723,
+            "total_seconds": 0.0727,
+            "bytes_read": 2078275
+          }
+        ]
       }
     },
     {
       "rows": 20000,
+      "reps": 3,
       "csv_streaming": {
-        "status": 200,
-        "ttfb_seconds": 0.026,
-        "total_seconds": 0.098,
-        "bytes_read": 2657578
+        "median_ttfb_seconds": 0.0199,
+        "median_total_seconds": 0.0742,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0029,
+            "total_seconds": 0.0677,
+            "bytes_read": 2657578
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0201,
+            "total_seconds": 0.0776,
+            "bytes_read": 2657578
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0199,
+            "total_seconds": 0.0742,
+            "bytes_read": 2657578
+          }
+        ]
       },
       "xlsx_buffered": {
-        "status": 200,
-        "ttfb_seconds": 0.323,
-        "total_seconds": 0.325,
-        "bytes_read": 8394553
+        "median_ttfb_seconds": 0.2528,
+        "median_total_seconds": 0.2548,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.2528,
+            "total_seconds": 0.2548,
+            "bytes_read": 8394553
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.252,
+            "total_seconds": 0.2544,
+            "bytes_read": 8394553
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.2986,
+            "total_seconds": 0.3006,
+            "bytes_read": 8394553
+          }
+        ]
       }
     },
     {
       "rows": 50000,
+      "reps": 3,
       "csv_streaming": {
-        "status": 200,
-        "ttfb_seconds": 0.021,
-        "total_seconds": 0.173,
-        "bytes_read": 6674577
+        "median_ttfb_seconds": 0.0193,
+        "median_total_seconds": 0.1566,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0221,
+            "total_seconds": 0.1689,
+            "bytes_read": 6674577
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0025,
+            "total_seconds": 0.1448,
+            "bytes_read": 6674577
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0193,
+            "total_seconds": 0.1566,
+            "bytes_read": 6674577
+          }
+        ]
       },
       "xlsx_buffered": {
-        "status": 200,
-        "ttfb_seconds": 0.862,
-        "total_seconds": 0.867,
-        "bytes_read": 21137591
+        "median_ttfb_seconds": 0.649,
+        "median_total_seconds": 0.6543,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.649,
+            "total_seconds": 0.6543,
+            "bytes_read": 21137591
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.6542,
+            "total_seconds": 0.6587,
+            "bytes_read": 21137591
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.631,
+            "total_seconds": 0.637,
+            "bytes_read": 21137591
+          }
+        ]
       }
     },
     {
       "rows": 100000,
+      "reps": 3,
       "csv_streaming": {
-        "status": 200,
-        "ttfb_seconds": 0.003,
-        "total_seconds": 0.291,
-        "bytes_read": 13373027
+        "median_ttfb_seconds": 0.0154,
+        "median_total_seconds": 0.321,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0116,
+            "total_seconds": 0.321,
+            "bytes_read": 13373027
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0154,
+            "total_seconds": 0.3223,
+            "bytes_read": 13373027
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.02,
+            "total_seconds": 0.3122,
+            "bytes_read": 13373027
+          }
+        ]
       },
       "xlsx_buffered": {
-        "status": 200,
-        "ttfb_seconds": 2.004,
-        "total_seconds": 2.013,
-        "bytes_read": 42387474
+        "median_ttfb_seconds": 1.6216,
+        "median_total_seconds": 1.6306,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 1.3617,
+            "total_seconds": 1.3723,
+            "bytes_read": 42387474
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 1.6216,
+            "total_seconds": 1.6306,
+            "bytes_read": 42387474
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 1.6631,
+            "total_seconds": 1.6717,
+            "bytes_read": 42387474
+          }
+        ]
       }
     },
     {
       "rows": 200000,
+      "reps": 3,
       "csv_streaming": {
-        "status": 200,
-        "ttfb_seconds": 0.016,
-        "total_seconds": 0.69,
-        "bytes_read": 26981607
+        "median_ttfb_seconds": 0.0173,
+        "median_total_seconds": 0.6263,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0247,
+            "total_seconds": 0.6445,
+            "bytes_read": 26981607
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0173,
+            "total_seconds": 0.6263,
+            "bytes_read": 26981607
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 0.0031,
+            "total_seconds": 0.6187,
+            "bytes_read": 26981607
+          }
+        ]
       },
       "xlsx_buffered": {
-        "status": 200,
-        "ttfb_seconds": 1.941,
-        "total_seconds": 1.953,
-        "bytes_read": 42387474
+        "median_ttfb_seconds": 1.4817,
+        "median_total_seconds": 1.4898,
+        "repetitions": [
+          {
+            "status": 200,
+            "ttfb_seconds": 1.4706,
+            "total_seconds": 1.4792,
+            "bytes_read": 42387474
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 1.5361,
+            "total_seconds": 1.5467,
+            "bytes_read": 42387474
+          },
+          {
+            "status": 200,
+            "ttfb_seconds": 1.4817,
+            "total_seconds": 1.4898,
+            "bytes_read": 42387474
+          }
+        ]
       }
     }
   ]

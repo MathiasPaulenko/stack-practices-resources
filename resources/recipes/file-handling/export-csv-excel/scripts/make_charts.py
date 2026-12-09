@@ -332,7 +332,7 @@ def ttfb_scaling(lang: str, mobile: bool) -> str:
     mr, mt, mb = 30, 118 if mobile else 100, 60
     pw = w - ml - mr
     ph = h - mt - mb
-    max_ms = max(r["xlsx_buffered"]["ttfb_seconds"] for r in runs) * 1000 * 1.15
+    max_ms = max(r["xlsx_buffered"]["median_ttfb_seconds"] for r in runs) * 1000 * 1.15
     n = len(runs)
 
     def xmap(i):
@@ -362,8 +362,8 @@ def ttfb_scaling(lang: str, mobile: bool) -> str:
     bar_w = min(group_w * 0.28, 34 if mobile else 46)
     for i, r in enumerate(runs):
         cx = xmap(i)
-        csv_ms = r["csv_streaming"]["ttfb_seconds"] * 1000
-        xlsx_ms = r["xlsx_buffered"]["ttfb_seconds"] * 1000
+        csv_ms = r["csv_streaming"]["median_ttfb_seconds"] * 1000
+        xlsx_ms = r["xlsx_buffered"]["median_ttfb_seconds"] * 1000
         for k, (ms, color) in enumerate([(csv_ms, "#0e7a4f"), (xlsx_ms, "#a01e64")]):
             x = cx + (k - 0.5) * (bar_w + 4) - bar_w / 2
             bh = max(mt + ph - ymap(ms), 2)
