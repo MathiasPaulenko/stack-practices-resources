@@ -1,0 +1,74 @@
+{
+  "measured_on": "2026-12-09",
+  "rfc_secret_base32": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+  "libraries": {
+    "pyotp": {
+      "library": "pyotp",
+      "version": "2.11.2",
+      "tolerance_unit": "time steps",
+      "replay_key_api": "verify_and_get_timecode -> 1"
+    },
+    "otplib": {
+      "library": "otplib",
+      "version": "13.6.0",
+      "tolerance_unit": "seconds",
+      "replay_key_api": "timeStep field in VerifyResult"
+    },
+    "java_totp": {
+      "library": "dev.samstevens.totp:totp",
+      "version": "1.7.1",
+      "tolerance_unit": "time steps",
+      "replay_key_api": "none: isValidCode returns only boolean"
+    }
+  },
+  "matrix": [
+    {
+      "case": "RFC 6238 SHA-1 vector, t=59",
+      "pyotp": "accepted",
+      "otplib": "accepted",
+      "java_totp": "accepted"
+    },
+    {
+      "case": "Strict verifier accepts previous step",
+      "pyotp": "rejected",
+      "otplib": "rejected",
+      "java_totp": "rejected"
+    },
+    {
+      "case": "\u00b11-step tolerance accepts previous step",
+      "pyotp": "accepted",
+      "otplib": "accepted",
+      "java_totp": "accepted"
+    },
+    {
+      "case": "Raw verifier accepts same code twice",
+      "pyotp": "accepted",
+      "otplib": "accepted",
+      "java_totp": "accepted"
+    },
+    {
+      "case": "Full-width Unicode digits",
+      "pyotp": "accepted",
+      "otplib": "rejected_error",
+      "java_totp": "rejected"
+    },
+    {
+      "case": "Lowercase Base32 secret",
+      "pyotp": "accepted",
+      "otplib": "accepted",
+      "java_totp": "accepted"
+    },
+    {
+      "case": "Excess Base32 padding",
+      "pyotp": "rejected_error",
+      "otplib": "rejected_error",
+      "java_totp": "accepted"
+    },
+    {
+      "case": "SHA-256 / 8 digits / 60 s round-trip",
+      "pyotp": "accepted",
+      "otplib": "accepted",
+      "java_totp": "accepted"
+    }
+  ]
+}

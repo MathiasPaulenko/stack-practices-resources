@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="518" viewBox="0 0 980 518">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700">Measured TOTP verifier behavior</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#555">Measured 2026-12-09; green=accepted, red=rejected, orange=rejected with an exception</text>
+<text x="430" y="86" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">pyotp</text>
+<text x="620" y="86" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">otplib</text>
+<text x="810" y="86" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">java-totp</text>
+<text x="24" y="119" font-family="Arial" font-size="13">RFC 6238 SHA-1 vector, t=59</text>
+<rect x="360" y="94" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="430" y="114" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="550" y="94" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="620" y="114" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="740" y="94" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="810" y="114" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<text x="24" y="163" font-family="Arial" font-size="13">Strict verifier accepts previous step</text>
+<rect x="360" y="138" width="140" height="30" rx="5" fill="#b42318" opacity="0.14"/>
+<text x="430" y="158" text-anchor="middle" font-family="Arial" font-size="12" fill="#b42318">rejected</text>
+<rect x="550" y="138" width="140" height="30" rx="5" fill="#b42318" opacity="0.14"/>
+<text x="620" y="158" text-anchor="middle" font-family="Arial" font-size="12" fill="#b42318">rejected</text>
+<rect x="740" y="138" width="140" height="30" rx="5" fill="#b42318" opacity="0.14"/>
+<text x="810" y="158" text-anchor="middle" font-family="Arial" font-size="12" fill="#b42318">rejected</text>
+<text x="24" y="207" font-family="Arial" font-size="13">±1-step tolerance accepts previous step</text>
+<rect x="360" y="182" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="430" y="202" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="550" y="182" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="620" y="202" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="740" y="182" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="810" y="202" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<text x="24" y="251" font-family="Arial" font-size="13">Raw verifier accepts same code twice</text>
+<rect x="360" y="226" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="430" y="246" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="550" y="226" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="620" y="246" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="740" y="226" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="810" y="246" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<text x="24" y="295" font-family="Arial" font-size="13">Full-width Unicode digits</text>
+<rect x="360" y="270" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="430" y="290" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="550" y="270" width="140" height="30" rx="5" fill="#b54708" opacity="0.14"/>
+<text x="620" y="290" text-anchor="middle" font-family="Arial" font-size="12" fill="#b54708">rejected error</text>
+<rect x="740" y="270" width="140" height="30" rx="5" fill="#b42318" opacity="0.14"/>
+<text x="810" y="290" text-anchor="middle" font-family="Arial" font-size="12" fill="#b42318">rejected</text>
+<text x="24" y="339" font-family="Arial" font-size="13">Lowercase Base32 secret</text>
+<rect x="360" y="314" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="430" y="334" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="550" y="314" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="620" y="334" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="740" y="314" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="810" y="334" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<text x="24" y="383" font-family="Arial" font-size="13">Excess Base32 padding</text>
+<rect x="360" y="358" width="140" height="30" rx="5" fill="#b54708" opacity="0.14"/>
+<text x="430" y="378" text-anchor="middle" font-family="Arial" font-size="12" fill="#b54708">rejected error</text>
+<rect x="550" y="358" width="140" height="30" rx="5" fill="#b54708" opacity="0.14"/>
+<text x="620" y="378" text-anchor="middle" font-family="Arial" font-size="12" fill="#b54708">rejected error</text>
+<rect x="740" y="358" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="810" y="378" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<text x="24" y="427" font-family="Arial" font-size="13">SHA-256 / 8 digits / 60 s round-trip</text>
+<rect x="360" y="402" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="430" y="422" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="550" y="402" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="620" y="422" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<rect x="740" y="402" width="140" height="30" rx="5" fill="#16803c" opacity="0.14"/>
+<text x="810" y="422" text-anchor="middle" font-family="Arial" font-size="12" fill="#16803c">accepted</text>
+<text x="24" y="494" font-family="Arial" font-size="11" fill="#666">pyotp 2.11.2 · otplib 13.6.0 · java-totp 1.7.1 · source: results/cross-library.json</text>
+</svg>

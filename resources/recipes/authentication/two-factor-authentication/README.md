@@ -1,59 +1,50 @@
-# Two-Factor Authentication (TOTP) — Companion Resources
+# Two-Factor Authentication (TOTP) Production Harness
 
-Runnable companion for the recipe **[Two-Factor Authentication](https://stackpractices.com/recipes/two-factor-authentication/)** on StackPractices.
+Runnable companion for the StackPractices recipe. It measures how pyotp, otplib, and java-totp behave on RFC vectors and edge cases, then implements the part most examples skip: atomic single-use verification under concurrency.
 
-## Files
+## What is included
 
-| File | Purpose |
-|---|---|
-| `totp_service.py` | Python service: `enroll()` → `confirm()` → `verify()` with AES-encrypted secret storage, hashed single-use backup codes, and a 5-attempts-per-5-minutes rate limit. |
-| `totp-service.js` | Node equivalent using `otplib` + AES-256-GCM encryption via `crypto`. Same enroll → confirm → verify contract. |
-| `test_totp.py` | pytest suite covering the recipe's four scenarios: enrollment round-trip, window boundary, rate limiting, single-use backup codes. |
+- `totp_service.py` — Python service backed by SQLite: encrypted secrets, pending enrollment, login challenges, replay-safe verification, rate limits, backup codes, and audit events.
+- `totp-service.js` — Node.js service using otplib v13 and `node:sqlite` with the same conditional-update replay protection.
+- `src/main/java/ReplayAwareTotp.java` — Java helper that returns the matched time step and persists it with a conditional JDBC update.
+- `app.py` — small FastAPI adapter for the enrollment, confirmation, challenge, verification, and disable flow.
+- `measure_harness.py`, `measure-otplib.js`, `TotpProbe.java` — cross-library measurement harness.
+- `results/` — committed JSON and SVG artifacts from the measured run.
 
-## Quick start — Python
+## Requirements
 
-```bash
-pip install pyotp qrcode pillow cryptography pytest
-export TOTP_ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
-pytest test_totp.py -v
-```
+- Python 3.13+ with the packages in `requirements.txt`
+- Node.js 22+ (`node:sqlite` is required; measured on Node.js 26)
+- JDK 21 and Maven 3.9+ for the Java probe
 
-```python
-from totp_service import TOTPService
-
-svc = TOTPService(issuer="MyApp")
-out = svc.enroll("u_4812", "user@example.com")
-# → show out["qr_png_b64"] as <img src="data:image/png;base64,...">
-result = svc.confirm("u_4812", "123456")   # first code from the app
-if result["enabled"]:
-    print(result["backup_codes"])          # show ONCE, user saves them
-
-# at every login:
-ok = svc.verify("u_4812", "654321")
-```
-
-## Quick start — Node
+## Run
 
 ```bash
-npm install otplib qrcode
-export TOTP_ENCRYPTION_KEY=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")
+python -m pip install -r requirements.txt
+python -m pytest test_totp.py -q
+npm install
+npm test
+python measure_harness.py
 ```
 
-```javascript
-const { TOTPService } = require('./totp-service');
-const svc = new TOTPService('MyApp');
+`measure_harness.py` writes fresh artifacts into `results/`. It runs the Java probe when `mvn` is available; otherwise the Java result is reported as skipped.
 
-const { qrDataUrl } = await svc.enroll('u_4812', 'user@example.com');
-// render qrDataUrl in an <img> — the user scans it
-const { enabled, backupCodes } = svc.confirm('u_4812', '123456');
-// login-time:
-const ok = svc.verify('u_4812', '654321');
+To try the HTTP adapter:
+
+```bash
+uvicorn app:app --reload
 ```
 
-## Notes
+The challenge-creation endpoint is demo wiring. In a real application, create the challenge inside the password-login handler after the first factor succeeds.
 
-- **Never enable on enroll.** `confirm()` requires one valid code before `enabled=true` — otherwise a user who scans wrong locks themselves out.
-- **Encryption key**: `TOTP_ENCRYPTION_KEY` env var (Fernet key for Python, 32-byte hex for Node). In production, source it from KMS/Vault, not a file.
-- **Backup codes are single-use**: stored as SHA-256 hashes, burned on successful verify. Show them to the user exactly once.
-- **Rate limit is in-memory here** for clarity — move the attempt counter to Redis for multi-instance deployments (same 5-per-5-min policy).
-- The Python version uses Fernet (AES-128-CBC + HMAC) for brevity; the Node version uses AES-256-GCM. Either is fine — what matters is that secrets are never plaintext at rest.
+## Measured result
+
+On 2026-12-09, with pyotp 2.11.2, otplib 13.6.0, and java-totp 1.7.1:
+
+- all three raw verifiers accepted the same token repeatedly;
+- 10 concurrent raw verifications accepted 10 times;
+- the conditional SQL update accepted exactly 1 of 10 concurrent attempts and classified the other 9 as replay;
+- pyotp accepted full-width Unicode digits, otplib rejected them with an input error, and java-totp returned false;
+- java-totp accepted excess Base32 padding that pyotp and otplib rejected.
+
+See `results/cross-library.json`, `results/replay-race.json`, and `results/otpauth-compat.json` for the exact output.

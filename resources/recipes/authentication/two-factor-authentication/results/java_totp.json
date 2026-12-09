@@ -1,0 +1,16 @@
+{
+  "library": "dev.samstevens.totp:totp",
+  "version": "1.7.1",
+  "rfc_vector_sha1_t59": "94287082",
+  "rfc_vector_sha1_t59_valid": true,
+  "strict_rejects_previous_step": true,
+  "tolerance_accepts_previous_step": true,
+  "raw_verifier_accepts_same_code_twice": true,
+  "fullwidth_digits": "rejected",
+  "lowercase_secret": "accepted",
+  "excess_base32_padding": "accepted",
+  "sha256_8digit_period60_roundtrip": true,
+  "sha256_8digit_period60_token": "74875740",
+  "tolerance_unit": "time steps",
+  "replay_key_api": "none: isValidCode returns only boolean"
+}

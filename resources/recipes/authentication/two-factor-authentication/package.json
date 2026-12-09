@@ -1,0 +1,13 @@
+{
+  "name": "totp-production-harness",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test-totp-service.js",
+    "measure": "node measure-otplib.js"
+  },
+  "dependencies": {
+    "otplib": "13.6.0",
+    "qrcode": "1.5.4"
+  }
+}

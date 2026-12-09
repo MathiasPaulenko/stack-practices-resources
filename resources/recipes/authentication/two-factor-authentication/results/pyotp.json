@@ -1,0 +1,16 @@
+{
+  "library": "pyotp",
+  "version": "2.11.2",
+  "rfc_vector_sha1_t59": "94287082",
+  "rfc_vector_sha1_t59_valid": true,
+  "strict_rejects_previous_step": true,
+  "tolerance_accepts_previous_step": true,
+  "raw_verifier_accepts_same_code_twice": true,
+  "fullwidth_digits": true,
+  "lowercase_secret": true,
+  "excess_base32_padding": "rejected_error: Excess padding not allowed",
+  "sha256_8digit_period60_roundtrip": true,
+  "sha256_8digit_period60_token": "74875740",
+  "tolerance_unit": "time steps",
+  "replay_key_api": "verify_and_get_timecode -> 1"
+}

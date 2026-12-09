@@ -1,0 +1,17 @@
+{
+  "library": "otplib",
+  "version": "13.6.0",
+  "rfc_vector_sha1_t59": "94287082",
+  "rfc_vector_sha1_t59_valid": true,
+  "strict_rejects_previous_step": true,
+  "tolerance_accepts_previous_step": true,
+  "raw_verifier_accepts_same_code_twice": true,
+  "fullwidth_digits": "rejected_error: Token must contain only digits",
+  "lowercase_secret": true,
+  "excess_base32_padding": "rejected_error: Invalid Base32 string: padding: excess padding",
+  "sha256_8digit_period60_roundtrip": true,
+  "sha256_8digit_period60_token": "74875740",
+  "tolerance_unit": "seconds",
+  "replay_key_api": "timeStep field in VerifyResult",
+  "sample_uri": "otpauth://totp/ACME%20%26%20Co:user%2Btest%40example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=ACME%20%26%20Co"
+}

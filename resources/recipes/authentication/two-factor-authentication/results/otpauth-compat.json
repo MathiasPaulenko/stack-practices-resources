@@ -1,0 +1,39 @@
+{
+  "note": "This verifies URI encoding and emitted parameters. Authenticator-app support for non-default algorithm/digits/period is a documented compatibility constraint, not something this harness can measure without the apps.",
+  "cases": [
+    {
+      "issuer": "ACME Co",
+      "label": "user@example.com",
+      "uri": "otpauth://totp/ACME%20Co:user%40example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=ACME%20Co",
+      "path": "/ACME%20Co:user%40example.com",
+      "params": {
+        "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+        "issuer": "ACME Co"
+      }
+    },
+    {
+      "issuer": "ACME & Co",
+      "label": "user+test@example.com",
+      "uri": "otpauth://totp/ACME%20%26%20Co:user%2Btest%40example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=ACME%20%26%20Co",
+      "path": "/ACME%20%26%20Co:user%2Btest%40example.com",
+      "params": {
+        "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+        "issuer": "ACME & Co"
+      }
+    },
+    {
+      "issuer": "ACME Co",
+      "label": "user@example.com",
+      "uri": "otpauth://totp/ACME%20Co:user%40example.com?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=ACME%20Co&algorithm=SHA256&digits=8&period=60",
+      "path": "/ACME%20Co:user%40example.com",
+      "params": {
+        "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+        "issuer": "ACME Co",
+        "algorithm": "SHA256",
+        "digits": "8",
+        "period": "60"
+      }
+    }
+  ],
+  "measured_on": "2026-12-09"
+}

@@ -1,11 +1,9 @@
-"""test_totp.py — pytest coverage for the recipe's four scenarios.
+"""Tests for the production-shaped TOTP service."""
 
-Deps: pip install pytest pyotp qrcode pillow cryptography
-Run:  pytest test_totp.py -v
-
-Scenarios: enrollment round-trip, window boundary, rate limiting,
-and single-use backup codes.
-"""
+import sqlite3
+import threading
+import time
+from pathlib import Path
 
 import pyotp
 import pytest
@@ -13,74 +11,142 @@ import pytest
 from totp_service import TOTPService
 
 
+def current_secret(service: TOTPService, user_id: str = "u1", pending: bool = False) -> str:
+    table = "pending_enrollments" if pending else "totp_credentials"
+    conn = service._connect()
+    row = conn.execute(f"SELECT encrypted_secret FROM {table} WHERE user_id = ?", (user_id,)).fetchone()
+    return service._decrypt(row[0])
+
+
+def invalid_token(secret: str, timestamp: int) -> str:
+    totp = pyotp.TOTP(secret)
+    valid = {totp.at(timestamp - 30), totp.at(timestamp), totp.at(timestamp + 30)}
+    return next(f"{n:06d}" for n in range(1_000_000) if f"{n:06d}" not in valid)
+
+
 @pytest.fixture()
 def service():
-    return TOTPService(issuer="TestApp")
+    return TOTPService(issuer="TestApp", encryption_key=b"k" * 32)
 
 
 @pytest.fixture()
-def enrolled(service):
-    """A user with 2FA fully enabled. Returns (user_id, secret, backup_codes)."""
+def enabled(service):
     service.enroll("u1", "u1@example.com")
-    # Recover the pending secret to generate a valid confirm token
-    u = service.users["u1"]
-    secret = service.fernet.decrypt(u.pending_secret).decode()
-    result = service.confirm("u1", pyotp.TOTP(secret).now())
-    assert result["enabled"]
-    return "u1", secret, result["backup_codes"]
+    secret = current_secret(service, pending=True)
+    timestamp = int(time.time())
+    first = pyotp.TOTP(secret).at(timestamp)
+    result = service.confirm("u1", first, for_time=timestamp)
+    assert result["enabled"] is True
+    return "u1", secret, timestamp, result["backup_codes"]
 
 
-class TestEnrollmentRoundTrip:
-    def test_enroll_then_confirm_enables(self, service, enrolled):
-        user_id, _, _ = enrolled
-        u = service.users[user_id]
-        assert u.enabled is True
-        assert u.encrypted_secret is not None
-        assert u.pending_secret is None
-
-    def test_confirm_rejects_wrong_first_code(self, service):
-        service.enroll("u2", "u2@example.com")
-        result = service.confirm("u2", "000000")
-        assert result["enabled"] is False
-        # 2FA must NOT be enabled — that's the lock-out prevention
-        assert service.users["u2"].enabled is False
-
-    def test_enroll_returns_qr_and_uri(self, service):
-        out = service.enroll("u3", "u3@example.com")
-        assert out["provisioning_uri"].startswith("otpauth://totp/")
-        assert len(out["qr_png_b64"]) > 100
+def test_enrollment_uri_is_encoded_and_manual_key_is_available(service):
+    out = service.enroll("u1", "u+test@example.com")
+    assert out["provisioning_uri"].startswith("otpauth://totp/TestApp:u%2Btest%40example.com")
+    assert "secret=" in out["provisioning_uri"]
+    assert len(out["manual_entry_key"].replace(" ", "")) == 32
 
 
-class TestVerification:
-    def test_verify_accepts_current_code(self, service, enrolled):
-        user_id, secret, _ = enrolled
-        assert service.verify(user_id, pyotp.TOTP(secret).now()) is True
-
-    def test_verify_rejects_wrong_code(self, service, enrolled):
-        user_id, _, _ = enrolled
-        assert service.verify(user_id, "999999") is False
-
-
-class TestRateLimiting:
-    def test_sixth_attempt_blocked(self, service, enrolled):
-        user_id, _, _ = enrolled
-        for _ in range(5):
-            service.verify(user_id, "000000")
-        # 6th attempt returns False regardless of code validity
-        assert service.verify(user_id, "000000") is False
+def test_wrong_first_code_does_not_enable(service):
+    service.enroll("u1", "u1@example.com")
+    secret = current_secret(service, pending=True)
+    timestamp = int(time.time())
+    result = service.confirm("u1", invalid_token(secret, timestamp), for_time=timestamp)
+    assert result == {"enabled": False, "reason": "invalid_code"}
+    conn = service._connect()
+    assert conn.execute("SELECT COUNT(*) FROM totp_credentials").fetchone()[0] == 0
 
 
-class TestBackupCodes:
-    def test_backup_code_works_once(self, service, enrolled):
-        user_id, _, codes = enrolled
-        assert service.verify(user_id, codes[0]) is True
+def test_confirmation_code_cannot_be_reused_for_first_login(service, enabled):
+    user_id, secret, timestamp, _ = enabled
+    first = pyotp.TOTP(secret).at(timestamp)
+    assert service.verify(user_id, first, for_time=timestamp).status == "replay"
 
-    def test_backup_code_replay_rejected(self, service, enrolled):
-        user_id, _, codes = enrolled
-        service.verify(user_id, codes[0])
-        assert service.verify(user_id, codes[0]) is False
 
-    def test_backup_codes_not_plaintext(self, service, enrolled):
-        user_id, _, codes = enrolled
-        hashes = service.users[user_id].backup_hashes
-        assert codes[0] not in hashes  # only hashes are stored
+def test_next_interval_code_is_accepted_once(service, enabled):
+    user_id, secret, timestamp, _ = enabled
+    token = pyotp.TOTP(secret).at(timestamp + 30)
+    first = service.verify(user_id, token, for_time=timestamp + 30)
+    second = service.verify(user_id, token, for_time=timestamp + 30)
+    assert first.status == "accepted"
+    assert first.timecode == (timestamp + 30) // 30
+    assert second.status == "replay"
+
+
+def test_raw_pyotp_is_stateless_but_service_is_not(service, enabled):
+    user_id, secret, timestamp, _ = enabled
+    token = pyotp.TOTP(secret).at(timestamp + 30)
+    totp = pyotp.TOTP(secret)
+    assert totp.verify(token, for_time=timestamp + 30, valid_window=1) is True
+    assert totp.verify(token, for_time=timestamp + 30, valid_window=1) is True
+    assert service.verify(user_id, token, for_time=timestamp + 30).accepted
+    assert service.verify(user_id, token, for_time=timestamp + 30).status == "replay"
+
+
+def test_concurrent_replay_has_exactly_one_winner(tmp_path: Path):
+    db = tmp_path / "totp.sqlite3"
+    service = TOTPService(db_path=str(db), encryption_key=b"k" * 32)
+    service.enroll("u1", "u1@example.com")
+    secret = current_secret(service, pending=True)
+    timestamp = int(time.time())
+    assert service.confirm("u1", pyotp.TOTP(secret).at(timestamp), for_time=timestamp)["enabled"]
+    token = pyotp.TOTP(secret).at(timestamp + 30)
+    results = []
+
+    def attempt(i: int) -> None:
+        worker = TOTPService(db_path=str(db), encryption_key=b"k" * 32)
+        results.append(
+            worker.verify(
+                "u1",
+                token,
+                rate_limit_key=f"worker-{i}",
+                for_time=timestamp + 30,
+            ).status
+        )
+
+    threads = [threading.Thread(target=attempt, args=(i,)) for i in range(10)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    assert results.count("accepted") == 1
+    assert results.count("replay") == 9
+
+
+def test_backup_code_is_high_entropy_format_and_single_use(service, enabled):
+    user_id, _, timestamp, backup_codes = enabled
+    code = backup_codes[0]
+    compact = code.replace("-", "")
+    assert len(compact) == 26
+    assert compact.isalnum()
+    assert service.verify(user_id, code, for_time=timestamp + 60).accepted
+    assert service.verify(user_id, code, for_time=timestamp + 60).status == "invalid"
+
+
+def test_rate_limit_blocks_sixth_attempt(service, enabled):
+    user_id, secret, timestamp, _ = enabled
+    bad = invalid_token(secret, timestamp + 30)
+    statuses = [
+        service.verify(user_id, bad, rate_limit_key="same-ip", for_time=timestamp + 30).status
+        for _ in range(6)
+    ]
+    assert statuses == ["invalid"] * 5 + ["rate_limited"]
+
+
+def test_login_challenge_is_single_use(service):
+    challenge = service.create_challenge("u1")
+    assert service.consume_challenge(challenge, "u1") is True
+    assert service.consume_challenge(challenge, "u1") is False
+    assert service.consume_challenge(challenge, "u2") is False
+
+
+def test_audit_log_does_not_contain_secret_or_token(service, enabled):
+    user_id, secret, timestamp, _ = enabled
+    token = pyotp.TOTP(secret).at(timestamp + 30)
+    service.verify(user_id, token, for_time=timestamp + 30)
+    rows = service._connect().execute("SELECT event, details FROM audit_events").fetchall()
+    rendered = "\n".join(" ".join(str(part) for part in row if part) for row in rows)
+    assert "totp.verify.accepted" in rendered
+    assert secret not in rendered
+    assert token not in rendered
