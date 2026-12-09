@@ -1,0 +1,32 @@
+{
+  "note": "Arithmetic normalization, not a benchmark. Times are the expected half-keyspace search at an arbitrary 1 billion guesses per second; scale them linearly for any other offline guessing rate.",
+  "guesses_per_second": 1000000000,
+  "formula": "2^(bits - 1) / guesses_per_second",
+  "cases": [
+    {
+      "label": "8 hex digits",
+      "format_note": "legacy example",
+      "bits": 32,
+      "keyspace": 4294967296,
+      "expected_half_keyspace_seconds": 2.147483648,
+      "expected_half_keyspace_years": 6.804965041701524e-08
+    },
+    {
+      "label": "80 bits",
+      "format_note": "minimum recommended",
+      "bits": 80,
+      "keyspace": 1208925819614629174706176,
+      "expected_half_keyspace_seconds": 604462909807314.6,
+      "expected_half_keyspace_years": 19154273.766297646
+    },
+    {
+      "label": "128 bits",
+      "format_note": "companion format",
+      "bits": 128,
+      "keyspace": 340282366920938463463374607431768211456,
+      "expected_half_keyspace_seconds": 1.7014118346046924e+29,
+      "expected_half_keyspace_years": 5.391448762278159e+21
+    }
+  ],
+  "measured_on": "2026-12-09"
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="356" viewBox="0 0 980 356">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700">Backup-code keyspace arithmetic</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#555">Expected half-keyspace search per 1 billion guesses · not a hardware benchmark · 2026-12-09</text>
+<text x="24" y="114" font-family="Arial" font-size="13" font-weight="700">8 hex digits</text>
+<text x="24" y="133" font-family="Arial" font-size="11" fill="#666">legacy example</text>
+<rect x="210" y="94" width="107" height="32" rx="5" fill="#b42318" opacity="0.16"/>
+<text x="327" y="115" font-family="Arial" font-size="12" fill="#b42318">32 bits · 4,294,967,296 possibilities</text>
+<text x="690" y="115" font-family="Arial" font-size="12" fill="#b42318">~2.15 s</text>
+<text x="24" y="186" font-family="Arial" font-size="13" font-weight="700">80 bits</text>
+<text x="24" y="205" font-family="Arial" font-size="11" fill="#666">minimum recommended</text>
+<rect x="210" y="166" width="268" height="32" rx="5" fill="#b54708" opacity="0.16"/>
+<text x="488" y="187" font-family="Arial" font-size="12" fill="#b54708">80 bits · 1,208,925,819,614,629,174,706,176 possibilities</text>
+<text x="690" y="187" font-family="Arial" font-size="12" fill="#b54708">~19.2m years</text>
+<text x="24" y="258" font-family="Arial" font-size="13" font-weight="700">128 bits</text>
+<text x="24" y="277" font-family="Arial" font-size="11" fill="#666">companion format</text>
+<rect x="210" y="238" width="430" height="32" rx="5" fill="#16803c" opacity="0.16"/>
+<text x="650" y="259" font-family="Arial" font-size="12" fill="#16803c">128 bits · 340,282,366,920,938,463,463,374,607,431,768,211,456 possibilities</text>
+<text x="690" y="259" font-family="Arial" font-size="12" fill="#16803c">~5.39e+21 years</text>
+<text x="24" y="332" font-family="Arial" font-size="11" fill="#666">Times scale linearly: half the guessing rate doubles them; ten times the rate divides them by ten. source: results/backup-code-keyspace.json</text>
+</svg>

@@ -375,6 +375,96 @@ def write_replay_svgs(race: dict, measured_on: str) -> None:
     (RESULTS / "totp-replay-race-mobile.svg").write_text("\n".join(mp), encoding="utf-8")
 
 
+def keyspace_probe() -> dict:
+    """Calculate backup-code keyspaces without claiming a hardware benchmark."""
+    guesses_per_second = 1_000_000_000
+    seconds_per_year = 365.25 * 24 * 60 * 60
+    cases = []
+    for label, bits, format_note in [
+        ("8 hex digits", 32, "legacy example"),
+        ("80 bits", 80, "minimum recommended"),
+        ("128 bits", 128, "companion format"),
+    ]:
+        keyspace = 2**bits
+        expected_seconds = (2 ** (bits - 1)) / guesses_per_second
+        cases.append(
+            {
+                "label": label,
+                "format_note": format_note,
+                "bits": bits,
+                "keyspace": keyspace,
+                "expected_half_keyspace_seconds": expected_seconds,
+                "expected_half_keyspace_years": expected_seconds / seconds_per_year,
+            }
+        )
+    return {
+        "note": "Arithmetic normalization, not a benchmark. Times are the expected half-keyspace search at an arbitrary 1 billion guesses per second; scale them linearly for any other offline guessing rate.",
+        "guesses_per_second": guesses_per_second,
+        "formula": "2^(bits - 1) / guesses_per_second",
+        "cases": cases,
+    }
+
+
+def display_years(seconds: float) -> str:
+    years = seconds / (365.25 * 24 * 60 * 60)
+    if years >= 1_000_000_000:
+        return f"{years:.2e} years"
+    if years >= 1_000_000:
+        return f"{years / 1_000_000:.1f}m years"
+    if years >= 1:
+        return f"{years:.1f} years"
+    if seconds >= 1:
+        return f"{seconds:.2f} s"
+    return f"{seconds * 1000:.0f} ms"
+
+
+def write_keyspace_svgs(keyspace: dict, measured_on: str) -> None:
+    cases = keyspace["cases"]
+    width, height = 980, 356
+    max_bits = max(case["bits"] for case in cases)
+    colors = ["#b42318", "#b54708", "#16803c"]
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700">Backup-code keyspace arithmetic</text>',
+        f'<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#555">Expected half-keyspace search per 1 billion guesses · not a hardware benchmark · {measured_on}</text>',
+    ]
+    for i, case in enumerate(cases):
+        y = 94 + i * 72
+        bar_w = int(430 * case["bits"] / max_bits)
+        color = colors[i]
+        parts.append(f'<text x="24" y="{y+20}" font-family="Arial" font-size="13" font-weight="700">{escape(case["label"])}</text>')
+        parts.append(f'<text x="24" y="{y+39}" font-family="Arial" font-size="11" fill="#666">{escape(case["format_note"])}</text>')
+        parts.append(f'<rect x="210" y="{y}" width="{bar_w}" height="32" rx="5" fill="{color}" opacity="0.16"/>')
+        parts.append(f'<text x="{220+bar_w}" y="{y+21}" font-family="Arial" font-size="12" fill="{color}">{case["bits"]} bits · {case["keyspace"]:,} possibilities</text>')
+        parts.append(f'<text x="690" y="{y+21}" font-family="Arial" font-size="12" fill="{color}">~{display_years(case["expected_half_keyspace_seconds"])}</text>')
+    footer = 'Times scale linearly: half the guessing rate doubles them; ten times the rate divides them by ten. source: results/backup-code-keyspace.json'
+    parts.append(f'<text x="24" y="{height-24}" font-family="Arial" font-size="11" fill="#666">{escape(footer)}</text>')
+    parts.append('</svg>')
+    (RESULTS / "backup-code-keyspace.svg").write_text("\n".join(parts), encoding="utf-8")
+
+    m_width, m_height = 375, 410
+    mp = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{m_width}" height="{m_height}" viewBox="0 0 {m_width} {m_height}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<text x="16" y="30" font-family="Arial" font-size="18" font-weight="700">Backup-code keyspace</text>',
+        f'<text x="16" y="50" font-family="Arial" font-size="11" fill="#555">Half-keyspace search per 1bn guesses</text>',
+    ]
+    for i, case in enumerate(cases):
+        y = 78 + i * 96
+        bar_w = int(190 * case["bits"] / max_bits)
+        color = colors[i]
+        mp.append(f'<rect x="12" y="{y}" width="351" height="82" rx="7" fill="#f7f7f8"/>')
+        mp.append(f'<text x="20" y="{y+20}" font-family="Arial" font-size="12" font-weight="700">{escape(case["label"])} · {case["bits"]} bits</text>')
+        mp.append(f'<rect x="20" y="{y+31}" width="{bar_w}" height="18" rx="4" fill="{color}" opacity="0.18"/>')
+        mp.append(f'<text x="20" y="{y+66}" font-family="Arial" font-size="11" fill="{color}">~{display_years(case["expected_half_keyspace_seconds"])}</text>')
+        mp.append(f'<text x="355" y="{y+66}" text-anchor="end" font-family="Arial" font-size="10" fill="#666">{case["keyspace"]:,} possibilities</text>')
+    mp.append(f'<text x="16" y="{m_height-34}" font-family="Arial" font-size="10" fill="#666">Arithmetic normalization, not a benchmark.</text>')
+    mp.append(f'<text x="16" y="{m_height-18}" font-family="Arial" font-size="10" fill="#666">source: results/backup-code-keyspace.json</text>')
+    mp.append('</svg>')
+    (RESULTS / "backup-code-keyspace-mobile.svg").write_text("\n".join(mp), encoding="utf-8")
+
+
 def normalize_matrix(probes: dict[str, dict]) -> list[dict]:
     rows = [
         ("RFC 6238 SHA-1 vector, t=59", "rfc_vector_sha1_t59_valid", False),
@@ -475,15 +565,19 @@ def main() -> None:
     api_flow["measured_on"] = measured_on
     enrollment_qr = write_enrollment_qr()
     enrollment_qr["measured_on"] = measured_on
+    keyspace = keyspace_probe()
+    keyspace["measured_on"] = measured_on
 
     (RESULTS / "cross-library.json").write_text(json.dumps(cross, indent=2), encoding="utf-8")
     (RESULTS / "replay-race.json").write_text(json.dumps(race, indent=2), encoding="utf-8")
     (RESULTS / "otpauth-compat.json").write_text(json.dumps(otpauth, indent=2), encoding="utf-8")
     (RESULTS / "api-flow.json").write_text(json.dumps(api_flow, indent=2), encoding="utf-8")
     (RESULTS / "enrollment-qr.json").write_text(json.dumps(enrollment_qr, indent=2), encoding="utf-8")
+    (RESULTS / "backup-code-keyspace.json").write_text(json.dumps(keyspace, indent=2), encoding="utf-8")
     versions = {name: str(probes[name].get("version", "unknown")) for name in probes}
     write_matrix_svgs(matrix, measured_on, versions)
     write_replay_svgs(race, measured_on)
+    write_keyspace_svgs(keyspace, measured_on)
     print(json.dumps({"matrix_rows": len(matrix), "race": race, "api_flow_assertions": api_flow["assertions"]}, indent=2))
 
 
