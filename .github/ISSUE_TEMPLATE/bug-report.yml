@@ -1,0 +1,107 @@
+# GitHub Issue Form for bug reports.
+# Usage: copy this file to .github/ISSUE_TEMPLATE/bug-report.yml in your repository.
+# Syntax reference: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms
+name: Bug Report
+description: File a bug report with reproduction and evidence.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please do not include tokens, cookies, customer data, or private URLs. If this is a security vulnerability, use the project's private security disclosure channel instead.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: One or two sentences. What breaks, where, and under what condition?
+      placeholder: The payment sheet does not open on iOS Safari when a discount code is applied.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps from a known starting state. Include exact inputs, commands, or files.
+      placeholder: |
+        1. Open /checkout in Safari on iOS 18.1.
+        2. Add SKU MUG-014 and apply discount FALL10.
+        3. Tap "Pay now".
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Quote exact error text.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, build, or commit
+      description: The version where you reproduced the bug.
+      placeholder: v2.4.1, build 20261109, or commit sha
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS/device, browser or runtime, deployment environment, and exact URL/endpoint/file when relevant.
+      placeholder: |
+        - OS/device:
+        - Browser/runtime:
+        - Deployment environment:
+        - URL, endpoint, file, or screen:
+    validations:
+      required: true
+  - type: input
+    id: introduced
+    attributes:
+      label: Introduced in
+      description: First bad version or last-good/first-bad boundary. Write "unknown" if you do not know.
+      placeholder: Worked in v2.3.x, broken in v2.4.0; or unknown
+    validations:
+      required: false
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Frequency
+      description: How often does it reproduce with the same input?
+      options:
+        - Always
+        - Intermittent
+        - Once
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Console errors, stack traces, failed requests, request IDs, screenshots, or recordings. Paste text where possible and redact secrets first.
+    validations:
+      required: false
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and workaround
+      description: Who is affected, what can they no longer do, and is there a workaround? Write "none" or "unknown" explicitly.
+    validations:
+      required: false
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Redaction check
+      description: Confirm that the report is safe to make visible in this tracker.
+      options:
+        - label: I removed tokens, cookies, credentials, customer data, and private URLs that do not need to be public.
+          required: true
