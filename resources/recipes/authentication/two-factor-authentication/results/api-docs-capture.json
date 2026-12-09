@@ -14,14 +14,16 @@
     {
       "path": "results/api-docs-swagger.png",
       "viewport": "1280x800",
-      "width": 1280,
-      "height": 800
+      "width": 1265,
+      "height": 510,
+      "crop": "browser viewport cropped to the endpoint list; browser chrome and scrollbar excluded"
     },
     {
       "path": "results/api-docs-swagger-mobile.png",
       "viewport": "390x844",
-      "width": 390,
-      "height": 844
+      "width": 375,
+      "height": 550,
+      "crop": "browser viewport cropped to the endpoint list; browser chrome and scrollbar excluded"
     }
   ],
   "note": "The API is intentionally small demo wiring. Challenge creation belongs inside the password-login handler in production."
