@@ -34,7 +34,7 @@ Set `TOTP_ENCRYPTION_KEY` to 64 hex characters (32 random bytes) before using a 
 To try the HTTP adapter:
 
 ```bash
-uvicorn app:app --reload
+python -m uvicorn app:app --reload
 ```
 
 The challenge-creation endpoint is demo wiring. In a real application, create the challenge inside the password-login handler after the first factor succeeds.
