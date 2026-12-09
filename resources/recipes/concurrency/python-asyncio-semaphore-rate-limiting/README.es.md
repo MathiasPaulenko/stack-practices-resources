@@ -38,12 +38,14 @@ Los eventos crudos de requests están en CSV bajo `outputs/`; las medianas y ran
 
 ## Evidencia generada
 
-`make_charts.py` lee solo los JSON agregados y genera los SVG de `outputs/charts/` en inglés y español, en variantes desktop y móvil:
+`make_charts.py` lee los JSON agregados y el CSV crudo de eventos, y genera los SVG de `outputs/charts/` en inglés y español, en variantes desktop y móvil:
 
 - `asyncio-semaphore-control-matrix*.svg`
 - `asyncio-semaphore-rate-latency*.svg`
 - `asyncio-semaphore-memory-tasks*.svg`
 - `asyncio-semaphore-slow-host*.svg`
+- `asyncio-semaphore-inflight-timeline*.svg`
+- `asyncio-semaphore-acquire-wait*.svg`
 
 Los gráficos son artefactos reproducibles, no ilustraciones dibujadas a mano.
 

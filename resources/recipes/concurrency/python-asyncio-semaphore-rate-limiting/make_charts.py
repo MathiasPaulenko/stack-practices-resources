@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import math
 import textwrap
@@ -245,7 +246,7 @@ def latency_chart(lang: str, mobile: bool) -> str:
             bar_h = chart_h * value / max_rate
             color = COLORS["blue"] if mechanism == "semaphore" else COLORS["purple"]
             parts.append(rect(x, chart_y + chart_h - bar_h, bar_w, bar_h, color, rx=5))
-            parts.append(text(x + bar_w / 2, chart_y + chart_h - bar_h - 8, f"{value:.1f}/s", 12, weight=700, anchor="middle"))
+            parts.append(text(x + bar_w / 2, chart_y + chart_h - bar_h - 8, f"{value + 1e-9:.1f}/s", 12, weight=700, anchor="middle"))
         parts.append(text(center, chart_y + chart_h + 30, f"{latency} ms latency" if lang == "en" else f"latencia {latency} ms", 13, weight=700, anchor="middle"))
 
     legend_y = height - 72
@@ -344,12 +345,107 @@ def slow_host_chart(lang: str, mobile: bool) -> str:
     return svg_document(width, height, parts)
 
 
+def load_control_events() -> list[dict[str, str]]:
+    with (OUTPUT_DIR / "control-events.csv").open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def timeline_chart(lang: str, mobile: bool) -> str:
+    rows = [row for row in load_control_events() if row["repetition"] == "1" and row["mechanism"] in {"unlimited", "semaphore", "rate-limiter"}]
+    width, height = (640, 590) if mobile else (1120, 540)
+    title = "In-flight pressure over time" if lang == "en" else "Presión en vuelo a lo largo del tiempo"
+    subtitle = (
+        "One measured repetition, 60 requests. The unbounded client spikes and fails fast; the semaphore holds a ceiling; the limiter spaces starts."
+        if lang == "en"
+        else "Una repetición medida, 60 requests. El cliente sin límite pica y falla rápido; el semáforo mantiene el techo; el limiter espacia inicios."
+    )
+    parts: list[str] = []
+    header_bottom = add_header(parts, title, subtitle, width)
+    left, top = 72, int(max(125, header_bottom + 42))
+    chart_w, chart_h = width - left - 45, height - top - 125
+    max_t, max_y = 3.8, 60
+    for tick in range(0, 5):
+        x = left + chart_w * tick / 4
+        parts.append(line(x, top, x, top + chart_h, COLORS["grid"]))
+        parts.append(text(x, top + chart_h + 24, f"{tick}s", 11, color=COLORS["muted"], anchor="middle"))
+    for tick in (0, 10, 30, 60):
+        y = top + chart_h - chart_h * tick / max_y
+        parts.append(line(left, y, left + chart_w, y, COLORS["grid"]))
+        parts.append(text(left - 10, y + 4, str(tick), 11, color=COLORS["muted"], anchor="end"))
+    specs = [("unlimited", COLORS["red"], "unlimited" if lang == "en" else "sin límite"), ("semaphore", COLORS["blue"], "Semaphore(10)"), ("rate-limiter", COLORS["green"], "strict limiter" if lang == "en" else "limiter estricto")]
+    legend_x = left
+    for mechanism, color, label in specs:
+        events = [(float(r["start_s"]), float(r["end_s"])) for r in rows if r["mechanism"] == mechanism]
+        points = []
+        for step in range(0, 761):
+            t = step * 0.005
+            active = sum(1 for start, end in events if start <= t < end)
+            x = left + chart_w * t / max_t
+            y = top + chart_h - chart_h * active / max_y
+            points.append((x, y, active))
+        # Step path: horizontal at each active count, then vertical to the next sample.
+        d = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
+        for (px, py, _), (x, y, _) in zip(points, points[1:]):
+            d.append(f"L {x:.1f} {py:.1f} L {x:.1f} {y:.1f}")
+        parts.append(f'<path d="{" ".join(d)}" fill="none" stroke="{color}" stroke-width="2.4" stroke-linejoin="round"/>')
+        parts.append(rect(legend_x, height - 76, 14, 14, color, rx=3))
+        parts.append(text(legend_x + 22, height - 64, label, 12))
+        legend_x += 190 if lang == "en" else 205
+    ylabel = "requests in flight" if lang == "en" else "requests en vuelo"
+    parts.append(text(24, top - 12, ylabel, 11, color=COLORS["muted"]))
+    add_source(parts, lang, width, height)
+    return svg_document(width, height, parts)
+
+
+def acquire_wait_chart(lang: str, mobile: bool) -> str:
+    rows = [row for row in load_control_events() if row["mechanism"] in {"semaphore", "rate-limiter", "semaphore+rate-limiter"}]
+    width, height = (640, 560) if mobile else (1120, 520)
+    title = "Where the wait goes" if lang == "en" else "Dónde se va la espera"
+    subtitle = (
+        "Observed acquire/limiter wait per request in the first repetition. Strict pacing turns throughput into visible queue delay."
+        if lang == "en"
+        else "Espera observada de acquire/limiter por request en la primera repetición. El pacing estricto convierte throughput en espera visible."
+    )
+    parts: list[str] = []
+    header_bottom = add_header(parts, title, subtitle, width)
+    left, top = 90, int(max(125, header_bottom + 42))
+    chart_w, chart_h = width - left - 55, height - top - 125
+    max_ms = 3500
+    for tick in range(0, 3501, 500):
+        x = left + chart_w * tick / max_ms
+        parts.append(line(x, top, x, top + chart_h, COLORS["grid"]))
+        parts.append(text(x, top + chart_h + 24, f"{tick/1000:.1f}s" if tick else "0", 11, color=COLORS["muted"], anchor="middle"))
+    specs = [("semaphore", COLORS["blue"], "Semaphore(10)"), ("rate-limiter", COLORS["green"], "strict limiter" if lang == "en" else "limiter estricto"), ("semaphore+rate-limiter", COLORS["purple"], "combined" if lang == "en" else "combinado")]
+    row_h = chart_h / len(specs)
+    for idx, (mechanism, color, label) in enumerate(specs):
+        values = sorted(float(r["acquire_wait_ms"]) for r in rows if r["mechanism"] == mechanism)
+        cy = top + row_h * idx + row_h / 2
+        parts.append(text(42, cy + 4, label, 12, weight=700))
+        parts.append(line(left, cy, left + chart_w, cy, COLORS["grid"]))
+        for j, value in enumerate(values):
+            jitter = ((j % 7) - 3) * 2.2
+            x = left + chart_w * value / max_ms
+            parts.append(f'<circle cx="{x:.1f}" cy="{cy + jitter:.1f}" r="3" fill="{color}" opacity="0.58"/>')
+        if values:
+            p50 = values[len(values)//2]
+            p95 = values[min(len(values)-1, math.ceil(len(values)*0.95)-1)]
+            for value, weight in ((p50, 700), (p95, 400)):
+                x = left + chart_w * value / max_ms
+                parts.append(line(x, cy - 23, x, cy + 23, color, width=2))
+                parts.append(text(x, cy - 30, f"p50 {value/1000:.2f}s" if weight == 700 else f"p95 {value/1000:.2f}s", 10, color=color, weight=weight, anchor="middle"))
+    parts.append(text(left + chart_w / 2, height - 38, "wait before the request may start (ms scale shown as seconds)" if lang == "en" else "espera antes de poder iniciar la request", 11, color=COLORS["muted"], anchor="middle"))
+    add_source(parts, lang, width, height)
+    return svg_document(width, height, parts)
+
+
 def main() -> None:
     generators = {
         "asyncio-semaphore-control-matrix": control_chart,
         "asyncio-semaphore-rate-latency": latency_chart,
         "asyncio-semaphore-memory-tasks": memory_chart,
         "asyncio-semaphore-slow-host": slow_host_chart,
+        "asyncio-semaphore-inflight-timeline": timeline_chart,
+        "asyncio-semaphore-acquire-wait": acquire_wait_chart,
     }
     for name, generator in generators.items():
         for lang in ("en", "es"):

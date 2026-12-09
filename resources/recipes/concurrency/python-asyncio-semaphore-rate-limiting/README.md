@@ -38,12 +38,14 @@ The raw request events are CSV files under `outputs/`; aggregated medians and ra
 
 ## Generated evidence
 
-`make_charts.py` reads only the JSON summaries and generates the SVG charts in `outputs/charts/` in English and Spanish, desktop and mobile variants:
+`make_charts.py` reads the JSON summaries and raw event CSV, then generates the SVG charts in `outputs/charts/` in English and Spanish, desktop and mobile variants:
 
 - `asyncio-semaphore-control-matrix*.svg`
 - `asyncio-semaphore-rate-latency*.svg`
 - `asyncio-semaphore-memory-tasks*.svg`
 - `asyncio-semaphore-slow-host*.svg`
+- `asyncio-semaphore-inflight-timeline*.svg`
+- `asyncio-semaphore-acquire-wait*.svg`
 
 The charts are reproducible artifacts, not hand-drawn illustrations.
 
