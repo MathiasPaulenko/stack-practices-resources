@@ -1,8 +1,8 @@
 {
   "title": "Data Migration Runbook Template",
   "title_es": "Plantilla de Runbook de Migración de Datos",
-  "description": "Production data migration runbook: header with owners and rollback deadline, dry-run gate, execution table with evidence per step, validation layers, rollback procedure, a filled real-world example, and a reproducible pg_dump/pg_restore benchmark.",
-  "description_es": "Runbook de migración de datos en producción: cabecera con responsables y deadline de rollback, puerta de decisión del dry run, tabla de ejecución con evidencia por paso, capas de validación, procedimiento de rollback, ejemplo rellenado realista y benchmark reproducible de pg_dump/pg_restore.",
+  "description": "Production data migration runbook: header with owners and rollback deadline, dry-run gate, execution table with evidence per step, validation layers, rollback procedure, a filled real-world example, and reproducible pg_dump/pg_restore plus validation-cost benchmarks.",
+  "description_es": "Runbook de migración de datos en producción: cabecera con responsables y deadline de rollback, puerta de decisión del dry run, tabla de ejecución con evidencia por paso, capas de validación, procedimiento de rollback, ejemplo rellenado realista y benchmarks reproducibles de pg_dump/pg_restore y coste de validación.",
   "type": "docs",
   "topic": "devops",
   "slug": "data-migration-runbook-template",
@@ -12,13 +12,24 @@
     "https://www.postgresql.org/docs/current/pgupgrade.html"
   ],
   "language": "bilingual",
-  "tags": ["data-migration", "runbook", "postgresql", "rollback", "validation", "cdc", "etl", "devops"],
+  "tags": [
+    "data-migration",
+    "runbook",
+    "postgresql",
+    "rollback",
+    "validation",
+    "cdc",
+    "etl",
+    "devops"
+  ],
   "files": [
     "migration-runbook.md",
     "example-filled.md",
     "validate-migration.sh",
     "bench-dump-restore.sh",
     "bench-results.csv",
+    "bench-validation.sh",
+    "validation-bench-results.csv",
     "corruption-lab.sh",
     "results/corruption-matrix.json",
     "README.md",
