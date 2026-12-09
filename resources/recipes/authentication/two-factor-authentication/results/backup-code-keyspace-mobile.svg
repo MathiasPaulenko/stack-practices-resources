@@ -2,21 +2,21 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="16" y="30" font-family="Arial" font-size="18" font-weight="700">Backup-code keyspace</text>
 <text x="16" y="50" font-family="Arial" font-size="11" fill="#555">Half-keyspace search per 1bn guesses</text>
-<rect x="12" y="78" width="351" height="82" rx="7" fill="#f7f7f8"/>
-<text x="20" y="98" font-family="Arial" font-size="12" font-weight="700">8 hex digits · 32 bits</text>
-<rect x="20" y="109" width="47" height="18" rx="4" fill="#b42318" opacity="0.18"/>
-<text x="20" y="144" font-family="Arial" font-size="11" fill="#b42318">~2.15 s</text>
-<text x="355" y="144" text-anchor="end" font-family="Arial" font-size="10" fill="#666">4,294,967,296 possibilities</text>
-<rect x="12" y="174" width="351" height="82" rx="7" fill="#f7f7f8"/>
-<text x="20" y="194" font-family="Arial" font-size="12" font-weight="700">80 bits · 80 bits</text>
-<rect x="20" y="205" width="118" height="18" rx="4" fill="#b54708" opacity="0.18"/>
-<text x="20" y="240" font-family="Arial" font-size="11" fill="#b54708">~19.2m years</text>
-<text x="355" y="240" text-anchor="end" font-family="Arial" font-size="10" fill="#666">1,208,925,819,614,629,174,706,176 possibilities</text>
-<rect x="12" y="270" width="351" height="82" rx="7" fill="#f7f7f8"/>
-<text x="20" y="290" font-family="Arial" font-size="12" font-weight="700">128 bits · 128 bits</text>
-<rect x="20" y="301" width="190" height="18" rx="4" fill="#16803c" opacity="0.18"/>
-<text x="20" y="336" font-family="Arial" font-size="11" fill="#16803c">~5.39e+21 years</text>
-<text x="355" y="336" text-anchor="end" font-family="Arial" font-size="10" fill="#666">340,282,366,920,938,463,463,374,607,431,768,211,456 possibilities</text>
+<rect x="12" y="74" width="351" height="86" rx="7" fill="#f7f7f8"/>
+<text x="20" y="94" font-family="Arial" font-size="12" font-weight="700">8 hex digits</text>
+<rect x="20" y="105" width="47" height="17" rx="4" fill="#b42318" opacity="0.18"/>
+<text x="20" y="137" font-family="Arial" font-size="11" font-weight="700" fill="#b42318">~2.15 s</text>
+<text x="20" y="153" font-family="Arial" font-size="10" fill="#666">32 bits · 4,294,967,296 possibilities</text>
+<rect x="12" y="172" width="351" height="86" rx="7" fill="#f7f7f8"/>
+<text x="20" y="192" font-family="Arial" font-size="12" font-weight="700">80 bits</text>
+<rect x="20" y="203" width="118" height="17" rx="4" fill="#b54708" opacity="0.18"/>
+<text x="20" y="235" font-family="Arial" font-size="11" font-weight="700" fill="#b54708">~19.2m years</text>
+<text x="20" y="251" font-family="Arial" font-size="10" fill="#666">80 bits · 1.21e24 possibilities</text>
+<rect x="12" y="270" width="351" height="86" rx="7" fill="#f7f7f8"/>
+<text x="20" y="290" font-family="Arial" font-size="12" font-weight="700">128 bits</text>
+<rect x="20" y="301" width="190" height="17" rx="4" fill="#16803c" opacity="0.18"/>
+<text x="20" y="333" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">~5.39e21 years</text>
+<text x="20" y="349" font-family="Arial" font-size="10" fill="#666">128 bits · 3.40e38 possibilities</text>
 <text x="16" y="376" font-family="Arial" font-size="10" fill="#666">Arithmetic normalization, not a benchmark.</text>
 <text x="16" y="392" font-family="Arial" font-size="10" fill="#666">source: results/backup-code-keyspace.json</text>
 </svg>

@@ -408,7 +408,7 @@ def keyspace_probe() -> dict:
 def display_years(seconds: float) -> str:
     years = seconds / (365.25 * 24 * 60 * 60)
     if years >= 1_000_000_000:
-        return f"{years:.2e} years"
+        return f"{years:.2e}".replace("e+", "e") + " years"
     if years >= 1_000_000:
         return f"{years / 1_000_000:.1f}m years"
     if years >= 1:
@@ -416,6 +416,12 @@ def display_years(seconds: float) -> str:
     if seconds >= 1:
         return f"{seconds:.2f} s"
     return f"{seconds * 1000:.0f} ms"
+
+
+def format_keyspace(value: int) -> str:
+    if value < 1_000_000_000_000:
+        return f"{value:,}"
+    return f"{value:.2e}".replace("e+", "e")
 
 
 def write_keyspace_svgs(keyspace: dict, measured_on: str) -> None:
@@ -430,14 +436,15 @@ def write_keyspace_svgs(keyspace: dict, measured_on: str) -> None:
         f'<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#555">Expected half-keyspace search per 1 billion guesses · not a hardware benchmark · {measured_on}</text>',
     ]
     for i, case in enumerate(cases):
-        y = 94 + i * 72
-        bar_w = int(430 * case["bits"] / max_bits)
+        y = 88 + i * 76
+        bar_w = int(300 * case["bits"] / max_bits)
         color = colors[i]
-        parts.append(f'<text x="24" y="{y+20}" font-family="Arial" font-size="13" font-weight="700">{escape(case["label"])}</text>')
-        parts.append(f'<text x="24" y="{y+39}" font-family="Arial" font-size="11" fill="#666">{escape(case["format_note"])}</text>')
-        parts.append(f'<rect x="210" y="{y}" width="{bar_w}" height="32" rx="5" fill="{color}" opacity="0.16"/>')
-        parts.append(f'<text x="{220+bar_w}" y="{y+21}" font-family="Arial" font-size="12" fill="{color}">{case["bits"]} bits · {case["keyspace"]:,} possibilities</text>')
-        parts.append(f'<text x="690" y="{y+21}" font-family="Arial" font-size="12" fill="{color}">~{display_years(case["expected_half_keyspace_seconds"])}</text>')
+        keyspace_label = format_keyspace(case["keyspace"])
+        parts.append(f'<text x="24" y="{y+18}" font-family="Arial" font-size="13" font-weight="700">{escape(case["label"])}</text>')
+        parts.append(f'<text x="24" y="{y+38}" font-family="Arial" font-size="11" fill="#666">{escape(case["format_note"])}</text>')
+        parts.append(f'<rect x="210" y="{y}" width="{bar_w}" height="28" rx="5" fill="{color}" opacity="0.16"/>')
+        parts.append(f'<text x="210" y="{y+50}" font-family="Arial" font-size="11" fill="#555">{case["bits"]} bits · {keyspace_label} possibilities</text>')
+        parts.append(f'<text x="950" y="{y+20}" text-anchor="end" font-family="Arial" font-size="13" font-weight="700" fill="{color}">~{display_years(case["expected_half_keyspace_seconds"])}</text>')
     footer = 'Times scale linearly: half the guessing rate doubles them; ten times the rate divides them by ten. source: results/backup-code-keyspace.json'
     parts.append(f'<text x="24" y="{height-24}" font-family="Arial" font-size="11" fill="#666">{escape(footer)}</text>')
     parts.append('</svg>')
@@ -451,14 +458,15 @@ def write_keyspace_svgs(keyspace: dict, measured_on: str) -> None:
         f'<text x="16" y="50" font-family="Arial" font-size="11" fill="#555">Half-keyspace search per 1bn guesses</text>',
     ]
     for i, case in enumerate(cases):
-        y = 78 + i * 96
+        y = 74 + i * 98
         bar_w = int(190 * case["bits"] / max_bits)
         color = colors[i]
-        mp.append(f'<rect x="12" y="{y}" width="351" height="82" rx="7" fill="#f7f7f8"/>')
-        mp.append(f'<text x="20" y="{y+20}" font-family="Arial" font-size="12" font-weight="700">{escape(case["label"])} · {case["bits"]} bits</text>')
-        mp.append(f'<rect x="20" y="{y+31}" width="{bar_w}" height="18" rx="4" fill="{color}" opacity="0.18"/>')
-        mp.append(f'<text x="20" y="{y+66}" font-family="Arial" font-size="11" fill="{color}">~{display_years(case["expected_half_keyspace_seconds"])}</text>')
-        mp.append(f'<text x="355" y="{y+66}" text-anchor="end" font-family="Arial" font-size="10" fill="#666">{case["keyspace"]:,} possibilities</text>')
+        keyspace_label = format_keyspace(case["keyspace"])
+        mp.append(f'<rect x="12" y="{y}" width="351" height="86" rx="7" fill="#f7f7f8"/>')
+        mp.append(f'<text x="20" y="{y+20}" font-family="Arial" font-size="12" font-weight="700">{escape(case["label"])}</text>')
+        mp.append(f'<rect x="20" y="{y+31}" width="{bar_w}" height="17" rx="4" fill="{color}" opacity="0.18"/>')
+        mp.append(f'<text x="20" y="{y+63}" font-family="Arial" font-size="11" font-weight="700" fill="{color}">~{display_years(case["expected_half_keyspace_seconds"])}</text>')
+        mp.append(f'<text x="20" y="{y+79}" font-family="Arial" font-size="10" fill="#666">{case["bits"]} bits · {keyspace_label} possibilities</text>')
     mp.append(f'<text x="16" y="{m_height-34}" font-family="Arial" font-size="10" fill="#666">Arithmetic normalization, not a benchmark.</text>')
     mp.append(f'<text x="16" y="{m_height-18}" font-family="Arial" font-size="10" fill="#666">source: results/backup-code-keyspace.json</text>')
     mp.append('</svg>')
