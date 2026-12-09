@@ -92,7 +92,7 @@ def run_one(label: str, cmd: list[str], rows: int, out_file: Path) -> dict:
         record["output_bytes"] = out_file.stat().st_size
         record["rows_per_second"] = round(rows / wall) if wall else None
     else:
-        record["error"] = (stderr or "")[-800:]
+        record["error"] = stderr or ""
     return record
 
 

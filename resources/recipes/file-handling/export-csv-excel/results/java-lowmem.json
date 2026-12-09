@@ -2,27 +2,27 @@
   {
     "label": "java/csv-stream-xmx512m",
     "rows": 500000,
-    "wall_seconds": 1.281,
-    "peak_rss_bytes": 429162496,
+    "wall_seconds": 1.299,
+    "peak_rss_bytes": 427376640,
     "returncode": 0,
     "output_bytes": 68303177,
-    "rows_per_second": 390407
+    "rows_per_second": 384813
   },
   {
     "label": "java/sxssf-stream-xmx512m",
     "rows": 500000,
-    "wall_seconds": 5.502,
-    "peak_rss_bytes": 473776128,
+    "wall_seconds": 5.392,
+    "peak_rss_bytes": 474292224,
     "returncode": 0,
     "output_bytes": 26611357,
-    "rows_per_second": 90877
+    "rows_per_second": 92724
   },
   {
     "label": "java/xssf-memory-xmx512m",
     "rows": 500000,
-    "wall_seconds": 15.455,
-    "peak_rss_bytes": 718249984,
+    "wall_seconds": 16.364,
+    "peak_rss_bytes": 726593536,
     "returncode": 1,
-    "error": "1)\n\tat org.apache.xmlbeans.impl.store.Cursor.xmlText(Cursor.java:1983)\n\tat org.apache.xmlbeans.impl.values.XmlObjectBase.xmlText(XmlObjectBase.java:1447)\n\tat org.apache.poi.xssf.model.SharedStringsTable.xmlText(SharedStringsTable.java:141)\n\tat org.apache.poi.xssf.model.SharedStringsTable.addEntry(SharedStringsTable.java:191)\n\tat org.apache.poi.xssf.model.SharedStringsTable.addSharedStringItem(SharedStringsTable.java:223)\n\tat org.apache.poi.xssf.usermodel.XSSFCell.setCellValueImpl(XSSFCell.java:370)\n\tat org.apache.poi.xssf.usermodel.XSSFCell.setCellValueImpl(XSSFCell.java:353)\n\tat org.apache.poi.ss.usermodel.CellBase.setCellValue(CellBase.java:275)\n\tat ExportBench.fillSheet(ExportBench.java:112)\n\tat ExportBench.exportXssfMemory(ExportBench.java:83)\n\tat ExportBench.main(ExportBench.java:48)\n"
+    "error": "Exception in thread \"main\" java.lang.OutOfMemoryError: Java heap space\n\tat org.apache.xmlbeans.impl.store.Saver$TextSaver.resize(Saver.java:1587)\n\tat org.apache.xmlbeans.impl.store.Saver$TextSaver.preEmit(Saver.java:1219)\n\tat org.apache.xmlbeans.impl.store.Saver$TextSaver.emit(Saver.java:1116)\n\tat org.apache.xmlbeans.impl.store.Saver$TextSaver.emitElement(Saver.java:895)\n\tat org.apache.xmlbeans.impl.store.Saver.processElement(Saver.java:463)\n\tat org.apache.xmlbeans.impl.store.Saver.process(Saver.java:293)\n\tat org.apache.xmlbeans.impl.store.Saver$TextSaver.saveToString(Saver.java:1749)\n\tat org.apache.xmlbeans.impl.store.Cursor._xmlText(Cursor.java:536)\n\tat org.apache.xmlbeans.impl.store.Cursor.lambda$xmlText$11(Cursor.java:1983)\n\tat org.apache.xmlbeans.impl.store.Cursor$$Lambda/0x000002382011e988.get(Unknown Source)\n\tat org.apache.xmlbeans.impl.store.Cursor.syncWrapHelper(Cursor.java:2530)\n\tat org.apache.xmlbeans.impl.store.Cursor.syncWrap(Cursor.java:2461)\n\tat org.apache.xmlbeans.impl.store.Cursor.xmlText(Cursor.java:1983)\n\tat org.apache.xmlbeans.impl.values.XmlObjectBase.xmlText(XmlObjectBase.java:1447)\n\tat org.apache.poi.xssf.model.SharedStringsTable.xmlText(SharedStringsTable.java:141)\n\tat org.apache.poi.xssf.model.SharedStringsTable.addEntry(SharedStringsTable.java:191)\n\tat org.apache.poi.xssf.model.SharedStringsTable.addSharedStringItem(SharedStringsTable.java:223)\n\tat org.apache.poi.xssf.usermodel.XSSFCell.setCellValueImpl(XSSFCell.java:370)\n\tat org.apache.poi.xssf.usermodel.XSSFCell.setCellValueImpl(XSSFCell.java:353)\n\tat org.apache.poi.ss.usermodel.CellBase.setCellValue(CellBase.java:275)\n\tat ExportBench.fillSheet(ExportBench.java:119)\n\tat ExportBench.exportXssfMemory(ExportBench.java:83)\n\tat ExportBench.main(ExportBench.java:48)\n"
   }
 ]

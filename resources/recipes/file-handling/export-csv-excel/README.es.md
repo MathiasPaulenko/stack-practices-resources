@@ -35,6 +35,7 @@ npm install                                                             # fast-c
 python scripts/make_fixture.py --rows 500000
 python scripts/run_benchmarks.py
 python scripts/run_http_tests.py
+.venv/Scripts/python scripts/run_java_lowmem.py   # evidencia OOM con -Xmx512m (Windows)
 python tests/test_sanitize.py
 python scripts/make_charts.py
 ```

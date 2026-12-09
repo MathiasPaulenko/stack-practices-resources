@@ -10,12 +10,25 @@
     "en": "https://stackpractices.com/recipes/export-csv-excel/",
     "es": "https://stackpractices.com/es/recipes/export-csv-excel/"
   },
-  "language": ["python", "javascript", "java"],
-  "tags": ["file-handling", "csv", "excel", "export", "streaming", "benchmark", "csv-injection"],
+  "language": [
+    "python",
+    "javascript",
+    "java"
+  ],
+  "tags": [
+    "file-handling",
+    "csv",
+    "excel",
+    "export",
+    "streaming",
+    "benchmark",
+    "csv-injection"
+  ],
   "files": [
     "scripts/make_fixture.py",
     "scripts/run_benchmarks.py",
     "scripts/run_http_tests.py",
+    "scripts/run_java_lowmem.py",
     "scripts/make_charts.py",
     "python/bench_export.py",
     "python/sanitize.py",
