@@ -1,0 +1,81 @@
+{
+  "measured_at": "2026-12-09T00:53:49+00:00",
+  "note": "TTFB scaling on the lab reference endpoints: CSV streaming vs buffered SheetJS XLSX, same machine.",
+  "runs": [
+    {
+      "rows": 5000,
+      "csv_streaming": {
+        "status": 200,
+        "ttfb_seconds": 0.006,
+        "total_seconds": 0.033,
+        "bytes_read": 658237
+      },
+      "xlsx_buffered": {
+        "status": 200,
+        "ttfb_seconds": 0.142,
+        "total_seconds": 0.142,
+        "bytes_read": 2078275
+      }
+    },
+    {
+      "rows": 20000,
+      "csv_streaming": {
+        "status": 200,
+        "ttfb_seconds": 0.026,
+        "total_seconds": 0.098,
+        "bytes_read": 2657578
+      },
+      "xlsx_buffered": {
+        "status": 200,
+        "ttfb_seconds": 0.323,
+        "total_seconds": 0.325,
+        "bytes_read": 8394553
+      }
+    },
+    {
+      "rows": 50000,
+      "csv_streaming": {
+        "status": 200,
+        "ttfb_seconds": 0.021,
+        "total_seconds": 0.173,
+        "bytes_read": 6674577
+      },
+      "xlsx_buffered": {
+        "status": 200,
+        "ttfb_seconds": 0.862,
+        "total_seconds": 0.867,
+        "bytes_read": 21137591
+      }
+    },
+    {
+      "rows": 100000,
+      "csv_streaming": {
+        "status": 200,
+        "ttfb_seconds": 0.003,
+        "total_seconds": 0.291,
+        "bytes_read": 13373027
+      },
+      "xlsx_buffered": {
+        "status": 200,
+        "ttfb_seconds": 2.004,
+        "total_seconds": 2.013,
+        "bytes_read": 42387474
+      }
+    },
+    {
+      "rows": 200000,
+      "csv_streaming": {
+        "status": 200,
+        "ttfb_seconds": 0.016,
+        "total_seconds": 0.69,
+        "bytes_read": 26981607
+      },
+      "xlsx_buffered": {
+        "status": 200,
+        "ttfb_seconds": 1.941,
+        "total_seconds": 1.953,
+        "bytes_read": 42387474
+      }
+    }
+  ]
+}

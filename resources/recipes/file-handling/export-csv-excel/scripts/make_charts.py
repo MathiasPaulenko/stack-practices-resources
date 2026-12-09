@@ -65,6 +65,11 @@ T = {
         "ttfb_csv": "CSV streaming",
         "ttfb_xlsx": "XLSX (SheetJS, then send)",
         "ttfb_first": "first byte at {ms} ms",
+        "scale_title": "First-byte delay grows with export size",
+        "scale_sub": "Time to first byte at growing row counts, same endpoints. CSV streaming stays flat; XLSX waits grow with generation time.",
+        "scale_csv": "CSV streaming",
+        "scale_xlsx": "XLSX (buffered)",
+        "scale_rows": "rows",
         "ttfb_nothing": "nothing sent yet — the zip must close first",
         "ttfb_done": "done at {ms} ms",
         "legend_streaming": "generating + sending nothing",
@@ -85,6 +90,11 @@ T = {
         "ttfb_csv": "CSV en streaming",
         "ttfb_xlsx": "XLSX (SheetJS, luego enviar)",
         "ttfb_first": "primer byte a los {ms} ms",
+        "scale_title": "La espera del primer byte crece con el tamaño",
+        "scale_sub": "Tiempo hasta el primer byte con filas crecientes, mismos endpoints. El CSV en streaming se mantiene plano; la espera del XLSX crece con la generación.",
+        "scale_csv": "CSV en streaming",
+        "scale_xlsx": "XLSX (buffered)",
+        "scale_rows": "filas",
         "ttfb_nothing": "aún no se envía nada — el zip tiene que cerrarse antes",
         "ttfb_done": "termina a los {ms} ms",
         "legend_streaming": "generando + sin enviar nada",
@@ -310,6 +320,70 @@ def first_byte(lang: str, mobile: bool) -> str:
     return "\n".join(parts)
 
 
+def ttfb_scaling(lang: str, mobile: bool) -> str:
+    t = T[lang]
+    data = json.loads((RESULTS / "ttfb-scaling.json").read_text(encoding="utf-8"))
+    date = data["measured_at"][:10]
+    runs = data["runs"]
+
+    w = 640 if mobile else 1180
+    h = 430 if mobile else 400
+    ml = 70 if mobile else 90
+    mr, mt, mb = 30, 118 if mobile else 100, 60
+    pw = w - ml - mr
+    ph = h - mt - mb
+    max_ms = max(r["xlsx_buffered"]["ttfb_seconds"] for r in runs) * 1000 * 1.15
+    n = len(runs)
+
+    def xmap(i):
+        return ml + (i + 0.5) / n * pw
+
+    def ymap(ms):
+        return mt + ph - ms / max_ms * ph
+
+    parts = svg_open(w, h)
+    text(parts, 24, 36, t["scale_title"], size=18 if mobile else 22, weight="600")
+    sub = t["scale_sub"]
+    if mobile:
+        text(parts, 24, 60, sub[:92], size=11, fill=MUTED)
+        text(parts, 24, 76, sub[92:184], size=11, fill=MUTED)
+        text(parts, 24, 92, sub[184:], size=11, fill=MUTED)
+    else:
+        text(parts, 24, 62, sub, size=13, fill=MUTED)
+
+    for frac in [0, 0.25, 0.5, 0.75, 1.0]:
+        ms = max_ms / 1.15 * frac
+        y = ymap(ms)
+        parts.append(f'<line x1="{ml}" y1="{y:.1f}" x2="{w - mr}" y2="{y:.1f}" stroke="{GRID}"/>')
+        label = f"{ms/1000:.1f} s" if ms >= 1000 else f"{round(ms)} ms"
+        text(parts, ml - 8, y + 4, label, size=10.5, fill=MUTED, anchor="end")
+
+    group_w = pw / n
+    bar_w = min(group_w * 0.28, 34 if mobile else 46)
+    for i, r in enumerate(runs):
+        cx = xmap(i)
+        csv_ms = r["csv_streaming"]["ttfb_seconds"] * 1000
+        xlsx_ms = r["xlsx_buffered"]["ttfb_seconds"] * 1000
+        for k, (ms, color) in enumerate([(csv_ms, "#0e7a4f"), (xlsx_ms, "#a01e64")]):
+            x = cx + (k - 0.5) * (bar_w + 4) - bar_w / 2
+            bh = max(mt + ph - ymap(ms), 2)
+            parts.append(f'<rect x="{x:.1f}" y="{ymap(ms):.1f}" width="{bar_w}" height="{bh:.1f}" fill="{color}" opacity="0.88"/>')
+        rows_label = "%dK" % (r["rows"] // 1000) if r["rows"] >= 1000 else str(r["rows"])
+        text(parts, cx, mt + ph + 18, rows_label, size=11, fill=MUTED, anchor="middle")
+        if not mobile or i % 2 == 0:
+            text(parts, cx + (bar_w + 4) / 2, ymap(xlsx_ms) - 6, f"{xlsx_ms/1000:.1f} s" if xlsx_ms >= 1000 else f"{round(xlsx_ms)} ms",
+                 size=10.5, fill="#a01e64", anchor="middle", weight="600")
+
+    text(parts, ml + pw / 2, h - 34, t["scale_rows"], size=11, fill=MUTED, anchor="middle")
+    leg_y = h - 12
+    parts.append(f'<rect x="{ml}" y="{leg_y - 10}" width="14" height="10" fill="#0e7a4f"/>')
+    text(parts, ml + 20, leg_y, t["scale_csv"], size=11.5, fill=MUTED)
+    parts.append(f'<rect x="{ml + 150}" y="{leg_y - 10}" width="14" height="10" fill="#a01e64"/>')
+    text(parts, ml + 170, leg_y, t["scale_xlsx"], size=11.5, fill=MUTED)
+    parts.append("</svg>")
+    return chr(10).join(parts)
+
+
 def main():
     for lang in ["en", "es"]:
         suffix = "" if lang == "en" else ".es"
@@ -318,6 +392,7 @@ def main():
             (RESULTS / f"export-memory-scaling{m}{suffix}.svg").write_text(scaling_chart(lang, mobile), encoding="utf-8")
             (RESULTS / f"export-memory-500k{m}{suffix}.svg").write_text(bars_500k(lang, mobile), encoding="utf-8")
             (RESULTS / f"export-first-byte{m}{suffix}.svg").write_text(first_byte(lang, mobile), encoding="utf-8")
+            (RESULTS / f"export-ttfb-scaling{m}{suffix}.svg").write_text(ttfb_scaling(lang, mobile), encoding="utf-8")
     print("wrote 12 svg variants to results/")
 
 

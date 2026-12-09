@@ -38,6 +38,8 @@
     "tests/test_sanitize.py",
     "results/benchmark-results.json",
     "results/http-results.json",
+    "scripts/run_ttfb_scaling.py",
+    "results/ttfb-scaling.json",
     "results/http-transcript.txt",
     "results/java-lowmem.json",
     "results/sanitize-test-output.txt",
