@@ -1,0 +1,28 @@
+{
+  "captured_on": "2026-12-09",
+  "capture_type": "real browser screenshots of the running FastAPI Swagger UI",
+  "source_command": "python -m uvicorn app:app --host 127.0.0.1 --port 8010",
+  "source_url": "http://127.0.0.1:8010/docs",
+  "openapi_paths": [
+    "/2fa/enroll",
+    "/2fa/confirm",
+    "/2fa/login-challenges",
+    "/2fa/verify",
+    "/2fa/{user_id}"
+  ],
+  "files": [
+    {
+      "path": "results/api-docs-swagger.png",
+      "viewport": "1280x800",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "results/api-docs-swagger-mobile.png",
+      "viewport": "390x844",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "note": "The API is intentionally small demo wiring. Challenge creation belongs inside the password-login handler in production."
+}
