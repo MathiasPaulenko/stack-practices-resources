@@ -289,7 +289,7 @@ def first_byte(lang: str, mobile: bool) -> str:
         flow_w = max(xmap(total_ms) - flow_x, 1.5)
         parts.append(f'<rect x="{flow_x:.1f}" y="{y}" width="{flow_w:.1f}" height="{bar_h}" fill="{color}" opacity="0.28"/>')
         parts.append(f'<line x1="{flow_x:.1f}" y1="{y - 4}" x2="{flow_x:.1f}" y2="{y + bar_h + 4}" stroke="{color}" stroke-width="2.5"/>')
-        text(parts, flow_x + (8 if i == 0 else -8), y - 12 if i == 0 else y + bar_h + 22,
+        text(parts, flow_x + (8 if i == 0 else -8), y + bar_h + 22,
              t["ttfb_first"].format(ms=round(ttfb_ms)), size=12, fill=color, anchor="start" if i == 0 else "end", weight="600")
         text(parts, xmap(total_ms) + 8, y + bar_h / 2 + 4, t["ttfb_done"].format(ms=round(total_ms)), size=11.5, fill=MUTED)
     if xlsxd["ttfb_seconds"] > 0:
