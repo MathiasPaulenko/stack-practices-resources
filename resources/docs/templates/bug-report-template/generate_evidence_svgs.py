@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import html
+import math
 from pathlib import Path
 
 FIELDS = [
@@ -53,6 +54,16 @@ TEXT = {
         "note": "Code and output are common. Frequency, workaround, and regression boundaries are the rare fields.",
         "note_mobile": ["Code and output are common.", "Frequency, workaround, and regression boundaries are rare."],
         "source": "Source: public-bug-reports.csv in the companion repository",
+        "response_title": "First maintainer response: a long tail, not a benchmark",
+        "response_title_mobile": ["First maintainer response:", "a long tail, not a benchmark"],
+        "response_subtitle": "Hours from issue creation to the first visible maintainer comment in the 49 sampled reports that received one. Log scale; extracted 2026-12-09.",
+        "response_subtitle_mobile": ["Hours to the first visible maintainer comment", "in the 49 answered reports. Log scale;", "extracted 2026-12-09."],
+        "response_general": "Comparison reports with a response (27 of 50)",
+        "response_needs": "Needs-info reports with a response (22 of 22)",
+        "response_median": "median",
+        "response_note": "23 comparison reports had no visible maintainer response and are excluded. This is descriptive, not causal: labels, repository norms, and issue difficulty confound the comparison.",
+        "response_note_mobile": ["23 comparison reports had no visible maintainer response", "and are excluded. Descriptive, not causal: labels,", "repository norms, and issue difficulty confound it."],
+        "response_source": "Source: first_maintainer_response_hours in public-bug-reports.csv",
     },
     "es": {
         "title": "Lo que contenían de verdad 72 reportes públicos",
@@ -64,6 +75,16 @@ TEXT = {
         "note": "El código y la salida son comunes. Frecuencia, workaround y límite de regresión son los campos raros.",
         "note_mobile": ["El código y la salida son comunes.", "Frecuencia, workaround y regresión son raros."],
         "source": "Fuente: public-bug-reports.csv en el repositorio companion",
+        "response_title": "Primera respuesta del maintainer: una cola larga, no un benchmark",
+        "response_title_mobile": ["Primera respuesta del maintainer:", "una cola larga, no un benchmark"],
+        "response_subtitle": "Horas desde la creación del issue hasta el primer comentario visible de un maintainer en los 49 reportes de la muestra que la recibieron. Escala logarítmica; extracción: 2026-12-09.",
+        "response_subtitle_mobile": ["Horas hasta el primer comentario visible", "de maintainer en los 49 reportes respondidos.", "Escala logarítmica; extracción: 2026-12-09."],
+        "response_general": "Reportes de comparación con respuesta (27 de 50)",
+        "response_needs": "Reportes needs-info con respuesta (22 de 22)",
+        "response_median": "mediana",
+        "response_note": "23 reportes de comparación no tenían respuesta visible de maintainer y quedan excluidos. Es descriptivo, no causal: etiquetas, normas del repositorio y dificultad del issue confunden la comparación.",
+        "response_note_mobile": ["23 reportes de comparación no tenían respuesta visible", "y quedan excluidos. Descriptivo, no causal: etiquetas,", "normas del repo y dificultad confunden la comparación."],
+        "response_source": "Fuente: first_maintainer_response_hours en public-bug-reports.csv",
     },
 }
 
@@ -152,6 +173,98 @@ def coverage_svg(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
     else:
         parts.append(svg_text(24, footer_y, note, 12, "#475569", 600))
         parts.append(svg_text(24, height - 14, source, 11, "#64748b"))
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
+def median(values: list[float]) -> float:
+    middle = len(values) // 2
+    if len(values) % 2:
+        return values[middle]
+    return (values[middle - 1] + values[middle]) / 2
+
+
+def response_values(rows: list[dict[str, str]], cohort: str) -> list[float]:
+    return sorted(
+        float(row["first_maintainer_response_hours"])
+        for row in rows
+        if row["cohort"] == cohort and row["first_maintainer_response_hours"]
+    )
+
+
+def response_time_svg(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
+    general = response_values(rows, "general")
+    needs = response_values(rows, "needs-info")
+    t = TEXT[lang]
+
+    if mobile:
+        width, height = 390, 560
+        plot_left, plot_width = 40, 320
+        point_radius, max_jitter = 3, 13
+        row_data = [(150, 184, general, "#2563eb", t["response_general"]), (278, 312, needs, "#d97706", t["response_needs"])]
+        axis_y, axis_label_y = 362, 378
+        title_size, subtitle_size, label_size = 17, 10, 10
+    else:
+        width, height = 1120, 520
+        plot_left, plot_width = 74, 990
+        point_radius, max_jitter = 4, 18
+        row_data = [(134, 170, general, "#2563eb", t["response_general"]), (254, 290, needs, "#d97706", t["response_needs"])]
+        axis_y, axis_label_y = 340, 358
+        title_size, subtitle_size, label_size = 20, 13, 13
+
+    min_hours, max_hours = 0.1, 20000.0
+    span = math.log10(max_hours) - math.log10(min_hours)
+
+    def x_pos(value: float) -> float:
+        clamped = min(max(value, min_hours), max_hours)
+        return plot_left + ((math.log10(clamped) - math.log10(min_hours)) / span) * plot_width
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{esc(t["response_title"])}</title>',
+        f'<desc id="desc">{esc(t["response_subtitle"] + " " + t["response_note"])}</desc>',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+    ]
+
+    if mobile:
+        for line_index, line in enumerate(t["response_title_mobile"]):
+            parts.append(svg_text(24, 30 + line_index * 18, line, title_size, "#172554", 700))
+        for line_index, line in enumerate(t["response_subtitle_mobile"]):
+            parts.append(svg_text(24, 78 + line_index * 14, line, subtitle_size, "#475569"))
+    else:
+        parts.append(svg_text(24, 34, t["response_title"], title_size, "#172554", 700))
+        parts.append(svg_text(24, 58, t["response_subtitle"], subtitle_size, "#475569"))
+
+    ticks = [(1, "1 h"), (24, "24 h"), (72, "72 h"), (168, "7 d"), (720, "30 d")]
+    grid_top = row_data[0][1] - max_jitter - 14
+    grid_bottom = axis_y
+    for tick, label in ticks:
+        x = x_pos(tick)
+        parts.append(f'<line x1="{x:.1f}" y1="{grid_top}" x2="{x:.1f}" y2="{grid_bottom}" stroke="#e2e8f0" stroke-width="1"/>')
+        if not (mobile and tick == 72):
+            parts.append(svg_text(x - (10 if mobile else 14), axis_label_y, label, 9 if mobile else 11, "#64748b", 600))
+
+    for heading_y, center_y, values, color, label in row_data:
+        parts.append(svg_text(24, heading_y, label, label_size, "#0f172a", 700))
+        parts.append(f'<line x1="{plot_left}" y1="{center_y}" x2="{plot_left + plot_width}" y2="{center_y}" stroke="#cbd5e1" stroke-width="1"/>')
+        med = median(values)
+        median_x = x_pos(med)
+        parts.append(f'<line x1="{median_x:.1f}" y1="{center_y - max_jitter - 7}" x2="{median_x:.1f}" y2="{center_y + max_jitter + 7}" stroke="{color}" stroke-width="2" stroke-dasharray="4 3"/>')
+        median_text = f'{t["response_median"]} {med:.1f} h'
+        if lang == "es":
+            median_text = median_text.replace(".", ",")
+        parts.append(svg_text(min(median_x + 8, plot_left + plot_width - (76 if mobile else 92)), center_y - max_jitter - 12, median_text, 9 if mobile else 11, color, 700))
+        for index, value in enumerate(values):
+            jitter = (((index * 37) % 17) - 8) / 8 * max_jitter
+            parts.append(f'<circle cx="{x_pos(value):.1f}" cy="{center_y + jitter:.1f}" r="{point_radius}" fill="{color}" fill-opacity="0.72"/>')
+
+    note_y = 438 if mobile else 424
+    if mobile:
+        for line_index, line in enumerate(t["response_note_mobile"]):
+            parts.append(svg_text(24, note_y + line_index * 16, line, 10, "#475569"))
+    else:
+        parts.append(svg_text(24, note_y, t["response_note"], 12, "#475569", 600))
+    parts.append(svg_text(24, height - 16, t["response_source"], 9 if mobile else 11, "#64748b"))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -254,6 +367,8 @@ def main() -> int:
         suffix = "" if lang == "en" else ".es"
         (args.output_dir / f"bug-report-field-coverage{suffix}.svg").write_text(coverage_svg(rows, lang, mobile=False), encoding="utf-8")
         (args.output_dir / f"bug-report-field-coverage-mobile{suffix}.svg").write_text(coverage_svg(rows, lang, mobile=True), encoding="utf-8")
+        (args.output_dir / f"bug-report-response-times{suffix}.svg").write_text(response_time_svg(rows, lang, mobile=False), encoding="utf-8")
+        (args.output_dir / f"bug-report-response-times-mobile{suffix}.svg").write_text(response_time_svg(rows, lang, mobile=True), encoding="utf-8")
     (args.output_dir / "bug-report-linter-terminal.svg").write_text(terminal_svg(Path(".")), encoding="utf-8")
     (args.output_dir / "bug-report-linter-terminal-mobile.svg").write_text(terminal_svg(Path("."), mobile=True), encoding="utf-8")
     return 0

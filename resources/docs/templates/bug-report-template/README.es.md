@@ -14,6 +14,9 @@ La pieza útil no es solo la plantilla Markdown. Es el bucle: escribir el report
 | `bug-report-template.es.md` | Versión en español del mismo reporte Markdown. El linter acepta encabezados en inglés y en español. |
 | `github-issue-form.yml` | Formulario de issue de GitHub que exige resumen, reproducción, comportamiento esperado/actual, versión, entorno, frecuencia y confirmación de redacción. Copiar en `.github/ISSUE_TEMPLATE/bug-report.yml`. |
 | `gitlab-issue-template.md` | Plantilla de descripción para issues de GitLab. Copiar en `.gitlab/issue_templates/Bug.md`. El quick action `/label` es un ejemplo y solo se ejecuta si quien reporta tiene permiso. |
+| `evidence/bug-report-github-form-validation-desktop.png` | Captura recortada del formulario de GitHub instalado tras un intento real de envío vacío. Los campos obligatorios muestran `Field can not be empty`. |
+| `evidence/bug-report-github-form-validation-mobile.png` | Captura del mismo estado de validación en viewport estrecho, usada como imagen móvil del artículo. |
+| `evidence/bug-report-github-form-frequency-default.png` | Detalle que muestra que el dropdown obligatorio `Frequency` aparece con `Always` ya seleccionado. |
 
 ### Linter y fixtures
 
@@ -37,7 +40,7 @@ La pieza útil no es solo la plantilla Markdown. Es el bucle: escribir el report
 | `dataset/public-bug-reports.csv` | Dataset por fila: 72 reportes públicos creados entre 2025-01-01 y 2026-09-30, extraídos el 2026-12-09. |
 | `dataset/summary.json` | Tasas agregadas por campo y metadatos de cohortes generados por el colector. |
 | `dataset/README.md` | Método de muestreo y caveats. Léelo antes de citar porcentajes. |
-| `generate_evidence_svgs.py` | Genera los SVG de cobertura de campos y de terminal del linter usados en el artículo, a partir del CSV y de la salida real. |
+| `generate_evidence_svgs.py` | Genera los SVG de cobertura de campos, tiempos de respuesta y terminal del linter usados en el artículo, a partir del CSV y de la salida real. |
 
 ## Inicio rápido
 
@@ -76,7 +79,7 @@ mkdir -p .github/ISSUE_TEMPLATE
 cp github-issue-form.yml .github/ISSUE_TEMPLATE/bug-report.yml
 ```
 
-GitHub renderiza el YAML como formulario y bloquea el envío cuando falta un campo obligatorio. La etiqueta `bug` solo se aplica si existe en el repositorio.
+GitHub renderiza el YAML como formulario y bloquea el envío cuando falta un campo de texto obligatorio. Los dropdowns dan un enforcement más débil: `Frequency` aparece con `Always` preseleccionado. La etiqueta `bug` solo se aplica si existe en el repositorio.
 
 GitLab:
 
