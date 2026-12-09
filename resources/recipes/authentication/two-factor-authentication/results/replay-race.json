@@ -15,5 +15,58 @@
     "replay",
     "replay"
   ],
+  "attempts": [
+    {
+      "worker": 1,
+      "status": "replay",
+      "duration_ms": 50.422
+    },
+    {
+      "worker": 2,
+      "status": "replay",
+      "duration_ms": 203.2
+    },
+    {
+      "worker": 3,
+      "status": "replay",
+      "duration_ms": 110.22
+    },
+    {
+      "worker": 4,
+      "status": "replay",
+      "duration_ms": 235.301
+    },
+    {
+      "worker": 5,
+      "status": "replay",
+      "duration_ms": 173.208
+    },
+    {
+      "worker": 6,
+      "status": "replay",
+      "duration_ms": 34.148
+    },
+    {
+      "worker": 7,
+      "status": "replay",
+      "duration_ms": 96.23
+    },
+    {
+      "worker": 8,
+      "status": "replay",
+      "duration_ms": 141.215
+    },
+    {
+      "worker": 9,
+      "status": "replay",
+      "duration_ms": 80.462
+    },
+    {
+      "worker": 10,
+      "status": "accepted",
+      "duration_ms": 14.443
+    }
+  ],
+  "wall_ms": 237.804,
   "measured_on": "2026-12-09"
 }

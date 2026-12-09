@@ -16,7 +16,21 @@
     "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
   ],
   "language": "bilingual",
-  "tags": ["2fa", "totp", "authentication", "security", "mfa", "pyotp", "otplib", "java-totp", "python", "javascript", "java", "backup-codes", "replay-protection"],
+  "tags": [
+    "2fa",
+    "totp",
+    "authentication",
+    "security",
+    "mfa",
+    "pyotp",
+    "otplib",
+    "java-totp",
+    "python",
+    "javascript",
+    "java",
+    "backup-codes",
+    "replay-protection"
+  ],
   "files": [
     "totp_service.py",
     "totp-service.js",
@@ -38,6 +52,11 @@
     "results/java_totp.json",
     "results/totp-cross-stack-matrix.svg",
     "results/totp-cross-stack-matrix-mobile.svg",
+    "results/api-flow.json",
+    "results/enrollment-qr.json",
+    "results/enrollment-qr.png",
+    "results/totp-replay-race.svg",
+    "results/totp-replay-race-mobile.svg",
     "README.md",
     "README.es.md"
   ]

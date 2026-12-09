@@ -15,8 +15,11 @@ from html import escape
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 import hashlib
+import importlib.util
+import sqlite3
 
 import pyotp
+import qrcode
 
 from totp_service import TOTPService
 
@@ -104,15 +107,23 @@ def measure_replay_race(workers: int = 10) -> dict:
         timestamp = int(time.time())
         service.confirm("u1", pyotp.TOTP(secret).at(timestamp), for_time=timestamp)
         token = pyotp.TOTP(secret).at(timestamp + 30)
-        statuses = []
+        attempts: list[dict | None] = [None] * workers
+        barrier = threading.Barrier(workers)
+        started = time.perf_counter()
 
         def attempt(i: int) -> None:
             worker = TOTPService(db_path=db_path, encryption_key=b"k" * 32)
-            statuses.append(
-                worker.verify(
-                    "u1", token, rate_limit_key=f"race-{i}", for_time=timestamp + 30
-                ).status
+            barrier.wait()
+            start = time.perf_counter()
+            result = worker.verify(
+                "u1", token, rate_limit_key=f"race-{i}", for_time=timestamp + 30
             )
+            end = time.perf_counter()
+            attempts[i] = {
+                "worker": i + 1,
+                "status": result.status,
+                "duration_ms": round((end - start) * 1000, 3),
+            }
 
         threads = [threading.Thread(target=attempt, args=(i,)) for i in range(workers)]
         for thread in threads:
@@ -120,6 +131,8 @@ def measure_replay_race(workers: int = 10) -> dict:
         for thread in threads:
             thread.join()
 
+        wall_ms = round((time.perf_counter() - started) * 1000, 3)
+        statuses = [attempt["status"] for attempt in attempts if attempt is not None]
         raw_accepts = sum(
             1 for _ in range(workers) if pyotp.TOTP(secret).verify(token, for_time=timestamp + 30, valid_window=1)
         )
@@ -129,6 +142,8 @@ def measure_replay_race(workers: int = 10) -> dict:
             "protected_accepts": statuses.count("accepted"),
             "protected_replays": statuses.count("replay"),
             "statuses": sorted(statuses),
+            "attempts": attempts,
+            "wall_ms": wall_ms,
         }
 
 
@@ -155,6 +170,209 @@ def otpauth_probe() -> dict:
         "note": "This verifies URI encoding and emitted parameters. Authenticator-app support for non-default algorithm/digits/period is a documented compatibility constraint, not something this harness can measure without the apps.",
         "cases": cases,
     }
+
+
+def write_enrollment_qr() -> dict:
+    """Write the deterministic demo enrollment QR and return its inspectable metadata."""
+    from PIL import Image
+
+    uri = next(
+        case["uri"]
+        for case in otpauth_probe()["cases"]
+        if case["issuer"] == "ACME & Co"
+    )
+    image = qrcode.make(uri, border=4, box_size=8)
+    image = image.resize((320, 320), Image.Resampling.NEAREST)
+    path = RESULTS / "enrollment-qr.png"
+    image.save(path, format="PNG", optimize=True)
+    parsed = urlparse(uri)
+    params = parse_qs(parsed.query)
+    return {
+        "file": "results/enrollment-qr.png",
+        "width": 320,
+        "height": 320,
+        "uri_sha256": hashlib.sha256(uri.encode()).hexdigest(),
+        "issuer": params["issuer"][0],
+        "label": parsed.path.lstrip("/"),
+        "secret": "RFC 6238 test vector, redacted from the artifact metadata",
+    }
+
+
+def measure_api_flow() -> dict:
+    """Exercise the FastAPI adapter end to end and write a redacted evidence artifact."""
+    from fastapi.testclient import TestClient
+
+    with tempfile.TemporaryDirectory() as tmp:
+        db_path = str(Path(tmp) / "api-flow.sqlite3")
+        old_db = os.environ.get("TOTP_DB")
+        os.environ["TOTP_DB"] = db_path
+        try:
+            spec = importlib.util.spec_from_file_location("totp_harness_app", ROOT / "app.py")
+            module = importlib.util.module_from_spec(spec)
+            assert spec.loader is not None
+            sys.modules[spec.name] = module
+            spec.loader.exec_module(module)
+            client = TestClient(module.app)
+
+            steps = []
+
+            def record(step: str, method: str, path: str, response, evidence: dict) -> None:
+                steps.append(
+                    {
+                        "step": step,
+                        "method": method,
+                        "path": path,
+                        "status_code": response.status_code,
+                        "evidence": evidence,
+                    }
+                )
+
+            enroll = client.post("/2fa/enroll", json={"user_id": "u1", "email": "user+test@example.com"})
+            enroll_body = enroll.json()
+            uri = enroll_body["provisioning_uri"]
+            parsed = urlparse(uri)
+            params = parse_qs(parsed.query)
+            secret = params["secret"][0]
+            qr_data_url = enroll_body["qr_data_url"]
+            record(
+                "enroll",
+                "POST",
+                "/2fa/enroll",
+                enroll,
+                {
+                    "issuer": params["issuer"][0],
+                    "label": parsed.path.lstrip("/"),
+                    "manual_entry_chunks": len(enroll_body["manual_entry_key"].split()),
+                    "qr_data_url_sha256": hashlib.sha256(qr_data_url.encode()).hexdigest(),
+                    "secret": "redacted",
+                },
+            )
+
+            now = int(time.time())
+            totp = pyotp.TOTP(secret)
+            confirm = client.post("/2fa/confirm", json={"user_id": "u1", "token": totp.at(now)})
+            backup_codes = confirm.json()["backup_codes"]
+            record(
+                "confirm",
+                "POST",
+                "/2fa/confirm",
+                confirm,
+                {
+                    "enabled": confirm.json()["enabled"],
+                    "backup_code_count": len(backup_codes),
+                    "backup_code_shape": "Base32 groups of four, separated by hyphens",
+                },
+            )
+
+            login_token = totp.at(now + 30)
+            challenge_one = client.post("/2fa/login-challenges", json={"user_id": "u1"})
+            challenge_id = challenge_one.json()["challenge_id"]
+            record(
+                "create first login challenge",
+                "POST",
+                "/2fa/login-challenges",
+                challenge_one,
+                {"expires_in": challenge_one.json()["expires_in"], "challenge_id": "redacted"},
+            )
+            verify = client.post(
+                "/2fa/verify",
+                json={"challenge_id": challenge_id, "user_id": "u1", "token": login_token},
+            )
+            record("verify TOTP", "POST", "/2fa/verify", verify, verify.json())
+
+            challenge_two = client.post("/2fa/login-challenges", json={"user_id": "u1"})
+            replay = client.post(
+                "/2fa/verify",
+                json={"challenge_id": challenge_two.json()["challenge_id"], "user_id": "u1", "token": login_token},
+            )
+            record("replay same TOTP in a fresh challenge", "POST", "/2fa/verify", replay, replay.json())
+
+            backup_verify = client.post(
+                "/2fa/verify",
+                json={"challenge_id": client.post("/2fa/login-challenges", json={"user_id": "u1"}).json()["challenge_id"], "user_id": "u1", "token": backup_codes[0]},
+            )
+            record("use first backup code", "POST", "/2fa/verify", backup_verify, backup_verify.json())
+
+            backup_reuse = client.post(
+                "/2fa/verify",
+                json={"challenge_id": client.post("/2fa/login-challenges", json={"user_id": "u1"}).json()["challenge_id"], "user_id": "u1", "token": backup_codes[0]},
+            )
+            record("reuse same backup code", "POST", "/2fa/verify", backup_reuse, backup_reuse.json())
+
+            disable = client.delete("/2fa/u1", params={"token": backup_codes[1]})
+            record("disable with a fresh backup code", "DELETE", "/2fa/u1", disable, disable.json())
+
+            conn = sqlite3.connect(db_path)
+            audit_events = [row[0] for row in conn.execute("SELECT event FROM audit_events ORDER BY id")]
+            leaked_details = [row[0] for row in conn.execute("SELECT details FROM audit_events WHERE details IS NOT NULL")]
+            conn.close()
+
+            expected = [200, 200, 201, 200, 401, 200, 401, 200]
+            actual = [step["status_code"] for step in steps]
+            return {
+                "note": "HTTP flow executed with FastAPI TestClient. Secrets, backup codes, QR payloads, and challenge identifiers are redacted or represented only by hashes.",
+                "steps": steps,
+                "audit_events": audit_events,
+                "non_null_audit_details": leaked_details,
+                "assertions": {
+                    "status_sequence_matches_expected": actual == expected,
+                    "replay_rejected_with_401": steps[4]["status_code"] == 401 and steps[4]["evidence"].get("status") == "replay",
+                    "backup_reuse_rejected": steps[6]["status_code"] == 401,
+                    "audit_contains_no_secret_material": not leaked_details,
+                },
+            }
+        finally:
+            if old_db is None:
+                os.environ.pop("TOTP_DB", None)
+            else:
+                os.environ["TOTP_DB"] = old_db
+            sys.modules.pop("totp_harness_app", None)
+
+
+def write_replay_svgs(race: dict, measured_on: str) -> None:
+    colors = {"accepted": "#16803c", "replay": "#b42318"}
+    attempts = race["attempts"]
+    width, height = 980, 520
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700">Concurrent replay race, measured</text>',
+        f'<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#555">10 workers submitted the same valid TOTP on {measured_on}; wall time {race["wall_ms"]} ms</text>',
+        '<text x="404" y="91" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">raw pyotp verify()</text>',
+        '<text x="694" y="91" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700">protected conditional UPDATE</text>',
+    ]
+    for i, attempt in enumerate(attempts):
+        y = 108 + i * 34
+        status = attempt["status"]
+        parts.append(f'<text x="24" y="{y+20}" font-family="Arial" font-size="12">worker {attempt["worker"]}</text>')
+        parts.append(f'<rect x="324" y="{y}" width="160" height="26" rx="5" fill="{colors["accepted"]}" opacity="0.14"/>')
+        parts.append(f'<text x="404" y="{y+18}" text-anchor="middle" font-family="Arial" font-size="11" fill="{colors["accepted"]}">accepted</text>')
+        parts.append(f'<rect x="594" y="{y}" width="200" height="26" rx="5" fill="{colors[status]}" opacity="0.14"/>')
+        parts.append(f'<text x="694" y="{y+18}" text-anchor="middle" font-family="Arial" font-size="11" fill="{colors[status]}">{status} · {attempt["duration_ms"]} ms</text>')
+    summary = f'Raw accepts: {race["raw_library_accepts"]}/10 · protected accepts: {race["protected_accepts"]}/10 · protected replays: {race["protected_replays"]}/10 · source: results/replay-race.json'
+    parts.append(f'<text x="24" y="{height-24}" font-family="Arial" font-size="11" fill="#666">{escape(summary)}</text>')
+    parts.append('</svg>')
+    (RESULTS / "totp-replay-race.svg").write_text("\n".join(parts), encoding="utf-8")
+
+    m_width, card_h = 375, 42
+    m_height = 118 + len(attempts) * card_h + 42
+    mp = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{m_width}" height="{m_height}" viewBox="0 0 {m_width} {m_height}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<text x="16" y="28" font-family="Arial" font-size="18" font-weight="700">Replay race, measured</text>',
+        f'<text x="16" y="48" font-family="Arial" font-size="11" fill="#555">10 concurrent workers · {measured_on}</text>',
+        f'<text x="16" y="70" font-family="Arial" font-size="11" fill="{colors["accepted"]}">raw pyotp: accepted 10/10</text>',
+        f'<text x="16" y="88" font-family="Arial" font-size="11" fill="#555">protected result by worker:</text>',
+    ]
+    for i, attempt in enumerate(attempts):
+        y = 104 + i * card_h
+        status = attempt["status"]
+        mp.append(f'<rect x="12" y="{y}" width="351" height="{card_h-7}" rx="6" fill="#f7f7f8"/>')
+        mp.append(f'<text x="20" y="{y+22}" font-family="Arial" font-size="11">worker {attempt["worker"]}</text>')
+        mp.append(f'<text x="355" y="{y+22}" text-anchor="end" font-family="Arial" font-size="11" fill="{colors[status]}">{status} · {attempt["duration_ms"]} ms</text>')
+    mp.append(f'<text x="16" y="{m_height-18}" font-family="Arial" font-size="10" fill="#666">source: results/replay-race.json</text>')
+    mp.append('</svg>')
+    (RESULTS / "totp-replay-race-mobile.svg").write_text("\n".join(mp), encoding="utf-8")
 
 
 def normalize_matrix(probes: dict[str, dict]) -> list[dict]:
@@ -253,12 +471,20 @@ def main() -> None:
     otpauth = otpauth_probe()
     otpauth["measured_on"] = measured_on
 
+    api_flow = measure_api_flow()
+    api_flow["measured_on"] = measured_on
+    enrollment_qr = write_enrollment_qr()
+    enrollment_qr["measured_on"] = measured_on
+
     (RESULTS / "cross-library.json").write_text(json.dumps(cross, indent=2), encoding="utf-8")
     (RESULTS / "replay-race.json").write_text(json.dumps(race, indent=2), encoding="utf-8")
     (RESULTS / "otpauth-compat.json").write_text(json.dumps(otpauth, indent=2), encoding="utf-8")
+    (RESULTS / "api-flow.json").write_text(json.dumps(api_flow, indent=2), encoding="utf-8")
+    (RESULTS / "enrollment-qr.json").write_text(json.dumps(enrollment_qr, indent=2), encoding="utf-8")
     versions = {name: str(probes[name].get("version", "unknown")) for name in probes}
     write_matrix_svgs(matrix, measured_on, versions)
-    print(json.dumps({"matrix_rows": len(matrix), "race": race}, indent=2))
+    write_replay_svgs(race, measured_on)
+    print(json.dumps({"matrix_rows": len(matrix), "race": race, "api_flow_assertions": api_flow["assertions"]}, indent=2))
 
 
 if __name__ == "__main__":

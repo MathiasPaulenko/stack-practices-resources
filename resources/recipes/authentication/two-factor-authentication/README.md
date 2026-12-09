@@ -49,4 +49,4 @@ On 2026-12-09, with pyotp 2.11.2, otplib 13.6.0, and java-totp 1.7.1:
 - pyotp accepted full-width Unicode digits, otplib rejected them with an input error, and java-totp returned false;
 - java-totp accepted excess Base32 padding that pyotp and otplib rejected.
 
-See `results/cross-library.json`, `results/replay-race.json`, and `results/otpauth-compat.json` for the exact output.
+See `results/cross-library.json`, `results/replay-race.json`, and `results/otpauth-compat.json` for the exact output. The run also writes `results/api-flow.json` — a redacted end-to-end FastAPI flow with status codes and audit events — plus `results/enrollment-qr.png`, a scannable demo QR for the RFC-vector secret, and the replay-race SVG pair generated from the measured worker outcomes.

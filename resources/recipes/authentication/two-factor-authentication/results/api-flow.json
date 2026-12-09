@@ -1,0 +1,102 @@
+{
+  "note": "HTTP flow executed with FastAPI TestClient. Secrets, backup codes, QR payloads, and challenge identifiers are redacted or represented only by hashes.",
+  "steps": [
+    {
+      "step": "enroll",
+      "method": "POST",
+      "path": "/2fa/enroll",
+      "status_code": 200,
+      "evidence": {
+        "issuer": "StackPractices Demo",
+        "label": "StackPractices%20Demo:user%2Btest%40example.com",
+        "manual_entry_chunks": 8,
+        "qr_data_url_sha256": "c12b1a15a57be5538f26f5cd59f8b95dd035977b286680aba9ff82ffed86c29c",
+        "secret": "redacted"
+      }
+    },
+    {
+      "step": "confirm",
+      "method": "POST",
+      "path": "/2fa/confirm",
+      "status_code": 200,
+      "evidence": {
+        "enabled": true,
+        "backup_code_count": 10,
+        "backup_code_shape": "Base32 groups of four, separated by hyphens"
+      }
+    },
+    {
+      "step": "create first login challenge",
+      "method": "POST",
+      "path": "/2fa/login-challenges",
+      "status_code": 201,
+      "evidence": {
+        "expires_in": 180,
+        "challenge_id": "redacted"
+      }
+    },
+    {
+      "step": "verify TOTP",
+      "method": "POST",
+      "path": "/2fa/verify",
+      "status_code": 200,
+      "evidence": {
+        "status": "accepted"
+      }
+    },
+    {
+      "step": "replay same TOTP in a fresh challenge",
+      "method": "POST",
+      "path": "/2fa/verify",
+      "status_code": 401,
+      "evidence": {
+        "status": "replay"
+      }
+    },
+    {
+      "step": "use first backup code",
+      "method": "POST",
+      "path": "/2fa/verify",
+      "status_code": 200,
+      "evidence": {
+        "status": "accepted"
+      }
+    },
+    {
+      "step": "reuse same backup code",
+      "method": "POST",
+      "path": "/2fa/verify",
+      "status_code": 401,
+      "evidence": {
+        "status": "invalid"
+      }
+    },
+    {
+      "step": "disable with a fresh backup code",
+      "method": "DELETE",
+      "path": "/2fa/u1",
+      "status_code": 200,
+      "evidence": {
+        "disabled": true
+      }
+    }
+  ],
+  "audit_events": [
+    "totp.enroll.started",
+    "totp.enroll.confirmed",
+    "totp.verify.accepted",
+    "totp.verify.replay",
+    "totp.backup_code.used",
+    "totp.verify.invalid",
+    "totp.backup_code.used",
+    "totp.disabled"
+  ],
+  "non_null_audit_details": [],
+  "assertions": {
+    "status_sequence_matches_expected": true,
+    "replay_rejected_with_401": true,
+    "backup_reuse_rejected": true,
+    "audit_contains_no_secret_material": true
+  },
+  "measured_on": "2026-12-09"
+}
