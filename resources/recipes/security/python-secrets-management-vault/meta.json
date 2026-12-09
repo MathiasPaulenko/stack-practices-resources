@@ -13,8 +13,17 @@
     "https://developer.hashicorp.com/vault/docs/secrets/databases",
     "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
   ],
-  "language": ["python"],
-  "tags": ["python", "hashicorp-vault", "secrets-management", "security", "hvac", "dynamic-secrets"],
+  "language": [
+    "python"
+  ],
+  "tags": [
+    "python",
+    "hashicorp-vault",
+    "secrets-management",
+    "security",
+    "hvac",
+    "dynamic-secrets"
+  ],
   "files": [
     "docker-compose.yml",
     "requirements.txt",
@@ -29,6 +38,9 @@
     "lab/exp_churn.py",
     "lab/exp_metrics.py",
     "lab/exp_approle.py",
+    "lab/exp_pool_timeline.py",
+    "lab/exp_lease_leak.py",
+    "lab/demo_revoke.py",
     "lab/vault_secret_manager.py",
     "lab/test_vault.py",
     "evidence/kv_versioning.txt",
@@ -39,6 +51,10 @@
     "evidence/churn.txt",
     "evidence/metrics_excerpt.txt",
     "evidence/approle.txt",
+    "evidence/pool_timeline.json",
+    "evidence/lease_leak.txt",
+    "evidence/lease_leak.json",
+    "evidence/revoke_demo.cast",
     "evidence/pytest_output.txt",
     "README.md",
     "README.es.md"

@@ -18,6 +18,9 @@ Vault dev real y PostgreSQL 16, y queda commiteada en `evidence/`.
 - `lab/exp_churn.py` — latencia de generación de credenciales, n=30 → `evidence/churn.txt` / `churn.json`
 - `lab/exp_metrics.py` — scrape real de `/v1/sys/metrics` → `evidence/metrics_excerpt.txt` / `metrics_full.txt`
 - `lab/exp_approle.py` — login AppRole y límite de policy → `evidence/approle.txt`
+- `lab/exp_pool_timeline.py` — timing por query durante una rotación en vivo, carril ingenuo vs creator → `evidence/pool_timeline.json`
+- `lab/exp_lease_leak.py` — fuga de leases en crash loop scrapeada en vivo de `vault_expire_num_leases` → `evidence/lease_leak.txt` / `lease_leak.json`
+- `lab/demo_revoke.py` — demo en vivo con pausas del experimento de revocación (la grabación de terminal de la receta) → `evidence/revoke_demo.cast`
 - `lab/vault_secret_manager.py` — wrapper thread-safe: renueva en uso, re-fetch al fallar
 - `lab/test_vault.py` — tests de integración contra el lab → `evidence/pytest_output.txt`
 

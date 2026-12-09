@@ -1,0 +1,5 @@
+== crash loop: 12 credentials minted, none revoked ==
+12 leases minted in 83ms — metric at that instant: 0
+after a few seconds the metric catches up: vault_expire_num_leases = 12
+after revoking all 12: 0
+note: the gauge lags lease creation — registration is asynchronous (sub-second to seconds in dev mode). alert on sustained growth, never on instantaneous readings
