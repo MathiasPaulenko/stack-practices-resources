@@ -172,10 +172,36 @@ def interesting_lines(path: Path, wanted: int) -> list[str]:
     return deduped
 
 
-def terminal_svg(base: Path) -> str:
+def terminal_rows(base: Path, mobile: bool) -> list[tuple[str, str]]:
     blank = interesting_lines(base / "lint-output.blank-template.txt", 12)
     good = interesting_lines(base / "lint-output.good.txt", 12)
     bad = interesting_lines(base / "lint-output.bad.txt", 12)
+
+    if mobile:
+        return [
+            ("$ python lint-bug-report.py bug-report-template.md", "cmd"),
+            (blank[0], "err"),
+            (blank[1], "out"),
+            ("…", "muted"),
+            ("- missing: placeholders are replaced", "err"),
+            ("exit code 1", "err"),
+            ("", "out"),
+            ("$ python lint-bug-report.py examples/bad-report.md", "cmd"),
+            (bad[0], "err"),
+            ("- missing: summary is specific", "err"),
+            ("…", "muted"),
+            ("- missing: placeholders are replaced", "err"),
+            ("- possible credential, token, cookie,", "err"),
+            ("  or private key material detected", "err"),
+            ("exit code 1", "err"),
+            ("", "out"),
+            ("$ python lint-bug-report.py examples/good-report.md", "cmd"),
+            (good[0], "ok"),
+            (good[1], "out"),
+            ("…", "muted"),
+            ("- ok: placeholders are replaced", "out"),
+            ("exit code 0", "ok"),
+        ]
 
     rows: list[tuple[str, str]] = [("$ python lint-bug-report.py bug-report-template.md", "cmd")]
     rows.extend((line, "err" if line.startswith(("FAIL", "- missing", "- possible", "exit code 1")) else "out") for line in blank)
@@ -185,25 +211,33 @@ def terminal_svg(base: Path) -> str:
     rows.append(("", "out"))
     rows.append(("$ python lint-bug-report.py examples/good-report.md", "cmd"))
     rows.extend((line, "ok" if line.startswith(("PASS", "exit code 0")) else "out") for line in good[:3] + good[-1:])
+    return rows
 
-    max_rows = len(rows)
-    width = 1180
-    height = 72 + max_rows * 24 + 28
+
+def terminal_svg(base: Path, mobile: bool = False) -> str:
+    rows = terminal_rows(base, mobile)
+    width = 390 if mobile else 1180
+    row_height = 18 if mobile else 24
+    font_size = 10 if mobile else 15
+    x = 20 if mobile else 34
+    first_y = 62 if mobile else 72
+    height = first_y + len(rows) * row_height + (18 if mobile else 28)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Bug report linter output</title>',
-        '<desc id="desc">Terminal output showing the blank template failing on placeholders, the bad fixture failing with missing evidence and possible credentials, and the good fixture passing.</desc>',
+        '<title id="title">Bug report linter output excerpt</title>',
+        '<desc id="desc">Selected terminal output showing the blank template failing on placeholders, the bad fixture failing with missing evidence and possible credentials, and the good fixture passing.</desc>',
         '<rect width="100%" height="100%" fill="#0f172a"/>',
         f'<rect x="0" y="0" width="100%" height="42" fill="#1e293b"/>',
         '<circle cx="24" cy="21" r="6" fill="#ef4444"/><circle cx="46" cy="21" r="6" fill="#f59e0b"/><circle cx="68" cy="21" r="6" fill="#22c55e"/>',
-        svg_text(96, 27, "bug-report-template", 15, "#cbd5e1", 400, "Consolas,monospace"),
+        svg_text(96, 27, "bug-report-template", 12 if mobile else 15, "#cbd5e1", 400, "Consolas,monospace"),
     ]
-    colors = {"cmd": "#93c5fd", "out": "#cbd5e1", "err": "#f87171", "ok": "#4ade80"}
-    y = 72
+    colors = {"cmd": "#93c5fd", "out": "#cbd5e1", "err": "#f87171", "ok": "#4ade80", "muted": "#64748b"}
+    y = first_y
     for line, kind in rows:
-        display = line if len(line) <= 118 else line[:115] + "..."
-        parts.append(svg_text(34, y, display, 15, colors[kind], 400, "Consolas,monospace"))
-        y += 24
+        limit = 58 if mobile else 118
+        display = line if len(line) <= limit else line[: limit - 3] + "..."
+        parts.append(svg_text(x, y, display, font_size, colors[kind], 400, "Consolas,monospace"))
+        y += row_height
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -221,6 +255,7 @@ def main() -> int:
         (args.output_dir / f"bug-report-field-coverage{suffix}.svg").write_text(coverage_svg(rows, lang, mobile=False), encoding="utf-8")
         (args.output_dir / f"bug-report-field-coverage-mobile{suffix}.svg").write_text(coverage_svg(rows, lang, mobile=True), encoding="utf-8")
     (args.output_dir / "bug-report-linter-terminal.svg").write_text(terminal_svg(Path(".")), encoding="utf-8")
+    (args.output_dir / "bug-report-linter-terminal-mobile.svg").write_text(terminal_svg(Path("."), mobile=True), encoding="utf-8")
     return 0
 
 
