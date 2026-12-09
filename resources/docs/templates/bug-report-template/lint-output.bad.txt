@@ -1,0 +1,22 @@
+FAIL examples/bad-report.md — score 2/10 (threshold 8)
+- missing: summary is specific
+- ok: reproduction has at least two ordered actions
+- missing: expected and actual behavior are separate
+- missing: environment and version are concrete
+- missing: frequency or intermittency is stated
+- ok: evidence travels with the report
+- missing: impact or workaround is explicit
+- missing: regression boundary is addressed
+- missing: placeholders are replaced
+- missing: title carries symptom and context
+warnings:
+- summary missing, too thin, or only says that something is broken
+- expected/actual behavior is missing or merged into a vague description
+- environment lacks at least two concrete signals such as OS, runtime/browser, version, or deployment target
+- frequency is absent; even 'once' or 'unknown' is useful when explicit
+- impact and workaround are absent; say 'no workaround' explicitly when that is the case
+- the report does not say when the bug started or explicitly mark that as unknown
+- template placeholders or TODO markers remain in the report
+- title is missing, vague, or too long to survive a triage queue
+- possible credential, token, cookie, or private key material detected
+exit code 1

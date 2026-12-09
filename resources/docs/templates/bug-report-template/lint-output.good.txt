@@ -1,0 +1,12 @@
+PASS examples/good-report.md — score 10/10 (threshold 8)
+- ok: summary is specific
+- ok: reproduction has at least two ordered actions
+- ok: expected and actual behavior are separate
+- ok: environment and version are concrete
+- ok: frequency or intermittency is stated
+- ok: evidence travels with the report
+- ok: impact or workaround is explicit
+- ok: regression boundary is addressed
+- ok: placeholders are replaced
+- ok: title carries symptom and context
+exit code 0

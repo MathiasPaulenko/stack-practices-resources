@@ -1,50 +1,106 @@
 # Plantilla de Reporte de Bug — Recursos complementarios
 
-Archivos complementarios de la [Plantilla de Reporte de Bug](https://stackpractices.com/es/docs/bug-report-template/) en StackPractices.com.
+Artefactos descargables de la [Plantilla de Reporte de Bug](https://stackpractices.com/es/docs/bug-report-template/) en StackPractices.
 
-## Qué incluye
+La pieza útil no es solo la plantilla Markdown. Es el bucle: escribir el reporte → comprobar que está completo antes de enviarlo → instalar la misma estructura en el tracker → compararlo con lo que contienen los reportes públicos reales.
 
-| Archivo | Formato | Descripción |
-|---------|---------|-------------|
-| `bug-report-template.md` | Markdown | Plantilla de reporte de bug lista para copiar con niveles de severidad y campos de evidencia |
-| `github-issue-form.yml` | YAML | Formulario de issue de GitHub que exige pasos de reproducción y severidad como campos obligatorios |
-| `gitlab-issue-template.md` | Markdown | Plantilla de descripción de issue de GitLab — se coloca en `.gitlab/issue_templates/` |
+## Archivos
+
+### Plantilla e instalación en trackers
+
+| Archivo | Qué es |
+|---------|--------|
+| `bug-report-template.md` | Reporte de bug en Markdown listo para copiar, con reproducción, esperado vs actual, entorno, límite de regresión, frecuencia, impacto/workaround, evidencia y verificación de redacción. |
+| `bug-report-template.es.md` | Versión en español del mismo reporte Markdown. El linter acepta encabezados en inglés y en español. |
+| `github-issue-form.yml` | Formulario de issue de GitHub que exige resumen, reproducción, comportamiento esperado/actual, versión, entorno, frecuencia y confirmación de redacción. Copiar en `.github/ISSUE_TEMPLATE/bug-report.yml`. |
+| `gitlab-issue-template.md` | Plantilla de descripción para issues de GitLab. Copiar en `.gitlab/issue_templates/Bug.md`. El quick action `/label` es un ejemplo y solo se ejecuta si quien reporta tiene permiso. |
+
+### Linter y fixtures
+
+| Archivo | Qué es |
+|---------|--------|
+| `lint-bug-report.py` | Script Python sin dependencias que puntúa un reporte Markdown completado de 0 a 10. Falla los placeholders sin reemplazar aunque el score sea alto y avisa sobre posibles tokens, cookies, credenciales y claves privadas. |
+| `examples/good-report.md` | Fixture completo en inglés que pasa el linter. |
+| `examples/good-report.es.md` | Fixture completo en español que pasa el linter. |
+| `examples/bad-report.md` | Fixture roto con campos vagos, placeholders y material ficticio con forma de credencial. |
+| `lint-output.good.txt` | Salida real del fixture inglés que pasa. |
+| `lint-output.good.es.txt` | Salida real del fixture español que pasa. |
+| `lint-output.bad.txt` | Salida real del fixture roto. |
+| `lint-output.blank-template.txt` | Salida real que demuestra que la plantilla inglesa en blanco falla hasta reemplazar los placeholders. |
+| `lint-output.blank-template.es.txt` | Salida real que demuestra el mismo bloqueo para la plantilla española en blanco. |
+
+### Dataset de reportes públicos
+
+| Archivo | Qué es |
+|---------|--------|
+| `collect_bug_report_dataset.py` | Colector del dataset de issues públicos de GitHub. Requiere `gh auth login`. Guarda metadatos y clasificaciones booleanas, no cuerpos completos. |
+| `dataset/public-bug-reports.csv` | Dataset por fila: 72 reportes públicos creados entre 2025-01-01 y 2026-09-30, extraídos el 2026-12-09. |
+| `dataset/summary.json` | Tasas agregadas por campo y metadatos de cohortes generados por el colector. |
+| `dataset/README.md` | Método de muestreo y caveats. Léelo antes de citar porcentajes. |
+| `generate_evidence_svgs.py` | Genera los SVG de cobertura de campos y de terminal del linter usados en el artículo, a partir del CSV y de la salida real. |
 
 ## Inicio rápido
 
-### 1. Copia la plantilla Markdown
+### 1. Completa el reporte Markdown
 
 ```bash
-cp bug-report-template.md BUG-1234-export-vacio.md
+cp bug-report-template.md BUG-1234-checkout-payment-sheet.md
 ```
 
-Edita la copia y reemplaza cada placeholder (`'...'`, `[e.g., ...]`) con valores reales.
+Reemplaza todos los placeholders entre corchetes. Si un dato se desconoce, escribe `unknown`; un desconocido explícito es más útil que un campo vacío.
 
-### 2. Instala el formulario de issue de GitHub
+### 2. Revisa el reporte antes de enviarlo
+
+```bash
+python lint-bug-report.py BUG-1234-checkout-payment-sheet.md
+```
+
+El umbral por defecto es 8/10. Los placeholders bloquean el pase incluso por encima del umbral, porque una plantilla que todavía contiene `[exact input]` no está completada.
+
+Prueba los fixtures:
+
+```bash
+python lint-bug-report.py examples/good-report.md
+python lint-bug-report.py examples/bad-report.md
+python lint-bug-report.py bug-report-template.md
+```
+
+Resultados esperados: pasa, falla, falla. La plantilla en blanco falla a propósito.
+
+### 3. Instala la versión para el tracker
+
+GitHub:
 
 ```bash
 mkdir -p .github/ISSUE_TEMPLATE
 cp github-issue-form.yml .github/ISSUE_TEMPLATE/bug-report.yml
 ```
 
-Haz commit y push — quienes reporten verán un formulario estructurado en lugar de un cuadro de texto vacío, y `validations.required` bloquea el envío sin pasos de reproducción.
+GitHub renderiza el YAML como formulario y bloquea el envío cuando falta un campo obligatorio. La etiqueta `bug` solo se aplica si existe en el repositorio.
 
-### 3. Alternativa en GitLab
+GitLab:
 
 ```bash
 mkdir -p .gitlab/issue_templates
 cp gitlab-issue-template.md .gitlab/issue_templates/Bug.md
 ```
 
-GitLab prellena la descripción desde la plantilla cuando alguien la elige en el formulario de nuevo issue. Los campos se exigen por convención — la plantilla incluye las mismas secciones más los quick actions `/label ~bug ~triage` al final.
+GitLab copia la plantilla en la descripción cuando se selecciona. No exige campos individuales, así que la calidad depende del linter o de la convención de revisión.
 
-## Estructura de la plantilla
+### 4. Regenera el dataset de reportes públicos
 
-1. **Resumen** — qué falla, dónde, bajo qué condición
-2. **Pasos para Reproducir** — numerados, desde un estado conocido
-3. **Comportamiento Esperado vs Actual** — define qué significa "corregido"
-4. **Entorno** — SO, navegador, versión de la app, ambiente de despliegue
-5. **Introducido En** — primera versión donde aparece el bug
-6. **Severidad** — Crítica / Alta / Media / Baja
-7. **Evidencia** — capturas, logs, IDs de request
-8. **Contexto Adicional** — frecuencia, trabajo relacionado, cambios recientes
+```bash
+gh auth login
+python collect_bug_report_dataset.py --sample-per-repo 10 --needs-info-per-repo 6 --output-dir dataset
+```
+
+Después reconstruye los gráficos de evidencia del artículo:
+
+```bash
+python generate_evidence_svgs.py --dataset dataset/public-bug-reports.csv --output-dir out
+```
+
+## Relacionados
+
+- Documento: https://stackpractices.com/docs/bug-report-template/
+- Documento (ES): https://stackpractices.com/es/docs/bug-report-template/

@@ -1,0 +1,67 @@
+{
+  "extracted_at": "2026-12-09",
+  "created_range": {
+    "since": "2025-01-01",
+    "until": "2026-09-30"
+  },
+  "sample_size": 72,
+  "method_note": "Recent public GitHub issues. Field booleans are heuristic; needs-info cohort membership comes from repository labels.",
+  "repos": {
+    "astral-sh/ruff": {
+      "count": 10,
+      "needs_info_count": 0
+    },
+    "denoland/deno": {
+      "count": 15,
+      "needs_info_count": 5
+    },
+    "eslint/eslint": {
+      "count": 16,
+      "needs_info_count": 6
+    },
+    "microsoft/TypeScript": {
+      "count": 15,
+      "needs_info_count": 5
+    },
+    "microsoft/vscode": {
+      "count": 16,
+      "needs_info_count": 6
+    }
+  },
+  "cohorts": {
+    "general": {
+      "count": 50,
+      "field_rates": {
+        "has_repro_steps": 0.62,
+        "has_expected_actual": 0.5,
+        "has_environment": 0.54,
+        "has_version": 0.36,
+        "has_evidence": 0.82,
+        "has_frequency": 0.06,
+        "has_workaround": 0.02,
+        "has_regression_boundary": 0.22
+      },
+      "duplicate_rate": 0.02,
+      "closed_count": 50,
+      "maintainer_response_count": 27,
+      "median_first_maintainer_response_hours": 8.93
+    },
+    "needs-info": {
+      "count": 22,
+      "field_rates": {
+        "has_repro_steps": 0.545,
+        "has_expected_actual": 0.364,
+        "has_environment": 0.545,
+        "has_version": 0.364,
+        "has_evidence": 0.818,
+        "has_frequency": 0.182,
+        "has_workaround": 0.091,
+        "has_regression_boundary": 0.273
+      },
+      "duplicate_rate": 0.0,
+      "closed_count": 14,
+      "maintainer_response_count": 22,
+      "median_first_maintainer_response_hours": 31.34
+    }
+  }
+}

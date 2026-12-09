@@ -1,0 +1,14 @@
+FAIL bug-report-template.md — score 9/10 (threshold 8)
+- ok: summary is specific
+- ok: reproduction has at least two ordered actions
+- ok: expected and actual behavior are separate
+- ok: environment and version are concrete
+- ok: frequency or intermittency is stated
+- ok: evidence travels with the report
+- ok: impact or workaround is explicit
+- ok: regression boundary is addressed
+- missing: placeholders are replaced
+- ok: title carries symptom and context
+warnings:
+- template placeholders or TODO markers remain in the report
+exit code 1

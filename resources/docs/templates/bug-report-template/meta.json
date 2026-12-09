@@ -1,21 +1,37 @@
 {
-  "title": "Bug Report Template (Markdown + Examples)",
-  "title_es": "Plantilla de Reporte de Bug (Markdown + Ejemplos)",
-  "description": "Copy-paste bug report template with reproduction steps, expected vs actual behavior, environment fields, severity levels, and a ready-to-use GitHub issue form.",
-  "description_es": "Plantilla de reporte de bug lista para copiar con pasos de reproducción, comportamiento esperado vs actual, campos de entorno, niveles de severidad y un formulario de issue de GitHub listo para usar.",
+  "title": "Bug Report Template (Verifiable Markdown + Examples)",
+  "title_es": "Plantilla de Reporte de Bug con Validación",
+  "description": "Bug report template with tracker forms, a completeness linter, filled fixtures, and a reproducible dataset of public GitHub reports.",
+  "description_es": "Plantilla de reporte de bug con formularios para trackers, linter de completitud, fixtures y un dataset reproducible de reportes públicos de GitHub.",
   "type": "docs",
   "topic": "templates",
   "slug": "bug-report-template",
   "source_urls": [
     "https://stackpractices.com/docs/bug-report-template/",
-    "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms"
+    "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms",
+    "https://docs.gitlab.com/user/project/description_templates/"
   ],
   "language": "bilingual",
-  "tags": ["bug-report", "template", "qa", "triage", "issue-tracking", "github"],
+  "tags": ["bug-report", "template", "qa", "issue-tracking", "github", "gitlab", "validation"],
   "files": [
     "bug-report-template.md",
+    "bug-report-template.es.md",
     "github-issue-form.yml",
     "gitlab-issue-template.md",
+    "lint-bug-report.py",
+    "examples/good-report.md",
+    "examples/good-report.es.md",
+    "examples/bad-report.md",
+    "lint-output.good.txt",
+    "lint-output.good.es.txt",
+    "lint-output.bad.txt",
+    "lint-output.blank-template.txt",
+    "lint-output.blank-template.es.txt",
+    "collect_bug_report_dataset.py",
+    "generate_evidence_svgs.py",
+    "dataset/README.md",
+    "dataset/public-bug-reports.csv",
+    "dataset/summary.json",
     "README.md",
     "README.es.md"
   ]
