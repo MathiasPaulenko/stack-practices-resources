@@ -27,7 +27,9 @@ npm test
 python measure_harness.py
 ```
 
-`measure_harness.py` writes fresh artifacts into `results/`. It runs the Java probe when `mvn` is available; otherwise the Java result is reported as skipped.
+`measure_harness.py` writes fresh artifacts into `results/`. It runs the Java probe when `mvn` is available; without Maven it reuses the committed Java result when present and marks that reuse in the JSON.
+
+Set `TOTP_ENCRYPTION_KEY` to 64 hex characters (32 random bytes) before using a persistent database. If it is omitted, the process generates a temporary key and secrets written by an earlier process cannot be decrypted after restart. Do not hardcode that key in the repository.
 
 To try the HTTP adapter:
 

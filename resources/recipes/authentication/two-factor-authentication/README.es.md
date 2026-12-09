@@ -27,7 +27,9 @@ npm test
 python measure_harness.py
 ```
 
-`measure_harness.py` escribe artefactos nuevos en `results/`. Ejecuta la sonda Java cuando `mvn` está disponible; si no, el resultado Java queda marcado como skipped.
+`measure_harness.py` escribe artefactos nuevos en `results/`. Ejecuta la sonda Java cuando `mvn` está disponible; sin Maven reutiliza el resultado Java commiteado cuando existe y deja marcada esa reutilización en el JSON.
+
+Define `TOTP_ENCRYPTION_KEY` con 64 caracteres hex (32 bytes aleatorios) antes de usar una base de datos persistente. Si se omite, el proceso genera una clave temporal y los secretos escritos por un proceso anterior no podrán descifrarse tras reiniciar. No hardcodees esa clave en el repositorio.
 
 Para probar el adaptador HTTP:
 
