@@ -1,8 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 600" role="img" aria-labelledby="title desc">
-<title id="title">Measured pytest-cov coverage results</title>
-<desc id="desc">Line coverage measured 96 percent. Branch coverage and xdist branch coverage measured 93.94 percent.</desc>
-<rect width="540" height="600" fill="#f7f5ef"/>
-<text x="40" y="58" font-family="Georgia,serif" font-size="27" font-weight="700" fill="#152538">Measured coverage</text>
-<text x="40" y="94" font-family="Arial,sans-serif" font-size="18" fill="#536273">4 tests · 25 statements</text>
-<text x="40" y="120" font-family="Arial,sans-serif" font-size="18" fill="#536273">1 missed · 8 branches · 1 partial</text>
-<text x="40" y="170" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#152538">Line coverage</text><rect x="40" y="190" width="260" height="42" rx="8" fill="#d9d7d0"/><rect x="40" y="190" width="208.0" height="42" rx="8" fill="#147d92"/><text x="330" y="220" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#152538">96.00%</text><text x="40" y="290" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#152538">Branch coverage</text><rect x="40" y="310" width="260" height="42" rx="8" fill="#d9d7d0"/><rect x="40" y="310" width="181.2" height="42" rx="8" fill="#e07a38"/><text x="330" y="340" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#152538">93.94%</text><text x="40" y="410" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#152538">xdist + branch</text><rect x="40" y="430" width="260" height="42" rx="8" fill="#d9d7d0"/><rect x="40" y="430" width="181.2" height="42" rx="8" fill="#314e6e"/><text x="330" y="460" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#152538">93.94%</text><text x="40" y="570" font-family="Arial,sans-serif" font-size="16" fill="#536273">Line vs branch vs xdist</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-labelledby="title desc">
+<title id="title">The coverage denominator grows when branches are measured</title>
+<desc id="desc">The sample contains 25 statements and 8 branches. Twenty-four statements are covered and one is missed. Seven branches are covered and one is partial, producing 31 complete units out of 33 combined units.</desc>
+<rect width="640" height="760" fill="#f7f5ef"/>
+<text x="42" y="54" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#152538">The denominator grows</text>
+<text x="42" y="84" font-family="Arial,sans-serif" font-size="17" fill="#536273">The tests did not get worse; branch paths add measured units.</text>
+<text x="42" y="132" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#152538">services.py</text>
+<text x="42" y="158" font-family="Arial,sans-serif" font-size="16" fill="#536273">18 statements + 8 branches</text>
+<text x="42" y="204" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152538">Statements</text>
+<text x="42" y="227" font-family="Arial,sans-serif" font-size="15" fill="#536273">17 covered / 1 missed</text>
+<rect x="42" y="244" width="440" height="34" rx="7" fill="#d9d7d0"/>
+<rect x="42" y="244" width="415.6" height="34" rx="7" fill="#147d92"/>
+<text x="500" y="269" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152538">94%</text>
+<text x="42" y="321" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152538">Branches</text>
+<text x="42" y="344" font-family="Arial,sans-serif" font-size="15" fill="#536273">7 covered / 1 partial</text>
+<rect x="42" y="361" width="440" height="34" rx="7" fill="#d9d7d0"/>
+<rect x="42" y="361" width="385" height="34" rx="7" fill="#314e6e"/>
+<rect x="427" y="361" width="55" height="34" rx="0" fill="#e07a38"/>
+<text x="500" y="386" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152538">88%</text>
+<line x1="42" y1="436" x2="598" y2="436" stroke="#c7c5be" stroke-width="1"/>
+<text x="42" y="477" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#152538">Whole sample</text>
+<text x="42" y="503" font-family="Arial,sans-serif" font-size="16" fill="#536273">25 statements + 8 branches = 33 units</text>
+<text x="42" y="545" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152538">Combined result</text>
+<text x="42" y="568" font-family="Arial,sans-serif" font-size="15" fill="#536273">31 complete / 2 incomplete</text>
+<rect x="42" y="585" width="440" height="34" rx="7" fill="#d9d7d0"/>
+<rect x="42" y="585" width="413.3" height="34" rx="7" fill="#147d92"/>
+<rect x="455.3" y="585" width="26.7" height="34" rx="0" fill="#e07a38"/>
+<text x="500" y="610" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#152538">31/33</text>
+<rect x="42" y="662" width="15" height="15" rx="3" fill="#147d92"/>
+<text x="67" y="675" font-family="Arial,sans-serif" font-size="15" fill="#536273">covered or complete</text>
+<rect x="235" y="662" width="15" height="15" rx="3" fill="#e07a38"/>
+<text x="260" y="675" font-family="Arial,sans-serif" font-size="15" fill="#536273">missed or partial</text>
+<text x="42" y="716" font-family="Arial,sans-serif" font-size="15" fill="#536273">Measured run: Python 3.15.2 · pytest-cov 4.1.0 · coverage.py 7.17.3</text>
+</svg>
