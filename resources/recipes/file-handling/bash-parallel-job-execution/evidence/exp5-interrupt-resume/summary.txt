@@ -1,0 +1,14 @@
+interrupted: rows_in_joblog=8 done_files=8 rc=255
+recovered:   rows_in_joblog=16 done_files=16 rc=0
+
+stderr of the interrupted run:
+
+jobs that ran in the recovery pass (rows appended after the interrupt):
+slow-09
+slow-10
+slow-11
+slow-12
+slow-13
+slow-14
+slow-15
+slow-16

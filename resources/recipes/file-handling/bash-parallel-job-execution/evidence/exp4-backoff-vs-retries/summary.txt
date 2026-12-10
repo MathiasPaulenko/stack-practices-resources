@@ -1,0 +1,18 @@
+fixed   arm: succeeded 0/6, parallel rc=6, wall 6s
+backoff arm: succeeded 6/6, parallel rc=0, wall 18s
+
+per-task attempt gaps, fixed arm (seconds between consecutive attempts):
+rl-01: 1 1
+rl-02: 1 1
+rl-03: 1 1
+rl-04: 1 1
+rl-05: 1 1
+rl-06: 1 1
+
+per-task attempt gaps, backoff arm:
+rl-01: 3 5
+rl-02: 3 5
+rl-03: 3 5
+rl-04: 3 5
+rl-05: 3 5
+rl-06: 3 5

@@ -1,0 +1,8 @@
+[interrupted] rc=1 joblog_rows=6 done: ok-r01 ok-r02 ok-r03 ok-r04 
+[resume] rc=0 joblog_rows=10 done: ok-r01 ok-r02 ok-r03 ok-r04 ok-r05 ok-r06 ok-r07 ok-r08 
+[resume-failed] rc=0 joblog_rows=12 done: heal-r01 heal-r02 ok-r01 ok-r02 ok-r03 ok-r04 ok-r05 ok-r06 ok-r07 ok-r08 
+[retry-failed] rc=0 joblog_rows=8 done: heal-r01 heal-r02 ok-r01 ok-r02 ok-r03 ok-r04 
+[corrupted] rc=0 joblog_rows=13 done: heal-r01 heal-r02 ok-r01 ok-r02 ok-r03 ok-r04 ok-r05 ok-r06 ok-r07 ok-r08 
+
+urgent-99 in corrupted joblog: 0 rows
+urgent-99 done file exists: NO

@@ -2,18 +2,26 @@
     "topic": "file-handling",
     "language": "multi",
     "files": [
-        "job-control.sh",
-        "xargs-exit-codes.sh",
+        "Dockerfile",
+        "flaky-worker.sh",
+        "run-batch.sh",
         "retry-backoff.sh",
-        "parallel_pool.py",
+        "xargs-result-files.sh",
+        "exp1-mixed-batch.sh",
+        "exp2-xargs-semantics.sh",
+        "exp3-resume-modes.sh",
+        "exp4-backoff-vs-retries.sh",
+        "exp5-interrupt-resume.sh",
+        "run-all.sh",
+        "evidence/",
         "README.md",
         "README.es.md"
     ],
-    "title": "Parallel Job Control with Bash: Exit Codes, Retries, and Joblog",
-    "title_es": "Control de Jobs Paralelos en Bash: Códigos de Salida, Reintentos y Joblog",
+    "title": "Parallel Job Control with Bash: Measured Joblog, Resume and Retry Behavior",
+    "title_es": "Control de Jobs Paralelos en Bash: Comportamiento Medido de Joblog, Resume y Reintentos",
     "type": "recipes",
-    "description": "Companion scripts for parallel job control in Bash: a GNU parallel joblog wrapper with summary report, per-job result files with xargs, retries with exponential backoff, and a Python multiprocessing.Pool equivalent.",
-    "description_es": "Scripts companion para control de jobs paralelos en Bash: un wrapper de GNU parallel con joblog y reporte, archivos de resultado por job con xargs, reintentos con backoff exponencial y un equivalente con multiprocessing.Pool de Python.",
+    "description": "Deterministic harness that measures parallel Bash job control: annotated GNU parallel joblogs, measured xargs exit-status semantics, the three resume modes and the input-reorder corruption trap, fixed requeue vs exponential backoff against a rate-limited endpoint, and Ctrl+C batch recovery. Includes the raw evidence of one real Docker run.",
+    "description_es": "Harness determinístico que mide el control de jobs paralelos en Bash: joblogs de GNU parallel anotados, semántica medida de exit status de xargs, los tres modos de resume y la trampa de corrupción por reordenamiento del input, requeue fijo vs backoff exponencial contra un endpoint con rate limit, y recuperación de batches tras Ctrl+C. Incluye la evidencia cruda de una corrida real en Docker.",
     "slug": "bash-parallel-job-execution",
     "author": "Mathias Paulenko",
     "source_urls": [
@@ -29,7 +37,7 @@
         "joblog",
         "retries",
         "exit-codes",
-        "python"
+        "docker"
     ],
-    "lastUpdated": "2026-10-08"
+    "lastUpdated": "2026-12-10"
 }

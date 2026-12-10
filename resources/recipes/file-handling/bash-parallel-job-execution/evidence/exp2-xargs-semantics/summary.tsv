@@ -1,0 +1,5 @@
+all-ok	exit=0	done=3/3
+one-exit-1	exit=123	done=5/6
+one-exit-255	exit=124	done=2/6
+one-sigkill	exit=125	done=2/6
+mixed-fails	exit=123	done=2/4

@@ -1,0 +1,11 @@
+parallel: Warning: This job was killed because it timed out:
+parallel: Warning: /tmp/lab/flaky-worker.sh hang-01
+parallel: Warning: This job was killed because it timed out:
+parallel: Warning: /tmp/lab/flaky-worker.sh hang-02
+parallel exit status: 4 (= number of failed jobs, capped at 100)
+exit -1: 2 jobs
+exit 0: 6 jobs
+exit 1: 2 jobs
+signal 15: hang-01
+signal 15: hang-02
+failed tasks written to failed.txt (4 rows)
