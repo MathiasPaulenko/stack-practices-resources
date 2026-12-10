@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-10T15:26:01.230336+00:00",
+  "environment": {
+    "container": "nosql-patterns-neo4j",
+    "image": "neo4j:5.26"
+  },
+  "seed": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "counts": {
+    "cypher": "MATCH (n)\nRETURN labels(n)[0] AS label, count(*) AS count\nORDER BY label;",
+    "exitCode": 0,
+    "stdout": "label, count\n\"Address\", 1\n\"Customer\", 4\n\"Device\", 1\n\"Order\", 4\n\"PaymentInstrument\", 1\n",
+    "stderr": ""
+  },
+  "probe": {
+    "cypher": "MATCH (o:Order {id: 'order-1000'})-[:PLACED_BY]->(c:Customer)\nMATCH path = (c)-[:USED_DEVICE|SHIPPED_TO|PAID_WITH*1..3]-(shared)\nRETURN shared.id AS sharedId, labels(shared) AS labels, length(path) AS distance\nORDER BY distance, sharedId\nLIMIT 25;",
+    "exitCode": 0,
+    "stdout": "sharedId, labels, distance\n\"addr-118\", [\"Address\"], 1\n\"device-9f4\", [\"Device\"], 1\n\"customer-77\", [\"Customer\"], 2\n\"customer-91\", [\"Customer\"], 2\n\"pm-4111\", [\"PaymentInstrument\"], 3\n",
+    "stderr": ""
+  }
+}

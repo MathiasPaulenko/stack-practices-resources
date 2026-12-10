@@ -1,8 +1,8 @@
 {
   "title": "NoSQL Data Modeling Patterns and Schema Design",
   "title_es": "Patrones de Modelado y Diseño de Esquemas NoSQL",
-  "description": "Runnable companion for the NoSQL modeling guide: one order workload expressed as physical models, reproducible MongoDB and Redis measurements, and captured Cassandra query evidence.",
-  "description_es": "Companion ejecutable de la guía de modelado NoSQL: una carga de pedidos expresada como modelos físicos, mediciones reproducibles de MongoDB y Redis, y evidencia capturada de queries en Cassandra.",
+  "description": "Runnable companion for the NoSQL modeling guide: one order workload expressed as physical models, reproducible MongoDB and Redis measurements, real Cassandra terminal evidence, and captured Redis Insight/Neo4j Browser evidence.",
+  "description_es": "Companion ejecutable de la guía de modelado NoSQL: una carga de pedidos expresada como modelos físicos, mediciones reproducibles de MongoDB y Redis, evidencia real de terminal en Cassandra y capturas de Redis Insight/Neo4j Browser.",
   "type": "guides",
   "topic": "databases",
   "slug": "nosql-patterns-guide",
@@ -10,8 +10,21 @@
     "https://stackpractices.com/guides/nosql-patterns-guide/",
     "https://stackpractices.com/es/guides/nosql-patterns-guide/"
   ],
-  "language": ["python", "json", "cql", "cypher"],
-  "tags": ["nosql", "mongodb", "redis", "dynamodb", "cassandra", "neo4j", "data-modeling"],
+  "language": [
+    "python",
+    "json",
+    "cql",
+    "cypher"
+  ],
+  "tags": [
+    "nosql",
+    "mongodb",
+    "redis",
+    "dynamodb",
+    "cassandra",
+    "neo4j",
+    "data-modeling"
+  ],
   "files": [
     "README.md",
     "README.es.md",
@@ -27,6 +40,9 @@
     "scripts/measure_mongo_read_shapes.py",
     "scripts/measure_redis_memory.py",
     "scripts/capture_cassandra_evidence.py",
+    "scripts/optimize_visual_evidence.py",
+    "scripts/render_cassandra_cqlsh_gif.py",
+    "scripts/seed_neo4j_fraud_graph.py",
     "scripts/migrate_embedded_events.py",
     "scripts/generate_charts.py",
     "scripts/run_measurements.py",
@@ -34,6 +50,14 @@
     "results/mongodb-read-shapes.json",
     "results/redis-memory.json",
     "results/cassandra-query-validation.json",
-    "results/cassandra-query-validation.txt"
+    "results/cassandra-query-validation.txt",
+    "results/cassandra-cqlsh-validation.gif",
+    "results/cassandra-cqlsh-validation.es.gif",
+    "results/neo4j-fraud-graph-evidence.json",
+    "results/neo4j-fraud-graph-evidence.txt",
+    "results/neo4j-fraud-browser.png",
+    "results/neo4j-fraud-browser.webp",
+    "results/redis-insight-memory-browser.png",
+    "results/redis-insight-memory-browser.webp"
   ]
 }

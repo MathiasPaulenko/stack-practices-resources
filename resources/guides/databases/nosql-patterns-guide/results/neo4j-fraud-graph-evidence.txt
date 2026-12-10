@@ -1,0 +1,27 @@
+capturedAt: 2026-12-10T15:26:01.230336+00:00
+image: neo4j:5.26
+
+-- counts
+MATCH (n)
+RETURN labels(n)[0] AS label, count(*) AS count
+ORDER BY label;
+label, count
+"Address", 1
+"Customer", 4
+"Device", 1
+"Order", 4
+"PaymentInstrument", 1
+
+
+-- bounded neighborhood probe
+MATCH (o:Order {id: 'order-1000'})-[:PLACED_BY]->(c:Customer)
+MATCH path = (c)-[:USED_DEVICE|SHIPPED_TO|PAID_WITH*1..3]-(shared)
+RETURN shared.id AS sharedId, labels(shared) AS labels, length(path) AS distance
+ORDER BY distance, sharedId
+LIMIT 25;
+sharedId, labels, distance
+"addr-118", ["Address"], 1
+"device-9f4", ["Device"], 1
+"customer-77", ["Customer"], 2
+"customer-91", ["Customer"], 2
+"pm-4111", ["PaymentInstrument"], 3

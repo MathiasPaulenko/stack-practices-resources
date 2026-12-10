@@ -40,6 +40,13 @@ services:
       - "8000:8000"
     command: ["-jar", "DynamoDBLocal.jar", "-sharedDb"]
 
+  redis-insight:
+    image: redis/redisinsight:3.10.2
+    container_name: nosql-patterns-redisinsight
+    profiles: ["visual-evidence"]
+    ports:
+      - "5540:5540"
+
   neo4j:
     image: neo4j:5.26
     container_name: nosql-patterns-neo4j

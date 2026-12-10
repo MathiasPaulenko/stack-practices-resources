@@ -12,11 +12,14 @@ El laboratorio parte de una sola carga de procesamiento de pedidos y plantea una
 - `scripts/measure_mongo_read_shapes.py`: compara lecturas de historial completo y reciente en ambos modelos de MongoDB.
 - `scripts/measure_redis_memory.py`: compara dos diseños de claves de reserva en Redis con `MEMORY USAGE`.
 - `scripts/capture_cassandra_evidence.py`: captura salida real de `cqlsh` para la query acotada y el rango rechazado sobre la partition key.
+- `scripts/seed_neo4j_fraud_graph.py`: siembra el grafo determinista de vecindario de fraude y registra la salida del traversal acotado.
+- `scripts/render_cassandra_cqlsh_gif.py`: renderiza la transcripción capturada de Cassandra como GIF bilingüe de terminal.
+- `scripts/optimize_visual_evidence.py`: recorta y comprime la evidencia capturada de Redis Insight y Neo4j Browser.
 - `scripts/migrate_embedded_events.py`: migración pequeña de referencia desde eventos embebidos hacia una colección separada.
-- `results/`: datos medidos en JSON y gráficos SVG generados.
+- `results/`: datos medidos en JSON, transcripciones crudas, evidencia visual capturada y assets SVG/GIF generados.
 - `decision-record-template.md`: decision record exportable usado en la guía.
 
-Los servicios de Cassandra, DynamoDB Local y Neo4j están en `docker-compose.yml` bajo el perfil `schema-lab` para probar sus artefactos localmente. Los experimentos de latencia usan solo MongoDB y Redis; la captura de evidencia de Cassandra usa el servicio opcional de Cassandra.
+Los servicios de Cassandra, DynamoDB Local y Neo4j están en `docker-compose.yml` bajo el perfil `schema-lab` para probar sus artefactos localmente. Redis Insight está bajo el perfil `visual-evidence`. Los experimentos de latencia usan solo MongoDB y Redis; las capturas de Cassandra y Neo4j usan los servicios opcionales del laboratorio.
 
 ## Ejecutarlo
 
@@ -33,12 +36,24 @@ Los scripts escriben resultados nuevos en `results/` y regeneran gráficos SVG d
 Para capturar también la evidencia de Cassandra:
 
 ```bash
-docker compose --profile schema-lab up -d cassandra
+docker compose --profile schema-lab up -d cassandra neo4j
 python scripts/capture_cassandra_evidence.py
+python scripts/seed_neo4j_fraud_graph.py
+python scripts/render_cassandra_cqlsh_gif.py
 python scripts/generate_charts.py
 ```
 
-Esa captura siembra filas deterministas, escribe `results/cassandra-query-validation.json`, conserva la salida cruda de terminal en `results/cassandra-query-validation.txt` y renderiza evidencia SVG con estilo de terminal.
+La captura de Cassandra siembra filas deterministas, escribe `results/cassandra-query-validation.json`, conserva la salida cruda de terminal en `results/cassandra-query-validation.txt` y renderiza tanto el SVG estilo terminal como el GIF bilingüe. La semilla de Neo4j escribe `results/neo4j-fraud-graph-evidence.*`; la captura de Neo4j Browser usa ese grafo con una variante `RETURN path` para hacer visible la topología.
+
+Para la evidencia visual de Redis, levanta Redis Insight, vuelve a sembrar memoria y conecta la UI a `redis://default@host.docker.internal:6379/15`. La captura publicada filtra `cart:*:00000` para que el propio Redis informe los dos tamaños por clave:
+
+```bash
+docker compose --profile visual-evidence up -d redis-insight
+python scripts/measure_redis_memory.py
+# abre http://localhost:5540
+```
+
+Después de reemplazar los PNG crudos en `results/`, ejecuta `python scripts/optimize_visual_evidence.py` para regenerar los recortes WebP publicados.
 
 ## Qué midió esta ejecución
 
@@ -52,6 +67,7 @@ Entorno: Docker Desktop local en Windows, MongoDB 8.0, Redis 8.2, drivers de Pyt
 | Lectura embebida de MongoDB, 2.500 eventos | lectura completa mediana de 1,882 ms; `$slice` de últimos 20 en 0,839 ms |
 | Lectura referenciada de MongoDB, 2.500 eventos | historial completo mediano de 5,399 ms; últimos 20 en 1,095 ms |
 | Query de historial en Cassandra | la query acotada devolvió 3 filas sembradas; `day >=` fue rechazada sin `ALLOW FILTERING` |
+| Traversal de fraude en Neo4j | el recorrido acotado devolvió la dirección, el dispositivo, dos clientes y el instrumento de pago sembrados |
 | Carrito Redis como string JSON | media de 304 bytes por clave |
 | Carrito Redis como hash con items en JSON | media de 616 bytes por clave |
 

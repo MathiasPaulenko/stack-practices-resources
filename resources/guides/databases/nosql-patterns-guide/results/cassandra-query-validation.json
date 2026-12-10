@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:23:49.670905+00:00",
+  "generatedAt": "2026-12-10T15:19:21.334751+00:00",
   "skipped": false,
   "environment": {
     "container": "nosql-patterns-cassandra",
@@ -18,7 +18,7 @@
       "label": "seed",
       "cql": "INSERT INTO nosql_modeling.order_status_events\n  (order_id, day, event_ts, event_id, from_status, to_status, actor)\nVALUES\n  ('order-evidence-1000','2026-12-10','2026-12-10T12:00:00Z',11111111-1111-1111-8111-111111111111,'created','paid','checkout')\nIF NOT EXISTS;\nINSERT INTO nosql_modeling.order_status_events\n  (order_id, day, event_ts, event_id, from_status, to_status, actor)\nVALUES\n  ('order-evidence-1000','2026-12-10','2026-12-10T12:03:11Z',22222222-2222-1222-8222-222222222222,'paid','packed','worker')\nIF NOT EXISTS;\nINSERT INTO nosql_modeling.order_status_events\n  (order_id, day, event_ts, event_id, from_status, to_status, actor)\nVALUES\n  ('order-evidence-1000','2026-12-10','2026-12-10T13:05:00Z',33333333-3333-1333-8333-333333333333,'packed','shipped','carrier')\nIF NOT EXISTS;",
       "exitCode": 0,
-      "stdout": "\n [applied]\n-----------\n      True\n\n [applied]\n-----------\n      True\n\n [applied]\n-----------\n      True\n",
+      "stdout": "\n [applied] | order_id            | day        | event_ts                        | event_id                             | actor    | from_status | to_status\n-----------+---------------------+------------+---------------------------------+--------------------------------------+----------+-------------+-----------\n     False | order-evidence-1000 | 2026-12-10 | 2026-12-10 12:00:00.000000+0000 | 11111111-1111-1111-8111-111111111111 | checkout |     created |      paid\n\n [applied] | order_id            | day        | event_ts                        | event_id                             | actor  | from_status | to_status\n-----------+---------------------+------------+---------------------------------+--------------------------------------+--------+-------------+-----------\n     False | order-evidence-1000 | 2026-12-10 | 2026-12-10 12:03:11.000000+0000 | 22222222-2222-1222-8222-222222222222 | worker |        paid |    packed\n\n [applied] | order_id            | day        | event_ts                        | event_id                             | actor   | from_status | to_status\n-----------+---------------------+------------+---------------------------------+--------------------------------------+---------+-------------+-----------\n     False | order-evidence-1000 | 2026-12-10 | 2026-12-10 13:05:00.000000+0000 | 33333333-3333-1333-8333-333333333333 | carrier |      packed |   shipped\n",
       "stderr": ""
     },
     {
