@@ -12,6 +12,8 @@ Companion project for the StackPractices recipe [Measure and Enforce Python Test
 - `sample_app/` — tiny package with `User` and `UserService`.
 - `tests/` — pytest test suite.
 - `evidence/coverage-experiment.md` — measured local outputs and caveats.
+- `evidence/coverage-results.svg` — chart generated from the measured totals.
+- `evidence/coverage-report.png` — cropped capture of the generated HTML report.
 
 ## Quick start
 

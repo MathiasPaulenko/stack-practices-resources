@@ -12,6 +12,8 @@ Proyecto companion para la receta de StackPractices [Medir y Exigir Cobertura de
 - `sample_app/` — paquete mínimo con `User` y `UserService`.
 - `tests/` — suite de tests con pytest.
 - `evidence/coverage-experiment.md` — outputs locales medidos y sus caveats.
+- `evidence/coverage-results.svg` — gráfico generado a partir de los totales medidos.
+- `evidence/coverage-report.png` — captura recortada del reporte HTML generado.
 
 ## Inicio rápido
 

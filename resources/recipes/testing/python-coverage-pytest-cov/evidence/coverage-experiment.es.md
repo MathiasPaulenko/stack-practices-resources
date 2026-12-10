@@ -24,6 +24,11 @@ Branch coverage reporta 25 sentencias, 1 sentencia faltante, 8 ramas y 1 rama pa
 
 La ejecución con xdist creó 32 workers para cuatro tests en esta máquina. Sirve para demostrar que pytest-cov produjo un reporte combinado, pero no es un benchmark de velocidad: el arranque de workers dominó este ejemplo pequeño.
 
+## Evidencia visual
+
+- `coverage-results.svg` se genera a partir de los totales medidos de line, branch y xdist. Sirve para comparar, no es una segunda medición.
+- `coverage-report.png` es una captura recortada del `htmlcov/index.html` generado. Muestra las columnas de sentencias y ramas de la misma ejecución, incluido el recuento faltante.
+
 ## Gate de líneas cambiadas
 
 Para verificar el fallo y no un diff limpio sin líneas que evaluar, se añadió

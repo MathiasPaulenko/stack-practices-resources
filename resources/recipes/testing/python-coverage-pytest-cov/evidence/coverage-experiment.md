@@ -24,6 +24,11 @@ Branch coverage reports 25 statements, 1 missed statement, 8 branches, and 1 par
 
 The xdist run created 32 workers for four tests on this machine. That is useful for proving that pytest-cov produced a combined report, but it is not a speed benchmark; worker startup dominated the small sample.
 
+## Visual evidence
+
+- `coverage-results.svg` is generated from the measured line, branch, and xdist totals. It is a comparison aid, not a second measurement.
+- `coverage-report.png` is a cropped screenshot of the generated `htmlcov/index.html`. It shows the same run's statement and branch columns, including the missing count.
+
 ## Changed-line gate
 
 To verify the failure mode rather than a clean empty diff, a temporary
