@@ -8,13 +8,15 @@ The lab starts with one order-processing workload and asks a more useful questio
 
 - `access-pattern-ledger.json` — the five access patterns that drive every model.
 - `schemas/` — physical modeling artifacts for MongoDB, Cassandra, DynamoDB, and Neo4j.
-- `scripts/measure_mongo_embedding.py` — compares embedded order events with referenced events in MongoDB.
+- `scripts/measure_mongo_embedding.py` — compares embedded order-event writes with referenced-event writes in MongoDB.
+- `scripts/measure_mongo_read_shapes.py` — compares full-history and recent-history reads in both MongoDB models.
 - `scripts/measure_redis_memory.py` — compares two Redis reservation-key layouts with `MEMORY USAGE`.
+- `scripts/capture_cassandra_evidence.py` — captures real `cqlsh` output for the bounded query and the rejected partition-key range.
 - `scripts/migrate_embedded_events.py` — small reference migration from embedded events to a referenced collection.
 - `results/` — measured JSON data and generated SVG charts.
 - `decision-record-template.md` — the exportable decision record used in the guide.
 
-Cassandra, DynamoDB Local, and Neo4j services are present in `docker-compose.yml` under the `schema-lab` profile so their schema artifacts can be tried locally. The measured experiment uses only MongoDB and Redis.
+Cassandra, DynamoDB Local, and Neo4j services are present in `docker-compose.yml` under the `schema-lab` profile so their schema artifacts can be tried locally. The measured timing experiments use only MongoDB and Redis; the Cassandra evidence capture uses the optional Cassandra service.
 
 ## Run it
 
@@ -28,6 +30,16 @@ python scripts/run_measurements.py
 
 The scripts write fresh results into `results/` and regenerate desktop/mobile SVG charts in English and Spanish.
 
+To capture the Cassandra evidence as well:
+
+```bash
+docker compose --profile schema-lab up -d cassandra
+python scripts/capture_cassandra_evidence.py
+python scripts/generate_charts.py
+```
+
+That capture seeds deterministic rows, writes `results/cassandra-query-validation.json`, keeps the raw terminal output in `results/cassandra-query-validation.txt`, and renders terminal-style SVG evidence.
+
 ## What the included run measured
 
 Environment: local Docker Desktop on Windows, MongoDB 8.0, Redis 8.2, Python drivers, 15 repetitions per timing. These numbers are evidence for a design trade-off in this harness, not vendor benchmarks.
@@ -37,10 +49,13 @@ Environment: local Docker Desktop on Windows, MongoDB 8.0, Redis 8.2, Python dri
 | MongoDB embedded events, 10 events per order | 1,778 document bytes; median update 0.752 ms |
 | MongoDB embedded events, 2,500 events per order | 368,622 document bytes; median update 2.099 ms |
 | MongoDB referenced events, 2,500 events | median insert + counter update 1.283 ms |
+| MongoDB embedded read, 2,500 events | median full read 1.882 ms; `$slice` last 20 read 0.839 ms |
+| MongoDB referenced read, 2,500 events | median full history read 5.399 ms; last 20 read 1.095 ms |
+| Cassandra order-history query | bounded query returned 3 seeded rows; `day >=` was rejected without `ALLOW FILTERING` |
 | Redis cart as one JSON string | mean 304 bytes per key |
 | Redis cart as hash with nested items JSON | mean 616 bytes per key |
 
-The MongoDB crossover is the useful part: at small event counts the embedded write was cheaper because it was one update. As the array grew, appending to it became more expensive than doing the referenced model's two writes. Redis shows the opposite trap: a hash is not automatically memory-efficient when field and object overhead exceed the saving.
+The MongoDB crossover is the useful part: at small event counts the embedded write was cheaper because it was one update. As the array grew, appending to it became more expensive than doing the referenced model's two writes. The read experiment adds the other half of the trade-off: full referenced history became expensive as it reassembled more events, while bounded recent-event reads stayed comparatively flat. Cassandra supplies a different kind of evidence: the database itself rejects a range over the partition-key `day` unless the client explicitly accepts filtering. Redis shows the opposite memory trap: a hash is not automatically memory-efficient when field and object overhead exceed the saving.
 
 ## Reproduce carefully
 

@@ -1,8 +1,8 @@
 {
   "title": "NoSQL Data Modeling Patterns and Schema Design",
   "title_es": "Patrones de Modelado y Diseño de Esquemas NoSQL",
-  "description": "Runnable companion for the NoSQL modeling guide: one order workload expressed as physical models, plus reproducible MongoDB and Redis measurements.",
-  "description_es": "Companion ejecutable de la guía de modelado NoSQL: una carga de pedidos expresada como modelos físicos y mediciones reproducibles de MongoDB y Redis.",
+  "description": "Runnable companion for the NoSQL modeling guide: one order workload expressed as physical models, reproducible MongoDB and Redis measurements, and captured Cassandra query evidence.",
+  "description_es": "Companion ejecutable de la guía de modelado NoSQL: una carga de pedidos expresada como modelos físicos, mediciones reproducibles de MongoDB y Redis, y evidencia capturada de queries en Cassandra.",
   "type": "guides",
   "topic": "databases",
   "slug": "nosql-patterns-guide",
@@ -24,11 +24,16 @@
     "schemas/dynamodb-orders-table.json",
     "schemas/neo4j-fraud-constraints.cypher",
     "scripts/measure_mongo_embedding.py",
+    "scripts/measure_mongo_read_shapes.py",
     "scripts/measure_redis_memory.py",
+    "scripts/capture_cassandra_evidence.py",
     "scripts/migrate_embedded_events.py",
     "scripts/generate_charts.py",
     "scripts/run_measurements.py",
     "results/mongodb-embedding.json",
-    "results/redis-memory.json"
+    "results/mongodb-read-shapes.json",
+    "results/redis-memory.json",
+    "results/cassandra-query-validation.json",
+    "results/cassandra-query-validation.txt"
   ]
 }

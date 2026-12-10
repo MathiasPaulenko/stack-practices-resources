@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="496" viewBox="0 0 430 496" role="img">
+<title>Cassandra exige el límite de la partición</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">Cassandra exige el límite de la partición</text>
+<text x="24" y="43" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">captura cqlsh · Cassandra 5.0 · acotada vs no acotada</text>
+<rect x="16" y="64" width="398" height="424" rx="10" fill="#0f172a"/>
+<circle cx="34" cy="81" r="4" fill="#ef4444"/>
+<circle cx="48" cy="81" r="4" fill="#f59e0b"/>
+<circle cx="62" cy="81" r="4" fill="#22c55e"/>
+<text x="406" y="85" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#94a3b8">cqlsh</text>
+<text x="28" y="110" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#93c5fd">$ cqlsh # forma de la clave del esquema</text>
+<text x="28" y="124" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#fbbf24">PRIMARY KEY ((order_id, day), event_ts, event_id)</text>
+<text x="28" y="152" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#93c5fd">$ cqlsh # lectura acotada: pedido + día + timestamp</text>
+<text x="28" y="166" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">SELECT event_ts, from_status, to_status, actor</text>
+<text x="28" y="180" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">FROM nosql_modeling.order_status_events</text>
+<text x="28" y="194" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">WHERE order_id = 'order-evidence-1000'</text>
+<text x="28" y="208" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">  AND day = '2026-12-10'</text>
+<text x="28" y="222" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">  AND event_ts &gt;= '2026-12-10T12:00:00Z';</text>
+<text x="28" y="236" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#e5e7eb"> event_ts                        | from_status | to_status | actor</text>
+<text x="28" y="250" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#e5e7eb">---------------------------------+-------------+-----------+----------</text>
+<text x="28" y="264" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#e5e7eb"> 2026-12-10 13:05:00.000000+0000 |      packed |   shipped |  carrier</text>
+<text x="28" y="278" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#e5e7eb"> 2026-12-10 12:03:11.000000+0000 |        paid |    packed |   worker</text>
+<text x="28" y="292" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#e5e7eb"> 2026-12-10 12:00:00.000000+0000 |     created |      paid | checkout</text>
+<text x="28" y="306" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#86efac">(3 rows)</text>
+<text x="28" y="334" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#93c5fd">$ cqlsh # antipatrón: rango sobre day de la clave</text>
+<text x="28" y="348" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">SELECT event_ts, from_status, to_status, actor</text>
+<text x="28" y="362" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">FROM nosql_modeling.order_status_events</text>
+<text x="28" y="376" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">WHERE order_id = 'order-evidence-1000'</text>
+<text x="28" y="390" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#c4b5fd">  AND day &gt;= '2026-12-09';</text>
+<text x="28" y="404" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#fca5a5">&lt;stdin&gt;:6:InvalidRequest: Error from server: code=2200 [Invalid query]</text>
+<text x="28" y="418" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#fca5a5">message="Cannot execute this query as it might involve data filtering</text>
+<text x="28" y="432" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#fca5a5">and thus may have unpredictable performance. If you want to execute this</text>
+<text x="28" y="446" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#fca5a5">query despite the performance unpredictability, use ALLOW FILTERING"</text>
+<text x="28" y="474" font-family="Consolas,Menlo,monospace" font-size="7.8" fill="#94a3b8"># transcripción cruda: results/cassandra-query-validation.txt</text>
+</svg>

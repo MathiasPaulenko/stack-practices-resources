@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img">
+<title>Read shape decides what separation costs</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="72" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">Read shape decides what separation costs</text>
+<text x="72" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">Median client-measured read time; local MongoDB 8.0 container, 15 repetitions; log event-count axis</text>
+<line x1="72" x2="730" y1="104.0" y2="104.0" stroke="#e5e7eb"/>
+<text x="64" y="108.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">6.2</text>
+<line x1="72" x2="730" y1="169.5" y2="169.5" stroke="#e5e7eb"/>
+<text x="64" y="173.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">4.7</text>
+<line x1="72" x2="730" y1="235.0" y2="235.0" stroke="#e5e7eb"/>
+<text x="64" y="239.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">3.1</text>
+<line x1="72" x2="730" y1="300.5" y2="300.5" stroke="#e5e7eb"/>
+<text x="64" y="304.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">1.6</text>
+<line x1="72" x2="730" y1="366.0" y2="366.0" stroke="#e5e7eb"/>
+<text x="64" y="370.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">0.0</text>
+<text x="87.0" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">10</text>
+<text x="348.9" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">100</text>
+<text x="531.9" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">500</text>
+<text x="610.8" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">1000</text>
+<text x="715.0" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">2500</text>
+<text x="401.0" y="414" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">events already embedded in the order document</text>
+<text transform="translate(15 235.0) rotate(-90)" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">median read (ms)</text>
+<polyline points="87.0,342.1 348.9,340.7 531.9,330.1 610.8,321.7 715.0,286.6" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="87.0" cy="342.1" r="3.2" fill="#d97706"/>
+<circle cx="348.9" cy="340.7" r="3.2" fill="#d97706"/>
+<circle cx="531.9" cy="330.1" r="3.2" fill="#d97706"/>
+<circle cx="610.8" cy="321.7" r="3.2" fill="#d97706"/>
+<circle cx="715.0" cy="286.6" r="3.2" fill="#d97706"/>
+<line x1="72" x2="94" y1="62" y2="62" stroke="#d97706" stroke-width="3"/>
+<text x="99" y="66" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">embedded full document</text>
+<polyline points="87.0,342.3 348.9,341.6 531.9,340.5 610.8,337.3 715.0,330.6" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="87.0" cy="342.3" r="3.2" fill="#d97706"/>
+<circle cx="348.9" cy="341.6" r="3.2" fill="#d97706"/>
+<circle cx="531.9" cy="340.5" r="3.2" fill="#d97706"/>
+<circle cx="610.8" cy="337.3" r="3.2" fill="#d97706"/>
+<circle cx="715.0" cy="330.6" r="3.2" fill="#d97706"/>
+<line x1="317" x2="339" y1="62" y2="62" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="344" y="66" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">embedded $slice last 20</text>
+<polyline points="87.0,318.0 348.9,311.8 531.9,263.1 610.8,236.7 715.0,138.2" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="87.0" cy="318.0" r="3.2" fill="#2563eb"/>
+<circle cx="348.9" cy="311.8" r="3.2" fill="#2563eb"/>
+<circle cx="531.9" cy="263.1" r="3.2" fill="#2563eb"/>
+<circle cx="610.8" cy="236.7" r="3.2" fill="#2563eb"/>
+<circle cx="715.0" cy="138.2" r="3.2" fill="#2563eb"/>
+<line x1="72" x2="94" y1="84" y2="84" stroke="#2563eb" stroke-width="3"/>
+<text x="99" y="88" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">referenced all events</text>
+<polyline points="87.0,317.3 348.9,318.7 531.9,317.5 610.8,318.9 715.0,319.8" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="87.0" cy="317.3" r="3.2" fill="#2563eb"/>
+<circle cx="348.9" cy="318.7" r="3.2" fill="#2563eb"/>
+<circle cx="531.9" cy="317.5" r="3.2" fill="#2563eb"/>
+<circle cx="610.8" cy="318.9" r="3.2" fill="#2563eb"/>
+<circle cx="715.0" cy="319.8" r="3.2" fill="#2563eb"/>
+<line x1="317" x2="339" y1="84" y2="84" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="344" y="88" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">referenced last 20</text>
+</svg>

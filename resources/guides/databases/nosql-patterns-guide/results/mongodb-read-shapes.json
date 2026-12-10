@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-10T14:08:43.703674+00:00",
+  "methodology": {
+    "repeats": 15,
+    "eventCounts": [
+      10,
+      100,
+      500,
+      1000,
+      2500
+    ],
+    "recentLimit": 20,
+    "note": "Median and p95 client-measured milliseconds on one local MongoDB container. Embedded recent reads use a $slice projection; referenced reads fetch the order plus the event slice. This is a read-shape experiment, not a vendor benchmark."
+  },
+  "environment": {
+    "mongoImage": "mongo:8.0",
+    "client": "pymongo",
+    "host": "local Docker container on Windows"
+  },
+  "rows": [
+    {
+      "eventsEmbedded": 10,
+      "embeddedDocumentBytes": 1833,
+      "embeddedFullRead": {
+        "medianMs": 0.5664,
+        "p95Ms": 0.7439,
+        "minMs": 0.5215,
+        "maxMs": 1.2886
+      },
+      "embeddedRecentRead": {
+        "medianMs": 0.5612,
+        "p95Ms": 0.5956,
+        "minMs": 0.5352,
+        "maxMs": 2.492
+      },
+      "referencedFullRead": {
+        "medianMs": 1.1379,
+        "p95Ms": 1.2351,
+        "minMs": 1.0665,
+        "maxMs": 4.4121
+      },
+      "referencedRecentRead": {
+        "medianMs": 1.1547,
+        "p95Ms": 1.338,
+        "minMs": 1.0733,
+        "maxMs": 1.5705
+      }
+    },
+    {
+      "eventsEmbedded": 100,
+      "embeddedDocumentBytes": 15326,
+      "embeddedFullRead": {
+        "medianMs": 0.5986,
+        "p95Ms": 0.7136,
+        "minMs": 0.5489,
+        "maxMs": 0.9255
+      },
+      "embeddedRecentRead": {
+        "medianMs": 0.5775,
+        "p95Ms": 0.792,
+        "minMs": 0.5351,
+        "maxMs": 0.9699
+      },
+      "referencedFullRead": {
+        "medianMs": 1.2855,
+        "p95Ms": 1.4198,
+        "minMs": 1.1923,
+        "maxMs": 1.4382
+      },
+      "referencedRecentRead": {
+        "medianMs": 1.1218,
+        "p95Ms": 1.2577,
+        "minMs": 1.0826,
+        "maxMs": 1.3144
+      }
+    },
+    {
+      "eventsEmbedded": 500,
+      "embeddedDocumentBytes": 75626,
+      "embeddedFullRead": {
+        "medianMs": 0.8513,
+        "p95Ms": 1.0594,
+        "minMs": 0.7712,
+        "maxMs": 1.2868
+      },
+      "embeddedRecentRead": {
+        "medianMs": 0.6032,
+        "p95Ms": 0.7096,
+        "minMs": 0.5779,
+        "maxMs": 0.7948
+      },
+      "referencedFullRead": {
+        "medianMs": 2.4385,
+        "p95Ms": 2.8731,
+        "minMs": 2.3194,
+        "maxMs": 2.9415
+      },
+      "referencedRecentRead": {
+        "medianMs": 1.1492,
+        "p95Ms": 1.2976,
+        "minMs": 1.0738,
+        "maxMs": 1.2983
+      }
+    },
+    {
+      "eventsEmbedded": 1000,
+      "embeddedDocumentBytes": 152002,
+      "embeddedFullRead": {
+        "medianMs": 1.0501,
+        "p95Ms": 1.193,
+        "minMs": 1.0275,
+        "maxMs": 1.3899
+      },
+      "embeddedRecentRead": {
+        "medianMs": 0.6799,
+        "p95Ms": 0.7542,
+        "minMs": 0.618,
+        "maxMs": 1.1485
+      },
+      "referencedFullRead": {
+        "medianMs": 3.0638,
+        "p95Ms": 3.6126,
+        "minMs": 2.9207,
+        "maxMs": 3.8266
+      },
+      "referencedRecentRead": {
+        "medianMs": 1.1163,
+        "p95Ms": 1.1778,
+        "minMs": 1.0442,
+        "maxMs": 1.194
+      }
+    },
+    {
+      "eventsEmbedded": 2500,
+      "embeddedDocumentBytes": 381127,
+      "embeddedFullRead": {
+        "medianMs": 1.8816,
+        "p95Ms": 2.4449,
+        "minMs": 1.7919,
+        "maxMs": 2.7723
+      },
+      "embeddedRecentRead": {
+        "medianMs": 0.8385,
+        "p95Ms": 0.9629,
+        "minMs": 0.8065,
+        "maxMs": 2.4142
+      },
+      "referencedFullRead": {
+        "medianMs": 5.3993,
+        "p95Ms": 5.8856,
+        "minMs": 5.1499,
+        "maxMs": 5.9739
+      },
+      "referencedRecentRead": {
+        "medianMs": 1.095,
+        "p95Ms": 1.1983,
+        "minMs": 1.0678,
+        "maxMs": 1.2588
+      }
+    }
+  ]
+}

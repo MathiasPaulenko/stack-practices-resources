@@ -15,6 +15,7 @@ def run(script):
 
 def main():
     run("measure_mongo_embedding.py")
+    run("measure_mongo_read_shapes.py")
     run("measure_redis_memory.py")
     run("generate_charts.py")
 
