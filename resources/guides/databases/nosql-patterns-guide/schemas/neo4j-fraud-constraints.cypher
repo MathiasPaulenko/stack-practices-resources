@@ -11,3 +11,7 @@ FOR (p:PaymentInstrument) REQUIRE p.id IS UNIQUE;
 // MATCH (o:Order {id: "order-1000"})-[:PLACED_BY]->(c:Customer)
 // MATCH path = (c)-[:USED_DEVICE|SHIPPED_TO|PAID_WITH*1..3]-(shared)
 // RETURN shared, length(path) AS distance LIMIT 25;
+
+// Browser visualization variant:
+// MATCH path = (o:Order {id: "order-1000"})-[:PLACED_BY]->(c:Customer)-[:USED_DEVICE|SHIPPED_TO|PAID_WITH*1..3]-(shared)
+// RETURN path LIMIT 25;
