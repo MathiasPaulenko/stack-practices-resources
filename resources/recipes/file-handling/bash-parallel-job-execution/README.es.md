@@ -4,7 +4,7 @@ Código companion de la [receta de StackPractices](https://stackpractices.com/es
 
 Esto no es una colección de snippets ilustrativos. Es un harness determinístico que mide cómo se comportan de verdad los batches paralelos en Bash una vez lanzados: qué cae en el joblog de GNU parallel cuando un job falla, se cuelga o muere; qué devuelve xargs realmente para cada modo de fallo; qué hacen los tres modos de resume sobre el mismo batch interrumpido; qué pasa con `--resume` cuando editas el archivo de entrada; y cuánto cuesta el requeue fijo contra un endpoint con rate limit comparado con backoff exponencial.
 
-Todo lo que hay en `evidence/` es la salida cruda de una corrida real dentro de la imagen Docker, capturada el 2026-12-10. Nada está editado a mano.
+Todo lo que hay en `evidence/` es la salida cruda de corridas medidas dentro de la imagen Docker, capturadas el 2026-12-10. Nada está editado a mano.
 
 ## Requisitos
 

@@ -4,7 +4,7 @@ Companion code for the [StackPractices recipe](https://stackpractices.com/recipe
 
 This is not a set of illustrative snippets. It is a deterministic harness that measures how parallel Bash batches actually behave once they are running: what lands in the GNU parallel joblog when a job fails, hangs or is killed; what xargs really returns for each failure mode; what the three resume modes do to the same interrupted batch; what happens to `--resume` when you edit the input file; and what fixed requeue timing costs against a rate-limited endpoint compared to exponential backoff.
 
-Everything under `evidence/` is the raw output of one real run inside the Docker image, captured on 2026-12-10. Nothing in it is hand-edited.
+Everything under `evidence/` is the raw output of measured runs inside the Docker image, captured on 2026-12-10. Nothing in it is hand-edited.
 
 ## Requirements
 

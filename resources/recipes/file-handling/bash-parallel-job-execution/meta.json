@@ -23,8 +23,8 @@
     "title": "Parallel Job Control with Bash: Measured Joblog, Resume and Retry Behavior",
     "title_es": "Control de Jobs Paralelos en Bash: Comportamiento Medido de Joblog, Resume y Reintentos",
     "type": "recipes",
-    "description": "Deterministic harness that measures parallel Bash job control: annotated GNU parallel joblogs, measured xargs exit-status semantics, the three resume modes and the input-reorder corruption trap, fixed requeue vs exponential backoff against a rate-limited endpoint, and Ctrl+C batch recovery. Includes the raw evidence of one real Docker run.",
-    "description_es": "Harness determinístico que mide el control de jobs paralelos en Bash: joblogs de GNU parallel anotados, semántica medida de exit status de xargs, los tres modos de resume y la trampa de corrupción por reordenamiento del input, requeue fijo vs backoff exponencial contra un endpoint con rate limit, y recuperación de batches tras Ctrl+C. Incluye la evidencia cruda de una corrida real en Docker.",
+    "description": "Deterministic harness that measures parallel Bash job control: annotated GNU parallel joblogs, measured xargs exit-status semantics, the three resume modes and the input-reorder corruption trap, fixed requeue vs exponential backoff against a rate-limited endpoint, and Ctrl+C batch recovery. Includes the raw evidence of measured Docker runs.",
+    "description_es": "Harness determinístico que mide el control de jobs paralelos en Bash: joblogs de GNU parallel anotados, semántica medida de exit status de xargs, los tres modos de resume y la trampa de corrupción por reordenamiento del input, requeue fijo vs backoff exponencial contra un endpoint con rate limit, y recuperación de batches tras Ctrl+C. Incluye la evidencia cruda de corridas medidas en Docker.",
     "slug": "bash-parallel-job-execution",
     "author": "Mathias Paulenko",
     "source_urls": [
