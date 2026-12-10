@@ -36,6 +36,7 @@ def svg_line_chart(rows, mobile, lang):
     labels = {
         "en": {
             "title": "Embedded order events make writes cost more",
+            "titleMobile": "Embedding raises write cost",
             "subtitle": "Median client-measured update time; local MongoDB 8.0 container, 15 repetitions; log event-count axis",
             "subtitleMobile": "MongoDB 8.0 local · 15 repetitions · log event axis",
             "x": "events already embedded in the order document",
@@ -45,6 +46,7 @@ def svg_line_chart(rows, mobile, lang):
         },
         "es": {
             "title": "Los eventos embebidos encarecen la escritura",
+            "titleMobile": "Embeber encarece la escritura",
             "subtitle": "Mediana de update medida en cliente; MongoDB 8.0 local, 15 repeticiones; eje de eventos logarítmico",
             "subtitleMobile": "MongoDB 8.0 local · 15 repeticiones · eje log",
             "x": "eventos ya embebidos en el documento",
@@ -58,7 +60,7 @@ def svg_line_chart(rows, mobile, lang):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
         f'<title>{esc(labels["title"])}</title>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{left}" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">{esc(labels["title"])}</text>',
+        f'<text x="{left}" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">{esc(labels["titleMobile"] if mobile else labels["title"])}</text>',
         f'<text x="{left}" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">{esc(labels["subtitleMobile"] if mobile else labels["subtitle"])}</text>',
     ]
     for frac in [0, 0.25, 0.5, 0.75, 1]:
@@ -96,6 +98,7 @@ def svg_bar_chart(rows, mobile, lang):
     labels = {
         "en": {
             "title": "Redis reservation keys: memory is part of the schema",
+            "titleMobile": "Redis memory is part of the schema",
             "subtitle": "MEMORY USAGE per cart key; Redis 8.2 local, 1,000 keys per model",
             "subtitleMobile": "Redis 8.2 local · MEMORY USAGE · 1,000 keys/model",
             "y": "mean bytes per key",
@@ -103,6 +106,7 @@ def svg_bar_chart(rows, mobile, lang):
         },
         "es": {
             "title": "Claves de reserva en Redis: la memoria forma parte del esquema",
+            "titleMobile": "La memoria forma parte del esquema",
             "subtitle": "MEMORY USAGE por clave de carrito; Redis 8.2 local, 1.000 claves por modelo",
             "subtitleMobile": "Redis 8.2 local · MEMORY USAGE · 1.000 claves/modelo",
             "y": "bytes medios por clave",
@@ -116,7 +120,7 @@ def svg_bar_chart(rows, mobile, lang):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
         f'<title>{esc(labels["title"])}</title>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{left}" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">{esc(labels["title"])}</text>',
+        f'<text x="{left}" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">{esc(labels["titleMobile"] if mobile else labels["title"])}</text>',
         f'<text x="{left}" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">{esc(labels["subtitleMobile"] if mobile else labels["subtitle"])}</text>',
     ]
     for frac in [0, 0.25, 0.5, 0.75, 1]:
