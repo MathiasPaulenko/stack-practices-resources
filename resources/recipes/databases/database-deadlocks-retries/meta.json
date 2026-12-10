@@ -17,10 +17,12 @@
     "requirements.txt",
     "schema.sql",
     "deadlock_lab.py",
+    "capture_deadlock_log.py",
     "retry_postgres.py",
     "retry_mysql.js",
     "TransferFundsSqlServer.java",
     "results/postgresql-deadlock-lab.json",
+    "results/postgresql-deadlock-log-excerpt.txt",
     "README.md",
     "README.es.md"
   ]

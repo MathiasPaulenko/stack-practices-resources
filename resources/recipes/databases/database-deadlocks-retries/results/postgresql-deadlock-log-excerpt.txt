@@ -1,0 +1,19 @@
+2026-12-10 05:06:47.269 UTC [1881] LOG:  process 1881 detected deadlock while waiting for ShareLock on transaction 751 after 1000.085 ms
+2026-12-10 05:06:47.269 UTC [1881] DETAIL:  Process holding the lock: 1882. Wait queue: .
+2026-12-10 05:06:47.269 UTC [1881] CONTEXT:  while locking tuple (0,2) in relation "accounts"
+2026-12-10 05:06:47.269 UTC [1881] STATEMENT:  SELECT id FROM accounts WHERE id = $1 FOR UPDATE
+2026-12-10 05:06:47.269 UTC [1882] LOG:  process 1882 still waiting for ShareLock on transaction 750 after 1000.135 ms
+2026-12-10 05:06:47.269 UTC [1882] DETAIL:  Process holding the lock: 1881. Wait queue: 1882.
+2026-12-10 05:06:47.269 UTC [1882] CONTEXT:  while locking tuple (0,1) in relation "accounts"
+2026-12-10 05:06:47.269 UTC [1882] STATEMENT:  SELECT id FROM accounts WHERE id = $1 FOR UPDATE
+2026-12-10 05:06:47.269 UTC [1881] ERROR:  deadlock detected
+2026-12-10 05:06:47.269 UTC [1881] DETAIL:  Process 1881 waits for ShareLock on transaction 751; blocked by process 1882.
+	Process 1882 waits for ShareLock on transaction 750; blocked by process 1881.
+	Process 1881: SELECT id FROM accounts WHERE id = $1 FOR UPDATE
+	Process 1882: SELECT id FROM accounts WHERE id = $1 FOR UPDATE
+2026-12-10 05:06:47.269 UTC [1881] HINT:  See server log for query details.
+2026-12-10 05:06:47.269 UTC [1881] CONTEXT:  while locking tuple (0,2) in relation "accounts"
+2026-12-10 05:06:47.269 UTC [1881] STATEMENT:  SELECT id FROM accounts WHERE id = $1 FOR UPDATE
+2026-12-10 05:06:47.269 UTC [1882] LOG:  process 1882 acquired ShareLock on transaction 750 after 1000.390 ms
+2026-12-10 05:06:47.269 UTC [1882] CONTEXT:  while locking tuple (0,1) in relation "accounts"
+2026-12-10 05:06:47.269 UTC [1882] STATEMENT:  SELECT id FROM accounts WHERE id = $1 FOR UPDATE
