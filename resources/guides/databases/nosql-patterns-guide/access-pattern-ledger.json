@@ -8,7 +8,8 @@
     "payloadEstimate": "2-8 KB",
     "growth": "bounded by business rule",
     "latencyTarget": "low tens of milliseconds",
-    "stalenessTolerance": "current status must not be stale; display fields may lag"
+    "stalenessTolerance": "current status must not be stale; display fields may lag",
+    "failureToAvoid": "wrong current state or an oversized read in the checkout/customer path"
   },
   {
     "accessPattern": "list-customer-orders",
@@ -19,7 +20,8 @@
     "payloadEstimate": "10-30 summaries per page",
     "growth": "grows with customer lifetime",
     "latencyTarget": "low tens of milliseconds",
-    "stalenessTolerance": "seconds acceptable for summary fields"
+    "stalenessTolerance": "seconds acceptable for summary fields",
+    "failureToAvoid": "scanning or unstable pagination as customer history grows"
   },
   {
     "accessPattern": "append-status-event",
@@ -30,7 +32,8 @@
     "payloadEstimate": "80-160 bytes per event",
     "growth": "hot orders can grow far beyond the median",
     "latencyTarget": "single-digit milliseconds preferred",
-    "stalenessTolerance": "the event itself must be durable immediately"
+    "stalenessTolerance": "the event itself must be durable immediately",
+    "failureToAvoid": "losing durable transition history or making hot-order writes grow with history size"
   },
   {
     "accessPattern": "checkout-reservation",
@@ -41,7 +44,8 @@
     "payloadEstimate": "under 1 KB",
     "growth": "expires in minutes",
     "latencyTarget": "single-digit milliseconds",
-    "stalenessTolerance": "must expire exactly; persistence is secondary"
+    "stalenessTolerance": "must expire exactly; persistence is secondary",
+    "failureToAvoid": "overselling inventory or leaking holds after a payment timeout"
   },
   {
     "accessPattern": "fraud-relationship-probe",
@@ -52,6 +56,7 @@
     "payloadEstimate": "small result, large traversal surface",
     "growth": "relationships accumulate over time",
     "latencyTarget": "interactive but not checkout-critical",
-    "stalenessTolerance": "minutes acceptable for batch-fed graph"
+    "stalenessTolerance": "minutes acceptable for batch-fed graph",
+    "failureToAvoid": "unbounded traversal fan-out or missing shared-risk context"
   }
 ]
