@@ -1,8 +1,8 @@
 {
   "title": "Handle Database Deadlocks and Retries",
   "title_es": "Manejar deadlocks y reintentos en bases de datos",
-  "description": "Detect, prevent, and recover from database deadlocks with automatic retry logic, consistent lock ordering, and the right isolation levels.",
-  "description_es": "Detecta, previene y recupera deadlocks de base de datos con lógica de reintento automático, ordenamiento consistente de locks y niveles de aislamiento adecuados.",
+  "description": "Measured PostgreSQL deadlock lab plus production-shaped retry examples for PostgreSQL, MySQL, and SQL Server.",
+  "description_es": "Laboratorio medido de deadlocks en PostgreSQL y ejemplos de reintento listos para producción en PostgreSQL, MySQL y SQL Server.",
   "type": "recipes",
   "topic": "databases",
   "slug": "database-deadlocks-retries",
@@ -11,12 +11,16 @@
     "https://stackpractices.com/es/recipes/database-deadlocks-retries/"
   ],
   "language": "multi",
-  "tags": ["database", "deadlocks", "retries", "transactions", "isolation-levels", "sql", "postgresql", "mysql", "sql-server"],
+  "tags": ["database", "deadlocks", "retries", "transactions", "postgresql", "mysql", "sql-server", "measured-evidence"],
   "files": [
-    "transfer_funds.py",
-    "transfer_funds.js",
-    "TransferFunds.java",
-    "deadlock_test.py",
+    "docker-compose.yml",
+    "requirements.txt",
+    "schema.sql",
+    "deadlock_lab.py",
+    "retry_postgres.py",
+    "retry_mysql.js",
+    "TransferFundsSqlServer.java",
+    "results/postgresql-deadlock-lab.json",
     "README.md",
     "README.es.md"
   ]

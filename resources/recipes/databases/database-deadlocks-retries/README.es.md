@@ -1,45 +1,31 @@
-# Manejar deadlocks y reintentos en bases de datos — Recursos Companion
+# Manejar deadlocks y reintentos en bases de datos — laboratorio companion
 
-Ejemplos ejecutables para la receta [Manejar deadlocks y reintentos en bases de datos](https://stackpractices.com/es/recipes/database-deadlocks-retries/).
+Companion medido de la receta [Manejar deadlocks y reintentos en bases de datos](https://stackpractices.com/es/recipes/database-deadlocks-retries/).
+
+El laboratorio usa PostgreSQL 16 en Docker y provoca deadlocks a propósito. Usa solo la base descartable del compose.
+
+## Ejecutar el laboratorio medido
+
+```bash
+docker compose up -d --wait
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Unix: source .venv/bin/activate
+pip install -r requirements.txt
+python deadlock_lab.py
+docker compose down -v
+```
+
+El script escribe `results/postgresql-deadlock-lab.json` e imprime el mismo resumen citado en el artículo. La planificación de threads no es determinista, así que cada repetición es una muestra de una distribución, no una salida idéntica bit a bit.
 
 ## Archivos
 
-| Archivo | Lenguaje | Descripción |
-| --------- | -------- | ----------- |
-| `transfer_funds.py` | Python | Transferencia segura con SQLAlchemy y decorator de reintento |
-| `transfer_funds.js` | JavaScript | Transferencia segura con Knex.js y wrapper de reintento |
-| `TransferFunds.java` | Java | Transferencia con JDBC SQL Server y UPDLOCK + HOLDLOCK |
-| `deadlock_test.py` | Python | Test de dos threads que reproduce un deadlock y verifica la víctima |
-| `README.md` | — | Instrucciones en inglés |
-| `README.es.md` | — | Instrucciones en español |
-
-## Inicio Rápido
-
-### Python
-
-```bash
-pip install sqlalchemy psycopg2-binary
-python transfer_funds.py
-python deadlock_test.py  # requiere PostgreSQL y tabla `accounts`
-```
-
-### JavaScript
-
-```bash
-npm install knex mysql2
-node transfer_funds.js  # actualizar config de conexión
-```
-
-### Java
-
-```bash
-javac TransferFunds.java && java TransferFunds  # actualizar JDBC connection string
-```
-
-## Puntos Clave
-
-- Siempre lockea filas en el mismo orden (e.g., clave primaria ascendente).
-- Usá `SELECT ... FOR UPDATE` solo para filas que modificarás.
-- Agregá backoff exponencial con jitter a la lógica de reintento.
-- Mantené las transacciones cortas y evitá I/O dentro de ellas.
-- Registrá y alertá sobre deadlocks repetidos.
+| Archivo | Propósito |
+| ------- | --------- |
+| `docker-compose.yml` | PostgreSQL 16 descartable en localhost puerto 55432 |
+| `schema.sql` | Tabla de cuentas y tabla `transfer_log` para idempotencia |
+| `deadlock_lab.py` | Mide locking ordenado vs opuesto, reintento fijo vs jitter y el SQLSTATE de lock timeout |
+| `retry_postgres.py` | Wrapper PostgreSQL de transacción completa con registro atómico de la operación |
+| `retry_mysql.js` | Wrapper MySQL/InnoDB para errno 1213 |
+| `TransferFundsSqlServer.java` | Forma de locking en SQL Server y clasificación del error 1205 |
+| `results/postgresql-deadlock-lab.json` | Corrida medida citada por el artículo |

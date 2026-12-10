@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: deadlock-lab-postgres
+    environment:
+      POSTGRES_DB: deadlock_lab
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d deadlock_lab"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

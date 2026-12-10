@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-10T04:36:42.301797+00:00",
+    "engine": "PostgreSQL",
+    "server_version": "16.16",
+    "client": "psycopg 3.3.6",
+    "rounds_per_ordering_mode": 30,
+    "retry_workers": 8,
+    "retry_seconds_per_mode": 4.0,
+    "note": "Thread scheduling is nondeterministic; rerun to sample the distribution, not to reproduce bit-identical counts."
+  },
+  "ordering_experiment": {
+    "opposite_order": {
+      "rounds": 30,
+      "transactions": 60,
+      "deadlock_victims": 30,
+      "commits": 30,
+      "rounds_with_deadlock": 30,
+      "median_transaction_ms": 1032.28,
+      "errors": []
+    },
+    "ordered": {
+      "rounds": 30,
+      "transactions": 60,
+      "deadlock_victims": 0,
+      "commits": 60,
+      "rounds_with_deadlock": 0,
+      "median_transaction_ms": 35.86,
+      "errors": []
+    }
+  },
+  "retry_experiment": {
+    "fixed_100ms": {
+      "commits": 7,
+      "attempts": 10,
+      "deadlocks": 14,
+      "exhausted": 0,
+      "other_errors": 0,
+      "workers": 8,
+      "seconds_requested": 4.0,
+      "elapsed_seconds": 5.16,
+      "deadlocks_per_commit": 2.0
+    },
+    "full_jitter_100ms": {
+      "commits": 7,
+      "attempts": 11,
+      "deadlocks": 14,
+      "exhausted": 0,
+      "other_errors": 0,
+      "workers": 8,
+      "seconds_requested": 4.0,
+      "elapsed_seconds": 5.13,
+      "deadlocks_per_commit": 2.0
+    }
+  },
+  "lock_timeout_probe": {
+    "sqlstate": "55P03",
+    "error_name": "LockNotAvailable",
+    "elapsed_ms": 248.17,
+    "message_first_line": "canceling statement due to lock timeout"
+  }
+}

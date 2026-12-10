@@ -1,45 +1,31 @@
-# Handle Database Deadlocks and Retries — Companion Resources
+# Handle Database Deadlocks and Retries — Companion Lab
 
-Runnable examples for the [Handle Database Deadlocks and Retries](https://stackpractices.com/recipes/database-deadlocks-retries/) recipe.
+Measured companion for the [Handle Database Deadlocks and Retries](https://stackpractices.com/recipes/database-deadlocks-retries/) recipe.
+
+The lab uses PostgreSQL 16 in Docker and intentionally creates deadlocks. Use the disposable compose database only.
+
+## Run the measured lab
+
+```bash
+docker compose up -d --wait
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Unix: source .venv/bin/activate
+pip install -r requirements.txt
+python deadlock_lab.py
+docker compose down -v
+```
+
+The script writes `results/postgresql-deadlock-lab.json` and prints the same summary used in the article. Thread scheduling is nondeterministic, so treat repeated runs as samples from a distribution rather than bit-identical output.
 
 ## Files
 
-| File | Language | Description |
-| ------ | -------- | ----------- |
-| `transfer_funds.py` | Python | SQLAlchemy deadlock-safe transfer with retry decorator |
-| `transfer_funds.js` | JavaScript | Knex.js deadlock-safe transfer with retry wrapper |
-| `TransferFunds.java` | Java | JDBC SQL Server transfer with UPDLOCK + HOLDLOCK |
-| `deadlock_test.py` | Python | Two-thread test that reproduces a deadlock and verifies the victim pattern |
-| `README.md` | — | English instructions |
-| `README.es.md` | — | Spanish instructions |
-
-## Quick Start
-
-### Python
-
-```bash
-pip install sqlalchemy psycopg2-binary
-python transfer_funds.py
-python deadlock_test.py  # requires a PostgreSQL database and `accounts` table
-```
-
-### JavaScript
-
-```bash
-npm install knex mysql2
-node transfer_funds.js  # update connection config
-```
-
-### Java
-
-```bash
-javac TransferFunds.java && java TransferFunds  # update JDBC connection string
-```
-
-## Key Points
-
-- Always lock rows in the same order (e.g., by primary key ascending).
-- Use `SELECT ... FOR UPDATE` only for rows you will modify.
-- Add exponential backoff with jitter to retry logic.
-- Keep transactions short and avoid I/O inside them.
-- Log and alert on repeated deadlocks.
+| File | Purpose |
+| ---- | ------- |
+| `docker-compose.yml` | Disposable PostgreSQL 16 database on localhost port 55432 |
+| `schema.sql` | Accounts table plus `transfer_log` idempotency table |
+| `deadlock_lab.py` | Measures ordered vs opposite-order locking, fixed vs jittered retry timing, and the lock-timeout SQLSTATE |
+| `retry_postgres.py` | Complete-transaction PostgreSQL retry wrapper with atomic operation recording |
+| `retry_mysql.js` | MySQL/InnoDB retry wrapper for errno 1213 |
+| `TransferFundsSqlServer.java` | SQL Server locking shape and error 1205 classification |
+| `results/postgresql-deadlock-lab.json` | Measured run cited by the article |
