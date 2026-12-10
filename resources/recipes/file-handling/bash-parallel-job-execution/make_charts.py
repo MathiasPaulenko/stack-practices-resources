@@ -165,42 +165,74 @@ def joblog_anatomy(lang: str, mobile: bool) -> str:
     by_seq = {r['seq']: r for r in rows}
     shown = [by_seq['1'], by_seq['7'], by_seq['5'], by_seq['9']]
 
-    fs = 11 if not mobile else 10
-    cw = fs * 0.62
-    width = 760 if not mobile else 420
-    height = 262 if not mobile else 252
+    width = 900 if not mobile else 380
+    height = 324 if not mobile else 326
+    row_fs = 14 if not mobile else 11.5
+    note_fs = 12.5 if not mobile else 10.5
+    maxcmd = 34 if not mobile else 23
+    x0 = 18 if not mobile else 14
+    cols = (
+        {'seq': 18, 'runtime': 124, 'exitval': 214, 'signal': 296, 'command': 326}
+        if not mobile else
+        {'seq': 14, 'runtime': 82, 'exitval': 132, 'signal': 184, 'command': 204}
+    )
     parts = [rect(0, 0, width, height, T_BG, rx=8)]
-    x0 = 18
-    y = 30
-    parts.append(text(x0, y, t['joblog_title'], size=13, fill=T_INK, weight=600, family=SANS))
-    y += 20
-    parts.append(text(x0, y, t['joblog_note'], size=10.5, fill=T_MUTED, family=SANS))
-    y += 22
 
-    header = f'{"Seq":<4}{"Runtime":>8}{"Exitval":>8}{"Signal":>7}  Command'
-    parts.append(text(x0, y, header, size=fs, fill=T_MUTED, weight=600, family=FONT))
-    y += 8
+    y = 30 if not mobile else 24
+    title_size = 15 if not mobile else 11.5
+    title_chars = 120 if not mobile else 47
+    for line_txt in wrap(t['joblog_title'], title_chars):
+        parts.append(text(x0, y, line_txt, size=title_size, fill=T_INK, weight=600, family=SANS))
+        y += 17 if mobile else 22
+    y += 3 if mobile else 0
+
+    note_size = 11 if not mobile else 9.5
+    note_chars = 120 if not mobile else 53
+    for line_txt in wrap(t['joblog_note'], note_chars):
+        parts.append(text(x0, y, line_txt, size=note_size, fill=T_MUTED, family=SANS))
+        y += 14 if mobile else 18
+    y += 12 if mobile else 14
+
+    header_fs = 11.5 if not mobile else 9.5
+    header_y = y
+    for key, label in (('seq', 'Seq'), ('runtime', 'Runtime'), ('exitval', 'Exitval'), ('signal', 'Signal')):
+        anchor = 'start' if key == 'seq' else 'end'
+        parts.append(text(cols[key], header_y, label, size=header_fs, fill=T_MUTED,
+                          anchor=anchor, weight=600, family=FONT))
+    parts.append(text(cols['command'], header_y, 'Command', size=header_fs, fill=T_MUTED,
+                      weight=600, family=FONT))
+    parts.append(line(x0, header_y + 9, width - x0, header_y + 9, stroke='#30363d', width=1))
+
     annot = {
         '1': (t['joblog_ok'], T_GREEN),
         '7': (t['joblog_fail'], T_RED),
         '5': (t['joblog_slow'], T_BLUE),
         '9': (t['joblog_hang'], T_AMBER),
     }
-    row_h = 30 if not mobile else 27
-    maxcmd = 30 if not mobile else 22
-    for r in shown:
-        y += row_h - 5
+    row_start = header_y + (38 if not mobile else 34)
+    group_step = 53 if not mobile else 50
+    ann_offset = 23 if not mobile else 20
+    for idx, r in enumerate(shown):
+        row_y = row_start + idx * group_step
         color = annot[r['seq']][1]
         cmd = short_cmd(r['command'])
         if len(cmd) > maxcmd:
             cmd = cmd[:maxcmd - 1] + '…'
-        line_txt = f'{r["seq"]:<4}{r["runtime"]:>8.3f}{r["exitval"]:>8}{r["signal"]:>7}  {cmd}'
-        parts.append(text(x0, y, line_txt, size=fs, fill=color, family=FONT))
-        y += 8
-        parts.append(text(x0 + (46 if not mobile else 30), y, '← ' + annot[r['seq']][0],
-                          size=10.5, fill=T_MUTED, family=SANS))
+        parts.append(text(cols['seq'], row_y, r['seq'], size=row_fs, fill=color, family=FONT))
+        parts.append(text(cols['runtime'], row_y, f'{r["runtime"]:.3f}', size=row_fs, fill=color,
+                          anchor='end', family=FONT))
+        parts.append(text(cols['exitval'], row_y, r['exitval'], size=row_fs, fill=color,
+                          anchor='end', family=FONT))
+        parts.append(text(cols['signal'], row_y, r['signal'], size=row_fs, fill=color,
+                          anchor='end', family=FONT))
+        parts.append(text(cols['command'], row_y, cmd, size=row_fs, fill=color, family=FONT))
+        ann_y = row_y + ann_offset
+        parts.append(text(x0 + (34 if not mobile else 24), ann_y, '← ' + annot[r['seq']][0],
+                          size=note_fs, fill='#c9d1d9', family=SANS))
+        if idx < len(shown) - 1:
+            sep_y = ann_y + (11 if not mobile else 10)
+            parts.append(line(x0, sep_y, width - x0, sep_y, stroke='#21262d', width=1))
     return svg(width, height, parts)
-
 
 # ---------------------------------------------------------------- retry waterfall
 
