@@ -157,7 +157,7 @@ def render_churn():
         parts.append(f'<text x="{206 + aw}" y="{y + 26}" font-family="Arial" font-size="12" font-weight="700" fill="{color}">after: {after} ({leak:+d})</text>')
         if hb and ha:
             d_mb = (ha - hb) / 1e6
-            parts.append(f'<text x="200" y="{y + 62}" font-family="Arial" font-size="12" fill="{GRAY}">heap: {hb / 1e6:.2f} MB &rarr; {ha / 1e6:.2f} MB ({d_mb:+.2f} MB retained)</text>')
+            parts.append(f'<text x="200" y="{y + 62}" font-family="Arial" font-size="12" fill="{GRAY}">heap: {hb / 1e6:.2f} MB &#8594; {ha / 1e6:.2f} MB ({d_mb:+.2f} MB retained)</text>')
     parts.append("</svg>")
     with open(os.path.join(RESULTS, "sse-churn-goroutines.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
@@ -268,7 +268,7 @@ def render_conncost():
         parts.append(f'<text x="24" y="{y}" font-family="Arial" font-size="14" font-weight="700" fill="{INK}">{lv["connections"]:,} connections</text>')
         parts.append(f'<rect x="220" y="{y - 14}" width="{bw}" height="20" fill="#155eef"/>')
         parts.append(f'<text x="{226 + bw}" y="{y + 1}" font-family="Arial" font-size="12" font-weight="700" fill="#155eef">{mb:.1f} MB</text>')
-        parts.append(f'<text x="220" y="{y + 34}" font-family="Arial" font-size="12" fill="{GRAY}">{kbpc:.1f} KB per connection &middot; {gpc:.1f} goroutines per connection</text>')
+        parts.append(f'<text x="220" y="{y + 34}" font-family="Arial" font-size="12" fill="{GRAY}">{kbpc:.1f} KB per connection &#183; {gpc:.1f} goroutines per connection</text>')
     parts.append("</svg>")
     with open(os.path.join(RESULTS, "sse-connection-cost.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
@@ -285,7 +285,7 @@ def render_conncost():
         mparts.append(f'<text x="20" y="{y}" font-family="Arial" font-size="12" font-weight="700" fill="{INK}">{lv["connections"]:,} connections</text>')
         mparts.append(f'<rect x="20" y="{y + 8}" width="{bw}" height="16" fill="#155eef"/>')
         mparts.append(f'<text x="{26 + bw}" y="{y + 21}" font-family="Arial" font-size="11" font-weight="700" fill="#155eef">{mb:.1f} MB</text>')
-        mparts.append(f'<text x="20" y="{y + 48}" font-family="Arial" font-size="11" fill="{GRAY}">{kbpc:.1f} KB/conn &middot; {gpc:.1f} goroutines/conn</text>')
+        mparts.append(f'<text x="20" y="{y + 48}" font-family="Arial" font-size="11" fill="{GRAY}">{kbpc:.1f} KB/conn &#183; {gpc:.1f} goroutines/conn</text>')
     mparts.append("</svg>")
     with open(os.path.join(RESULTS, "sse-connection-cost-mobile.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(mparts))
