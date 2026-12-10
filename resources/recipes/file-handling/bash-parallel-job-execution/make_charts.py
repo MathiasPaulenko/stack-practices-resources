@@ -70,6 +70,16 @@ STR = {
         'corr_missing': 'urgent-99 does not appear once: seq 1 was “already done” in the inherited log',
         'corr_verdict': 'parallel exit status: 0 — the batch “succeeded” with urgent-99 never executed',
         'cc_title': 'SIGINT mid-batch, then recovery — measured, 2026-12-10',
+        'xe_title': 'What xargs actually prints per failure mode — real stderr, 2026-12-10',
+        'xe_255': 'one job exits 255',
+        'xe_sig': 'one job killed by signal 9',
+        'xe_e1': 'one job exits 1:',
+        'xe_silent': '(nothing — total silence, exit 123 is the only trace)',
+        'td_title': 'Measured runtime distribution, 60-job batch — sizing the timeout, 2026-12-10',
+        'td_cap': 'cap = p99 + margin',
+        'td_note': 'n=60 measured runtimes from a real joblog; the cap only needs clear air above the tail',
+        'td_seconds': 'job runtime (seconds)',
+        'td_count': 'jobs',
     },
     'es': {
         'joblog_title': 'Filas reales del joblog — batch mixto, GNU parallel 20221122, 2026-12-10',
@@ -94,6 +104,16 @@ STR = {
         'corr_missing': 'urgent-99 no aparece ni una vez: la seq 1 ya constaba como “hecha” en el log heredado',
         'corr_verdict': 'exit status de parallel: 0 — el batch “tuvo éxito” con urgent-99 sin ejecutar',
         'cc_title': 'SIGINT a mitad de batch y recuperación — medido, 2026-12-10',
+        'xe_title': 'Lo que xargs realmente imprime por modo de fallo — stderr real, 2026-12-10',
+        'xe_255': 'un trabajo sale con 255',
+        'xe_sig': 'un trabajo muerto por señal 9',
+        'xe_e1': 'un trabajo sale con 1:',
+        'xe_silent': '(nada — silencio total, el exit 123 es la única huella)',
+        'td_title': 'Distribución medida de runtimes, batch de 60 trabajos — dimensionar el timeout, 2026-12-10',
+        'td_cap': 'tope = p99 + margen',
+        'td_note': 'n=60 runtimes medidos de un joblog real; el tope solo necesita aire limpio sobre la cola',
+        'td_seconds': 'runtime del trabajo (segundos)',
+        'td_count': 'trabajos',
     },
 }
 
@@ -411,6 +431,101 @@ def ctrlc(lang: str, mobile: bool) -> str:
     return svg(width, height, parts)
 
 
+# ---------------------------------------------------------------- xargs stderr
+
+def xargs_stderr(lang: str, mobile: bool) -> str:
+    t = STR[lang]
+    base = EVIDENCE / 'exp2-xargs-semantics'
+    msg255 = (base / 'one-exit-255' / 'stderr.txt').read_text(encoding='utf-8').strip()
+    msgsig = (base / 'one-sigkill' / 'stderr.txt').read_text(encoding='utf-8').strip()
+    msg255 = msg255.replace('../../../', '')
+    msgsig = msgsig.replace('../../../', '')
+    width = 720 if not mobile else 430
+    height = 240 if not mobile else 250
+    fs = 12 if not mobile else 10
+    parts = [rect(0, 0, width, height, T_BG, rx=8)]
+    x0 = 16
+    y = 26
+    parts.append(text(x0, y, t['xe_title'], size=12 if not mobile else 9.5, fill=T_INK, weight=600, family=SANS))
+    entries = [
+        ('$ xargs -P3 …  # ' + t['xe_255'], msg255, T_RED),
+        ('$ xargs -P3 …  # ' + t['xe_sig'], msgsig, T_AMBER),
+    ]
+    y += 24
+    for cmd, msg, color in entries:
+        y += 20
+        parts.append(text(x0, y, cmd, size=fs - 1.5, fill=T_MUTED, family=FONT))
+        y += 18
+        parts.append(text(x0, y, msg, size=fs, fill=color, family=FONT))
+    y += 20
+    parts.append(text(x0, y, '$ xargs -P3 …  # ' + t['xe_e1'], size=fs - 1.5, fill=T_MUTED, family=FONT))
+    y += 18
+    parts.append(text(x0, y, t['xe_silent'], size=fs, fill=T_GREEN, family=FONT))
+    return svg(width, height, parts)
+
+
+# ---------------------------------------------------------------- timeout distribution
+
+def timeout_dist(lang: str, mobile: bool) -> str:
+    t = STR[lang]
+    runtimes = [float(x) for x in (EVIDENCE / 'exp6-timeout-sizing' / 'runtimes.txt').read_text(encoding='utf-8').split()]
+    n = len(runtimes)
+    width = 760 if not mobile else 430
+    height = 330 if not mobile else 360
+    x0 = 56 if not mobile else 40
+    x1 = width - 24
+    top = 64
+    plot_h = 170 if not mobile else 190
+    xmax = 9.0
+    binw = 0.25
+
+    def X(s):
+        return x0 + (s / xmax) * (x1 - x0)
+
+    bins = {}
+    for v in runtimes:
+        b = round(v / binw) * binw
+        bins[b] = bins.get(b, 0) + 1
+    maxc = max(bins.values())
+
+    parts = [rect(0, 0, width, height, '#ffffff', rx=8)]
+    ts = 13 if not mobile else 10.5
+    parts.append(text(18, 24, t['td_title'], size=ts, weight=600, family=SANS))
+    parts.append(text(18, 42, t['td_note'], size=10, fill=MUTED, family=SANS))
+
+    # bars
+    for b in sorted(bins):
+        c = bins[b]
+        bx = X(b - binw / 2)
+        bw = max(2, (binw / xmax) * (x1 - x0) - 1.5)
+        bh = (c / maxc) * (plot_h - 30)
+        color = BLUE if b < 4.5 else AMBER
+        parts.append(rect(bx, top + plot_h - bh, bw, bh, color, rx=1.5))
+
+    axis_y = top + plot_h
+    parts.append(line(X(0), axis_y, X(xmax), axis_y, stroke='#b6c2d2'))
+    step = 1
+    for ssec in range(0, int(xmax) + 1, step):
+        parts.append(line(X(ssec), axis_y, X(ssec), axis_y + 4, stroke='#b6c2d2'))
+        parts.append(text(X(ssec), axis_y + 14, str(ssec), size=9, fill=MUTED, anchor='middle', family=FONT))
+    parts.append(text((x0 + x1) / 2, axis_y + 30, t['td_seconds'], size=10, fill=MUTED, anchor='middle', family=SANS))
+
+    # percentile markers from the measured summary
+    def pct(p):
+        # nearest-rank, same method as the awk in exp6-timeout-sizing.sh
+        idx = -(-n * p // 100) - 1
+        return sorted(runtimes)[min(int(idx), n - 1)]
+
+    p50, p95, p99 = pct(50), pct(95), pct(99)
+    cap = round((p99 + 1.5) * 2) / 2  # generous margin, rounded to .5
+    for val, label, color in ((p50, 'p50', GREEN), (p95, 'p95', BLUE), (p99, 'p99', AMBER)):
+        parts.append(line(X(val), top + 6, X(val), axis_y, stroke=color, width=1.4, dash='4 3'))
+        parts.append(text(X(val), top - 2, f'{label}={val:.1f}s', size=9.5, fill=color, anchor='middle', weight=600, family=FONT))
+    parts.append(line(X(cap), top + 6, X(cap), axis_y, stroke=RED, width=2))
+    parts.append(text(X(cap), axis_y + 44, f'timeout {cap:.1f}s — ' + t['td_cap'], size=10.5, fill=RED, anchor='middle', weight=600, family=SANS))
+    return svg(width, height, parts)
+
+
 def write(name: str, content: str):
     (OUT / name).write_text(content, encoding='utf-8', newline='\n')
     print('wrote', name)
@@ -425,6 +540,8 @@ def main():
             write(f'bash-parallel-retry-waterfall{mtag}{suffix}.svg', waterfall(lang, mobile))
             write(f'bash-parallel-resume-corruption{mtag}{suffix}.svg', corruption(lang, mobile))
             write(f'bash-parallel-ctrlc-recovery{mtag}{suffix}.svg', ctrlc(lang, mobile))
+            write(f'bash-parallel-xargs-stderr{mtag}{suffix}.svg', xargs_stderr(lang, mobile))
+            write(f'bash-parallel-timeout-distribution{mtag}{suffix}.svg', timeout_dist(lang, mobile))
 
 
 if __name__ == '__main__':

@@ -52,8 +52,11 @@ Every successful task writes `results/<task>.done`, which turns "did this job ac
 | Resume modes | `exp3-resume-modes.sh` | What do `--resume`, `--resume-failed` and `--retry-failed` each do to the same interrupted batch — and what happens when the input file is edited before resuming? |
 | Backoff vs fixed retries | `exp4-backoff-vs-retries.sh` | Against a rate-limited endpoint, how do `--retries` requeue timing and exponential backoff compare for final success rate and wall time? |
 | Ctrl+C recovery | `exp5-interrupt-resume.sh` | What state does a SIGINT-interrupted batch leave behind, and what does the `--resume-failed` recovery actually re-run? |
+| Timeout sizing | `exp6-timeout-sizing.sh` | What does the runtime distribution of a realistic 60-job batch look like, and where do p50/p95/p99 fall when you need to size `--timeout`? |
 
 `run-batch.sh`, `retry-backoff.sh` and `xargs-result-files.sh` are the reusable job-control scripts the experiments exercise — they are the same code shown in the recipe.
+
+`make_charts.py` regenerates the recipe's SVG evidence charts from the raw data in `evidence/`; `make_gif.py` renders the joblog replay GIF frame by frame from the real timing columns of the exp1 joblog. Both write into the web repo's assets folder when run on the maintainer's machine — they are documentation of how the visuals were produced, not part of the evidence suite.
 
 ## Headline measurements (committed run)
 
@@ -63,6 +66,7 @@ Every successful task writes `results/<task>.done`, which turns "did this job ac
 - Inserting one urgent job at the top of the input before `--resume-failed`: the urgent job **never executed** (no joblog row, no output file) while parallel still exited 0, and one already-finished job ran twice.
 - Fixed requeue against the rate-limited endpoint: measured requeue gaps of ~1s, every retry inside the cooldown window, **0/6 tasks succeeded in 6s**. Backoff 2/4/8s: measured gaps of 3s/5s, **6/6 succeeded in 18s**.
 - SIGINT mid-batch: jobs killed in flight leave no joblog row at all; parallel exits 255; the recovery pass ran exactly the 8 jobs that had not completed.
+- Runtime distribution of the 60-job sizing batch: **p50 1.3s, p95 4.0s, p99 6.5s**, max 6.5s — a fast bulk, a mid band and a three-job tail, which is what a timeout cap has to clear.
 
 ## Interpretation caveats
 

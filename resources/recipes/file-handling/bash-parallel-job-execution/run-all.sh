@@ -17,7 +17,7 @@ mkdir -p evidence
     echo "os: $(. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME" || uname -a)"
 } | tee evidence/versions.txt
 
-for exp in exp1-mixed-batch exp2-xargs-semantics exp3-resume-modes exp4-backoff-vs-retries exp5-interrupt-resume; do
+for exp in exp1-mixed-batch exp2-xargs-semantics exp3-resume-modes exp4-backoff-vs-retries exp5-interrupt-resume exp6-timeout-sizing; do
     echo
     echo "=== $exp ==="
     bash "$exp.sh" 2>&1 | tail -5

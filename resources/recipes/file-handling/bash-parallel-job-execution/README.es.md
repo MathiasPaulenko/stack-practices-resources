@@ -52,8 +52,11 @@ Cada tarea exitosa escribe `results/<task>.done`, lo que convierte "¿este job c
 | Modos de resume | `exp3-resume-modes.sh` | ¿Qué hacen `--resume`, `--resume-failed` y `--retry-failed` sobre el mismo batch interrumpido — y qué pasa cuando editas el input antes de reanudar? |
 | Backoff vs retries fijos | `exp4-backoff-vs-retries.sh` | Contra un endpoint con rate limit, ¿cómo comparan el requeue de `--retries` y el backoff exponencial en tasa de éxito final y tiempo total? |
 | Recuperación de Ctrl+C | `exp5-interrupt-resume.sh` | ¿Qué estado deja un batch interrumpido con SIGINT y qué re-ejecuta realmente la recuperación con `--resume-failed`? |
+| Dimensionado de timeout | `exp6-timeout-sizing.sh` | ¿Qué forma tiene la distribución de runtimes de un batch realista de 60 trabajos y dónde caen p50/p95/p99 cuando necesitas dimensionar `--timeout`? |
 
 `run-batch.sh`, `retry-backoff.sh` y `xargs-result-files.sh` son los scripts de control reutilizables que los experimentos ejercitan — son el mismo código que se muestra en la receta.
+
+`make_charts.py` regenera los SVG de evidencia de la receta desde los datos crudos de `evidence/`; `make_gif.py` renderiza el GIF de replay del joblog frame a frame desde las columnas de timing reales del joblog de exp1. Ambos escriben en la carpeta de assets del repo web cuando se ejecutan en la máquina del mantenedor — documentan cómo se produjeron los visuales, no son parte de la suite de evidencia.
 
 ## Mediciones principales (corrida commiteada)
 
@@ -63,6 +66,7 @@ Cada tarea exitosa escribe `results/<task>.done`, lo que convierte "¿este job c
 - Insertando un job urgente al principio del input antes de `--resume-failed`: el job urgente **nunca se ejecutó** (sin fila en el joblog, sin archivo de salida) mientras parallel salía 0, y un job ya terminado corrió dos veces.
 - Requeue fijo contra el endpoint con rate limit: gaps medidos de ~1s, todos los reintentos dentro de la ventana de cooldown, **0/6 tareas exitosas en 6s**. Backoff 2/4/8s: gaps medidos de 3s/5s, **6/6 exitosas en 18s**.
 - SIGINT a mitad de batch: los jobs matados en vuelo no dejan ninguna fila en el joblog; parallel sale 255; la pasada de recuperación ejecutó exactamente los 8 jobs que no habían completado.
+- Distribución de runtimes del batch de dimensionado de 60 trabajos: **p50 1.3s, p95 4.0s, p99 6.5s**, máx 6.5s — un grueso rápido, una banda media y una cola de tres trabajos, que es lo que un tope de timeout tiene que superar.
 
 ## Salvedades de interpretación
 
