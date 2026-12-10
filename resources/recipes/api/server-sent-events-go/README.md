@@ -59,7 +59,7 @@ The runner writes one JSON per scenario into `results/`:
 - `sse-proxy-stream.gif` / `sse-proxy-stream.cast` — asciinema recording of a tmux split: wget through the HTTP/1.0-upstream buffered nginx (frozen) vs the unbuffered one (streaming). Rebuilt by `lab/capture-terminal-gif.sh` + `lab/Dockerfile.capture`
 - `conncost.json` — heap and goroutine cost of 100/500/1000/2000 concurrent idle connections: a flat ~17 KB and 2 goroutines per connection (`cmd/conncost`)
 - `sse-connection-cost.svg` — chart generated from it
-- `browser-connlimit.json` — browser-side proof of the 6-connections-per-host limit: 8 EventSource streams in one page, streams 7-8 stalled until streams 1-2 closed. `sse-browser-connlimit-stalled.png` is the mid-test screenshot, `sse-browser-connlimit-after.png` the post-release state. The test page is served by the lab itself at `/labtest/connlimit.html` (`cmd/server/connlimit.html`) and the capture is driven with any browser automation tool against the published `127.0.0.1:18080` port
+- `browser-connlimit.json` — browser-side proof of the 6-connections-per-host limit: 8 EventSource streams in one page, streams 7-8 stalled until streams 1-2 closed. `sse-browser-connlimit-stalled.png` is the mid-test screenshot, `sse-browser-connlimit-after.png` the post-release state. The test page is served by the lab itself at `/labtest/connlimit.html` (`cmd/server/connlimit.html`); capture dataset + both screenshots in one deterministic run with `python lab/capture-browser-connlimit.py` (Python + Playwright) against the published `127.0.0.1:18080` port — automation roundtrips are seconds-scale, so the script polls in-page time instead of guessing
 
 To poke at it manually while the lab is up:
 

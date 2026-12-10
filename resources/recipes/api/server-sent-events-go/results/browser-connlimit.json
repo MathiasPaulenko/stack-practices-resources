@@ -1,57 +1,57 @@
 {
   "label": "browser-connection-limit",
-  "browser": "Chromium (Playwright MCP), plain HTTP/1.1, same origin",
-  "experiment": "8 EventSource streams to /events opened at once; streams 1-2 close at t=10s",
-  "measured_on": "2026-12-10T01:19:00Z",
+  "browser": "Chromium (Playwright), plain HTTP/1.1, same origin",
+  "experiment": "8 EventSource streams to /events opened at once; streams 1-2 close programmatically",
+  "measured_on": "2026-12-10T02:02:46Z",
   "streams": [
     {
       "stream": 1,
-      "firstTickMs": 176,
-      "ticks": 10,
-      "closedAtMs": 10004
+      "firstTickMs": 433,
+      "ticks": 20,
+      "closedAtMs": 20011
     },
     {
       "stream": 2,
-      "firstTickMs": 176,
-      "ticks": 10,
-      "closedAtMs": 10004
+      "firstTickMs": 433,
+      "ticks": 20,
+      "closedAtMs": 20011
     },
     {
       "stream": 3,
-      "firstTickMs": 176,
-      "ticks": 20,
+      "firstTickMs": 433,
+      "ticks": 30,
       "closedAtMs": null
     },
     {
       "stream": 4,
-      "firstTickMs": 176,
-      "ticks": 20,
+      "firstTickMs": 432,
+      "ticks": 30,
       "closedAtMs": null
     },
     {
       "stream": 5,
-      "firstTickMs": 176,
-      "ticks": 20,
+      "firstTickMs": 433,
+      "ticks": 30,
       "closedAtMs": null
     },
     {
       "stream": 6,
-      "firstTickMs": 176,
-      "ticks": 20,
+      "firstTickMs": 433,
+      "ticks": 30,
       "closedAtMs": null
     },
     {
       "stream": 7,
-      "firstTickMs": 10177,
+      "firstTickMs": 20432,
       "ticks": 10,
       "closedAtMs": null
     },
     {
       "stream": 8,
-      "firstTickMs": 10177,
+      "firstTickMs": 20432,
       "ticks": 10,
       "closedAtMs": null
     }
   ],
-  "reading": "streams 1-6 connect immediately (first tick ~176ms); streams 7-8 receive nothing until 10177ms \u2014 173ms after streams 1-2 closed at 10004ms and freed their connection slots"
+  "reading": "streams 1-6 connect immediately (first tick ~433ms); streams 7-8 receive nothing until 20432ms \u2014 421ms after streams 1-2 closed at 20011ms and freed their connection slots"
 }

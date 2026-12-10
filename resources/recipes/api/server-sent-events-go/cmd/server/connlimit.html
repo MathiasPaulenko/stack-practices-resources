@@ -21,13 +21,17 @@
 </head>
 <body>
 <h1>Eight EventSource streams, one origin, plain HTTP/1.1</h1>
-<p class="sub">The browser allows six concurrent connections per host. Streams 7&ndash;8 queue. Streams 1&ndash;2 close at t=10s, freeing slots.</p>
+<p class="sub" id="sub">The browser allows six concurrent connections per host. Streams 7&ndash;8 queue.</p>
 <table>
 <thead><tr><th>stream</th><th>state</th><th>first tick at</th><th>ticks received</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
 <div id="clock">t = 0.0s</div>
 <script>
+var params = new URLSearchParams(location.search);
+var closeAtMs = parseInt(params.get('closeAt') || '20000', 10);
+var endAtMs = parseInt(params.get('endAt') || '30000', 10);
+document.getElementById('sub').textContent = 'The browser allows six concurrent connections per host. Streams 7–8 queue. Streams 1–2 close at t=' + (closeAtMs / 1000) + 's, freeing slots.';
 var t0 = performance.now();
 var streams = [];
 var tbody = document.getElementById('rows');
@@ -71,7 +75,7 @@ setTimeout(function () {
     rec.closedAtMs = Math.round(ms());
     paint(rec.tr, rec);
   });
-}, 10000);
+}, closeAtMs);
 
 var clock = document.getElementById('clock');
 var iv = setInterval(function () {
@@ -88,7 +92,7 @@ setTimeout(function () {
     return { stream: r.stream, firstTickMs: r.firstTickMs, ticks: r.ticks, closedAtMs: r.closedAtMs };
   });
   document.title = 'done';
-}, 20000);
+}, endAtMs);
 </script>
 </body>
 </html>
