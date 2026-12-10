@@ -1,0 +1,9 @@
+[run]
+source = sample_app
+branch = False
+omit =
+    sample_app/__init__.py
+    */tests/*
+
+[report]
+show_missing = True
