@@ -1,0 +1,72 @@
+# Last-Event-ID replay, captured on the lab (client-side timing)
+# sse-measure logs the millisecond each chunk of bytes arrived
+
+== first connection (no header) — the client saw these frames:
+--- 1 ms, 52 bytes ---
+event: connected
+retry: 2000
+data: {"status":"ok"}
+--- 925 ms, 48 bytes ---
+id: 186
+event: tick
+data: {"ts":1796864467281}
+--- 1925 ms, 48 bytes ---
+id: 187
+event: tick
+data: {"ts":1796864468282}
+--- 2926 ms, 48 bytes ---
+id: 188
+event: tick
+data: {"ts":1796864469282}
+--- 3925 ms, 48 bytes ---
+id: 189
+event: tick
+data: {"ts":1796864470281}
+
+== client disconnects after id 189; the server keeps broadcasting ==
+
+== reconnect 3s later with Last-Event-ID: 189 ==
+== every missed frame lands inside the first millisecond (the replay burst),
+== then live ticks resume at one per second:
+--- 1 ms, 96 bytes ---
+id: 190
+event: tick
+data: {"ts":1796864471281}
+
+id: 191
+event: tick
+data: {"ts":1796864472281}
+--- 1 ms, 48 bytes ---
+id: 192
+event: tick
+data: {"ts":1796864473281}
+--- 1 ms, 52 bytes ---
+event: connected
+retry: 2000
+data: {"status":"ok"}
+--- 913 ms, 48 bytes ---
+id: 193
+event: tick
+data: {"ts":1796864474281}
+--- 1913 ms, 48 bytes ---
+id: 194
+event: tick
+data: {"ts":1796864475281}
+--- 2913 ms, 48 bytes ---
+id: 195
+event: tick
+data: {"ts":1796864476281}
+--- 3913 ms, 48 bytes ---
+id: 196
+event: tick
+data: {"ts":1796864477281}
+--- 4913 ms, 48 bytes ---
+id: 197
+event: tick
+data: {"ts":1796864478281}
+--- 5001 ms, 13 bytes ---
+: heartbeat
+--- 5914 ms, 48 bytes ---
+id: 198
+event: tick
+data: {"ts":1796864479282}

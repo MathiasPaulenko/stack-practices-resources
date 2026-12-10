@@ -133,16 +133,18 @@ def render_churn():
     correct = load("churn-correct.json")
     naive = load("churn-naive.json")
     rows = [
-        ("correct handler", correct["goroutines_before"], correct["goroutines_after"]),
-        ("naive handler", naive["goroutines_before"], naive["goroutines_after"]),
+        ("correct handler", correct["goroutines_before"], correct["goroutines_after"],
+         correct.get("heap_bytes_before"), correct.get("heap_bytes_after")),
+        ("naive handler", naive["goroutines_before"], naive["goroutines_after"],
+         naive.get("heap_bytes_before"), naive.get("heap_bytes_after")),
     ]
-    peak = max(max(b, a) for _, b, a in rows) + 4
+    peak = max(max(b, a) for _, b, a, _, _ in rows) + 4
     width, top = 980, 110
     height = top + 2 * 110 + 60
     measured = correct.get("measured_on", "")
     parts = header(width, height, "Goroutines before and after 30 connect/disconnect cycles",
                    f"Measured {measured} against the same server; the naive handler never watches the request context")
-    for i, (label, before, after) in enumerate(rows):
+    for i, (label, before, after, hb, ha) in enumerate(rows):
         y = top + i * 110
         bw = int(520 * before / peak)
         aw = int(520 * after / peak)
@@ -153,6 +155,9 @@ def render_churn():
         parts.append(f'<text x="{206 + bw}" y="{y}" font-family="Arial" font-size="12" fill="{GRAY}">before: {before}</text>')
         parts.append(f'<rect x="200" y="{y + 12}" width="{aw}" height="18" fill="{color}"/>')
         parts.append(f'<text x="{206 + aw}" y="{y + 26}" font-family="Arial" font-size="12" font-weight="700" fill="{color}">after: {after} ({leak:+d})</text>')
+        if hb and ha:
+            d_mb = (ha - hb) / 1e6
+            parts.append(f'<text x="200" y="{y + 62}" font-family="Arial" font-size="12" fill="{GRAY}">heap: {hb / 1e6:.2f} MB &rarr; {ha / 1e6:.2f} MB ({d_mb:+.2f} MB retained)</text>')
     parts.append("</svg>")
     with open(os.path.join(RESULTS, "sse-churn-goroutines.svg"), "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
@@ -160,7 +165,7 @@ def render_churn():
     mw, mtop = 375, 100
     mheight = mtop + 2 * 128 + 30
     mparts = header(mw, mheight, "Goroutines after 30 churn cycles", f"measured {measured}")
-    for i, (label, before, after) in enumerate(rows):
+    for i, (label, before, after, hb, ha) in enumerate(rows):
         y = mtop + i * 128
         bw = int((mw - 140) * before / peak)
         aw = int((mw - 140) * after / peak)

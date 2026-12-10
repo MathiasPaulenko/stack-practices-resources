@@ -17,6 +17,8 @@ import (
 	"time"
 
 	"example.com/server-sent-events-go/sse"
+
+	_ "net/http/pprof" // goroutine/heap dumps for the leak evidence captures
 )
 
 func envInt(key string, def int) int {
@@ -134,9 +136,15 @@ func main() {
 	mux.HandleFunc("/debug/stats", func(w http.ResponseWriter, r *http.Request) {
 		stats := hub.Stats()
 		stats["goroutines"] = int64(runtime.NumGoroutine())
+		runtime.GC() // measure retained memory, not uncollected garbage
+		var mem runtime.MemStats
+		runtime.ReadMemStats(&mem)
+		stats["heap_alloc_bytes"] = int64(mem.HeapAlloc)
+		stats["heap_objects"] = int64(mem.HeapObjects)
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(stats)
 	})
+	mux.Handle("/debug/", http.DefaultServeMux) // pprof lives there
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
 	})

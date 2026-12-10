@@ -1,0 +1,63 @@
+{
+  "label": "replay-resume",
+  "url": "http://server:8080/events-no-xaccel",
+  "encoding": "identity",
+  "duration_ms": 6000,
+  "first_byte_ms": 1,
+  "total_bytes": 497,
+  "reads": [
+    {
+      "ms": 1,
+      "preview": "id: 190\nevent: tick\ndata: {\"ts\":1796864471281}\n\nid: 191\nevent: tick\ndata: {\"ts\":1796864472281}\n\n",
+      "bytes": 96
+    },
+    {
+      "ms": 1,
+      "preview": "id: 192\nevent: tick\ndata: {\"ts\":1796864473281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 1,
+      "preview": "event: connected\nretry: 2000\ndata: {\"status\":\"ok\"}\n\n",
+      "bytes": 52
+    },
+    {
+      "ms": 913,
+      "preview": "id: 193\nevent: tick\ndata: {\"ts\":1796864474281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 1913,
+      "preview": "id: 194\nevent: tick\ndata: {\"ts\":1796864475281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 2913,
+      "preview": "id: 195\nevent: tick\ndata: {\"ts\":1796864476281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 3913,
+      "preview": "id: 196\nevent: tick\ndata: {\"ts\":1796864477281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 4913,
+      "preview": "id: 197\nevent: tick\ndata: {\"ts\":1796864478281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 5001,
+      "preview": ": heartbeat\n\n",
+      "bytes": 13
+    },
+    {
+      "ms": 5914,
+      "preview": "id: 198\nevent: tick\ndata: {\"ts\":1796864479282}\n\n",
+      "bytes": 48
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-10",
+  "end_ms": 6000
+}

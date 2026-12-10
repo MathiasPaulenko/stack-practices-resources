@@ -7,9 +7,11 @@
 <text x="284" y="110" font-family="Arial" font-size="12" fill="#667085">before: 6</text>
 <rect x="200" y="122" width="78" height="18" fill="#16803c"/>
 <text x="284" y="136" font-family="Arial" font-size="12" font-weight="700" fill="#16803c">after: 6 (+0)</text>
+<text x="200" y="172" font-family="Arial" font-size="12" fill="#667085">heap: 0.53 MB &rarr; 0.54 MB (+0.01 MB retained)</text>
 <text x="24" y="220" font-family="Arial" font-size="14" font-weight="700" fill="#101828">naive handler</text>
 <rect x="200" y="206" width="78" height="18" fill="#98a2b3"/>
 <text x="284" y="220" font-family="Arial" font-size="12" fill="#667085">before: 6</text>
 <rect x="200" y="232" width="468" height="18" fill="#b42318"/>
 <text x="674" y="246" font-family="Arial" font-size="12" font-weight="700" fill="#b42318">after: 36 (+30)</text>
+<text x="200" y="282" font-family="Arial" font-size="12" fill="#667085">heap: 0.52 MB &rarr; 0.98 MB (+0.46 MB retained)</text>
 </svg>

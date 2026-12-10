@@ -16,22 +16,23 @@ import (
 )
 
 type read struct {
-	Ms    int64 `json:"ms"`
-	Bytes int   `json:"bytes"`
+	Ms      int64  `json:"ms"`
+	Preview string `json:"preview,omitempty"`
+	Bytes   int    `json:"bytes"`
 }
 
 type result struct {
-	Label       string  `json:"label"`
-	URL         string  `json:"url"`
-	Encoding    string  `json:"encoding"`
-	DurationMs  int64   `json:"duration_ms"`
-	FirstByteMs int64   `json:"first_byte_ms"`
-	TotalBytes  int     `json:"total_bytes"`
-	Reads       []read  `json:"reads"`
-	EndReason   string  `json:"end_reason"`
-	MeasuredOn  string  `json:"measured_on"`
-	EndMs       int64   `json:"end_ms"`
-	Error       string  `json:"error,omitempty"`
+	Label       string `json:"label"`
+	URL         string `json:"url"`
+	Encoding    string `json:"encoding"`
+	DurationMs  int64  `json:"duration_ms"`
+	FirstByteMs int64  `json:"first_byte_ms"`
+	TotalBytes  int    `json:"total_bytes"`
+	Reads       []read `json:"reads"`
+	EndReason   string `json:"end_reason"`
+	MeasuredOn  string `json:"measured_on"`
+	EndMs       int64  `json:"end_ms"`
+	Error       string `json:"error,omitempty"`
 }
 
 func main() {
@@ -39,6 +40,7 @@ func main() {
 	label := flag.String("label", "", "scenario label")
 	dur := flag.Duration("duration", 20*time.Second, "how long to listen")
 	encoding := flag.String("encoding", "identity", "Accept-Encoding header value")
+	lastID := flag.String("last-event-id", "", "Last-Event-ID header value for replay tests")
 	out := flag.String("out", "", "write JSON result to this file")
 	flag.Parse()
 
@@ -64,6 +66,9 @@ func main() {
 	// Set the header manually so the Go transport does not transparently
 	// decompress: we measure wire bytes, not decoded frames.
 	req.Header.Set("Accept-Encoding", *encoding)
+	if *lastID != "" {
+		req.Header.Set("Last-Event-ID", *lastID)
+	}
 	req.Header.Set("Accept", "text/event-stream")
 
 	client := &http.Client{Timeout: 0} // streaming: no global timeout
@@ -87,7 +92,11 @@ func main() {
 			if firstByte < 0 {
 				firstByte = ms
 			}
-			res.Reads = append(res.Reads, read{Ms: ms, Bytes: n})
+			preview := string(buf[:n])
+			if len(preview) > 200 {
+				preview = preview[:200]
+			}
+			res.Reads = append(res.Reads, read{Ms: ms, Bytes: n, Preview: preview})
 			res.TotalBytes += n
 		}
 		if err != nil {

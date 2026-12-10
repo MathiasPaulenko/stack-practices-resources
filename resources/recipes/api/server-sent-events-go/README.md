@@ -53,6 +53,10 @@ The runner writes one JSON per scenario into `results/`:
 - `matrix-nginx-legacy-unbuffered.json` — same HTTP/1.0 upstream with `proxy_buffering off`: flows
 - `churn-correct.json` / `churn-naive.json` — goroutines before/after 30 connect/disconnect cycles
 - `slow-consumer.json` — a client that stops reading, server-side drops and eviction timestamps
+- `replay-first.json` / `replay-resume.json` — client-side timings of a reconnect with `Last-Event-ID`: the missed frames land in the first millisecond
+- `replay-capture.txt` — readable transcript of the same replay experiment
+- `goroutine-dump-naive.txt` — `net/http/pprof` goroutine dump taken with 30 dead clients attached: all of them parked at the same line
+- `sse-proxy-stream.gif` / `sse-proxy-stream.cast` — asciinema recording of a tmux split: wget through the HTTP/1.0-upstream buffered nginx (frozen) vs the unbuffered one (streaming). Rebuilt by `lab/capture-terminal-gif.sh` + `lab/Dockerfile.capture`
 
 To poke at it manually while the lab is up:
 

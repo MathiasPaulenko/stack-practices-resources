@@ -1,0 +1,9 @@
+FROM alpine:3.21
+# Capture rig for the terminal GIF evidence: tmux for the split screen,
+# asciinema for the recording, agg for the GIF render.
+RUN apk add --no-cache tmux asciinema curl wget ca-certificates font-dejavu fontconfig \
+ && wget -q -O /usr/local/bin/agg https://github.com/asciinema/agg/releases/download/v1.9.0/agg-x86_64-unknown-linux-musl \
+ && chmod +x /usr/local/bin/agg
+COPY lab/capture-terminal-gif.sh /bin/capture-terminal-gif
+RUN chmod +x /bin/capture-terminal-gif
+ENTRYPOINT ["/bin/capture-terminal-gif"]

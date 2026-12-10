@@ -1,0 +1,38 @@
+{
+  "label": "replay-first-connect",
+  "url": "http://server:8080/events-no-xaccel",
+  "encoding": "identity",
+  "duration_ms": 4000,
+  "first_byte_ms": 1,
+  "total_bytes": 244,
+  "reads": [
+    {
+      "ms": 1,
+      "preview": "event: connected\nretry: 2000\ndata: {\"status\":\"ok\"}\n\n",
+      "bytes": 52
+    },
+    {
+      "ms": 925,
+      "preview": "id: 186\nevent: tick\ndata: {\"ts\":1796864467281}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 1925,
+      "preview": "id: 187\nevent: tick\ndata: {\"ts\":1796864468282}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 2926,
+      "preview": "id: 188\nevent: tick\ndata: {\"ts\":1796864469282}\n\n",
+      "bytes": 48
+    },
+    {
+      "ms": 3925,
+      "preview": "id: 189\nevent: tick\ndata: {\"ts\":1796864470281}\n\n",
+      "bytes": 48
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-10",
+  "end_ms": 4000
+}

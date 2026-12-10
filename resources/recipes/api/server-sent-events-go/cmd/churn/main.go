@@ -16,6 +16,7 @@ import (
 
 type stats struct {
 	Goroutines   int64 `json:"goroutines"`
+	HeapBytes    int64 `json:"heap_alloc_bytes"`
 	Clients      int64 `json:"clients"`
 	Subscribes   int64 `json:"subscribes"`
 	Unsubscribes int64 `json:"unsubscribes"`
@@ -24,12 +25,14 @@ type stats struct {
 type result struct {
 	Label            string `json:"label"`
 	URL              string `json:"url"`
-	Cycles           int   `json:"cycles"`
-	GoroutinesBefore int64 `json:"goroutines_before"`
-	GoroutinesAfter  int64 `json:"goroutines_after"`
-	ClientsAfter     int64 `json:"clients_after"`
-	Subscribes       int64 `json:"subscribes"`
-	Unsubscribes     int64 `json:"unsubscribes"`
+	Cycles           int    `json:"cycles"`
+	GoroutinesBefore int64  `json:"goroutines_before"`
+	GoroutinesAfter  int64  `json:"goroutines_after"`
+	HeapBefore       int64  `json:"heap_bytes_before"`
+	HeapAfter        int64  `json:"heap_bytes_after"`
+	ClientsAfter     int64  `json:"clients_after"`
+	Subscribes       int64  `json:"subscribes"`
+	Unsubscribes     int64  `json:"unsubscribes"`
 	MeasuredOn       string `json:"measured_on"`
 }
 
@@ -86,6 +89,8 @@ func main() {
 		Cycles:           *cycles,
 		GoroutinesBefore: before.Goroutines,
 		GoroutinesAfter:  after.Goroutines,
+		HeapBefore:       before.HeapBytes,
+		HeapAfter:        after.HeapBytes,
 		ClientsAfter:     after.Clients,
 		Subscribes:       after.Subscribes,
 		Unsubscribes:     after.Unsubscribes,
