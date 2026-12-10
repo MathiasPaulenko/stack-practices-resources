@@ -1,0 +1,73 @@
+{
+  "label": "direct-correct",
+  "url": "http://server:8080/events-no-xaccel",
+  "encoding": "identity",
+  "duration_ms": 12001,
+  "first_byte_ms": 1,
+  "total_bytes": 654,
+  "reads": [
+    {
+      "ms": 1,
+      "bytes": 52
+    },
+    {
+      "ms": 274,
+      "bytes": 48
+    },
+    {
+      "ms": 1274,
+      "bytes": 48
+    },
+    {
+      "ms": 2273,
+      "bytes": 48
+    },
+    {
+      "ms": 3273,
+      "bytes": 48
+    },
+    {
+      "ms": 4273,
+      "bytes": 48
+    },
+    {
+      "ms": 5002,
+      "bytes": 13
+    },
+    {
+      "ms": 5274,
+      "bytes": 48
+    },
+    {
+      "ms": 6273,
+      "bytes": 48
+    },
+    {
+      "ms": 7273,
+      "bytes": 48
+    },
+    {
+      "ms": 8274,
+      "bytes": 48
+    },
+    {
+      "ms": 9273,
+      "bytes": 48
+    },
+    {
+      "ms": 10002,
+      "bytes": 13
+    },
+    {
+      "ms": 10273,
+      "bytes": 48
+    },
+    {
+      "ms": 11274,
+      "bytes": 48
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-09",
+  "end_ms": 12001
+}

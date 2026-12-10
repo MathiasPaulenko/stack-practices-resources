@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828">A client that stops reading: drops pile up, then eviction</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#667085">Client stalled after 2 s on a 200 events/s stream; server-side counters sampled every 2 s, measured 2026-12-10</text>
+<line x1="70" y1="410" x2="910" y2="410" stroke="#d0d5dd"/>
+<line x1="70" y1="110" x2="70" y2="410" stroke="#d0d5dd"/>
+<text x="70" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">0s</text>
+<text x="165" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">5s</text>
+<text x="261" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">10s</text>
+<text x="356" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">15s</text>
+<text x="452" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">20s</text>
+<text x="547" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">25s</text>
+<text x="642" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">30s</text>
+<text x="738" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">35s</text>
+<text x="833" y="428" text-anchor="middle" font-family="Arial" font-size="10" fill="#667085">40s</text>
+<text x="62" y="410" text-anchor="end" font-family="Arial" font-size="10" fill="#667085">0</text>
+<text x="62" y="118" text-anchor="end" font-family="Arial" font-size="10" fill="#667085">3</text>
+<text x="62" y="102" text-anchor="end" font-family="Arial" font-size="10" fill="#667085">drops</text>
+<polyline points="108.2,410.0 146.4,410.0 184.6,110.0 222.7,110.0 260.9,110.0 299.1,110.0 337.3,110.0 375.4,110.0 413.6,110.0 451.8,110.0 490.0,110.0 528.2,110.0 566.4,110.0 604.5,110.0 642.7,110.0 680.9,110.0 719.1,110.0 757.3,110.0 795.4,110.0 833.6,110.0 871.8,110.0 910.0,110.0" fill="none" stroke="#b54708" stroke-width="2.4"/>
+<line x1="184.6" y1="110" x2="184.6" y2="410" stroke="#b42318" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="192.6" y="128" font-family="Arial" font-size="12" font-weight="700" fill="#b42318">evicted at 6.0s</text>
+</svg>

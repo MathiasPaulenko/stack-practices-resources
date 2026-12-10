@@ -1,0 +1,21 @@
+=== RUN   TestEncodeMultilineData
+--- PASS: TestEncodeMultilineData (0.00s)
+=== RUN   TestEncodeRejectsNewlineInID
+--- PASS: TestEncodeRejectsNewlineInID (0.00s)
+=== RUN   TestStreamDeliversIncrementally
+--- PASS: TestStreamDeliversIncrementally (0.00s)
+=== RUN   TestHandlerSendsNoConnectionHeader
+--- PASS: TestHandlerSendsNoConnectionHeader (0.00s)
+=== RUN   TestLastEventIDReplay
+--- PASS: TestLastEventIDReplay (0.00s)
+=== RUN   TestResetWhenIDFellOutOfBuffer
+--- PASS: TestResetWhenIDFellOutOfBuffer (0.00s)
+=== RUN   TestSlowConsumerIsEvicted
+--- PASS: TestSlowConsumerIsEvicted (0.00s)
+=== RUN   TestHubShutdownClosesClients
+--- PASS: TestHubShutdownClosesClients (0.00s)
+=== RUN   TestDisconnectCleansUpWithoutLeaks
+goroutines baseline=2 after=3 cycles=20
+--- PASS: TestDisconnectCleansUpWithoutLeaks (0.01s)
+PASS
+ok  	example.com/server-sent-events-go/sse	1.028s

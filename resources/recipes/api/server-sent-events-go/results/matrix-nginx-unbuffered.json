@@ -1,0 +1,73 @@
+{
+  "label": "nginx-unbuffered",
+  "url": "http://nginx-unbuffered/events-no-xaccel",
+  "encoding": "identity",
+  "duration_ms": 12000,
+  "first_byte_ms": 1,
+  "total_bytes": 654,
+  "reads": [
+    {
+      "ms": 1,
+      "bytes": 52
+    },
+    {
+      "ms": 225,
+      "bytes": 48
+    },
+    {
+      "ms": 1225,
+      "bytes": 48
+    },
+    {
+      "ms": 2225,
+      "bytes": 48
+    },
+    {
+      "ms": 3225,
+      "bytes": 48
+    },
+    {
+      "ms": 4225,
+      "bytes": 48
+    },
+    {
+      "ms": 5002,
+      "bytes": 13
+    },
+    {
+      "ms": 5225,
+      "bytes": 48
+    },
+    {
+      "ms": 6225,
+      "bytes": 48
+    },
+    {
+      "ms": 7224,
+      "bytes": 48
+    },
+    {
+      "ms": 8225,
+      "bytes": 48
+    },
+    {
+      "ms": 9225,
+      "bytes": 48
+    },
+    {
+      "ms": 10002,
+      "bytes": 13
+    },
+    {
+      "ms": 10225,
+      "bytes": 48
+    },
+    {
+      "ms": 11225,
+      "bytes": 48
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-09",
+  "end_ms": 12000
+}

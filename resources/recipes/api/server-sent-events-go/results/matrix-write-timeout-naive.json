@@ -1,0 +1,30 @@
+{
+  "label": "write-timeout-naive",
+  "url": "http://server-timeout:8080/events-naive",
+  "encoding": "identity",
+  "duration_ms": 6001,
+  "first_byte_ms": 1001,
+  "total_bytes": 72,
+  "reads": [
+    {
+      "ms": 1001,
+      "bytes": 18
+    },
+    {
+      "ms": 2001,
+      "bytes": 18
+    },
+    {
+      "ms": 3002,
+      "bytes": 18
+    },
+    {
+      "ms": 4001,
+      "bytes": 18
+    }
+  ],
+  "end_reason": "error",
+  "measured_on": "2026-12-10",
+  "end_ms": 6001,
+  "error": "unexpected EOF"
+}

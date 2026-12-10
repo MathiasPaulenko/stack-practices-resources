@@ -1,0 +1,142 @@
+{
+  "label": "slow-consumer",
+  "url": "http://server-flood:8080/events",
+  "rcvbuf_bytes": 2048,
+  "read_bytes_before_stalling": 19252,
+  "conn_closed_by_ms": 0,
+  "samples": [
+    {
+      "t_ms": 2002,
+      "clients": 1,
+      "drops": 0,
+      "evictions": 0
+    },
+    {
+      "t_ms": 4004,
+      "clients": 1,
+      "drops": 0,
+      "evictions": 0
+    },
+    {
+      "t_ms": 6005,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 8006,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 10008,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 12009,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 14011,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 16012,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 18014,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 20015,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 22017,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 24018,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 26020,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 28021,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 30023,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 32024,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 34026,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 36027,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 38029,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 40031,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 42032,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    },
+    {
+      "t_ms": 44034,
+      "clients": 0,
+      "drops": 3,
+      "evictions": 1
+    }
+  ],
+  "measured_on": "2026-12-10"
+}

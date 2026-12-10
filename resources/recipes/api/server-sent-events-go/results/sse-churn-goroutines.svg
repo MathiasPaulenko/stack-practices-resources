@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="390" viewBox="0 0 980 390">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828">Goroutines before and after 30 connect/disconnect cycles</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#667085">Measured 2026-12-10 against the same server; the naive handler never watches the request context</text>
+<text x="24" y="110" font-family="Arial" font-size="14" font-weight="700" fill="#101828">correct handler</text>
+<rect x="200" y="96" width="78" height="18" fill="#98a2b3"/>
+<text x="284" y="110" font-family="Arial" font-size="12" fill="#667085">before: 6</text>
+<rect x="200" y="122" width="78" height="18" fill="#16803c"/>
+<text x="284" y="136" font-family="Arial" font-size="12" font-weight="700" fill="#16803c">after: 6 (+0)</text>
+<text x="24" y="220" font-family="Arial" font-size="14" font-weight="700" fill="#101828">naive handler</text>
+<rect x="200" y="206" width="78" height="18" fill="#98a2b3"/>
+<text x="284" y="220" font-family="Arial" font-size="12" fill="#667085">before: 6</text>
+<rect x="200" y="232" width="468" height="18" fill="#b42318"/>
+<text x="674" y="246" font-family="Arial" font-size="12" font-weight="700" fill="#b42318">after: 36 (+30)</text>
+</svg>

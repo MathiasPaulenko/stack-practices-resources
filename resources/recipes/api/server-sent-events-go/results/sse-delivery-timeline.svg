@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="768" viewBox="0 0 980 768">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828">What the client actually receives, per infrastructure setup</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" fill="#667085">Each green dot is bytes arriving within a 12 s window; red X = connection died. nginx 1.27.5, Go 1.25, measured in the companion Docker lab</text>
+<text x="288" y="120" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">direct, correct handler</text>
+<line x1="300" y1="116" x2="850" y2="116" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="113" x2="300.0" y2="119" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="131" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="113" x2="483.3" y2="119" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="131" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="113" x2="666.6" y2="119" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="131" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="113" x2="850.0" y2="119" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="131" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="312.6" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="358.4" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="404.2" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="450.0" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="495.8" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="529.2" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="541.7" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="587.5" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="633.3" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="679.2" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="725.0" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="770.8" cy="116" r="3.2" fill="#16803c"/>
+<circle cx="816.7" cy="116" r="3.2" fill="#16803c"/>
+<text x="860" y="120" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="174" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">nginx defaults, proxy_buffering on</text>
+<line x1="300" y1="170" x2="850" y2="170" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="167" x2="300.0" y2="173" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="185" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="167" x2="483.3" y2="173" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="185" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="167" x2="666.6" y2="173" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="185" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="167" x2="850.0" y2="173" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="185" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="312.1" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="358.0" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="403.8" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="449.6" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="495.5" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="529.2" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="541.2" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="587.1" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="633.0" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="678.8" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="724.6" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="770.4" cy="170" r="3.2" fill="#16803c"/>
+<circle cx="816.3" cy="170" r="3.2" fill="#16803c"/>
+<text x="860" y="174" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="228" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">nginx buffering on + X-Accel-Buffering: no</text>
+<line x1="300" y1="224" x2="850" y2="224" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="221" x2="300.0" y2="227" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="239" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="221" x2="483.3" y2="227" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="239" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="221" x2="666.6" y2="227" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="239" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="221" x2="850.0" y2="227" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="239" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="311.2" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="357.1" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="402.8" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="448.7" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="494.5" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="529.2" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="540.4" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="586.2" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="632.0" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="677.9" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="723.6" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="769.5" cy="224" r="3.2" fill="#16803c"/>
+<circle cx="815.3" cy="224" r="3.2" fill="#16803c"/>
+<text x="860" y="228" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="282" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">nginx proxy_buffering off</text>
+<line x1="300" y1="278" x2="850" y2="278" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="275" x2="300.0" y2="281" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="293" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="275" x2="483.3" y2="281" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="293" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="275" x2="666.6" y2="281" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="293" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="275" x2="850.0" y2="281" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="293" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="310.3" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="356.1" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="402.0" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="447.8" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="493.6" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="529.2" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="539.5" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="585.3" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="631.1" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="676.9" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="722.8" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="768.6" cy="278" r="3.2" fill="#16803c"/>
+<circle cx="814.4" cy="278" r="3.2" fill="#16803c"/>
+<text x="860" y="282" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="336" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">nginx HTTP/1.0 upstream (tutorial config)</text>
+<line x1="300" y1="332" x2="850" y2="332" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="329" x2="300.0" y2="335" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="347" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="329" x2="483.3" y2="335" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="347" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="329" x2="666.6" y2="335" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="347" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="329" x2="850.0" y2="335" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="347" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<text x="860" y="336" font-family="Arial" font-size="11" font-weight="700" fill="#b42318">nothing arrived</text>
+<text x="288" y="390" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">nginx HTTP/1.0 upstream + buffering off</text>
+<line x1="300" y1="386" x2="850" y2="386" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="383" x2="300.0" y2="389" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="401" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="383" x2="483.3" y2="389" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="401" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="383" x2="666.6" y2="389" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="401" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="383" x2="850.0" y2="389" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="401" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="306.3" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="352.1" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="397.9" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="443.8" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="489.6" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="529.2" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="535.4" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="581.3" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="627.0" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="672.9" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="718.7" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="764.6" cy="386" r="3.2" fill="#16803c"/>
+<circle cx="810.4" cy="386" r="3.2" fill="#16803c"/>
+<text x="860" y="390" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="444" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">nginx gzip on, buffering on</text>
+<line x1="300" y1="440" x2="850" y2="440" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="437" x2="300.0" y2="443" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="455" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="437" x2="483.3" y2="443" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="455" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="437" x2="666.6" y2="443" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="455" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="437" x2="850.0" y2="443" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="455" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<text x="860" y="444" font-family="Arial" font-size="11" font-weight="700" fill="#b42318">nothing arrived</text>
+<text x="288" y="498" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">Go gzip middleware without Flush</text>
+<line x1="300" y1="494" x2="850" y2="494" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="491" x2="300.0" y2="497" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="509" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="491" x2="483.3" y2="497" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="509" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="491" x2="666.6" y2="497" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="509" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="491" x2="850.0" y2="497" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="509" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="494" r="3.2" fill="#16803c"/>
+<line x1="296.0458295142071" y1="490" x2="304.0458295142071" y2="498" stroke="#b42318" stroke-width="2.4"/>
+<line x1="296.0458295142071" y1="498" x2="304.0458295142071" y2="490" stroke="#b42318" stroke-width="2.4"/>
+<text x="860" y="498" font-family="Arial" font-size="11" font-weight="700" fill="#b42318">stream killed</text>
+<text x="288" y="552" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">Go gzip middleware with Flush + Unwrap</text>
+<line x1="300" y1="548" x2="850" y2="548" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="545" x2="300.0" y2="551" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="563" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="545" x2="483.3" y2="551" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="563" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="545" x2="666.6" y2="551" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="563" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="545" x2="850.0" y2="551" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="563" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="300.1" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="339.6" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="385.4" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="431.3" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="477.1" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="523.0" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="529.3" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="568.8" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="614.6" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="660.4" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="706.3" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="752.1" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="797.9" cy="548" r="3.2" fill="#16803c"/>
+<circle cx="843.7" cy="548" r="3.2" fill="#16803c"/>
+<text x="860" y="552" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="606" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">WriteTimeout 5s, correct handler</text>
+<line x1="300" y1="602" x2="850" y2="602" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="599" x2="300.0" y2="605" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="617" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="599" x2="483.3" y2="605" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="617" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="599" x2="666.6" y2="605" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="617" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="599" x2="850.0" y2="605" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="617" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="300.0" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="323.2" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="369.1" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="414.9" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="460.8" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="506.6" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="529.2" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="552.4" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="598.2" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="644.0" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="689.9" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="735.7" cy="602" r="3.2" fill="#16803c"/>
+<text x="860" y="606" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
+<text x="288" y="660" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">WriteTimeout 5s, naive handler</text>
+<line x1="300" y1="656" x2="850" y2="656" stroke="#d0d5dd" stroke-width="1"/>
+<line x1="300.0" y1="653" x2="300.0" y2="659" stroke="#d0d5dd" stroke-width="1"/>
+<text x="300.0" y="671" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">0s</text>
+<line x1="483.3" y1="653" x2="483.3" y2="659" stroke="#d0d5dd" stroke-width="1"/>
+<text x="483.3" y="671" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">4s</text>
+<line x1="666.6" y1="653" x2="666.6" y2="659" stroke="#d0d5dd" stroke-width="1"/>
+<text x="666.6" y="671" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
+<line x1="850.0" y1="653" x2="850.0" y2="659" stroke="#d0d5dd" stroke-width="1"/>
+<text x="850.0" y="671" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
+<circle cx="345.9" cy="656" r="3.2" fill="#16803c"/>
+<circle cx="391.7" cy="656" r="3.2" fill="#16803c"/>
+<circle cx="437.6" cy="656" r="3.2" fill="#16803c"/>
+<circle cx="483.4" cy="656" r="3.2" fill="#16803c"/>
+<line x1="571.0229147571035" y1="652" x2="579.0229147571035" y2="660" stroke="#b42318" stroke-width="2.4"/>
+<line x1="571.0229147571035" y1="660" x2="579.0229147571035" y2="652" stroke="#b42318" stroke-width="2.4"/>
+<text x="860" y="660" font-family="Arial" font-size="11" font-weight="700" fill="#b42318">stream killed</text>
+</svg>

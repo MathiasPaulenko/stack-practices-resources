@@ -1,0 +1,13 @@
+{
+  "label": "nginx-gzip-on",
+  "url": "http://nginx-gzip/events-no-xaccel",
+  "encoding": "gzip",
+  "duration_ms": 0,
+  "first_byte_ms": 0,
+  "total_bytes": 0,
+  "reads": null,
+  "end_reason": "connect_error",
+  "measured_on": "2026-12-10",
+  "end_ms": 12012,
+  "error": "connect: Get \"http://nginx-gzip/events-no-xaccel\": context canceled"
+}

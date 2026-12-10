@@ -1,0 +1,11 @@
+{
+  "label": "churn-correct",
+  "url": "http://server:8080/events",
+  "cycles": 30,
+  "goroutines_before": 6,
+  "goroutines_after": 6,
+  "clients_after": 0,
+  "subscribes": 30,
+  "unsubscribes": 30,
+  "measured_on": "2026-12-10"
+}

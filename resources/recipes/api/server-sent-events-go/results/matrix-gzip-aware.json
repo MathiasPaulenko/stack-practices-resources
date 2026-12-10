@@ -1,0 +1,77 @@
+{
+  "label": "gzip-aware",
+  "url": "http://server:8080/gzip-aware/events",
+  "encoding": "gzip",
+  "duration_ms": 12001,
+  "first_byte_ms": 1,
+  "total_bytes": 304,
+  "reads": [
+    {
+      "ms": 1,
+      "bytes": 15
+    },
+    {
+      "ms": 2,
+      "bytes": 58
+    },
+    {
+      "ms": 864,
+      "bytes": 42
+    },
+    {
+      "ms": 1864,
+      "bytes": 14
+    },
+    {
+      "ms": 2864,
+      "bytes": 15
+    },
+    {
+      "ms": 3864,
+      "bytes": 14
+    },
+    {
+      "ms": 4865,
+      "bytes": 18
+    },
+    {
+      "ms": 5003,
+      "bytes": 19
+    },
+    {
+      "ms": 5865,
+      "bytes": 14
+    },
+    {
+      "ms": 6865,
+      "bytes": 14
+    },
+    {
+      "ms": 7865,
+      "bytes": 16
+    },
+    {
+      "ms": 8865,
+      "bytes": 14
+    },
+    {
+      "ms": 9864,
+      "bytes": 15
+    },
+    {
+      "ms": 10003,
+      "bytes": 8
+    },
+    {
+      "ms": 10864,
+      "bytes": 14
+    },
+    {
+      "ms": 11864,
+      "bytes": 14
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-10",
+  "end_ms": 12001
+}

@@ -1,0 +1,30 @@
+event: connected
+retry: 2000
+data: {"status":"ok"}
+
+id: 1137
+event: tick
+data: {"ts":1796835488188}
+
+id: 1138
+event: tick
+data: {"ts":1796835489188}
+
+id: 1139
+event: tick
+data: {"ts":1796835490188}
+
+id: 1140
+event: tick
+data: {"ts":1796835491188}
+
+id: 1141
+event: tick
+data: {"ts":1796835492188}
+
+: heartbeat
+
+id: 1142
+event: tick
+data: {"ts":1796835493188}
+

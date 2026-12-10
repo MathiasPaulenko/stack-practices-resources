@@ -1,0 +1,101 @@
+# SSE-in-Go failure lab. Every service runs the same binary with different
+# configuration; the runner measures what the client actually sees.
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    command: /bin/sse-server
+    environment:
+      SSE_TICK_MS: "1000"
+      SSE_WRITE_TIMEOUT_MS: "0"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  server-timeout:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    command: /bin/sse-server
+    environment:
+      SSE_TICK_MS: "1000"
+      SSE_WRITE_TIMEOUT_MS: "5000"
+
+  server-flood:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    command: /bin/sse-server
+    environment:
+      SSE_TICK_MS: "5"
+      SSE_WRITE_TIMEOUT_MS: "0"
+
+  nginx-buffered:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx-buffered.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  nginx-unbuffered:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx-unbuffered.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  nginx-gzip:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx-gzip.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  nginx-legacy:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx-legacy.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  nginx-legacy-unbuffered:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx-legacy-unbuffered.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  runner:
+    profiles: ["measure"]
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    command: sh /lab/run-matrix.sh
+    volumes:
+      - ./:/lab:ro
+      - ../results:/results
+    depends_on:
+      server:
+        condition: service_healthy
+      server-timeout:
+        condition: service_started
+      server-flood:
+        condition: service_started
+      nginx-buffered:
+        condition: service_started
+      nginx-unbuffered:
+        condition: service_started
+      nginx-gzip:
+        condition: service_started
+      nginx-legacy:
+        condition: service_started
+      nginx-legacy-unbuffered:
+        condition: service_started

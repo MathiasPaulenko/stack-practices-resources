@@ -1,0 +1,11 @@
+{
+  "label": "churn-naive",
+  "url": "http://server:8080/events-naive",
+  "cycles": 30,
+  "goroutines_before": 6,
+  "goroutines_after": 36,
+  "clients_after": 0,
+  "subscribes": 30,
+  "unsubscribes": 30,
+  "measured_on": "2026-12-10"
+}

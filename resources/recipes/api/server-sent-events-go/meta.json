@@ -1,0 +1,47 @@
+{
+  "slug": "server-sent-events-go",
+  "type": "recipes",
+  "topic": "api",
+  "title": "Server-Sent Events in Go — Production Handler and Failure Lab",
+  "title_es": "Server-Sent Events en Go — Handler de Producción y Laboratorio de Fallos",
+  "description": "Production-grade Go SSE package plus a Docker measurement lab: spec-correct encoding, slow-consumer eviction, Last-Event-ID replay, streaming tests, and a measured nginx/gzip/timeout failure matrix.",
+  "description_es": "Paquete SSE en Go de calidad de producción más un laboratorio de medición en Docker: encoding correcto según la spec, expulsión de consumidores lentos, replay con Last-Event-ID, tests de streaming y una matriz medida de fallos nginx/gzip/timeout.",
+  "language": [
+    "go",
+    "yaml",
+    "shell"
+  ],
+  "tags": [
+    "sse",
+    "server-sent-events",
+    "golang",
+    "streaming",
+    "nginx",
+    "testing",
+    "httptest",
+    "real-time"
+  ],
+  "source_urls": [
+    "https://stackpractices.com/recipes/server-sent-events-go/",
+    "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+    "https://pkg.go.dev/net/http"
+  ],
+  "files": [
+    "sse/event.go",
+    "sse/hub.go",
+    "sse/replay.go",
+    "sse/handler.go",
+    "sse/sse_test.go",
+    "cmd/server/main.go",
+    "cmd/measure/main.go",
+    "cmd/churn/main.go",
+    "cmd/slowclient/main.go",
+    "lab/Dockerfile",
+    "lab/docker-compose.yml",
+    "lab/nginx-buffered.conf",
+    "lab/nginx-unbuffered.conf",
+    "lab/run-matrix.sh",
+    "README.md",
+    "README.es.md"
+  ]
+}

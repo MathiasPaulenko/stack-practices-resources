@@ -1,0 +1,73 @@
+{
+  "label": "nginx-buffered-no-hdr",
+  "url": "http://nginx-buffered/events-no-xaccel",
+  "encoding": "identity",
+  "duration_ms": 12000,
+  "first_byte_ms": 1,
+  "total_bytes": 654,
+  "reads": [
+    {
+      "ms": 1,
+      "bytes": 52
+    },
+    {
+      "ms": 265,
+      "bytes": 48
+    },
+    {
+      "ms": 1265,
+      "bytes": 48
+    },
+    {
+      "ms": 2265,
+      "bytes": 48
+    },
+    {
+      "ms": 3265,
+      "bytes": 48
+    },
+    {
+      "ms": 4265,
+      "bytes": 48
+    },
+    {
+      "ms": 5002,
+      "bytes": 13
+    },
+    {
+      "ms": 5264,
+      "bytes": 48
+    },
+    {
+      "ms": 6264,
+      "bytes": 48
+    },
+    {
+      "ms": 7265,
+      "bytes": 48
+    },
+    {
+      "ms": 8265,
+      "bytes": 48
+    },
+    {
+      "ms": 9265,
+      "bytes": 48
+    },
+    {
+      "ms": 10002,
+      "bytes": 13
+    },
+    {
+      "ms": 10265,
+      "bytes": 48
+    },
+    {
+      "ms": 11265,
+      "bytes": 48
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-09",
+  "end_ms": 12000
+}

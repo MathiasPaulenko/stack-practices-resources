@@ -1,0 +1,61 @@
+{
+  "label": "write-timeout-5s",
+  "url": "http://server-timeout:8080/events-no-xaccel",
+  "encoding": "identity",
+  "duration_ms": 10000,
+  "first_byte_ms": 1,
+  "total_bytes": 545,
+  "reads": [
+    {
+      "ms": 1,
+      "bytes": 52
+    },
+    {
+      "ms": 507,
+      "bytes": 48
+    },
+    {
+      "ms": 1508,
+      "bytes": 48
+    },
+    {
+      "ms": 2508,
+      "bytes": 48
+    },
+    {
+      "ms": 3508,
+      "bytes": 48
+    },
+    {
+      "ms": 4508,
+      "bytes": 48
+    },
+    {
+      "ms": 5001,
+      "bytes": 13
+    },
+    {
+      "ms": 5507,
+      "bytes": 48
+    },
+    {
+      "ms": 6507,
+      "bytes": 48
+    },
+    {
+      "ms": 7507,
+      "bytes": 48
+    },
+    {
+      "ms": 8508,
+      "bytes": 48
+    },
+    {
+      "ms": 9508,
+      "bytes": 48
+    }
+  ],
+  "end_reason": "window_end",
+  "measured_on": "2026-12-09",
+  "end_ms": 10000
+}
