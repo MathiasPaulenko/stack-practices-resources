@@ -1,0 +1,51 @@
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: nosql-patterns-mongo
+    ports:
+      - "27017:27017"
+    command: ["mongod", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8.2
+    container_name: nosql-patterns-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Optional engines used by the schema artifacts. They are behind profiles because
+  # the measured experiment only needs MongoDB and Redis.
+  cassandra:
+    image: cassandra:5.0
+    container_name: nosql-patterns-cassandra
+    profiles: ["schema-lab"]
+    ports:
+      - "9042:9042"
+
+  dynamodb-local:
+    image: amazon/dynamodb-local:3.1.0
+    container_name: nosql-patterns-dynamodb
+    profiles: ["schema-lab"]
+    ports:
+      - "8000:8000"
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb"]
+
+  neo4j:
+    image: neo4j:5.26
+    container_name: nosql-patterns-neo4j
+    profiles: ["schema-lab"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/nosql-lab-password

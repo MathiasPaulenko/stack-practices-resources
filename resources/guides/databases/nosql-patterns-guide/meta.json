@@ -1,0 +1,34 @@
+{
+  "title": "NoSQL Data Modeling Patterns and Schema Design",
+  "title_es": "Patrones de Modelado y Diseño de Esquemas NoSQL",
+  "description": "Runnable companion for the NoSQL modeling guide: one order workload expressed as physical models, plus reproducible MongoDB and Redis measurements.",
+  "description_es": "Companion ejecutable de la guía de modelado NoSQL: una carga de pedidos expresada como modelos físicos y mediciones reproducibles de MongoDB y Redis.",
+  "type": "guides",
+  "topic": "databases",
+  "slug": "nosql-patterns-guide",
+  "source_urls": [
+    "https://stackpractices.com/guides/nosql-patterns-guide/",
+    "https://stackpractices.com/es/guides/nosql-patterns-guide/"
+  ],
+  "language": ["python", "json", "cql", "cypher"],
+  "tags": ["nosql", "mongodb", "redis", "dynamodb", "cassandra", "neo4j", "data-modeling"],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "docker-compose.yml",
+    "requirements.txt",
+    "access-pattern-ledger.json",
+    "decision-record-template.md",
+    "schemas/mongodb-orders.validation.json",
+    "schemas/cassandra-order-events.cql",
+    "schemas/dynamodb-orders-table.json",
+    "schemas/neo4j-fraud-constraints.cypher",
+    "scripts/measure_mongo_embedding.py",
+    "scripts/measure_redis_memory.py",
+    "scripts/migrate_embedded_events.py",
+    "scripts/generate_charts.py",
+    "scripts/run_measurements.py",
+    "results/mongodb-embedding.json",
+    "results/redis-memory.json"
+  ]
+}

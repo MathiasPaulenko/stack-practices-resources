@@ -1,0 +1,57 @@
+[
+  {
+    "accessPattern": "get-order-detail",
+    "description": "Read one order with bounded items, totals, customer snapshot, and current status",
+    "readWrite": "read",
+    "relativeFrequency": "high",
+    "cardinality": "one order; 1-20 items",
+    "payloadEstimate": "2-8 KB",
+    "growth": "bounded by business rule",
+    "latencyTarget": "low tens of milliseconds",
+    "stalenessTolerance": "current status must not be stale; display fields may lag"
+  },
+  {
+    "accessPattern": "list-customer-orders",
+    "description": "List a customer's orders newest first with keyset pagination",
+    "readWrite": "read",
+    "relativeFrequency": "high",
+    "cardinality": "unbounded orders per customer",
+    "payloadEstimate": "10-30 summaries per page",
+    "growth": "grows with customer lifetime",
+    "latencyTarget": "low tens of milliseconds",
+    "stalenessTolerance": "seconds acceptable for summary fields"
+  },
+  {
+    "accessPattern": "append-status-event",
+    "description": "Append a fulfillment or payment state transition",
+    "readWrite": "write",
+    "relativeFrequency": "medium",
+    "cardinality": "unbounded events per order",
+    "payloadEstimate": "80-160 bytes per event",
+    "growth": "hot orders can grow far beyond the median",
+    "latencyTarget": "single-digit milliseconds preferred",
+    "stalenessTolerance": "the event itself must be durable immediately"
+  },
+  {
+    "accessPattern": "checkout-reservation",
+    "description": "Hold a cart or inventory reservation while payment is attempted",
+    "readWrite": "read/write",
+    "relativeFrequency": "burst-heavy",
+    "cardinality": "one active reservation per checkout",
+    "payloadEstimate": "under 1 KB",
+    "growth": "expires in minutes",
+    "latencyTarget": "single-digit milliseconds",
+    "stalenessTolerance": "must expire exactly; persistence is secondary"
+  },
+  {
+    "accessPattern": "fraud-relationship-probe",
+    "description": "Traverse shared devices, addresses, cards, and accounts around an order",
+    "readWrite": "read",
+    "relativeFrequency": "low",
+    "cardinality": "variable-depth neighborhoods",
+    "payloadEstimate": "small result, large traversal surface",
+    "growth": "relationships accumulate over time",
+    "latencyTarget": "interactive but not checkout-critical",
+    "stalenessTolerance": "minutes acceptable for batch-fed graph"
+  }
+]

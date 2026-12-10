@@ -1,0 +1,34 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["customerId", "customerSnapshot", "status", "schemaVersion", "items", "eventCount"],
+    "properties": {
+      "customerId": {"bsonType": "string"},
+      "customerSnapshot": {
+        "bsonType": "object",
+        "required": ["name", "tier"],
+        "properties": {
+          "name": {"bsonType": "string"},
+          "tier": {"enum": ["guest", "silver", "gold", "platinum"]}
+        }
+      },
+      "status": {"enum": ["created", "paid", "packed", "shipped", "delivered", "cancelled"]},
+      "schemaVersion": {"bsonType": "int"},
+      "items": {
+        "bsonType": "array",
+        "maxItems": 20,
+        "items": {
+          "bsonType": "object",
+          "required": ["sku", "name", "qty", "unitPrice"],
+          "properties": {
+            "sku": {"bsonType": "string"},
+            "name": {"bsonType": "string"},
+            "qty": {"bsonType": "int", "minimum": 1},
+            "unitPrice": {"bsonType": ["double", "decimal"], "minimum": 0}
+          }
+        }
+      },
+      "eventCount": {"bsonType": "int", "minimum": 0}
+    }
+  }
+}

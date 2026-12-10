@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-10T11:27:13.841975+00:00",
+  "methodology": {
+    "cartCount": 1000,
+    "ttlSeconds": 900,
+    "note": "MEMORY USAGE sampled from every key in db 15 after writing both models. Values include Redis object/key overhead and depend on version and allocator; use them to compare layouts inside this run, not as universal constants."
+  },
+  "environment": {
+    "redisImage": "redis:8.2",
+    "client": "redis-py",
+    "host": "local Docker container on Windows",
+    "usedMemoryBytesAfterWrite": 2273928
+  },
+  "rows": [
+    {
+      "model": "json-string",
+      "keys": 1000,
+      "totalBytes": 304000,
+      "meanBytesPerKey": 304.0,
+      "minBytesPerKey": 304,
+      "maxBytesPerKey": 304
+    },
+    {
+      "model": "hash-items-json",
+      "keys": 1000,
+      "totalBytes": 616000,
+      "meanBytesPerKey": 616.0,
+      "minBytesPerKey": 616,
+      "maxBytesPerKey": 616
+    }
+  ]
+}

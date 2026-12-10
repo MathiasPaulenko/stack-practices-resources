@@ -1,0 +1,30 @@
+{
+  "TableName": "orders-single-table",
+  "BillingMode": "PAY_PER_REQUEST",
+  "KeySchema": [
+    {"AttributeName": "PK", "KeyType": "HASH"},
+    {"AttributeName": "SK", "KeyType": "RANGE"}
+  ],
+  "AttributeDefinitions": [
+    {"AttributeName": "PK", "AttributeType": "S"},
+    {"AttributeName": "SK", "AttributeType": "S"},
+    {"AttributeName": "GSI1PK", "AttributeType": "S"},
+    {"AttributeName": "GSI1SK", "AttributeType": "S"}
+  ],
+  "GlobalSecondaryIndexes": [
+    {
+      "IndexName": "orders-by-status",
+      "KeySchema": [
+        {"AttributeName": "GSI1PK", "KeyType": "HASH"},
+        {"AttributeName": "GSI1SK", "KeyType": "RANGE"}
+      ],
+      "Projection": {"ProjectionType": "INCLUDE", "NonKeyAttributes": ["customerId", "total", "itemCount"]}
+    }
+  ],
+  "exampleItems": [
+    {"PK": "CUSTOMER#customer-42", "SK": "ORDER#order-1000", "entity": "order-summary", "status": "shipped", "total": 127.0, "GSI1PK": "STATUS#shipped", "GSI1SK": "2026-12-10T12:00:00Z#order-1000"},
+    {"PK": "ORDER#order-1000", "SK": "ITEM#SKU-100", "entity": "order-item", "qty": 1, "unitPrice": 89.0},
+    {"PK": "ORDER#order-1000", "SK": "EVENT#2026-12-10T12:03:11Z#evt-00042", "entity": "status-event", "to": "packed"}
+  ],
+  "note": "exampleItems is documentation for the data layout, not part of the AWS CLI CreateTable payload. Remove it before passing the file directly to aws dynamodb create-table."
+}
