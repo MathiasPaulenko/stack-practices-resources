@@ -4,6 +4,7 @@
 package main
 
 import (
+	_ "embed"
 	"compress/gzip"
 	"encoding/json"
 	"fmt"
@@ -93,6 +94,9 @@ func flushAwareGzip(next http.Handler) http.Handler {
 
 // --- server ---------------------------------------------------------------
 
+//go:embed connlimit.html
+var connlimitPage []byte
+
 func main() {
 	port := envInt("PORT", 8080)
 	writeTimeoutMs := envInt("SSE_WRITE_TIMEOUT_MS", 0)
@@ -145,6 +149,10 @@ func main() {
 		json.NewEncoder(w).Encode(stats)
 	})
 	mux.Handle("/debug/", http.DefaultServeMux) // pprof lives there
+	mux.HandleFunc("/labtest/connlimit.html", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Write(connlimitPage)
+	})
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
 	})

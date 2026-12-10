@@ -1,0 +1,49 @@
+{
+  "label": "connection-cost",
+  "url": "http://server:8080/events",
+  "hold_ms": 4000,
+  "baseline": {
+    "goroutines": 6,
+    "heap_alloc_bytes": 569160,
+    "clients": 0
+  },
+  "levels": [
+    {
+      "connections": 100,
+      "goroutines_total": 206,
+      "goroutines_delta": 200,
+      "heap_bytes_total": 2302912,
+      "heap_bytes_delta": 1733752,
+      "heap_per_conn_bytes": 17337.52,
+      "clients_reported": 100
+    },
+    {
+      "connections": 500,
+      "goroutines_total": 1006,
+      "goroutines_delta": 1000,
+      "heap_bytes_total": 9079384,
+      "heap_bytes_delta": 8510224,
+      "heap_per_conn_bytes": 17020.448,
+      "clients_reported": 500
+    },
+    {
+      "connections": 1000,
+      "goroutines_total": 2006,
+      "goroutines_delta": 2000,
+      "heap_bytes_total": 17515576,
+      "heap_bytes_delta": 16946416,
+      "heap_per_conn_bytes": 16946.416,
+      "clients_reported": 1000
+    },
+    {
+      "connections": 2000,
+      "goroutines_total": 4006,
+      "goroutines_delta": 4000,
+      "heap_bytes_total": 34240632,
+      "heap_bytes_delta": 33671472,
+      "heap_per_conn_bytes": 16835.736,
+      "clients_reported": 2000
+    }
+  ],
+  "measured_on": "2026-12-10T01:19:55Z"
+}

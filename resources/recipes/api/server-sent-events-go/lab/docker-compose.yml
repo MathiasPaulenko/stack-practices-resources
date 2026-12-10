@@ -6,6 +6,9 @@ services:
       context: ..
       dockerfile: lab/Dockerfile
     command: /bin/sse-server
+    ports:
+      # host browser (Playwright) hits this for the connection-limit test
+      - "127.0.0.1:18080:8080"
     environment:
       SSE_TICK_MS: "1000"
       SSE_WRITE_TIMEOUT_MS: "0"

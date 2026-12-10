@@ -8,6 +8,7 @@ COPY cmd ./cmd
 RUN go build -o /bin/sse-server ./cmd/server \
  && go build -o /bin/sse-measure ./cmd/measure \
  && go build -o /bin/sse-churn ./cmd/churn \
- && go build -o /bin/sse-slowclient ./cmd/slowclient
+ && go build -o /bin/sse-slowclient ./cmd/slowclient \
+ && go build -o /bin/sse-conncost ./cmd/conncost
 # curl is what the replay/wire captures (and readers poking at the lab) use
 RUN apk add --no-cache curl
