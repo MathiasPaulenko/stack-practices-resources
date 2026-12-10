@@ -9,5 +9,5 @@ FOR (p:PaymentInstrument) REQUIRE p.id IS UNIQUE;
 
 // Example neighborhood probe used in the guide:
 // MATCH (o:Order {id: "order-1000"})-[:PLACED_BY]->(c:Customer)
-// MATCH (c)-[:USED|SHIPPED_TO|PaidWith*1..3]-(shared)
-// RETURN shared LIMIT 25;
+// MATCH path = (c)-[:USED_DEVICE|SHIPPED_TO|PAID_WITH*1..3]-(shared)
+// RETURN shared, length(path) AS distance LIMIT 25;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:27:12.898996+00:00",
+  "generatedAt": "2026-12-10T12:01:19.849631+00:00",
   "methodology": {
     "repeats": 15,
     "eventCounts": [
@@ -9,7 +9,7 @@
       1000,
       2500
     ],
-    "note": "Median and p95 client-measured milliseconds on one local MongoDB container. Referenced writes intentionally perform two writes: insert event plus increment the order counter. This is a design experiment, not a vendor benchmark."
+    "note": "Median and p95 client-measured milliseconds on one local MongoDB container. Referenced writes intentionally perform two writes: insert event plus increment the order counter. Each repetition starts from the same event count; state reset happens outside the timed region. This is a design experiment, not a vendor benchmark."
   },
   "environment": {
     "mongoImage": "mongo:8.0",
@@ -21,140 +21,140 @@
       "eventsEmbedded": 10,
       "embeddedDocumentBytes": 1778,
       "embeddedUpdate": {
-        "medianMs": 0.719,
-        "p95Ms": 0.7993,
-        "minMs": 0.6196,
-        "maxMs": 0.9834
+        "medianMs": 0.7516,
+        "p95Ms": 0.9625,
+        "minMs": 0.657,
+        "maxMs": 1.2758
       },
       "embeddedRead": {
-        "medianMs": 0.6161,
-        "p95Ms": 0.6827,
-        "minMs": 0.5695,
-        "maxMs": 0.7966
+        "medianMs": 0.7904,
+        "p95Ms": 1.012,
+        "minMs": 0.6126,
+        "maxMs": 1.2116
       },
       "referencedUpdate": {
-        "medianMs": 1.2177,
-        "p95Ms": 1.3314,
-        "minMs": 1.1203,
-        "maxMs": 1.3966
+        "medianMs": 1.3634,
+        "p95Ms": 1.6106,
+        "minMs": 1.181,
+        "maxMs": 1.673
       },
       "referencedRead": {
-        "medianMs": 1.3536,
-        "p95Ms": 1.4623,
-        "minMs": 1.1758,
-        "maxMs": 1.7167
+        "medianMs": 1.4937,
+        "p95Ms": 1.6398,
+        "minMs": 1.213,
+        "maxMs": 2.483
       }
     },
     {
       "eventsEmbedded": 100,
       "embeddedDocumentBytes": 14821,
       "embeddedUpdate": {
-        "medianMs": 0.6663,
-        "p95Ms": 0.7614,
-        "minMs": 0.5993,
-        "maxMs": 0.813
+        "medianMs": 0.7542,
+        "p95Ms": 0.988,
+        "minMs": 0.6691,
+        "maxMs": 1.2572
       },
       "embeddedRead": {
-        "medianMs": 0.704,
-        "p95Ms": 0.8673,
-        "minMs": 0.5728,
-        "maxMs": 0.9508
+        "medianMs": 0.7321,
+        "p95Ms": 0.8206,
+        "minMs": 0.6598,
+        "maxMs": 0.9246
       },
       "referencedUpdate": {
-        "medianMs": 1.2446,
-        "p95Ms": 1.4106,
-        "minMs": 1.1366,
-        "maxMs": 1.6242
+        "medianMs": 1.3089,
+        "p95Ms": 1.3862,
+        "minMs": 1.1987,
+        "maxMs": 1.3894
       },
       "referencedRead": {
-        "medianMs": 2.1853,
-        "p95Ms": 2.2779,
-        "minMs": 1.9338,
-        "maxMs": 2.2798
+        "medianMs": 1.6142,
+        "p95Ms": 2.0133,
+        "minMs": 1.375,
+        "maxMs": 2.2196
       }
     },
     {
       "eventsEmbedded": 500,
       "embeddedDocumentBytes": 73121,
       "embeddedUpdate": {
-        "medianMs": 0.8584,
-        "p95Ms": 1.3005,
-        "minMs": 0.7925,
-        "maxMs": 1.3195
+        "medianMs": 1.2825,
+        "p95Ms": 1.6435,
+        "minMs": 1.0465,
+        "maxMs": 2.076
       },
       "embeddedRead": {
-        "medianMs": 1.0462,
-        "p95Ms": 1.1262,
-        "minMs": 0.9059,
-        "maxMs": 1.3647
+        "medianMs": 1.0629,
+        "p95Ms": 1.2014,
+        "minMs": 0.9254,
+        "maxMs": 1.7328
       },
       "referencedUpdate": {
-        "medianMs": 1.3225,
-        "p95Ms": 1.4293,
-        "minMs": 1.2422,
-        "maxMs": 1.438
+        "medianMs": 1.2937,
+        "p95Ms": 1.4416,
+        "minMs": 1.1766,
+        "maxMs": 1.5003
       },
       "referencedRead": {
-        "medianMs": 2.917,
-        "p95Ms": 3.0247,
-        "minMs": 2.7299,
-        "maxMs": 3.3042
+        "medianMs": 3.0787,
+        "p95Ms": 3.407,
+        "minMs": 2.8717,
+        "maxMs": 4.5574
       }
     },
     {
       "eventsEmbedded": 1000,
       "embeddedDocumentBytes": 146997,
       "embeddedUpdate": {
-        "medianMs": 1.0941,
-        "p95Ms": 1.4685,
-        "minMs": 0.9753,
-        "maxMs": 1.5216
+        "medianMs": 1.3321,
+        "p95Ms": 1.5372,
+        "minMs": 1.0488,
+        "maxMs": 2.2529
       },
       "embeddedRead": {
-        "medianMs": 1.4417,
-        "p95Ms": 1.746,
-        "minMs": 1.3,
-        "maxMs": 1.8247
+        "medianMs": 1.362,
+        "p95Ms": 1.8429,
+        "minMs": 1.2543,
+        "maxMs": 2.7661
       },
       "referencedUpdate": {
-        "medianMs": 1.2994,
-        "p95Ms": 1.4636,
-        "minMs": 1.2147,
-        "maxMs": 1.4703
+        "medianMs": 1.3418,
+        "p95Ms": 1.4351,
+        "minMs": 1.2523,
+        "maxMs": 1.5111
       },
       "referencedRead": {
-        "medianMs": 3.7595,
-        "p95Ms": 3.966,
-        "minMs": 3.5122,
-        "maxMs": 4.2495
+        "medianMs": 3.8848,
+        "p95Ms": 4.8504,
+        "minMs": 3.6872,
+        "maxMs": 5.293
       }
     },
     {
       "eventsEmbedded": 2500,
       "embeddedDocumentBytes": 368622,
       "embeddedUpdate": {
-        "medianMs": 1.6031,
-        "p95Ms": 1.8657,
-        "minMs": 1.3711,
-        "maxMs": 2.0617
+        "medianMs": 2.0994,
+        "p95Ms": 2.7467,
+        "minMs": 1.6425,
+        "maxMs": 4.3471
       },
       "embeddedRead": {
-        "medianMs": 2.4801,
-        "p95Ms": 3.1179,
-        "minMs": 2.0951,
-        "maxMs": 4.0893
+        "medianMs": 2.6999,
+        "p95Ms": 3.5791,
+        "minMs": 2.2066,
+        "maxMs": 3.6929
       },
       "referencedUpdate": {
-        "medianMs": 1.2941,
-        "p95Ms": 1.4418,
-        "minMs": 1.2068,
-        "maxMs": 1.6794
+        "medianMs": 1.2831,
+        "p95Ms": 1.4565,
+        "minMs": 1.1985,
+        "maxMs": 1.7345
       },
       "referencedRead": {
-        "medianMs": 6.5718,
-        "p95Ms": 6.8966,
-        "minMs": 6.1499,
-        "maxMs": 6.9342
+        "medianMs": 6.9581,
+        "p95Ms": 7.7067,
+        "minMs": 6.5253,
+        "maxMs": 8.2546
       }
     }
   ]

@@ -2,6 +2,7 @@
 """Generate small SVG charts from the measured JSON files."""
 
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,11 +22,13 @@ def svg_line_chart(rows, mobile, lang):
         ("embedded", "#d97706", [r["embeddedUpdate"]["medianMs"] for r in rows]),
         ("referenced", "#2563eb", [r["referencedUpdate"]["medianMs"] for r in rows]),
     ]
-    max_x = max(xs)
+    min_log_x = math.log10(min(xs))
+    max_log_x = math.log10(max(xs))
     max_y = max(max(vals) for _, _, vals in series) * 1.2
 
     def x(v):
-        return left + (v / max_x) * plot_w
+        scaled = (math.log10(v) - min_log_x) / (max_log_x - min_log_x)
+        return left + 15 + scaled * (plot_w - 30)
 
     def y(v):
         return top + plot_h - (v / max_y) * plot_h
@@ -33,7 +36,8 @@ def svg_line_chart(rows, mobile, lang):
     labels = {
         "en": {
             "title": "Embedded order events make writes cost more",
-            "subtitle": "Median client-measured update time; local MongoDB 8.0 container, 15 repetitions",
+            "subtitle": "Median client-measured update time; local MongoDB 8.0 container, 15 repetitions; log event-count axis",
+            "subtitleMobile": "MongoDB 8.0 local · 15 repetitions · log event axis",
             "x": "events already embedded in the order document",
             "y": "median update (ms)",
             "embedded": "embedded array + counter",
@@ -41,7 +45,8 @@ def svg_line_chart(rows, mobile, lang):
         },
         "es": {
             "title": "Los eventos embebidos encarecen la escritura",
-            "subtitle": "Mediana de update medida en cliente; MongoDB 8.0 local, 15 repeticiones",
+            "subtitle": "Mediana de update medida en cliente; MongoDB 8.0 local, 15 repeticiones; eje de eventos logarítmico",
+            "subtitleMobile": "MongoDB 8.0 local · 15 repeticiones · eje log",
             "x": "eventos ya embebidos en el documento",
             "y": "update mediano (ms)",
             "embedded": "array embebido + contador",
@@ -54,7 +59,7 @@ def svg_line_chart(rows, mobile, lang):
         f'<title>{esc(labels["title"])}</title>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="{left}" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">{esc(labels["title"])}</text>',
-        f'<text x="{left}" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">{esc(labels["subtitle"])}</text>',
+        f'<text x="{left}" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">{esc(labels["subtitleMobile"] if mobile else labels["subtitle"])}</text>',
     ]
     for frac in [0, 0.25, 0.5, 0.75, 1]:
         yy = top + plot_h * frac
@@ -66,18 +71,19 @@ def svg_line_chart(rows, mobile, lang):
     parts.append(f'<text x="{left+plot_w/2}" y="{height-14}" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">{esc(labels["x"])}</text>')
     parts.append(f'<text transform="translate(15 {top+plot_h/2}) rotate(-90)" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">{esc(labels["y"])}</text>')
 
-    legend_y = height - (28 if mobile else 20)
-    lx = left
-    for name, color, vals in series:
+    legend_positions = []
+    if mobile:
+        legend_positions = [(left, 64), (left, 82)]
+    else:
+        legend_positions = [(left, 64), (left + 220, 64)]
+
+    for (name, color, vals), (lx, legend_y) in zip(series, legend_positions):
         points = " ".join(f"{x(xv):.1f},{y(yv):.1f}" for xv, yv in zip(xs, vals))
         parts.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2.5"/>')
         for xv, yv in zip(xs, vals):
             parts.append(f'<circle cx="{x(xv):.1f}" cy="{y(yv):.1f}" r="3.5" fill="{color}"/>')
         parts.append(f'<line x1="{lx}" x2="{lx+22}" y1="{legend_y}" y2="{legend_y}" stroke="{color}" stroke-width="3"/>')
         parts.append(f'<text x="{lx+27}" y="{legend_y+4}" font-family="Arial,sans-serif" font-size="11" fill="#374151">{esc(labels[name])}</text>')
-        lx += 220 if not mobile else 0
-        if mobile:
-            legend_y += 17
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -91,12 +97,14 @@ def svg_bar_chart(rows, mobile, lang):
         "en": {
             "title": "Redis reservation keys: memory is part of the schema",
             "subtitle": "MEMORY USAGE per cart key; Redis 8.2 local, 1,000 keys per model",
+            "subtitleMobile": "Redis 8.2 local · MEMORY USAGE · 1,000 keys/model",
             "y": "mean bytes per key",
             "names": {"json-string": "JSON string", "hash-items-json": "hash + items JSON"},
         },
         "es": {
             "title": "Claves de reserva en Redis: la memoria forma parte del esquema",
             "subtitle": "MEMORY USAGE por clave de carrito; Redis 8.2 local, 1.000 claves por modelo",
+            "subtitleMobile": "Redis 8.2 local · MEMORY USAGE · 1.000 claves/modelo",
             "y": "bytes medios por clave",
             "names": {"json-string": "string JSON", "hash-items-json": "hash + items JSON"},
         },
@@ -109,7 +117,7 @@ def svg_bar_chart(rows, mobile, lang):
         f'<title>{esc(labels["title"])}</title>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="{left}" y="24" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">{esc(labels["title"])}</text>',
-        f'<text x="{left}" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">{esc(labels["subtitle"])}</text>',
+        f'<text x="{left}" y="42" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">{esc(labels["subtitleMobile"] if mobile else labels["subtitle"])}</text>',
     ]
     for frac in [0, 0.25, 0.5, 0.75, 1]:
         yy = top + plot_h * frac

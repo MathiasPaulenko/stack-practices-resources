@@ -34,9 +34,9 @@ Environment: local Docker Desktop on Windows, MongoDB 8.0, Redis 8.2, Python dri
 
 | Access-pattern decision | Observation in this run |
 |---|---:|
-| MongoDB embedded events, 10 events per order | 1,778 document bytes; median update 0.719 ms |
-| MongoDB embedded events, 2,500 events per order | 368,622 document bytes; median update 1.603 ms |
-| MongoDB referenced events, 2,500 events | median insert + counter update 1.294 ms |
+| MongoDB embedded events, 10 events per order | 1,778 document bytes; median update 0.752 ms |
+| MongoDB embedded events, 2,500 events per order | 368,622 document bytes; median update 2.099 ms |
+| MongoDB referenced events, 2,500 events | median insert + counter update 1.283 ms |
 | Redis cart as one JSON string | mean 304 bytes per key |
 | Redis cart as hash with nested items JSON | mean 616 bytes per key |
 

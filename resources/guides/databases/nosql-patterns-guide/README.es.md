@@ -34,9 +34,9 @@ Entorno: Docker Desktop local en Windows, MongoDB 8.0, Redis 8.2, drivers de Pyt
 
 | Decisión de patrón de acceso | Observación en esta ejecución |
 |---|---:|
-| MongoDB con eventos embebidos, 10 eventos por pedido | 1.778 bytes por documento; update mediano de 0,719 ms |
-| MongoDB con eventos embebidos, 2.500 eventos por pedido | 368.622 bytes por documento; update mediano de 1,603 ms |
-| MongoDB con eventos referenciados, 2.500 eventos | insert + update de contador mediano de 1,294 ms |
+| MongoDB con eventos embebidos, 10 eventos por pedido | 1.778 bytes por documento; update mediano de 0,752 ms |
+| MongoDB con eventos embebidos, 2.500 eventos por pedido | 368.622 bytes por documento; update mediano de 2,099 ms |
+| MongoDB con eventos referenciados, 2.500 eventos | insert + update de contador mediano de 1,283 ms |
 | Carrito Redis como string JSON | media de 304 bytes por clave |
 | Carrito Redis como hash con items en JSON | media de 616 bytes por clave |
 

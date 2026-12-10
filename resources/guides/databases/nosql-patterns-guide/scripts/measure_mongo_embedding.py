@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Measure MongoDB embedded-event growth against a referenced-event model."""
 
+import copy
 import json
 import statistics
 import time
@@ -32,18 +33,22 @@ def event(order_id, sequence, include_order_id=False):
     return doc
 
 
-def timed(fn):
-    samples = []
-    for _ in range(REPEATS):
-        start = time.perf_counter_ns()
-        fn()
-        samples.append((time.perf_counter_ns() - start) / 1_000_000)
+def timing_stats(samples):
     return {
         "medianMs": round(statistics.median(samples), 4),
         "p95Ms": round(sorted(samples)[int(len(samples) * 0.95) - 1], 4),
         "minMs": round(min(samples), 4),
         "maxMs": round(max(samples), 4),
     }
+
+
+def timed(fn):
+    samples = []
+    for _ in range(REPEATS):
+        start = time.perf_counter_ns()
+        fn()
+        samples.append((time.perf_counter_ns() - start) / 1_000_000)
+    return timing_stats(samples)
 
 
 def measure_count(db, count):
@@ -69,31 +74,50 @@ def measure_count(db, count):
     embedded.insert_one(embedded_doc)
     bson_size = len(BSON.encode(embedded_doc))
 
-    embedded_update = timed(
-        lambda: embedded.update_one(
-            {"_id": order_id},
-            {"$push": {"statusEvents": event(order_id, count + 1)}, "$inc": {"eventCount": 1}},
-        )
-    )
     embedded_read = timed(lambda: embedded.find_one({"_id": order_id}))
+
+    def timed_embedded_write():
+        samples = []
+        for sequence in range(REPEATS):
+            embedded.replace_one({"_id": order_id}, copy.deepcopy(embedded_doc))
+            start = time.perf_counter_ns()
+            embedded.update_one(
+                {"_id": order_id},
+                {
+                    "$push": {"statusEvents": event(order_id, count + 1 + sequence)},
+                    "$inc": {"eventCount": 1},
+                },
+            )
+            samples.append((time.perf_counter_ns() - start) / 1_000_000)
+        return timing_stats(samples)
+
+    embedded_update = timed_embedded_write()
 
     ref_order = dict(embedded_doc)
     ref_order.pop("statusEvents")
     referenced_orders.insert_one(ref_order)
     referenced_events.insert_many([event(order_id, i, include_order_id=True) for i in range(count)])
 
-    def referenced_write():
-        referenced_events.insert_one(event(order_id, count + 1, include_order_id=True))
-        referenced_orders.update_one({"_id": order_id}, {"$inc": {"eventCount": 1}})
-
     def referenced_read():
         order = referenced_orders.find_one({"_id": order_id})
         list(referenced_events.find({"orderId": order_id}).sort("eventId", 1))
         return order
 
-    referenced_write()
-    referenced_update = timed(referenced_write)
     referenced_read_timing = timed(referenced_read)
+
+    def timed_referenced_write():
+        samples = []
+        for sequence in range(REPEATS):
+            new_event = event(order_id, count + 1 + sequence, include_order_id=True)
+            start = time.perf_counter_ns()
+            referenced_events.insert_one(new_event)
+            referenced_orders.update_one({"_id": order_id}, {"$inc": {"eventCount": 1}})
+            samples.append((time.perf_counter_ns() - start) / 1_000_000)
+            referenced_events.delete_one({"orderId": order_id, "eventId": new_event["eventId"]})
+            referenced_orders.update_one({"_id": order_id}, {"$inc": {"eventCount": -1}})
+        return timing_stats(samples)
+
+    referenced_update = timed_referenced_write()
 
     embedded.delete_many({"_id": order_id})
     referenced_orders.delete_many({"_id": order_id})
@@ -123,7 +147,7 @@ def main():
         "methodology": {
             "repeats": REPEATS,
             "eventCounts": EVENT_COUNTS,
-            "note": "Median and p95 client-measured milliseconds on one local MongoDB container. Referenced writes intentionally perform two writes: insert event plus increment the order counter. This is a design experiment, not a vendor benchmark.",
+            "note": "Median and p95 client-measured milliseconds on one local MongoDB container. Referenced writes intentionally perform two writes: insert event plus increment the order counter. Each repetition starts from the same event count; state reset happens outside the timed region. This is a design experiment, not a vendor benchmark.",
         },
         "environment": {
             "mongoImage": "mongo:8.0",
