@@ -205,18 +205,21 @@
 <text x="666.6" y="617" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">8s</text>
 <line x1="850.0" y1="599" x2="850.0" y2="605" stroke="#d0d5dd" stroke-width="1"/>
 <text x="850.0" y="617" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
-<circle cx="300.0" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="323.2" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="369.1" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="414.9" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="460.8" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="506.6" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="300.1" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="329.1" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="375.0" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="420.9" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="466.7" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="512.5" cy="602" r="3.2" fill="#16803c"/>
 <circle cx="529.2" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="552.4" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="598.2" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="644.0" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="689.9" cy="602" r="3.2" fill="#16803c"/>
-<circle cx="735.7" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="558.3" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="604.1" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="650.0" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="695.8" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="741.6" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="758.4" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="787.5" cy="602" r="3.2" fill="#16803c"/>
+<circle cx="833.3" cy="602" r="3.2" fill="#16803c"/>
 <text x="860" y="606" font-family="Arial" font-size="11" font-weight="700" fill="#16803c">incremental</text>
 <text x="288" y="660" text-anchor="end" font-family="Arial" font-size="12" fill="#101828">WriteTimeout 5s, naive handler</text>
 <line x1="300" y1="656" x2="850" y2="656" stroke="#d0d5dd" stroke-width="1"/>
@@ -229,10 +232,10 @@
 <line x1="850.0" y1="653" x2="850.0" y2="659" stroke="#d0d5dd" stroke-width="1"/>
 <text x="850.0" y="671" text-anchor="middle" font-family="Arial" font-size="9" fill="#667085">12s</text>
 <circle cx="345.9" cy="656" r="3.2" fill="#16803c"/>
-<circle cx="391.7" cy="656" r="3.2" fill="#16803c"/>
+<circle cx="391.8" cy="656" r="3.2" fill="#16803c"/>
 <circle cx="437.6" cy="656" r="3.2" fill="#16803c"/>
 <circle cx="483.4" cy="656" r="3.2" fill="#16803c"/>
-<line x1="571.0229147571035" y1="652" x2="579.0229147571035" y2="660" stroke="#b42318" stroke-width="2.4"/>
-<line x1="571.0229147571035" y1="660" x2="579.0229147571035" y2="652" stroke="#b42318" stroke-width="2.4"/>
+<line x1="571.0687442713107" y1="652" x2="579.0687442713107" y2="660" stroke="#b42318" stroke-width="2.4"/>
+<line x1="571.0687442713107" y1="660" x2="579.0687442713107" y2="652" stroke="#b42318" stroke-width="2.4"/>
 <text x="860" y="660" font-family="Arial" font-size="11" font-weight="700" fill="#b42318">stream killed</text>
 </svg>

@@ -2,60 +2,72 @@
   "label": "write-timeout-5s",
   "url": "http://server-timeout:8080/events-no-xaccel",
   "encoding": "identity",
-  "duration_ms": 10000,
-  "first_byte_ms": 1,
-  "total_bytes": 545,
+  "duration_ms": 12001,
+  "first_byte_ms": 2,
+  "total_bytes": 666,
   "reads": [
     {
-      "ms": 1,
+      "ms": 2,
       "bytes": 52
     },
     {
-      "ms": 507,
-      "bytes": 48
+      "ms": 636,
+      "bytes": 49
     },
     {
-      "ms": 1508,
-      "bytes": 48
+      "ms": 1636,
+      "bytes": 49
     },
     {
-      "ms": 2508,
-      "bytes": 48
+      "ms": 2637,
+      "bytes": 49
     },
     {
-      "ms": 3508,
-      "bytes": 48
+      "ms": 3637,
+      "bytes": 49
     },
     {
-      "ms": 4508,
-      "bytes": 48
+      "ms": 4637,
+      "bytes": 49
     },
     {
-      "ms": 5001,
+      "ms": 5002,
       "bytes": 13
     },
     {
-      "ms": 5507,
-      "bytes": 48
+      "ms": 5636,
+      "bytes": 49
     },
     {
-      "ms": 6507,
-      "bytes": 48
+      "ms": 6636,
+      "bytes": 49
     },
     {
-      "ms": 7507,
-      "bytes": 48
+      "ms": 7636,
+      "bytes": 49
     },
     {
-      "ms": 8508,
-      "bytes": 48
+      "ms": 8636,
+      "bytes": 49
     },
     {
-      "ms": 9508,
-      "bytes": 48
+      "ms": 9636,
+      "bytes": 49
+    },
+    {
+      "ms": 10002,
+      "bytes": 13
+    },
+    {
+      "ms": 10637,
+      "bytes": 49
+    },
+    {
+      "ms": 11636,
+      "bytes": 49
     }
   ],
   "end_reason": "window_end",
-  "measured_on": "2026-12-09",
-  "end_ms": 10000
+  "measured_on": "2026-12-10",
+  "end_ms": 12001
 }
