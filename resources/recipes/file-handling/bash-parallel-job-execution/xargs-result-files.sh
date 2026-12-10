@@ -22,7 +22,10 @@ xargs -P "$MAX_JOBS" -I {} bash -c '
     task="$2"
     "$0" "$task"
     rc=$?
-    echo "$rc" > "$1/status/$task.result"
+    # key on the percent-encoded task: path-like inputs (a/report.csv vs
+    # b/report.csv) must never share one result file
+    key=${task//%/%25}; key=${key//\//%2F}
+    echo "$rc" > "$1/status/$key.result"
 ' "$WORKER" "$WORK_DIR" {} < "$INPUT_FILE"
 xargs_rc=$?
 
@@ -34,7 +37,9 @@ for f in "$WORK_DIR/status"/*.result; do
     if [ "$(cat "$f")" = "0" ]; then
         success=$((success + 1))
     else
-        failed_list="$failed_list $(basename "$f" .result)"
+        name=$(basename "$f" .result)
+        name=${name//%2F/\/}; name=${name//%25/%}  # decode percent-encoding
+        failed_list="$failed_list $name"
     fi
 done
 echo "xargs exit status: $xargs_rc (123 = at least one child failed — no idea which)"
