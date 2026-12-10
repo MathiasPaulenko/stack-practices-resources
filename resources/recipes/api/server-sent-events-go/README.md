@@ -43,19 +43,22 @@ docker compose run --rm runner
 The runner writes one JSON per scenario into `results/`:
 
 - `matrix-direct.json` — correct handler, no proxy: incremental delivery baseline
-- `matrix-nginx-buffered.json` — nginx default buffering, no `X-Accel-Buffering` header: the production trap
+- `matrix-nginx-buffered.json` — nginx default buffering, no `X-Accel-Buffering` header: fine in nginx 1.27 with an HTTP/1.1 upstream
 - `matrix-nginx-xaccel.json` — same nginx, but the app sends `X-Accel-Buffering: no`
 - `matrix-nginx-unbuffered.json` — nginx with `proxy_buffering off`
 - `matrix-gzip-naive.json` / `matrix-gzip-aware.json` — gzip middleware without/with `Flush` propagation
-- `matrix-write-timeout.json` — `http.Server{WriteTimeout: 5s}` killing the stream mid-flight
+- `matrix-write-timeout.json` — correct handler survives `http.Server{WriteTimeout: 5s}` by re-arming the write deadline per write
+- `matrix-write-timeout-naive.json` — same server, naive handler: the stream dies on the deadline
+- `matrix-nginx-legacy.json` — HTTP/1.0 upstream with buffering: zero bytes in twelve seconds — the real trap
+- `matrix-nginx-legacy-unbuffered.json` — same HTTP/1.0 upstream with `proxy_buffering off`: flows
 - `churn-correct.json` / `churn-naive.json` — goroutines before/after 30 connect/disconnect cycles
 - `slow-consumer.json` — a client that stops reading, server-side drops and eviction timestamps
 
 To poke at it manually while the lab is up:
 
 ```bash
-docker compose exec server wget -q -O- http://nginx-buffered/events-no-xaccel   # nothing arrives
-docker compose exec server wget -q -O- http://nginx-unbuffered/events-no-xaccel # events every second
+docker compose exec server wget -q -O- http://nginx-buffered/events-no-xaccel   # events every second (nginx 1.27, h1.1 upstream)
+docker compose exec server wget -q -O- http://nginx-legacy/events-no-xaccel    # nothing arrives: HTTP/1.0 upstream + buffering
 ```
 
 ## Endpoints on the lab server

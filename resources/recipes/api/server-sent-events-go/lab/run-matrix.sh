@@ -12,11 +12,11 @@ sse-measure -label nginx-buffered-xaccel -url http://nginx-buffered/events      
 sse-measure -label nginx-unbuffered      -url http://nginx-unbuffered/events-no-xaccel  -duration 12s -out /results/matrix-nginx-unbuffered.json
 sse-measure -label nginx-gzip-on         -url http://nginx-gzip/events-no-xaccel         -duration 12s -encoding gzip -out /results/matrix-nginx-gzip.json
 sse-measure -label nginx-legacy-h1.0     -url http://nginx-legacy/events-no-xaccel       -duration 12s -out /results/matrix-nginx-legacy.json
-sse-measure -label gzip-naive            -url http://server:8080/gzip-naive/events      -duration 8s  -encoding gzip -out /results/matrix-gzip-naive.json
-sse-measure -label gzip-aware            -url http://server:8080/gzip-aware/events      -duration 8s  -encoding gzip -out /results/matrix-gzip-aware.json
+sse-measure -label gzip-naive            -url http://server:8080/gzip-naive/events      -duration 12s -encoding gzip -out /results/matrix-gzip-naive.json
+sse-measure -label gzip-aware            -url http://server:8080/gzip-aware/events      -duration 12s -encoding gzip -out /results/matrix-gzip-aware.json
 sse-measure -label nginx-legacy-h1.0-unbuffered -url http://nginx-legacy-unbuffered/events-no-xaccel -duration 12s -out /results/matrix-nginx-legacy-unbuffered.json
-sse-measure -label write-timeout-5s      -url http://server-timeout:8080/events-no-xaccel -duration 10s -out /results/matrix-write-timeout.json
-sse-measure -label write-timeout-naive   -url http://server-timeout:8080/events-naive     -duration 10s -out /results/matrix-write-timeout-naive.json
+sse-measure -label write-timeout-5s      -url http://server-timeout:8080/events-no-xaccel -duration 12s -out /results/matrix-write-timeout.json
+sse-measure -label write-timeout-naive   -url http://server-timeout:8080/events-naive     -duration 12s -out /results/matrix-write-timeout-naive.json
 
 # --- connect/disconnect churn: does cleanup actually happen? ---
 sse-churn -label churn-correct -url http://server:8080/events       -stats-url http://server:8080/debug/stats -cycles 30 -out /results/churn-correct.json
