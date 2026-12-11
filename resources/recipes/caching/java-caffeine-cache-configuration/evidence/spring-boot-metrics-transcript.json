@@ -1,0 +1,196 @@
+{
+  "capturedAt": "2026-12-11T01:51:38.770244+00:00",
+  "springBootVersion": "3.5.8",
+  "caffeineVersion": "3.3.1",
+  "javaVersion": "17.0.21.1",
+  "steps": [
+    {
+      "step": "lazy metric before cache creation",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:lazy",
+      "status": 404,
+      "body": ""
+    },
+    {
+      "step": "users metric before touch",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:users",
+      "status": 200,
+      "body": {
+        "name": "cache.gets",
+        "description": "The number of times cache lookup methods have returned a cached (hit) or uncached (newly loaded or null) value (miss).",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ],
+        "availableTags": [
+          {
+            "tag": "result",
+            "values": [
+              "hit",
+              "miss"
+            ]
+          },
+          {
+            "tag": "cache.manager",
+            "values": [
+              "cacheManager"
+            ]
+          },
+          {
+            "tag": "cache",
+            "values": [
+              "users"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "sessions metric before touch",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:sessions",
+      "status": 404,
+      "body": ""
+    },
+    {
+      "step": "touch registered caches",
+      "method": "GET",
+      "path": "/touch",
+      "status": 200,
+      "body": {
+        "usersGetCalls": 2,
+        "sessionsGetCalls": 2
+      }
+    },
+    {
+      "step": "users metric after touch",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:users",
+      "status": 200,
+      "body": {
+        "name": "cache.gets",
+        "description": "The number of times cache lookup methods have returned a cached (hit) or uncached (newly loaded or null) value (miss).",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 2.0
+          }
+        ],
+        "availableTags": [
+          {
+            "tag": "result",
+            "values": [
+              "hit",
+              "miss"
+            ]
+          },
+          {
+            "tag": "cache.manager",
+            "values": [
+              "cacheManager"
+            ]
+          },
+          {
+            "tag": "cache",
+            "values": [
+              "users"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "sessions metric after touch",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:sessions",
+      "status": 404,
+      "body": ""
+    },
+    {
+      "step": "users hits after touch",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:users&tag=result:hit",
+      "status": 200,
+      "body": {
+        "name": "cache.gets",
+        "description": "The number of times cache lookup methods have returned a cached (hit) or uncached (newly loaded or null) value (miss).",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 1.0
+          }
+        ],
+        "availableTags": [
+          {
+            "tag": "cache.manager",
+            "values": [
+              "cacheManager"
+            ]
+          },
+          {
+            "tag": "cache",
+            "values": [
+              "users"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "users misses after touch",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:users&tag=result:miss",
+      "status": 200,
+      "body": {
+        "name": "cache.gets",
+        "description": "The number of times cache lookup methods have returned a cached (hit) or uncached (newly loaded or null) value (miss).",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 1.0
+          }
+        ],
+        "availableTags": [
+          {
+            "tag": "cache.manager",
+            "values": [
+              "cacheManager"
+            ]
+          },
+          {
+            "tag": "cache",
+            "values": [
+              "users"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "touch lazy cache",
+      "method": "GET",
+      "path": "/touch-lazy",
+      "status": 200,
+      "body": {
+        "lazyGetCalls": 2
+      }
+    },
+    {
+      "step": "lazy metric after cache creation",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.gets?tag=name:lazy",
+      "status": 404,
+      "body": ""
+    },
+    {
+      "step": "lazy cache size after creation",
+      "method": "GET",
+      "path": "/actuator/metrics/cache.size?tag=name:lazy",
+      "status": 404,
+      "body": ""
+    }
+  ]
+}

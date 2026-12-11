@@ -1,0 +1,14 @@
+2026-12-11T09:51:18.267+08:00  INFO 15956 --- [           main] s.caffeinelab.SpringBootMetricsDemo      : Starting SpringBootMetricsDemo using Java 17.0.21.1 with PID 15956 (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\caching\java-caffeine-cache-configuration\spring-metrics-demo\target\classes started by mathi in D:\Proyectos\codigo\stack-practices-resources\resources\recipes\caching\java-caffeine-cache-configuration\spring-metrics-demo)
+2026-12-11T09:51:18.268+08:00  INFO 15956 --- [           main] s.caffeinelab.SpringBootMetricsDemo      : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T09:51:18.665+08:00  INFO 15956 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18080 (http)
+2026-12-11T09:51:18.670+08:00  INFO 15956 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T09:51:18.670+08:00  INFO 15956 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.49]
+2026-12-11T09:51:18.689+08:00  INFO 15956 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-11T09:51:18.689+08:00  INFO 15956 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 405 ms
+2026-12-11T09:51:18.851+08:00  WARN 15956 --- [           main] i.m.c.i.b.cache.CaffeineCacheMetrics     : The cache 'sessions' is not recording statistics. No meters except 'cache.size' will be registered. Call 'Caffeine#recordStats()' prior to building the cache for metrics to be recorded.
+2026-12-11T09:51:18.875+08:00  INFO 15956 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T09:51:18.898+08:00  INFO 15956 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18080 (http) with context path '/'
+2026-12-11T09:51:18.904+08:00  INFO 15956 --- [           main] s.caffeinelab.SpringBootMetricsDemo      : Started SpringBootMetricsDemo in 0.808 seconds (process running for 0.927)
+2026-12-11T09:51:38.578+08:00  INFO 15956 --- [io-18080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T09:51:38.578+08:00  INFO 15956 --- [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T09:51:38.578+08:00  INFO 15956 --- [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
