@@ -21,8 +21,8 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class CaffeineLab {
   private static final int CACHE_SIZE = 100;
   private static final int HOT_KEYS = 50;
-  private static final int SCAN_KEYS = 300;
-  private static final int WARM_ROUNDS = 20;
+  private static final int SCAN_KEYS = 100;
+  private static final int WARM_ROUNDS = 30;
 
   private CaffeineLab() {
   }
@@ -38,6 +38,28 @@ public final class CaffeineLab {
   }
 
   private static void scanResistance() {
+    int trials = 10;
+    int[] caffeineHits = new int[trials];
+    int[] lruHits = new int[trials];
+    for (int trial = 0; trial < trials; trial++) {
+      ScanResult result = runScanTrial();
+      caffeineHits[trial] = result.caffeineHits();
+      lruHits[trial] = result.lruHits();
+    }
+
+    System.out.println("[scan]");
+    System.out.println("cacheSize=" + CACHE_SIZE);
+    System.out.println("hotKeys=" + HOT_KEYS);
+    System.out.println("scanKeys=" + SCAN_KEYS);
+    System.out.println("warmRounds=" + WARM_ROUNDS);
+    System.out.println("trials=" + trials);
+    System.out.println("caffeineHotHitsByTrial=" + java.util.Arrays.toString(caffeineHits));
+    System.out.println("lruHotHitsByTrial=" + java.util.Arrays.toString(lruHits));
+    System.out.println("caffeineHotHitsMedian=" + median(caffeineHits));
+    System.out.println("lruHotHitsMedian=" + median(lruHits));
+  }
+
+  private static ScanResult runScanTrial() {
     Cache<String, Integer> caffeine = Caffeine.newBuilder()
         .maximumSize(CACHE_SIZE)
         .build();
@@ -52,8 +74,10 @@ public final class CaffeineLab {
 
     for (int i = 0; i < SCAN_KEYS; i++) {
       accessCaffeine(caffeine, "scan-" + i);
+      caffeine.cleanUp();
       accessLru(lru, "scan-" + i);
     }
+    caffeine.cleanUp();
 
     int caffeineHits = 0;
     int lruHits = 0;
@@ -65,14 +89,16 @@ public final class CaffeineLab {
         lruHits++;
       }
     }
+    return new ScanResult(caffeineHits, lruHits);
+  }
 
-    System.out.println("[scan]");
-    System.out.println("cacheSize=" + CACHE_SIZE);
-    System.out.println("hotKeys=" + HOT_KEYS);
-    System.out.println("scanKeys=" + SCAN_KEYS);
-    System.out.println("warmRounds=" + WARM_ROUNDS);
-    System.out.println("caffeineHotHitsAfterScan=" + caffeineHits);
-    System.out.println("lruHotHitsAfterScan=" + lruHits);
+  private static int median(int[] values) {
+    int[] copy = java.util.Arrays.copyOf(values, values.length);
+    java.util.Arrays.sort(copy);
+    return copy[copy.length / 2];
+  }
+
+  private record ScanResult(int caffeineHits, int lruHits) {
   }
 
   private static void concurrentMisses() throws Exception {
@@ -206,7 +232,9 @@ public final class CaffeineLab {
   }
 
   private static void accessLru(LruCache<String, Integer> cache, String key) {
-    cache.computeIfAbsent(key, ignored -> 1);
+    if (cache.get(key) == null) {
+      cache.put(key, 1);
+    }
   }
 
   private static String slowLoad(String key, AtomicInteger invocations) {

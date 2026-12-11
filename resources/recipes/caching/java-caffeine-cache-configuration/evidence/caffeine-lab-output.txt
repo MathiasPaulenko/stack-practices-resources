@@ -3,18 +3,21 @@ javaVersion=17.0.21.1
 [scan]
 cacheSize=100
 hotKeys=50
-scanKeys=300
-warmRounds=20
-caffeineHotHitsAfterScan=50
-lruHotHitsAfterScan=0
+scanKeys=100
+warmRounds=30
+trials=10
+caffeineHotHitsByTrial=[33, 50, 50, 50, 50, 50, 50, 50, 50, 50]
+lruHotHitsByTrial=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+caffeineHotHitsMedian=50
+lruHotHitsMedian=0
 [misses]
 callers=50
 loadingCacheLoaderInvocations=1
 naiveLoaderInvocations=50
 [refresh]
 loaderSleepMillis=120
-expireAfterWriteBlockingReadMillis=124
-refreshAfterWriteStaleReadMillis=3
+expireAfterWriteBlockingReadMillis=123
+refreshAfterWriteStaleReadMillis=2
 expireLoaderInvocations=2
 refreshLoaderInvocations=2
 [lazy-expiry]
