@@ -1,0 +1,14 @@
+$ python tools/build_fixtures.py --out fixtures
+built 24 fixtures in fixtures
+$ python -m upload_lab --fixtures fixtures/manifest.json --runtime all --out evidence/upload-matrix.json
+[run] fixtures=24 runtimes=python,nodejs,java
+[runtime agreement] 24/24 fixtures agree
+[pipeline] extension_only: invalid accepted 17/19; valid accepted 5/5
+[pipeline] mime_only: invalid accepted 17/19; valid accepted 5/5
+[pipeline] magic_only: invalid accepted 13/19; valid accepted 4/5
+[pipeline] full_pipeline: invalid accepted 0/19; valid accepted 5/5
+[evidence] wrote evidence\upload-matrix.json
+$ python tools/render_matrix.py --evidence evidence/upload-matrix.json --out assets
+rendered 4 matrix SVGs in assets
+$ python tools/verify_exif.py fixtures/files/exif-gps.jpg evidence/exif-report.json evidence/exif-gps-reencoded.jpg
+exif before=True gps_before=True exif_after=False gps_after=False

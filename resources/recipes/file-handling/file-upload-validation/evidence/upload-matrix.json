@@ -1,0 +1,2558 @@
+{
+  "generated_at": "2026-12-11T03:57:49+00:00",
+  "manifest_generated_at": "2026-12-11T03:57:34+00:00",
+  "manifest_sha256": "afd4e4f1d688ac821204e6668ee410284957bfb29e91dac84f0fb1a608181332",
+  "methodology": {
+    "command": "python -m upload_lab --fixtures fixtures\\manifest.json --runtime python --out evidence\\upload-matrix.json",
+    "policy": {
+      "max_file_bytes": 5242880,
+      "max_pixels": 25000000,
+      "max_archive_uncompressed_bytes": 1048576,
+      "max_archive_entries": 20,
+      "allowed_extensions": [
+        "jpg",
+        "jpeg",
+        "pdf",
+        "png",
+        "svg",
+        "zip"
+      ]
+    },
+    "versions": {
+      "python": "3.15.2",
+      "nodejs": "v26.13.1",
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS"
+    },
+    "notes": "Validators inspect archives in memory and never write entries before the complete archive policy passes."
+  },
+  "runtimes": [
+    "python"
+  ],
+  "runtime_agreement": {
+    "total_fixtures": 24,
+    "agreeing_fixtures": 24,
+    "disagreements": []
+  },
+  "pipeline_summary": {
+    "extension_only": {
+      "valid_accepted": 5,
+      "valid_total": 5,
+      "invalid_accepted": 17,
+      "invalid_total": 19
+    },
+    "mime_only": {
+      "valid_accepted": 5,
+      "valid_total": 5,
+      "invalid_accepted": 17,
+      "invalid_total": 19
+    },
+    "magic_only": {
+      "valid_accepted": 4,
+      "valid_total": 5,
+      "invalid_accepted": 13,
+      "invalid_total": 19
+    },
+    "full_pipeline": {
+      "valid_accepted": 5,
+      "valid_total": 5,
+      "invalid_accepted": 0,
+      "invalid_total": 19
+    }
+  },
+  "rows": [
+    {
+      "id": "valid-png",
+      "kind": "valid",
+      "original_filename": "valid-png.png",
+      "declared_mime": "image/png",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "accepted": true,
+      "reject_layer": null,
+      "reason": null,
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "pass"
+        },
+        "image_privacy": {
+          "status": "pass"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": 256,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-png.png",
+          "original_filename": "valid-png.png",
+          "declared_mime": "image/png",
+          "size_bytes": 79,
+          "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+          "accepted": true,
+          "reject_layer": null,
+          "reason": null,
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "pass"
+            },
+            "image_privacy": {
+              "status": "pass"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": 256,
+          "storage_key": "generated-server-side"
+        }
+      }
+    },
+    {
+      "id": "valid-jpeg",
+      "kind": "valid",
+      "original_filename": "valid-jpeg.jpg",
+      "declared_mime": "image/jpeg",
+      "sha256": "730a650bf1f01622b553a6a7a81adbbdc8073d9dd51f68c4a14a000c569b9aa9",
+      "size_bytes": 633,
+      "accepted": true,
+      "reject_layer": null,
+      "reason": null,
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "pass"
+        },
+        "image_privacy": {
+          "status": "pass"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": 256,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-jpeg.jpg",
+          "original_filename": "valid-jpeg.jpg",
+          "declared_mime": "image/jpeg",
+          "size_bytes": 633,
+          "sha256": "730a650bf1f01622b553a6a7a81adbbdc8073d9dd51f68c4a14a000c569b9aa9",
+          "accepted": true,
+          "reject_layer": null,
+          "reason": null,
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "pass"
+            },
+            "image_privacy": {
+              "status": "pass"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": 256,
+          "storage_key": "generated-server-side"
+        }
+      }
+    },
+    {
+      "id": "valid-pdf",
+      "kind": "valid",
+      "original_filename": "valid.pdf",
+      "declared_mime": "application/pdf",
+      "sha256": "f9ec63a22f7005e781e039f6c01894ff46e9b02bc32fc1db6ef0b51fc2efcd6d",
+      "size_bytes": 327,
+      "accepted": true,
+      "reject_layer": null,
+      "reason": null,
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid.pdf",
+          "original_filename": "valid.pdf",
+          "declared_mime": "application/pdf",
+          "size_bytes": 327,
+          "sha256": "f9ec63a22f7005e781e039f6c01894ff46e9b02bc32fc1db6ef0b51fc2efcd6d",
+          "accepted": true,
+          "reject_layer": null,
+          "reason": null,
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": "generated-server-side"
+        }
+      }
+    },
+    {
+      "id": "valid-svg",
+      "kind": "valid",
+      "original_filename": "safe.svg",
+      "declared_mime": "image/svg+xml",
+      "sha256": "77f83454eb82046639eb0cc055fa196d9f31d3d59af3abe258aedd1e5f6c7282",
+      "size_bytes": 113,
+      "accepted": true,
+      "reject_layer": null,
+      "reason": null,
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass",
+          "detail": "text format; no binary signature"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "svg_content": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\safe.svg",
+          "original_filename": "safe.svg",
+          "declared_mime": "image/svg+xml",
+          "size_bytes": 113,
+          "sha256": "77f83454eb82046639eb0cc055fa196d9f31d3d59af3abe258aedd1e5f6c7282",
+          "accepted": true,
+          "reject_layer": null,
+          "reason": null,
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass",
+              "detail": "text format; no binary signature"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "svg_content": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": "generated-server-side"
+        }
+      }
+    },
+    {
+      "id": "valid-archive",
+      "kind": "valid",
+      "original_filename": "valid-archive.zip",
+      "declared_mime": "application/zip",
+      "sha256": "fc7c33e7ba6ae9e0e1b53d58abfbd2f1a31b549e0e67cbe211a5ff236aad0093",
+      "size_bytes": 139,
+      "accepted": true,
+      "reject_layer": null,
+      "reason": null,
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "archive_policy": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 1,
+        "uncompressed_bytes": 19,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-archive.zip",
+          "original_filename": "valid-archive.zip",
+          "declared_mime": "application/zip",
+          "size_bytes": 139,
+          "sha256": "fc7c33e7ba6ae9e0e1b53d58abfbd2f1a31b549e0e67cbe211a5ff236aad0093",
+          "accepted": true,
+          "reject_layer": null,
+          "reason": null,
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "archive_policy": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 1,
+            "uncompressed_bytes": 19,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": "generated-server-side"
+        }
+      }
+    },
+    {
+      "id": "zero-byte-png",
+      "kind": "invalid",
+      "original_filename": "zero-byte.png",
+      "declared_mime": "image/png",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "accepted": false,
+      "reject_layer": "size",
+      "reason": "empty file",
+      "layers": {
+        "size": {
+          "status": "fail",
+          "detail": "empty file"
+        },
+        "filename": {
+          "status": "not_evaluated"
+        },
+        "extension": {
+          "status": "not_evaluated"
+        },
+        "declared_mime": {
+          "status": "not_evaluated"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\zero-byte.png",
+          "original_filename": "zero-byte.png",
+          "declared_mime": "image/png",
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "accepted": false,
+          "reject_layer": "size",
+          "reason": "empty file",
+          "layers": {
+            "size": {
+              "status": "fail",
+              "detail": "empty file"
+            },
+            "filename": {
+              "status": "not_evaluated"
+            },
+            "extension": {
+              "status": "not_evaluated"
+            },
+            "declared_mime": {
+              "status": "not_evaluated"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "honest-text-as-png",
+      "kind": "invalid",
+      "original_filename": "text-as-png.png",
+      "declared_mime": "text/plain",
+      "sha256": "15564a279bfe0d033c917a3d701f4f2e5f543107b6fd45cc4a137bc7e9adb168",
+      "size_bytes": 34,
+      "accepted": false,
+      "reject_layer": "declared_mime",
+      "reason": "declared text/plain, expected image/png",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "fail",
+          "detail": "declared text/plain, expected image/png"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\text-as-png.png",
+          "original_filename": "text-as-png.png",
+          "declared_mime": "text/plain",
+          "size_bytes": 34,
+          "sha256": "15564a279bfe0d033c917a3d701f4f2e5f543107b6fd45cc4a137bc7e9adb168",
+          "accepted": false,
+          "reject_layer": "declared_mime",
+          "reason": "declared text/plain, expected image/png",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "fail",
+              "detail": "declared text/plain, expected image/png"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "renamed-text-as-png",
+      "kind": "invalid",
+      "original_filename": "text-as-png.png",
+      "declared_mime": "image/png",
+      "sha256": "15564a279bfe0d033c917a3d701f4f2e5f543107b6fd45cc4a137bc7e9adb168",
+      "size_bytes": 34,
+      "accepted": false,
+      "reject_layer": "magic_bytes",
+      "reason": "detected unknown, expected image/png",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "fail",
+          "detail": "detected unknown, expected image/png"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\text-as-png.png",
+          "original_filename": "text-as-png.png",
+          "declared_mime": "image/png",
+          "size_bytes": 34,
+          "sha256": "15564a279bfe0d033c917a3d701f4f2e5f543107b6fd45cc4a137bc7e9adb168",
+          "accepted": false,
+          "reject_layer": "magic_bytes",
+          "reason": "detected unknown, expected image/png",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "fail",
+              "detail": "detected unknown, expected image/png"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "truncated-png",
+      "kind": "invalid",
+      "original_filename": "truncated-png.png",
+      "declared_mime": "image/png",
+      "sha256": "bf2f0ca3935efb3bf466aafa116e2502339f5f6544e1f3ed2a57f990a33d28ac",
+      "size_bytes": 24,
+      "accepted": false,
+      "reject_layer": "structure",
+      "reason": "truncated PNG chunk",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "fail",
+          "detail": "truncated PNG chunk"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\truncated-png.png",
+          "original_filename": "truncated-png.png",
+          "declared_mime": "image/png",
+          "size_bytes": 24,
+          "sha256": "bf2f0ca3935efb3bf466aafa116e2502339f5f6544e1f3ed2a57f990a33d28ac",
+          "accepted": false,
+          "reject_layer": "structure",
+          "reason": "truncated PNG chunk",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "fail",
+              "detail": "truncated PNG chunk"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "magic-only-png",
+      "kind": "invalid",
+      "original_filename": "magic-only-png.png",
+      "declared_mime": "image/png",
+      "sha256": "e7d7fa3b00ef3809cc7df01fbb62c8039d1bc19a3c08a30090f38dcc1d62cb95",
+      "size_bytes": 22,
+      "accepted": false,
+      "reject_layer": "structure",
+      "reason": "truncated PNG chunk",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "fail",
+          "detail": "truncated PNG chunk"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\magic-only-png.png",
+          "original_filename": "magic-only-png.png",
+          "declared_mime": "image/png",
+          "size_bytes": 22,
+          "sha256": "e7d7fa3b00ef3809cc7df01fbb62c8039d1bc19a3c08a30090f38dcc1d62cb95",
+          "accepted": false,
+          "reject_layer": "structure",
+          "reason": "truncated PNG chunk",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "fail",
+              "detail": "truncated PNG chunk"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "pixel-flood-png",
+      "kind": "invalid",
+      "original_filename": "pixel-flood.png",
+      "declared_mime": "image/png",
+      "sha256": "2c05a64f405a2bf41f483f17fc4ac517566b39ef59ee17cda1882e74ee0b50a1",
+      "size_bytes": 85323,
+      "accepted": false,
+      "reject_layer": "image_dimensions",
+      "reason": "26000000 pixels exceeds 25000000",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "fail",
+          "detail": "26000000 pixels exceeds 25000000"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": 26000000,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\pixel-flood.png",
+          "original_filename": "pixel-flood.png",
+          "declared_mime": "image/png",
+          "size_bytes": 85323,
+          "sha256": "2c05a64f405a2bf41f483f17fc4ac517566b39ef59ee17cda1882e74ee0b50a1",
+          "accepted": false,
+          "reject_layer": "image_dimensions",
+          "reason": "26000000 pixels exceeds 25000000",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "fail",
+              "detail": "26000000 pixels exceeds 25000000"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": 26000000,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "exif-gps-jpeg",
+      "kind": "invalid",
+      "original_filename": "exif-gps.jpg",
+      "declared_mime": "image/jpeg",
+      "sha256": "7550767f52caa79313bc77e0e11ba0263f4ab50a3d409513ae2ce809b2cda695",
+      "size_bytes": 767,
+      "accepted": false,
+      "reject_layer": "image_privacy",
+      "reason": "EXIF metadata present; re-encode before accepting",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "image_dimensions": {
+          "status": "pass"
+        },
+        "image_privacy": {
+          "status": "fail",
+          "detail": "EXIF metadata present; re-encode before accepting"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": 256,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\exif-gps.jpg",
+          "original_filename": "exif-gps.jpg",
+          "declared_mime": "image/jpeg",
+          "size_bytes": 767,
+          "sha256": "7550767f52caa79313bc77e0e11ba0263f4ab50a3d409513ae2ce809b2cda695",
+          "accepted": false,
+          "reject_layer": "image_privacy",
+          "reason": "EXIF metadata present; re-encode before accepting",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "image_dimensions": {
+              "status": "pass"
+            },
+            "image_privacy": {
+              "status": "fail",
+              "detail": "EXIF metadata present; re-encode before accepting"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": 256,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "svg-script",
+      "kind": "invalid",
+      "original_filename": "script.svg",
+      "declared_mime": "image/svg+xml",
+      "sha256": "8391d2a55163da47a5e056d0fb92f60e2f3fc81b16cece5ba5ab6b1bcc5a4923",
+      "size_bytes": 77,
+      "accepted": false,
+      "reject_layer": "svg_content",
+      "reason": "active content",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass",
+          "detail": "text format; no binary signature"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "svg_content": {
+          "status": "fail",
+          "detail": "active content"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\script.svg",
+          "original_filename": "script.svg",
+          "declared_mime": "image/svg+xml",
+          "size_bytes": 77,
+          "sha256": "8391d2a55163da47a5e056d0fb92f60e2f3fc81b16cece5ba5ab6b1bcc5a4923",
+          "accepted": false,
+          "reject_layer": "svg_content",
+          "reason": "active content",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass",
+              "detail": "text format; no binary signature"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "svg_content": {
+              "status": "fail",
+              "detail": "active content"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "svg-external-reference",
+      "kind": "invalid",
+      "original_filename": "external.svg",
+      "declared_mime": "image/svg+xml",
+      "sha256": "d00372e93e25fbebefda2469ed66316760a3275c9e76936d3d78e5ef7f8f8483",
+      "size_bytes": 169,
+      "accepted": false,
+      "reject_layer": "svg_content",
+      "reason": "external reference",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass",
+          "detail": "text format; no binary signature"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "svg_content": {
+          "status": "fail",
+          "detail": "external reference"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\external.svg",
+          "original_filename": "external.svg",
+          "declared_mime": "image/svg+xml",
+          "size_bytes": 169,
+          "sha256": "d00372e93e25fbebefda2469ed66316760a3275c9e76936d3d78e5ef7f8f8483",
+          "accepted": false,
+          "reject_layer": "svg_content",
+          "reason": "external reference",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass",
+              "detail": "text format; no binary signature"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "svg_content": {
+              "status": "fail",
+              "detail": "external reference"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "svg-entity",
+      "kind": "invalid",
+      "original_filename": "entity.svg",
+      "declared_mime": "image/svg+xml",
+      "sha256": "816d7b90c292fb4d5642e210a2eece8641dc358a1989e8bc196cb5c94fea3ac8",
+      "size_bytes": 124,
+      "accepted": false,
+      "reject_layer": "svg_content",
+      "reason": "doctype or entity declaration",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass",
+          "detail": "text format; no binary signature"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "svg_content": {
+          "status": "fail",
+          "detail": "doctype or entity declaration"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\entity.svg",
+          "original_filename": "entity.svg",
+          "declared_mime": "image/svg+xml",
+          "size_bytes": 124,
+          "sha256": "816d7b90c292fb4d5642e210a2eece8641dc358a1989e8bc196cb5c94fea3ac8",
+          "accepted": false,
+          "reject_layer": "svg_content",
+          "reason": "doctype or entity declaration",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass",
+              "detail": "text format; no binary signature"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "svg_content": {
+              "status": "fail",
+              "detail": "doctype or entity declaration"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "zip-slip",
+      "kind": "invalid",
+      "original_filename": "zip-slip.zip",
+      "declared_mime": "application/zip",
+      "sha256": "3429b4954f3e725f3d3a0ba5eccf264d141df76e7d2a5637ba6daa129eb97344",
+      "size_bytes": 149,
+      "accepted": false,
+      "reject_layer": "archive_policy",
+      "reason": "unsafe entry name: path traversal",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "archive_policy": {
+          "status": "fail",
+          "detail": "unsafe entry name: path traversal"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\zip-slip.zip",
+          "original_filename": "zip-slip.zip",
+          "declared_mime": "application/zip",
+          "size_bytes": 149,
+          "sha256": "3429b4954f3e725f3d3a0ba5eccf264d141df76e7d2a5637ba6daa129eb97344",
+          "accepted": false,
+          "reject_layer": "archive_policy",
+          "reason": "unsafe entry name: path traversal",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "archive_policy": {
+              "status": "fail",
+              "detail": "unsafe entry name: path traversal"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "zip-bomb",
+      "kind": "invalid",
+      "original_filename": "zip-bomb.zip",
+      "declared_mime": "application/zip",
+      "sha256": "99835f50a349afb07a6054b84902d2dd9fa1ea0e0558d3cc1d76e46b9411c37e",
+      "size_bytes": 2165,
+      "accepted": false,
+      "reject_layer": "archive_policy",
+      "reason": "uncompressed size cap exceeded",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "archive_policy": {
+          "status": "fail",
+          "detail": "uncompressed size cap exceeded"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 2097152,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\zip-bomb.zip",
+          "original_filename": "zip-bomb.zip",
+          "declared_mime": "application/zip",
+          "size_bytes": 2165,
+          "sha256": "99835f50a349afb07a6054b84902d2dd9fa1ea0e0558d3cc1d76e46b9411c37e",
+          "accepted": false,
+          "reject_layer": "archive_policy",
+          "reason": "uncompressed size cap exceeded",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "archive_policy": {
+              "status": "fail",
+              "detail": "uncompressed size cap exceeded"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 2097152,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "zip-too-many-entries",
+      "kind": "invalid",
+      "original_filename": "zip-too-many-entries.zip",
+      "declared_mime": "application/zip",
+      "sha256": "103f6174850f9a07c391960f13950b64a243eeec526931b45fd78b3d6502dbda",
+      "size_bytes": 2185,
+      "accepted": false,
+      "reject_layer": "archive_policy",
+      "reason": "too many entries",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "archive_policy": {
+          "status": "fail",
+          "detail": "too many entries"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 21,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\zip-too-many-entries.zip",
+          "original_filename": "zip-too-many-entries.zip",
+          "declared_mime": "application/zip",
+          "size_bytes": 2185,
+          "sha256": "103f6174850f9a07c391960f13950b64a243eeec526931b45fd78b3d6502dbda",
+          "accepted": false,
+          "reject_layer": "archive_policy",
+          "reason": "too many entries",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "archive_policy": {
+              "status": "fail",
+              "detail": "too many entries"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 21,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "zip-symlink",
+      "kind": "invalid",
+      "original_filename": "zip-symlink.zip",
+      "declared_mime": "application/zip",
+      "sha256": "8aeb0baba75766783f5ede226e98c1a37d5d65268502d0e36f7c7ec59d0cd168",
+      "size_bytes": 234,
+      "accepted": false,
+      "reject_layer": "archive_policy",
+      "reason": "symlink entry",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "pass"
+        },
+        "extension": {
+          "status": "pass"
+        },
+        "declared_mime": {
+          "status": "pass"
+        },
+        "magic_bytes": {
+          "status": "pass"
+        },
+        "structure": {
+          "status": "pass"
+        },
+        "archive_policy": {
+          "status": "fail",
+          "detail": "symlink entry"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 1,
+        "uncompressed_bytes": 5,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\zip-symlink.zip",
+          "original_filename": "zip-symlink.zip",
+          "declared_mime": "application/zip",
+          "size_bytes": 234,
+          "sha256": "8aeb0baba75766783f5ede226e98c1a37d5d65268502d0e36f7c7ec59d0cd168",
+          "accepted": false,
+          "reject_layer": "archive_policy",
+          "reason": "symlink entry",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "pass"
+            },
+            "extension": {
+              "status": "pass"
+            },
+            "declared_mime": {
+              "status": "pass"
+            },
+            "magic_bytes": {
+              "status": "pass"
+            },
+            "structure": {
+              "status": "pass"
+            },
+            "archive_policy": {
+              "status": "fail",
+              "detail": "symlink entry"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 1,
+            "uncompressed_bytes": 5,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "php-double-extension",
+      "kind": "invalid",
+      "original_filename": "evil.php.png",
+      "declared_mime": "image/png",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "accepted": false,
+      "reject_layer": "filename",
+      "reason": "deceptive executable intermediate extension",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "fail",
+          "detail": "deceptive executable intermediate extension"
+        },
+        "extension": {
+          "status": "not_evaluated"
+        },
+        "declared_mime": {
+          "status": "not_evaluated"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-png.png",
+          "original_filename": "evil.php.png",
+          "declared_mime": "image/png",
+          "size_bytes": 79,
+          "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+          "accepted": false,
+          "reject_layer": "filename",
+          "reason": "deceptive executable intermediate extension",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "fail",
+              "detail": "deceptive executable intermediate extension"
+            },
+            "extension": {
+              "status": "not_evaluated"
+            },
+            "declared_mime": {
+              "status": "not_evaluated"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "path-separator-filename",
+      "kind": "invalid",
+      "original_filename": "../valid.png",
+      "declared_mime": "image/png",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "accepted": false,
+      "reject_layer": "filename",
+      "reason": "path separator or NUL",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "fail",
+          "detail": "path separator or NUL"
+        },
+        "extension": {
+          "status": "not_evaluated"
+        },
+        "declared_mime": {
+          "status": "not_evaluated"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-png.png",
+          "original_filename": "../valid.png",
+          "declared_mime": "image/png",
+          "size_bytes": 79,
+          "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+          "accepted": false,
+          "reject_layer": "filename",
+          "reason": "path separator or NUL",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "fail",
+              "detail": "path separator or NUL"
+            },
+            "extension": {
+              "status": "not_evaluated"
+            },
+            "declared_mime": {
+              "status": "not_evaluated"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "windows-reserved-filename",
+      "kind": "invalid",
+      "original_filename": "CON.png",
+      "declared_mime": "image/png",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "accepted": false,
+      "reject_layer": "filename",
+      "reason": "reserved Windows device name",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "fail",
+          "detail": "reserved Windows device name"
+        },
+        "extension": {
+          "status": "not_evaluated"
+        },
+        "declared_mime": {
+          "status": "not_evaluated"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-png.png",
+          "original_filename": "CON.png",
+          "declared_mime": "image/png",
+          "size_bytes": 79,
+          "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+          "accepted": false,
+          "reject_layer": "filename",
+          "reason": "reserved Windows device name",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "fail",
+              "detail": "reserved Windows device name"
+            },
+            "extension": {
+              "status": "not_evaluated"
+            },
+            "declared_mime": {
+              "status": "not_evaluated"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "unicode-rlo-filename",
+      "kind": "invalid",
+      "original_filename": "invoice_‮gnp.png",
+      "declared_mime": "image/png",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "accepted": false,
+      "reject_layer": "filename",
+      "reason": "control or bidirectional override character",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "fail",
+          "detail": "control or bidirectional override character"
+        },
+        "extension": {
+          "status": "not_evaluated"
+        },
+        "declared_mime": {
+          "status": "not_evaluated"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-png.png",
+          "original_filename": "invoice_‮gnp.png",
+          "declared_mime": "image/png",
+          "size_bytes": 79,
+          "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+          "accepted": false,
+          "reject_layer": "filename",
+          "reason": "control or bidirectional override character",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "fail",
+              "detail": "control or bidirectional override character"
+            },
+            "extension": {
+              "status": "not_evaluated"
+            },
+            "declared_mime": {
+              "status": "not_evaluated"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    },
+    {
+      "id": "trailing-dot-filename",
+      "kind": "invalid",
+      "original_filename": "valid.png.",
+      "declared_mime": "image/png",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "accepted": false,
+      "reject_layer": "filename",
+      "reason": "trailing or leading normalization characters",
+      "layers": {
+        "size": {
+          "status": "pass"
+        },
+        "filename": {
+          "status": "fail",
+          "detail": "trailing or leading normalization characters"
+        },
+        "extension": {
+          "status": "not_evaluated"
+        },
+        "declared_mime": {
+          "status": "not_evaluated"
+        },
+        "magic_bytes": {
+          "status": "not_evaluated"
+        },
+        "structure": {
+          "status": "not_evaluated"
+        },
+        "image_dimensions": {
+          "status": "not_evaluated"
+        },
+        "image_privacy": {
+          "status": "not_evaluated"
+        },
+        "svg_content": {
+          "status": "not_evaluated"
+        },
+        "archive_policy": {
+          "status": "not_evaluated"
+        }
+      },
+      "pixels": null,
+      "bytes_written_before_rejection": 0,
+      "archive_policy": {
+        "entries": 0,
+        "uncompressed_bytes": 0,
+        "bytes_written_before_rejection": 0
+      },
+      "runtimes": {
+        "python": {
+          "runtime": "python",
+          "file": "fixtures\\files\\valid-png.png",
+          "original_filename": "valid.png.",
+          "declared_mime": "image/png",
+          "size_bytes": 79,
+          "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+          "accepted": false,
+          "reject_layer": "filename",
+          "reason": "trailing or leading normalization characters",
+          "layers": {
+            "size": {
+              "status": "pass"
+            },
+            "filename": {
+              "status": "fail",
+              "detail": "trailing or leading normalization characters"
+            },
+            "extension": {
+              "status": "not_evaluated"
+            },
+            "declared_mime": {
+              "status": "not_evaluated"
+            },
+            "magic_bytes": {
+              "status": "not_evaluated"
+            },
+            "structure": {
+              "status": "not_evaluated"
+            },
+            "image_dimensions": {
+              "status": "not_evaluated"
+            },
+            "image_privacy": {
+              "status": "not_evaluated"
+            },
+            "svg_content": {
+              "status": "not_evaluated"
+            },
+            "archive_policy": {
+              "status": "not_evaluated"
+            }
+          },
+          "archive_policy": {
+            "entries": 0,
+            "uncompressed_bytes": 0,
+            "bytes_written_before_rejection": 0
+          },
+          "pixels": null,
+          "storage_key": null
+        }
+      }
+    }
+  ]
+}

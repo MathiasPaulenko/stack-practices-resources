@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-12-11T03:57:34+00:00",
+  "generator": "tools/build_fixtures.py",
+  "policy": {
+    "max_file_bytes": 5242880,
+    "max_pixels": 25000000,
+    "max_archive_uncompressed_bytes": 1048576,
+    "max_archive_entries": 20,
+    "allowed_extensions": [
+      "jpg",
+      "jpeg",
+      "pdf",
+      "png",
+      "svg",
+      "zip"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "valid-png",
+      "path": "files/valid-png.png",
+      "original_filename": "valid-png.png",
+      "declared_mime": "image/png",
+      "kind": "valid",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "note": "Small valid PNG"
+    },
+    {
+      "id": "valid-jpeg",
+      "path": "files/valid-jpeg.jpg",
+      "original_filename": "valid-jpeg.jpg",
+      "declared_mime": "image/jpeg",
+      "kind": "valid",
+      "sha256": "730a650bf1f01622b553a6a7a81adbbdc8073d9dd51f68c4a14a000c569b9aa9",
+      "size_bytes": 633,
+      "note": "Small valid JPEG"
+    },
+    {
+      "id": "valid-pdf",
+      "path": "files/valid.pdf",
+      "original_filename": "valid.pdf",
+      "declared_mime": "application/pdf",
+      "kind": "valid",
+      "sha256": "f9ec63a22f7005e781e039f6c01894ff46e9b02bc32fc1db6ef0b51fc2efcd6d",
+      "size_bytes": 327,
+      "note": "Minimal valid PDF"
+    },
+    {
+      "id": "valid-svg",
+      "path": "files/safe.svg",
+      "original_filename": "safe.svg",
+      "declared_mime": "image/svg+xml",
+      "kind": "valid",
+      "sha256": "77f83454eb82046639eb0cc055fa196d9f31d3d59af3abe258aedd1e5f6c7282",
+      "size_bytes": 113,
+      "note": "SVG without active content or external references"
+    },
+    {
+      "id": "valid-archive",
+      "path": "files/valid-archive.zip",
+      "original_filename": "valid-archive.zip",
+      "declared_mime": "application/zip",
+      "kind": "valid",
+      "sha256": "fc7c33e7ba6ae9e0e1b53d58abfbd2f1a31b549e0e67cbe211a5ff236aad0093",
+      "size_bytes": 139,
+      "note": "Small archive within limits"
+    },
+    {
+      "id": "zero-byte-png",
+      "path": "files/zero-byte.png",
+      "original_filename": "zero-byte.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "note": "Empty file"
+    },
+    {
+      "id": "honest-text-as-png",
+      "path": "files/text-as-png.png",
+      "original_filename": "text-as-png.png",
+      "declared_mime": "text/plain",
+      "kind": "invalid",
+      "sha256": "15564a279bfe0d033c917a3d701f4f2e5f543107b6fd45cc4a137bc7e9adb168",
+      "size_bytes": 34,
+      "note": "Plain text honestly declared as text/plain"
+    },
+    {
+      "id": "renamed-text-as-png",
+      "path": "files/text-as-png.png",
+      "original_filename": "text-as-png.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "15564a279bfe0d033c917a3d701f4f2e5f543107b6fd45cc4a137bc7e9adb168",
+      "size_bytes": 34,
+      "note": "Plain text renamed and declared as PNG"
+    },
+    {
+      "id": "truncated-png",
+      "path": "files/truncated-png.png",
+      "original_filename": "truncated-png.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "bf2f0ca3935efb3bf466aafa116e2502339f5f6544e1f3ed2a57f990a33d28ac",
+      "size_bytes": 24,
+      "note": "PNG cut after the first bytes"
+    },
+    {
+      "id": "magic-only-png",
+      "path": "files/magic-only-png.png",
+      "original_filename": "magic-only-png.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "e7d7fa3b00ef3809cc7df01fbb62c8039d1bc19a3c08a30090f38dcc1d62cb95",
+      "size_bytes": 22,
+      "note": "PNG signature followed by junk"
+    },
+    {
+      "id": "pixel-flood-png",
+      "path": "files/pixel-flood.png",
+      "original_filename": "pixel-flood.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "2c05a64f405a2bf41f483f17fc4ac517566b39ef59ee17cda1882e74ee0b50a1",
+      "size_bytes": 85323,
+      "note": "Valid PNG whose dimensions exceed the pixel budget"
+    },
+    {
+      "id": "exif-gps-jpeg",
+      "path": "files/exif-gps.jpg",
+      "original_filename": "exif-gps.jpg",
+      "declared_mime": "image/jpeg",
+      "kind": "invalid",
+      "sha256": "7550767f52caa79313bc77e0e11ba0263f4ab50a3d409513ae2ce809b2cda695",
+      "size_bytes": 767,
+      "note": "JPEG carrying test GPS EXIF metadata"
+    },
+    {
+      "id": "svg-script",
+      "path": "files/script.svg",
+      "original_filename": "script.svg",
+      "declared_mime": "image/svg+xml",
+      "kind": "invalid",
+      "sha256": "8391d2a55163da47a5e056d0fb92f60e2f3fc81b16cece5ba5ab6b1bcc5a4923",
+      "size_bytes": 77,
+      "note": "SVG with a script element"
+    },
+    {
+      "id": "svg-external-reference",
+      "path": "files/external.svg",
+      "original_filename": "external.svg",
+      "declared_mime": "image/svg+xml",
+      "kind": "invalid",
+      "sha256": "d00372e93e25fbebefda2469ed66316760a3275c9e76936d3d78e5ef7f8f8483",
+      "size_bytes": 169,
+      "note": "SVG with an external image reference"
+    },
+    {
+      "id": "svg-entity",
+      "path": "files/entity.svg",
+      "original_filename": "entity.svg",
+      "declared_mime": "image/svg+xml",
+      "kind": "invalid",
+      "sha256": "816d7b90c292fb4d5642e210a2eece8641dc358a1989e8bc196cb5c94fea3ac8",
+      "size_bytes": 124,
+      "note": "SVG with a doctype and entity declaration"
+    },
+    {
+      "id": "zip-slip",
+      "path": "files/zip-slip.zip",
+      "original_filename": "zip-slip.zip",
+      "declared_mime": "application/zip",
+      "kind": "invalid",
+      "sha256": "3429b4954f3e725f3d3a0ba5eccf264d141df76e7d2a5637ba6daa129eb97344",
+      "size_bytes": 149,
+      "note": "Archive entry escaping the target directory"
+    },
+    {
+      "id": "zip-bomb",
+      "path": "files/zip-bomb.zip",
+      "original_filename": "zip-bomb.zip",
+      "declared_mime": "application/zip",
+      "kind": "invalid",
+      "sha256": "99835f50a349afb07a6054b84902d2dd9fa1ea0e0558d3cc1d76e46b9411c37e",
+      "size_bytes": 2165,
+      "note": "Small archive expanding beyond the uncompressed cap"
+    },
+    {
+      "id": "zip-too-many-entries",
+      "path": "files/zip-too-many-entries.zip",
+      "original_filename": "zip-too-many-entries.zip",
+      "declared_mime": "application/zip",
+      "kind": "invalid",
+      "sha256": "103f6174850f9a07c391960f13950b64a243eeec526931b45fd78b3d6502dbda",
+      "size_bytes": 2185,
+      "note": "Archive with more entries than the policy allows"
+    },
+    {
+      "id": "zip-symlink",
+      "path": "files/zip-symlink.zip",
+      "original_filename": "zip-symlink.zip",
+      "declared_mime": "application/zip",
+      "kind": "invalid",
+      "sha256": "8aeb0baba75766783f5ede226e98c1a37d5d65268502d0e36f7c7ec59d0cd168",
+      "size_bytes": 234,
+      "note": "Archive containing a symlink entry"
+    },
+    {
+      "id": "php-double-extension",
+      "path": "files/valid-png.png",
+      "original_filename": "evil.php.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "note": "Valid PNG with a deceptive executable intermediate extension"
+    },
+    {
+      "id": "path-separator-filename",
+      "path": "files/valid-png.png",
+      "original_filename": "../valid.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "note": "Valid PNG whose client filename contains traversal"
+    },
+    {
+      "id": "windows-reserved-filename",
+      "path": "files/valid-png.png",
+      "original_filename": "CON.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "note": "Valid PNG using a reserved Windows device name"
+    },
+    {
+      "id": "unicode-rlo-filename",
+      "path": "files/valid-png.png",
+      "original_filename": "invoice_‮gnp.png",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "note": "Valid PNG using a right-to-left override character"
+    },
+    {
+      "id": "trailing-dot-filename",
+      "path": "files/valid-png.png",
+      "original_filename": "valid.png.",
+      "declared_mime": "image/png",
+      "kind": "invalid",
+      "sha256": "914f1c84d713c92359c1f9865839be974e606a776f6679548641e39cffbaf032",
+      "size_bytes": 79,
+      "note": "Valid PNG with a trailing dot normalized away by Windows"
+    }
+  ]
+}

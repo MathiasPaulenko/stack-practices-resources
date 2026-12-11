@@ -1,0 +1,496 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="748" viewBox="0 0 600 748" role="img" aria-labelledby="title desc">
+<title id="title">Matriz adversarial de validación de subidas</title>
+<desc id="desc">24 fixtures · misma decisión de aceptar/rechazar en Python, Node.js y Java</desc>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-weight:700}.subtitle{fill:#526071}.header{font-weight:650;fill:#4b5568}.row{fill:#2f3a4d}.small{fill:#626d80}.celltext{font-weight:700;text-anchor:middle}.legend{font-size:11px;fill:#4b5568}
+</style>
+<rect width="600" height="748" fill="#ffffff"/>
+<text class="title" x="20" y="34" font-size="21">Matriz adversarial de validación de subidas</text>
+<text class="subtitle" x="20" y="58" font-size="11">24 fixtures · misma decisión de aceptar/rechazar en Python, Node.js y Java</text>
+<text class="subtitle" x="20" y="76" font-size="10">Versión móvil compacta de la misma matriz medida</text>
+<text class="header" x="198.0" y="92" font-size="9" text-anchor="middle">tamaño</text>
+<text class="header" x="243.0" y="92" font-size="9" text-anchor="middle">nombre</text>
+<text class="header" x="288.0" y="92" font-size="9" text-anchor="middle">ext</text>
+<text class="header" x="333.0" y="92" font-size="9" text-anchor="middle">MIME</text>
+<text class="header" x="378.0" y="92" font-size="9" text-anchor="middle">firma</text>
+<text class="header" x="423.0" y="92" font-size="9" text-anchor="middle">parseo</text>
+<text class="header" x="468.0" y="92" font-size="9" text-anchor="middle">imagen</text>
+<text class="header" x="513.0" y="92" font-size="9" text-anchor="middle">SVG</text>
+<text class="header" x="558.0" y="92" font-size="9" text-anchor="middle">ZIP</text>
+<rect x="12" y="104" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="119.0" font-size="9"><title>valid-png</title>valid-png</text>
+<rect x="177" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — size: pasa</title>✓</text>
+<rect x="222" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — filename: pasa</title>✓</text>
+<rect x="267" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — extension: pasa</title>✓</text>
+<rect x="312" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — declared_mime: pasa</title>✓</text>
+<rect x="357" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — structure: pasa</title>✓</text>
+<rect x="447" y="106" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="468.0" y="119.0" font-size="11" fill="#229d64"><title>valid-png — image_policy: pasa</title>✓</text>
+<rect x="492" y="106" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="119.0" font-size="11" fill="#aeb6c2"><title>valid-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="106" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="119.0" font-size="11" fill="#aeb6c2"><title>valid-png — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="141.0" font-size="9"><title>valid-jpeg</title>valid-jpeg</text>
+<rect x="177" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — size: pasa</title>✓</text>
+<rect x="222" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — filename: pasa</title>✓</text>
+<rect x="267" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — extension: pasa</title>✓</text>
+<rect x="312" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — declared_mime: pasa</title>✓</text>
+<rect x="357" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — structure: pasa</title>✓</text>
+<rect x="447" y="128" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="468.0" y="141.0" font-size="11" fill="#229d64"><title>valid-jpeg — image_policy: pasa</title>✓</text>
+<rect x="492" y="128" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="141.0" font-size="11" fill="#aeb6c2"><title>valid-jpeg — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="128" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="141.0" font-size="11" fill="#aeb6c2"><title>valid-jpeg — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="148" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="163.0" font-size="9"><title>valid-pdf</title>valid-pdf</text>
+<rect x="177" y="150" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="163.0" font-size="11" fill="#229d64"><title>valid-pdf — size: pasa</title>✓</text>
+<rect x="222" y="150" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="163.0" font-size="11" fill="#229d64"><title>valid-pdf — filename: pasa</title>✓</text>
+<rect x="267" y="150" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="163.0" font-size="11" fill="#229d64"><title>valid-pdf — extension: pasa</title>✓</text>
+<rect x="312" y="150" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="163.0" font-size="11" fill="#229d64"><title>valid-pdf — declared_mime: pasa</title>✓</text>
+<rect x="357" y="150" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="163.0" font-size="11" fill="#229d64"><title>valid-pdf — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="150" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="163.0" font-size="11" fill="#229d64"><title>valid-pdf — structure: pasa</title>✓</text>
+<rect x="447" y="150" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="163.0" font-size="11" fill="#aeb6c2"><title>valid-pdf — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="150" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="163.0" font-size="11" fill="#aeb6c2"><title>valid-pdf — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="150" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="163.0" font-size="11" fill="#aeb6c2"><title>valid-pdf — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="185.0" font-size="9"><title>valid-svg</title>valid-svg</text>
+<rect x="177" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — size: pasa</title>✓</text>
+<rect x="222" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — filename: pasa</title>✓</text>
+<rect x="267" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — extension: pasa</title>✓</text>
+<rect x="312" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — declared_mime: pasa</title>✓</text>
+<rect x="357" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — structure: pasa</title>✓</text>
+<rect x="447" y="172" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="185.0" font-size="11" fill="#aeb6c2"><title>valid-svg — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="172" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="513.0" y="185.0" font-size="11" fill="#229d64"><title>valid-svg — svg_content: pasa</title>✓</text>
+<rect x="537" y="172" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="185.0" font-size="11" fill="#aeb6c2"><title>valid-svg — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="192" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="207.0" font-size="9"><title>valid-archive</title>valid-archive</text>
+<rect x="177" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — size: pasa</title>✓</text>
+<rect x="222" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — filename: pasa</title>✓</text>
+<rect x="267" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — extension: pasa</title>✓</text>
+<rect x="312" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — declared_mime: pasa</title>✓</text>
+<rect x="357" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — structure: pasa</title>✓</text>
+<rect x="447" y="194" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="207.0" font-size="11" fill="#aeb6c2"><title>valid-archive — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="194" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="207.0" font-size="11" fill="#aeb6c2"><title>valid-archive — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="194" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="558.0" y="207.0" font-size="11" fill="#229d64"><title>valid-archive — archive_policy: pasa</title>✓</text>
+<text class="row" x="20" y="229.0" font-size="9"><title>zero-byte-png</title>zero-byte-png</text>
+<rect x="177" y="216" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="198.0" y="229.0" font-size="11" fill="#c83246"><title>zero-byte-png — size: rechaza</title>×</text>
+<rect x="222" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="243.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — filename: no llega / no aplica</title>·</text>
+<rect x="267" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="288.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — extension: no llega / no aplica</title>·</text>
+<rect x="312" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="333.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — declared_mime: no llega / no aplica</title>·</text>
+<rect x="357" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="216" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="229.0" font-size="11" fill="#aeb6c2"><title>zero-byte-png — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="236" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="251.0" font-size="9"><title>honest-text-as-png</title>honest-text-as-png</text>
+<rect x="177" y="238" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="251.0" font-size="11" fill="#229d64"><title>honest-text-as-png — size: pasa</title>✓</text>
+<rect x="222" y="238" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="251.0" font-size="11" fill="#229d64"><title>honest-text-as-png — filename: pasa</title>✓</text>
+<rect x="267" y="238" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="251.0" font-size="11" fill="#229d64"><title>honest-text-as-png — extension: pasa</title>✓</text>
+<rect x="312" y="238" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="333.0" y="251.0" font-size="11" fill="#c83246"><title>honest-text-as-png — declared_mime: rechaza</title>×</text>
+<rect x="357" y="238" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="251.0" font-size="11" fill="#aeb6c2"><title>honest-text-as-png — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="238" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="251.0" font-size="11" fill="#aeb6c2"><title>honest-text-as-png — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="238" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="251.0" font-size="11" fill="#aeb6c2"><title>honest-text-as-png — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="238" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="251.0" font-size="11" fill="#aeb6c2"><title>honest-text-as-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="238" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="251.0" font-size="11" fill="#aeb6c2"><title>honest-text-as-png — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="273.0" font-size="9"><title>renamed-text-as-png</title>renamed-text-as-png</text>
+<rect x="177" y="260" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="273.0" font-size="11" fill="#229d64"><title>renamed-text-as-png — size: pasa</title>✓</text>
+<rect x="222" y="260" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="273.0" font-size="11" fill="#229d64"><title>renamed-text-as-png — filename: pasa</title>✓</text>
+<rect x="267" y="260" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="273.0" font-size="11" fill="#229d64"><title>renamed-text-as-png — extension: pasa</title>✓</text>
+<rect x="312" y="260" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="273.0" font-size="11" fill="#229d64"><title>renamed-text-as-png — declared_mime: pasa</title>✓</text>
+<rect x="357" y="260" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="378.0" y="273.0" font-size="11" fill="#c83246"><title>renamed-text-as-png — magic_bytes: rechaza</title>×</text>
+<rect x="402" y="260" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="273.0" font-size="11" fill="#aeb6c2"><title>renamed-text-as-png — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="260" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="273.0" font-size="11" fill="#aeb6c2"><title>renamed-text-as-png — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="260" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="273.0" font-size="11" fill="#aeb6c2"><title>renamed-text-as-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="260" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="273.0" font-size="11" fill="#aeb6c2"><title>renamed-text-as-png — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="280" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="295.0" font-size="9"><title>truncated-png</title>truncated-png</text>
+<rect x="177" y="282" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="295.0" font-size="11" fill="#229d64"><title>truncated-png — size: pasa</title>✓</text>
+<rect x="222" y="282" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="295.0" font-size="11" fill="#229d64"><title>truncated-png — filename: pasa</title>✓</text>
+<rect x="267" y="282" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="295.0" font-size="11" fill="#229d64"><title>truncated-png — extension: pasa</title>✓</text>
+<rect x="312" y="282" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="295.0" font-size="11" fill="#229d64"><title>truncated-png — declared_mime: pasa</title>✓</text>
+<rect x="357" y="282" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="295.0" font-size="11" fill="#229d64"><title>truncated-png — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="282" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="423.0" y="295.0" font-size="11" fill="#c83246"><title>truncated-png — structure: rechaza</title>×</text>
+<rect x="447" y="282" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="295.0" font-size="11" fill="#aeb6c2"><title>truncated-png — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="282" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="295.0" font-size="11" fill="#aeb6c2"><title>truncated-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="282" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="295.0" font-size="11" fill="#aeb6c2"><title>truncated-png — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="317.0" font-size="9"><title>magic-only-png</title>magic-only-png</text>
+<rect x="177" y="304" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="317.0" font-size="11" fill="#229d64"><title>magic-only-png — size: pasa</title>✓</text>
+<rect x="222" y="304" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="317.0" font-size="11" fill="#229d64"><title>magic-only-png — filename: pasa</title>✓</text>
+<rect x="267" y="304" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="317.0" font-size="11" fill="#229d64"><title>magic-only-png — extension: pasa</title>✓</text>
+<rect x="312" y="304" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="317.0" font-size="11" fill="#229d64"><title>magic-only-png — declared_mime: pasa</title>✓</text>
+<rect x="357" y="304" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="317.0" font-size="11" fill="#229d64"><title>magic-only-png — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="304" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="423.0" y="317.0" font-size="11" fill="#c83246"><title>magic-only-png — structure: rechaza</title>×</text>
+<rect x="447" y="304" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="317.0" font-size="11" fill="#aeb6c2"><title>magic-only-png — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="304" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="317.0" font-size="11" fill="#aeb6c2"><title>magic-only-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="304" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="317.0" font-size="11" fill="#aeb6c2"><title>magic-only-png — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="324" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="339.0" font-size="9"><title>pixel-flood-png</title>pixel-flood-png</text>
+<rect x="177" y="326" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="339.0" font-size="11" fill="#229d64"><title>pixel-flood-png — size: pasa</title>✓</text>
+<rect x="222" y="326" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="339.0" font-size="11" fill="#229d64"><title>pixel-flood-png — filename: pasa</title>✓</text>
+<rect x="267" y="326" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="339.0" font-size="11" fill="#229d64"><title>pixel-flood-png — extension: pasa</title>✓</text>
+<rect x="312" y="326" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="339.0" font-size="11" fill="#229d64"><title>pixel-flood-png — declared_mime: pasa</title>✓</text>
+<rect x="357" y="326" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="339.0" font-size="11" fill="#229d64"><title>pixel-flood-png — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="326" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="339.0" font-size="11" fill="#229d64"><title>pixel-flood-png — structure: pasa</title>✓</text>
+<rect x="447" y="326" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="468.0" y="339.0" font-size="11" fill="#c83246"><title>pixel-flood-png — image_policy: rechaza</title>×</text>
+<rect x="492" y="326" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="339.0" font-size="11" fill="#aeb6c2"><title>pixel-flood-png — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="326" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="339.0" font-size="11" fill="#aeb6c2"><title>pixel-flood-png — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="361.0" font-size="9"><title>exif-gps-jpeg</title>exif-gps-jpeg</text>
+<rect x="177" y="348" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="361.0" font-size="11" fill="#229d64"><title>exif-gps-jpeg — size: pasa</title>✓</text>
+<rect x="222" y="348" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="361.0" font-size="11" fill="#229d64"><title>exif-gps-jpeg — filename: pasa</title>✓</text>
+<rect x="267" y="348" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="361.0" font-size="11" fill="#229d64"><title>exif-gps-jpeg — extension: pasa</title>✓</text>
+<rect x="312" y="348" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="361.0" font-size="11" fill="#229d64"><title>exif-gps-jpeg — declared_mime: pasa</title>✓</text>
+<rect x="357" y="348" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="361.0" font-size="11" fill="#229d64"><title>exif-gps-jpeg — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="348" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="361.0" font-size="11" fill="#229d64"><title>exif-gps-jpeg — structure: pasa</title>✓</text>
+<rect x="447" y="348" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="468.0" y="361.0" font-size="11" fill="#c83246"><title>exif-gps-jpeg — image_policy: rechaza</title>×</text>
+<rect x="492" y="348" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="361.0" font-size="11" fill="#aeb6c2"><title>exif-gps-jpeg — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="348" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="361.0" font-size="11" fill="#aeb6c2"><title>exif-gps-jpeg — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="368" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="383.0" font-size="9"><title>svg-script</title>svg-script</text>
+<rect x="177" y="370" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="383.0" font-size="11" fill="#229d64"><title>svg-script — size: pasa</title>✓</text>
+<rect x="222" y="370" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="383.0" font-size="11" fill="#229d64"><title>svg-script — filename: pasa</title>✓</text>
+<rect x="267" y="370" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="383.0" font-size="11" fill="#229d64"><title>svg-script — extension: pasa</title>✓</text>
+<rect x="312" y="370" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="383.0" font-size="11" fill="#229d64"><title>svg-script — declared_mime: pasa</title>✓</text>
+<rect x="357" y="370" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="383.0" font-size="11" fill="#229d64"><title>svg-script — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="370" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="383.0" font-size="11" fill="#229d64"><title>svg-script — structure: pasa</title>✓</text>
+<rect x="447" y="370" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="383.0" font-size="11" fill="#aeb6c2"><title>svg-script — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="370" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="513.0" y="383.0" font-size="11" fill="#c83246"><title>svg-script — svg_content: rechaza</title>×</text>
+<rect x="537" y="370" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="383.0" font-size="11" fill="#aeb6c2"><title>svg-script — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="405.0" font-size="9"><title>svg-external-reference</title>svg-external-reference</text>
+<rect x="177" y="392" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="405.0" font-size="11" fill="#229d64"><title>svg-external-reference — size: pasa</title>✓</text>
+<rect x="222" y="392" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="405.0" font-size="11" fill="#229d64"><title>svg-external-reference — filename: pasa</title>✓</text>
+<rect x="267" y="392" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="405.0" font-size="11" fill="#229d64"><title>svg-external-reference — extension: pasa</title>✓</text>
+<rect x="312" y="392" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="405.0" font-size="11" fill="#229d64"><title>svg-external-reference — declared_mime: pasa</title>✓</text>
+<rect x="357" y="392" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="405.0" font-size="11" fill="#229d64"><title>svg-external-reference — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="392" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="405.0" font-size="11" fill="#229d64"><title>svg-external-reference — structure: pasa</title>✓</text>
+<rect x="447" y="392" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="405.0" font-size="11" fill="#aeb6c2"><title>svg-external-reference — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="392" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="513.0" y="405.0" font-size="11" fill="#c83246"><title>svg-external-reference — svg_content: rechaza</title>×</text>
+<rect x="537" y="392" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="405.0" font-size="11" fill="#aeb6c2"><title>svg-external-reference — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="412" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="427.0" font-size="9"><title>svg-entity</title>svg-entity</text>
+<rect x="177" y="414" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="427.0" font-size="11" fill="#229d64"><title>svg-entity — size: pasa</title>✓</text>
+<rect x="222" y="414" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="427.0" font-size="11" fill="#229d64"><title>svg-entity — filename: pasa</title>✓</text>
+<rect x="267" y="414" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="427.0" font-size="11" fill="#229d64"><title>svg-entity — extension: pasa</title>✓</text>
+<rect x="312" y="414" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="427.0" font-size="11" fill="#229d64"><title>svg-entity — declared_mime: pasa</title>✓</text>
+<rect x="357" y="414" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="427.0" font-size="11" fill="#229d64"><title>svg-entity — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="414" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="427.0" font-size="11" fill="#229d64"><title>svg-entity — structure: pasa</title>✓</text>
+<rect x="447" y="414" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="427.0" font-size="11" fill="#aeb6c2"><title>svg-entity — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="414" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="513.0" y="427.0" font-size="11" fill="#c83246"><title>svg-entity — svg_content: rechaza</title>×</text>
+<rect x="537" y="414" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="427.0" font-size="11" fill="#aeb6c2"><title>svg-entity — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="449.0" font-size="9"><title>zip-slip</title>zip-slip</text>
+<rect x="177" y="436" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="449.0" font-size="11" fill="#229d64"><title>zip-slip — size: pasa</title>✓</text>
+<rect x="222" y="436" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="449.0" font-size="11" fill="#229d64"><title>zip-slip — filename: pasa</title>✓</text>
+<rect x="267" y="436" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="449.0" font-size="11" fill="#229d64"><title>zip-slip — extension: pasa</title>✓</text>
+<rect x="312" y="436" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="449.0" font-size="11" fill="#229d64"><title>zip-slip — declared_mime: pasa</title>✓</text>
+<rect x="357" y="436" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="449.0" font-size="11" fill="#229d64"><title>zip-slip — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="436" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="449.0" font-size="11" fill="#229d64"><title>zip-slip — structure: pasa</title>✓</text>
+<rect x="447" y="436" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="449.0" font-size="11" fill="#aeb6c2"><title>zip-slip — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="436" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="449.0" font-size="11" fill="#aeb6c2"><title>zip-slip — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="436" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="558.0" y="449.0" font-size="11" fill="#c83246"><title>zip-slip — archive_policy: rechaza</title>×</text>
+<rect x="12" y="456" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="471.0" font-size="9"><title>zip-bomb</title>zip-bomb</text>
+<rect x="177" y="458" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="471.0" font-size="11" fill="#229d64"><title>zip-bomb — size: pasa</title>✓</text>
+<rect x="222" y="458" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="471.0" font-size="11" fill="#229d64"><title>zip-bomb — filename: pasa</title>✓</text>
+<rect x="267" y="458" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="471.0" font-size="11" fill="#229d64"><title>zip-bomb — extension: pasa</title>✓</text>
+<rect x="312" y="458" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="471.0" font-size="11" fill="#229d64"><title>zip-bomb — declared_mime: pasa</title>✓</text>
+<rect x="357" y="458" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="471.0" font-size="11" fill="#229d64"><title>zip-bomb — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="458" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="471.0" font-size="11" fill="#229d64"><title>zip-bomb — structure: pasa</title>✓</text>
+<rect x="447" y="458" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="471.0" font-size="11" fill="#aeb6c2"><title>zip-bomb — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="458" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="471.0" font-size="11" fill="#aeb6c2"><title>zip-bomb — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="458" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="558.0" y="471.0" font-size="11" fill="#c83246"><title>zip-bomb — archive_policy: rechaza</title>×</text>
+<text class="row" x="20" y="493.0" font-size="9"><title>zip-too-many-entries</title>zip-too-many-entries</text>
+<rect x="177" y="480" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="493.0" font-size="11" fill="#229d64"><title>zip-too-many-entries — size: pasa</title>✓</text>
+<rect x="222" y="480" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="493.0" font-size="11" fill="#229d64"><title>zip-too-many-entries — filename: pasa</title>✓</text>
+<rect x="267" y="480" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="493.0" font-size="11" fill="#229d64"><title>zip-too-many-entries — extension: pasa</title>✓</text>
+<rect x="312" y="480" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="493.0" font-size="11" fill="#229d64"><title>zip-too-many-entries — declared_mime: pasa</title>✓</text>
+<rect x="357" y="480" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="493.0" font-size="11" fill="#229d64"><title>zip-too-many-entries — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="480" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="493.0" font-size="11" fill="#229d64"><title>zip-too-many-entries — structure: pasa</title>✓</text>
+<rect x="447" y="480" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="493.0" font-size="11" fill="#aeb6c2"><title>zip-too-many-entries — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="480" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="493.0" font-size="11" fill="#aeb6c2"><title>zip-too-many-entries — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="480" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="558.0" y="493.0" font-size="11" fill="#c83246"><title>zip-too-many-entries — archive_policy: rechaza</title>×</text>
+<rect x="12" y="500" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="515.0" font-size="9"><title>zip-symlink</title>zip-symlink</text>
+<rect x="177" y="502" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="515.0" font-size="11" fill="#229d64"><title>zip-symlink — size: pasa</title>✓</text>
+<rect x="222" y="502" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="243.0" y="515.0" font-size="11" fill="#229d64"><title>zip-symlink — filename: pasa</title>✓</text>
+<rect x="267" y="502" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="288.0" y="515.0" font-size="11" fill="#229d64"><title>zip-symlink — extension: pasa</title>✓</text>
+<rect x="312" y="502" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="333.0" y="515.0" font-size="11" fill="#229d64"><title>zip-symlink — declared_mime: pasa</title>✓</text>
+<rect x="357" y="502" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="378.0" y="515.0" font-size="11" fill="#229d64"><title>zip-symlink — magic_bytes: pasa</title>✓</text>
+<rect x="402" y="502" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="423.0" y="515.0" font-size="11" fill="#229d64"><title>zip-symlink — structure: pasa</title>✓</text>
+<rect x="447" y="502" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="515.0" font-size="11" fill="#aeb6c2"><title>zip-symlink — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="502" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="515.0" font-size="11" fill="#aeb6c2"><title>zip-symlink — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="502" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="558.0" y="515.0" font-size="11" fill="#c83246"><title>zip-symlink — archive_policy: rechaza</title>×</text>
+<text class="row" x="20" y="537.0" font-size="9"><title>php-double-extension</title>php-double-extension</text>
+<rect x="177" y="524" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="537.0" font-size="11" fill="#229d64"><title>php-double-extension — size: pasa</title>✓</text>
+<rect x="222" y="524" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="243.0" y="537.0" font-size="11" fill="#c83246"><title>php-double-extension — filename: rechaza</title>×</text>
+<rect x="267" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="288.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — extension: no llega / no aplica</title>·</text>
+<rect x="312" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="333.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — declared_mime: no llega / no aplica</title>·</text>
+<rect x="357" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="524" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="537.0" font-size="11" fill="#aeb6c2"><title>php-double-extension — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="544" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="559.0" font-size="9"><title>path-separator-filename</title>path-separator-filena…</text>
+<rect x="177" y="546" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="559.0" font-size="11" fill="#229d64"><title>path-separator-filename — size: pasa</title>✓</text>
+<rect x="222" y="546" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="243.0" y="559.0" font-size="11" fill="#c83246"><title>path-separator-filename — filename: rechaza</title>×</text>
+<rect x="267" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="288.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — extension: no llega / no aplica</title>·</text>
+<rect x="312" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="333.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — declared_mime: no llega / no aplica</title>·</text>
+<rect x="357" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="546" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="559.0" font-size="11" fill="#aeb6c2"><title>path-separator-filename — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="581.0" font-size="9"><title>windows-reserved-filename</title>windows-reserved-file…</text>
+<rect x="177" y="568" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="581.0" font-size="11" fill="#229d64"><title>windows-reserved-filename — size: pasa</title>✓</text>
+<rect x="222" y="568" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="243.0" y="581.0" font-size="11" fill="#c83246"><title>windows-reserved-filename — filename: rechaza</title>×</text>
+<rect x="267" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="288.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — extension: no llega / no aplica</title>·</text>
+<rect x="312" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="333.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — declared_mime: no llega / no aplica</title>·</text>
+<rect x="357" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="568" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="581.0" font-size="11" fill="#aeb6c2"><title>windows-reserved-filename — archive_policy: no llega / no aplica</title>·</text>
+<rect x="12" y="588" width="576" height="22" fill="#f7f9fc"/>
+<text class="row" x="20" y="603.0" font-size="9"><title>unicode-rlo-filename</title>unicode-rlo-filename</text>
+<rect x="177" y="590" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="603.0" font-size="11" fill="#229d64"><title>unicode-rlo-filename — size: pasa</title>✓</text>
+<rect x="222" y="590" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="243.0" y="603.0" font-size="11" fill="#c83246"><title>unicode-rlo-filename — filename: rechaza</title>×</text>
+<rect x="267" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="288.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — extension: no llega / no aplica</title>·</text>
+<rect x="312" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="333.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — declared_mime: no llega / no aplica</title>·</text>
+<rect x="357" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="590" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="603.0" font-size="11" fill="#aeb6c2"><title>unicode-rlo-filename — archive_policy: no llega / no aplica</title>·</text>
+<text class="row" x="20" y="625.0" font-size="9"><title>trailing-dot-filename</title>trailing-dot-filename</text>
+<rect x="177" y="612" width="42" height="18" rx="4" fill="#dff7e8" stroke="#229d64"/>
+<text class="celltext" x="198.0" y="625.0" font-size="11" fill="#229d64"><title>trailing-dot-filename — size: pasa</title>✓</text>
+<rect x="222" y="612" width="42" height="18" rx="4" fill="#ffe0e5" stroke="#c83246"/>
+<text class="celltext" x="243.0" y="625.0" font-size="11" fill="#c83246"><title>trailing-dot-filename — filename: rechaza</title>×</text>
+<rect x="267" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="288.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — extension: no llega / no aplica</title>·</text>
+<rect x="312" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="333.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — declared_mime: no llega / no aplica</title>·</text>
+<rect x="357" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="378.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — magic_bytes: no llega / no aplica</title>·</text>
+<rect x="402" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="423.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — structure: no llega / no aplica</title>·</text>
+<rect x="447" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="468.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — image_policy: no llega / no aplica</title>·</text>
+<rect x="492" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="513.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — svg_content: no llega / no aplica</title>·</text>
+<rect x="537" y="612" width="42" height="18" rx="4" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="celltext" x="558.0" y="625.0" font-size="11" fill="#aeb6c2"><title>trailing-dot-filename — archive_policy: no llega / no aplica</title>·</text>
+<rect x="20" y="654" width="18" height="14" rx="3" fill="#dff7e8" stroke="#229d64"/>
+<text class="legend" x="44" y="666" font-size="11">pasa</text>
+<rect x="138" y="654" width="18" height="14" rx="3" fill="#ffe0e5" stroke="#c83246"/>
+<text class="legend" x="162" y="666" font-size="11">rechaza</text>
+<rect x="256" y="654" width="18" height="14" rx="3" fill="#e9edf3" stroke="#aeb6c2"/>
+<text class="legend" x="280" y="666" font-size="11">no llega / no aplica</text>
+<text x="20" y="692" font-size="12" font-weight="650">Pipeline completa: 0/19 inválidos aceptados · 5/5 válidos aceptados</text>
+<text class="small" x="20" y="714" font-size="10">Medido el 2026-12-11 · Python 3.15.2 · Node v26.13.1 · Java 21.0.13.1 2026-11-17 LTS</text>
+</svg>

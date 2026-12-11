@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-11T03:57:50+00:00",
+  "command": "python tools/verify_exif.py fixtures\\files\\exif-gps.jpg evidence\\exif-report.json evidence\\exif-gps-reencoded.jpg",
+  "before": {
+    "path": "fixtures\\files\\exif-gps.jpg",
+    "sha256": "7550767f52caa79313bc77e0e11ba0263f4ab50a3d409513ae2ce809b2cda695",
+    "size_bytes": 767,
+    "format": "JPEG",
+    "width": 16,
+    "height": 16,
+    "has_exif": true,
+    "has_gps": true,
+    "gps_keys": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "after": {
+    "path": "evidence\\exif-gps-reencoded.jpg",
+    "sha256": "9fb08e1fe26d2b2c0b73ec22a4e0d6ee494a5dc3639ea97ccd886f84283346a5",
+    "size_bytes": 634,
+    "format": "JPEG",
+    "width": 16,
+    "height": 16,
+    "has_exif": false,
+    "has_gps": false,
+    "gps_keys": []
+  }
+}
