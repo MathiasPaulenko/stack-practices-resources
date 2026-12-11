@@ -56,6 +56,20 @@ def validate_python(entry: dict, fixture_dir: Path) -> dict:
     return json.loads(completed.stdout)
 
 
+def test_python_core_module_rejects_zip_slip_without_extraction(corpus_by_id: dict[str, dict], fixture_dir: Path) -> None:
+    from upload_validator_core import validate_upload_core
+
+    entry = corpus_by_id["zip-slip"]
+    result = validate_upload_core(
+        (fixture_dir / entry["path"]).read_bytes(),
+        entry["original_filename"],
+        entry["declared_mime"],
+    )
+    assert result["accepted"] is False
+    assert result["reject_layer"] == "archive_policy"
+    assert result["archive_policy"]["bytes_written_before_rejection"] == 0
+
+
 def test_manifest_entries_have_matching_sha256(corpus: list[dict], fixture_dir: Path) -> None:
     import hashlib
 

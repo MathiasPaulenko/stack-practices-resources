@@ -8,7 +8,7 @@ El laboratorio genera un corpus adversarial de 24 archivos y ejecuta la misma po
 
 - Python 3.11+; Pillow solo hace falta para regenerar los fixtures JPEG/EXIF
 - Node.js 20+
-- Java 17+ disponible como `java` en `PATH` para la corrida cross-runtime
+- Java 17+ disponible como `java` y `javac` en `PATH` para la corrida cross-runtime
 - No hace falta Redis, antivirus ni servidor web
 
 ## Ejecutar
@@ -46,8 +46,11 @@ La matriz completa está en [`evidence/upload-matrix.json`](evidence/upload-matr
 | Ruta | Propósito |
 | --- | --- |
 | `tools/build_fixtures.py` | Genera el corpus adversarial y el manifest con hashes SHA-256 |
-| `upload_lab/validator.py` | Validador de referencia en Python |
+| `upload_validator_core.py` | Núcleo Python copiable: tamaño, extensión, MIME, magic bytes e inspección previa de archives |
+| `upload_lab/validator.py` | Validador de referencia en Python; añade parsing profundo y política de filename alrededor del núcleo |
+| `node/upload_validator_core.js` | Núcleo Node.js copiable compartido con el validador medido |
 | `node/upload_validator.js` | Implementación Node.js de la misma política |
+| `java/UploadValidatorCore.java` | Núcleo Java copiable compartido con el validador medido |
 | `java/UploadValidator.java` | Implementación Java de la misma política |
 | `upload_lab/__main__.py` | Runner cross-runtime y comparación de pipelines |
 | `tools/render_matrix.py` | Genera matrices SVG localizadas desktop/móvil |

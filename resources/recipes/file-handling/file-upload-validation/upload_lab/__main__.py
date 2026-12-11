@@ -10,12 +10,41 @@ import os
 import platform
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 from .validator import MIME_BY_EXTENSION, detect_binary_mime, extension_for, validate_upload
 
 RUNTIMES = ("python", "nodejs", "java")
+
+
+def javac_executable() -> str:
+    if os.environ.get("JAVAC_CMD"):
+        return os.environ["JAVAC_CMD"]
+    java = os.environ.get("JAVA_CMD", "java")
+    java_path = Path(java)
+    if java_path.name.lower() in {"java", "java.exe"}:
+        candidate = java_path.with_name("javac.exe" if java_path.suffix.lower() == ".exe" else "javac")
+        if candidate.exists():
+            return str(candidate)
+    return "javac"
+
+
+@lru_cache(maxsize=1)
+def compiled_java_classes(root: str) -> str:
+    out_dir = tempfile.mkdtemp(prefix="upload-validator-java-")
+    run_command(
+        [
+            javac_executable(),
+            "-d",
+            out_dir,
+            str(Path(root) / "java" / "UploadValidatorCore.java"),
+            str(Path(root) / "java" / "UploadValidator.java"),
+        ]
+    )
+    return out_dir
 
 
 def run_command(command: list[str], timeout: int = 45) -> subprocess.CompletedProcess[str]:
@@ -51,6 +80,22 @@ def validate_with_runtime(runtime: str, root: Path, fixture_path: Path, entry: d
     filename_hex = entry["original_filename"].encode("utf-8").hex()
     if runtime == "python":
         return validate_upload(fixture_path, entry["original_filename"], entry["declared_mime"])
+    if runtime == "java":
+        java = os.environ.get("JAVA_CMD", "java")
+        completed = run_command(
+            [
+                java,
+                "-cp",
+                compiled_java_classes(str(root)),
+                "UploadValidator",
+                str(fixture_path),
+                "--original-filename-hex",
+                filename_hex,
+                "--declared-mime",
+                entry["declared_mime"],
+            ]
+        )
+        return json.loads(completed.stdout)
     completed = run_command(validator_command(runtime, root, fixture_path, filename_hex, entry["declared_mime"]))
     return json.loads(completed.stdout)
 

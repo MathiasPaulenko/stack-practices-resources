@@ -3,22 +3,21 @@
 
 const fs = require("node:fs");
 const zlib = require("node:zlib");
+const {
+  MAX_ARCHIVE_UNCOMPRESSED_BYTES,
+  archiveResult,
+  detectBinaryMime,
+  extensionFor,
+  layerResult,
+  parseZipCentralDirectory,
+  validateArchivePreflight,
+  validateTransport,
+} = require("./upload_validator_core");
 
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_PIXELS = 25_000_000;
-const MAX_ARCHIVE_UNCOMPRESSED_BYTES = 1024 * 1024;
-const MAX_ARCHIVE_ENTRIES = 20;
 const MAX_FILENAME_BYTES = 120;
 const MAX_PNG_DECOMPRESSED_BYTES = 128 * 1024 * 1024;
 
-const MIME_BY_EXTENSION = {
-  png: "image/png",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  pdf: "application/pdf",
-  svg: "image/svg+xml",
-  zip: "application/zip",
-};
 const DANGEROUS_INTERMEDIATE_EXTENSIONS = new Set([
   "asp", "aspx", "bat", "cmd", "com", "exe", "jar", "jsp", "php", "ps1", "py", "scr", "sh",
 ]);
@@ -30,20 +29,6 @@ const WINDOWS_RESERVED_NAMES = new Set([
 
 function crc32(buffer) {
   return zlib.crc32(buffer) >>> 0;
-}
-
-function extensionFor(filename) {
-  const base = filename.split(/[\\/]/).pop();
-  const index = base.lastIndexOf(".");
-  return index === -1 ? "" : base.slice(index + 1).toLowerCase();
-}
-
-function detectBinaryMime(data) {
-  if (data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
-  if (data.length >= 3 && data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) return "image/jpeg";
-  if (data.subarray(0, 5).toString("latin1") === "%PDF-") return "application/pdf";
-  if ((data.length >= 4 && data.readUInt32LE(0) === 0x04034b50) || (data.length >= 4 && data.readUInt32LE(0) === 0x06054b50)) return "application/zip";
-  return null;
 }
 
 function inflateBounded(parts, cap) {
@@ -180,50 +165,6 @@ function validateSvg(data) {
   return { problem: null };
 }
 
-function unsafeArchiveName(name) {
-  const normalized = name.replace(/\\/g, "/");
-  if (normalized.startsWith("/") || /^[A-Za-z]:\//.test(normalized)) return "absolute path";
-  if (normalized.split("/").includes("..")) return "path traversal";
-  return null;
-}
-
-function archiveResult(entries, uncompressedBytes) {
-  return { entries, uncompressed_bytes: uncompressedBytes, bytes_written_before_rejection: 0 };
-}
-
-function parseZipCentralDirectory(data) {
-  const minOffset = Math.max(0, data.length - 65558);
-  let eocd = -1;
-  for (let index = data.length - 22; index >= minOffset; index -= 1) {
-    if (data.readUInt32LE(index) === 0x06054b50) {
-      eocd = index;
-      break;
-    }
-  }
-  if (eocd === -1) throw new Error("bad zip file: missing end of central directory");
-  const count = data.readUInt16LE(eocd + 10);
-  let offset = data.readUInt32LE(eocd + 16);
-  const entries = [];
-  for (let index = 0; index < count; index += 1) {
-    if (offset + 46 > data.length || data.readUInt32LE(offset) !== 0x02014b50) {
-      throw new Error("bad zip file: corrupt central directory");
-    }
-    const method = data.readUInt16LE(offset + 10);
-    const crc = data.readUInt32LE(offset + 16);
-    const compressedSize = data.readUInt32LE(offset + 20);
-    const uncompressedSize = data.readUInt32LE(offset + 24);
-    const filenameLength = data.readUInt16LE(offset + 28);
-    const extraLength = data.readUInt16LE(offset + 30);
-    const commentLength = data.readUInt16LE(offset + 32);
-    const externalAttrs = data.readUInt32LE(offset + 38);
-    const localOffset = data.readUInt32LE(offset + 42);
-    const name = data.toString("utf8", offset + 46, offset + 46 + filenameLength);
-    entries.push({ name, method, crc, compressedSize, uncompressedSize, externalAttrs, localOffset });
-    offset += 46 + filenameLength + extraLength + commentLength;
-  }
-  return entries;
-}
-
 function inflateZipMember(data, entry, remainingCap) {
   if (entry.localOffset + 30 > data.length || data.readUInt32LE(entry.localOffset) !== 0x04034b50) {
     throw new Error("corrupt local header");
@@ -246,35 +187,20 @@ function inflateZipMember(data, entry, remainingCap) {
 }
 
 function validateArchive(data) {
-  let entries;
-  try {
-    entries = parseZipCentralDirectory(data);
-  } catch (error) {
-    return [archiveResult(0, 0), `bad zip file: ${error.message}`];
-  }
-  if (entries.length > MAX_ARCHIVE_ENTRIES) return [archiveResult(entries.length, 0), "too many entries"];
+  const preflight = validateArchivePreflight(data);
+  if (preflight[1]) return [preflight[0], preflight[1]];
 
-  let totalUncompressed = 0;
-  let inspected = 0;
-  for (const entry of entries) {
-    const unsafe = unsafeArchiveName(entry.name);
-    if (unsafe) return [archiveResult(inspected, totalUncompressed), `unsafe entry name: ${unsafe}`];
-    const mode = (entry.externalAttrs >>> 16) & 0o170000;
-    if (mode === 0o120000) return [archiveResult(inspected, totalUncompressed), "symlink entry"];
-    if (entry.name.toLowerCase().endsWith(".zip")) return [archiveResult(inspected, totalUncompressed), "nested archive"];
-
-    totalUncompressed += entry.uncompressedSize;
-    if (totalUncompressed > MAX_ARCHIVE_UNCOMPRESSED_BYTES) {
-      return [archiveResult(inspected, totalUncompressed), "uncompressed size cap exceeded"];
-    }
+  const entries = preflight[2];
+  for (let index = 0; index < entries.length; index += 1) {
+    const entry = entries[index];
+    const totalUncompressed = entries.slice(0, index + 1).reduce((total, item) => total + item.uncompressedSize, 0);
     try {
       inflateZipMember(data, entry, MAX_ARCHIVE_UNCOMPRESSED_BYTES - totalUncompressed + entry.uncompressedSize);
     } catch (error) {
-      return [archiveResult(inspected, totalUncompressed), `corrupt member: ${error.message}`];
+      return [archiveResult(index, totalUncompressed), `corrupt member: ${error.message}`];
     }
-    inspected += 1;
   }
-  return [archiveResult(entries.length, totalUncompressed), null];
+  return [preflight[0], null];
 }
 
 function validateFilename(filename) {
@@ -293,51 +219,18 @@ function validateFilename(filename) {
   return null;
 }
 
-function layerResult(status, detail = undefined) {
-  return detail ? { status, detail } : { status };
-}
-
 function validateUpload(filePath, originalFilename, declaredMime) {
   const data = fs.readFileSync(filePath);
-  const layers = {};
-  let rejectLayer = null;
-  let reason = null;
+  const transport = validateTransport(data, originalFilename, declaredMime, validateFilename);
+  const layers = { ...transport.layers };
+  let rejectLayer = transport.reject_layer;
+  let reason = transport.reason;
+  const ext = transport.extension;
   const reject = (layer, detail) => {
     rejectLayer = layer;
     reason = detail;
     layers[layer] = layerResult("fail", detail);
   };
-
-  const size = data.length;
-  if (size === 0) reject("size", "empty file");
-  else if (size > MAX_FILE_BYTES) reject("size", "file exceeds 5 MiB");
-  else layers.size = layerResult("pass");
-
-  if (!rejectLayer) {
-    const filenameReason = validateFilename(originalFilename);
-    if (filenameReason) reject("filename", filenameReason);
-    else layers.filename = layerResult("pass");
-  }
-
-  const ext = extensionFor(originalFilename);
-  if (!rejectLayer) {
-    if (!MIME_BY_EXTENSION[ext]) reject("extension", `extension not allowed: ${ext || "(none)"}`);
-    else layers.extension = layerResult("pass");
-  }
-
-  if (!rejectLayer) {
-    const expectedMime = MIME_BY_EXTENSION[ext];
-    if (declaredMime !== expectedMime) reject("declared_mime", `declared ${declaredMime}, expected ${expectedMime}`);
-    else layers.declared_mime = layerResult("pass");
-  }
-
-  if (!rejectLayer) {
-    const detectedMime = detectBinaryMime(data);
-    const expectedMime = MIME_BY_EXTENSION[ext];
-    if (ext === "svg") layers.magic_bytes = layerResult("pass", "text format; no binary signature");
-    else if (detectedMime !== expectedMime) reject("magic_bytes", `detected ${detectedMime || "unknown"}, expected ${expectedMime}`);
-    else layers.magic_bytes = layerResult("pass");
-  }
 
   let parsed = {};
   let svgProblem = null;
@@ -394,7 +287,7 @@ function validateUpload(filePath, originalFilename, declaredMime) {
     runtime: "nodejs",
     original_filename: originalFilename,
     declared_mime: declaredMime,
-    size_bytes: size,
+    size_bytes: transport.size_bytes,
     accepted: rejectLayer === null,
     reject_layer: rejectLayer,
     reason,

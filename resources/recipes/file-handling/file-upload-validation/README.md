@@ -8,7 +8,7 @@ The lab builds a 24-file adversarial corpus and runs the same policy through thr
 
 - Python 3.11+; Pillow is required only to rebuild JPEG/EXIF fixtures
 - Node.js 20+
-- Java 17+ available as `java` on `PATH` for the cross-runtime run
+- Java 17+ available as `java` and `javac` on `PATH` for the cross-runtime run
 - No Redis, antivirus daemon, or web server is required
 
 ## Run
@@ -46,8 +46,11 @@ The full matrix is in [`evidence/upload-matrix.json`](evidence/upload-matrix.jso
 | Path | Purpose |
 | --- | --- |
 | `tools/build_fixtures.py` | Generates the adversarial corpus and manifest with SHA-256 hashes |
-| `upload_lab/validator.py` | Python reference validator |
+| `upload_validator_core.py` | Copy-pasteable Python core: size, extension, MIME, magic bytes, and archive preflight |
+| `upload_lab/validator.py` | Python reference validator; adds deep format parsing and filename policy around the core |
+| `node/upload_validator_core.js` | Copy-pasteable Node.js core shared with the measured validator |
 | `node/upload_validator.js` | Node.js implementation of the same policy |
+| `java/UploadValidatorCore.java` | Copy-pasteable Java core shared with the measured validator |
 | `java/UploadValidator.java` | Java implementation of the same policy |
 | `upload_lab/__main__.py` | Cross-runtime runner and pipeline comparison |
 | `tools/render_matrix.py` | Generates localized desktop/mobile SVG matrices |
