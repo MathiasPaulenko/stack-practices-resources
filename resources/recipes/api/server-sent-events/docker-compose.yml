@@ -1,29 +1,38 @@
-version: "3.9"
-
 services:
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
-
-  sse-server:
+  python-server:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "5000:5000"
-    environment:
-      - REDIS_HOST=redis
-    depends_on:
-      - redis
-    volumes:
-      - ./redis_pubsub.py:/app/app.py:ro
+      - "127.0.0.1:18080:8000"
 
-  nginx:
-    image: nginx:alpine
+  node-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
     ports:
-      - "8080:80"
+      - "127.0.0.1:18081:8000"
+
+  java-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.java
+    ports:
+      - "127.0.0.1:18082:8000"
+
+  conformance-runner:
+    profiles: ["measure"]
+    build:
+      context: .
+      dockerfile: lab/Dockerfile.runner
     volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./results:/results
+    command:
+      - --backend=python=http://python-server:8000
+      - --backend=node=http://node-server:8000
+      - --backend=java=http://java-server:8000
+      - --out=/results/conformance-matrix.json
     depends_on:
-      - sse-server
+      - python-server
+      - node-server
+      - java-server

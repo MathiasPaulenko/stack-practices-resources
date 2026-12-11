@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" viewBox="0 0 980 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828" text-anchor="start">What EventSource does when the stream drops</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-11T10:46:26Z in Chromium 159.0.8154.6 (Playwright); server sends retry: 250</text>
+<line x1="90" y1="190" x2="920" y2="190" stroke="#d0d5dd" stroke-width="2"/>
+<line x1="90.0" y1="185" x2="90.0" y2="195" stroke="#d0d5dd" stroke-width="1"/>
+<text x="90.0" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="middle">0 ms</text>
+<line x1="569.2147806004618" y1="185" x2="569.2147806004618" y2="195" stroke="#d0d5dd" stroke-width="1"/>
+<text x="569.2147806004618" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="middle">250 ms</text>
+<line x1="90.0" y1="181" x2="90.0" y2="199" stroke="#155eef" stroke-width="3"/>
+<text x="90.0" y="172" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#155eef" text-anchor="middle">events 1-2</text>
+<line x1="90.0" y1="181" x2="90.0" y2="199" stroke="#b54708" stroke-width="3"/>
+<text x="90.0" y="220" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#b54708" text-anchor="middle">server closes</text>
+<line x1="574.9653579676674" y1="181" x2="574.9653579676674" y2="199" stroke="#16803c" stroke-width="3"/>
+<text x="574.9653579676674" y="172" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#16803c" text-anchor="middle">events 3-4</text>
+<text x="90" y="282" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">On the second HTTP request the browser sent Last-Event-ID: 2; the server replayed only events 3-4.</text>
+<text x="90" y="306" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Observed close-to-replay gap: 252.7 ms. The client did not resubscribe manually.</text>
+</svg>

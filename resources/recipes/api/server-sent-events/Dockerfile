@@ -1,5 +1,6 @@
-FROM python:3.12-slim
+FROM python:3.12-alpine
 WORKDIR /app
-RUN pip install --no-cache-dir flask redis
-COPY redis_pubsub.py /app/app.py
-CMD ["python", "app.py"]
+RUN pip install --no-cache-dir flask==3.1.2
+COPY server.py client.html ./
+EXPOSE 8000
+CMD ["python", "server.py"]

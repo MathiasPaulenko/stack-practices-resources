@@ -1,0 +1,132 @@
+{
+  "label": "sse-browser-eventsource-contract",
+  "browser": "Chromium 159.0.8154.6 (Playwright)",
+  "backend": "http://127.0.0.1:18081",
+  "measured_on": "2026-12-11T10:46:26Z",
+  "runner": "lab/capture_browser_events.py",
+  "canonical": {
+    "events": [
+      {
+        "type": "message",
+        "data": "hello",
+        "lastEventId": "1",
+        "atMs": 16.700000002980232
+      },
+      {
+        "type": "notice",
+        "data": "first line\nsecond line",
+        "lastEventId": "2",
+        "atMs": 267
+      },
+      {
+        "type": "message",
+        "data": "done",
+        "lastEventId": "3",
+        "atMs": 516.8999999985099
+      }
+    ],
+    "errors": [
+      {
+        "readyState": 0,
+        "atMs": 517.2000000029802
+      }
+    ],
+    "checks": {
+      "three_events": true,
+      "simple_message": true,
+      "named_multiline": true,
+      "heartbeat_not_dispatched": true
+    }
+  },
+  "reconnect": {
+    "events": [
+      {
+        "type": "message",
+        "data": "replay one",
+        "lastEventId": "1",
+        "atMs": 528.3999999985099
+      },
+      {
+        "type": "message",
+        "data": "replay two",
+        "lastEventId": "2",
+        "atMs": 528.3999999985099
+      },
+      {
+        "type": "message",
+        "data": "replay three",
+        "lastEventId": "3",
+        "atMs": 781.2000000029802
+      },
+      {
+        "type": "message",
+        "data": "replay four",
+        "lastEventId": "4",
+        "atMs": 781.2000000029802
+      }
+    ],
+    "errors": [
+      {
+        "readyState": 0,
+        "atMs": 528.5
+      }
+    ],
+    "resume_after_close_ms": 252.7,
+    "server_observed_replay_requests": [
+      {
+        "at": "2026-12-11T10:46:24.814Z",
+        "lastEventId": null
+      },
+      {
+        "at": "2026-12-11T10:46:25.066Z",
+        "lastEventId": "2"
+      }
+    ],
+    "checks": {
+      "initial_events": true,
+      "replayed_events": true,
+      "server_received_last_event_id": true,
+      "retry_interval_observed": true
+    }
+  },
+  "edge": {
+    "events": [
+      {
+        "type": "message",
+        "data": "kept",
+        "lastEventId": "7",
+        "atMs": 804
+      },
+      {
+        "type": "message",
+        "data": "retry unchanged",
+        "lastEventId": "7",
+        "atMs": 804
+      },
+      {
+        "type": "message",
+        "data": "id ignored",
+        "lastEventId": "7",
+        "atMs": 804
+      }
+    ],
+    "errors": [
+      {
+        "readyState": 0,
+        "atMs": 804
+      }
+    ],
+    "checks": {
+      "three_complete_events": true,
+      "unknown_field_ignored": true,
+      "invalid_retry_ignored": true,
+      "nul_id_ignored": true,
+      "incomplete_final_event_discarded": true
+    }
+  },
+  "checks": {
+    "canonical": true,
+    "reconnect": true,
+    "edge": true
+  }
+}

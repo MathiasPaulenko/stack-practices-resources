@@ -2,23 +2,49 @@
   "slug": "server-sent-events",
   "type": "recipes",
   "topic": "api",
-  "title": "Server-Sent Events (SSE): One-Way Real-Time Streaming",
-  "title_es": "Server-Sent Events (SSE): Streaming en Tiempo Real",
-  "description": "Implement SSE in Python, Node.js, and Java with broadcasting, heartbeats, and Redis pub/sub scaling.",
-  "description_es": "Implementá SSE en Python, Node.js y Java con broadcasting, heartbeats y escalado con Redis pub/sub.",
-  "language": ["python", "javascript", "java", "html", "yaml"],
-  "tags": ["sse", "server-sent-events", "streaming", "real-time", "http", "flask", "express", "spring-boot"],
+  "title": "Server-Sent Events — Cross-Backend Contract Lab",
+  "title_es": "Server-Sent Events — Laboratorio de contrato multi-backend",
+  "description": "Flask, Express, and Java implementations of one canonical SSE wire contract, plus black-box conformance checks, Chromium EventSource measurements, and generated evidence charts.",
+  "description_es": "Implementaciones en Flask, Express y Java de un mismo contrato SSE de wire, con comprobaciones black-box de conformidad, mediciones de EventSource en Chromium y gráficos de evidencia generados.",
+  "language": [
+    "python",
+    "javascript",
+    "java",
+    "html",
+    "yaml"
+  ],
+  "tags": [
+    "sse",
+    "server-sent-events",
+    "streaming",
+    "real-time",
+    "http",
+    "flask",
+    "express",
+    "testing",
+    "playwright"
+  ],
   "source_urls": [
-    "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
-    "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+    "https://stackpractices.com/recipes/server-sent-events/",
+    "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
   ],
   "files": [
     "server.py",
     "server.js",
     "Server.java",
     "client.html",
-    "redis_pubsub.py",
+    "package.json",
+    "package-lock.json",
+    "Dockerfile",
+    "Dockerfile.node",
+    "Dockerfile.java",
     "docker-compose.yml",
+    "lab/Dockerfile.runner",
+    "lab/run_conformance.py",
+    "lab/capture_browser_events.py",
+    "lab/render_results.py",
+    "requirements-capture.txt",
     "README.md",
     "README.es.md"
   ]

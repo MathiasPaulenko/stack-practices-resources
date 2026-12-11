@@ -1,64 +1,102 @@
-# Server-Sent Events (SSE) — Recursos Companion
+# Server-Sent Events — Laboratorio de contrato
 
-Ejemplos ejecutables para la receta [Server-Sent Events](https://stackpractices.com/es/recipes/server-sent-events/) en StackPractices.
+Companion ejecutable de la receta [Server-Sent Events](https://stackpractices.com/es/recipes/server-sent-events/) en StackPractices.
 
-## Archivos
+Esto es un laboratorio black-box del contrato, no tres demos independientes. Las implementaciones en Flask, Express y `HttpServer` del JDK emiten los mismos bytes SSE canónicos. El runner de conformidad compara lo que llega por HTTP y el script de Playwright mide lo que un `EventSource` real de Chromium hace con esos bytes.
 
-| Archivo | Propósito |
-|---------|-----------|
-| `server.py` | Servidor SSE con Flask y broadcasting |
-| `server.js` | Servidor SSE con Express y broadcasting |
-| `Server.java` | Servidor SSE con Spring Boot |
-| `client.html` | Demo de cliente del navegador |
-| `redis_pubsub.py` | Servidor SSE con Flask y escalado via Redis pub/sub |
-| `nginx.conf` | Config de proxy Nginx con buffering SSE deshabilitado |
-| `docker-compose.yml` | Docker Compose con Redis + servidor SSE + Nginx |
-| `Dockerfile` | Imagen Docker para el servidor SSE en Python |
+## Estructura
 
-## Inicio rápido
+| Ruta | Propósito |
+|------|-----------|
+| `server.py` | Implementación Flask de `/canonical`, `/edge` y `/replay` |
+| `server.js` | Implementación Express del mismo contrato |
+| `Server.java` | Implementación Java 21 usando solo `HttpServer` del JDK |
+| `client.html` | Demo de navegador conectada a `/replay` |
+| `lab/run_conformance.py` | Comprobaciones black-box de bytes exactos, headers, entrega incremental y replay |
+| `lab/capture_browser_events.py` | Medición en Chromium de parsing, reconexión y casos borde |
+| `lab/render_results.py` | Genera los SVG de evidencia desde los JSON medidos |
+| `results/` | Datasets medidos y gráficos generados |
+| `redis_pubsub.py` | Ejemplo opcional de fan-out con Redis; no forma parte de la matriz de conformidad |
+| `nginx.conf` | Referencia mínima de proxy; la matriz medida de producción está en el companion de Go |
 
-### Python (Flask)
+## Ejecutar todo con Docker
+
+Requiere Docker con Compose. No hace falta instalar Python, Node.js ni Java para los servidores.
 
 ```bash
-pip install flask
+docker compose build
+docker compose up -d python-server node-server java-server
+docker compose --profile measure run --rm conformance-runner
+```
+
+El runner escribe `results/conformance-matrix.json`. La corrida del 11 de diciembre de 2026 pasó 6/6 comprobaciones en los tres backends.
+
+## Medir un navegador real
+
+La prueba de navegador usa el servidor Node publicado en el puerto 18081. El comportamiento de `EventSource` pertenece al navegador, así que alcanza con un backend conforme; la parte que debe ser idéntica entre backends es la matriz cruda del contrato.
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements-capture.txt
+python -m playwright install chromium
+python lab/capture_browser_events.py --base http://127.0.0.1:18081 --out results/browser-events.json
+```
+
+Después regenera los gráficos SVG:
+
+```bash
+python lab/render_results.py
+```
+
+Detén el laboratorio al terminar:
+
+```bash
+docker compose down
+```
+
+## Ejecutar un servidor local
+
+Python:
+
+```bash
+pip install flask==3.1.2
 python server.py
-# Abrí http://localhost:5000/events en un navegador o:
-curl -N http://localhost:5000/events
 ```
 
-### Node.js (Express)
+Node.js:
 
 ```bash
-npm install express
-node server.js
-# Abrí http://localhost:3000/events
-curl -N http://localhost:3000/events
+npm ci
+npm start
 ```
 
-### Java (Spring Boot)
+Java 21+:
 
 ```bash
-javac Server.java && java -cp .:spring-boot-starter-web.jar Server
-# Abrí http://localhost:8080/events
+javac Server.java
+java Server
 ```
 
-### Docker Compose (con Redis pub/sub + Nginx)
+Cada servidor escucha en el puerto 8000. Endpoints útiles:
 
 ```bash
-docker-compose up -d
-# Endpoint SSE: http://localhost:8080/events
-# Publicar: curl http://localhost:8080/publish/hello
+curl -N http://localhost:8000/canonical
+curl -N http://localhost:8000/edge
+curl -N http://localhost:8000/replay
 ```
 
-## Testing
+Abre `http://localhost:8000/` para la demo de navegador. El servidor cierra deliberadamente la primera respuesta de `/replay` después del evento 2. Chromium reconecta con `Last-Event-ID: 2`; el servidor responde con los eventos 3 y 4. `/debug/replay-requests` existe solo para que el laboratorio pueda probar qué header recibió el servidor.
 
-```bash
-# Testear stream SSE
-curl -N -H "Accept: text/event-stream" http://localhost:5000/events
+## Qué demuestran las comprobaciones
 
-# Publicar un mensaje a todos los clientes de broadcast
-curl http://localhost:5000/publish/hello-world
+`conformance-matrix.json` compara comportamiento HTTP en vivo, no texto fuente:
 
-# Verificar que los eventos llegan de a uno (no bufferizados)
-curl -N http://localhost:5000/events | while read line; do echo "$(date): $line"; done
-```
+- la respuesta es `text/event-stream` y la aplicación no impone `Connection: keep-alive`;
+- `/canonical` produce bytes idénticos en los tres runtimes;
+- el primer frame canónico llega cientos de milisegundos antes que el frame final retrasado, así que los writes realmente se envían;
+- `/edge` preserva campos desconocidos, un `retry` inválido, un ID con NUL y un frame final incompleto exactamente como bytes en el wire;
+- `/replay` cierra después de los eventos 1–2 en la primera petición y emite solo los eventos 3–4 cuando el cliente envía `Last-Event-ID: 2`.
+
+`browser-events.json` registra lo que Chromium hizo con ese contrato: `data` multilínea unido con `\n`, eventos nombrados despachados por tipo, comentarios ignorados, campos de control inválidos tratados según la especificación HTML y una reconexión medida de 256,4 ms después de `retry: 250` en la corrida del 11 de diciembre de 2026.
