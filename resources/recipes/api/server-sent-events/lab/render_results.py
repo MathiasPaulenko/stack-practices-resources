@@ -251,10 +251,14 @@ def render_flush_distribution(data, out_prefix):
 
 def render_edge_cases(data, out_prefix):
     measured = data["measured_on"]
+    events = data["edge"]["events"]
+    checks = data["edge"]["checks"]
+    if len(events) != 3 or not all(checks.values()):
+        raise ValueError("browser-events.json does not contain the expected edge-case run")
     cases = [
-        ("foo: ignored", "unknown field", "event dispatched", 'data="kept", lastEventId="7"'),
-        ("retry: nope", "invalid control field", "field ignored", "next event still dispatched"),
-        ("id: bad\\0id", "NUL inside id", "id ignored", 'lastEventId stayed "7"'),
+        ("foo: ignored", "unknown field", "event dispatched", f'data="{events[0]["data"]}", lastEventId="{events[0]["lastEventId"]}"'),
+        ("retry: nope", "invalid control field", "field ignored", f'next event "{events[1]["data"]}" still dispatched'),
+        ("id: bad\\0id", "NUL inside id", "id ignored", f'lastEventId stayed "{events[2]["lastEventId"]}"'),
         ("EOF before blank line", "incomplete final block", "never dispatched", "trailing bytes discarded"),
     ]
     width, height = 980, 430
