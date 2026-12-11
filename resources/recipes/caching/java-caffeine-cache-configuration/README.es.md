@@ -1,42 +1,52 @@
-# Configuración de Caffeine Cache — Código complementario
+# Configuración de Caffeine Cache — Laboratorio companion
 
-Ejemplos Java ejecutables de la receta
-[Configurar Caffeine Cache en Java con Políticas de Expulsión](https://stackpractices.com/es/recipes/java-caffeine-cache-configuration/).
+Harness ejecutable para [Caffeine Cache en Java: configuración medida y ajuste](https://stackpractices.com/es/recipes/java-caffeine-cache-configuration/).
 
-## Archivos
+El laboratorio mide comportamiento fácil de afirmar y difícil de verificar solo con la documentación del API:
 
-| Archivo | Qué muestra |
-| --- | --- |
-| `EvictionPolicies.java` | Ejemplos standalone del builder: tamaño, TTL por escritura/acceso, peso, carga+refresco, referencias débiles, scheduler. Incluye un `main` que ejercita el caché e imprime `CacheStats`. |
-| `CacheConfig.java` | `@Configuration` de Spring con `CaffeineCacheManager` global y configuraciones por caché vía `registerCustomCache`. |
-| `UserService.java` | Anotaciones `@Cacheable` / `@CachePut` / `@CacheEvict` respaldadas por Caffeine. |
-| `User.java`, `UserRepository.java` | Stubs mínimos de dominio y repositorio para que el servicio compile. |
-| `MultiLevelCache.java` | Consulta de dos niveles L1 Caffeine + L2 Redis con relleno en lectura. |
-| `application.properties` | Alternativa declarativa: `spring.cache.caffeine.spec`. |
+- resistencia al scan de la admisión Window TinyLFU de Caffeine frente a un LRU simple por orden de acceso
+- coalescing de cargas concurrentes mediante `LoadingCache`
+- diferencia de latencia entre `expireAfterWrite` y `refreshAfterWrite` en una clave caliente
+- eliminación física lazy después del TTL
+- comparación por identidad en `weakKeys()`
 
-## Dependencias
+## Requisitos
 
-```xml
-<dependency>
-  <groupId>com.github.ben-manes.caffeine</groupId>
-  <artifactId>caffeine</artifactId>
-  <version>3.1.8</version>
-</dependency>
-<!-- Solo integración Spring -->
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-cache</artifactId>
-</dependency>
-<!-- Solo MultiLevelCache -->
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-data-redis</artifactId>
-</dependency>
-```
+- Java 17 o superior
+- Maven 3.8 o superior
+- No hace falta Redis ni ningún servicio externo para el laboratorio medido
 
 ## Ejecutar
 
-`EvictionPolicies` es autocontenido: compílalo con el jar de Caffeine en el
-classpath y ejecuta `main`. Los archivos de Spring necesitan un contexto de
-Spring Boot 3+; `MultiLevelCache` además necesita un bean `RedisTemplate` y un
-Redis en ejecución.
+```bash
+mvn compile exec:java
+```
+
+Con menos salida de Maven:
+
+```bash
+mvn -q compile exec:java
+```
+
+El harness imprime secciones legibles por máquina como `[scan]`, `[misses]`, `[refresh]`, `[lazy-expiry]` y `[weak-keys]`.
+
+## Evidencia
+
+El artículo usa la salida guardada en [`evidence/caffeine-lab-output.txt`](evidence/caffeine-lab-output.txt):
+
+- Caffeine 3.3.1
+- Temurin Java 17.0.21.1
+- medido el 2026-12-11
+
+Los milisegundos pueden cambiar entre corridas porque los sleeps del loader y la planificación de hilos usan tiempo real. Las comparaciones estructurales deberían mantenerse: Caffeine conserva el conjunto caliente en la carga de scan, una carga concurrente se coalesciona, refresh evita la recarga bloqueante, las entradas expiradas no son visibles antes del cleanup y las weak keys usan identidad.
+
+## Archivos
+
+| Ruta | Propósito |
+| --- | --- |
+| `pom.xml` | Proyecto Maven fijado a Caffeine 3.3.1 |
+| `src/main/java/stackpractices/caffeinelab/CaffeineLab.java` | Harness autocontenido de experimentos |
+| `evidence/caffeine-lab-output.txt` | Salida cruda usada por el artículo |
+| `legacy/` | Snippets antiguos conservados como referencia; no son el harness medido |
+
+El `MultiLevelCache.java` heredado no forma parte de la recomendación del artículo. Un diseño L1 Caffeine + L2 Redis necesita invalidación entre instancias; para esa arquitectura usa los recursos dedicados de caché de dos niveles del sitio.

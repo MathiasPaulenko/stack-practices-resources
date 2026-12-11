@@ -1,41 +1,52 @@
-# Caffeine Cache Configuration — Companion Code
+# Caffeine Cache Configuration — Companion Lab
 
-Runnable Java examples from the recipe
-[Configure Caffeine Cache in Java with Eviction Policies](https://stackpractices.com/recipes/java-caffeine-cache-configuration/).
+Runnable harness for [Caffeine Cache in Java: Measured Configuration and Tuning](https://stackpractices.com/recipes/java-caffeine-cache-configuration/).
 
-## Files
+The lab measures behavior that is easy to assert and hard to verify from API documentation alone:
 
-| File | What it shows |
-| --- | --- |
-| `EvictionPolicies.java` | Standalone builder examples: size, write/access TTL, weighted, loading+refresh, weak refs, scheduler. Includes a `main` that exercises the cache and prints `CacheStats`. |
-| `CacheConfig.java` | Spring `@Configuration` with a global `CaffeineCacheManager` and per-cache specs via `registerCustomCache`. |
-| `UserService.java` | `@Cacheable` / `@CachePut` / `@CacheEvict` annotations backed by Caffeine. |
-| `User.java`, `UserRepository.java` | Minimal domain + repository stubs so the service compiles. |
-| `MultiLevelCache.java` | L1 Caffeine + L2 Redis two-level lookup with populate-on-read. |
-| `application.properties` | Declarative alternative: `spring.cache.caffeine.spec`. |
+- scan resistance of Caffeine's Window TinyLFU admission compared with a simple access-order LRU
+- coalescing of concurrent loads through `LoadingCache`
+- latency difference between `expireAfterWrite` and `refreshAfterWrite` on a hot key
+- lazy physical removal after TTL expiry
+- identity comparison in `weakKeys()`
 
-## Dependencies
+## Requirements
 
-```xml
-<dependency>
-  <groupId>com.github.ben-manes.caffeine</groupId>
-  <artifactId>caffeine</artifactId>
-  <version>3.1.8</version>
-</dependency>
-<!-- Spring integration only -->
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-cache</artifactId>
-</dependency>
-<!-- MultiLevelCache only -->
-<dependency>
-  <groupId>org.springframework.boot</groupId>
-  <artifactId>spring-boot-starter-data-redis</artifactId>
-</dependency>
-```
+- Java 17 or newer
+- Maven 3.8 or newer
+- No Redis or external service is required for the measured lab
 
 ## Run
 
-`EvictionPolicies` is self-contained — compile it with the Caffeine jar on the
-classpath and run `main`. The Spring files need a Spring Boot 3+ context;
-`MultiLevelCache` additionally needs a `RedisTemplate` bean and a running Redis.
+```bash
+mvn compile exec:java
+```
+
+For less Maven output:
+
+```bash
+mvn -q compile exec:java
+```
+
+The harness prints machine-readable sections such as `[scan]`, `[misses]`, `[refresh]`, `[lazy-expiry]`, and `[weak-keys]`.
+
+## Evidence
+
+The article uses the output stored in [`evidence/caffeine-lab-output.txt`](evidence/caffeine-lab-output.txt):
+
+- Caffeine 3.3.1
+- Temurin Java 17.0.21.1
+- measured on 2026-12-11
+
+Milliseconds can move between runs because loader sleeps and thread scheduling use wall-clock time. The structural comparisons should remain: Caffeine retains the hot set in the scan workload, one concurrent load is coalesced, refresh avoids the blocking reload, expired entries are invisible before cleanup, and weak keys use identity.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `pom.xml` | Maven project pinned to Caffeine 3.3.1 |
+| `src/main/java/stackpractices/caffeinelab/CaffeineLab.java` | Self-contained experiment harness |
+| `evidence/caffeine-lab-output.txt` | Raw output used by the article |
+| `legacy/` | Earlier standalone snippets retained for reference; they are not the measured harness |
+
+The legacy `MultiLevelCache.java` is intentionally not part of the article's recommendation. A Caffeine L1 plus Redis L2 design needs cross-instance invalidation; use the site's dedicated two-level cache resources for that architecture.
