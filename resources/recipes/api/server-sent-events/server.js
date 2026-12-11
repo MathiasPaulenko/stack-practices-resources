@@ -1,11 +1,6 @@
-const express = require("express");
 const path = require("path");
 
-const app = express();
-
-const FIRST = "id: 1\nretry: 250\ndata: hello\n\n";
-const SECOND = "id: 2\nevent: notice\ndata: first line\ndata: second line\n\n";
-const THIRD = ": heartbeat\nid: 3\ndata: done\n\n";
+const { app, start } = require("./canonical");
 
 const EDGE_BYTES = Buffer.from(
   "foo: ignored\n" +
@@ -46,24 +41,6 @@ app.get("/debug/replay-requests", (req, res) => {
   res.json(replayRequests.slice(-20));
 });
 
-app.get("/canonical", (req, res) => {
-  sseHeaders(res);
-  res.write(FIRST);
-  const second = setTimeout(() => {
-    if (!res.writableEnded) res.write(SECOND);
-  }, 250);
-  const third = setTimeout(() => {
-    if (!res.writableEnded) {
-      res.write(THIRD);
-      res.end();
-    }
-  }, 500);
-  req.on("close", () => {
-    clearTimeout(second);
-    clearTimeout(third);
-  });
-});
-
 app.get("/edge", (req, res) => {
   sseHeaders(res);
   res.end(EDGE_BYTES);
@@ -97,6 +74,5 @@ app.get("/replay", (req, res) => {
   req.on("close", () => clearInterval(heartbeat));
 });
 
-app.listen(8000, "0.0.0.0", () => {
-  console.log("SSE contract server on http://localhost:8000");
-});
+start();
+console.log("SSE contract server on http://localhost:8000");

@@ -1,6 +1,6 @@
 {
   "label": "sse-canonical-flush-distribution",
-  "measured_on": "2026-12-11T12:38:47Z",
+  "measured_on": "2026-12-11T14:38:06Z",
   "runner": "lab/measure_flush_distribution.py",
   "repeats_per_backend": 10,
   "backends": {
@@ -16,22 +16,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.59,
+              "at_ms": 1.01,
               "bytes": 30
             },
             {
-              "at_ms": 251.9,
+              "at_ms": 251.39,
               "bytes": 56
             },
             {
-              "at_ms": 502.35,
+              "at_ms": 501.7,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.59,
-            251.9,
-            502.35
+            1.01,
+            251.39,
+            501.7
           ]
         },
         {
@@ -42,22 +42,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.91,
+              "at_ms": 1.89,
               "bytes": 30
             },
             {
-              "at_ms": 252.31,
+              "at_ms": 252.25,
               "bytes": 56
             },
             {
-              "at_ms": 502.64,
+              "at_ms": 502.55,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.91,
-            252.31,
-            502.64
+            1.89,
+            252.25,
+            502.55
           ]
         },
         {
@@ -68,22 +68,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.88,
+              "at_ms": 1.56,
               "bytes": 30
             },
             {
-              "at_ms": 252.41,
+              "at_ms": 251.97,
               "bytes": 56
             },
             {
-              "at_ms": 502.55,
+              "at_ms": 502.25,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.88,
-            252.41,
-            502.55
+            1.56,
+            251.97,
+            502.25
           ]
         },
         {
@@ -94,22 +94,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.19,
+              "at_ms": 1.62,
               "bytes": 30
             },
             {
-              "at_ms": 252.52,
+              "at_ms": 252.01,
               "bytes": 56
             },
             {
-              "at_ms": 502.88,
+              "at_ms": 502.28,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.19,
-            252.52,
-            502.88
+            1.62,
+            252.01,
+            502.28
           ]
         },
         {
@@ -120,22 +120,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.03,
+              "at_ms": 1.56,
               "bytes": 30
             },
             {
-              "at_ms": 252.47,
+              "at_ms": 251.87,
               "bytes": 56
             },
             {
-              "at_ms": 502.78,
+              "at_ms": 502.17,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.03,
-            252.47,
-            502.78
+            1.56,
+            251.87,
+            502.17
           ]
         },
         {
@@ -146,22 +146,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.72,
+              "at_ms": 2.29,
               "bytes": 30
             },
             {
-              "at_ms": 252.12,
+              "at_ms": 252.37,
               "bytes": 56
             },
             {
-              "at_ms": 502.41,
+              "at_ms": 502.71,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.72,
-            252.12,
-            502.41
+            2.29,
+            252.37,
+            502.71
           ]
         },
         {
@@ -172,22 +172,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.76,
+              "at_ms": 1.8,
               "bytes": 30
             },
             {
-              "at_ms": 252.2,
+              "at_ms": 252.14,
               "bytes": 56
             },
             {
-              "at_ms": 502.48,
+              "at_ms": 502.35,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.76,
-            252.2,
-            502.48
+            1.8,
+            252.14,
+            502.35
           ]
         },
         {
@@ -198,22 +198,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.06,
+              "at_ms": 1.65,
               "bytes": 30
             },
             {
-              "at_ms": 252.48,
+              "at_ms": 252.03,
               "bytes": 56
             },
             {
-              "at_ms": 502.76,
+              "at_ms": 502.31,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.06,
-            252.48,
-            502.76
+            1.65,
+            252.03,
+            502.31
           ]
         },
         {
@@ -224,22 +224,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.96,
+              "at_ms": 1.63,
               "bytes": 30
             },
             {
-              "at_ms": 252.33,
+              "at_ms": 251.96,
               "bytes": 56
             },
             {
-              "at_ms": 502.75,
+              "at_ms": 502.32,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.96,
-            252.33,
-            502.75
+            1.63,
+            251.96,
+            502.32
           ]
         },
         {
@@ -250,22 +250,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.46,
+              "at_ms": 1.93,
               "bytes": 30
             },
             {
-              "at_ms": 252.87,
+              "at_ms": 252.27,
               "bytes": 56
             },
             {
-              "at_ms": 503.21,
+              "at_ms": 502.59,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.46,
-            252.87,
-            503.21
+            1.93,
+            252.27,
+            502.59
           ]
         }
       ],
@@ -287,208 +287,26 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.07,
+              "at_ms": 0.95,
               "bytes": 30
             },
             {
-              "at_ms": 253.0,
+              "at_ms": 250.86,
               "bytes": 56
             },
             {
-              "at_ms": 502.76,
+              "at_ms": 500.51,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.07,
-            253.0,
-            502.76
+            0.95,
+            250.86,
+            500.51
           ]
         },
         {
           "run": 2,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 2.23,
-              "bytes": 30
-            },
-            {
-              "at_ms": 253.04,
-              "bytes": 56
-            },
-            {
-              "at_ms": 502.99,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            2.23,
-            253.04,
-            502.99
-          ]
-        },
-        {
-          "run": 3,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 2.15,
-              "bytes": 30
-            },
-            {
-              "at_ms": 253.17,
-              "bytes": 56
-            },
-            {
-              "at_ms": 502.95,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            2.15,
-            253.17,
-            502.95
-          ]
-        },
-        {
-          "run": 4,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 1.6,
-              "bytes": 30
-            },
-            {
-              "at_ms": 252.39,
-              "bytes": 56
-            },
-            {
-              "at_ms": 502.33,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            1.6,
-            252.39,
-            502.33
-          ]
-        },
-        {
-          "run": 5,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 1.9,
-              "bytes": 30
-            },
-            {
-              "at_ms": 252.63,
-              "bytes": 56
-            },
-            {
-              "at_ms": 501.99,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            1.9,
-            252.63,
-            501.99
-          ]
-        },
-        {
-          "run": 6,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 1.8,
-              "bytes": 30
-            },
-            {
-              "at_ms": 252.75,
-              "bytes": 56
-            },
-            {
-              "at_ms": 502.42,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            1.8,
-            252.75,
-            502.42
-          ]
-        },
-        {
-          "run": 7,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 1.98,
-              "bytes": 30
-            },
-            {
-              "at_ms": 252.65,
-              "bytes": 56
-            },
-            {
-              "at_ms": 502.28,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            1.98,
-            252.65,
-            502.28
-          ]
-        },
-        {
-          "run": 8,
-          "status": 200,
-          "exact_bytes": true,
-          "eof": true,
-          "observed_bytes": 116,
-          "chunks": [
-            {
-              "at_ms": 1.77,
-              "bytes": 30
-            },
-            {
-              "at_ms": 251.69,
-              "bytes": 56
-            },
-            {
-              "at_ms": 502.49,
-              "bytes": 30
-            }
-          ],
-          "frame_times_ms": [
-            1.77,
-            251.69,
-            502.49
-          ]
-        },
-        {
-          "run": 9,
           "status": 200,
           "exact_bytes": true,
           "eof": true,
@@ -503,14 +321,196 @@
               "bytes": 56
             },
             {
-              "at_ms": 502.04,
+              "at_ms": 502.15,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
             1.71,
             252.38,
-            502.04
+            502.15
+          ]
+        },
+        {
+          "run": 3,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.64,
+              "bytes": 30
+            },
+            {
+              "at_ms": 251.3,
+              "bytes": 56
+            },
+            {
+              "at_ms": 501.96,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.64,
+            251.3,
+            501.96
+          ]
+        },
+        {
+          "run": 4,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.8,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.45,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.23,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.8,
+            252.45,
+            502.23
+          ]
+        },
+        {
+          "run": 5,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.24,
+              "bytes": 30
+            },
+            {
+              "at_ms": 251.89,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.53,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.24,
+            251.89,
+            502.53
+          ]
+        },
+        {
+          "run": 6,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.35,
+              "bytes": 30
+            },
+            {
+              "at_ms": 251.05,
+              "bytes": 56
+            },
+            {
+              "at_ms": 500.84,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.35,
+            251.05,
+            500.84
+          ]
+        },
+        {
+          "run": 7,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.21,
+              "bytes": 30
+            },
+            {
+              "at_ms": 250.92,
+              "bytes": 56
+            },
+            {
+              "at_ms": 501.52,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.21,
+            250.92,
+            501.52
+          ]
+        },
+        {
+          "run": 8,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.21,
+              "bytes": 30
+            },
+            {
+              "at_ms": 250.94,
+              "bytes": 56
+            },
+            {
+              "at_ms": 501.51,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.21,
+            250.94,
+            501.51
+          ]
+        },
+        {
+          "run": 9,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.15,
+              "bytes": 30
+            },
+            {
+              "at_ms": 251.8,
+              "bytes": 56
+            },
+            {
+              "at_ms": 501.41,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.15,
+            251.8,
+            501.41
           ]
         },
         {
@@ -521,22 +521,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.43,
+              "at_ms": 1.18,
               "bytes": 30
             },
             {
-              "at_ms": 252.1,
+              "at_ms": 252.2,
               "bytes": 56
             },
             {
-              "at_ms": 501.81,
+              "at_ms": 501.78,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.43,
-            252.1,
-            501.81
+            1.18,
+            252.2,
+            501.78
           ]
         }
       ],
@@ -558,22 +558,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.71,
+              "at_ms": 1.31,
               "bytes": 30
             },
             {
-              "at_ms": 252.77,
+              "at_ms": 251.7,
               "bytes": 56
             },
             {
-              "at_ms": 503.14,
+              "at_ms": 502.05,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.71,
-            252.77,
-            503.14
+            1.31,
+            251.7,
+            502.05
           ]
         },
         {
@@ -584,22 +584,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.94,
+              "at_ms": 1.51,
               "bytes": 30
             },
             {
-              "at_ms": 252.31,
+              "at_ms": 251.94,
               "bytes": 56
             },
             {
-              "at_ms": 502.67,
+              "at_ms": 502.34,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.94,
-            252.31,
-            502.67
+            1.51,
+            251.94,
+            502.34
           ]
         },
         {
@@ -610,22 +610,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.91,
+              "at_ms": 1.65,
               "bytes": 30
             },
             {
-              "at_ms": 252.39,
+              "at_ms": 252.0,
               "bytes": 56
             },
             {
-              "at_ms": 502.75,
+              "at_ms": 502.39,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.91,
-            252.39,
-            502.75
+            1.65,
+            252.0,
+            502.39
           ]
         },
         {
@@ -636,22 +636,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.37,
+              "at_ms": 1.44,
               "bytes": 30
             },
             {
-              "at_ms": 252.94,
+              "at_ms": 251.79,
               "bytes": 56
             },
             {
-              "at_ms": 503.34,
+              "at_ms": 502.12,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.37,
-            252.94,
-            503.34
+            1.44,
+            251.79,
+            502.12
           ]
         },
         {
@@ -662,22 +662,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.94,
+              "at_ms": 1.52,
               "bytes": 30
             },
             {
-              "at_ms": 252.33,
+              "at_ms": 251.9,
               "bytes": 56
             },
             {
-              "at_ms": 502.82,
+              "at_ms": 502.26,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.94,
-            252.33,
-            502.82
+            1.52,
+            251.9,
+            502.26
           ]
         },
         {
@@ -688,22 +688,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.75,
+              "at_ms": 1.59,
               "bytes": 30
             },
             {
-              "at_ms": 252.13,
+              "at_ms": 252.05,
               "bytes": 56
             },
             {
-              "at_ms": 502.53,
+              "at_ms": 502.33,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.75,
-            252.13,
-            502.53
+            1.59,
+            252.05,
+            502.33
           ]
         },
         {
@@ -714,22 +714,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.17,
+              "at_ms": 1.56,
               "bytes": 30
             },
             {
-              "at_ms": 252.56,
+              "at_ms": 252.04,
               "bytes": 56
             },
             {
-              "at_ms": 502.94,
+              "at_ms": 502.32,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.17,
-            252.56,
-            502.94
+            1.56,
+            252.04,
+            502.32
           ]
         },
         {
@@ -740,22 +740,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.17,
+              "at_ms": 2.01,
               "bytes": 30
             },
             {
-              "at_ms": 252.64,
+              "at_ms": 252.35,
               "bytes": 56
             },
             {
-              "at_ms": 503.03,
+              "at_ms": 502.77,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.17,
-            252.64,
-            503.03
+            2.01,
+            252.35,
+            502.77
           ]
         },
         {
@@ -766,22 +766,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 2.0,
+              "at_ms": 1.47,
               "bytes": 30
             },
             {
-              "at_ms": 252.43,
+              "at_ms": 251.89,
               "bytes": 56
             },
             {
-              "at_ms": 502.72,
+              "at_ms": 502.24,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            2.0,
-            252.43,
-            502.72
+            1.47,
+            251.89,
+            502.24
           ]
         },
         {
@@ -792,22 +792,22 @@
           "observed_bytes": 116,
           "chunks": [
             {
-              "at_ms": 1.95,
+              "at_ms": 1.66,
               "bytes": 30
             },
             {
-              "at_ms": 252.33,
+              "at_ms": 252.01,
               "bytes": 56
             },
             {
-              "at_ms": 502.71,
+              "at_ms": 502.31,
               "bytes": 30
             }
           ],
           "frame_times_ms": [
-            1.95,
-            252.33,
-            502.71
+            1.66,
+            252.01,
+            502.31
           ]
         }
       ],

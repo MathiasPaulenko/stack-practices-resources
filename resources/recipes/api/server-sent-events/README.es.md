@@ -8,9 +8,12 @@ Esto es un laboratorio black-box del contrato, no tres demos independientes. Las
 
 | Ruta | Propósito |
 |------|-----------|
-| `server.py` | Implementación Flask de `/canonical`, `/edge` y `/replay` |
-| `server.js` | Implementación Express del mismo contrato |
-| `Server.java` | Implementación Java 21 usando solo `HttpServer` del JDK |
+| `canonical.py` | Núcleo Flask autocontenido de `/canonical`, copiado verbatim en la receta |
+| `canonical.js` | Núcleo Express autocontenido de `/canonical`, copiado verbatim en la receta |
+| `CanonicalServer.java` | Núcleo Java 21 autocontenido de `/canonical`, copiado verbatim en la receta |
+| `server.py` | Servidor Flask del laboratorio: importa `canonical.py` y añade `/edge`, `/replay` y endpoints de medición |
+| `server.js` | Servidor Express del laboratorio construido sobre `canonical.js` |
+| `Server.java` | Servidor Java del laboratorio construido sobre `CanonicalServer.java` |
 | `client.html` | Demo de navegador conectada a `/replay` |
 | `lab/run_conformance.py` | Comprobaciones black-box de bytes exactos, headers, entrega incremental y replay |
 | `lab/measure_flush_distribution.py` | Repite la petición canónica y registra la llegada de cada chunk |
@@ -76,7 +79,7 @@ npm start
 Java 21+:
 
 ```bash
-javac Server.java
+javac CanonicalServer.java Server.java
 java Server
 ```
 

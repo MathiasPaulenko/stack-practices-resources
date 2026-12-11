@@ -232,7 +232,7 @@ def render_flush_distribution(data, out_prefix):
         rows.append(text(x, 620, f"{ms} ms", 9, MUTED, 400, "middle"))
     y = top
     for name, backend in backends:
-        rows.append(text(18, y - 8, name, 13, INK, 700))
+        rows.append(text(18, y - 22, name, 13, INK, 700))
         for frame_index in range(3):
             values = [run["frame_times_ms"][frame_index] for run in backend["runs"]]
             low, median, high = stats(values)

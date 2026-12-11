@@ -1,14 +1,9 @@
-import json
 import platform
 import time
 
-from flask import Flask, Response, request, send_file
+from flask import Response, request, send_file
 
-app = Flask(__name__)
-
-FIRST = "id: 1\nretry: 250\ndata: hello\n\n"
-SECOND = "id: 2\nevent: notice\ndata: first line\ndata: second line\n\n"
-THIRD = ": heartbeat\nid: 3\ndata: done\n\n"
+from canonical import app
 
 EDGE_BYTES = (
     b"foo: ignored\n"
@@ -58,18 +53,6 @@ def healthz():
 @app.get("/debug/replay-requests")
 def replay_requests():
     return REPLAY_REQUESTS[-20:]
-
-
-@app.get("/canonical")
-def canonical():
-    def generate():
-        yield FIRST.encode()
-        time.sleep(0.25)
-        yield SECOND.encode()
-        time.sleep(0.25)
-        yield THIRD.encode()
-
-    return sse_response(generate())
 
 
 @app.get("/edge")

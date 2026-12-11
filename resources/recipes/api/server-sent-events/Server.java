@@ -2,7 +2,6 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -14,10 +13,6 @@ import java.util.Map;
 import java.util.concurrent.Executors;
 
 public class Server {
-    private static final String FIRST = "id: 1\nretry: 250\ndata: hello\n\n";
-    private static final String SECOND = "id: 2\nevent: notice\ndata: first line\ndata: second line\n\n";
-    private static final String THIRD = ": heartbeat\nid: 3\ndata: done\n\n";
-
     private static final byte[] EDGE_BYTES = (
         "foo: ignored\n" +
         "id: 7\n" +
@@ -43,7 +38,7 @@ public class Server {
         server.createContext("/", Server::client);
         server.createContext("/healthz", Server::healthz);
         server.createContext("/debug/replay-requests", Server::replayRequests);
-        server.createContext("/canonical", Server::canonical);
+        server.createContext("/canonical", CanonicalServer::canonical);
         server.createContext("/edge", Server::edge);
         server.createContext("/replay", Server::replay);
         server.start();
@@ -55,12 +50,6 @@ public class Server {
         exchange.getResponseHeaders().set("Cache-Control", "no-cache");
         exchange.getResponseHeaders().set("X-Accel-Buffering", "no");
         exchange.sendResponseHeaders(200, 0);
-    }
-
-    private static void write(HttpExchange exchange, String frame) throws IOException {
-        OutputStream body = exchange.getResponseBody();
-        body.write(frame.getBytes(StandardCharsets.UTF_8));
-        body.flush();
     }
 
     private static void client(HttpExchange exchange) throws IOException {
@@ -106,21 +95,6 @@ public class Server {
         exchange.close();
     }
 
-    private static void canonical(HttpExchange exchange) {
-        try (exchange) {
-            sseHeaders(exchange);
-            write(exchange, FIRST);
-            Thread.sleep(250);
-            write(exchange, SECOND);
-            Thread.sleep(250);
-            write(exchange, THIRD);
-        } catch (IOException ignored) {
-            // The client disconnected while the stream was open.
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
     private static void edge(HttpExchange exchange) throws IOException {
         sseHeaders(exchange);
         exchange.getResponseBody().write(EDGE_BYTES);
@@ -134,8 +108,8 @@ public class Server {
             REPLAY_REQUESTS.add(lastEventId);
 
             if (lastEventId == null) {
-                write(exchange, REPLAY_EVENTS.get(1));
-                write(exchange, REPLAY_EVENTS.get(2));
+                CanonicalServer.write(exchange, REPLAY_EVENTS.get(1));
+                CanonicalServer.write(exchange, REPLAY_EVENTS.get(2));
                 return;
             }
 
@@ -143,21 +117,21 @@ public class Server {
             try {
                 lastId = Integer.parseInt(lastEventId);
             } catch (NumberFormatException e) {
-                write(exchange, "event: reset\ndata: outside replay window\n\n");
+                CanonicalServer.write(exchange, "event: reset\ndata: outside replay window\n\n");
                 return;
             }
 
             if (lastId < 0 || lastId > 4) {
-                write(exchange, "event: reset\ndata: outside replay window\n\n");
+                CanonicalServer.write(exchange, "event: reset\ndata: outside replay window\n\n");
                 return;
             }
 
             for (int eventId = 1; eventId <= 4; eventId++) {
-                if (eventId > lastId) write(exchange, REPLAY_EVENTS.get(eventId));
+                if (eventId > lastId) CanonicalServer.write(exchange, REPLAY_EVENTS.get(eventId));
             }
 
             while (true) {
-                write(exchange, ": heartbeat\n\n");
+                CanonicalServer.write(exchange, ": heartbeat\n\n");
                 Thread.sleep(15000);
             }
         } catch (IOException ignored) {
