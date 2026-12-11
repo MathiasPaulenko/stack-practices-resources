@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:23:49+00:00",
+  "generated_at": "2026-12-11T05:27:05+00:00",
   "generator": "tools/build_fixtures.py",
   "policy": {
     "max_file_bytes": 5242880,
@@ -32,8 +32,8 @@
       "original_filename": "valid-jpeg.jpg",
       "declared_mime": "image/jpeg",
       "kind": "valid",
-      "sha256": "730a650bf1f01622b553a6a7a81adbbdc8073d9dd51f68c4a14a000c569b9aa9",
-      "size_bytes": 633,
+      "sha256": "b4b17c89170ffc795b61baee760de50c377808e260e3dd99f2195369d2002b84",
+      "size_bytes": 691,
       "note": "Small valid JPEG"
     },
     {
@@ -132,8 +132,8 @@
       "original_filename": "exif-gps.jpg",
       "declared_mime": "image/jpeg",
       "kind": "invalid",
-      "sha256": "7550767f52caa79313bc77e0e11ba0263f4ab50a3d409513ae2ce809b2cda695",
-      "size_bytes": 767,
+      "sha256": "d836f7604ddfaeea5bdad50fe6364052b68d59d855c14ca09a8a82120b6ffd4f",
+      "size_bytes": 825,
       "note": "JPEG carrying test GPS EXIF metadata"
     },
     {

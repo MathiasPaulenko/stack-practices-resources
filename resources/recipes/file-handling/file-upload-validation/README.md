@@ -18,6 +18,7 @@ python tools/build_fixtures.py --out fixtures
 python -m upload_lab --fixtures fixtures/manifest.json --runtime all --out evidence/upload-matrix.json
 python tools/render_matrix.py --evidence evidence/upload-matrix.json --out assets
 python tools/verify_exif.py fixtures/files/exif-gps.jpg evidence/exif-report.json evidence/exif-gps-reencoded.jpg
+python tools/render_evidence_panel.py --matrix evidence/upload-matrix.json --exif evidence/exif-report.json --out assets
 ```
 
 If Java is not on `PATH`, point `JAVA_CMD` to the executable first.
@@ -50,6 +51,7 @@ The full matrix is in [`evidence/upload-matrix.json`](evidence/upload-matrix.jso
 | `java/UploadValidator.java` | Java implementation of the same policy |
 | `upload_lab/__main__.py` | Cross-runtime runner and pipeline comparison |
 | `tools/render_matrix.py` | Generates localized desktop/mobile SVG matrices |
+| `tools/render_evidence_panel.py` | Generates the visual EXIF and archive-preflight evidence panels |
 | `tools/verify_exif.py` | Re-encodes the EXIF fixture and verifies metadata removal |
 | `fixtures/` | Generated corpus; small files, including a bounded ZIP bomb fixture |
 | `evidence/` | Raw measured output used by the article |

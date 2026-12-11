@@ -203,3 +203,51 @@ def test_exif_report_shows_gps_removed_after_reencode(fixture_dir: Path, tmp_pat
     assert report["after"]["has_exif"] is False
     assert report["after"]["has_gps"] is False
     assert reencoded_path.stat().st_size > 0
+
+
+def test_evidence_panel_renderer_embeds_real_jpeg_artifacts(fixture_dir: Path, tmp_path: Path) -> None:
+    matrix_path = tmp_path / "upload-matrix.json"
+    report_path = tmp_path / "exif-report.json"
+    reencoded_path = tmp_path / "exif-gps-reencoded.jpg"
+    assets_dir = tmp_path / "assets"
+    run_command(
+        sys.executable,
+        "-m",
+        "upload_lab",
+        "--fixtures",
+        str(fixture_dir / "manifest.json"),
+        "--runtime",
+        "python",
+        "--out",
+        str(matrix_path),
+    )
+    run_command(
+        sys.executable,
+        "tools/verify_exif.py",
+        str(fixture_dir / "files" / "exif-gps.jpg"),
+        str(report_path),
+        str(reencoded_path),
+    )
+    run_command(
+        sys.executable,
+        "tools/render_evidence_panel.py",
+        "--matrix",
+        str(matrix_path),
+        "--exif",
+        str(report_path),
+        "--out",
+        str(assets_dir),
+    )
+
+    expected = [
+        "upload-validation-evidence-panel.svg",
+        "upload-validation-evidence-panel-mobile.svg",
+        "upload-validation-evidence-panel.es.svg",
+        "upload-validation-evidence-panel-mobile.es.svg",
+    ]
+    for filename in expected:
+        content = (assets_dir / filename).read_text(encoding="utf-8")
+        assert "<svg" in content
+        assert "zip-slip" in content
+        assert "data:image/jpeg;base64" in content
+    assert "Evidencia" in (assets_dir / "upload-validation-evidence-panel.es.svg").read_text(encoding="utf-8")

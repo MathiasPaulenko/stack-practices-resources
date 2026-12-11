@@ -26,6 +26,7 @@
   "files": [
     "tools/build_fixtures.py",
     "tools/render_matrix.py",
+    "tools/render_evidence_panel.py",
     "tools/verify_exif.py",
     "upload_lab/__init__.py",
     "upload_lab/__main__.py",
@@ -42,6 +43,10 @@
     "assets/upload-validation-bypass-matrix-mobile.svg",
     "assets/upload-validation-bypass-matrix.es.svg",
     "assets/upload-validation-bypass-matrix-mobile.es.svg",
+    "assets/upload-validation-evidence-panel.svg",
+    "assets/upload-validation-evidence-panel-mobile.svg",
+    "assets/upload-validation-evidence-panel.es.svg",
+    "assets/upload-validation-evidence-panel-mobile.es.svg",
     "upload_quota.py",
     "nginx-uploads.conf",
     "legacy/validate_upload.py",

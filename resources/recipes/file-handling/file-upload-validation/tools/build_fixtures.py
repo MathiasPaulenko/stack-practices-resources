@@ -52,7 +52,12 @@ def write_png(path: Path, width: int, height: int, rgb: bytes = b"\x20\x80\xc0")
 def write_jpeg(path: Path, with_exif: bool = False) -> None:
     if Image is None:
         raise RuntimeError("Pillow is required to build JPEG fixtures")
-    image = Image.new("RGB", (16, 16), (180, 40, 40))
+    image = Image.new("RGB", (16, 16))
+    pixels = image.load()
+    for y in range(16):
+        for x in range(16):
+            checker = 36 if ((x // 4) + (y // 4)) % 2 else 0
+            pixels[x, y] = (150 + x * 5 - checker, 44 + y * 6, 52 + checker)
     if not with_exif:
         image.save(path, format="JPEG", quality=85)
         return

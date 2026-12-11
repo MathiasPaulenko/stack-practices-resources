@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="1040" viewBox="0 0 380 1040" role="img" aria-labelledby="title desc">
+<title id="title">Evidencia detrás de dos afirmaciones operativas</title>
+<desc id="desc">Valores leídos directamente de exif-report.json y upload-matrix.json · medido el 2026-12-11</desc>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-weight:700}.subtitle{fill:#526071}.section{font-weight:700;fill:#263449}.label{fill:#5b6678}.value{font-weight:650}.celltext{font-weight:700;fill:#172033}.note{fill:#626d80}.thumb{image-rendering:pixelated}
+</style>
+<rect width="380" height="1040" fill="#f7f9fc"/>
+<text x="14" y="28" font-size="20" class="title">Evidencia operativa</text>
+<text x="14" y="49" font-size="10" class="subtitle">exif-report.json + upload-matrix.json</text>
+<text x="14" y="67" font-size="10" class="subtitle">medido el 2026-12-11</text>
+<rect x="10" y="88" width="360" height="404" rx="12" fill="#ffffff" stroke="#d8e0ea"/>
+<rect x="10" y="512" width="360" height="486" rx="12" fill="#ffffff" stroke="#d8e0ea"/>
+<text x="24" y="118" font-size="15" class="section">Prueba de eliminación EXIF/GPS</text>
+<text x="24" y="542" font-size="15" class="section">Prueba de inspección previa de archivos</text>
+<rect x="28" y="140" width="88" height="88" rx="7" fill="#e9edf3"/>
+<image class="thumb" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4QCERXhpZgAATU0AKgAAAAgAAYglAAQAAAABAAAAGgAAAAAABQAAAAEAAAAEAgMAAAABAAIAAAACTgAAAAACAAUAAAACAAAAXAADAAIAAAACVwAAAAAEAAUAAAACAAAAbAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAf/bAEMABQMEBAQDBQQEBAUFBQYHDAgHBwcHDwsLCQwRDxISEQ8RERMWHBcTFBoVEREYIRgaHR0fHx8TFyIkIh4kHB4fHv/bAEMBBQUFBwYHDggIDh4UERQeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHv/AABEIABAAEAMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AOEttP8AOx8u3Fadtp/nY+Xbj8a2rbT/ADcfLtxWnbaf5uPl24r5qtjuXra3z5b/AJ3/AAP0LLcy5ra3v8ua35W/E//Z" x="34" y="148" width="76" height="76" preserveAspectRatio="none"/>
+<text x="72" y="244" font-size="10" class="label" text-anchor="middle">subida original</text>
+<rect x="142" y="140" width="88" height="88" rx="7" fill="#e9edf3"/>
+<image class="thumb" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAQABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDx2x8P/bNvybMVv2Xh/wC2bfk2bf8AgVdXY+H/ALVt+TZiugsfD/2rb8mzFfA18x5OtrfPlv8Anf8AA/bspzbntre/y5rflb8T/9k=" x="148" y="148" width="76" height="76" preserveAspectRatio="none"/>
+<text x="186" y="244" font-size="10" class="label" text-anchor="middle">salida recodificada</text>
+<text x="24" y="286" font-size="10" class="label">Metadatos EXIF</text>
+<text x="142" y="286" font-size="10" class="value">presente</text>
+<text x="242" y="286" font-size="10" class="label">→</text>
+<text x="264" y="286" font-size="10" class="value">ausente</text>
+<text x="24" y="315" font-size="10" class="label">Campos GPS</text>
+<text x="142" y="315" font-size="10" class="value">5 claves</text>
+<text x="242" y="315" font-size="10" class="label">→</text>
+<text x="264" y="315" font-size="10" class="value">ninguno</text>
+<text x="24" y="344" font-size="10" class="label">Tamaño</text>
+<text x="142" y="344" font-size="10" class="value">825 B</text>
+<text x="242" y="344" font-size="10" class="label">→</text>
+<text x="264" y="344" font-size="10" class="value">698 B</text>
+<text x="24" y="373" font-size="10" class="label">Dimensiones</text>
+<text x="142" y="373" font-size="10" class="value">16×16</text>
+<text x="242" y="373" font-size="10" class="label">→</text>
+<text x="264" y="373" font-size="10" class="value">16×16</text>
+<text x="24" y="402" font-size="10" class="label">Prefijo SHA-256</text>
+<text x="142" y="402" font-size="10" class="value">d836f7604d…</text>
+<text x="242" y="402" font-size="10" class="label">→</text>
+<text x="264" y="402" font-size="10" class="value">22e52958e3…</text>
+<text x="24" y="452" font-size="9" class="note">Las dimensiones en píxeles se mantienen tras recodificar.</text>
+<text x="24" y="467" font-size="9" class="note">La salida ya no lleva metadatos EXIF ni GPS.</text>
+<rect x="18" y="554" width="344" height="82" rx="6" fill="#f7f9fc"/>
+<text x="26" y="574" font-size="11" class="value">zip-slip</text>
+<text x="26" y="595" font-size="9" class="label">path traversal en el nombre</text>
+<text x="26" y="614" font-size="8" class="note">unsafe entry name: path traversal</text>
+<text x="294" y="574" font-size="8" class="label">bytes escritos</text>
+<rect x="294" y="583" width="64" height="22" rx="11" fill="#dff7e8" stroke="#229d64"/><text x="326" y="598" font-size="11" class="celltext" text-anchor="middle">0</text>
+<text x="26" y="666" font-size="11" class="value">zip-bomb</text>
+<text x="26" y="687" font-size="9" class="label">2 MiB sin comprimir &gt; límite de 1 MiB</text>
+<text x="26" y="706" font-size="8" class="note">uncompressed size cap exceeded</text>
+<text x="294" y="666" font-size="8" class="label">bytes escritos</text>
+<rect x="294" y="675" width="64" height="22" rx="11" fill="#dff7e8" stroke="#229d64"/><text x="326" y="690" font-size="11" class="celltext" text-anchor="middle">0</text>
+<rect x="18" y="738" width="344" height="82" rx="6" fill="#f7f9fc"/>
+<text x="26" y="758" font-size="11" class="value">zip-too-many-entries</text>
+<text x="26" y="779" font-size="9" class="label">21 entradas &gt; límite de 20</text>
+<text x="26" y="798" font-size="8" class="note">too many entries</text>
+<text x="294" y="758" font-size="8" class="label">bytes escritos</text>
+<rect x="294" y="767" width="64" height="22" rx="11" fill="#dff7e8" stroke="#229d64"/><text x="326" y="782" font-size="11" class="celltext" text-anchor="middle">0</text>
+<text x="26" y="850" font-size="11" class="value">zip-symlink</text>
+<text x="26" y="871" font-size="9" class="label">entrada symlink en el archivo</text>
+<text x="26" y="890" font-size="8" class="note">symlink entry</text>
+<text x="294" y="850" font-size="8" class="label">bytes escritos</text>
+<rect x="294" y="859" width="64" height="22" rx="11" fill="#dff7e8" stroke="#229d64"/><text x="326" y="874" font-size="11" class="celltext" text-anchor="middle">0</text>
+<text x="24" y="956" font-size="9" class="note">La política se evalúa antes de extraer.</text>
+<text x="24" y="971" font-size="9" class="note">Los cuatro ataques escribieron cero bytes.</text>
+</svg>

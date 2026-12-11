@@ -12,3 +12,5 @@ $ python tools/render_matrix.py --evidence evidence/upload-matrix.json --out ass
 rendered 4 matrix SVGs in assets
 $ python tools/verify_exif.py fixtures/files/exif-gps.jpg evidence/exif-report.json evidence/exif-gps-reencoded.jpg
 exif before=True gps_before=True exif_after=False gps_after=False
+$ python tools/render_evidence_panel.py --matrix evidence/upload-matrix.json --exif evidence/exif-report.json --out assets
+rendered 4 evidence panel SVGs in assets
