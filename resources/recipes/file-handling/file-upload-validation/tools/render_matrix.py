@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 
 LAYER_COLUMNS = [
@@ -32,6 +33,8 @@ TEXT = {
         "mobile_title": "Upload validation matrix",
         "mobile_subtitle": "{count} fixtures · same decision in Python, Node.js, Java",
         "mobile_note": "Split into two panels for narrow screens",
+        "mobile_footer_measured": "Measured {date} · {python}",
+        "mobile_footer_runtimes": "{node} · {java}",
     },
     "es": {
         "title": "Matriz adversarial de validación de subidas",
@@ -44,6 +47,8 @@ TEXT = {
         "mobile_title": "Matriz de validación de subidas",
         "mobile_subtitle": "{count} fixtures · misma decisión en Python, Node.js y Java",
         "mobile_note": "Dividida en dos paneles para pantallas estrechas",
+        "mobile_footer_measured": "Medido el {date} · {python}",
+        "mobile_footer_runtimes": "{node} · {java}",
     },
 }
 
@@ -158,6 +163,11 @@ def svg_cell(parts: list[str], row: dict, column: str, x: float, y: float, cell_
     )
 
 
+def java_version(raw: object) -> str:
+    match = re.search(r"(\d+(?:\.\d+)+)", str(raw))
+    return f"Java {match.group(1)}" if match else "Java ?"
+
+
 def evidence_text(evidence: dict, text: dict) -> tuple[str, str]:
     full = evidence["pipeline_summary"]["full_pipeline"]
     summary = text["summary"].format(
@@ -171,7 +181,7 @@ def evidence_text(evidence: dict, text: dict) -> tuple[str, str]:
         date=evidence["generated_at"][:10],
         python=f"Python {versions.get('python', '?')}",
         node=f"Node {versions.get('nodejs', '?')}",
-        java=versions.get("java", "Java ?").replace("openjdk version", "Java").replace('"', ""),
+        java=java_version(versions.get("java", "?")),
     )
     return summary, footer
 
@@ -247,7 +257,17 @@ def render_mobile(evidence: dict, lang: str) -> str:
                 svg_cell(parts, row, column, x, y, cell_width, row_height, center, symbol_size, text)
 
     summary, footer = evidence_text(evidence, text)
-    append_legend(parts, margin, legend_y, summary, footer, text, desktop=False)
+    versions = evidence["methodology"]["versions"]
+    measured = text["mobile_footer_measured"].format(
+        date=evidence["generated_at"][:10],
+        python=f"Python {versions.get('python', '?')}",
+    )
+    runtimes = text["mobile_footer_runtimes"].format(
+        node=f"Node {versions.get('nodejs', '?')}",
+        java=java_version(versions.get("java", "?")),
+    )
+    append_legend(parts, margin, legend_y, summary, measured, text, desktop=False)
+    parts.append(f'<text class="small" x="{margin}" y="{footer_y}" font-size="10">{esc(runtimes)}</text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
