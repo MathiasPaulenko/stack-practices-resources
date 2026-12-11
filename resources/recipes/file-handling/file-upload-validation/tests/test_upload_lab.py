@@ -25,9 +25,15 @@ def run_command(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 @pytest.fixture(scope="session")
-def corpus() -> list[dict]:
-    run_command(sys.executable, "tools/build_fixtures.py", "--out", "fixtures")
-    manifest_path = ROOT / "fixtures" / "manifest.json"
+def fixture_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out_dir = tmp_path_factory.mktemp("upload-fixtures")
+    run_command(sys.executable, "tools/build_fixtures.py", "--out", str(out_dir))
+    return out_dir
+
+
+@pytest.fixture(scope="session")
+def corpus(fixture_dir: Path) -> list[dict]:
+    manifest_path = fixture_dir / "manifest.json"
     return json.loads(manifest_path.read_text(encoding="utf-8"))["fixtures"]
 
 
@@ -36,12 +42,12 @@ def corpus_by_id(corpus: list[dict]) -> dict[str, dict]:
     return {entry["id"]: entry for entry in corpus}
 
 
-def validate_python(entry: dict) -> dict:
+def validate_python(entry: dict, fixture_dir: Path) -> dict:
     completed = run_command(
         sys.executable,
         "-m",
         "upload_lab.validator",
-        str(ROOT / "fixtures" / entry["path"]),
+        str(fixture_dir / entry["path"]),
         "--original-filename",
         entry["original_filename"],
         "--declared-mime",
@@ -50,12 +56,12 @@ def validate_python(entry: dict) -> dict:
     return json.loads(completed.stdout)
 
 
-def test_manifest_entries_have_matching_sha256(corpus: list[dict]) -> None:
+def test_manifest_entries_have_matching_sha256(corpus: list[dict], fixture_dir: Path) -> None:
     import hashlib
 
     assert len(corpus) >= 18
     for entry in corpus:
-        data = (ROOT / "fixtures" / entry["path"]).read_bytes()
+        data = (fixture_dir / entry["path"]).read_bytes()
         assert hashlib.sha256(data).hexdigest() == entry["sha256"]
         assert len(data) == entry["size_bytes"]
 
@@ -90,35 +96,36 @@ def test_manifest_entries_have_matching_sha256(corpus: list[dict]) -> None:
     ],
 )
 def test_python_validator_layer_decisions(
-    corpus_by_id: dict[str, dict], fixture_id: str, accepted: bool, reject_layer: str | None
+    corpus_by_id: dict[str, dict], fixture_dir: Path, fixture_id: str, accepted: bool, reject_layer: str | None
 ) -> None:
-    result = validate_python(corpus_by_id[fixture_id])
+    result = validate_python(corpus_by_id[fixture_id], fixture_dir)
     assert result["accepted"] is accepted
     assert result["reject_layer"] == reject_layer
 
 
-def test_rejected_archive_is_never_extracted(corpus_by_id: dict[str, dict], tmp_path: Path) -> None:
+def test_rejected_archive_is_never_extracted(corpus_by_id: dict[str, dict], fixture_dir: Path, tmp_path: Path) -> None:
     entry = corpus_by_id["zip-slip"]
-    result = validate_python(entry)
+    result = validate_python(entry, fixture_dir)
     assert result["accepted"] is False
     assert result["archive_policy"]["bytes_written_before_rejection"] == 0
     assert not (tmp_path / "evil.txt").exists()
 
 
-def test_runtime_outputs_agree_on_acceptance_and_reject_layer(corpus: list[dict]) -> None:
+def test_runtime_outputs_agree_on_acceptance_and_reject_layer(corpus: list[dict], fixture_dir: Path, tmp_path: Path) -> None:
+    out_path = tmp_path / "upload-matrix.json"
     completed = run_command(
         sys.executable,
         "-m",
         "upload_lab",
         "--fixtures",
-        "fixtures/manifest.json",
+        str(fixture_dir / "manifest.json"),
         "--runtime",
         "all",
         "--out",
-        "evidence/upload-matrix.json",
+        str(out_path),
     )
     assert "runtime agreement" in completed.stdout
-    evidence = json.loads((ROOT / "evidence" / "upload-matrix.json").read_text(encoding="utf-8"))
+    evidence = json.loads(out_path.read_text(encoding="utf-8"))
     assert evidence["runtime_agreement"]["agreeing_fixtures"] == len(corpus)
     assert evidence["runtime_agreement"]["disagreements"] == []
 
@@ -128,19 +135,20 @@ def test_runtime_outputs_agree_on_acceptance_and_reject_layer(corpus: list[dict]
     assert rows["zip-slip"]["bytes_written_before_rejection"] == 0
 
 
-def test_naive_pipeline_summary_shows_layer_value(corpus: list[dict]) -> None:
+def test_naive_pipeline_summary_shows_layer_value(corpus: list[dict], fixture_dir: Path, tmp_path: Path) -> None:
+    out_path = tmp_path / "upload-matrix.json"
     run_command(
         sys.executable,
         "-m",
         "upload_lab",
         "--fixtures",
-        "fixtures/manifest.json",
+        str(fixture_dir / "manifest.json"),
         "--runtime",
         "python",
         "--out",
-        "evidence/upload-matrix.json",
+        str(out_path),
     )
-    evidence = json.loads((ROOT / "evidence" / "upload-matrix.json").read_text(encoding="utf-8"))
+    evidence = json.loads(out_path.read_text(encoding="utf-8"))
     summary = evidence["pipeline_summary"]
     invalid_total = sum(1 for entry in corpus if entry["kind"] == "invalid")
 
@@ -151,19 +159,21 @@ def test_naive_pipeline_summary_shows_layer_value(corpus: list[dict]) -> None:
     assert summary["full_pipeline"]["invalid_total"] == invalid_total
 
 
-def test_matrix_renderer_produces_localized_desktop_and_mobile_svgs() -> None:
+def test_matrix_renderer_produces_localized_desktop_and_mobile_svgs(fixture_dir: Path, tmp_path: Path) -> None:
+    evidence_path = tmp_path / "upload-matrix.json"
+    assets_dir = tmp_path / "assets"
     run_command(
         sys.executable,
         "-m",
         "upload_lab",
         "--fixtures",
-        "fixtures/manifest.json",
+        str(fixture_dir / "manifest.json"),
         "--runtime",
         "python",
         "--out",
-        "evidence/upload-matrix.json",
+        str(evidence_path),
     )
-    run_command(sys.executable, "tools/render_matrix.py", "--evidence", "evidence/upload-matrix.json", "--out", "assets")
+    run_command(sys.executable, "tools/render_matrix.py", "--evidence", str(evidence_path), "--out", str(assets_dir))
     expected = [
         "upload-validation-bypass-matrix.svg",
         "upload-validation-bypass-matrix-mobile.svg",
@@ -171,23 +181,25 @@ def test_matrix_renderer_produces_localized_desktop_and_mobile_svgs() -> None:
         "upload-validation-bypass-matrix-mobile.es.svg",
     ]
     for filename in expected:
-        content = (ROOT / "assets" / filename).read_text(encoding="utf-8")
+        content = (assets_dir / filename).read_text(encoding="utf-8")
         assert "<svg" in content
         assert "zip-slip" in content
-    assert "Matriz" in (ROOT / "assets" / "upload-validation-bypass-matrix.es.svg").read_text(encoding="utf-8")
+    assert "Matriz" in (assets_dir / "upload-validation-bypass-matrix.es.svg").read_text(encoding="utf-8")
 
 
-def test_exif_report_shows_gps_removed_after_reencode() -> None:
+def test_exif_report_shows_gps_removed_after_reencode(fixture_dir: Path, tmp_path: Path) -> None:
+    report_path = tmp_path / "exif-report.json"
+    reencoded_path = tmp_path / "exif-gps-reencoded.jpg"
     run_command(
         sys.executable,
         "tools/verify_exif.py",
-        "fixtures/files/exif-gps.jpg",
-        "evidence/exif-report.json",
-        "evidence/exif-gps-reencoded.jpg",
+        str(fixture_dir / "files" / "exif-gps.jpg"),
+        str(report_path),
+        str(reencoded_path),
     )
-    report = json.loads((ROOT / "evidence" / "exif-report.json").read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["before"]["has_exif"] is True
     assert report["before"]["has_gps"] is True
     assert report["after"]["has_exif"] is False
     assert report["after"]["has_gps"] is False
-    assert (ROOT / "evidence" / "exif-gps-reencoded.jpg").stat().st_size > 0
+    assert reencoded_path.stat().st_size > 0

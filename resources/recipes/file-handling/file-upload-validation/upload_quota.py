@@ -28,16 +28,14 @@ def consume_quota(user_id: str, file_size: int) -> None:
 
 def safe_extract_zip(zip_path: str, dest_dir: str) -> int:
     """Extract a ZIP with decompression-bomb protection."""
-    total_size = 0
-    count = 0
     with zipfile.ZipFile(zip_path, "r") as zf:
-        for info in zf.infolist():
-            total_size += info.file_size
-            if total_size > MAX_DECOMPRESSED_SIZE:
-                raise ValueError(f"Decompression bomb: {total_size} bytes")
+        infos = zf.infolist()
+        total_size = sum(info.file_size for info in infos)
+        if total_size > MAX_DECOMPRESSED_SIZE:
+            raise ValueError(f"Decompression bomb: {total_size} bytes")
+        for info in infos:
             zf.extract(info, dest_dir)
-            count += 1
-    return count
+    return len(infos)
 
 
 def validate_upload_with_logging(file_storage, user_id: str, validate_upload):
