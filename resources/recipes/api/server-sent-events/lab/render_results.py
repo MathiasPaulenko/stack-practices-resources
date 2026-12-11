@@ -77,25 +77,25 @@ def render_matrix(data, out_prefix):
     rows.append("</svg>")
     write(Path(out_prefix + ".svg"), "\n".join(rows))
 
-    width, height = 375, 600
-    rows = ['<svg xmlns="http://www.w3.org/2000/svg" width="375" height="600" viewBox="0 0 375 600">', '<rect width="100%" height="100%" fill="#ffffff"/>']
+    width, height = 375, 680
+    rows = ['<svg xmlns="http://www.w3.org/2000/svg" width="375" height="680" viewBox="0 0 375 680">', '<rect width="100%" height="100%" fill="#ffffff"/>']
     rows.append(text(18, 30, "One SSE contract, three backends", 18, INK, 700))
     rows.append(text(18, 52, f"Measured {measured}", 11))
-    y = 78
+    y = 76
     for name, backend in backends:
         rows.append(text(18, y, name, 14, INK, 700))
-        rows.append(text(18, y + 18, backend.get("runtime", ""), 10))
-        y += 42
+        rows.append(text(18, y + 16, backend.get("runtime", ""), 10))
+        y += 34
         for case_key, label in CASES:
             result = backend["cases"][case_key]
             color = PASS if result["pass"] else FAIL
-            rows.append(f'<rect x="18" y="{y}" width="24" height="18" rx="4" fill="{color}" opacity="0.16"/>')
-            rows.append(f'<circle cx="30" cy="{y + 9}" r="4" fill="{color}"/>')
-            rows.append(text(52, y + 13, label, 11, INK, 700))
-            rows.append(text(330, y + 13, "PASS" if result["pass"] else "FAIL", 10, color, 700, "end"))
-            y += 28
-        y += 18
-    rows.append(text(18, 584, "Generated from conformance-matrix.json", 10))
+            rows.append(f'<rect x="18" y="{y}" width="24" height="17" rx="4" fill="{color}" opacity="0.16"/>')
+            rows.append(f'<circle cx="30" cy="{y + 8.5}" r="4" fill="{color}"/>')
+            rows.append(text(52, y + 12, label, 11, INK, 700))
+            rows.append(text(330, y + 12, "PASS" if result["pass"] else "FAIL", 10, color, 700, "end"))
+            y += 24
+        y += 14
+    rows.append(text(18, y + 4, "Generated from conformance-matrix.json", 10))
     rows.append("</svg>")
     write(Path(out_prefix + "-mobile.svg"), "\n".join(rows))
 
@@ -154,12 +154,17 @@ def render_reconnect(data, out_prefix):
     rows.append(text(18, 30, "EventSource reconnect behavior", 18, INK, 700))
     rows.append(text(18, 52, f"Measured {data['measured_on']}", 11))
     rows.append(f'<line x1="{x}" y1="{top}" x2="{x}" y2="{bottom}" stroke="{GRID}" stroke-width="2"/>')
+    label_offsets = {"events 1-2": -18, "server closes": 22, "events 3-4": 4}
     for label, ms in points.items():
         yy = y_at(ms)
         color = BLUE if label == "events 1-2" else AMBER if label == "server closes" else PASS
-        rows.append(f'<circle cx="{x}" cy="{yy}" r="6" fill="{color}"/>')
-        rows.append(text(x + 18, yy + 4, label, 12, color, 700))
-        rows.append(text(x + 18, yy + 20, f"+{ms} ms", 10))
+        if label == "server closes":
+            rows.append(f'<circle cx="{x}" cy="{yy}" r="9" fill="none" stroke="{color}" stroke-width="3"/>')
+        else:
+            rows.append(f'<circle cx="{x}" cy="{yy}" r="6" fill="{color}"/>')
+        label_y = yy + label_offsets[label]
+        rows.append(text(x + 18, label_y, label, 12, color, 700))
+        rows.append(text(x + 18, label_y + 16, f"+{ms} ms", 10))
     rows.append(text(18, 510, "Second request carried Last-Event-ID: 2.", 12, INK, 700))
     rows.append(text(18, 530, f"Close-to-replay gap: {data['reconnect']['resume_after_close_ms']} ms.", 11))
     rows.append("</svg>")
