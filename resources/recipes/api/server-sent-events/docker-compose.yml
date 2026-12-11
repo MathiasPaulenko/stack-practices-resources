@@ -36,3 +36,22 @@ services:
       - python-server
       - node-server
       - java-server
+
+  flush-distribution-runner:
+    profiles: ["measure"]
+    build:
+      context: .
+      dockerfile: lab/Dockerfile.runner
+    volumes:
+      - ./results:/results
+    entrypoint: ["python", "/lab/measure_flush_distribution.py"]
+    command:
+      - --backend=python=http://python-server:8000
+      - --backend=node=http://node-server:8000
+      - --backend=java=http://java-server:8000
+      - --repeats=10
+      - --out=/results/flush-distribution.json
+    depends_on:
+      - python-server
+      - node-server
+      - java-server

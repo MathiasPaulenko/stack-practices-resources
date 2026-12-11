@@ -1,0 +1,826 @@
+{
+  "label": "sse-canonical-flush-distribution",
+  "measured_on": "2026-12-11T12:38:47Z",
+  "runner": "lab/measure_flush_distribution.py",
+  "repeats_per_backend": 10,
+  "backends": {
+    "python": {
+      "runtime": "Python 3.12.16",
+      "framework": "Flask",
+      "runs": [
+        {
+          "run": 1,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.59,
+              "bytes": 30
+            },
+            {
+              "at_ms": 251.9,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.35,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.59,
+            251.9,
+            502.35
+          ]
+        },
+        {
+          "run": 2,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.91,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.31,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.64,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.91,
+            252.31,
+            502.64
+          ]
+        },
+        {
+          "run": 3,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.88,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.41,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.55,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.88,
+            252.41,
+            502.55
+          ]
+        },
+        {
+          "run": 4,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.19,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.52,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.88,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.19,
+            252.52,
+            502.88
+          ]
+        },
+        {
+          "run": 5,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.03,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.47,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.78,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.03,
+            252.47,
+            502.78
+          ]
+        },
+        {
+          "run": 6,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.72,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.12,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.41,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.72,
+            252.12,
+            502.41
+          ]
+        },
+        {
+          "run": 7,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.76,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.2,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.48,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.76,
+            252.2,
+            502.48
+          ]
+        },
+        {
+          "run": 8,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.06,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.48,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.76,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.06,
+            252.48,
+            502.76
+          ]
+        },
+        {
+          "run": 9,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.96,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.33,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.75,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.96,
+            252.33,
+            502.75
+          ]
+        },
+        {
+          "run": 10,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.46,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.87,
+              "bytes": 56
+            },
+            {
+              "at_ms": 503.21,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.46,
+            252.87,
+            503.21
+          ]
+        }
+      ],
+      "checks": {
+        "all_exact_bytes": true,
+        "all_three_flush_chunks": true,
+        "all_incremental_and_delayed": true
+      }
+    },
+    "node": {
+      "runtime": "Node.js v22.24.0",
+      "framework": "Express",
+      "runs": [
+        {
+          "run": 1,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.07,
+              "bytes": 30
+            },
+            {
+              "at_ms": 253.0,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.76,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.07,
+            253.0,
+            502.76
+          ]
+        },
+        {
+          "run": 2,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.23,
+              "bytes": 30
+            },
+            {
+              "at_ms": 253.04,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.99,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.23,
+            253.04,
+            502.99
+          ]
+        },
+        {
+          "run": 3,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.15,
+              "bytes": 30
+            },
+            {
+              "at_ms": 253.17,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.95,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.15,
+            253.17,
+            502.95
+          ]
+        },
+        {
+          "run": 4,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.6,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.39,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.33,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.6,
+            252.39,
+            502.33
+          ]
+        },
+        {
+          "run": 5,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.9,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.63,
+              "bytes": 56
+            },
+            {
+              "at_ms": 501.99,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.9,
+            252.63,
+            501.99
+          ]
+        },
+        {
+          "run": 6,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.8,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.75,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.42,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.8,
+            252.75,
+            502.42
+          ]
+        },
+        {
+          "run": 7,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.98,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.65,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.28,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.98,
+            252.65,
+            502.28
+          ]
+        },
+        {
+          "run": 8,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.77,
+              "bytes": 30
+            },
+            {
+              "at_ms": 251.69,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.49,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.77,
+            251.69,
+            502.49
+          ]
+        },
+        {
+          "run": 9,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.71,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.38,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.04,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.71,
+            252.38,
+            502.04
+          ]
+        },
+        {
+          "run": 10,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.43,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.1,
+              "bytes": 56
+            },
+            {
+              "at_ms": 501.81,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.43,
+            252.1,
+            501.81
+          ]
+        }
+      ],
+      "checks": {
+        "all_exact_bytes": true,
+        "all_three_flush_chunks": true,
+        "all_incremental_and_delayed": true
+      }
+    },
+    "java": {
+      "runtime": "Java 21.0.13.1",
+      "framework": "JDK HttpServer",
+      "runs": [
+        {
+          "run": 1,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.71,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.77,
+              "bytes": 56
+            },
+            {
+              "at_ms": 503.14,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.71,
+            252.77,
+            503.14
+          ]
+        },
+        {
+          "run": 2,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.94,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.31,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.67,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.94,
+            252.31,
+            502.67
+          ]
+        },
+        {
+          "run": 3,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.91,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.39,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.75,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.91,
+            252.39,
+            502.75
+          ]
+        },
+        {
+          "run": 4,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.37,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.94,
+              "bytes": 56
+            },
+            {
+              "at_ms": 503.34,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.37,
+            252.94,
+            503.34
+          ]
+        },
+        {
+          "run": 5,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.94,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.33,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.82,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.94,
+            252.33,
+            502.82
+          ]
+        },
+        {
+          "run": 6,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.75,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.13,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.53,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.75,
+            252.13,
+            502.53
+          ]
+        },
+        {
+          "run": 7,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.17,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.56,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.94,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.17,
+            252.56,
+            502.94
+          ]
+        },
+        {
+          "run": 8,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.17,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.64,
+              "bytes": 56
+            },
+            {
+              "at_ms": 503.03,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.17,
+            252.64,
+            503.03
+          ]
+        },
+        {
+          "run": 9,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 2.0,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.43,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.72,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            2.0,
+            252.43,
+            502.72
+          ]
+        },
+        {
+          "run": 10,
+          "status": 200,
+          "exact_bytes": true,
+          "eof": true,
+          "observed_bytes": 116,
+          "chunks": [
+            {
+              "at_ms": 1.95,
+              "bytes": 30
+            },
+            {
+              "at_ms": 252.33,
+              "bytes": 56
+            },
+            {
+              "at_ms": 502.71,
+              "bytes": 30
+            }
+          ],
+          "frame_times_ms": [
+            1.95,
+            252.33,
+            502.71
+          ]
+        }
+      ],
+      "checks": {
+        "all_exact_bytes": true,
+        "all_three_flush_chunks": true,
+        "all_incremental_and_delayed": true
+      }
+    }
+  },
+  "checks": {
+    "python": true,
+    "node": true,
+    "java": true
+  }
+}

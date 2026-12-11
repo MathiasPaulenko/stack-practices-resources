@@ -13,6 +13,7 @@ Esto es un laboratorio black-box del contrato, no tres demos independientes. Las
 | `Server.java` | Implementación Java 21 usando solo `HttpServer` del JDK |
 | `client.html` | Demo de navegador conectada a `/replay` |
 | `lab/run_conformance.py` | Comprobaciones black-box de bytes exactos, headers, entrega incremental y replay |
+| `lab/measure_flush_distribution.py` | Repite la petición canónica y registra la llegada de cada chunk |
 | `lab/capture_browser_events.py` | Medición en Chromium de parsing, reconexión y casos borde |
 | `lab/render_results.py` | Genera los SVG de evidencia desde los JSON medidos |
 | `results/` | Datasets medidos y gráficos generados |
@@ -26,9 +27,10 @@ Requiere Docker con Compose. No hace falta instalar Python, Node.js ni Java para
 docker compose build
 docker compose up -d python-server node-server java-server
 docker compose --profile measure run --rm conformance-runner
+docker compose --profile measure run --rm flush-distribution-runner
 ```
 
-El runner escribe `results/conformance-matrix.json`. La corrida del 11 de diciembre de 2026 pasó 6/6 comprobaciones en los tres backends.
+Los runners escriben `results/conformance-matrix.json` y `results/flush-distribution.json`. La corrida de conformidad del 11 de diciembre de 2026 pasó 6/6 comprobaciones en los tres backends; la corrida repetida de flush pasó 10/10 peticiones por backend.
 
 ## Medir un navegador real
 
@@ -95,7 +97,8 @@ Abre `http://localhost:8000/` para la demo de navegador. El servidor cierra deli
 - la respuesta es `text/event-stream` y la aplicación no impone `Connection: keep-alive`;
 - `/canonical` produce bytes idénticos en los tres runtimes;
 - el primer frame canónico llega cientos de milisegundos antes que el frame final retrasado, así que los writes realmente se envían;
+- `flush-distribution.json` repite esa medición 10 veces por backend en lugar de depender de una sola petición afortunada;
 - `/edge` preserva campos desconocidos, un `retry` inválido, un ID con NUL y un frame final incompleto exactamente como bytes en el wire;
 - `/replay` cierra después de los eventos 1–2 en la primera petición y emite solo los eventos 3–4 cuando el cliente envía `Last-Event-ID: 2`.
 
-`browser-events.json` registra lo que Chromium hizo con ese contrato: `data` multilínea unido con `\n`, eventos nombrados despachados por tipo, comentarios ignorados, campos de control inválidos tratados según la especificación HTML y una reconexión medida de 256,4 ms después de `retry: 250` en la corrida del 11 de diciembre de 2026.
+`browser-events.json` registra lo que Chromium hizo con ese contrato: `data` multilínea unido con `\n`, eventos nombrados despachados por tipo, comentarios ignorados, campos de control inválidos tratados según la especificación HTML y una reconexión medida de 252,7 ms después de `retry: 250` en la corrida del 11 de diciembre de 2026.

@@ -42,6 +42,7 @@
     "docker-compose.yml",
     "lab/Dockerfile.runner",
     "lab/run_conformance.py",
+    "lab/measure_flush_distribution.py",
     "lab/capture_browser_events.py",
     "lab/render_results.py",
     "requirements-capture.txt",

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828" text-anchor="start">What Chromium did with awkward SSE bytes</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-11T10:46:26Z in Chromium 159.0.8154.6 (Playwright) · generated from browser-events.json</text>
+<text x="34" y="92" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">wire input</text>
+<text x="520" y="92" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">browser result</text>
+<rect x="24" y="92" width="932" height="62" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="44" y="116" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">foo: ignored</text>
+<text x="44" y="136" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">unknown field</text>
+<circle cx="522" cy="114" r="7" fill="#16803c"/>
+<text x="540" y="116" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="start">event dispatched</text>
+<text x="540" y="136" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">data=&quot;kept&quot;, lastEventId=&quot;7&quot;</text>
+<rect x="24" y="164" width="932" height="62" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="44" y="188" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">retry: nope</text>
+<text x="44" y="208" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">invalid control field</text>
+<circle cx="522" cy="186" r="7" fill="#16803c"/>
+<text x="540" y="188" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="start">field ignored</text>
+<text x="540" y="208" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">next event still dispatched</text>
+<rect x="24" y="236" width="932" height="62" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="44" y="260" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">id: bad\0id</text>
+<text x="44" y="280" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">NUL inside id</text>
+<circle cx="522" cy="258" r="7" fill="#16803c"/>
+<text x="540" y="260" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="start">id ignored</text>
+<text x="540" y="280" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">lastEventId stayed &quot;7&quot;</text>
+<rect x="24" y="308" width="932" height="62" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="44" y="332" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">EOF before blank line</text>
+<text x="44" y="352" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">incomplete final block</text>
+<circle cx="522" cy="330" r="7" fill="#16803c"/>
+<text x="540" y="332" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="start">never dispatched</text>
+<text x="540" y="352" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">trailing bytes discarded</text>
+<text x="24" y="410" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">The fourth input has no closing blank line, so the parser never turns those bytes into an event.</text>
+</svg>

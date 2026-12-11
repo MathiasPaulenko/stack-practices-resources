@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="610" viewBox="0 0 375 610">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#101828" text-anchor="start">Chromium edge-case results</text>
+<text x="18" y="52" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-11T10:46:26Z</text>
+<rect x="16" y="82" width="343" height="112" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="30" y="108" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">foo: ignored</text>
+<text x="30" y="127" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">unknown field</text>
+<circle cx="38" cy="154" r="6" fill="#16803c"/>
+<text x="52" y="158" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#16803c" text-anchor="start">event dispatched</text>
+<text x="52" y="178" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">data=&quot;kept&quot;, lastEventId=&quot;7&quot;</text>
+<rect x="16" y="206" width="343" height="112" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="30" y="232" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">retry: nope</text>
+<text x="30" y="251" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">invalid control field</text>
+<circle cx="38" cy="278" r="6" fill="#16803c"/>
+<text x="52" y="282" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#16803c" text-anchor="start">field ignored</text>
+<text x="52" y="302" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">next event still dispatched</text>
+<rect x="16" y="330" width="343" height="112" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="30" y="356" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">id: bad\0id</text>
+<text x="30" y="375" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">NUL inside id</text>
+<circle cx="38" cy="402" r="6" fill="#16803c"/>
+<text x="52" y="406" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#16803c" text-anchor="start">id ignored</text>
+<text x="52" y="426" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">lastEventId stayed &quot;7&quot;</text>
+<rect x="16" y="454" width="343" height="112" rx="8" fill="#f9fafb" stroke="#d0d5dd"/>
+<text x="30" y="480" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">EOF before blank line</text>
+<text x="30" y="499" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">incomplete final block</text>
+<circle cx="38" cy="526" r="6" fill="#16803c"/>
+<text x="52" y="530" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#16803c" text-anchor="start">never dispatched</text>
+<text x="52" y="550" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">trailing bytes discarded</text>
+<text x="18" y="594" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#667085" text-anchor="start">Generated from browser-events.json</text>
+</svg>
