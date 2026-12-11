@@ -16,7 +16,6 @@ This is a black-box contract lab, not three unrelated demos. The Flask, Express,
 | `lab/capture_browser_events.py` | Chromium measurement of parsing, reconnection, and edge cases |
 | `lab/render_results.py` | Generates the SVG evidence charts from the measured JSON |
 | `results/` | Measured datasets and generated charts |
-| `redis_pubsub.py` | Optional Redis fan-out sketch; not part of the conformance matrix |
 | `nginx.conf` | Minimal proxy reference; the measured production proxy matrix lives in the Go companion |
 
 ## Run everything with Docker

@@ -16,7 +16,6 @@ Esto es un laboratorio black-box del contrato, no tres demos independientes. Las
 | `lab/capture_browser_events.py` | Medición en Chromium de parsing, reconexión y casos borde |
 | `lab/render_results.py` | Genera los SVG de evidencia desde los JSON medidos |
 | `results/` | Datasets medidos y gráficos generados |
-| `redis_pubsub.py` | Ejemplo opcional de fan-out con Redis; no forma parte de la matriz de conformidad |
 | `nginx.conf` | Referencia mínima de proxy; la matriz medida de producción está en el companion de Go |
 
 ## Ejecutar todo con Docker
