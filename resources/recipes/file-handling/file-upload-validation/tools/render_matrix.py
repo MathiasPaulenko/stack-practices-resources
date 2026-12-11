@@ -267,7 +267,7 @@ def render_mobile(evidence: dict, lang: str) -> str:
         java=java_version(versions.get("java", "?")),
     )
     append_legend(parts, margin, legend_y, summary, measured, text, desktop=False)
-    parts.append(f'<text class="small" x="{margin}" y="{footer_y}" font-size="10">{esc(runtimes)}</text>')
+    parts.append(f'<text class="small" x="{margin}" y="{footer_y + 16}" font-size="10">{esc(runtimes)}</text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
