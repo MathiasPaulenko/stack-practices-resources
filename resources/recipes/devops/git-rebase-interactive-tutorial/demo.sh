@@ -31,14 +31,24 @@ git config user.email "rebase-demo@example.com"
 git config core.autocrlf false
 git config core.eol lf
 
+AUTHOR_DATE_BASE="2026-01-05T09"
+
+commit_all() {
+  local message="$1"
+  local minute="$2"
+  git add .
+  GIT_AUTHOR_DATE="${AUTHOR_DATE_BASE}:${minute}:00 +0000" \
+  GIT_COMMITTER_DATE="${AUTHOR_DATE_BASE}:${minute}:00 +0000" \
+    git commit -qm "$message"
+}
+
 # Base commit: gives HEAD~5 a valid rebase target below the messy history.
 cat > README.md <<'EOF'
 # rebase-demo
 
 Toy project for practicing `git rebase -i`.
 EOF
-git add .
-git commit -qm "Initial project skeleton"
+commit_all "Initial project skeleton" "00"
 
 # Commit 1: two changes packed into one commit — the split exercise.
 cat > src/models/user.py <<'EOF'
@@ -50,8 +60,7 @@ cat > src/api/users.py <<'EOF'
 def get_user(id):
     return {"id": id, "name": "Ada"}
 EOF
-git add .
-git commit -qm "Add user model and API endpoints"
+commit_all "Add user model and API endpoints" "01"
 
 # Commits 2-3: endpoint work that belongs in the endpoint commit after the split.
 cat > src/api/validation.py <<'EOF'
@@ -67,8 +76,7 @@ def get_user(id):
         raise ValueError("invalid user id")
     return {"id": id, "name": "Ada"}
 EOF
-git add .
-git commit -qm "WIP: endpoint validation"
+commit_all "WIP: endpoint validation" "02"
 
 cat > tests/test_users.py <<'EOF'
 from src.api.validation import validate_user_id
@@ -78,15 +86,13 @@ def test_validate_user_id():
     assert validate_user_id(1)
     assert not validate_user_id(0)
 EOF
-git add .
-git commit -qm "WIP: endpoint tests"
+commit_all "WIP: endpoint tests" "03"
 
 # Commit 4: something that should never ship — the drop target.
 cat > src/debug.py <<'EOF'
 print("debug checkpoint")
 EOF
-git add .
-git commit -qm "Add debug logging"
+commit_all "Add debug logging" "04"
 
 # Commit 5: a useful change with a misleading message — the reword target.
 cat > src/api/users.py <<'EOF'
@@ -98,8 +104,7 @@ def get_user(user_id):
         raise ValueError("invalid user id")
     return {"id": user_id, "name": "Ada"}
 EOF
-git add .
-git commit -qm "Fix typo in endpoint"
+commit_all "Fix typo in endpoint" "05"
 
 cat <<'GUIDE'
 
