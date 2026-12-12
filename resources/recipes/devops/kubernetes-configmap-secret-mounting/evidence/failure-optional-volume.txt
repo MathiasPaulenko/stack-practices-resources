@@ -1,0 +1,13 @@
+# missing ConfigMap object, volume reference, optional: true
+## pod status — contrast with failure-missing-object.txt
+NAME                           READY   STATUS    RESTARTS   AGE
+fail-missing-object-optional   1/1     Running   0          17s
+
+## what landed in /etc/opt-test — the volume mounts but no keys arrive
+total 12
+drwxrwxrwx    3 root     root          4096 Dec 12 05:15 .
+drwxr-xr-x    1 root     root          4096 Dec 12 05:15 ..
+drwxr-xr-x    2 root     root          4096 Dec 12 05:15 ..2026_12_12_05_15_47.2416247722
+lrwxrwxrwx    1 root     root            32 Dec 12 05:15 ..data -> ..2026_12_12_05_15_47.2416247722
+
+## plain ls (no -a) — every entry is dot-hidden, so the dir reads as empty

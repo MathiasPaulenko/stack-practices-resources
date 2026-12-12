@@ -1,0 +1,10 @@
+# write attempt to a ConfigMap volume mounted WITHOUT readOnly: true
+## /proc/mounts — the kubelet mounts it ro no matter what the flag says
+/dev/sdd /etc/rw-test ext4 ro,relatime 0 0
+
+## write attempt
+sh: can't create /etc/rw-test/greeting: Read-only file system
+command terminated with exit code 1
+
+## file still contains:
+v4

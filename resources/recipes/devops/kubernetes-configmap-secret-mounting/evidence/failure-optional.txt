@@ -1,7 +1,7 @@
 # missing key with optional: true — the pod starts and the var is simply unset
 ## pod status
 NAME                        READY   STATUS    RESTARTS   AGE
-fail-missing-key-optional   1/1     Running   0          15s
+fail-missing-key-optional   1/1     Running   0          16s
 
 ## env output filtered — nothing named MISSING_MAYBE exists
 (unset — no such variable)

@@ -1,0 +1,20 @@
+# ConfigMap volume mounted WITHOUT readOnly: true.
+# These volume types are read-only by design — the write fails anyway.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail-readonly-no-flag
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      volumeMounts:
+        - name: cfg
+          mountPath: /etc/rw-test
+  volumes:
+    - name: cfg
+      configMap:
+        name: app-config

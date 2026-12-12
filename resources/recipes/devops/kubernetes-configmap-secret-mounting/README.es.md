@@ -17,7 +17,7 @@ dentro del cluster. Todo lo que hay en `evidence/` lo generaron los scripts de
 | `demo-app/` | Imagen mínima basada en busybox con archivos integrados en `/etc/app` y un bucle que imprime lo que ve el contenedor cada segundo |
 | `base/` | Objetos compartidos: ConfigMap `app-config`, Secret `app-secrets`, `frozen-config` inmutable (`tls-secret` se genera localmente — ver Notas) |
 | `patterns/` | Un Deployment por patrón de inyección: env, volumen ConfigMap, volumen Secret, proyectado, TLS, subPath, inmutable — más el pod `probe` de 4 vías y el `probe-fleet` de 5 réplicas |
-| `failures/` | Pods que fallan a propósito: clave ausente, objeto ausente, contraste con `optional: true`, shadowing del montaje sobre `/etc/app` |
+| `failures/` | Pods que fallan a propósito: clave ausente, objeto ausente, contrastes con `optional: true` para ambos, prueba de escritura read-only por diseño, shadowing del montaje sobre `/etc/app` |
 | `scripts/` | `run-lab.sh` orquesta; `capture-layout.sh`, `measure-propagation.sh`, `capture-failures.sh` son fases independientes |
 | `evidence/` | Salidas verbatim de la corrida descrita en `evidence/cluster-info.txt` |
 

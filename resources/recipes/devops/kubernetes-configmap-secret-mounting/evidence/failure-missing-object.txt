@@ -8,4 +8,4 @@ Events:
   Type     Reason       Age               From               Message
   ----     ------       ----              ----               -------
   Normal   Scheduled    16s               default-scheduler  Successfully assigned default/fail-missing-object to cm-secret-lab-control-plane
-  Warning  FailedMount  8s (x5 over 16s)  kubelet            MountVolume.SetUp failed for volume "cfg" : configmap "configmap-that-does-not-exist" not found
+  Warning  FailedMount  8s (x5 over 15s)  kubelet            MountVolume.SetUp failed for volume "cfg" : configmap "configmap-that-does-not-exist" not found

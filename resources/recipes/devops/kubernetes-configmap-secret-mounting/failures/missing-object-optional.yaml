@@ -1,0 +1,22 @@
+# Missing ConfigMap object referenced by a volume, but with optional: true.
+# Contrast with missing-object.yaml: the pod starts and the volume mounts
+# with zero keys in it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail-missing-object-optional
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      volumeMounts:
+        - name: cfg
+          mountPath: /etc/opt-test
+  volumes:
+    - name: cfg
+      configMap:
+        name: configmap-that-does-not-exist
+        optional: true
