@@ -25,6 +25,7 @@ Add debug logging
 WIP: endpoint tests
 WIP: endpoint validation
 Add user model and API endpoints
+Initial project skeleton
 ```
 
 2. `cd rebase-demo` and run `git rebase -i HEAD~5`.
