@@ -33,9 +33,10 @@ The APQ probe records the real handshake: a hash-only request fails with `PERSIS
 | `demo.mjs` | Compact end-to-end terminal demonstration |
 | `scripts/run-measurement.mjs` | Runs the harness and writes `results/graphql-vs-rest-measurements.*` |
 | `scripts/build-chart.mjs` | Rebuilds the four localized SVG chart variants |
-| `graphql-vs-rest-demo.tape` | VHS tape that captures the real terminal demo |
+| `graphql-vs-rest-demo.tape` | VHS tape that captures the real desktop terminal demo |
+| `graphql-vs-rest-demo-mobile.tape` | Narrow VHS tape that captures the same demo for mobile reading |
 | `tests/` | Vitest coverage for fan-out, parity, reporting, APQ, and loader isolation |
-| `results/` | Checked-in measurement dataset, charts, and terminal capture |
+| `results/` | Checked-in measurement dataset, charts, and terminal captures |
 
 ## Run
 
@@ -52,9 +53,10 @@ To regenerate the terminal still, install VHS and ffmpeg, then run this from the
 
 ```bash
 vhs graphql-vs-rest-demo.tape
+vhs graphql-vs-rest-demo-mobile.tape
 ```
 
-The tape executes `npm run demo`; it does not type or paste pre-recorded output.
+The tapes execute `npm run demo`; they do not type or paste pre-recorded output.
 
 ## Measurement caveats
 

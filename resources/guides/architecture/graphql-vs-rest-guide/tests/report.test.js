@@ -80,3 +80,24 @@ describe('fan-out evidence chart', () => {
     expect(Math.min(...fontSizes(mobile))).toBeGreaterThanOrEqual(11);
   });
 });
+
+
+describe('terminal evidence capture', () => {
+  it('keeps a mobile capture large enough to read at article width', async () => {
+    const { existsSync, readFileSync } = await import('node:fs');
+    const tapeUrl = new URL('../graphql-vs-rest-demo-mobile.tape', import.meta.url);
+    const pngUrl = new URL('../results/graphql-rest-demo-terminal-mobile.png', import.meta.url);
+
+    expect(existsSync(tapeUrl), 'mobile tape should exist').toBe(true);
+    expect(existsSync(pngUrl), 'mobile terminal capture should exist').toBe(true);
+
+    const tape = readFileSync(tapeUrl, 'utf8');
+    expect(tape).toContain('Set Width 600');
+    expect(tape).toContain('Set Height 650');
+    expect(tape).toContain('Set FontSize 18');
+
+    const png = readFileSync(pngUrl);
+    expect(png.readUInt32BE(16)).toBe(600);
+    expect(png.readUInt32BE(20)).toBe(650);
+  });
+});

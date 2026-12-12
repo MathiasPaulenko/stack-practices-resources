@@ -11,7 +11,7 @@ Ejecución actual versionada:
 | Endpoints REST de recursos orquestados por el cliente | 11 | 0 | 96 | 1.207 |
 | Proxy GraphQL con resolvers ingenuos | 1 | 11 | 192 | 753 |
 | Proxy GraphQL con DataLoader por request | 1 | 2 | 192 | 753 |
-| GraphQL con batch repetido mediante persisted-query GET | 1 | 2 | 215 | 753 |
+| GraphQL con batching repetido mediante un GET de persisted query | 1 | 2 | 215 | 753 |
 
 El resultado de persisted queries no se maquilla: para esta operación corta, el target GET con hash, variables y extensions ocupa **215 bytes**, más que el body POST normal de 191 bytes (192 bytes al contar el target `/` de un byte). Las automatic persisted queries siguen importando porque pueden convertir lecturas repetidas en GET, que CDN/API gateway pueden cachear cuando los headers de respuesta lo permiten, y porque las queries reales de una aplicación suelen ser mucho más largas que estos 117 bytes de query text.
 
@@ -33,9 +33,10 @@ La prueba APQ registra el handshake real: un request solo con hash falla con `PE
 | `demo.mjs` | Demostración compacta end-to-end en terminal |
 | `scripts/run-measurement.mjs` | Ejecuta el harness y escribe `results/graphql-vs-rest-measurements.*` |
 | `scripts/build-chart.mjs` | Reconstruye las cuatro variantes localizadas del SVG |
-| `graphql-vs-rest-demo.tape` | Tape de VHS que captura la demo real de terminal |
+| `graphql-vs-rest-demo.tape` | Tape de VHS que captura la demo real de terminal en escritorio |
+| `graphql-vs-rest-demo-mobile.tape` | Tape de VHS estrecho que captura la misma demo para lectura móvil |
 | `tests/` | Cobertura Vitest de fan-out, paridad, reporte, APQ y aislamiento de loaders |
-| `results/` | Dataset de medición, gráficos y captura de terminal versionados |
+| `results/` | Dataset de medición, gráficos y capturas de terminal versionados |
 
 ## Ejecutar
 
@@ -52,9 +53,10 @@ Para regenerar la captura fija de terminal, instala VHS y ffmpeg y ejecuta esto 
 
 ```bash
 vhs graphql-vs-rest-demo.tape
+vhs graphql-vs-rest-demo-mobile.tape
 ```
 
-El tape ejecuta `npm run demo`; no escribe ni pega output grabado de antemano.
+Los tapes ejecutan `npm run demo`; no escriben ni pegan output grabado de antemano.
 
 ## Caveats de medición
 
