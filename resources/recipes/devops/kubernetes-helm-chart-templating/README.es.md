@@ -54,7 +54,9 @@ En Windows, pasa la ruta completa a `helm.exe`. El runner devuelve un código di
 | `missing-no-guard` | Sin `default` ni `required`, el valor ausente renderiza como un escalar YAML vacío |
 | `unquoted-types` | Sin `quote`, `off` renderiza como `false` y `2.0` como `2` |
 | `bad-whitespace` | La indentación rota falla como error de parseo YAML antes de llegar a un cluster |
+| `indent-vs-nindent` | Reemplazar `nindent` por `indent` quita la nueva línea inicial y deja un Deployment YAML inválido |
 | `schema-wrong-type` | `values.schema.json` rechaza un string pasado como `service.port` |
+| `schema-invalid-enum` | `values.schema.json` rechaza un `LOG_LEVEL` fuera del enum permitido |
 | `schema-missing-required` | El schema rechaza una clave requerida borrada con `null` antes de ejecutar templates |
 | `template-missing-required` | Sin schema, `required` falla durante la ejecución del template |
 | `scope-dot-in-range` | Usar `.` en vez de `$` dentro de `range` pierde acceso al scope raíz |

@@ -54,7 +54,9 @@ On Windows, pass the full path to `helm.exe`. The runner exits non-zero if any s
 | `missing-no-guard` | Without `default` or `required`, the missing value renders as an empty YAML scalar |
 | `unquoted-types` | Without `quote`, `off` renders as `false` and `2.0` renders as `2` |
 | `bad-whitespace` | Bad indentation fails as a YAML parse error before anything reaches a cluster |
+| `indent-vs-nindent` | Replacing `nindent` with `indent` drops the leading newline and makes the Deployment invalid YAML |
 | `schema-wrong-type` | `values.schema.json` rejects a string passed as `service.port` |
+| `schema-invalid-enum` | `values.schema.json` rejects a `LOG_LEVEL` outside the allowed enum |
 | `schema-missing-required` | The schema rejects a required key deleted with `null` before template execution |
 | `template-missing-required` | Without the schema, `required` fails during template execution |
 | `scope-dot-in-range` | Using `.` instead of `$` inside `range` loses access to the root scope |

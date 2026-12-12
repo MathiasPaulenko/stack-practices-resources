@@ -108,11 +108,25 @@ CASES = [
         note="bad indentation produces a YAML parse error before anything is installed",
     ),
     Case(
+        "indent-vs-nindent",
+        (),
+        mutation="indent-deployment",
+        expected_exit=1,
+        note="indent without a leading newline makes the rendered Deployment invalid YAML",
+    ),
+    Case(
         "schema-wrong-type",
         ("-f", "case-values.yaml"),
         values_file="schema-wrong-types.yaml",
         expected_exit=1,
         note="values.schema.json rejects a string in service.port",
+    ),
+    Case(
+        "schema-invalid-enum",
+        ("-f", "case-values.yaml"),
+        values_file="schema-invalid-enum.yaml",
+        expected_exit=1,
+        note="values.schema.json rejects a LOG_LEVEL outside the enum",
     ),
     Case(
         "schema-missing-required",
@@ -193,6 +207,8 @@ def mutate_chart(root: Path, chart: Path, mutation: str | None) -> None:
         (chart / "values.schema.json").unlink()
     elif mutation == "bad-whitespace":
         copy_case_template(root, chart, "bad-whitespace-configmap.yaml", "templates/configmap.yaml")
+    elif mutation == "indent-deployment":
+        copy_case_template(root, chart, "indent-deployment.yaml", "templates/deployment.yaml")
     elif mutation == "remove-schema":
         (chart / "values.schema.json").unlink()
     elif mutation == "unguarded-log-deployment":

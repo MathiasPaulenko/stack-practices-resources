@@ -1,0 +1,4 @@
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+my-app:
+- at '/config/LOG_LEVEL': value must be one of 'debug', 'info', 'warn', 'error'
+
