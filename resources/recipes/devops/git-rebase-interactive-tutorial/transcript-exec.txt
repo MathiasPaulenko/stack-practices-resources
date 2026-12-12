@@ -16,7 +16,8 @@ pick   <sha> Restore safe timeout
 exec   sh tests/run.sh
 
 $ git rebase -i HEAD~2
-Rebasing (2/34)Executing: sh tests/run.sh
+Rebasing (2/4)
+Executing: sh tests/run.sh
 FAIL: timeout must never be zero
 warning: execution failed: sh tests/run.sh
 You can fix the problem, and then run

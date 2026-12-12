@@ -10,7 +10,8 @@ fe72132 Tune API timeout
 5172376 Raise timeout for batch exports
 
 $ git rebase -i HEAD~2   # reordered todo list
-Rebasing (1/2)Auto-merging src/config.ini
+Rebasing (1/2)
+Auto-merging src/config.ini
 CONFLICT (content): Merge conflict in src/config.ini
 error: could not apply 5172376... Raise timeout for batch exports
 hint: Resolve all conflicts manually, mark them as resolved with

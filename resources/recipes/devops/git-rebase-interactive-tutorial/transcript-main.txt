@@ -22,7 +22,8 @@ drop   <sha> Add debug logging
 reword <sha> Fix typo in endpoint
 
 $ git rebase -i HEAD~5
-Rebasing (1/5)Stopped at 2858a43...  Add user model and API endpoints
+Rebasing (1/5)
+Stopped at 2858a43...  Add user model and API endpoints
 You can amend the commit now, with
 
   git commit --amend 
@@ -44,13 +45,17 @@ $ git add src/api/users.py && git commit -m "Add user API endpoint"
 [created 24726a0]
 
 $ git rebase --continue
-Rebasing (2/5)Rebasing (3/5)[detached HEAD 837336b] Add user API endpoint with validation and tests
+Rebasing (2/5)
+Rebasing (3/5)
+[detached HEAD 837336b] Add user API endpoint with validation and tests
  Date: Mon Jan 5 10:01:00 2026 +0000
  3 files changed, 15 insertions(+)
  create mode 100644 src/api/users.py
  create mode 100644 src/api/validation.py
  create mode 100644 tests/test_users.py
-Rebasing (4/5)Rebasing (5/5)[detached HEAD 6cf8907] Rename endpoint id parameter
+Rebasing (4/5)
+Rebasing (5/5)
+[detached HEAD 6cf8907] Rename endpoint id parameter
  Date: Mon Jan 5 09:05:00 2026 +0000
  1 file changed, 3 insertions(+), 3 deletions(-)
 Successfully rebased and updated refs/heads/main.

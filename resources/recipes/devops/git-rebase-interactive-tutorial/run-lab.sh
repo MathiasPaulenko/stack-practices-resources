@@ -32,6 +32,7 @@ print_cmd_output() {
   local command_text="$1"
   local output="$2"
   local status="$3"
+  output="${output//$'\r'/$'\n'}"
   printf '\n$ %s\n' "$command_text"
   if [[ -n "$output" ]]; then
     printf '%s\n' "$output"
@@ -58,8 +59,12 @@ set -euo pipefail
 file="$1"
 tmp="$file.rewritten"
 : > "$tmp"
-while read -r action hash rest; do
-  [[ -z "${action:-}" ]] && continue
+while IFS= read -r line; do
+  if [[ -z "$line" || "$line" == \#* ]]; then
+    printf '%s\n' "$line" >> "$tmp"
+    continue
+  fi
+  read -r action hash rest <<< "$line"
   subject="$(printf '%s' "$rest" | sed 's/^# //')"
   case "$subject" in
     "Add user model and API endpoints") new_action="edit" ;;
@@ -96,8 +101,9 @@ set -euo pipefail
 file="$1"
 line_a=""
 line_b=""
-while read -r action hash rest; do
-  [[ -z "${action:-}" ]] && continue
+while IFS= read -r line; do
+  [[ -z "$line" || "$line" == \#* ]] && continue
+  read -r action hash rest <<< "$line"
   subject="$(printf '%s' "$rest" | sed 's/^# //')"
   case "$subject" in
     "Tune API timeout") line_a="$action $hash $subject" ;;
@@ -116,8 +122,12 @@ set -euo pipefail
 file="$1"
 tmp="$file.rewritten"
 : > "$tmp"
-while read -r action hash rest; do
-  [[ -z "${action:-}" ]] && continue
+while IFS= read -r line; do
+  if [[ -z "$line" || "$line" == \#* ]]; then
+    printf '%s\n' "$line" >> "$tmp"
+    continue
+  fi
+  read -r action hash rest <<< "$line"
   subject="$(printf '%s' "$rest" | sed 's/^# //')"
   printf '%s %s %s\n' "$action" "$hash" "$subject" >> "$tmp"
   printf 'exec sh tests/run.sh\n' >> "$tmp"
