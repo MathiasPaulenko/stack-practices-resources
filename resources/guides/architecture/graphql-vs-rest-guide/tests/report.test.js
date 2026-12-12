@@ -44,4 +44,21 @@ describe('fan-out evidence chart', () => {
     expect(svg).toContain('GraphQL → REST');
     expect(svg).toContain('11');
   });
+
+  it('localizes request-count annotations in Spanish charts', async () => {
+    const chartModule = await import('../chart.mjs');
+    const result = {
+      methodology: { generatedAt: '2026-12-12T11:18:37.064Z' },
+      arms: [
+        { id: 'rest-resource-orchestration', browserRequests: 11, downstreamRestRequests: 0 },
+      ],
+    };
+
+    const desktop = chartModule.renderFanoutChart(result, 'es', false);
+    const mobile = chartModule.renderFanoutChart(result, 'es', true);
+
+    expect(desktop).toContain('11 solicitudes HTTP contadas');
+    expect(desktop).not.toContain('counted HTTP requests');
+    expect(mobile).toContain('11 en total');
+  });
 });

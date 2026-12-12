@@ -17,6 +17,8 @@ const copy = {
       'graphql-batched-proxy': 'GraphQL + DataLoader',
       'graphql-batched-persisted-repeat': 'Persisted repeat',
     },
+    countDetail: '{total} counted HTTP requests',
+    mobileCountDetail: '{total} total',
     note: 'Segments are different network layers; stack length is request count, not latency.',
   },
   es: {
@@ -37,6 +39,8 @@ const copy = {
       'graphql-batched-proxy': 'GraphQL + DataLoader',
       'graphql-batched-persisted-repeat': 'Persistida repetida',
     },
+    countDetail: '{total} solicitudes HTTP contadas',
+    mobileCountDetail: '{total} en total',
     note: 'Los segmentos son capas de red distintas; la longitud cuenta requests, no latencia.',
   },
 };
@@ -122,7 +126,8 @@ export function renderFanoutChart(result, lang = 'en', mobile = false) {
       fill: colors.heading,
       weight: 700,
     });
-    body += text(barX, y + 39, mobile ? `${total} total` : `${total} counted HTTP requests`, {
+    const countDetail = (mobile ? l.mobileCountDetail : l.countDetail).replace('{total}', total);
+    body += text(barX, y + 39, countDetail, {
       size: 9,
       fill: colors.muted,
     });
