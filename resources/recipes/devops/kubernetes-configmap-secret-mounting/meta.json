@@ -25,11 +25,14 @@
     "yaml"
   ],
   "files": [
+    "Dockerfile.capture",
     "README.es.md",
     "README.md",
     "base/configmap-immutable.yaml",
     "base/configmap.yaml",
     "base/secret.yaml",
+    "configmap-secret-propagation.cast",
+    "configmap-secret-propagation.gif",
     "demo-app/Dockerfile",
     "demo-app/baked/app.conf",
     "demo-app/baked/extra.conf",
@@ -44,6 +47,7 @@
     "evidence/failure-readonly-write.txt",
     "evidence/failure-shadowing.txt",
     "evidence/layout-env.txt",
+    "evidence/layout-flip.txt",
     "evidence/layout-projected.txt",
     "evidence/layout-subpath.txt",
     "evidence/layout-tls.txt",
@@ -70,8 +74,10 @@
     "scripts/build-and-load.sh",
     "scripts/capture-failures.sh",
     "scripts/capture-layout.sh",
+    "scripts/capture-propagation-gif.sh",
     "scripts/lib.sh",
     "scripts/measure-propagation.sh",
-    "scripts/run-lab.sh"
+    "scripts/run-lab.sh",
+    "scripts/trim-cast.py"
   ]
 }

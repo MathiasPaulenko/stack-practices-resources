@@ -1,26 +1,26 @@
 # five replicas mounting the same ConfigMap — per-edit propagation latency (seconds)
 
 edit,pod,path,latency_seconds
-v2,probe,volume,58
-v2,probe-fleet-55dd55cc5c-4mnh4,volume,67
-v2,probe-fleet-55dd55cc5c-8ldjm,volume,64
-v2,probe-fleet-55dd55cc5c-bptxf,volume,80
-v2,probe-fleet-55dd55cc5c-lkr6j,volume,64
-v2,probe-fleet-55dd55cc5c-xr2xj,volume,68
-v3,probe,volume,38
-v3,probe-fleet-55dd55cc5c-4mnh4,volume,68
-v3,probe-fleet-55dd55cc5c-8ldjm,volume,64
-v3,probe-fleet-55dd55cc5c-bptxf,volume,62
-v3,probe-fleet-55dd55cc5c-lkr6j,volume,45
-v3,probe-fleet-55dd55cc5c-xr2xj,volume,68
-v4,probe,volume,37
-v4,probe-fleet-55dd55cc5c-4mnh4,volume,78
-v4,probe-fleet-55dd55cc5c-8ldjm,volume,75
-v4,probe-fleet-55dd55cc5c-bptxf,volume,66
-v4,probe-fleet-55dd55cc5c-lkr6j,volume,65
-v4,probe-fleet-55dd55cc5c-xr2xj,volume,88
+v2,probe,volume,76
+v2,probe-fleet-55dd55cc5c-5jljf,volume,74
+v2,probe-fleet-55dd55cc5c-9hrlf,volume,60
+v2,probe-fleet-55dd55cc5c-9th5p,volume,84
+v2,probe-fleet-55dd55cc5c-qtzcr,volume,84
+v2,probe-fleet-55dd55cc5c-wcgqc,volume,75
+v3,probe,volume,55
+v3,probe-fleet-55dd55cc5c-5jljf,volume,61
+v3,probe-fleet-55dd55cc5c-9hrlf,volume,58
+v3,probe-fleet-55dd55cc5c-9th5p,volume,69
+v3,probe-fleet-55dd55cc5c-qtzcr,volume,73
+v3,probe-fleet-55dd55cc5c-wcgqc,volume,55
+v4,probe,volume,58
+v4,probe-fleet-55dd55cc5c-5jljf,volume,55
+v4,probe-fleet-55dd55cc5c-9hrlf,volume,53
+v4,probe-fleet-55dd55cc5c-9th5p,volume,60
+v4,probe-fleet-55dd55cc5c-qtzcr,volume,80
+v4,probe-fleet-55dd55cc5c-wcgqc,volume,42
 
 ## summary per edit
-edit v2: min=64s max=80s values=64 64 67 68 80 
-edit v3: min=45s max=68s values=45 62 64 68 68 
-edit v4: min=65s max=88s values=65 66 75 78 88 
+edit v2: min=60s max=84s values=60 74 75 84 84 
+edit v3: min=55s max=73s values=55 58 61 69 73 
+edit v4: min=42s max=80s values=42 53 55 60 80 

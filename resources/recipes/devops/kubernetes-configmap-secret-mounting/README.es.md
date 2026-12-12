@@ -43,6 +43,12 @@ versiones de tu propia corrida con `evidence/cluster-info.txt`.
 Si kind no está en tu PATH, define `KIND_BIN`. Si tu contexto difiere, define
 `KUBE_CONTEXT` (por defecto `kind-cm-secret-lab`).
 
+Para reproducir la grabación, construye `Dockerfile.capture` y ejecútalo contra
+la red docker del cluster con un kubeconfig aplanado — los pasos exactos están
+en los comentarios al inicio de `Dockerfile.capture`. El contenedor reejecuta
+la medición completa, la graba, reescribe `evidence/propagation*` y renderiza
+el GIF de una sola vez.
+
 ## Qué muestra la evidencia
 
 - `layout-*.txt` — cada clave se convierte en una cadena de symlinks (`file → ..data/file → ..2026_…/file`); los montajes `subPath` son archivos normales; `stat` sin `-L` lee 777 del symlink diga lo que diga `defaultMode`; un volumen ConfigMap aquí se apoya en el disco ext4 del nodo mientras que los volúmenes Secret/proyectado son tmpfs.

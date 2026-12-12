@@ -1,0 +1,26 @@
+# symlink swap on a ConfigMap edit — ls -la /etc/probe/vol in the probe pod
+# captured in the same session as propagation.csv and the recording
+
+## before the edit (greeting=v1) — 06:32:28 UTC
+total 12
+drwxrwxrwx    3 root     root          4096 Dec 12 06:32 .
+drwxr-xr-x    5 root     root          4096 Dec 12 06:32 ..
+drwxr-xr-x    2 root     root          4096 Dec 12 06:32 ..2026_12_12_06_32_26.1789691914
+lrwxrwxrwx    1 root     root            32 Dec 12 06:32 ..data -> ..2026_12_12_06_32_26.1789691914
+lrwxrwxrwx    1 root     root            16 Dec 12 06:32 LOG_LEVEL -> ..data/LOG_LEVEL
+lrwxrwxrwx    1 root     root            18 Dec 12 06:32 config.yaml -> ..data/config.yaml
+lrwxrwxrwx    1 root     root            15 Dec 12 06:32 greeting -> ..data/greeting
+
+## after the edit propagated (greeting=v2) — 06:33:49 UTC
+total 12
+drwxrwxrwx    3 root     root          4096 Dec 12 06:33 .
+drwxr-xr-x    5 root     root          4096 Dec 12 06:32 ..
+drwxr-xr-x    2 root     root          4096 Dec 12 06:33 ..2026_12_12_06_33_47.3979194792
+lrwxrwxrwx    1 root     root            32 Dec 12 06:33 ..data -> ..2026_12_12_06_33_47.3979194792
+lrwxrwxrwx    1 root     root            16 Dec 12 06:32 LOG_LEVEL -> ..data/LOG_LEVEL
+lrwxrwxrwx    1 root     root            18 Dec 12 06:32 config.yaml -> ..data/config.yaml
+lrwxrwxrwx    1 root     root            15 Dec 12 06:32 greeting -> ..data/greeting
+
+## reading: the keys still point to ..data, but ..data now resolves to a
+## NEW timestamped directory. The old directory is gone — the swap is atomic:
+## readers either see the whole old set or the whole new set, never a mix.

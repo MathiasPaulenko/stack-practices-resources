@@ -1,0 +1,19 @@
+# Capture environment for the propagation recording.
+# Runs INSIDE the docker network "kind" so kubectl can reach the API server
+# at the control-plane container address (the host-published port is loopback-only).
+#
+# Build:  docker build -f Dockerfile.capture -t cm-secret-capture .
+# Run:    docker run --rm --network kind \
+#           -v "$PWD:/lab" -v "$KUBECONFIG_CAPTURE:/root/.kube/config:ro" \
+#           cm-secret-capture
+# where KUBECONFIG_CAPTURE is a flattened kind-cm-secret-lab kubeconfig whose
+# server is rewritten to https://172.22.0.2:6443 (see scripts/capture-propagation-gif.sh
+# header comment). The kubeconfig is local-only; do not commit it.
+FROM alpine:3.21
+ENV TERM=xterm-256color
+RUN apk add --no-cache bash tmux asciinema curl ca-certificates python3 font-dejavu fontconfig ncurses-terminfo-base \
+ && curl -fsSL -o /usr/local/bin/kubectl https://dl.k8s.io/release/v1.36.1/bin/linux/amd64/kubectl \
+ && chmod +x /usr/local/bin/kubectl \
+ && curl -fsSL -o /usr/local/bin/agg https://github.com/asciinema/agg/releases/download/v1.9.0/agg-x86_64-unknown-linux-musl \
+ && chmod +x /usr/local/bin/agg
+ENTRYPOINT ["/lab/scripts/capture-propagation-gif.sh"]

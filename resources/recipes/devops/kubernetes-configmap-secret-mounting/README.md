@@ -42,10 +42,18 @@ snapshot of one run, not a moving target. Declare your own run's versions with
 If kind is not in your PATH, set `KIND_BIN`. If your context differs, set
 `KUBE_CONTEXT` (default `kind-cm-secret-lab`).
 
+To reproduce the recording, build `Dockerfile.capture` and run it against the
+cluster's docker network with a flattened kubeconfig — the exact steps are in
+the comments at the top of `Dockerfile.capture`. The container re-runs the
+full measurement, records it, rewrites `evidence/propagation*` and renders the
+GIF in one go.
+
 ## What the evidence shows
 
 - `layout-*.txt` — every key becomes a symlink chain (`file → ..data/file → ..2026_…/file`); `subPath` mounts are plain files instead; `stat` without `-L` reads 777 off the symlink no matter what `defaultMode` says; a ConfigMap volume here is backed by the node's ext4 disk while Secret/projected volumes are tmpfs.
 - `propagation-*.txt` + `propagation.csv` — one key consumed four ways in a single pod, patched three times: env and subPath never move, volume and projected jump together after a kubelet sync; spread across five replicas.
+- `layout-flip.txt` — the atomic symlink swap caught in the act: `ls -la` of the probe volume before and after the v2 edit landed, captured inside the same session as the propagation measurement.
+- `configmap-secret-propagation.gif` + `.cast` — an asciinema recording of the v2 edit propagating: the probe log live in one tmux pane, the measurement driver in the other. The waiting periods are time-compressed by `scripts/trim-cast.py` and the recording is sped up at render time; the timestamps in the log lines are the probe's own clock and nothing else is edited.
 - `failure-*.txt` — `CreateContainerConfigError` for a missing key with the default `optional: false`, the running pod you get with `optional: true`, `FailedMount` for a missing object, the API rejection when editing an immutable ConfigMap, `Read-only file system` inside a mount, and baked-in files hidden by a mount.
 
 ## Notes

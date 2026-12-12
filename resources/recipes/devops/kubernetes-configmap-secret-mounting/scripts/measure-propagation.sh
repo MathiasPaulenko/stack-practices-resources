@@ -20,6 +20,15 @@ log "resetting configmap to v1 and (re)deploying probes"
 kc apply -f "$KLAB/base/configmap.yaml" >/dev/null
 kc delete pod probe --ignore-not-found >/dev/null 2>&1 || true
 kc delete deploy probe-fleet --ignore-not-found >/dev/null 2>&1 || true
+# deletion cascades asynchronously — a re-applied replicaset with the same
+# pod-template hash can adopt still-terminating pods, and those carry stale
+# log lines that would fake instant latencies. Wait until they are really gone.
+for _ in $(seq 1 90); do
+  left=$(kc get pods -l lab-pattern=probe-fleet --no-headers 2>/dev/null | wc -l || true)
+  probe_left=$(kc get pod probe --no-headers 2>/dev/null | wc -l || true)
+  [ "$left" -eq 0 ] && [ "$probe_left" -eq 0 ] && break
+  sleep 1
+done
 kc apply -f "$KLAB/patterns/probe.yaml" -f "$KLAB/patterns/probe-replicas.yaml" >/dev/null
 wait_pod_running probe 90
 wait_deploy_ready probe-fleet 120
@@ -43,6 +52,7 @@ for v in 2 3 4; do
   t0=$(date -u +%s)
   t0h=$(date -u +%H:%M:%S)
   log "patching greeting=v$v at $t0h"
+  echo "\$ kubectl patch configmap app-config --type merge -p '{\"data\":{\"greeting\":\"v$v\"}}'"
   kc patch configmap app-config --type merge -p "{\"data\":{\"greeting\":\"v$v\"}}" >/dev/null
 
   # wait until every pod shows vol=v$v, or 110s pass
@@ -63,13 +73,13 @@ for v in 2 3 4; do
     sleep 1
   done
 
+  log "edit v$v complete: probe latency ${seen[probe]:-n/a}"
   for target in probe $fleet_pods; do
     lat="${seen[$target]:-timeout}"
     echo "v$v,$target,volume,$lat" >> "$EVIDENCE_DIR/propagation.csv"
   done
   unset seen
   declare -A seen=()
-  log "edit v$v complete: probe latency ${seen[probe]:-n/a}"
 done
 
 # stop log capture
