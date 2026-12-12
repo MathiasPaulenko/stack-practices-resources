@@ -1,0 +1,20 @@
+# Failure mode: the whole ConfigMap does not exist and optional is omitted.
+# Same outcome as a missing key: ContainerCreating forever.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail-missing-object
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      volumeMounts:
+        - name: cfg
+          mountPath: /etc/probe/vol
+  volumes:
+    - name: cfg
+      configMap:
+        name: configmap-that-does-not-exist

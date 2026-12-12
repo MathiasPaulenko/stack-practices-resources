@@ -1,0 +1,30 @@
+# Pattern: immutable ConfigMap consumed as a volume.
+# The object cannot be edited at all — no watch, no updates, ever.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pattern-immutable
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      lab-pattern: immutable
+  template:
+    metadata:
+      labels:
+        lab-pattern: immutable
+    spec:
+      containers:
+        - name: app
+          image: config-demo-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: frozen
+              mountPath: /etc/probe/vol
+              readOnly: true
+      volumes:
+        - name: frozen
+          configMap:
+            name: frozen-config

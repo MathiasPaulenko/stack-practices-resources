@@ -1,0 +1,30 @@
+# Pattern: ConfigMap mounted as a volume. Every key becomes a file.
+# Mounted files are rewritten in place when the ConfigMap changes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pattern-volume-configmap
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      lab-pattern: volume-configmap
+  template:
+    metadata:
+      labels:
+        lab-pattern: volume-configmap
+    spec:
+      containers:
+        - name: app
+          image: config-demo-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: config
+              mountPath: /etc/probe/vol
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: app-config

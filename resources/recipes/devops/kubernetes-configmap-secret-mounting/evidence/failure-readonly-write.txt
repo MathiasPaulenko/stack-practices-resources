@@ -1,0 +1,7 @@
+# write attempt inside a readOnly ConfigMap mount
+## command: echo hijacked > /etc/probe/vol/greeting
+sh: can't create /etc/probe/vol/greeting: Read-only file system
+command terminated with exit code 1
+
+## file still contains:
+v2

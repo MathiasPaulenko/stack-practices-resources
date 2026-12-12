@@ -1,0 +1,34 @@
+# Failure mode (by design): mounting a volume over /etc/app hides the files
+# baked into the image. Compare `ls /etc/app` here against the baseline pod.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail-shadowing
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      volumeMounts:
+        - name: cfg
+          mountPath: /etc/app
+          readOnly: true
+  volumes:
+    - name: cfg
+      configMap:
+        name: app-config
+---
+# Baseline: same image, no mount. /etc/app shows the baked-in files.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: baseline-no-mount
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent

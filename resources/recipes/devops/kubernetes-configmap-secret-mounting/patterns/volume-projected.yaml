@@ -1,0 +1,34 @@
+# Pattern: projected volume merging a ConfigMap and a Secret
+# into a single mount point. All sources update in the same sync.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pattern-volume-projected
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      lab-pattern: volume-projected
+  template:
+    metadata:
+      labels:
+        lab-pattern: volume-projected
+    spec:
+      containers:
+        - name: app
+          image: config-demo-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: combined
+              mountPath: /etc/probe/proj
+              readOnly: true
+      volumes:
+        - name: combined
+          projected:
+            sources:
+              - configMap:
+                  name: app-config
+              - secret:
+                  name: app-secrets

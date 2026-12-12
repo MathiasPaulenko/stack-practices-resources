@@ -1,0 +1,20 @@
+# mount shadowing — what happens to files baked into the image
+## baseline pod, no mount: ls /etc/app
+total 16
+drwxr-xr-x    2 root     root          4096 Dec 12 04:25 .
+drwxr-xr-x    1 root     root          4096 Dec 12 04:37 ..
+-rwxr-xr-x    1 root     root           137 Dec 12 04:25 app.conf
+-rwxr-xr-x    1 root     root           132 Dec 12 04:25 extra.conf
+
+## shadowed pod, ConfigMap volume over /etc/app: ls /etc/app
+total 12
+drwxrwxrwx    3 root     root          4096 Dec 12 04:37 .
+drwxr-xr-x    1 root     root          4096 Dec 12 04:37 ..
+drwxr-xr-x    2 root     root          4096 Dec 12 04:37 ..2026_12_12_04_37_48.1056209599
+lrwxrwxrwx    1 root     root            32 Dec 12 04:37 ..data -> ..2026_12_12_04_37_48.1056209599
+lrwxrwxrwx    1 root     root            16 Dec 12 04:37 LOG_LEVEL -> ..data/LOG_LEVEL
+lrwxrwxrwx    1 root     root            18 Dec 12 04:37 config.yaml -> ..data/config.yaml
+lrwxrwxrwx    1 root     root            15 Dec 12 04:37 greeting -> ..data/greeting
+
+## reading: app.conf and extra.conf (baked into the image) are gone —
+## the mount point now shows the ConfigMap keys instead.

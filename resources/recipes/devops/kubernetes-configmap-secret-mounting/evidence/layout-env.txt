@@ -1,0 +1,9 @@
+# what the env pattern container sees
+## command: env | grep -E 'GREETING|LOG_LEVEL|DATABASE|API_KEY|greeting'
+DATABASE_PASSWORD=lab-fake-password
+GREETING=v1
+LOG_LEVEL=info
+greeting=v1
+
+## note: config.yaml (multi-line key) is also an env var here — one long line
+1

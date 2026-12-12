@@ -1,0 +1,31 @@
+# Pattern: a single key mounted into an existing directory with subPath.
+# The file NEVER receives updates after container start.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pattern-subpath
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      lab-pattern: subpath
+  template:
+    metadata:
+      labels:
+        lab-pattern: subpath
+    spec:
+      containers:
+        - name: app
+          image: config-demo-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: config
+              mountPath: /etc/probe/sub/greeting
+              subPath: greeting
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: app-config

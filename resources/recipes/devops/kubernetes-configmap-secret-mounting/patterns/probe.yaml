@@ -1,0 +1,40 @@
+# The probe: one pod consuming the SAME ConfigMap key four ways at once.
+# Its logs show all four behaviors side by side after every edit.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: probe
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+    lab-pattern: probe
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: GREETING
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: greeting
+      volumeMounts:
+        - name: cfg
+          mountPath: /etc/probe/vol
+          readOnly: true
+        - name: cfg
+          mountPath: /etc/probe/sub/greeting
+          subPath: greeting
+          readOnly: true
+        - name: proj
+          mountPath: /etc/probe/proj
+          readOnly: true
+  volumes:
+    - name: cfg
+      configMap:
+        name: app-config
+    - name: proj
+      projected:
+        sources:
+          - configMap:
+              name: app-config

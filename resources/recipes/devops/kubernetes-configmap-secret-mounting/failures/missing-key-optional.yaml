@@ -1,0 +1,20 @@
+# Failure mode: same missing key, but optional: true.
+# The pod starts happily and the variable is simply unset.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail-missing-key-optional
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: MISSING_MAYBE
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: key-that-does-not-exist
+              optional: true

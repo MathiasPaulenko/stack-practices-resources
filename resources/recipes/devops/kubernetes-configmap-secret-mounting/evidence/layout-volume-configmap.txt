@@ -1,0 +1,30 @@
+# ConfigMap volume at /etc/probe/vol
+## ls -la
+total 12
+drwxrwxrwx    3 root     root          4096 Dec 12 04:31 .
+drwxr-xr-x    3 root     root          4096 Dec 12 04:31 ..
+drwxr-xr-x    2 root     root          4096 Dec 12 04:31 ..2026_12_12_04_31_52.3175644688
+lrwxrwxrwx    1 root     root            32 Dec 12 04:31 ..data -> ..2026_12_12_04_31_52.3175644688
+lrwxrwxrwx    1 root     root            16 Dec 12 04:31 LOG_LEVEL -> ..data/LOG_LEVEL
+lrwxrwxrwx    1 root     root            18 Dec 12 04:31 config.yaml -> ..data/config.yaml
+lrwxrwxrwx    1 root     root            15 Dec 12 04:31 greeting -> ..data/greeting
+
+## readlink resolution chain
+lrwxrwxrwx    1 root     root            32 Dec 12 04:31 /etc/probe/vol/..data -> ..2026_12_12_04_31_52.3175644688
+..data/greeting
+..2026_12_12_04_31_52.3175644688
+
+## file contents
+v1
+## what actually backs the mount (/proc/mounts)
+/dev/sdd /etc/probe/vol ext4 ro,relatime 0 0
+
+## NOTE: /dev/sdd ext4 — the node's disk, NOT tmpfs.
+## ConfigMap volumes moved from tmpfs to local disk in kubernetes/kubernetes#25306
+## so they count as ephemeral storage instead of kubelet memory.
+
+## stat without -L stats the SYMLINK (always 777 — meaningless)
+777 /etc/probe/vol/greeting
+## stat -L follows the chain to the real file
+644 root:root /etc/probe/vol/greeting
+644 root:root /etc/probe/vol/config.yaml

@@ -1,0 +1,30 @@
+# Pattern: kubernetes.io/tls secret mounted as a volume.
+# The type requires tls.crt and tls.key, so a missing key fails at write time.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pattern-volume-tls
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      lab-pattern: volume-tls
+  template:
+    metadata:
+      labels:
+        lab-pattern: volume-tls
+    spec:
+      containers:
+        - name: app
+          image: config-demo-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: tls
+              mountPath: /etc/tls
+              readOnly: true
+      volumes:
+        - name: tls
+          secret:
+            secretName: tls-secret

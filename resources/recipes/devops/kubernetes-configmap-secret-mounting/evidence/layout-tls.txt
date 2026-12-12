@@ -1,0 +1,16 @@
+# TLS secret mounted at /etc/tls
+## ls -la
+total 4
+drwxrwxrwt    3 root     root           120 Dec 12 04:31 .
+drwxr-xr-x    1 root     root          4096 Dec 12 04:31 ..
+drwxr-xr-x    2 root     root            80 Dec 12 04:31 ..2026_12_12_04_31_52.2483185037
+lrwxrwxrwx    1 root     root            32 Dec 12 04:31 ..data -> ..2026_12_12_04_31_52.2483185037
+lrwxrwxrwx    1 root     root            14 Dec 12 04:31 tls.crt -> ..data/tls.crt
+lrwxrwxrwx    1 root     root            14 Dec 12 04:31 tls.key -> ..data/tls.key
+
+## file types and permissions (stat -L follows symlinks)
+644 /etc/tls/tls.crt
+644 /etc/tls/tls.key
+
+## backing filesystem
+tmpfs /etc/tls tmpfs ro,relatime,size=31599796k,noswap 0 0

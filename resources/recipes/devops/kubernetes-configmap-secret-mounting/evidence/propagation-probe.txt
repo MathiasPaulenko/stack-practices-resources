@@ -1,0 +1,11 @@
+# probe pod — one ConfigMap key consumed four ways, patched v1→v2→v3→v4
+# (container prints every second: env / volume / subPath / projected)
+
+## log lines where something changed (first occurrence of each distinct line)
+04:36:47 env=v1 vol=v1 sub=v1 proj=v1 baked=present secret=-
+04:37:51 env=v1 vol=v2 sub=v1 proj=v2 baked=present secret=-
+04:38:52 env=v1 vol=v3 sub=v1 proj=v3 baked=present secret=-
+04:39:58 env=v1 vol=v4 sub=v1 proj=v4 baked=present secret=-
+
+## reading: env= and sub= never leave v1; vol= and proj= jump together,
+## some seconds after each patch. Those seconds are the kubelet sync delay.

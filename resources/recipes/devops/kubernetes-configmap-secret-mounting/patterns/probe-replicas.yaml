@@ -1,0 +1,30 @@
+# Five replicas mounting the same ConfigMap, used to measure how the
+# update propagation delay spreads across pods on one node.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe-fleet
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      lab-pattern: probe-fleet
+  template:
+    metadata:
+      labels:
+        lab-pattern: probe-fleet
+    spec:
+      containers:
+        - name: app
+          image: config-demo-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: cfg
+              mountPath: /etc/probe/vol
+              readOnly: true
+      volumes:
+        - name: cfg
+          configMap:
+            name: app-config

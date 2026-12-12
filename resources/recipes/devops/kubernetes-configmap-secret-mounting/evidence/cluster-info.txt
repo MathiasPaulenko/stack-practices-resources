@@ -1,0 +1,23 @@
+# lab environment
+date: 2026-12-12T04:42:20Z
+evidence captured: 2026-12-12, single run
+
+## kubectl client/server versions
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+
+## node
+NAME                          STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+cm-secret-lab-control-plane   Ready    control-plane   16m   v1.37.0   172.22.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+## kind version
+kind v0.33.0 go1.26.7 windows/amd64
+
+## measurement caveats
+- single-node kind cluster on Docker Desktop (Windows); latency numbers are
+  indicative of the default kubelet sync behavior, not a universal benchmark
+- latency granularity is ±3s: the probe prints every 1s and the log stream
+  and polling loop add up to ~2s of slack, all in the same direction
+- the probe latencies measure the volume path; env and subPath never updated
+  at all, so they have no latency to measure

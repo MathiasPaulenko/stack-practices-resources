@@ -1,0 +1,6 @@
+# trying to edit an immutable ConfigMap
+## command: kubectl patch configmap frozen-config -p '{"data":{"greeting":"changed"}}'
+The ConfigMap "frozen-config" is invalid: data: Forbidden: field is immutable when `immutable` is set
+
+## the object still says:
+frozen

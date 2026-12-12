@@ -1,0 +1,12 @@
+# missing key, optional omitted (default false) — env reference
+## pod status
+NAME               READY   STATUS                       RESTARTS   AGE
+fail-missing-key   0/1     CreateContainerConfigError   0          15s
+
+## events (kubectl describe pod)
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  15s               default-scheduler  Successfully assigned default/fail-missing-key to cm-secret-lab-control-plane
+  Normal   Pulled     2s (x3 over 14s)  kubelet            spec.containers{app}: Container image "config-demo-app:1.0.0" already present on machine and can be accessed by the pod
+  Warning  Failed     2s (x3 over 14s)  kubelet            spec.containers{app}: Error: couldn't find key key-that-does-not-exist in ConfigMap default/app-config

@@ -1,0 +1,20 @@
+# Failure mode: the referenced key does not exist and `optional` is omitted
+# (the default is false). The pod never starts — it sits in ContainerCreating
+# with a "couldn't find key" event.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fail-missing-key
+  labels:
+    app.kubernetes.io/part-of: cm-secret-lab
+spec:
+  containers:
+    - name: app
+      image: config-demo-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: GREETING
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: key-that-does-not-exist

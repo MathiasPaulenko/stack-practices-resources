@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: app-config-immutable
-immutable: true
-data:
-  LOG_LEVEL: "info"
-  APP_PORT: "8080"

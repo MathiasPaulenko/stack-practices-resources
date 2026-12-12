@@ -1,0 +1,19 @@
+# Projected volume at /etc/probe/proj merging ConfigMap + Secret
+## ls -la — keys from BOTH sources share one directory
+total 4
+drwxrwxrwt    3 root     root           180 Dec 12 04:31 .
+drwxr-xr-x    3 root     root          4096 Dec 12 04:31 ..
+drwxr-xr-x    2 root     root           140 Dec 12 04:31 ..2026_12_12_04_31_52.3527049785
+lrwxrwxrwx    1 root     root            32 Dec 12 04:31 ..data -> ..2026_12_12_04_31_52.3527049785
+lrwxrwxrwx    1 root     root            14 Dec 12 04:31 API_KEY -> ..data/API_KEY
+lrwxrwxrwx    1 root     root            24 Dec 12 04:31 DATABASE_PASSWORD -> ..data/DATABASE_PASSWORD
+lrwxrwxrwx    1 root     root            16 Dec 12 04:31 LOG_LEVEL -> ..data/LOG_LEVEL
+lrwxrwxrwx    1 root     root            18 Dec 12 04:31 config.yaml -> ..data/config.yaml
+lrwxrwxrwx    1 root     root            15 Dec 12 04:31 greeting -> ..data/greeting
+
+## stat -L (follows the symlinks)
+644 /etc/probe/proj/greeting
+644 /etc/probe/proj/DATABASE_PASSWORD
+
+## backing filesystem — projected volumes with a secret source are tmpfs too
+tmpfs /etc/probe/proj tmpfs ro,relatime,size=31599796k,noswap 0 0

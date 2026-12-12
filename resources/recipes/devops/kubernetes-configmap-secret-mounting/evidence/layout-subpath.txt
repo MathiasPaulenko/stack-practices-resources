@@ -1,0 +1,12 @@
+# subPath single-file mount at /etc/probe/sub/greeting
+## ls -la — NOTE: a regular file, not a symlink chain
+total 12
+drwxr-xr-x    2 root     root          4096 Dec 12 04:31 .
+drwxr-xr-x    3 root     root          4096 Dec 12 04:31 ..
+-rw-r--r--    1 root     root             2 Dec 12 04:31 greeting
+
+## compare with a whole-volume mount, which is all symlinks
+(see layout-volume-configmap.txt)
+
+## stat
+644 /etc/probe/sub/greeting
