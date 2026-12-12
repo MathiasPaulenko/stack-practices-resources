@@ -7,7 +7,8 @@
     "test": "vitest run",
     "measure": "node scripts/run-measurement.mjs",
     "build:chart": "node scripts/build-chart.mjs",
-    "evidence": "npm run measure && npm run build:chart"
+    "evidence": "npm run measure && npm run build:chart",
+    "demo:mobile": "node demo.mjs --narrow"
   },
   "dependencies": {
     "@apollo/server": "6.0.0",

@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { createRequire } from 'node:module';
 import { startRestServer, resetStats, stats } from './rest-server.mjs';
 import { startGraphql } from './server.mjs';
+import { startBffServer } from './bff-server.mjs';
 
 export const SCREEN_QUERY = `query FeedScreen($limit: Int!) {
   posts(limit: $limit) {
@@ -62,9 +64,17 @@ async function measureRestOrchestration(restBase) {
   };
 
   const posts = await get('/posts?limit=10');
+  const authors = new Map();
   for (const post of posts) {
-    await get(`/users/${post.authorId}`);
+    authors.set(post.authorId, await get(`/users/${post.authorId}`));
   }
+  const screen = posts.map((post) => ({
+    title: post.title,
+    createdAt: post.createdAt,
+    author: {
+      name: authors.get(post.authorId)?.name,
+    },
+  }));
 
   return {
     id: 'rest-resource-orchestration',
@@ -75,7 +85,33 @@ async function measureRestOrchestration(restBase) {
     browserRequestBytes,
     responseBytes,
     postsRendered: posts.length,
+    _screen: screen,
   };
+}
+
+async function measureRestBffFacade({ restBase, bffPort }) {
+  const bff = await startBffServer({ port: bffPort, restBase });
+  try {
+    resetStats();
+    const measured = await fetchWithMetrics(`http://localhost:${bffPort}/feed?limit=10`);
+    if (!Array.isArray(measured.json)) {
+      throw new Error(`BFF measurement failed: ${JSON.stringify(measured.json)}`);
+    }
+    return {
+      id: 'rest-bff-facade',
+      label: 'REST BFF facade over the resource API',
+      method: 'GET',
+      browserRequests: 1,
+      downstreamRestRequests: stats.requests,
+      downstreamPaths: [...stats.paths],
+      browserRequestBytes: measured.requestBytes,
+      responseBytes: measured.responseBytes,
+      postsRendered: measured.json.length,
+      _screen: measured.json,
+    };
+  } finally {
+    bff.close();
+  }
 }
 
 async function measureGraphqlProxy({ restBase, graphqlPort, batched, id, label }) {
@@ -101,10 +137,35 @@ async function measureGraphqlProxy({ restBase, graphqlPort, batched, id, label }
       browserRequestBytes: measured.requestBytes,
       responseBytes: measured.responseBytes,
       postsRendered: measured.json.data.posts.length,
+      _screen: measured.json.data.posts,
     };
   } finally {
     await gql.server.stop();
   }
+}
+
+function apqByteAnatomy({ normalBody, params, hitRequestBytes }) {
+  const encodedParts = params.toString().split('&').map((part) => {
+    const [id] = part.split('=', 1);
+    return { id, bytes: Buffer.byteLength(part) };
+  });
+  return {
+    normalPost: {
+      totalBytes: bytes('/') + bytes(normalBody),
+      parts: [
+        { id: 'target', bytes: bytes('/') },
+        { id: 'body', bytes: bytes(normalBody) },
+      ],
+    },
+    persistedGet: {
+      totalBytes: hitRequestBytes,
+      parts: [
+        { id: 'prefix', bytes: bytes('/?') },
+        ...encodedParts,
+        { id: 'separators', bytes: encodedParts.length - 1 },
+      ],
+    },
+  };
 }
 
 function persistedQueryParts() {
@@ -158,6 +219,7 @@ async function measurePersistedRepeat({ restBase, graphqlPort }) {
         browserRequestBytes: hit.requestBytes,
         responseBytes: hit.responseBytes,
         postsRendered: hit.json.data.posts.length,
+        _screen: hit.json.data.posts,
       },
       apq: {
         hash,
@@ -169,6 +231,11 @@ async function measurePersistedRepeat({ restBase, graphqlPort }) {
         registrationBodyBytes: bytes(registrationBody),
         hitRequestBytes: hit.requestBytes,
         hitTarget: hit.target,
+        byteAnatomy: apqByteAnatomy({
+          normalBody: graphQlBody(),
+          params,
+          hitRequestBytes: hit.requestBytes,
+        }),
       },
     };
   } finally {
@@ -191,11 +258,12 @@ function methodology() {
   };
 }
 
-export async function measureExperiment({ restPort = 4001, graphqlPort = 4000 } = {}) {
+export async function measureExperiment({ restPort = 4001, graphqlPort = 4000, bffPort = 4002 } = {}) {
   const rest = await startRestServer(restPort);
   const restBase = `http://localhost:${restPort}`;
   try {
     const restArm = await measureRestOrchestration(restBase);
+    const bffArm = await measureRestBffFacade({ restBase, bffPort });
     const naiveArm = await measureGraphqlProxy({
       restBase,
       graphqlPort,
@@ -211,12 +279,21 @@ export async function measureExperiment({ restPort = 4001, graphqlPort = 4000 } 
       label: 'GraphQL proxy with request-scoped DataLoader',
     });
     const persisted = await measurePersistedRepeat({ restBase, graphqlPort });
+    const measuredArms = [restArm, bffArm, naiveArm, batchedArm, persisted.arm];
+    const referenceScreen = measuredArms[0]._screen;
+    const screenParity = {
+      equal: measuredArms.every((arm) => isDeepStrictEqual(arm._screen, referenceScreen)),
+      postsRendered: referenceScreen.length,
+      comparedArms: measuredArms.map((arm) => arm.id),
+    };
+    const arms = measuredArms.map(({ _screen, ...arm }) => arm);
 
     return {
       methodology: methodology(),
       query: SCREEN_QUERY,
       variables: VARIABLES,
-      arms: [restArm, naiveArm, batchedArm, persisted.arm],
+      arms,
+      screenParity,
       apq: persisted.apq,
     };
   } finally {

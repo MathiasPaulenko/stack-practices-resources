@@ -1,6 +1,6 @@
 {
   "methodology": {
-    "generatedAt": "2026-12-12T11:31:09.999Z",
+    "generatedAt": "2026-12-12T14:02:55.850Z",
     "scenario": "A feed screen renders 10 posts. Each post has a distinct author. The client asks only for post title, createdAt, and author name.",
     "byteAccounting": "browserRequestBytes are the request target plus request body bytes, excluding headers. responseBytes are exact JSON response body bytes. GET requests have no body.",
     "versions": {
@@ -24,6 +24,20 @@
       "downstreamRestRequests": 0,
       "browserRequestBytes": 96,
       "responseBytes": 1207,
+      "postsRendered": 10
+    },
+    {
+      "id": "rest-bff-facade",
+      "label": "REST BFF facade over the resource API",
+      "method": "GET",
+      "browserRequests": 1,
+      "downstreamRestRequests": 2,
+      "downstreamPaths": [
+        "/posts?limit=10",
+        "/users?ids=1,2,3,4,5,6,7,8,9,10"
+      ],
+      "browserRequestBytes": 14,
+      "responseBytes": 733,
       "postsRendered": 10
     },
     {
@@ -78,6 +92,17 @@
       "postsRendered": 10
     }
   ],
+  "screenParity": {
+    "equal": true,
+    "postsRendered": 10,
+    "comparedArms": [
+      "rest-resource-orchestration",
+      "rest-bff-facade",
+      "graphql-naive-proxy",
+      "graphql-batched-proxy",
+      "graphql-batched-persisted-repeat"
+    ]
+  },
   "apq": {
     "hash": "929ffd8d007222f77af5a87765a15db36f1feee5d9bc28e48b9aff8167d1563e",
     "missCode": "PERSISTED_QUERY_NOT_FOUND",
@@ -87,6 +112,46 @@
     "queryTextBytes": 117,
     "registrationBodyBytes": 317,
     "hitRequestBytes": 215,
-    "hitTarget": "/?operationName=FeedScreen&variables=%7B%22limit%22%3A10%7D&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22929ffd8d007222f77af5a87765a15db36f1feee5d9bc28e48b9aff8167d1563e%22%7D%7D"
+    "hitTarget": "/?operationName=FeedScreen&variables=%7B%22limit%22%3A10%7D&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22929ffd8d007222f77af5a87765a15db36f1feee5d9bc28e48b9aff8167d1563e%22%7D%7D",
+    "byteAnatomy": {
+      "normalPost": {
+        "totalBytes": 192,
+        "parts": [
+          {
+            "id": "target",
+            "bytes": 1
+          },
+          {
+            "id": "body",
+            "bytes": 191
+          }
+        ]
+      },
+      "persistedGet": {
+        "totalBytes": 215,
+        "parts": [
+          {
+            "id": "prefix",
+            "bytes": 2
+          },
+          {
+            "id": "operationName",
+            "bytes": 24
+          },
+          {
+            "id": "variables",
+            "bytes": 32
+          },
+          {
+            "id": "extensions",
+            "bytes": 155
+          },
+          {
+            "id": "separators",
+            "bytes": 2
+          }
+        ]
+      }
+    }
   }
 }
