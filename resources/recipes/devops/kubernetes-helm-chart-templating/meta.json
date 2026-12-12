@@ -65,6 +65,10 @@
     "evidence/diff-valid-default-helm3-helm4.txt",
     "evidence/diff-valid-production-helm3-helm4.txt",
     "evidence/environment.txt",
+    "evidence/helm-multidoc-values-render-diff-mobile.es.svg",
+    "evidence/helm-multidoc-values-render-diff-mobile.svg",
+    "evidence/helm-multidoc-values-render-diff.es.svg",
+    "evidence/helm-multidoc-values-render-diff.svg",
     "evidence/helper-collision-helm3-stderr.txt",
     "evidence/helper-collision-helm3-stdout.txt",
     "evidence/helper-collision-helm4-stderr.txt",
@@ -150,6 +154,7 @@
     "my-chart/values.yaml",
     "my-chart/values/production.yaml",
     "my-chart/values/staging.yaml",
+    "scripts/build-evidence-graphics.py",
     "scripts/run-render-matrix.py"
   ]
 }

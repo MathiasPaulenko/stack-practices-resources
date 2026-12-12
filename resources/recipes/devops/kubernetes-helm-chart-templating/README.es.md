@@ -19,6 +19,7 @@ Este repositorio es un laboratorio pequeño de renderizado, no solo un chart de 
 | `cases/values/` | Values para coerción de tipos, fallos de schema, borrado con null, multi-document values y overrides de subchart |
 | `cases/templates/` | Templates mutados para whitespace, output sin quote, pérdida de scope y colisión de named templates |
 | `scripts/run-render-matrix.py` | Runner reproducible; copia el chart a un directorio temporal para cada escenario |
+| `scripts/build-evidence-graphics.py` | Genera la comparación SVG bilingüe del resultado multi-document values desde el stdout registrado |
 | `evidence/` | Salida capturada de la corrida registrada |
 
 El subchart `cache` está vendorizado como archivos legibles a propósito. No ejecutes `helm dependency update` en este laboratorio; la gestión de dependencias y la publicación quedan fuera del alcance de la receta.
@@ -69,5 +70,12 @@ En Windows, pasa la ruta completa a `helm.exe`. El runner devuelve un código di
 - `evidence/diff-*-helm3-helm4.txt` — diffs de stdout entre Helm 3.22.2 y Helm 4.3.3.
 - `evidence/lint-helm3.txt` y `lint-helm4.txt` — salida de lint; ambos pasan solo con el aviso opcional del icono del chart.
 - `evidence/environment.txt` — fecha, plataforma, versión de Python y versiones exactas de Helm.
+- `evidence/helm-multidoc-values-render-diff*.svg` — visualización bilingüe desktop/mobile de la única diferencia semántica de stdout, generada desde la salida registrada de Helm 3/4.
+
+Después de repetir la matriz, regenera la evidencia SVG con:
+
+```bash
+python scripts/build-evidence-graphics.py
+```
 
 `stdout_sha256` es el hash crudo del output. `normalized_sha256` quita líneas en blanco antes de hashear porque Helm 4 emite líneas en blanco extra entre documentos renderizados; es una comparación rápida de los documentos renderizados, no un parser YAML canónico.
