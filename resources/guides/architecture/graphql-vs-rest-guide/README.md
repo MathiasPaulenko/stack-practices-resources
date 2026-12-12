@@ -13,7 +13,7 @@ Current checked-in run:
 | GraphQL proxy with request-scoped DataLoader | 1 | 2 | 192 | 753 |
 | Batched GraphQL repeated through a persisted-query GET | 1 | 2 | 215 | 753 |
 
-The persisted-query result is intentionally not oversold: for this short operation the GET target with hash, variables, and extensions is **215 bytes**, larger than the normal 192-byte POST body. Automatic persisted queries still matter because they make operations cacheable and repeatable at CDN/API-gateway layers, and because real application queries are often much longer than 117 bytes of query text.
+The persisted-query result is intentionally not oversold: for this short operation the GET target with hash, variables, and extensions is **215 bytes**, larger than the normal 191-byte POST body (192 bytes once the one-byte `/` target is counted). Automatic persisted queries still matter because they can move repeat reads to GET, which CDN/API-gateway layers can cache when response headers allow it, and because real application queries are often much longer than 117 bytes of query text.
 
 The APQ probe records the real handshake: a hash-only request fails with `PERSISTED_QUERY_NOT_FOUND`, the query+hash registration returns 200, and the later hash-only GET returns 200.
 
@@ -41,7 +41,7 @@ The APQ probe records the real handshake: a hash-only request fails with `PERSIS
 
 ```bash
 npm install
-npm test          # 9 vitest checks
+npm test          # 10 vitest checks
 npm run demo      # prints the measured fan-out and APQ handshake
 npm run evidence  # regenerates the measurement JSON/CSV and SVG charts
 ```

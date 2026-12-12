@@ -13,7 +13,7 @@ Ejecución actual versionada:
 | Proxy GraphQL con DataLoader por request | 1 | 2 | 192 | 753 |
 | GraphQL con batch repetido mediante persisted-query GET | 1 | 2 | 215 | 753 |
 
-El resultado de persisted queries no se maquilla: para esta operación corta, el target GET con hash, variables y extensions ocupa **215 bytes**, más que el body POST normal de 192 bytes. Las automatic persisted queries siguen importando porque hacen las operaciones cacheables y repetibles en CDN/API gateway, y porque las queries reales de una aplicación suelen ser mucho más largas que estos 117 bytes de query text.
+El resultado de persisted queries no se maquilla: para esta operación corta, el target GET con hash, variables y extensions ocupa **215 bytes**, más que el body POST normal de 191 bytes (192 bytes al contar el target `/` de un byte). Las automatic persisted queries siguen importando porque pueden convertir lecturas repetidas en GET, que CDN/API gateway pueden cachear cuando los headers de respuesta lo permiten, y porque las queries reales de una aplicación suelen ser mucho más largas que estos 117 bytes de query text.
 
 La prueba APQ registra el handshake real: un request solo con hash falla con `PERSISTED_QUERY_NOT_FOUND`, el registro query+hash devuelve 200 y el GET posterior solo con hash también devuelve 200.
 
@@ -41,7 +41,7 @@ La prueba APQ registra el handshake real: un request solo con hash falla con `PE
 
 ```bash
 npm install
-npm test          # 9 comprobaciones vitest
+npm test          # 10 comprobaciones vitest
 npm run demo      # imprime el fan-out medido y el handshake APQ
 npm run evidence  # regenera el JSON/CSV de medición y los gráficos SVG
 ```
