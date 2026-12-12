@@ -1,4 +1,4 @@
-Error: my-app/templates/ingress.yaml:18:25
+Error: my-app/templates/ingress.yaml:24:25
   executing "my-app/templates/ingress.yaml" at <include "my-app.fullname" .>:
     error calling include:
 my-app/templates/_helpers.tpl:6:14

@@ -1,3 +1,3 @@
-Error: template: my-app/templates/ingress.yaml:18:25: executing "my-app/templates/ingress.yaml" at <include "my-app.fullname" .>: error calling include: template: my-app/templates/_helpers.tpl:6:14: executing "my-app.fullname" at <.Values.fullnameOverride>: nil pointer evaluating interface {}.fullnameOverride
+Error: template: my-app/templates/ingress.yaml:24:25: executing "my-app/templates/ingress.yaml" at <include "my-app.fullname" .>: error calling include: template: my-app/templates/_helpers.tpl:6:14: executing "my-app.fullname" at <.Values.fullnameOverride>: nil pointer evaluating interface {}.fullnameOverride
 
 Use --debug flag to render out invalid YAML
