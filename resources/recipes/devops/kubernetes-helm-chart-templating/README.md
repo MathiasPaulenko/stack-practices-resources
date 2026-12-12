@@ -20,6 +20,7 @@ This repository is a small render laboratory, not just a sample chart. `my-chart
 | `cases/templates/` | Mutated templates for whitespace, unquoted output, scope loss, and helper-name collisions |
 | `scripts/run-render-matrix.py` | Reproducible runner; copies the chart into a temporary directory for each scenario |
 | `scripts/build-evidence-graphics.py` | Generates the bilingual SVG comparison of the multi-document values result from the recorded stdout |
+| `scripts/build-evidence-index.py` | Regenerates `evidence/README.md` from the matrix CSV and checks that every linked artifact exists |
 | `evidence/` | Captured output from the recorded run |
 
 The `cache` subchart is intentionally vendored as readable files. Do not run `helm dependency update` for this lab; dependency management and publishing are outside the scope of the recipe.
@@ -65,6 +66,7 @@ On Windows, pass the full path to `helm.exe`. The runner exits non-zero if any s
 
 ## Evidence
 
+- `evidence/README.md` — clickable index of stdout, stderr, and diff files for every scenario.
 - `evidence/render-matrix.csv` — one row per scenario and Helm version, with command, exit code, file names, hashes, and error excerpt.
 - `evidence/*-stdout.txt` and `*-stderr.txt` — raw output for each run.
 - `evidence/diff-*-helm3-helm4.txt` — stdout diffs between Helm 3.22.2 and Helm 4.3.3.
@@ -72,9 +74,10 @@ On Windows, pass the full path to `helm.exe`. The runner exits non-zero if any s
 - `evidence/environment.txt` — date, platform, Python version, and exact Helm versions.
 - `evidence/helm-multidoc-values-render-diff*.svg` — bilingual desktop/mobile visualization of the one semantic stdout difference, generated from the recorded Helm 3/4 output.
 
-After rerunning the matrix, regenerate the SVG evidence with:
+After rerunning the matrix, regenerate the derived evidence artifacts with:
 
 ```bash
+python scripts/build-evidence-index.py
 python scripts/build-evidence-graphics.py
 ```
 

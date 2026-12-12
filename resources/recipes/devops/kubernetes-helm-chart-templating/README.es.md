@@ -20,6 +20,7 @@ Este repositorio es un laboratorio pequeño de renderizado, no solo un chart de 
 | `cases/templates/` | Templates mutados para whitespace, output sin quote, pérdida de scope y colisión de named templates |
 | `scripts/run-render-matrix.py` | Runner reproducible; copia el chart a un directorio temporal para cada escenario |
 | `scripts/build-evidence-graphics.py` | Genera la comparación SVG bilingüe del resultado multi-document values desde el stdout registrado |
+| `scripts/build-evidence-index.py` | Regenera `evidence/README.md` desde el CSV de la matriz y comprueba que cada artefacto enlazado existe |
 | `evidence/` | Salida capturada de la corrida registrada |
 
 El subchart `cache` está vendorizado como archivos legibles a propósito. No ejecutes `helm dependency update` en este laboratorio; la gestión de dependencias y la publicación quedan fuera del alcance de la receta.
@@ -65,6 +66,7 @@ En Windows, pasa la ruta completa a `helm.exe`. El runner devuelve un código di
 
 ## Evidencia
 
+- `evidence/README.md` — índice clicable de archivos stdout, stderr y diff de cada escenario.
 - `evidence/render-matrix.csv` — una fila por escenario y versión de Helm, con comando, exit code, archivos, hashes y extracto de error.
 - `evidence/*-stdout.txt` y `*-stderr.txt` — salida cruda de cada corrida.
 - `evidence/diff-*-helm3-helm4.txt` — diffs de stdout entre Helm 3.22.2 y Helm 4.3.3.
@@ -72,9 +74,10 @@ En Windows, pasa la ruta completa a `helm.exe`. El runner devuelve un código di
 - `evidence/environment.txt` — fecha, plataforma, versión de Python y versiones exactas de Helm.
 - `evidence/helm-multidoc-values-render-diff*.svg` — visualización bilingüe desktop/mobile de la única diferencia semántica de stdout, generada desde la salida registrada de Helm 3/4.
 
-Después de repetir la matriz, regenera la evidencia SVG con:
+Después de repetir la matriz, regenera los artefactos derivados de evidencia con:
 
 ```bash
+python scripts/build-evidence-index.py
 python scripts/build-evidence-graphics.py
 ```
 

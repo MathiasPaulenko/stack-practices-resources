@@ -42,6 +42,7 @@
     "cases/values/schema-wrong-types.yaml",
     "cases/values/subchart-global.yaml",
     "cases/values/unquoted-types.yaml",
+    "evidence/README.md",
     "evidence/bad-whitespace-helm3-stderr.txt",
     "evidence/bad-whitespace-helm3-stdout.txt",
     "evidence/bad-whitespace-helm4-stderr.txt",
@@ -155,6 +156,7 @@
     "my-chart/values/production.yaml",
     "my-chart/values/staging.yaml",
     "scripts/build-evidence-graphics.py",
+    "scripts/build-evidence-index.py",
     "scripts/run-render-matrix.py"
   ]
 }
