@@ -1,38 +1,18 @@
-import { startRestServer, resetStats, stats } from './rest-server.mjs';
-import { startGraphql } from './server.mjs';
+import { measureExperiment } from './measure.mjs';
 
-const QUERY = `{ posts(limit: 10) { title author { name } } }`;
-const runQuery = (query) =>
-  fetch('http://localhost:4000/', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ query }),
-  }).then((r) => r.json());
+const result = await measureExperiment();
+const byId = Object.fromEntries(result.arms.map((arm) => [arm.id, arm]));
+const rest = byId['rest-resource-orchestration'];
+const naive = byId['graphql-naive-proxy'];
+const batched = byId['graphql-batched-proxy'];
+const persisted = byId['graphql-batched-persisted-repeat'];
 
-const rest = await startRestServer();
-try {
-  // Phase 1: naive resolvers fan out into N+1 REST calls.
-  let gql = await startGraphql({ batched: false, port: 4000 });
-  resetStats();
-  let res = await runQuery(QUERY);
-  console.log(`naive   : ${res.data.posts.length} posts -> ${stats.requests} REST requests`);
-  console.log(`          paths: ${stats.paths.slice(0, 4).join(', ')}, ...`);
-  await gql.server.stop();
-
-  // Phase 2: DataLoader batches the author fetches into one call.
-  gql = await startGraphql({ batched: true, port: 4000 });
-  resetStats();
-  res = await runQuery(QUERY);
-  console.log(`batched : ${res.data.posts.length} posts -> ${stats.requests} REST requests`);
-  console.log(`          paths: ${stats.paths.join(', ')}`);
-  await gql.server.stop();
-
-  // Persisted query (phase 4): the client sends the hash, not the text.
-  const { createHash } = await import('node:crypto');
-  const hash = createHash('sha256').update(QUERY).digest('hex');
-  console.log(`persisted query id: sha256:${hash.slice(0, 16)}... (${hash.length} chars vs ${QUERY.length}-char query)`);
-
-  console.log('E2E PASS — same GraphQL result, 11 REST calls without DataLoader vs 2 with it');
-} finally {
-  rest.close();
-}
+console.log(`REST orchestration : ${rest.browserRequests} browser requests, ${rest.responseBytes} response bytes`);
+console.log(`GraphQL naive      : ${naive.browserRequests} browser request -> ${naive.downstreamRestRequests} REST requests`);
+console.log(`                     paths: ${naive.downstreamPaths.slice(0, 4).join(', ')}, ...`);
+console.log(`GraphQL batched    : ${batched.browserRequests} browser request -> ${batched.downstreamRestRequests} REST requests`);
+console.log(`                     paths: ${batched.downstreamPaths.join(', ')}`);
+console.log(`Persisted repeat   : ${persisted.method} hit, ${persisted.browserRequestBytes} request bytes vs ${batched.browserRequestBytes} for the normal POST`);
+console.log(`APQ handshake      : ${result.apq.missCode} -> registration ${result.apq.registrationStatus} -> hit ${result.apq.hitStatus}`);
+console.log(`                     sha256:${result.apq.hash.slice(0, 16)}... (${result.apq.hash.length} chars, query text ${result.apq.queryTextBytes} bytes)`);
+console.log('E2E PASS — request counts, response bytes, and the persisted-query handshake were measured against the running fixture');

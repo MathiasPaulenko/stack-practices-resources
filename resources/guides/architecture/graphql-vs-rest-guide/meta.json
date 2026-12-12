@@ -1,8 +1,8 @@
 {
-  "title": "GraphQL vs REST Migration — Companion Code",
-  "title_es": "Migración de GraphQL vs REST — Código complementario",
-  "description": "Runnable N+1 vs DataLoader demonstration: a fake REST API with a request counter, a GraphQL proxy layer over it (phase 1 of the migration), naive resolvers that fan out into 11 REST calls vs a DataLoader batch that costs 2, plus a persisted-query hash example and vitest coverage.",
-  "description_es": "Demostración ejecutable de N+1 vs DataLoader: una API REST simulada con contador de requests, una capa proxy GraphQL encima (fase 1 de la migración), resolvers ingenuos que se despliegan en 11 llamadas REST frente a un batch con DataLoader que cuesta 2, más un ejemplo de hash de persisted query y tests vitest.",
+  "title": "GraphQL vs REST, measured on one screen",
+  "title_es": "GraphQL vs REST, medido sobre una pantalla",
+  "description": "Reproducible decision experiment for REST, GraphQL, and persisted queries: the same 10-post screen rendered through client-orchestrated REST, a naive GraphQL proxy, request-scoped DataLoader batching, and an APQ GET, with counted requests, exact payload bytes, parity tests, localized SVG charts, and a real terminal capture.",
+  "description_es": "Experimento de decisión reproducible para REST, GraphQL y persisted queries: la misma pantalla de 10 posts renderizada con REST orquestado por el cliente, un proxy GraphQL ingenuo, batching con DataLoader por request y un GET APQ, con requests contadas, bytes exactos de payload, tests de paridad, gráficos SVG localizados y una captura real de terminal.",
   "type": "guides",
   "topic": "architecture",
   "slug": "graphql-vs-rest-guide",
@@ -10,7 +10,7 @@
     "https://stackpractices.com/guides/graphql-vs-rest-guide/",
     "https://stackpractices.com/es/guides/graphql-vs-rest-guide/"
   ],
-  "language": "bilingual",
+  "language": "javascript",
   "tags": [
     "graphql",
     "rest",
@@ -18,18 +18,38 @@
     "dataloader",
     "n-plus-1",
     "apollo-server",
+    "persisted-queries",
     "migration",
+    "measurement",
     "architecture"
   ],
   "files": [
+    "README.md",
+    "README.es.md",
+    "package.json",
     "rest-server.mjs",
     "api.mjs",
     "schema.mjs",
     "resolvers.mjs",
     "server.mjs",
+    "parity.mjs",
+    "measure.mjs",
+    "report.mjs",
+    "chart.mjs",
     "demo.mjs",
+    "scripts/run-measurement.mjs",
+    "scripts/build-chart.mjs",
+    "graphql-vs-rest-demo.tape",
+    "results/graphql-vs-rest-measurements.json",
+    "results/graphql-vs-rest-measurements.csv",
+    "results/graphql-rest-fanout.svg",
+    "results/graphql-rest-fanout-mobile.svg",
+    "results/graphql-rest-fanout.es.svg",
+    "results/graphql-rest-fanout-mobile.es.svg",
+    "results/graphql-rest-demo-terminal.png",
     "tests/dataloader.test.js",
-    "README.md",
-    "README.es.md"
+    "tests/experiment.test.js",
+    "tests/report.test.js",
+    "tests/screen-parity.test.js"
   ]
 }

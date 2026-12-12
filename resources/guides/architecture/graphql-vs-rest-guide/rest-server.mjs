@@ -5,14 +5,14 @@ import { createServer } from 'node:http';
 export const stats = { requests: 0, paths: [] };
 export const resetStats = () => { stats.requests = 0; stats.paths = []; };
 
-const db = {
-  users: new Map([
-    [42, { id: 42, name: 'Ada', email: 'ada@example.com' }],
-    [7, { id: 7, name: 'Grace', email: 'grace@example.com' }],
-  ]),
+export const db = {
+  users: new Map(Array.from({ length: 10 }, (_, i) => {
+    const id = i + 1;
+    return [id, { id, name: `Author ${id}`, email: `author${id}@example.com` }];
+  })),
   posts: Array.from({ length: 10 }, (_, i) => ({
     id: i + 1,
-    authorId: i % 2 ? 42 : 7,
+    authorId: i + 1,
     title: `Post ${i + 1}`,
     createdAt: `2026-01-0${(i % 9) + 1}`,
   })),

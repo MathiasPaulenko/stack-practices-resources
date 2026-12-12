@@ -1,0 +1,47 @@
+import { describe, it, expect } from 'vitest';
+
+describe('measurement report artifacts', () => {
+  it('serializes the four arms to a stable CSV dataset', async () => {
+    const reportModule = await import('../report.mjs').catch(() => null);
+    expect(reportModule, 'report.mjs should export measurementsToCsv').not.toBeNull();
+
+    const csv = reportModule.measurementsToCsv({
+      arms: [{
+        id: 'graphql-batched-proxy',
+        method: 'POST',
+        browserRequests: 1,
+        downstreamRestRequests: 2,
+        browserRequestBytes: 192,
+        responseBytes: 753,
+        postsRendered: 10,
+      }],
+    });
+
+    const lines = csv.trim().split('\n');
+    expect(lines[0]).toBe('arm,method,browser_requests,downstream_rest_requests,browser_request_bytes,response_bytes,posts_rendered');
+    expect(lines[1]).toBe('graphql-batched-proxy,POST,1,2,192,753,10');
+  });
+});
+
+
+describe('fan-out evidence chart', () => {
+  it('renders the measured browser and downstream request counts as SVG', async () => {
+    const chartModule = await import('../chart.mjs').catch(() => null);
+    expect(chartModule, 'chart.mjs should export renderFanoutChart').not.toBeNull();
+
+    const svg = chartModule.renderFanoutChart({
+      methodology: { generatedAt: '2026-12-12T11:18:37.064Z' },
+      arms: [
+        { id: 'rest-resource-orchestration', browserRequests: 11, downstreamRestRequests: 0 },
+        { id: 'graphql-naive-proxy', browserRequests: 1, downstreamRestRequests: 11 },
+        { id: 'graphql-batched-proxy', browserRequests: 1, downstreamRestRequests: 2 },
+      ],
+    }, 'en', false);
+
+    expect(svg).toContain('<svg');
+    expect(svg).toContain('REST resource endpoints');
+    expect(svg).toContain('browser → API');
+    expect(svg).toContain('GraphQL → REST');
+    expect(svg).toContain('11');
+  });
+});

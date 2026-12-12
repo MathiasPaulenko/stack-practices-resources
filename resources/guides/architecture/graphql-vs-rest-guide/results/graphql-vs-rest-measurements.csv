@@ -1,0 +1,5 @@
+arm,method,browser_requests,downstream_rest_requests,browser_request_bytes,response_bytes,posts_rendered
+rest-resource-orchestration,GET,11,0,96,1207,10
+graphql-naive-proxy,POST,1,11,192,753,10
+graphql-batched-proxy,POST,1,2,192,753,10
+graphql-batched-persisted-repeat,GET,1,2,215,753,10

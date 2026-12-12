@@ -30,6 +30,40 @@ describe('N+1 vs DataLoader', () => {
     }
   });
 
+
+  it('uses a realistic feed where ten posts have ten distinct authors', async () => {
+    const gql = await startGraphql({ batched: false, port: PORT });
+    try {
+      resetStats();
+      await runQuery();
+      const authorFetches = stats.paths.filter((path) => /^\/users\/\d+$/.test(path));
+      expect(authorFetches).toHaveLength(10);
+      expect(new Set(authorFetches).size).toBe(10);
+    } finally {
+      await gql.server.stop();
+    }
+  });
+
+  it('scopes DataLoader cache to one GraphQL request', async () => {
+    const { db } = await import('../rest-server.mjs');
+    expect(db).toBeDefined();
+    const authorId = db.posts[0].authorId;
+    const originalName = db.users.get(authorId).name;
+    const gql = await startGraphql({ batched: true, port: PORT });
+    try {
+      resetStats();
+      const first = await runQuery();
+      expect(first.data.posts[0].author.name).toBe(originalName);
+
+      db.users.get(authorId).name = `Changed ${authorId}`;
+      const second = await runQuery();
+      expect(second.data.posts[0].author.name).toBe(`Changed ${authorId}`);
+    } finally {
+      db.users.get(authorId).name = originalName;
+      await gql.server.stop();
+    }
+  });
+
   it('DataLoader collapses author fetches into a single request', async () => {
     const gql = await startGraphql({ batched: true, port: PORT });
     try {

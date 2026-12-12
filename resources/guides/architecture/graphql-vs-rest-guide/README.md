@@ -1,31 +1,64 @@
 # GraphQL vs REST Migration — Companion Code
 
-Runnable companion for [GraphQL vs REST — When to Choose and How to Migrate](https://stackpractices.com/guides/graphql-vs-rest-guide/).
+Runnable companion for [GraphQL vs REST: A Measured Decision Guide](https://stackpractices.com/guides/graphql-vs-rest-guide/).
 
-Demonstrates the two most important numbers from the guide with a real request counter:
+The harness renders the same feed screen four ways and counts the HTTP traffic instead of repeating the usual opinionated comparison. A screen with 10 posts and 10 distinct authors is small enough to run locally, but large enough to expose the N+1 problem.
 
-- **Phase 1 (proxy layer)**: naive resolvers calling REST endpoints fan out into 1 + N requests — a 10-post query costs **11 REST calls**.
-- **Phase 2 (DataLoader)**: the same query costs **2 REST calls** (posts list + one `/users?ids=` batch).
-- **Phase 4 (persisted queries)**: deterministic `sha256` query hash, much shorter than the query text.
+Current checked-in run:
+
+| Implementation | Browser → API requests | GraphQL → REST requests | Request bytes | Response bytes |
+|---|---:|---:|---:|---:|
+| REST resource endpoints orchestrated by the client | 11 | 0 | 96 | 1,207 |
+| GraphQL proxy with naive resolvers | 1 | 11 | 192 | 753 |
+| GraphQL proxy with request-scoped DataLoader | 1 | 2 | 192 | 753 |
+| Batched GraphQL repeated through a persisted-query GET | 1 | 2 | 215 | 753 |
+
+The persisted-query result is intentionally not oversold: for this short operation the GET target with hash, variables, and extensions is **215 bytes**, larger than the normal 192-byte POST body. Automatic persisted queries still matter because they make operations cacheable and repeatable at CDN/API-gateway layers, and because real application queries are often much longer than 117 bytes of query text.
+
+The APQ probe records the real handshake: a hash-only request fails with `PERSISTED_QUERY_NOT_FOUND`, the query+hash registration returns 200, and the later hash-only GET returns 200.
 
 ## Files
 
 | File | Purpose |
-|------|---------|
-| `rest-server.mjs` | Fake REST API (`/posts`, `/users`, `/users?ids=`, `/posts/:id/comments`) with a global request counter |
+|---|---|
+| `rest-server.mjs` | Fake REST API (`/posts`, `/users`, `/users?ids=`, `/posts/:id/comments`) with request counting |
 | `api.mjs` | Tiny fetch client for the REST API |
 | `schema.mjs` | GraphQL SDL schema (`Post`, `User`, `Comment`, `Query`) |
-| `resolvers.mjs` | `naiveResolvers` (N+1) and `batchedResolvers()` (DataLoader) |
-| `server.mjs` | Apollo Server standalone instance, switchable between naive/batched |
-| `demo.mjs` | End-to-end: runs the same query against both resolver sets and prints REST request counts |
-| `tests/dataloader.test.js` | Vitest: request counts, response shape (no over-fetch), persisted-query hashing |
+| `resolvers.mjs` | Naive and batched resolver factories; loaders are created per request |
+| `server.mjs` | Apollo Server standalone instance with request-scoped loader context |
+| `parity.mjs` | Shapes the REST and GraphQL responses into the same screen model |
+| `measure.mjs` | Four-arm measurement harness and APQ miss/register/hit probe |
+| `report.mjs` | JSON/CSV artifact writer |
+| `chart.mjs` | SVG renderer for the fan-out chart, in English and Spanish |
+| `demo.mjs` | Compact end-to-end terminal demonstration |
+| `scripts/run-measurement.mjs` | Runs the harness and writes `results/graphql-vs-rest-measurements.*` |
+| `scripts/build-chart.mjs` | Rebuilds the four localized SVG chart variants |
+| `graphql-vs-rest-demo.tape` | VHS tape that captures the real terminal demo |
+| `tests/` | Vitest coverage for fan-out, parity, reporting, APQ, and loader isolation |
+| `results/` | Checked-in measurement dataset, charts, and terminal capture |
 
 ## Run
 
 ```bash
 npm install
-npm run demo   # prints naive 11 requests vs batched 2 requests
-npm test       # 4 vitest checks
+npm test          # 9 vitest checks
+npm run demo      # prints the measured fan-out and APQ handshake
+npm run evidence  # regenerates the measurement JSON/CSV and SVG charts
 ```
 
-Node 20+ required (Apollo Server v5 and global `fetch`).
+Node 22.18 or newer is required. Dependency versions are exact; reinstall from `package.json` when reproducing the experiment.
+
+To regenerate the terminal still, install VHS and ffmpeg, then run this from the companion directory:
+
+```bash
+vhs graphql-vs-rest-demo.tape
+```
+
+The tape executes `npm run demo`; it does not type or paste pre-recorded output.
+
+## Measurement caveats
+
+- Byte counts exclude headers. Browser request bytes are the request target plus request body bytes; GET requests have no body.
+- Response bytes are exact JSON response body bytes from the local fixture.
+- This is a local fixture, not a latency benchmark. It demonstrates request fan-out, response shape, and payload size; it does not claim production p95 latency.
+- The fixture uses distinct authors intentionally. Reusing one or two authors would hide most of the batching effect through cache hits.

@@ -1,0 +1,92 @@
+{
+  "methodology": {
+    "generatedAt": "2026-12-12T11:31:09.999Z",
+    "scenario": "A feed screen renders 10 posts. Each post has a distinct author. The client asks only for post title, createdAt, and author name.",
+    "byteAccounting": "browserRequestBytes are the request target plus request body bytes, excluding headers. responseBytes are exact JSON response body bytes. GET requests have no body.",
+    "versions": {
+      "node": "v26.13.1",
+      "@apollo/server": "6.0.0",
+      "@graphql-tools/schema": "11.0.10",
+      "dataloader": "2.2.3",
+      "graphql": "17.1.0"
+    }
+  },
+  "query": "query FeedScreen($limit: Int!) {\n  posts(limit: $limit) {\n    title\n    createdAt\n    author {\n      name\n    }\n  }\n}",
+  "variables": {
+    "limit": 10
+  },
+  "arms": [
+    {
+      "id": "rest-resource-orchestration",
+      "label": "REST resource endpoints orchestrated by the client",
+      "method": "GET",
+      "browserRequests": 11,
+      "downstreamRestRequests": 0,
+      "browserRequestBytes": 96,
+      "responseBytes": 1207,
+      "postsRendered": 10
+    },
+    {
+      "id": "graphql-naive-proxy",
+      "label": "GraphQL proxy with naive resolvers",
+      "method": "POST",
+      "browserRequests": 1,
+      "downstreamRestRequests": 11,
+      "downstreamPaths": [
+        "/posts?limit=10",
+        "/users/1",
+        "/users/2",
+        "/users/3",
+        "/users/4",
+        "/users/5",
+        "/users/6",
+        "/users/7",
+        "/users/8",
+        "/users/9",
+        "/users/10"
+      ],
+      "browserRequestBytes": 192,
+      "responseBytes": 753,
+      "postsRendered": 10
+    },
+    {
+      "id": "graphql-batched-proxy",
+      "label": "GraphQL proxy with request-scoped DataLoader",
+      "method": "POST",
+      "browserRequests": 1,
+      "downstreamRestRequests": 2,
+      "downstreamPaths": [
+        "/posts?limit=10",
+        "/users?ids=1,2,3,4,5,6,7,8,9,10"
+      ],
+      "browserRequestBytes": 192,
+      "responseBytes": 753,
+      "postsRendered": 10
+    },
+    {
+      "id": "graphql-batched-persisted-repeat",
+      "label": "Batched GraphQL repeated through a persisted-query GET",
+      "method": "GET",
+      "browserRequests": 1,
+      "downstreamRestRequests": 2,
+      "downstreamPaths": [
+        "/posts?limit=10",
+        "/users?ids=1,2,3,4,5,6,7,8,9,10"
+      ],
+      "browserRequestBytes": 215,
+      "responseBytes": 753,
+      "postsRendered": 10
+    }
+  ],
+  "apq": {
+    "hash": "929ffd8d007222f77af5a87765a15db36f1feee5d9bc28e48b9aff8167d1563e",
+    "missCode": "PERSISTED_QUERY_NOT_FOUND",
+    "registrationStatus": 200,
+    "hitStatus": 200,
+    "hitMethod": "GET",
+    "queryTextBytes": 117,
+    "registrationBodyBytes": 317,
+    "hitRequestBytes": 215,
+    "hitTarget": "/?operationName=FeedScreen&variables=%7B%22limit%22%3A10%7D&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22929ffd8d007222f77af5a87765a15db36f1feee5d9bc28e48b9aff8167d1563e%22%7D%7D"
+  }
+}

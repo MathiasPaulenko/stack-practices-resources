@@ -1,7 +1,5 @@
 import { makeExecutableSchema } from '@graphql-tools/schema';
-import gql from 'graphql-tag';
-
-const typeDefs = gql`
+const typeDefs = `
   type User { id: ID! name: String! email: String! }
   type Comment { id: ID! body: String! }
   type Post {
