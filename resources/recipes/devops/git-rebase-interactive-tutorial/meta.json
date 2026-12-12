@@ -1,8 +1,8 @@
 {
   "title": "Interactive Git Rebase — Practice Demo",
   "title_es": "Rebase interactivo de Git — Demo de práctica",
-  "description": "Runnable interactive-rebase lab with a toy repository, a scripted rewrite, and real transcripts covering split, squash, drop, reword, conflicts, recovery, exec test gates, range-diff, and modern autosquash.",
-  "description_es": "Laboratorio ejecutable de rebase interactivo con un repo de juguete, una reescritura scriptada y transcripts reales de split, squash, drop, reword, conflictos, recuperación, gates de tests con exec, range-diff y autosquash moderno.",
+  "description": "Runnable interactive-rebase lab with a toy repository, a scripted rewrite, real transcripts, an asciinema todo-list capture, and generated rewrite-map SVG evidence covering split, squash, drop, reword, conflicts, recovery, exec test gates, range-diff, and modern autosquash.",
+  "description_es": "Laboratorio ejecutable de rebase interactivo con un repo de juguete, una reescritura scriptada, transcripts reales, una captura asciinema del todo list y evidencia SVG del mapa de reescritura para split, squash, drop, reword, conflictos, recuperación, gates con exec, range-diff y autosquash moderno.",
   "type": "recipes",
   "topic": "devops",
   "slug": "git-rebase-interactive-tutorial",
@@ -26,6 +26,11 @@
   "files": [
     "demo.sh",
     "run-lab.sh",
+    "make_charts.py",
+    "capture-rebase-todo-gif.sh",
+    "Dockerfile.capture",
+    "git-rebase-interactive-todo.cast",
+    "git-rebase-interactive-todo.gif",
     "transcript-main.txt",
     "transcript-recovery.txt",
     "transcript-conflict.txt",

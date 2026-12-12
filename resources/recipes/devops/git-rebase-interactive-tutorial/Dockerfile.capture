@@ -1,0 +1,8 @@
+FROM alpine:3.21
+RUN apk add --no-cache bash git tmux asciinema vim curl ca-certificates font-dejavu fontconfig \
+ && curl -q -L -o /usr/local/bin/agg https://github.com/asciinema/agg/releases/download/v1.9.0/agg-x86_64-unknown-linux-musl \
+ && chmod +x /usr/local/bin/agg
+COPY demo.sh /bin/demo.sh
+COPY capture-rebase-todo-gif.sh /bin/capture-rebase-todo-gif
+RUN chmod +x /bin/demo.sh /bin/capture-rebase-todo-gif
+ENTRYPOINT ["/bin/capture-rebase-todo-gif"]

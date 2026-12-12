@@ -9,6 +9,9 @@ https://stackpractices.com/recipes/git-rebase-interactive-tutorial/
 |---|---|
 | `demo.sh` | Builds a toy git repo (`rebase-demo/`) with the same messy history used in the recipe, then prints the rewrite plan. |
 | `run-lab.sh` | Runs the rewrite, conflict, recovery, `exec` gate, and autosquash scenarios in temporary repos. Regenerates all transcripts. |
+| `make_charts.py` | Checks the rewrite hashes against `transcript-main.txt`, then regenerates the responsive EN/ES SVG map used by the recipe. |
+| `capture-rebase-todo-gif.sh` + `Dockerfile.capture` | Rebuilds `rebase-demo`, records the real `git rebase -i` editor session with asciinema/tmux, and renders it with agg. |
+| `git-rebase-interactive-todo.cast` / `.gif` | The recorded todo-list edit: `pick` becomes `edit`, `squash`, `squash`, `drop`, and `reword`, then Git stops at the split point. |
 | `transcript-main.txt` | Full before/after evidence for the main rewrite, including split, squash, drop, reword, and `range-diff`. |
 | `transcript-recovery.txt` | Shows why `ORIG_HEAD` is not enough after a split that uses `git reset HEAD^`, then recovers through the reflog. |
 | `transcript-conflict.txt` | Real reorder conflict, `git rebase --show-current-patch`, conflict markers, and `--abort`. |
@@ -45,4 +48,15 @@ Initial project skeleton
 
 The script builds temporary repos, executes the scenarios for real, removes the repos, and rewrites the five `transcript-*.txt` files in this directory. Timestamps are fixed so the exercise is repeatable.
 
-Requires: git 2.32+ (for `--fixup=amend:` / `--fixup=reword:`), bash.
+## Regenerate the visuals
+
+```bash
+python make_charts.py
+
+docker build -f Dockerfile.capture -t git-rebase-gif-capture .
+docker run --rm -t -v "$PWD:/out" git-rebase-gif-capture
+```
+
+`make_charts.py` writes the SVGs into the sibling `stack-practices-web` checkout when it exists, or into `generated/` otherwise. The Docker command rewrites `git-rebase-interactive-todo.cast` and `.gif` here. On Git Bash for Windows, mount the output directory with `-v "$(pwd -W):/out"`.
+
+Requires: git 2.32+ (for `--fixup=amend:` / `--fixup=reword:`), bash. The GIF capture also needs Docker.
