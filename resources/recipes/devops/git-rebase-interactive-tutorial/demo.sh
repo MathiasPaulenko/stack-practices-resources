@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # demo.sh — Builds a toy git repository with messy history so you can
-# practice every interactive-rebase action from the StackPractices recipe:
+# practice the interactive-rebase rewrite from the StackPractices recipe:
 # https://stackpractices.com/recipes/git-rebase-interactive-tutorial/
 #
 # Usage:
@@ -28,6 +28,8 @@ cd "$DEMO_DIR"
 git init -q -b main
 git config user.name "Rebase Demo"
 git config user.email "rebase-demo@example.com"
+git config core.autocrlf false
+git config core.eol lf
 
 # Base commit: gives HEAD~5 a valid rebase target below the messy history.
 cat > README.md <<'EOF'
@@ -38,7 +40,7 @@ EOF
 git add .
 git commit -qm "Initial project skeleton"
 
-# Commit 1: two changes packed into one commit — perfect for the split exercise.
+# Commit 1: two changes packed into one commit — the split exercise.
 cat > src/models/user.py <<'EOF'
 class User:
     def __init__(self, name):
@@ -51,35 +53,49 @@ EOF
 git add .
 git commit -qm "Add user model and API endpoints"
 
-# Commits 2-3: WIP noise that belongs inside commit 1 — squash/fixup targets.
-cat > src/validation.py <<'EOF'
-def validate(user):
-    # TODO: tighten this later
-    return bool(user.name)
+# Commits 2-3: endpoint work that belongs in the endpoint commit after the split.
+cat > src/api/validation.py <<'EOF'
+def validate_user_id(user_id):
+    return isinstance(user_id, int) and user_id > 0
+EOF
+cat > src/api/users.py <<'EOF'
+from src.api.validation import validate_user_id
+
+
+def get_user(id):
+    if not validate_user_id(id):
+        raise ValueError("invalid user id")
+    return {"id": id, "name": "Ada"}
 EOF
 git add .
-git commit -qm "WIP: fix validation"
+git commit -qm "WIP: endpoint validation"
 
-cat > tests/test_user.py <<'EOF'
-from src.models.user import User
+cat > tests/test_users.py <<'EOF'
+from src.api.validation import validate_user_id
 
 
-def test_user_name():
-    assert User("Ada").name == "Ada"
+def test_validate_user_id():
+    assert validate_user_id(1)
+    assert not validate_user_id(0)
 EOF
 git add .
-git commit -qm "WIP: tests"
+git commit -qm "WIP: endpoint tests"
 
-# Commit 4: something that should never ship — drop target.
+# Commit 4: something that should never ship — the drop target.
 cat > src/debug.py <<'EOF'
 print("debug checkpoint")
 EOF
 git add .
 git commit -qm "Add debug logging"
 
-# Commit 5: a message that needs rewording.
+# Commit 5: a useful change with a misleading message — the reword target.
 cat > src/api/users.py <<'EOF'
+from src.api.validation import validate_user_id
+
+
 def get_user(user_id):
+    if not validate_user_id(user_id):
+        raise ValueError("invalid user id")
     return {"id": user_id, "name": "Ada"}
 EOF
 git add .
@@ -91,27 +107,42 @@ cat <<'GUIDE'
 
 History (git log --oneline, newest first):
 
-  Fix typo in endpoint        <- reword: the message hides what changed
-  Add debug logging           <- drop: should never ship
-  WIP: tests                  <- squash into the model commit
-  WIP: fix validation         <- squash into the model commit
-  Add user model and API endpoints  <- edit: split into two commits
-  Initial project skeleton    <- base commit, stays untouched
+  Fix typo in endpoint              <- reword: the message hides what changed
+  Add debug logging                 <- drop: should never ship
+  WIP: endpoint tests               <- squash into the endpoint commit
+  WIP: endpoint validation          <- squash into the endpoint commit
+  Add user model and API endpoints  <- edit: split into model + endpoint
+  Initial project skeleton          <- base commit, stays untouched
 
 Practice with:  git rebase -i HEAD~5
 
-  1. Split   — mark 'edit' on "Add user model and API endpoints",
-               then: git reset HEAD^ && git add -p && two commits.
-  2. Squash  — mark 'squash' on both WIP commits to merge them
-               into "Add user model and API endpoints" with one
-               clean message.
-  3. Drop    — mark 'drop' on "Add debug logging" (or delete the line).
-  4. Reword  — mark 'reword' on "Fix typo in endpoint".
+A clean todo list for the full rewrite looks like this:
 
-Bonus: create a fixup commit and let autosquash place it:
+  edit   <sha> Add user model and API endpoints
+  squash <sha> WIP: endpoint validation
+  squash <sha> WIP: endpoint tests
+  drop   <sha> Add debug logging
+  reword <sha> Fix typo in endpoint
 
-  git commit --fixup <sha>
-  git rebase -i --autosquash HEAD~5
+When the rebase stops at the first line, split it:
+
+  git reset HEAD^
+  git add src/models/user.py
+  git commit -m "Add user model"
+  git add src/api/users.py
+  git commit -m "Add user API endpoint"
+  git rebase --continue
+
+Squash the two WIP commits into the endpoint commit, drop the debug file,
+and reword the last commit to "Rename endpoint id parameter".
+
+Before force-pushing a real branch, inspect the rewrite:
+
+  git range-diff <base> <old-tip> <new-tip>
+
+See transcript-main.txt next to demo.sh for a complete scripted run.
+run-lab.sh regenerates that transcript plus the conflict, recovery, exec,
+and autosquash evidence in temporary repositories.
 
 Cleanup: ./demo.sh --cleanup
 

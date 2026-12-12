@@ -1,8 +1,8 @@
 {
   "title": "Interactive Git Rebase — Practice Demo",
   "title_es": "Rebase interactivo de Git — Demo de práctica",
-  "description": "Demo script that builds a toy git repo with 5 messy commits (combined commit, WIP noise, debug commit, bad message) to practice every interactive rebase action: squash, fixup, reword, edit, drop, split and autosquash.",
-  "description_es": "Script de demo que construye un repo git de juguete con 5 commits desordenados (commit combinado, ruido WIP, commit de depuración, mensaje pobre) para practicar cada acción del rebase interactivo: squash, fixup, reword, edit, drop, split y autosquash.",
+  "description": "Runnable interactive-rebase lab with a toy repository, a scripted rewrite, and real transcripts covering split, squash, drop, reword, conflicts, recovery, exec test gates, range-diff, and modern autosquash.",
+  "description_es": "Laboratorio ejecutable de rebase interactivo con un repo de juguete, una reescritura scriptada y transcripts reales de split, squash, drop, reword, conflictos, recuperación, gates de tests con exec, range-diff y autosquash moderno.",
   "type": "recipes",
   "topic": "devops",
   "slug": "git-rebase-interactive-tutorial",
@@ -17,12 +17,20 @@
     "interactive-rebase",
     "squash",
     "fixup",
+    "autosquash",
+    "range-diff",
     "commit-history",
     "demo",
     "bash"
   ],
   "files": [
     "demo.sh",
+    "run-lab.sh",
+    "transcript-main.txt",
+    "transcript-recovery.txt",
+    "transcript-conflict.txt",
+    "transcript-exec.txt",
+    "transcript-autosquash.txt",
     "README.md",
     "README.es.md"
   ]

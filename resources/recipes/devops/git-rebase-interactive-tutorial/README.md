@@ -7,27 +7,41 @@ https://stackpractices.com/recipes/git-rebase-interactive-tutorial/
 
 | File | Purpose |
 |---|---|
-| `demo.sh` | Builds a toy git repo (`rebase-demo/`) with 5 messy commits matching the recipe's examples, then prints a practice guide. |
+| `demo.sh` | Builds a toy git repo (`rebase-demo/`) with the same messy history used in the recipe, then prints the rewrite plan. |
+| `run-lab.sh` | Runs the rewrite, conflict, recovery, `exec` gate, and autosquash scenarios in temporary repos. Regenerates all transcripts. |
+| `transcript-main.txt` | Full before/after evidence for the main rewrite, including split, squash, drop, reword, and `range-diff`. |
+| `transcript-recovery.txt` | Shows why `ORIG_HEAD` is not enough after a split that uses `git reset HEAD^`, then recovers through the reflog. |
+| `transcript-conflict.txt` | Real reorder conflict, `git rebase --show-current-patch`, conflict markers, and `--abort`. |
+| `transcript-exec.txt` | Real `exec` test gate stopping the replay when an intermediate commit breaks the check. |
+| `transcript-autosquash.txt` | Autosquash todo list and final history for plain fixup, `--fixup=amend:`, and `--fixup=reword:`. |
 
-## How to use
+## Practice manually
 
 1. Run `./demo.sh` — it creates `rebase-demo/` with this history:
 
 ```text
 Fix typo in endpoint
 Add debug logging
-WIP: tests
-WIP: fix validation
+WIP: endpoint tests
+WIP: endpoint validation
 Add user model and API endpoints
 ```
 
 2. `cd rebase-demo` and run `git rebase -i HEAD~5`.
-3. Practice each action against real commits:
-   - **split** — `edit` on "Add user model and API endpoints", then `git reset HEAD^` and commit the model and endpoints separately.
-   - **squash** — `squash` both WIP commits into the first one.
-   - **drop** — `drop` "Add debug logging".
-   - **reword** — `reword` "Fix typo in endpoint".
-4. Try the autosquash flow too: `git commit --fixup <sha>` then `git rebase -i --autosquash HEAD~5`.
+3. Use the todo plan printed by the script:
+   - `edit` the combined model/API commit, then split it with `git reset HEAD^` and two commits.
+   - `squash` both endpoint WIP commits into the endpoint half.
+   - `drop` the debug commit.
+   - `reword` the last commit as `Rename endpoint id parameter`.
+4. Inspect the rewrite with `git range-diff <base> <old-tip> <new-tip>` before force-pushing a real branch.
 5. `./demo.sh --cleanup` removes the practice repo.
+
+## Regenerate the evidence
+
+```bash
+./run-lab.sh
+```
+
+The script builds temporary repos, executes the scenarios for real, removes the repos, and rewrites the five `transcript-*.txt` files in this directory. Timestamps are fixed so the exercise is repeatable.
 
 Requires: git 2.32+ (for `--fixup=amend:` / `--fixup=reword:`), bash.
