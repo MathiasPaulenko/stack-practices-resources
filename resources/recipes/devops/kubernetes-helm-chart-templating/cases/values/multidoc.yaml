@@ -1,0 +1,6 @@
+replicaCount: 4
+---
+service:
+  type: LoadBalancer
+config:
+  LOG_LEVEL: debug

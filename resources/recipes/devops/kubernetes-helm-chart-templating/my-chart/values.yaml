@@ -1,7 +1,7 @@
 replicaCount: 2
 
 image:
-  repository: my-app
+  repository: ghcr.io/example/my-app
   tag: "2.5.0"
   pullPolicy: IfNotPresent
 
@@ -25,15 +25,20 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
+    - host: www.my-app.example.com
+      paths:
+        - path: /
+          pathType: Prefix
   tls: []
 
 config:
   LOG_LEVEL: info
-  DATABASE_URL: ""
+  APP_VERSION: "2.0"
+  FEATURE_FLAG: "off"
+  OPTIONAL_ENDPOINT: "https://api.example.com"
 
-sealedSecret:
-  enabled: false
-  encryptedPassword: ""
+cache:
+  maxItems: 250
 
-postgresql:
-  enabled: false
+global:
+  domain: example.com

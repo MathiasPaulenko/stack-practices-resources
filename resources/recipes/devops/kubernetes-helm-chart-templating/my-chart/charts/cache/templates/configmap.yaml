@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-cache" .Release.Name | trunc 63 | trimSuffix "-" }}
+data:
+  CACHE_MAX_ITEMS: {{ .Values.maxItems | quote }}
+  PUBLIC_BASE_URL: {{ printf "https://app.%s" .Values.global.domain | quote }}

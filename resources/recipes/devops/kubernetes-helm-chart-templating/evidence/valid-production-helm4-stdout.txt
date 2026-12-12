@@ -1,0 +1,116 @@
+---
+# Source: my-app/charts/cache/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-app-cache
+data:
+  CACHE_MAX_ITEMS: "250"
+  PUBLIC_BASE_URL: "https://app.production.example.com"
+
+---
+# Source: my-app/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-app
+data:
+  APP_VERSION: "2.0"
+  FEATURE_FLAG: "off"
+  LOG_LEVEL: "warn"
+  OPTIONAL_ENDPOINT: "https://api.example.com"
+
+---
+# Source: my-app/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app
+  labels:
+    helm.sh/chart: my-app-1.0.0
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "2.5.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: http
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+
+---
+# Source: my-app/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  labels:
+    helm.sh/chart: my-app-1.0.0
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "2.5.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: my-app
+      app.kubernetes.io/instance: my-app
+  template:
+    metadata:
+      annotations:
+        checksum/config: 7921efead6f33e0e7ef22d2e6c6115ac0734f0aa109b130b1d3d2e2eb1a6466d
+      labels:
+        app.kubernetes.io/name: my-app
+        app.kubernetes.io/instance: my-app
+    spec:
+      containers:
+        - name: my-app
+          image: "ghcr.io/example/my-app:2.5.0-prod"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 2Gi
+            requests:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: LOG_LEVEL
+              value: "warn"
+            - name: APP_VERSION
+              value: "2.0"
+
+---
+# Source: my-app/templates/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-app
+  labels:
+    helm.sh/chart: my-app-1.0.0
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "2.5.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: "my-app.production.example.com"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: my-app
+                port:
+                  number: 8080

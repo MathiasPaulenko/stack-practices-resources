@@ -1,0 +1,55 @@
+--- multidoc-values/helm3
++++ multidoc-values/helm4
+@@ -7,6 +7,7 @@
+ data:
+   CACHE_MAX_ITEMS: "250"
+   PUBLIC_BASE_URL: "https://app.example.com"
++
+ ---
+ # Source: my-app/templates/configmap.yaml
+ apiVersion: v1
+@@ -16,8 +17,9 @@
+ data:
+   APP_VERSION: "2.0"
+   FEATURE_FLAG: "off"
+-  LOG_LEVEL: "info"
++  LOG_LEVEL: "debug"
+   OPTIONAL_ENDPOINT: "https://api.example.com"
++
+ ---
+ # Source: my-app/templates/service.yaml
+ apiVersion: v1
+@@ -31,7 +33,7 @@
+     app.kubernetes.io/version: "2.5.0"
+     app.kubernetes.io/managed-by: Helm
+ spec:
+-  type: ClusterIP
++  type: LoadBalancer
+   ports:
+     - port: 8080
+       targetPort: http
+@@ -39,6 +41,7 @@
+   selector:
+     app.kubernetes.io/name: my-app
+     app.kubernetes.io/instance: my-app
++
+ ---
+ # Source: my-app/templates/deployment.yaml
+ apiVersion: apps/v1
+@@ -60,7 +63,7 @@
+   template:
+     metadata:
+       annotations:
+-        checksum/config: d4cde4ab51ac63349c7a89107ca32e61418ed920e4ade535b02cd7fac4b95f80
++        checksum/config: 2f51654c53168ca55ef526b9244a0b7b422ad06a6550ac8c0119726b812d4491
+       labels:
+         app.kubernetes.io/name: my-app
+         app.kubernetes.io/instance: my-app
+@@ -82,6 +85,6 @@
+               memory: 128Mi
+           env:
+             - name: LOG_LEVEL
+-              value: "info"
++              value: "debug"
+             - name: APP_VERSION
+               value: "2.0"

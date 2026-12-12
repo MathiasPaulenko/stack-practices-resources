@@ -22,4 +22,3 @@ ingress:
 
 config:
   LOG_LEVEL: debug
-  DATABASE_URL: "postgres://staging-db:5432/myapp"

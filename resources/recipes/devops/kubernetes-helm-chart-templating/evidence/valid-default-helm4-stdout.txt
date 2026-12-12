@@ -1,0 +1,90 @@
+---
+# Source: my-app/charts/cache/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-app-cache
+data:
+  CACHE_MAX_ITEMS: "250"
+  PUBLIC_BASE_URL: "https://app.example.com"
+
+---
+# Source: my-app/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-app
+data:
+  APP_VERSION: "2.0"
+  FEATURE_FLAG: "off"
+  LOG_LEVEL: "info"
+  OPTIONAL_ENDPOINT: "https://api.example.com"
+
+---
+# Source: my-app/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app
+  labels:
+    helm.sh/chart: my-app-1.0.0
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "2.5.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: http
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+
+---
+# Source: my-app/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  labels:
+    helm.sh/chart: my-app-1.0.0
+    app.kubernetes.io/name: my-app
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "2.5.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: my-app
+      app.kubernetes.io/instance: my-app
+  template:
+    metadata:
+      annotations:
+        checksum/config: d4cde4ab51ac63349c7a89107ca32e61418ed920e4ade535b02cd7fac4b95f80
+      labels:
+        app.kubernetes.io/name: my-app
+        app.kubernetes.io/instance: my-app
+    spec:
+      containers:
+        - name: my-app
+          image: "ghcr.io/example/my-app:2.5.0"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: LOG_LEVEL
+              value: "info"
+            - name: APP_VERSION
+              value: "2.0"

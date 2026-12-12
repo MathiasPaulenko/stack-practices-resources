@@ -3,8 +3,8 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ include "my-app.fullname" . }}
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+  labels:
+    {{- include "my-app.labels" . | nindent 4 }}
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   {{- with .Values.ingress.tls }}

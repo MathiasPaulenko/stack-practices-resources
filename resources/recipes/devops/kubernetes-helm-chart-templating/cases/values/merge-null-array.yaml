@@ -1,0 +1,10 @@
+ingress:
+  enabled: true
+  hosts:
+    - host: replacement.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+config:
+  OPTIONAL_ENDPOINT: null

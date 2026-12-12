@@ -1,52 +1,71 @@
-# Templating con Helm — Chart ejecutable
+# Templating con Helm — laboratorio de renderizado
 
 Código complementario de la receta de StackPractices
-[Templating con Helm: empaquetar manifiestos Kubernetes](https://stackpractices.com/es/recipes/kubernetes-helm-chart-templating/).
+[Templating con Helm: renderiza y depura charts](https://stackpractices.com/es/recipes/kubernetes-helm-chart-templating/).
 
-## Archivos
+Este repositorio es un laboratorio pequeño de renderizado, no solo un chart de ejemplo. `my-chart/` es el chart copiable; `cases/` contiene inputs rotos y mutaciones de templates; `scripts/run-render-matrix.py` renderiza cada escenario y guarda stdout, stderr, códigos de salida y diffs en `evidence/`. No hace falta un cluster de Kubernetes.
 
-| Archivo | Qué muestra |
-|---------|-------------|
-| `my-chart/Chart.yaml` | Metadata del chart, maintainers y una dependencia de subchart OCI (`postgresql`) |
-| `my-chart/.helmignore` | Patrones excluidos del `.tgz` empaquetado |
-| `my-chart/values.yaml` | Values por defecto: réplicas, imagen, service, resources, ingress, config, toggles de subchart |
-| `my-chart/values/staging.yaml` | Overrides de staging: tag RC de imagen, logs en debug, host de staging |
-| `my-chart/values/production.yaml` | Overrides de producción: 5 réplicas, límites más altos, host de prod |
-| `my-chart/templates/_helpers.tpl` | Named templates: `name`, `fullname`, `labels`, `selectorLabels` |
-| `my-chart/templates/deployment.yaml` | Deployment que consume `.Values`, `.Chart` y helpers |
-| `my-chart/templates/service.yaml` | Service ClusterIP que coincide con los selectores del deployment |
-| `my-chart/templates/configmap.yaml` | ConfigMap construido con `range` sobre `.Values.config` |
-| `my-chart/templates/ingress.yaml` | Ingress condicional con `if`, `with`, `range` anidado y scope `$` |
-| `my-chart/templates/post-install-job.yaml` | Job de Helm hook (post-install/post-upgrade, con peso y auto-limpieza) |
-| `my-chart/templates/sealedsecret.yaml` | Template condicional de SealedSecret de Bitnami |
-| `my-chart/templates/NOTES.txt` | Notas post-install renderizadas con lógica de template |
+## Estructura
 
-## Uso
+| Ruta | Qué contiene |
+|------|--------------|
+| `my-chart/Chart.yaml` | Metadata del chart. La dependencia local `cache` se declara sin repository porque el subchart viene vendorizado descomprimido |
+| `my-chart/values.yaml` | Defaults de réplicas, imagen, service, resources, ingress, config, cache y dominio global |
+| `my-chart/values.schema.json` | Validación JSON Schema de claves requeridas, tipos, enums y rango de puertos |
+| `my-chart/values/staging.yaml` | Overrides de staging |
+| `my-chart/values/production.yaml` | Overrides de producción |
+| `my-chart/templates/` | Deployment, Service, ConfigMap, Ingress y helpers usados por la matriz |
+| `my-chart/charts/cache/` | Subchart local mínimo para probar values del padre, scope de subchart y globals |
+| `cases/values/` | Values para coerción de tipos, fallos de schema, borrado con null, multi-document values y overrides de subchart |
+| `cases/templates/` | Templates mutados para whitespace, output sin quote, pérdida de scope y colisión de named templates |
+| `scripts/run-render-matrix.py` | Runner reproducible; copia el chart a un directorio temporal para cada escenario |
+| `evidence/` | Salida capturada de la corrida registrada |
 
-Renderizá el chart sin cluster:
+El subchart `cache` está vendorizado como archivos legibles a propósito. No ejecutes `helm dependency update` en este laboratorio; la gestión de dependencias y la publicación quedan fuera del alcance de la receta.
 
-```bash
-helm lint my-chart                                            # validar
-helm template my-app my-chart                                 # defaults
-helm template my-app my-chart -f my-chart/values/production.yaml
-```
+## Ejecutar la matriz
 
-Instalá contra un cluster real:
+Instala o descarga Helm y pasa uno o dos binarios al runner:
 
 ```bash
-helm install my-app my-chart                                  # defaults (ingress apagado)
-helm install my-app my-chart -f my-chart/values/staging.yaml
-helm upgrade my-app my-chart -f my-chart/values/production.yaml
-helm rollback my-app 1
+# Un binario
+python scripts/run-render-matrix.py --helm /path/to/helm
+
+# Helm 3 y Helm 4 lado a lado
+python scripts/run-render-matrix.py \
+  --helm3 /path/to/helm-3.22.2 \
+  --helm4 /path/to/helm-4.3.3
 ```
 
-Empaquetá y distribuí:
+En Windows, pasa la ruta completa a `helm.exe`. El runner devuelve un código distinto de cero si algún escenario produce un exit code inesperado.
 
-```bash
-helm dependency update my-chart   # resuelve el subchart OCI postgresql, escribe Chart.lock
-helm package my-chart             # produce my-chart-1.0.0.tgz
-helm push my-chart-1.0.0.tgz oci://registry.example.com/charts
-```
+## Escenarios
 
-La dependencia `postgresql` está deshabilitada por defecto (`postgresql.enabled: false`), así que
-el chart renderiza sin descargar subcharts. Ponela en `true` y corré `helm dependency update` para bajarla.
+| Escenario | Qué demuestra |
+|-----------|---------------|
+| `valid-default` | El chart renderiza con sus defaults |
+| `valid-production` | El override de producción renderiza las réplicas, imagen, host y dominio global esperados |
+| `precedence-order` | Staging seguido de production hace ganar a production; `--set` gana al final |
+| `precedence-reverse` | Invertir los mismos dos archivos hace ganar a staging |
+| `merge-null-array` | `null` borra una key por defecto y los arrays se reemplazan, no se fusionan |
+| `multidoc-values` | Helm 3 lee solo el primer documento YAML de un values file; Helm 4 fusiona los documentos |
+| `subchart-global` | Los values del padre entran en el scope del subchart y los `global` siguen visibles ahí |
+| `optional-default` | Un `LOG_LEVEL` opcional borrado cae en el default del template |
+| `missing-no-guard` | Sin `default` ni `required`, el valor ausente renderiza como un escalar YAML vacío |
+| `unquoted-types` | Sin `quote`, `off` renderiza como `false` y `2.0` como `2` |
+| `bad-whitespace` | La indentación rota falla como error de parseo YAML antes de llegar a un cluster |
+| `schema-wrong-type` | `values.schema.json` rechaza un string pasado como `service.port` |
+| `schema-missing-required` | El schema rechaza una clave requerida borrada con `null` antes de ejecutar templates |
+| `template-missing-required` | Sin schema, `required` falla durante la ejecución del template |
+| `scope-dot-in-range` | Usar `.` en vez de `$` dentro de `range` pierde acceso al scope raíz |
+| `helper-collision` | Un named template duplicado gana globalmente en la salida del padre y del subchart |
+
+## Evidencia
+
+- `evidence/render-matrix.csv` — una fila por escenario y versión de Helm, con comando, exit code, archivos, hashes y extracto de error.
+- `evidence/*-stdout.txt` y `*-stderr.txt` — salida cruda de cada corrida.
+- `evidence/diff-*-helm3-helm4.txt` — diffs de stdout entre Helm 3.22.2 y Helm 4.3.3.
+- `evidence/lint-helm3.txt` y `lint-helm4.txt` — salida de lint; ambos pasan solo con el aviso opcional del icono del chart.
+- `evidence/environment.txt` — fecha, plataforma, versión de Python y versiones exactas de Helm.
+
+`stdout_sha256` es el hash crudo del output. `normalized_sha256` quita líneas en blanco antes de hashear porque Helm 4 emite líneas en blanco extra entre documentos renderizados; es una comparación rápida de los documentos renderizados, no un parser YAML canónico.

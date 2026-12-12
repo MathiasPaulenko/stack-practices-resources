@@ -15,11 +15,13 @@ ingress:
   enabled: true
   className: nginx
   hosts:
-    - host: my-app.production.com
+    - host: my-app.production.example.com
       paths:
         - path: /
           pathType: Prefix
 
 config:
   LOG_LEVEL: warn
-  DATABASE_URL: "postgres://prod-db:5432/myapp"
+
+global:
+  domain: production.example.com

@@ -1,9 +1,9 @@
 apiVersion: v2
 name: my-app
-description: A Helm chart for my application
+description: Render-tested application chart for the templating lab
 type: application
-version: 1.0.0          # Chart version
-appVersion: "2.5.0"     # App version
+version: 1.0.0
+appVersion: "2.5.0"
 keywords:
   - web
   - api
@@ -11,7 +11,5 @@ maintainers:
   - name: Mathias Paulenko
     email: mathias@example.com
 dependencies:
-  - name: postgresql
-    version: 12.x.x
-    repository: oci://registry-1.docker.io/bitnamicharts
-    condition: postgresql.enabled
+  - name: cache
+    version: 0.1.0

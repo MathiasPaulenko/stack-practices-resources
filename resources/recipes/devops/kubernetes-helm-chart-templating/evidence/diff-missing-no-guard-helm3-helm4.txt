@@ -1,0 +1,26 @@
+--- missing-no-guard/helm3
++++ missing-no-guard/helm4
+@@ -7,6 +7,7 @@
+ data:
+   CACHE_MAX_ITEMS: "250"
+   PUBLIC_BASE_URL: "https://app.example.com"
++
+ ---
+ # Source: my-app/templates/configmap.yaml
+ apiVersion: v1
+@@ -17,6 +18,7 @@
+   APP_VERSION: "2.0"
+   FEATURE_FLAG: "off"
+   OPTIONAL_ENDPOINT: "https://api.example.com"
++
+ ---
+ # Source: my-app/templates/service.yaml
+ apiVersion: v1
+@@ -38,6 +40,7 @@
+   selector:
+     app.kubernetes.io/name: my-app
+     app.kubernetes.io/instance: my-app
++
+ ---
+ # Source: my-app/templates/deployment.yaml
+ apiVersion: apps/v1

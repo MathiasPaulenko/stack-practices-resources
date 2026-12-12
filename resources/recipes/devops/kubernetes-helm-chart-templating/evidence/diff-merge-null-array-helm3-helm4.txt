@@ -1,0 +1,34 @@
+--- merge-null-array/helm3
++++ merge-null-array/helm4
+@@ -7,6 +7,7 @@
+ data:
+   CACHE_MAX_ITEMS: "250"
+   PUBLIC_BASE_URL: "https://app.example.com"
++
+ ---
+ # Source: my-app/templates/configmap.yaml
+ apiVersion: v1
+@@ -17,6 +18,7 @@
+   APP_VERSION: "2.0"
+   FEATURE_FLAG: "off"
+   LOG_LEVEL: "info"
++
+ ---
+ # Source: my-app/templates/service.yaml
+ apiVersion: v1
+@@ -38,6 +40,7 @@
+   selector:
+     app.kubernetes.io/name: my-app
+     app.kubernetes.io/instance: my-app
++
+ ---
+ # Source: my-app/templates/deployment.yaml
+ apiVersion: apps/v1
+@@ -84,6 +87,7 @@
+               value: "info"
+             - name: APP_VERSION
+               value: "2.0"
++
+ ---
+ # Source: my-app/templates/ingress.yaml
+ apiVersion: networking.k8s.io/v1

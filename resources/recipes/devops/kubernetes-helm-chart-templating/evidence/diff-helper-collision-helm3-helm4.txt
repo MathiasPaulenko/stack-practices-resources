@@ -1,0 +1,42 @@
+--- helper-collision/helm3
++++ helper-collision/helm4
+@@ -6,6 +6,7 @@
+   name: collision-cache
+ data:
+   winner: "parent"
++
+ ---
+ # Source: my-app/charts/cache/templates/configmap.yaml
+ apiVersion: v1
+@@ -15,6 +16,7 @@
+ data:
+   CACHE_MAX_ITEMS: "250"
+   PUBLIC_BASE_URL: "https://app.example.com"
++
+ ---
+ # Source: my-app/templates/collision.yaml
+ apiVersion: v1
+@@ -23,6 +25,7 @@
+   name: collision-parent
+ data:
+   winner: "parent"
++
+ ---
+ # Source: my-app/templates/configmap.yaml
+ apiVersion: v1
+@@ -34,6 +37,7 @@
+   FEATURE_FLAG: "off"
+   LOG_LEVEL: "info"
+   OPTIONAL_ENDPOINT: "https://api.example.com"
++
+ ---
+ # Source: my-app/templates/service.yaml
+ apiVersion: v1
+@@ -55,6 +59,7 @@
+   selector:
+     app.kubernetes.io/name: my-app
+     app.kubernetes.io/instance: my-app
++
+ ---
+ # Source: my-app/templates/deployment.yaml
+ apiVersion: apps/v1
