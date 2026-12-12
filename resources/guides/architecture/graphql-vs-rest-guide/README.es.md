@@ -41,7 +41,7 @@ La prueba APQ registra el handshake real: un request solo con hash falla con `PE
 
 ```bash
 npm install
-npm test          # 10 comprobaciones vitest
+npm test          # ejecuta la suite de regresión
 npm run demo      # imprime el fan-out medido y el handshake APQ
 npm run evidence  # regenera el JSON/CSV de medición y los gráficos SVG
 ```

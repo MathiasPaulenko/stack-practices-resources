@@ -41,7 +41,7 @@ The APQ probe records the real handshake: a hash-only request fails with `PERSIS
 
 ```bash
 npm install
-npm test          # 10 vitest checks
+npm test          # runs the regression suite
 npm run demo      # prints the measured fan-out and APQ handshake
 npm run evidence  # regenerates the measurement JSON/CSV and SVG charts
 ```

@@ -61,4 +61,22 @@ describe('fan-out evidence chart', () => {
     expect(desktop).not.toContain('counted HTTP requests');
     expect(mobile).toContain('11 en total');
   });
+
+  it('keeps chart text legible at article width', async () => {
+    const chartModule = await import('../chart.mjs');
+    const result = {
+      methodology: { generatedAt: '2026-12-12T11:18:37.064Z' },
+      arms: [
+        { id: 'rest-resource-orchestration', browserRequests: 11, downstreamRestRequests: 0 },
+      ],
+    };
+
+    const desktop = chartModule.renderFanoutChart(result, 'en', false);
+    const mobile = chartModule.renderFanoutChart(result, 'en', true);
+    const fontSizes = (svg) => [...svg.matchAll(/font-size="([0-9.]+)"/g)].map((match) => Number(match[1]));
+
+    expect(mobile).toContain('width="360"');
+    expect(Math.min(...fontSizes(desktop))).toBeGreaterThanOrEqual(11);
+    expect(Math.min(...fontSizes(mobile))).toBeGreaterThanOrEqual(11);
+  });
 });
