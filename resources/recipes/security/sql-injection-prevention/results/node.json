@@ -1,0 +1,57 @@
+{
+  "stack": "node",
+  "driver": "pg 8.23.1",
+  "database_version": "PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "verified_at": "2026-12-13T13:54:09.037Z",
+  "cases": [
+    {
+      "case": "classic_injection",
+      "input": "x' OR '1'='1",
+      "unprotected_outcome": "4 rows returned",
+      "protected_outcome": "0 rows returned",
+      "passed": true,
+      "details": "The concatenated query also returns rows that do not match the email predicate."
+    },
+    {
+      "case": "legitimate_apostrophe",
+      "input": "o'connor@example.com",
+      "unprotected_outcome": "SQL syntax error",
+      "protected_outcome": "1 row returned",
+      "passed": true,
+      "details": "Binding fixes correctness for a valid email containing an apostrophe."
+    },
+    {
+      "case": "order_by_allowlist",
+      "input": "name; DROP TABLE users--",
+      "unprotected_outcome": "payload becomes ORDER BY text",
+      "protected_outcome": "rejected before execution",
+      "passed": true,
+      "details": "Valid sort by name asc starts with '50%_off Promo'; the malicious key is rejected."
+    },
+    {
+      "case": "sort_direction_allowlist",
+      "input": "DESC; DROP TABLE users--",
+      "unprotected_outcome": "payload becomes sort direction text",
+      "protected_outcome": "rejected before execution",
+      "passed": true,
+      "details": "Sort direction accepts only ASC or DESC; anything else is rejected before SQL is built."
+    },
+    {
+      "case": "like_wildcards",
+      "input": "50%_off",
+      "unprotected_outcome": "2 rows returned",
+      "protected_outcome": "1 row returned",
+      "passed": true,
+      "details": "Both queries bind the pattern; only the escaped one treats % and _ as literals."
+    },
+    {
+      "case": "second_order_injection",
+      "input": "stored email reused in a later query",
+      "unprotected_outcome": "5 rows returned",
+      "protected_outcome": "1 row returned",
+      "passed": true,
+      "details": "The insert was parameterized; concatenating the stored value later reopens the hole."
+    }
+  ],
+  "all_passed": true
+}

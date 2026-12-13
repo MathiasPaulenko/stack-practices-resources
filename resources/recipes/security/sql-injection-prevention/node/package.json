@@ -1,0 +1,13 @@
+{
+  "name": "sql-injection-prevention-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verifiable SQL injection prevention harness for the StackPractices recipe.",
+  "main": "parameterized_queries.js",
+  "scripts": {
+    "start": "node runner.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

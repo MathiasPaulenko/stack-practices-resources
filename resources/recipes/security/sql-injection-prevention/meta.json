@@ -1,8 +1,8 @@
 {
   "title": "SQL Injection Prevention — Companion Code",
   "title_es": "Prevención de inyección SQL — Código complementario",
-  "description": "Runnable parameterized-query examples in Python (sqlite3), Node.js (pg), and Java (JDBC PreparedStatement): safe queries, LIKE wildcard escaping, ORDER BY allowlists, and a sqlmap cheatsheet for your own staging environments.",
-  "description_es": "Ejemplos ejecutables de consultas parametrizadas en Python (sqlite3), Node.js (pg) y Java (JDBC PreparedStatement): consultas seguras, escape de comodines en LIKE, listas permitidas para ORDER BY y una chuleta de sqlmap para tus propios entornos de staging.",
+  "description": "Reproducible PostgreSQL harness for parameterized queries in Python (psycopg), Node.js (pg), and Java (JDBC): classic injection, apostrophes, ORDER BY allowlists, LIKE wildcard escaping, and second-order injection.",
+  "description_es": "Harness reproducible de PostgreSQL para consultas parametrizadas en Python (psycopg), Node.js (pg) y Java (JDBC): inyección clásica, apóstrofos, listas permitidas en ORDER BY, escape de comodines en LIKE e inyección de segundo orden.",
   "type": "recipes",
   "topic": "security",
   "slug": "sql-injection-prevention",
@@ -15,16 +15,32 @@
     "sql-injection",
     "parameterized-queries",
     "prepared-statements",
-    "orm",
-    "owasp",
+    "order-by",
+    "like-escaping",
+    "second-order-injection",
     "database-security",
-    "sqlmap",
     "recipe"
   ],
   "files": [
+    "docker-compose.yml",
+    "review-patterns.txt",
+    "lab/run_harness.py",
+    "lab/aggregate_results.py",
+    "python/Dockerfile",
+    "python/requirements.txt",
     "python/parameterized_queries.py",
+    "python/runner.py",
+    "node/Dockerfile",
+    "node/package.json",
+    "node/package-lock.json",
     "node/parameterized_queries.js",
-    "java/PreparedStatementExample.java",
-    "testing/sqlmap-cheatsheet.sh"
+    "node/runner.js",
+    "java/Dockerfile",
+    "java/pom.xml",
+    "java/src/main/java/UserRow.java",
+    "java/src/main/java/UserRepository.java",
+    "java/src/main/java/SqlInjectionHarness.java",
+    "results/cross-stack-results.json",
+    "results/transcript.md"
   ]
 }

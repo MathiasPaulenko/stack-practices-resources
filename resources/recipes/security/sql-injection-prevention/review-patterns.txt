@@ -1,0 +1,7 @@
+f["'][^\n]*(SELECT|INSERT|UPDATE|DELETE)
+text\(f["']
+`(SELECT|INSERT|UPDATE|DELETE)[^`]*\$\{
+sequelize\.query\(
+"(SELECT|INSERT|UPDATE|DELETE)[^"\n]*"\s*\+
+DSL\.condition\(
+createStatement\(

@@ -1,29 +1,69 @@
 # SQL Injection Prevention — Companion Code
 
-Runnable examples for the recipe [Prevent SQL Injection Attacks](https://stackpractices.com/recipes/sql-injection-prevention/).
+Runnable cross-stack harness for the recipe [SQL Injection Prevention: Verified Parameterized Queries](https://stackpractices.com/recipes/sql-injection-prevention/).
 
-## Contents
+The lab starts PostgreSQL 16.11 in Docker, runs the same six cases through Python (`psycopg`), Node.js (`pg`), and Java (JDBC), and writes machine-readable evidence plus a readable transcript. Each runner uses its own schema and seeds the same rows, so the outputs are comparable.
 
-| File | What it shows |
+## What it verifies
+
+| Case | What the harness shows |
 | --- | --- |
-| `python/parameterized_queries.py` | Vulnerable vs parameterized sqlite3 queries, plus an ORDER BY allowlist. Runs standalone — no setup needed. |
-| `node/parameterized_queries.js` | `pg` driver examples: `$1` placeholders, LIKE wildcard escaping, and dynamic sorting via allowlist. Needs a `DATABASE_URL`. |
-| `java/PreparedStatementExample.java` | JDBC `PreparedStatement` with `?` placeholders and a validated dynamic `ORDER BY`. |
-| `testing/sqlmap-cheatsheet.sh` | sqlmap commands for testing **your own** staging environments. |
+| `classic_injection` | A concatenated email query returns unrelated rows; the bound version returns none for the same payload. |
+| `legitimate_apostrophe` | Concatenation breaks a valid email such as `o'connor@example.com`; binding returns the right row. |
+| `order_by_allowlist` | A malicious sort key is rejected before SQL is built. |
+| `sort_direction_allowlist` | A malicious sort direction is rejected before SQL is built. |
+| `like_wildcards` | A bound but unescaped `LIKE` pattern overmatches; escaping `%` and `_` makes them literal. |
+| `second_order_injection` | A value inserted safely can still inject later if a second query concatenates it. |
 
-## Quick start
+The `ORDER BY` cases verify rejection before execution. They do not run a destructive payload.
+
+## Run the harness
+
+Requirements: Docker with Compose v2 and Python 3.10+ on the host. Python only orchestrates the containers; the database and language runners all execute inside Docker.
 
 ```bash
-# Python (zero dependencies, in-memory DB)
-python python/parameterized_queries.py
-# unsafe: returns every row — injection succeeded
-# safe:   returns [] — same input became a literal value
-
-# Node (requires `pg` and a reachable Postgres)
-npm install pg
-DATABASE_URL=postgres://user:pass@localhost/db node -e \
-  "require('./node/parameterized_queries').getUsers().then(console.log)"
+python lab/run_harness.py
 ```
+
+The script builds the runner images, starts a disposable PostgreSQL container, runs every stack, aggregates the results, and tears the lab down. A successful run ends with:
+
+```text
+PASS cross-stack harness: results/cross-stack-results.json and results/transcript.md
+```
+
+## Outputs
+
+| File | Contents |
+| --- | --- |
+| `results/cross-stack-results.json` | Combined machine-readable matrix for Python, Node.js, and Java. |
+| `results/transcript.md` | Readable transcript of the same run, including driver and database versions. |
+| `results/python.json`, `results/node.json`, `results/java.json` | Raw per-stack outputs. |
+| `results/python.txt`, `results/node.txt`, `results/java.txt` | Short per-stack console transcripts. |
+
+## Copy-paste source files
+
+| File | What it contains |
+| --- | --- |
+| `python/parameterized_queries.py` | psycopg patterns for bound values, ORDER BY allowlists, and LIKE escaping. |
+| `node/parameterized_queries.js` | The same patterns with the `pg` driver. |
+| `java/src/main/java/UserRepository.java` | The same patterns with JDBC `PreparedStatement`. |
+| `python/runner.py`, `node/runner.js`, `java/src/main/java/SqlInjectionHarness.java` | Case runners that seed data, execute the negative controls, and write evidence. |
+| `docker-compose.yml` | PostgreSQL plus the three isolated runner services. |
+| `review-patterns.txt` | Broad ripgrep patterns for finding SQL string construction before a merge. |
+
+## Manual container run
+
+```bash
+docker compose build
+docker compose up -d db
+docker compose run --rm python-runner
+docker compose run --rm node-runner
+docker compose run --rm java-runner
+docker compose run --rm aggregator
+docker compose down --remove-orphans
+```
+
+Use `COMPOSE_PROJECT_NAME=sqlinjectionprevention` if you run the commands outside `lab/run_harness.py` and want the same isolated project name.
 
 ## Source
 
