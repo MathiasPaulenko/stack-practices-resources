@@ -1,0 +1,12 @@
+FAIL broken-spec.fixture.md — 11 errors, 0 warnings
+ERROR [missing-section] Missing required section: Decision Ledger.
+ERROR [placeholder-text]:7 Replace template placeholders before review.
+ERROR [placeholder-text]:9 Replace template placeholders before review.
+ERROR [missing-approval-date] Approved or implemented specs need an ISO approval date (YYYY-MM-DD).
+ERROR [unmeasurable-nfr] NFR-1 needs a numeric target and a verification method.
+ERROR [untraced-requirement] FR-2 is not traced to a test or acceptance check.
+ERROR [missing-alternative] Document at least one ALT-n option in the decision ledger.
+ERROR [thin-cross-cutting] Cross-cutting concerns should cover at least two operational dimensions or say why they do not apply.
+ERROR [weak-rollback-plan] Rollback needs a concrete trigger and the action that restores the previous behavior.
+ERROR [malformed-open-question] OQ-1 needs an owner and an ISO due date (YYYY-MM-DD).
+ERROR [missing-change-log-entry] Approved or implemented specs need at least one dated change-log entry.

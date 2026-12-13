@@ -1,0 +1,65 @@
+{
+  "file": "broken-spec.fixture.md",
+  "status": "fail",
+  "error_count": 11,
+  "warning_count": 0,
+  "findings": [
+    {
+      "severity": "error",
+      "rule": "missing-section",
+      "message": "Missing required section: Decision Ledger."
+    },
+    {
+      "severity": "error",
+      "rule": "placeholder-text",
+      "message": "Replace template placeholders before review.",
+      "line": 7
+    },
+    {
+      "severity": "error",
+      "rule": "placeholder-text",
+      "message": "Replace template placeholders before review.",
+      "line": 9
+    },
+    {
+      "severity": "error",
+      "rule": "missing-approval-date",
+      "message": "Approved or implemented specs need an ISO approval date (YYYY-MM-DD)."
+    },
+    {
+      "severity": "error",
+      "rule": "unmeasurable-nfr",
+      "message": "NFR-1 needs a numeric target and a verification method."
+    },
+    {
+      "severity": "error",
+      "rule": "untraced-requirement",
+      "message": "FR-2 is not traced to a test or acceptance check."
+    },
+    {
+      "severity": "error",
+      "rule": "missing-alternative",
+      "message": "Document at least one ALT-n option in the decision ledger."
+    },
+    {
+      "severity": "error",
+      "rule": "thin-cross-cutting",
+      "message": "Cross-cutting concerns should cover at least two operational dimensions or say why they do not apply."
+    },
+    {
+      "severity": "error",
+      "rule": "weak-rollback-plan",
+      "message": "Rollback needs a concrete trigger and the action that restores the previous behavior."
+    },
+    {
+      "severity": "error",
+      "rule": "malformed-open-question",
+      "message": "OQ-1 needs an owner and an ISO due date (YYYY-MM-DD)."
+    },
+    {
+      "severity": "error",
+      "rule": "missing-change-log-entry",
+      "message": "Approved or implemented specs need at least one dated change-log entry."
+    }
+  ]
+}

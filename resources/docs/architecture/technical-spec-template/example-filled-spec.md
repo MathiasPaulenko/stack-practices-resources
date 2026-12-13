@@ -1,127 +1,151 @@
-# Technical Specification: Orders Service v2
+# Technical Specification: Orders Service v2 Validation Migration
 
-**Status:** approved
-**Author:** @jdoe
-**Last updated:** 2026-09-30
+| Field | Value |
+|---|---|
+| Status | approved |
+| Version | 1.2 |
+| Owner | Maya Chen |
+| Reviewers | Priya Shah, Tomás Vega, Alex Romero |
+| Approval date | 2026-01-20 |
+| Requirements source | PRODUCT-4821, feature spec v1.4 |
 
-## 1. Objective
+## 1. Context and Scope
 
-Rebuild the order processing pipeline to support async validation and bulk imports, removing the synchronous checkout bottleneck that capped us at ~120 orders/min during last quarter's flash sale.
+Checkout currently validates order payloads in three places: the web checkout service, the mobile API adapter, and a batch import worker. The rules have drifted. In November 2025, 1.8% of failed checkouts came from validation mismatches rather than real inventory or payment problems.
 
-## 2. Background
+This spec covers moving customer-checkout validation into the Orders Service v2 validation endpoint. It applies to web and mobile checkout. It does not change batch imports, payment authorization, inventory reservation, or pricing calculation.
 
-- Current state: `orders-v1` processes validation synchronously inside the request path; p95 checkout latency spikes to 1.8s under load
-- Problem: flash sales saturate the validation thread pool; 3% of orders time out at peak
-- Users: shoppers (create orders), ops team (bulk imports), finance (reports)
-- Links: PRD-2026-041, incident INC-2026-007 postmortem
+The requirements come from PRODUCT-4821 version 1.4, approved by product on 2026-01-09.
 
-## 3. Goals & Non-Goals
+## 2. Goals and Non-Goals
 
-**Goals:**
-- Async order validation via queue, with order accepted immediately
-- Bulk CSV import for ops team (up to 10k rows)
-- Keep v1 read compatibility for 90 days
+### Goals
 
-**Non-Goals:**
-- Inventory management changes
-- Payment provider migration
-- Admin UI redesign
+- Give web and mobile checkout one validation path with one error contract.
+- Make validation decisions traceable back to the payload, rule version, and service response.
+- Roll out without increasing checkout failure rate or p95 latency beyond the agreed budget.
 
-## 4. Requirements
+### Non-Goals
 
-### Functional Requirements
+- Redesigning inventory reservation or stock allocation.
+- Changing payment authorization or fraud checks.
+- Backfilling historical validation decisions.
+- Exposing the endpoint as a public partner API in this phase.
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| FR-1 | Users can create, read, update, delete orders | P0 |
-| FR-2 | System sends email confirmation on order placement | P1 |
-| FR-3 | System supports bulk order import via CSV | P2 |
-| FR-4 | RBAC enforced (admin, manager, user) | P0 |
+## 3. Requirements
 
-### Non-Functional Requirements
+### Functional requirements
 
-| ID | Requirement | Target |
-|----|-------------|--------|
-| NFR-1 | p95 order creation latency | < 200ms |
-| NFR-2 | Business-hours availability | 99.9% |
-| NFR-3 | Peak throughput | 1,000 req/s |
-| NFR-4 | Data durability | 99.999999% |
-| NFR-5 | Audit log retention | 7 years |
+| ID | Requirement | Source |
+|---|---|---|
+| FR-1 | Orders Service exposes `POST /v2/orders/validate` with a normalized pass/fail result and machine-readable error codes. | PRODUCT-4821 |
+| FR-2 | Checkout uses the Orders Service validation result before payment authorization and preserves the existing user-facing error copy. | PRODUCT-4821 |
+| FR-3 | Every validation response carries a `validation_id` that support can use to find the decision in logs. | Support review 2026-01-12 |
 
-## 5. Design
+### Non-functional requirements
 
-### Architecture
+| ID | Requirement | Target | Verification |
+|---|---|---|---|
+| NFR-1 | Added checkout latency from validation remains low. | p95 added latency below 75 ms at 600 requests/s | Staging load test with production-shaped payloads |
+| NFR-2 | Validation failures caused by service errors stay inside the checkout error budget. | below 0.20% of checkout attempts over 7 days | Canary dashboard comparing error rates by cohort |
 
-- C4 container diagram: link to system-diagram
-- Dependency map: orders-v2 → kafka → validation-worker → postgres
-- ADR-0123: chose Kafka over RabbitMQ for replay capability
+## 4. Proposed Design
 
-### Data Model
+### Overview
 
-```sql
-CREATE TABLE orders (
-  id UUID PRIMARY KEY,
-  user_id BIGINT NOT NULL REFERENCES users(id),
-  status VARCHAR(20) DEFAULT 'pending',
-  total_cents INTEGER NOT NULL,
-  created_at TIMESTAMP DEFAULT NOW()
-);
+Orders Service owns validation orchestration. Checkout sends the normalized order payload to `POST /v2/orders/validate` before payment authorization. The endpoint runs schema validation, tenant feature checks, inventory eligibility, and pricing-version compatibility in one request. It returns `valid`, a list of machine-readable violations, the active rule-set version, and a `validation_id`.
+
+Checkout treats user-correctable violations as a failed checkout with the existing copy. It treats service timeouts and 5xx responses as infrastructure failures and uses the current local validation path only while the rollout flag allows fallback. That fallback is temporary; keeping it forever would preserve the drift this project is meant to remove.
+
+### Data and contracts
+
+The response contract is additive and small:
+
+```json
+{
+  "valid": false,
+  "validation_id": "val_01JZK0M2C6",
+  "rule_set_version": "2026.01.2",
+  "violations": [
+    {"code": "INVENTORY_UNAVAILABLE", "field": "items[2].sku", "retryable": false}
+  ]
+}
 ```
 
-### API Contract
+`validation_id` is stored in the checkout attempt log. Payloads are not written to application logs; the validation record stores only payload hash, rule version, result code, latency, and tenant ID.
 
-- OpenAPI spec: `api/contracts/orders-v2.yaml`
-- `POST /v2/orders` → 202 Accepted + `Location: /v2/orders/{id}`
+### Failure modes
 
-### Sequence Diagram
+| Failure | Detection | Behavior |
+|---|---|---|
+| Orders Service timeout after 250 ms | checkout client timeout and `validation.timeout` metric | During rollout, fall back to local validation if the flag allows it; otherwise fail checkout with retryable error. |
+| Inventory dependency unavailable | dependency health check and violation spike alert | Return `DEPENDENCY_UNAVAILABLE`; checkout treats it as retryable infrastructure failure. |
+| Rule-set version mismatch | response header and deployment metric | Alert the owning team; do not mix rule versions within one validation request. |
 
-```mermaid
-sequenceDiagram
-  participant User
-  participant API
-  participant Queue
-  participant Worker
-  User->>API: POST /v2/orders
-  API->>Queue: publish order.created
-  API-->>User: 202 Accepted
-  Queue->>Worker: consume
-  Worker->>API: PATCH status=validated
-```
+## 5. Decision Ledger
 
-## 6. Implementation Plan
+| ID | Option | Trade-off | Decision |
+|---|---|---|---|
+| ALT-1 | Keep validation in checkout as a shared library | Lowest network cost, but web, mobile, and batch still drift when versions deploy at different times; rejected because the main failure we are removing is version skew. | Rejected |
+| ALT-2 | Validate asynchronously through an order-created event | Removes synchronous latency, but checkout cannot tell the user whether the order is acceptable before payment; rejected because validation is part of the pre-payment decision. | Rejected |
+| ALT-3 | Move validation behind a synchronous Orders Service endpoint | Adds one network call and a new availability dependency, but creates one decision point and one traceable contract. | Accepted |
 
-| Phase | Task | Owner | ETA |
-|-------|------|-------|-----|
-| 1 | orders table + v2 schema | @backend | Week 1 |
-| 2 | async validation worker | @backend | Week 2 |
-| 3 | bulk import endpoint | @backend | Week 3 |
-| 4 | load testing + cutover | @qa | Week 4 |
+## 6. Cross-Cutting Concerns
 
-## 7. Testing Strategy
+- Security and privacy: the endpoint requires the existing service-to-service identity. Validation records store payload hash, not customer payload or payment data.
+- Observability: emit `validation.duration`, `validation.result`, `validation.fallback`, and dependency error metrics tagged by cohort, rule-set version, and tenant type. Logs include `validation_id`.
+- Performance and scalability: the endpoint must hold the NFR-1 latency budget at 600 requests/s. Inventory lookups use the existing read-through cache with a 5 second TTL.
+- Cost: expected added cost is two Orders Service replicas in production; no new datastore or vendor dependency.
 
-- Unit: 80% coverage on validation rules; mock the queue
-- Integration: dockerized kafka + postgres in CI
-- E2E: create → validate → confirm flow; import 1k-row CSV
-- Load: k6, 1,000 req/s sustained 15 min, p95 < 200ms
+## 7. Rollout, Migration, and Rollback
 
-## 8. Rollout Plan
+### Rollout
 
-- Feature flag: `orders_v2_api`, default off
-- Staging soak: 1 week, error rate < 0.5%
-- Canary: 5% (24h) → 25% (48h) → 100%
-- Rollback: flag off if error rate > 1% or p95 > 500ms
+1. Deploy the endpoint dark and replay production-shaped validation payloads in staging for five business days.
+2. Enable shadow validation for 100% of checkout attempts without changing behavior; compare results for three days.
+3. Enable authoritative validation for internal tenants, then 1%, 10%, 25%, 50%, and 100% of checkout traffic. Hold each step for at least 24 hours except the first two, which can be shorter if dashboards stay clean.
+4. Remove the fallback path one full release after 100% rollout if fallback usage stays below 0.05% of attempts.
 
-## 9. Risks & Mitigations
+### Migration
 
-| Risk | Impact | Likelihood | Mitigation | Owner |
-|------|--------|------------|------------|-------|
-| Kafka lag under flash-sale load | High | Medium | Consumer autoscaling, lag alerts at >10k msgs | @backend |
-| Bulk import corrupts order numbering | Medium | Low | Import uses dedicated ID range + validation job | @backend |
-| v1 clients break on new status enum | High | Medium | v1 shim maps new statuses for 90 days | @mobile |
+No historical data migration is required. Web and mobile checkout move behind the same feature flag. Batch import keeps its current path and is explicitly out of scope.
 
-## 10. Success Metrics
+### Rollback
 
-- **Adoption**: 95% of order traffic on v2 within 30 days
-- **Performance**: p95 order creation < 200ms at 1,000 req/s
-- **Reliability**: timeout rate < 0.1% during flash sale
-- **Business**: zero checkout-abandonment spike vs. last sale
+Rollback trigger: service-caused checkout failure rate exceeds 0.20% over any 15 minute window, p95 added latency stays above 75 ms for 30 minutes, or one confirmed order passes validation with mismatched rules.
+
+Rollback action: set `orders_validation_authoritative` to `false` for the affected cohort. Checkout immediately returns to the previous local validation path. Already-written validation records remain read-only evidence; no data rollback is required. The release owner can execute the flag change without a deploy.
+
+## 8. Testing and Acceptance
+
+| Requirement | Test or acceptance check |
+|---|---|
+| FR-1 | Contract tests cover valid, invalid, malformed, and unknown-field payloads against `POST /v2/orders/validate`. |
+| FR-2 | End-to-end checkout tests prove user-facing error copy is unchanged for the ten most common validation failures. |
+| FR-3 | Integration test follows one `validation_id` from response to checkout attempt log and validation record. |
+| NFR-1 | Staging load test at 600 requests/s keeps p95 added latency below 75 ms for three consecutive 20 minute runs. |
+| NFR-2 | Canary acceptance compares cohorts after each rollout step; service-caused failure rate must stay below 0.20% over 7 days. |
+
+## 9. Risks and Open Questions
+
+### Risks
+
+| Risk | Impact | Mitigation | Owner |
+|---|---|---|---|
+| Validation fallback hides recurring service instability | Checkout appears healthy while drift remains | Alert on fallback usage and remove fallback after the stabilization window. | Maya |
+| Inventory cache returns stale eligibility | Orders fail later in reservation | Keep TTL at 5 seconds and measure violation spikes after deploys. | Tomás |
+| Support cannot connect validation failures to checkout attempts | Longer incident triage | Include `validation_id` in support-facing checkout attempt details before 1% rollout. | Priya |
+
+### Open Questions
+
+| ID | Question | Owner | Due |
+|---|---|---|---|
+| OQ-1 | Should partner sandbox traffic use the same endpoint before public API scoping starts? | Priya | 2026-02-06 |
+
+## 10. Change Log
+
+| Version | Date | Change | Author |
+|---|---|---|---|
+| 0.9 | 2026-01-15 | Initial review draft with shadow-validation rollout. | Maya |
+| 1.0 | 2026-01-20 | Approved after design review. | Maya |
+| 1.2 | 2026-01-24 | Added fallback-removal criterion and support traceability risk. | Maya |

@@ -1,116 +1,131 @@
-# Technical Specification: `<Capability / System Name>`
+# Technical Specification: <Feature or change name>
 
-**Status:** draft | in-review | approved | implemented
-**Author:** @handle
-**Last updated:** YYYY-MM-DD
+| Field | Value |
+|---|---|
+| Status | draft |
+| Version | 0.1 |
+| Owner | <owner name> |
+| Reviewers | <reviewer names> |
+| Approval date | <YYYY-MM-DD once approved> |
+| Requirements source | <ticket, PRD, or feature-spec link and version> |
 
-## 1. Objective
+Use this file as a decision document, not as a status report. Keep the sections, replace every placeholder, and delete guidance that does not apply only after the decision is explicit.
 
-One paragraph describing what this spec aims to achieve and why it matters.
+## 1. Context and Scope
 
-## 2. Background
+- Problem: <what is broken, missing, or too expensive today>
+- Affected users or systems: <who feels the change>
+- In scope: <systems, flows, and constraints this spec covers>
+- Out of scope: <adjacent work reviewers might otherwise assume is included>
+- Requirements source and version: <where the requirements came from>
 
-- Current state of the system
-- What problem are we solving?
-- Who are the users and stakeholders?
-- Links to product requirements, user stories, or market research
+## 2. Goals and Non-Goals
 
-## 3. Goals & Non-Goals
+### Goals
 
-**Goals** (must achieve):
-- [Goal 1]
-- [Goal 2]
+- <observable outcome 1>
+- <observable outcome 2>
 
-**Non-Goals** (explicitly out of scope):
-- [Non-goal 1]
-- [Non-goal 2]
+### Non-Goals
 
-## 4. Requirements
+- <thing you deliberately will not solve>
+- <constraint or adjacent problem reviewers should not expand into>
 
-### Functional Requirements
+## 3. Requirements
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| FR-1 | The system must... | P0 |
-| FR-2 | The system should... | P1 |
+### Functional requirements
 
-### Non-Functional Requirements
+| ID | Requirement | Source |
+|---|---|---|
+| FR-1 | <observable behavior the system must provide> | <source> |
+| FR-2 | <observable behavior the system must provide> | <source> |
 
-| ID | Requirement | Target |
-|----|-------------|--------|
-| NFR-1 | Latency p95 | < 200ms |
-| NFR-2 | Availability | 99.9% |
-| NFR-3 | Throughput | 1,000 req/s |
+### Non-functional requirements
 
-## 5. Design
+| ID | Requirement | Target | Verification |
+|---|---|---|---|
+| NFR-1 | <latency, availability, cost, security, or operability requirement> | <numeric threshold with unit> | <test, metric, or review that proves it> |
 
-### Architecture
+## 4. Proposed Design
 
-- Link to C4 diagrams (Context, Container, Component)
-- Link to service dependency map
-- Link to ADR for major decisions
+### Overview
 
-### Data Model
+<Describe the chosen design in a few paragraphs. Optimize for the reviewer who needs to challenge it, not for the person who already attended the meetings.>
 
-```sql
-CREATE TABLE users (
-  id UUID PRIMARY KEY,
-  email VARCHAR(255) UNIQUE NOT NULL,
-  created_at TIMESTAMP DEFAULT NOW()
-);
-```
+### Data and contracts
 
-### API Contract
+<Include only the schema, API, event, or contract details that affect a decision. Link to full contracts or diagrams when they already exist.>
 
-- Link to OpenAPI spec or microservice contract
-- Key endpoints, request/response examples
+### Failure modes
 
-### Sequence Diagram
+| Failure | Detection | Behavior |
+|---|---|---|
+| <what breaks> | <how the system notices> | <what callers or users experience> |
 
-```mermaid
-sequenceDiagram
-  participant User
-  participant API
-  participant DB
-  User->>API: POST /orders
-  API->>DB: INSERT order
-  DB-->>API: order_id
-  API-->>User: 201 Created
-```
+## 5. Decision Ledger
 
-## 6. Implementation Plan
+Record the options that changed the design. Do not list imaginary alternatives; write down the ones someone seriously advocated for.
 
-| Phase | Task | Owner | ETA |
-|-------|------|-------|-----|
-| 1 | Schema migration | @backend | Week 1 |
-| 2 | API implementation | @backend | Week 2 |
-| 3 | Frontend integration | @frontend | Week 3 |
-| 4 | Load testing | @qa | Week 4 |
+| ID | Option | Trade-off | Decision |
+|---|---|---|---|
+| ALT-1 | <alternative> | <what it improves and what it costs; rejected because ...> | Rejected |
+| ALT-2 | <chosen option> | <why this trade-off is acceptable> | Accepted |
 
-## 7. Testing Strategy
+## 6. Cross-Cutting Concerns
 
-- Unit tests: coverage target, mocking approach
-- Integration tests: environments, data setup
-- E2E tests: critical user flows
-- Performance tests: load profile, acceptable thresholds
+Answer each concern or write why it does not apply. Do not leave the area blank because it is inconvenient.
 
-## 8. Rollout Plan
+- Security and privacy: <threats, data exposure, authz/authn impact>
+- Observability: <metrics, logs, traces, alerts, ownership>
+- Performance and scalability: <load assumptions, bottlenecks, limits>
+- Cost: <infrastructure, vendor, or operational cost changes>
 
-- Feature flags: which flag, default state
-- Staging soak period: duration, success criteria
-- Canary percentage: 5% → 25% → 100%
-- Rollback criteria: error rate > X%, latency > Yms
+## 7. Rollout, Migration, and Rollback
 
-## 9. Risks & Mitigations
+### Rollout
 
-| Risk | Impact | Likelihood | Mitigation |
-|------|--------|------------|------------|
-| Data migration takes longer than expected | High | Medium | Run migration in batches, test on copy of prod |
-| Third-party API downtime | Medium | Low | Cache responses, implement circuit breaker |
+<Stages, flags, cohorts, approvals, and stopping criteria.>
 
-## 10. Success Metrics
+### Migration
 
-- **Adoption**: X% of users use the capability within 30 days
-- **Performance**: p95 latency < target
-- **Reliability**: error rate < 0.1%
-- **Business**: Revenue impact, cost savings
+<Backfills, compatibility windows, client migration, or state conversion. Write “No migration” only when that is truly the case.>
+
+### Rollback
+
+Rollback trigger: <measurable condition that stops the rollout>.
+
+Rollback action: <the exact action that restores previous behavior, what happens to new state, and who can execute it>.
+
+## 8. Testing and Acceptance
+
+Every requirement ID from section 3 must appear here. If a requirement cannot be verified, the requirement is not ready.
+
+| Requirement | Test or acceptance check |
+|---|---|
+| FR-1 | <test, inspection, or acceptance evidence> |
+| FR-2 | <test, inspection, or acceptance evidence> |
+| NFR-1 | <measurement and threshold check> |
+
+## 9. Risks and Open Questions
+
+### Risks
+
+| Risk | Impact | Mitigation | Owner |
+|---|---|---|---|
+| <specific failure or adoption risk> | <what happens if it occurs> | <what reduces probability or blast radius> | <owner> |
+
+### Open Questions
+
+Write “None” only when review really has no open decision. Otherwise give every question an owner and a date.
+
+| ID | Question | Owner | Due |
+|---|---|---|---|
+| OQ-1 | <question that still affects the design> | <owner> | <YYYY-MM-DD> |
+
+## 10. Change Log
+
+Add a row whenever the spec changes after review starts. Implementation drift without a row means the document is stale.
+
+| Version | Date | Change | Author |
+|---|---|---|---|
+| 0.1 | <YYYY-MM-DD> | Initial draft. | <author> |
