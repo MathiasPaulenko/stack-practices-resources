@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-blue
+  namespace: lab-bluegreen
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo-blue
+  template:
+    metadata:
+      labels:
+        app: demo-blue
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: demo
+          image: deployment-lab-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: v1
+            - name: FAIL_RATE
+              value: "0"
+            - name: FAIL_EVERY
+              value: "0"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 1
+            periodSeconds: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              cpu: 150m
+              memory: 80Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-green
+  namespace: lab-bluegreen
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo-green
+  template:
+    metadata:
+      labels:
+        app: demo-green
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: demo
+          image: deployment-lab-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: v2
+            - name: FAIL_RATE
+              value: "0"
+            - name: FAIL_EVERY
+              value: "3"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 1
+            periodSeconds: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              cpu: 150m
+              memory: 80Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-bluegreen
+  namespace: lab-bluegreen
+spec:
+  selector:
+    app: demo-blue
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

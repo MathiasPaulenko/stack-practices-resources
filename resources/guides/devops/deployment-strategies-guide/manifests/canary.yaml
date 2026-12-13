@@ -1,0 +1,87 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: demo-canary
+  namespace: lab-canary
+spec:
+  replicas: 4
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: demo-canary
+  template:
+    metadata:
+      labels:
+        app: demo-canary
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: demo
+          image: deployment-lab-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: v1
+            - name: FAIL_RATE
+              value: "0"
+            - name: FAIL_EVERY
+              value: "0"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 1
+            periodSeconds: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 10m
+              memory: 24Mi
+            limits:
+              cpu: 150m
+              memory: 80Mi
+  strategy:
+    canary:
+      analysis:
+        templates:
+          - templateName: success-rate
+      steps:
+        - setWeight: 25
+        - pause: { duration: 12s }
+        - setWeight: 50
+        - pause: { duration: 12s }
+        - setWeight: 100
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-canary
+  namespace: lab-canary
+spec:
+  selector:
+    app: demo-canary
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: success-rate
+  namespace: lab-canary
+spec:
+  metrics:
+    - name: success-rate
+      interval: 2s
+      failureLimit: 1
+      successCondition: len(result) == 0 || result[0] >= 0.90
+      provider:
+        prometheus:
+          address: http://prometheus.monitoring.svc:9090
+          query: |
+            sum(rate(demo_http_requests_total{namespace="lab-canary",version="v2",status="200"}[5s]))
+            /
+            sum(rate(demo_http_requests_total{namespace="lab-canary",version="v2"}[5s]))
