@@ -1,8 +1,8 @@
 {
   "title": "SQL Injection Prevention — Companion Code",
   "title_es": "Prevención de inyección SQL — Código complementario",
-  "description": "Reproducible PostgreSQL harness for parameterized queries in Python (psycopg), Node.js (pg), and Java (JDBC): classic injection, apostrophes, ORDER BY allowlists, LIKE wildcard escaping, and second-order injection.",
-  "description_es": "Harness reproducible de PostgreSQL para consultas parametrizadas en Python (psycopg), Node.js (pg) y Java (JDBC): inyección clásica, apóstrofos, listas permitidas en ORDER BY, escape de comodines en LIKE e inyección de segundo orden.",
+  "description": "Reproducible PostgreSQL harness for parameterized queries in Python (psycopg/SQLAlchemy), Node.js (pg/Sequelize), and Java (JDBC/jOOQ): classic injection, apostrophes, ORDER BY allowlists, LIKE wildcards, ORM raw SQL, and second-order injection.",
+  "description_es": "Harness reproducible de PostgreSQL para consultas parametrizadas en Python (psycopg/SQLAlchemy), Node.js (pg/Sequelize) y Java (JDBC/jOOQ): inyección clásica, apóstrofos, listas permitidas en ORDER BY, comodines en LIKE, SQL crudo en ORM e inyección de segundo orden.",
   "type": "recipes",
   "topic": "security",
   "slug": "sql-injection-prevention",
@@ -17,6 +17,7 @@
     "prepared-statements",
     "order-by",
     "like-escaping",
+    "orm-raw-sql",
     "second-order-injection",
     "database-security",
     "recipe"

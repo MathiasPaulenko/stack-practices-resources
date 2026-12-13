@@ -11,6 +11,10 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
+import org.jooq.DSLContext;
+import org.jooq.Record;
+import org.jooq.SQLDialect;
+import org.jooq.impl.DSL;
 
 public class SqlInjectionHarness {
     private static final String ATTACK = "x' OR '1'='1";
@@ -130,6 +134,29 @@ public class SqlInjectionHarness {
         }
     }
 
+    private static List<UserRow> findUsersJooqInterpolated(Connection conn, String email) {
+        String sql = "SELECT id, name, email FROM users WHERE email = '" + email + "' AND active = true";
+        return fetchJooqUsers(conn, sql);
+    }
+
+    private static List<UserRow> findUsersJooqBound(Connection conn, String email) {
+        String sql = "SELECT id, name, email FROM users WHERE email = ? AND active = true";
+        return fetchJooqUsers(conn, sql, email);
+    }
+
+    private static List<UserRow> fetchJooqUsers(Connection conn, String sql, Object... bindings) {
+        DSLContext dsl = DSL.using(conn, SQLDialect.POSTGRES);
+        List<UserRow> users = new ArrayList<>();
+        for (Record row : dsl.resultQuery(sql, bindings).fetch()) {
+            users.add(new UserRow(
+                    row.get("id", Integer.class),
+                    row.get("name", String.class),
+                    row.get("email", String.class)
+            ));
+        }
+        return users;
+    }
+
     private static String rowsLabel(int count) {
         return count + (count == 1 ? " row returned" : " rows returned");
     }
@@ -221,6 +248,17 @@ public class SqlInjectionHarness {
                 "Both queries bind the pattern; only the escaped one treats % and _ as literals."
         ));
 
+        List<UserRow> ormUnsafeRows = findUsersJooqInterpolated(conn, ATTACK);
+        List<UserRow> ormSafeRows = findUsersJooqBound(conn, ATTACK);
+        cases.add(caseResult(
+                "orm_raw_escape_hatch",
+                ATTACK,
+                rowsLabel(ormUnsafeRows.size()),
+                rowsLabel(ormSafeRows.size()),
+                ormUnsafeRows.size() == 4 && ormSafeRows.isEmpty(),
+                "Interpolating into a jOOQ plain-SQL query reopens injection; a bind variable keeps the value as data."
+        ));
+
         String insert = "INSERT INTO users (id, name, email, active, created_at) VALUES (?, ?, ?, ?, ?)";
         try (var stmt = conn.prepareStatement(insert)) {
             stmt.setInt(1, 100);
@@ -259,11 +297,13 @@ public class SqlInjectionHarness {
         if (driverVersion == null) {
             driverVersion = "unknown";
         }
+        String jooqVersion = org.jooq.Constants.VERSION;
+        String driverLabel = "postgresql-jdbc " + driverVersion + "; jOOQ " + jooqVersion;
 
         StringBuilder json = new StringBuilder();
         json.append("{\n");
         json.append("  \"stack\": \"java\",\n");
-        json.append("  \"driver\": \"postgresql-jdbc ").append(driverVersion).append("\",\n");
+        json.append("  \"driver\": ").append(quote(driverLabel)).append(",\n");
         json.append("  \"database_version\": ").append(quote(databaseVersion)).append(",\n");
         json.append("  \"verified_at\": ").append(quote(java.time.Instant.now().toString())).append(",\n");
         json.append("  \"cases\": [\n");
@@ -284,7 +324,7 @@ public class SqlInjectionHarness {
         Files.writeString(Path.of("/results/java.json"), json.toString(), StandardCharsets.UTF_8);
 
         List<String> lines = new ArrayList<>();
-        lines.add("java harness — postgresql-jdbc " + driverVersion + " — " + databaseVersion);
+        lines.add("java harness — " + driverLabel + " — " + databaseVersion);
         for (CaseResult item : cases) {
             String status = item.passed() ? "PASS" : "FAIL";
             lines.add(status + " " + item.id() + ": unprotected=" + item.unprotectedOutcome()

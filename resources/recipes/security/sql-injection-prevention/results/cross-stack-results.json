@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-13T13:54:11.023452+00:00",
+  "generated_at": "2026-12-13T14:52:12.210809+00:00",
   "database_version": "PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
   "drivers": {
-    "python": "psycopg 3.3.9",
-    "node": "pg 8.23.1",
-    "java": "postgresql-jdbc 42.7.7"
+    "python": "psycopg 3.3.9; SQLAlchemy 2.0.44",
+    "node": "pg 8.23.1; Sequelize 6.37.8",
+    "java": "postgresql-jdbc 42.7.7; jOOQ 3.19.15"
   },
   "stack_verified_at": {
-    "python": "2026-12-13T13:54:07.969800+00:00",
-    "node": "2026-12-13T13:54:09.037Z",
-    "java": "2026-12-13T13:54:10.150048080Z"
+    "python": "2026-12-13T14:52:08.684669+00:00",
+    "node": "2026-12-13T14:52:09.825Z",
+    "java": "2026-12-13T14:52:11.208618924Z"
   },
   "matrix": [
     {
@@ -91,6 +91,22 @@
       "java_protected": "1 row returned",
       "java_passed": true,
       "java_details": "Both queries bind the pattern; only the escaped one treats % and _ as literals."
+    },
+    {
+      "case": "orm_raw_escape_hatch",
+      "input": "x' OR '1'='1",
+      "python_unprotected": "4 rows returned",
+      "python_protected": "0 rows returned",
+      "python_passed": true,
+      "python_details": "Interpolating into SQLAlchemy text() reopens injection; bound parameters keep the value as data.",
+      "node_unprotected": "4 rows returned",
+      "node_protected": "0 rows returned",
+      "node_passed": true,
+      "node_details": "Interpolating into a Sequelize raw query reopens injection; bind keeps the value as data.",
+      "java_unprotected": "4 rows returned",
+      "java_protected": "0 rows returned",
+      "java_passed": true,
+      "java_details": "Interpolating into a jOOQ plain-SQL query reopens injection; a bind variable keeps the value as data."
     },
     {
       "case": "second_order_injection",

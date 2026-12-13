@@ -2,7 +2,7 @@
 
 Runnable cross-stack harness for the recipe [SQL Injection Prevention: Verified Parameterized Queries](https://stackpractices.com/recipes/sql-injection-prevention/).
 
-The lab starts PostgreSQL 16.11 in Docker, runs the same six cases through Python (`psycopg`), Node.js (`pg`), and Java (JDBC), and writes machine-readable evidence plus a readable transcript. Each runner uses its own schema and seeds the same rows, so the outputs are comparable.
+The lab starts PostgreSQL 16.11 in Docker, runs the same seven cases through Python (`psycopg` and SQLAlchemy), Node.js (`pg` and Sequelize), and Java (JDBC and jOOQ), and writes machine-readable evidence plus a readable transcript. Each runner uses its own schema and seeds the same rows, so the outputs are comparable.
 
 ## What it verifies
 
@@ -13,6 +13,7 @@ The lab starts PostgreSQL 16.11 in Docker, runs the same six cases through Pytho
 | `order_by_allowlist` | A malicious sort key is rejected before SQL is built. |
 | `sort_direction_allowlist` | A malicious sort direction is rejected before SQL is built. |
 | `like_wildcards` | A bound but unescaped `LIKE` pattern overmatches; escaping `%` and `_` makes them literal. |
+| `orm_raw_escape_hatch` | Interpolating into SQLAlchemy `text()`, a Sequelize raw query, or a jOOQ plain-SQL query reopens injection; ORM binding keeps the value as data. |
 | `second_order_injection` | A value inserted safely can still inject later if a second query concatenates it. |
 
 The `ORDER BY` cases verify rejection before execution. They do not run a destructive payload.

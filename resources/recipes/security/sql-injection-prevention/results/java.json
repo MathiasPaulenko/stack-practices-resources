@@ -1,8 +1,8 @@
 {
   "stack": "java",
-  "driver": "postgresql-jdbc 42.7.7",
+  "driver": "postgresql-jdbc 42.7.7; jOOQ 3.19.15",
   "database_version": "PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
-  "verified_at": "2026-12-13T13:54:10.150048080Z",
+  "verified_at": "2026-12-13T14:52:11.208618924Z",
   "cases": [
     {
       "case": "classic_injection",
@@ -43,6 +43,14 @@
       "protected_outcome": "1 row returned",
       "passed": true,
       "details": "Both queries bind the pattern; only the escaped one treats % and _ as literals."
+    },
+    {
+      "case": "orm_raw_escape_hatch",
+      "input": "x' OR '1'='1",
+      "unprotected_outcome": "4 rows returned",
+      "protected_outcome": "0 rows returned",
+      "passed": true,
+      "details": "Interpolating into a jOOQ plain-SQL query reopens injection; a bind variable keeps the value as data."
     },
     {
       "case": "second_order_injection",

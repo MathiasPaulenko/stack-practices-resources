@@ -1,8 +1,8 @@
 {
   "stack": "python",
-  "driver": "psycopg 3.3.9",
+  "driver": "psycopg 3.3.9; SQLAlchemy 2.0.44",
   "database_version": "PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
-  "verified_at": "2026-12-13T13:54:07.969800+00:00",
+  "verified_at": "2026-12-13T14:52:08.684669+00:00",
   "cases": [
     {
       "case": "classic_injection",
@@ -43,6 +43,14 @@
       "protected_outcome": "1 row returned",
       "passed": true,
       "details": "Both queries bind the pattern; only the escaped one treats % and _ as literals."
+    },
+    {
+      "case": "orm_raw_escape_hatch",
+      "input": "x' OR '1'='1",
+      "unprotected_outcome": "4 rows returned",
+      "protected_outcome": "0 rows returned",
+      "passed": true,
+      "details": "Interpolating into SQLAlchemy text() reopens injection; bound parameters keep the value as data."
     },
     {
       "case": "second_order_injection",

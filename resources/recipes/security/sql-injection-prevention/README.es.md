@@ -2,7 +2,7 @@
 
 Harness ejecutable multi-stack para la receta [Prevención de inyección SQL con consultas parametrizadas](https://stackpractices.com/es/recipes/sql-injection-prevention/).
 
-El laboratorio levanta PostgreSQL 16.11 en Docker, ejecuta los mismos seis casos con Python (`psycopg`), Node.js (`pg`) y Java (JDBC), y guarda evidencia legible por máquinas además de una transcripción. Cada runner usa su propio schema y siembra las mismas filas, así que los resultados son comparables.
+El laboratorio levanta PostgreSQL 16.11 en Docker, ejecuta los mismos siete casos con Python (`psycopg` y SQLAlchemy), Node.js (`pg` y Sequelize) y Java (JDBC y jOOQ), y guarda evidencia legible por máquinas además de una transcripción. Cada runner usa su propio schema y siembra las mismas filas, así que los resultados son comparables.
 
 ## Qué verifica
 
@@ -13,6 +13,7 @@ El laboratorio levanta PostgreSQL 16.11 en Docker, ejecuta los mismos seis casos
 | `order_by_allowlist` | Una clave de orden maliciosa se rechaza antes de construir SQL. |
 | `sort_direction_allowlist` | Una dirección de orden maliciosa se rechaza antes de construir SQL. |
 | `like_wildcards` | Un patrón `LIKE` bindeado pero sin escape devuelve coincidencias de más; escapar `%` y `_` los trata como literales. |
+| `orm_raw_escape_hatch` | Interpolar en `text()` de SQLAlchemy, una consulta cruda de Sequelize o un fragmento SQL plano de jOOQ reabre la inyección; el binding del ORM mantiene el valor como dato. |
 | `second_order_injection` | Un valor insertado de forma segura puede inyectar después si otra consulta lo concatena. |
 
 Los casos de `ORDER BY` verifican el rechazo antes de la ejecución. No ejecutan un payload destructivo.

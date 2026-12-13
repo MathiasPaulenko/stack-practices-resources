@@ -1,6 +1,8 @@
 const fs = require('fs');
 const { Client } = require('pg');
+const { QueryTypes, Sequelize } = require('sequelize');
 const pgVersion = require('pg/package.json').version;
+const sequelizeVersion = require('sequelize/package.json').version;
 const {
   findActiveUsers,
   getUsersSorted,
@@ -64,6 +66,22 @@ async function searchUsersUnescaped(client, searchTerm) {
   return result.rows;
 }
 
+async function findUsersSequelizeInterpolated(sequelize, schema, email) {
+  validateSchema(schema);
+  return sequelize.query(
+    `SELECT id, name, email FROM ${schema}.users WHERE email = '${email}' AND active = true`,
+    { type: QueryTypes.SELECT },
+  );
+}
+
+async function findUsersSequelizeBound(sequelize, schema, email) {
+  validateSchema(schema);
+  return sequelize.query(
+    `SELECT id, name, email FROM ${schema}.users WHERE email = $1 AND active = true`,
+    { bind: [email], type: QueryTypes.SELECT },
+  );
+}
+
 function rowsLabel(count) {
   const noun = count === 1 ? 'row' : 'rows';
   return `${count} ${noun} returned`;
@@ -89,7 +107,7 @@ function caseResult(id, input, unprotectedOutcome, protectedOutcome, passed, det
   };
 }
 
-async function runCases(client) {
+async function runCases(client, sequelize, schema) {
   const cases = [];
 
   const [classicVulnerableOutcome, classicVulnerableRows] = await countOrError(
@@ -160,6 +178,17 @@ async function runCases(client) {
     'Both queries bind the pattern; only the escaped one treats % and _ as literals.',
   ));
 
+  const ormUnsafeRows = await findUsersSequelizeInterpolated(sequelize, schema, ATTACK);
+  const ormSafeRows = await findUsersSequelizeBound(sequelize, schema, ATTACK);
+  cases.push(caseResult(
+    'orm_raw_escape_hatch',
+    ATTACK,
+    rowsLabel(ormUnsafeRows.length),
+    rowsLabel(ormSafeRows.length),
+    ormUnsafeRows.length === 4 && ormSafeRows.length === 0,
+    'Interpolating into a Sequelize raw query reopens injection; bind keeps the value as data.',
+  ));
+
   await client.query(
     'INSERT INTO users (id, name, email, active, created_at) VALUES ($1, $2, $3, $4, $5)',
     [100, 'Mallory', ATTACK, true, '2026-01-06T10:00:00Z'],
@@ -184,7 +213,7 @@ function writeOutputs(payload) {
   fs.mkdirSync('/results', { recursive: true });
   fs.writeFileSync('/results/node.json', `${JSON.stringify(payload, null, 2)}\n`);
 
-  const lines = [`node harness — pg ${pgVersion} — ${payload.database_version}`];
+  const lines = [`node harness — ${payload.driver} — ${payload.database_version}`];
   for (const item of payload.cases) {
     const status = item.passed ? 'PASS' : 'FAIL';
     lines.push(`${status} ${item.case}: unprotected=${item.unprotected_outcome}; protected=${item.protected_outcome}`);
@@ -195,16 +224,17 @@ function writeOutputs(payload) {
 
 async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
+  const sequelize = new Sequelize(process.env.DATABASE_URL, { logging: false });
   await client.connect();
 
   try {
     const schema = process.env.LAB_SCHEMA || 'node_lab';
     await resetDatabase(client, schema);
     const versionResult = await client.query('SELECT version()');
-    const cases = await runCases(client);
+    const cases = await runCases(client, sequelize, schema);
     const payload = {
       stack: 'node',
-      driver: `pg ${pgVersion}`,
+      driver: `pg ${pgVersion}; Sequelize ${sequelizeVersion}`,
       database_version: versionResult.rows[0].version,
       verified_at: new Date().toISOString(),
       cases,
@@ -216,6 +246,7 @@ async function main() {
     }
   } finally {
     await client.end();
+    await sequelize.close();
   }
 }
 

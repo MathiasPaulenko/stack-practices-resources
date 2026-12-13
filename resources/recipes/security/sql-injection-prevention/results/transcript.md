@@ -1,10 +1,10 @@
 # SQL injection prevention harness transcript
 
-Generated: 2026-12-13T13:54:11.023452+00:00
+Generated: 2026-12-13T14:52:12.210809+00:00
 Database: PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
-Drivers: python = psycopg 3.3.9; node = pg 8.23.1; java = postgresql-jdbc 42.7.7
+Drivers: python = psycopg 3.3.9; SQLAlchemy 2.0.44; node = pg 8.23.1; Sequelize 6.37.8; java = postgresql-jdbc 42.7.7; jOOQ 3.19.15
 
-Every runner resets its own schema, seeds the same five users, and executes the same six cases.
+Every runner resets its own schema, seeds the same five users, and executes the same seven cases.
 The ORDER BY cases verify rejection before execution; they do not run destructive payloads.
 
 ## `classic_injection`
@@ -56,6 +56,16 @@ Sort direction accepts only ASC or DESC; anything else is rejected before SQL is
 | java | `50%_off` | 2 rows returned | 1 row returned | PASS |
 
 Both queries bind the pattern; only the escaped one treats % and _ as literals.
+
+## `orm_raw_escape_hatch`
+
+| Stack | Input | Without the guard | With the guard | Result |
+| --- | --- | --- | --- | --- |
+| python | `x' OR '1'='1` | 4 rows returned | 0 rows returned | PASS |
+| node | `x' OR '1'='1` | 4 rows returned | 0 rows returned | PASS |
+| java | `x' OR '1'='1` | 4 rows returned | 0 rows returned | PASS |
+
+Interpolating into SQLAlchemy text() reopens injection; bound parameters keep the value as data.
 
 ## `second_order_injection`
 

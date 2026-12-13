@@ -12,6 +12,7 @@ CASE_ORDER = [
     "order_by_allowlist",
     "sort_direction_allowlist",
     "like_wildcards",
+    "orm_raw_escape_hatch",
     "second_order_injection",
 ]
 
@@ -67,7 +68,7 @@ def write_transcript(results_dir, payloads, generated_at):
         f"Database: {database_version}",
         "Drivers: " + "; ".join(f"{stack} = {payloads[stack]['driver']}" for stack in STACKS),
         "",
-        "Every runner resets its own schema, seeds the same five users, and executes the same six cases.",
+        "Every runner resets its own schema, seeds the same five users, and executes the same seven cases.",
         "The ORDER BY cases verify rejection before execution; they do not run destructive payloads.",
         "",
     ]

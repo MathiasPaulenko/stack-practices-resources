@@ -1,7 +1,8 @@
-java harness — postgresql-jdbc 42.7.7 — PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+java harness — postgresql-jdbc 42.7.7; jOOQ 3.19.15 — PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
 PASS classic_injection: unprotected=4 rows returned; protected=0 rows returned
 PASS legitimate_apostrophe: unprotected=SQL syntax error; protected=1 row returned
 PASS order_by_allowlist: unprotected=payload becomes ORDER BY text; protected=rejected before execution
 PASS sort_direction_allowlist: unprotected=payload becomes sort direction text; protected=rejected before execution
 PASS like_wildcards: unprotected=2 rows returned; protected=1 row returned
+PASS orm_raw_escape_hatch: unprotected=4 rows returned; protected=0 rows returned
 PASS second_order_injection: unprotected=5 rows returned; protected=1 row returned

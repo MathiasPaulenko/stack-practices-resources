@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import psycopg
+import sqlalchemy
 
 from parameterized_queries import find_active_users, get_users_sorted, search_users_by_name
 
@@ -68,6 +69,33 @@ def search_users_unescaped(conn, search_term):
     ).fetchall()
 
 
+def sqlalchemy_database_url():
+    url = os.environ["DATABASE_URL"]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    return url
+
+
+def find_users_sqlalchemy_interpolated(engine, schema, email):
+    query = sqlalchemy.text(
+        "SELECT id, name, email "
+        f"FROM {schema}.users WHERE email = '{email}' AND active = true"
+    )
+    with engine.connect() as conn:
+        return conn.execute(query).fetchall()
+
+
+def find_users_sqlalchemy_bound(engine, schema, email):
+    query = sqlalchemy.text(
+        "SELECT id, name, email "
+        f"FROM {schema}.users WHERE email = :email AND active = true"
+    )
+    with engine.connect() as conn:
+        return conn.execute(query, {"email": email}).fetchall()
+
+
 def rows_label(count):
     noun = "row" if count == 1 else "rows"
     return f"{count} {noun} returned"
@@ -92,7 +120,7 @@ def case_result(case_id, case_input, unprotected, protected, passed, details):
     }
 
 
-def run_cases(conn):
+def run_cases(conn, engine, schema):
     cases = []
 
     vulnerable_outcome, vulnerable_rows = count_or_error(lambda: find_user_concatenated(conn, ATTACK))
@@ -169,6 +197,19 @@ def run_cases(conn):
         )
     )
 
+    orm_unsafe_rows = find_users_sqlalchemy_interpolated(engine, schema, ATTACK)
+    orm_safe_rows = find_users_sqlalchemy_bound(engine, schema, ATTACK)
+    cases.append(
+        case_result(
+            "orm_raw_escape_hatch",
+            ATTACK,
+            rows_label(len(orm_unsafe_rows)),
+            rows_label(len(orm_safe_rows)),
+            len(orm_unsafe_rows) == 4 and len(orm_safe_rows) == 0,
+            "Interpolating into SQLAlchemy text() reopens injection; bound parameters keep the value as data.",
+        )
+    )
+
     conn.execute(
         "INSERT INTO users (id, name, email, active, created_at) VALUES (%s, %s, %s, %s, %s)",
         (100, "Mallory", ATTACK, True, "2026-01-06T10:00:00Z"),
@@ -209,14 +250,18 @@ def write_outputs(payload):
 
 def main():
     schema = os.environ.get("LAB_SCHEMA", "python_lab")
-    with connect() as conn:
-        reset_database(conn, schema)
-        database_version = conn.execute("SELECT version()").fetchone()[0]
-        cases = run_cases(conn)
+    engine = sqlalchemy.create_engine(sqlalchemy_database_url())
+    try:
+        with connect() as conn:
+            reset_database(conn, schema)
+            database_version = conn.execute("SELECT version()").fetchone()[0]
+            cases = run_cases(conn, engine, schema)
+    finally:
+        engine.dispose()
 
     payload = {
         "stack": "python",
-        "driver": f"psycopg {psycopg.__version__}",
+        "driver": f"psycopg {psycopg.__version__}; SQLAlchemy {sqlalchemy.__version__}",
         "database_version": database_version,
         "verified_at": datetime.now(timezone.utc).isoformat(),
         "cases": cases,
