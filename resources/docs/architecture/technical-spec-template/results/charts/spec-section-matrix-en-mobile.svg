@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="740" viewBox="0 0 430 740" role="img" aria-labelledby="title desc">
+<title id="title">Coverage by document</title>
+<desc id="desc">Blue means substantive coverage under the coding rule. Columns: Alternatives, Drawbacks, Goals, Risks, Test plan, Rollout / rollback, Non-goals, Open questions, Acceptance / graduation, Implementation history, Approval metadata, Requirement IDs. Empty or N/A scaffold counts as absent. Directional sample, not an industry-wide estimate.</desc>
+<rect width="430" height="740" fill="#ffffff"/>
+<text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="23" font-weight="700" fill="#0f172a" text-anchor="start">Coverage by document</text>
+<text x="28.0" y="72.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Blue means substantive coverage under the coding rule</text>
+<text x="144.0" y="145.0" transform="rotate(52.0 144.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Alt</text>
+<text x="168.0" y="145.0" transform="rotate(52.0 168.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Draw</text>
+<text x="192.0" y="145.0" transform="rotate(52.0 192.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Goal</text>
+<text x="216.0" y="145.0" transform="rotate(52.0 216.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Risk</text>
+<text x="240.0" y="145.0" transform="rotate(52.0 240.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Test</text>
+<text x="264.0" y="145.0" transform="rotate(52.0 264.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Roll</text>
+<text x="288.0" y="145.0" transform="rotate(52.0 288.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">NonG</text>
+<text x="312.0" y="145.0" transform="rotate(52.0 312.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Open</text>
+<text x="336.0" y="145.0" transform="rotate(52.0 336.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Acc</text>
+<text x="360.0" y="145.0" transform="rotate(52.0 360.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Hist</text>
+<text x="384.0" y="145.0" transform="rotate(52.0 384.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Appr</text>
+<text x="408.0" y="145.0" transform="rotate(52.0 408.0 145.0)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="550" fill="#334155" text-anchor="end">Req</text>
+<rect x="20" y="164" width="390" height="30" rx="5" fill="#fbfdff"/>
+<text x="28.0" y="183.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">CockroachDB</text>
+<rect x="134" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="158" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="182" y="166" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="181.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="230" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="254" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="278" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="302" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="326" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="350" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="166" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="166" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<text x="28.0" y="213.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">KEP-3866</text>
+<rect x="134" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="196" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="326" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="350" y="196" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="360.0" y="211.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="374" y="196" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="196" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<rect x="20" y="224" width="390" height="30" rx="5" fill="#fbfdff"/>
+<text x="28.0" y="243.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">KEP-1880</text>
+<rect x="134" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="226" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="326" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="350" y="226" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="360.0" y="241.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="374" y="226" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="226" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<text x="28.0" y="273.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">KEP-2200</text>
+<rect x="134" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="256" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="326" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="350" y="256" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="360.0" y="271.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="374" y="256" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="256" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<rect x="20" y="284" width="390" height="30" rx="5" fill="#fbfdff"/>
+<text x="28.0" y="303.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">OS route</text>
+<rect x="134" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="286" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="302" y="286" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="326" y="286" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="350" y="286" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="286" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="384.0" y="301.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="398" y="286" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<text x="28.0" y="333.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">OS external</text>
+<rect x="134" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="312.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="326" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="350" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="360.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="374" y="316" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="384.0" y="331.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="398" y="316" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<rect x="20" y="344" width="390" height="30" rx="5" fill="#fbfdff"/>
+<text x="28.0" y="363.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">OS TLS</text>
+<rect x="134" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="312.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="326" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="336.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="350" y="346" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="346" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="384.0" y="361.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="398" y="346" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<text x="28.0" y="393.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">OS HSTS</text>
+<rect x="134" y="376" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="158" y="376" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="182" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="216.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="230" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="240.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="254" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="264.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="278" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="312.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="326" y="376" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="350" y="376" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="376" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="384.0" y="391.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="398" y="376" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<rect x="20" y="404" width="390" height="30" rx="5" fill="#fbfdff"/>
+<text x="28.0" y="423.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">Rust 2141</text>
+<rect x="134" y="406" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="421.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="406" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="421.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="406" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="421.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="406" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="230" y="406" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="254" y="406" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="278" y="406" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="421.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="406" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="312.0" y="421.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="326" y="406" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="350" y="406" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="406" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="406" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<text x="28.0" y="453.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">Rust 2349</text>
+<rect x="134" y="436" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="451.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="436" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="451.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="436" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="451.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="230" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="254" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="278" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="302" y="436" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="312.0" y="451.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="326" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="350" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="436" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="436" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<rect x="20" y="464" width="390" height="30" rx="5" fill="#fbfdff"/>
+<text x="28.0" y="483.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="550" fill="#334155" text-anchor="start">Rust 2535</text>
+<rect x="134" y="466" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144.0" y="481.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="158" y="466" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168.0" y="481.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="182" y="466" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="192.0" y="481.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="206" y="466" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="230" y="466" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="254" y="466" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="278" y="466" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="288.0" y="481.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="302" y="466" width="20" height="22" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="312.0" y="481.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">✓</text>
+<rect x="326" y="466" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="350" y="466" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="374" y="466" width="20" height="22" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="398" y="466" width="20" height="22" rx="4" fill="#fee2e2" stroke="#fecaca" stroke-width="1"/>
+<line x1="28" y1="506" x2="402" y2="506" stroke="#e2e8f0" stroke-width="1"/>
+<text x="28.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#0f172a" text-anchor="start">With content</text>
+<text x="144.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">9/11</text>
+<text x="168.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">9/11</text>
+<text x="192.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">11/11</text>
+<text x="216.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">7/11</text>
+<text x="240.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">7/11</text>
+<text x="264.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">7/11</text>
+<text x="288.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">8/11</text>
+<text x="312.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">6/11</text>
+<text x="336.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">5/11</text>
+<text x="360.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">4/11</text>
+<text x="384.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">4/11</text>
+<text x="408.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#dc2626" text-anchor="middle">0/11</text>
+<rect x="28" y="545" width="16" height="16" rx="4" fill="#2563eb" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50.0" y="558.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">substantive coverage</text>
+<rect x="28" y="569" width="16" height="16" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50.0" y="582.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">absent or N/A scaffold</text>
+<rect x="28" y="593" width="16" height="16" rx="4" fill="#fee2e2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50.0" y="606.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">absent in all 11 documents</text>
+<text x="28.0" y="640.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">Rows are the pinned corpus documents. Counts use the</text>
+<text x="28.0" y="658.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">same coding as the chart. Empty or N/A scaffold</text>
+<text x="28.0" y="676.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">counts as absent. Directional sample, not an</text>
+<text x="28.0" y="694.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">industry-wide estimate.</text>
+<text x="28.0" y="724.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">Source: corpus/corpus.csv</text>
+</svg>

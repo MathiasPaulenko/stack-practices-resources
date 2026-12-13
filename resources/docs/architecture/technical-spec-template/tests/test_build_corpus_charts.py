@@ -29,6 +29,28 @@ class CorpusChartTest(unittest.TestCase):
         self.assertIn("11 documentos de diseño/RFC públicos", svg)
         self.assertIn("IDs de requisitos", svg)
 
+    def test_matrix_svg_includes_document_rows_and_counts(self):
+        rows = charts.load_corpus(Path("corpus/corpus.csv"))
+        svg = charts.render_matrix(rows, lang="en", mobile=False)
+        self.assertIn("CockroachDB design", svg)
+        self.assertIn("KEP-3866 nftables", svg)
+        self.assertIn("Implementation history", svg)
+        self.assertIn("With content", svg)
+        self.assertIn("0/11", svg)
+
+    def test_mobile_matrix_uses_compact_rows_but_full_accessible_column_names(self):
+        rows = charts.load_corpus(Path("corpus/corpus.csv"))
+        svg = charts.render_matrix(rows, lang="en", mobile=True)
+        self.assertIn("Rust 2141", svg)
+        self.assertIn("Columns: Alternatives, Drawbacks, Goals", svg)
+
+    def test_spanish_matrix_is_localized(self):
+        rows = charts.load_corpus(Path("corpus/corpus.csv"))
+        svg = charts.render_matrix(rows, lang="es", mobile=False)
+        self.assertIn("Qué documentos públicos llevan cada sección", svg)
+        self.assertIn("Con contenido", svg)
+        self.assertIn("cobertura sustantiva", svg)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -15,7 +15,8 @@ Archivos complementarios para la [plantilla de spec técnica](https://stackpract
 | `corpus/corpus.csv` | Codificación manual de 11 design docs, enhancement proposals y RFCs públicos |
 | `corpus/methodology.md` | Criterios de selección, regla de codificación, URLs fijadas y límites de alcance |
 | `scripts/build_corpus_charts.py` | Generador sin dependencias de los SVG localizados del corpus |
-| `results/` | Salida del validador y gráficos generados en la corrida documentada |
+| `scripts/spec-validation-terminal.tape` | Cinta VHS que regenera el video de evidencia en terminal |
+| `results/` | Salida del validador, gráficos generados y captura terminal de la corrida documentada |
 | `tests/` | Suite pytest del validador y de la generación de gráficos |
 
 ## Validar una spec
@@ -45,6 +46,15 @@ python scripts/build_corpus_charts.py
 ```
 
 La suite de tests y el generador de gráficos se ejecutaron el 2026-12-13. Los SVG quedan en `results/charts/` y se copian al directorio `public/assets/images/` del sitio.
+
+Para regenerar la evidencia de terminal, instala VHS y ffmpeg y ejecuta:
+
+```bash
+vhs scripts/spec-validation-terminal.tape
+ffmpeg -y -sseof -0.1 -i results/captures/spec-validation-terminal.mp4 -frames:v 1 -update 1 results/captures/spec-validation-terminal-poster.webp
+```
+
+La captura es evidencia reproducible, no una maqueta: ejecuta el validador sobre los dos ejemplos rellenados y sobre el fixture roto a propósito. VHS y ffmpeg solo son dependencias de documentación; el validador sigue sin dependencias runtime.
 
 ## Límite del corpus
 

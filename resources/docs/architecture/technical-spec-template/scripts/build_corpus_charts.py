@@ -48,6 +48,16 @@ LABELS = {
         "source": "Source: corpus/corpus.csv · CockroachDB, Kubernetes, OpenShift, Rust",
         "mobile_source": "Source: corpus/corpus.csv",
         "percent_axis": "share of the 11 documents",
+        "matrix_title": "Which public documents carry each section",
+        "matrix_mobile_title": "Coverage by document",
+        "matrix_subtitle": "Blue cells mark substantive coverage under the conservative coding rule",
+        "matrix_mobile_subtitle": "Blue means substantive coverage under the coding rule",
+        "matrix_count_label": "With content",
+        "matrix_present": "substantive coverage",
+        "matrix_absent": "absent or N/A scaffold",
+        "matrix_never": "absent in all 11 documents",
+        "matrix_note": "Rows are the pinned corpus documents. Counts use the same coding as the frequency chart.",
+        "matrix_mobile_note": "Rows are the pinned corpus documents. Counts use the same coding as the chart.",
     },
     "es": {
         "alternatives": "Alternativas",
@@ -71,6 +81,16 @@ LABELS = {
         "source": "Fuente: corpus/corpus.csv · CockroachDB, Kubernetes, OpenShift, Rust",
         "mobile_source": "Fuente: corpus/corpus.csv",
         "percent_axis": "proporción de los 11 documentos",
+        "matrix_title": "Qué documentos públicos llevan cada sección",
+        "matrix_mobile_title": "Cobertura por documento",
+        "matrix_subtitle": "Las celdas azules marcan cobertura sustantiva bajo la regla conservadora de codificación",
+        "matrix_mobile_subtitle": "Azul significa cobertura sustantiva bajo la regla de codificación",
+        "matrix_count_label": "Con contenido",
+        "matrix_present": "cobertura sustantiva",
+        "matrix_absent": "ausente o scaffold N/A",
+        "matrix_never": "ausente en los 11 documentos",
+        "matrix_note": "Las filas son los documentos pineados del corpus. Los conteos usan la misma codificación que el gráfico de frecuencia.",
+        "matrix_mobile_note": "Las filas son los documentos pineados. Los conteos usan la misma codificación que el gráfico.",
     },
 }
 
@@ -78,11 +98,47 @@ COLORS = {
     "bar": "#2563eb",
     "bar_light": "#93c5fd",
     "zero": "#dc2626",
+    "zero_light": "#fee2e2",
+    "zero_border": "#fecaca",
     "text": "#334155",
     "heading": "#0f172a",
     "muted": "#64748b",
     "grid": "#e2e8f0",
     "panel": "#f8fafc",
+    "absent": "#f1f5f9",
+}
+
+DOC_LABELS = {
+    "cockroach-design": "CockroachDB design",
+    "kep-3866-nftables": "KEP-3866 nftables",
+    "kep-1880-service-cidrs": "KEP-1880 service CIDRs",
+    "kep-2200-externalips": "KEP-2200 externalIPs",
+    "os-route-admission": "OpenShift route admission",
+    "os-external-platform": "OpenShift external platform",
+    "os-centralized-tls": "OpenShift centralized TLS",
+    "os-global-hsts": "OpenShift global HSTS",
+    "rust-2141-registries": "Rust RFC 2141",
+    "rust-2349-pin": "Rust RFC 2349",
+    "rust-2535-or-patterns": "Rust RFC 2535",
+}
+
+MOBILE_DOC_LABELS = {
+    "cockroach-design": "CockroachDB",
+    "kep-3866-nftables": "KEP-3866",
+    "kep-1880-service-cidrs": "KEP-1880",
+    "kep-2200-externalips": "KEP-2200",
+    "os-route-admission": "OS route",
+    "os-external-platform": "OS external",
+    "os-centralized-tls": "OS TLS",
+    "os-global-hsts": "OS HSTS",
+    "rust-2141-registries": "Rust 2141",
+    "rust-2349-pin": "Rust 2349",
+    "rust-2535-or-patterns": "Rust 2535",
+}
+
+MATRIX_SHORT_LABELS = {
+    "en": ["Alt", "Draw", "Goal", "Risk", "Test", "Roll", "NonG", "Open", "Acc", "Hist", "Appr", "Req"],
+    "es": ["Alt", "Desv", "Obj", "Ries", "Prueb", "Roll", "NoObj", "Preg", "Acep", "Hist", "Aprob", "IDs"],
 }
 
 
@@ -124,6 +180,115 @@ def wrap_note(note: str, width: int) -> list[str]:
     if current:
         lines.append(current)
     return lines
+
+
+def svg_rotated_text(x: float, y: float, content: str, size: int, color: str, angle: float, weight: int = 400, anchor: str = "start") -> str:
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}" transform="rotate({angle:.1f} {x:.1f} {y:.1f})" '
+        f'font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="{size}" font-weight="{weight}" '
+        f'fill="{color}" text-anchor="{anchor}">{esc(content)}</text>'
+    )
+
+
+def render_matrix(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
+    labels = LABELS[lang]
+    freq = frequencies(rows)
+    width = 430 if mobile else 980
+    height = 740 if mobile else 720
+    left = 132 if mobile else 240
+    column_width = 24 if mobile else 56
+    cell_width = column_width - 4
+    cell_height = 22 if mobile else 24
+    header_y = 145 if mobile else 158
+    top = 166 if mobile else 176
+    row_height = 30 if mobile else 32
+
+    title = labels["matrix_mobile_title" if mobile else "matrix_title"]
+    subtitle = labels["matrix_mobile_subtitle" if mobile else "matrix_subtitle"]
+    caveat = labels["mobile_caveat" if mobile else "caveat"]
+    note = labels["matrix_mobile_note" if mobile else "matrix_note"]
+    source = labels["mobile_source" if mobile else "source"]
+    column_names = ", ".join(labels[column] for column in COLUMNS)
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{esc(title)}</title>',
+        f'<desc id="desc">{esc(subtitle + ". Columns: " + column_names + ". " + caveat)}</desc>',
+        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+        svg_text(28, 44, title, 23 if mobile else 28, COLORS["heading"], 700),
+        svg_text(28, 72, subtitle, 12 if mobile else 14, COLORS["muted"]),
+    ]
+
+    short_labels = MATRIX_SHORT_LABELS[lang]
+    for index, column in enumerate(COLUMNS):
+        center_x = left + index * column_width + column_width / 2
+        header = short_labels[index] if mobile else labels[column]
+        parts.append(
+            svg_rotated_text(
+                center_x,
+                header_y,
+                header,
+                9 if mobile else 11,
+                COLORS["text"],
+                52 if mobile else 42,
+                550,
+                anchor="end",
+            )
+        )
+
+    doc_labels = MOBILE_DOC_LABELS if mobile else DOC_LABELS
+    for row_index, row in enumerate(rows):
+        y = top + row_index * row_height
+        if row_index % 2 == 0:
+            parts.append(f'<rect x="20" y="{y - 2}" width="{width - 40}" height="{row_height}" rx="5" fill="#fbfdff"/>')
+        label = doc_labels.get(row["document"], row["document"])
+        parts.append(svg_text(28, y + 17, label, 10 if mobile else 12, COLORS["text"], 550))
+        for column_index, column in enumerate(COLUMNS):
+            x = left + column_index * column_width + 2
+            present = row[column] == "1"
+            never_present = freq[column][0] == 0
+            fill = COLORS["bar"] if present else COLORS["zero_light"] if never_present else COLORS["absent"]
+            stroke = COLORS["zero_border"] if never_present else COLORS["grid"]
+            parts.append(f'<rect x="{x}" y="{y}" width="{cell_width}" height="{cell_height}" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="1"/>')
+            if present:
+                parts.append(svg_text(x + cell_width / 2, y + cell_height / 2 + 4, "✓", 10 if mobile else 12, "#ffffff", 700, anchor="middle"))
+
+    matrix_bottom = top + row_height * len(rows)
+    count_y = matrix_bottom + 28
+    parts.append(f'<line x1="28" y1="{matrix_bottom + 10}" x2="{width - 28}" y2="{matrix_bottom + 10}" stroke="{COLORS["grid"]}" stroke-width="1"/>')
+    parts.append(svg_text(28, count_y, labels["matrix_count_label"], 10 if mobile else 12, COLORS["heading"], 650))
+    for index, column in enumerate(COLUMNS):
+        center_x = left + index * column_width + column_width / 2
+        count = freq[column][0]
+        color = COLORS["zero"] if count == 0 else COLORS["bar"]
+        parts.append(svg_text(center_x, count_y, f"{count}/11", 9 if mobile else 11, color, 700, anchor="middle"))
+
+    legend_y = count_y + 34
+    if mobile:
+        legend_items = [
+            (28, legend_y, COLORS["bar"], labels["matrix_present"]),
+            (28, legend_y + 24, COLORS["absent"], labels["matrix_absent"]),
+            (28, legend_y + 48, COLORS["zero_light"], labels["matrix_never"]),
+        ]
+    else:
+        legend_items = [
+            (28, legend_y, COLORS["bar"], labels["matrix_present"]),
+            (250, legend_y, COLORS["absent"], labels["matrix_absent"]),
+            (500, legend_y, COLORS["zero_light"], labels["matrix_never"]),
+        ]
+    for x, y, color, label in legend_items:
+        parts.append(f'<rect x="{x}" y="{y - 13}" width="16" height="16" rx="4" fill="{color}" stroke="{COLORS["grid"]}" stroke-width="1"/>')
+        parts.append(svg_text(x + 22, y, label, 10 if mobile else 11, COLORS["muted"]))
+
+    note_y = legend_y + (82 if mobile else 38)
+    note_width = 52 if mobile else 104
+    note_lines = wrap_note(note + " " + caveat, note_width)
+    for offset, line in enumerate(note_lines):
+        parts.append(svg_text(28, note_y + offset * 18, line, 11 if mobile else 12, COLORS["muted"]))
+    source_y = note_y + len(note_lines) * 18 + 12
+    parts.append(svg_text(28, source_y, source, 10 if mobile else 11, COLORS["muted"]))
+    parts.append("</svg>")
+    return "\n".join(parts)
 
 
 def render_chart(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
@@ -203,10 +368,11 @@ def write_charts(out_dir: Path) -> list[Path]:
     written: list[Path] = []
     for lang in ("en", "es"):
         for mobile in (False, True):
-            name = f"spec-section-frequency-{lang}-{'mobile' if mobile else 'desktop'}.svg"
-            path = out_dir / name
-            path.write_text(render_chart(rows, lang=lang, mobile=mobile), encoding="utf-8")
-            written.append(path)
+            variant = "mobile" if mobile else "desktop"
+            for stem, renderer in (("spec-section-frequency", render_chart), ("spec-section-matrix", render_matrix)):
+                path = out_dir / f"{stem}-{lang}-{variant}.svg"
+                path.write_text(renderer(rows, lang=lang, mobile=mobile), encoding="utf-8")
+                written.append(path)
     return written
 
 

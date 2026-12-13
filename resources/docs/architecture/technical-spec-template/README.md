@@ -15,7 +15,8 @@ Companion files for the [technical spec template](https://stackpractices.com/doc
 | `corpus/corpus.csv` | Manual coding of 11 public design docs, enhancement proposals, and RFCs |
 | `corpus/methodology.md` | Selection criteria, coding rule, pinned source URLs, and scope limits |
 | `scripts/build_corpus_charts.py` | Dependency-free generator for the localized corpus SVGs |
-| `results/` | Validator output and generated charts from the documented run |
+| `scripts/spec-validation-terminal.tape` | VHS tape that regenerates the terminal evidence video |
+| `results/` | Validator output, generated charts, and terminal capture assets from the documented run |
 | `tests/` | Pytest suite for the validator and chart generation |
 
 ## Validate a spec
@@ -45,6 +46,15 @@ python scripts/build_corpus_charts.py
 ```
 
 The test suite and chart generator were run on 2026-12-13. Chart SVGs are written to `results/charts/` and mirrored into the website's `public/assets/images/` directory.
+
+To regenerate the terminal evidence, install VHS and ffmpeg, then run:
+
+```bash
+vhs scripts/spec-validation-terminal.tape
+ffmpeg -y -sseof -0.1 -i results/captures/spec-validation-terminal.mp4 -frames:v 1 -update 1 results/captures/spec-validation-terminal-poster.webp
+```
+
+The capture is reproducible evidence, not a mockup: it runs the validator against both filled examples and the intentionally broken fixture. VHS and ffmpeg are documentation dependencies only; the validator itself stays dependency-free.
 
 ## Corpus caveat
 
