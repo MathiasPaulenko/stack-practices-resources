@@ -123,12 +123,16 @@ def ensure_platform():
     kubectl("-n", "monitoring", "rollout", "status", "deployment/prometheus", "--timeout=180s")
 
     crd_check = kubectl("get", "crd", "rollouts.argoproj.io", check=False)
-    if crd_check.returncode != 0:
+    controller_check = kubectl("-n", "argo-rollouts", "get", "deployment", "argo-rollouts", check=False)
+    if crd_check.returncode != 0 or controller_check.returncode != 0:
         print(f"installing Argo Rollouts {ARGO_VERSION}")
+        kubectl("create", "namespace", "argo-rollouts", check=False)
         kubectl(
             "apply",
             "--server-side",
             "--force-conflicts",
+            "-n",
+            "argo-rollouts",
             "-f",
             ARGO_INSTALL_URL,
         )
