@@ -1,0 +1,8 @@
+$ node src/failure_lab.js
+shallow snapshot tags: ["x","corrupted"]
+deep snapshot tags: ["x"]
+naive redo after new branch: AB
+guarded redo after new branch: AC
+schema v0 restore: Unsupported memento version 0
+serialized keys: content
+flush survived serialization: undefined

@@ -1,0 +1,6 @@
+$ javac -d /tmp/memento-classes src/MementoDemo.java probes/CaretakerPeeking.java
+probes/CaretakerPeeking.java:3: error: EditorMemento has private access in TextEditor
+        System.out.println((TextEditor.EditorMemento) snapshot);
+                                      ^
+1 error
+[exit 1]

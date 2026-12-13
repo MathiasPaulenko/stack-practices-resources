@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-13T05:33:15.035244+00:00",
+  "python": "3.15.2",
+  "node": "v26.13.1",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+  "java_image": "eclipse-temurin:21-jdk",
+  "probes": [
+    {
+      "output": "outputs/opacity-python.txt",
+      "command": "python src/opacity_probe.py",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/opacity-node.txt",
+      "command": "node src/opacity_probe.js",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/opacity-typescript.txt",
+      "command": "node --experimental-strip-types src/opacity_typescript.ts",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/failure-lab-node.txt",
+      "command": "node src/failure_lab.js",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/tests-python.txt",
+      "command": "python -m unittest discover -s tests -p 'test_*.py'",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/tests-node.txt",
+      "command": "node --test tests/memento_pattern.test.js",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/java-demo.txt",
+      "command": "javac -d /tmp/memento-classes src/MementoDemo.java && java -cp /tmp/memento-classes MementoDemo",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/opacity-java.txt",
+      "command": "javac -d /tmp/memento-classes src/MementoDemo.java probes/CaretakerPeeking.java",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    }
+  ],
+  "status": "passed"
+}

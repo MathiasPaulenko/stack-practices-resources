@@ -1,11 +1,13 @@
 // Memento pattern — text editor undo stack (no dependencies, Node 18+).
-// Originator (TextEditor) produces frozen snapshots (EditorMemento);
+// Originator (TextEditor) produces opaque snapshots (EditorMemento);
 // the Caretaker (History) stores them without reading their contents.
+
+const mementoStates = new WeakMap();
 
 class EditorMemento {
   constructor(content, cursor, version = 1) {
     // Freeze so neither the caretaker nor a stray bug can rewrite history.
-    this._state = Object.freeze({ content, cursor, version });
+    mementoStates.set(this, Object.freeze({ content, cursor, version }));
   }
 }
 
@@ -34,15 +36,23 @@ class TextEditor {
   }
 
   restore(memento) {
-    if (memento._state.version !== TextEditor.SCHEMA_VERSION) {
-      throw new Error(`Unsupported memento version ${memento._state.version}`);
+    const state = mementoStates.get(memento);
+    if (!state) {
+      throw new Error("Snapshot does not belong to this memento implementation");
     }
-    this._content = memento._state.content;
-    this._cursor = memento._state.cursor;
+    if (state.version !== TextEditor.SCHEMA_VERSION) {
+      throw new Error(`Unsupported memento version ${state.version}`);
+    }
+    this._content = state.content;
+    this._cursor = state.cursor;
   }
 
   get content() {
     return this._content;
+  }
+
+  get cursor() {
+    return this._cursor;
   }
 }
 

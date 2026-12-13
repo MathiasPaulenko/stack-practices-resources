@@ -1,0 +1,14 @@
+$ node --test tests/memento_pattern.test.js
+✔ snapshot hides its state from caretaker code (0.8033ms)
+✔ restore is symmetric for content and cursor (0.148ms)
+✔ mid-text insertion preserves the tail (0.0719ms)
+✔ restore rejects an unsupported schema version (0.2681ms)
+✔ bounded history drops the oldest snapshot (0.4951ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.0036
