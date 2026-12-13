@@ -175,7 +175,7 @@ def render_mobile(payload, lang):
     date = payload["metadata"]["generated_at"][:10]
     failures = metric_rows(payload, "v2_error_requests")
     times = metric_rows(payload, "trigger_to_last_v2_s")
-    bar_x, bar_w = 118, 220
+    bar_x, bar_w = 136, 202
 
     body = text(18, 32, c["mobile_title"], 18, COLORS["heading"], weight=700)
     body += text(18, 54, c["mobile_subtitle"].replace("{date}", date), 10, COLORS["muted"])
@@ -201,7 +201,10 @@ def render_mobile(payload, lang):
     max_time = nice_max(max(row["max"] for row in times))
     body += panel(failures, max_fail, 88, c["failures"], c["failure_axis"], "")
     body += panel(times, max_time, 348, c["containment"], c["mobile_containment_axis"], "s")
-    body += text(18, 600, c["mobile_note"], 9, COLORS["muted"])
+    note_parts = c["mobile_note"].split(". ", 1)
+    body += text(18, 590, note_parts[0] + ".", 9, COLORS["muted"])
+    if len(note_parts) > 1:
+        body += text(18, 604, note_parts[1], 9, COLORS["muted"])
     return svg(width, height, c["mobile_title"], body)
 
 
