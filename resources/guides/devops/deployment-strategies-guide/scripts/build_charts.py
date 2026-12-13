@@ -72,11 +72,10 @@ def text(x, y, value, size=11, fill=None, anchor=None, weight=None):
     return f"<text {attrs}>{esc(value)}</text>"
 
 
-def fmt(value, unit=""):
-    if value >= 10:
-        rendered = f"{value:.1f}".rstrip("0").rstrip(".")
-    else:
-        rendered = f"{value:.2f}".rstrip("0").rstrip(".")
+def fmt(value, unit="", lang="en"):
+    rendered = f"{value:.2f}".rstrip("0").rstrip(".")
+    if lang == "es":
+        rendered = rendered.replace(".", ",")
     return rendered + unit
 
 
@@ -161,9 +160,9 @@ def render_desktop(payload, lang):
         body += text(24, y + 14, c["share"].format(share=fail["share"]), 10, COLORS["muted"])
         body += text(24, y + 30, c["capacity"].format(capacity=fail["capacity"]), 10, COLORS["muted"])
         body += whisker(fail_x, y, fail_scale, fail, color)
-        body += text(fail_x + fail["max"] * fail_scale + 8, y + 12, fmt(fail["median"]), 11, COLORS["heading"], weight=700)
+        body += text(fail_x + fail["max"] * fail_scale + 8, y + 12, fmt(fail["median"], lang=lang), 11, COLORS["heading"], weight=700)
         body += whisker(time_x, y, time_scale, duration, color)
-        body += text(time_x + duration["max"] * time_scale + 8, y + 12, fmt(duration["median"], "s"), 11, COLORS["heading"], weight=700)
+        body += text(time_x + duration["max"] * time_scale + 8, y + 12, fmt(duration["median"], "s", lang), 11, COLORS["heading"], weight=700)
 
     body += text(24, 435, c["note"], 10, COLORS["muted"])
     return svg(width, height, c["title"], body)
@@ -194,7 +193,7 @@ def render_mobile(payload, lang):
             out += text(18, y + 7, c["labels"][row["arm"]], 11, COLORS["heading"], weight=700)
             out += text(18, y + 22, c["share"].format(share=row["share"]), 9, COLORS["muted"])
             out += whisker(bar_x, y, scale, row, color)
-            out += text(bar_x + row["max"] * scale + 6, y + 12, fmt(row["median"], unit), 10, COLORS["heading"], weight=700)
+            out += text(bar_x + row["max"] * scale + 6, y + 12, fmt(row["median"], unit, lang), 10, COLORS["heading"], weight=700)
         return out
 
     max_fail = nice_max(max(row["max"] for row in failures))

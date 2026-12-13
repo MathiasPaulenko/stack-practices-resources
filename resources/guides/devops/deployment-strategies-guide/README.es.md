@@ -6,12 +6,12 @@ El artefacto principal es un experimento reproducible de Kubernetes: el mismo se
 
 ## Qué mide el experimento
 
-- Porcentaje máximo de requests respondidas por la versión defectuosa
+- Porcentaje máximo de requests respondidas por la versión defectuosa, medido como la mayor fracción de v2 en un intervalo de un segundo con al menos 10 respuestas
 - Requests totales y fallidas servidas por esa versión
 - Tiempo desde activar la release hasta la primera respuesta defectuosa
 - Tiempo desde el primer error observado hasta la detección
 - Tiempo desde el rollback/abort hasta la última respuesta defectuosa
-- Pico de pods y capacidad asignada durante la release
+- Pico de pods y capacidad asignada durante la release, normalizada contra el baseline de servicio de cada brazo
 
 La versión defectuosa devuelve HTTP 500 en una de cada tres requests en cada pod malo. El generador de carga se ejecuta dentro del clúster y envía 30 requests por segundo por defecto.
 

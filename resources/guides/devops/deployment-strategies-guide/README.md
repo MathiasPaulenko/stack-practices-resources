@@ -6,12 +6,12 @@ The main artifact is a reproducible Kubernetes experiment: the same stateless se
 
 ## What the experiment measures
 
-- Maximum share of requests answered by the defective version
+- Maximum share of requests answered by the defective version, measured as the largest v2 fraction in a one-second bucket with at least 10 responses
 - Requests and failed requests served by that version
 - Time from release trigger to the first defective response
 - Time from the first observed error to detection
 - Time from rollback/abort to the last defective response
-- Peak pod count and capacity allocated during the release
+- Peak pod count and capacity allocated during the release, normalized to each arm's serving baseline
 
 The defective version returns HTTP 500 for every third request on each bad pod. The load generator runs inside the cluster and sends 30 requests per second by default.
 
