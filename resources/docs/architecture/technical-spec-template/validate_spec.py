@@ -346,7 +346,7 @@ def validate_markdown(text: str, source: str = "<stdin>") -> ValidationResult:
         )
         if keyword in cross_cutting
     ]
-    if cross_cutting and len(concerns) < 2:
+    if "cross-cutting concerns" in sections and len(concerns) < 2:
         findings.append(
             Finding(
                 "error",

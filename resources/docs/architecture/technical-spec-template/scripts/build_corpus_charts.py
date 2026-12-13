@@ -132,7 +132,7 @@ def render_chart(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
     width = 430 if mobile else 980
     height = 815 if mobile else 720
     left = 158 if mobile else 255
-    right = 26 if mobile else 72
+    right = 78 if mobile else 72
     top = 142 if mobile else 136
     row_height = 43 if mobile else 39
     bar_height = 20 if mobile else 18
@@ -149,13 +149,13 @@ def render_chart(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
         f'<desc id="desc">{esc(subtitle + ". " + caveat)}</desc>',
         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
         svg_text(28, 44, title, 24 if mobile else 28, COLORS["heading"], 700),
-        svg_text(28, 72, subtitle, 12 if mobile else 14, COLORS["muted"]),
+        svg_text(28, 72, subtitle, 13 if mobile else 14, COLORS["muted"]),
     ]
 
     for tick in (0, 25, 50, 75, 100):
         x = left + max_bar * tick / 100
         parts.append(f'<line x1="{x:.1f}" y1="{top - 18}" x2="{x:.1f}" y2="{top + row_height * len(COLUMNS) - 8}" stroke="{COLORS["grid"]}" stroke-width="1"/>')
-        parts.append(svg_text(x, top - 24, f"{tick}%", 10, COLORS["muted"], anchor="middle"))
+        parts.append(svg_text(x, top - 24, f"{tick}%", 11 if mobile else 10, COLORS["muted"], anchor="middle"))
 
     for index, column in enumerate(COLUMNS):
         count, percent = freq[column]
@@ -167,7 +167,7 @@ def render_chart(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
             label_lines = wrap_note(labels[column], 20)
             first_y = y + 8 if len(label_lines) > 1 else label_y
             for line_index, label_line in enumerate(label_lines[:2]):
-                parts.append(svg_text(left - 12, first_y + line_index * 13, label_line, 11, COLORS["text"], 550, anchor="end"))
+                parts.append(svg_text(left - 12, first_y + line_index * 15, label_line, 14, COLORS["text"], 550, anchor="end"))
         else:
             parts.append(svg_text(left - 12, label_y, labels[column], 13, COLORS["text"], 550, anchor="end"))
         parts.append(f'<rect x="{left}" y="{y}" width="{max_bar}" height="{bar_height}" rx="4" fill="{COLORS["panel"]}"/>')
@@ -178,16 +178,21 @@ def render_chart(rows: list[dict[str, str]], lang: str, mobile: bool) -> str:
         value = f"{percent}% ({count}/11)"
         value_x = left + bar_width + 8 if percent < 88 else left + bar_width - 8
         anchor = "start" if percent < 88 else "end"
-        value_color = COLORS["zero"] if percent == 0 else COLORS["text"]
-        parts.append(svg_text(value_x, label_y, value, 11 if mobile else 12, value_color, 650, anchor=anchor))
+        if percent == 0:
+            value_color = COLORS["zero"]
+        elif percent >= 88:
+            value_color = "#ffffff"
+        else:
+            value_color = COLORS["text"]
+        parts.append(svg_text(value_x, label_y, value, 14 if mobile else 12, value_color, 650, anchor=anchor))
 
     note_y = top + row_height * len(COLUMNS) + 34
     note_width = 48 if mobile else 100
     for offset, line in enumerate(wrap_note(caveat, note_width)):
-        parts.append(svg_text(28, note_y + offset * 18, line, 12 if mobile else 13, COLORS["muted"]))
+        parts.append(svg_text(28, note_y + offset * 18, line, 13 if mobile else 13, COLORS["muted"]))
     source_y = note_y + len(wrap_note(caveat, note_width)) * 18 + 14
-    parts.append(svg_text(28, source_y, source, 11, COLORS["muted"]))
-    parts.append(svg_text(28, source_y + 24, labels["percent_axis"], 10, COLORS["muted"]))
+    parts.append(svg_text(28, source_y, source, 12 if mobile else 11, COLORS["muted"]))
+    parts.append(svg_text(28, source_y + 24, labels["percent_axis"], 11 if mobile else 10, COLORS["muted"]))
     parts.append("</svg>")
     return "\n".join(parts)
 

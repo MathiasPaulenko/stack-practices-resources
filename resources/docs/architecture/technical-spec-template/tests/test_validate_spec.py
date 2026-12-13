@@ -176,6 +176,13 @@ def test_rollback_needs_trigger_and_action():
     assert not result.ok
     assert "weak-rollback-plan" in rules(result)
 
+
+def test_blank_cross_cutting_section_fails():
+    spec = MINIMAL_VALID_SPEC.replace("- Security: imported rows keep the same tenant authorization checks as the synchronous path.\n- Observability: emit `import.replay.started` and `import.replay.failed` metrics with tenant and import IDs.\n- Cost: checkpoint storage is small compared with order payload storage.\n", "")
+    result = validate_markdown(spec, source="blank-cross-cutting.md")
+    assert not result.ok
+    assert "thin-cross-cutting" in rules(result)
+
 def test_companion_example_is_clean():
     text = Path("example-filled-spec.md").read_text(encoding="utf-8")
     result = validate_markdown(text, source="example-filled-spec.md")

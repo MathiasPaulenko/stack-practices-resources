@@ -21,8 +21,8 @@ Each column is coded `1` only when the document contains substantive content for
 
 Column meanings:
 
-- `goals`: explicit goals or design objectives.
-- `non_goals`: substantive exclusions or non-goals.
+- `goals`: explicit goals, aims, or design objectives. A general motivation paragraph is not enough; the objective itself must be stated.
+- `non_goals`: substantive exclusions or non-goals, whether in a dedicated section or in explicit scope statements such as "this RFC is not proposing...".
 - `alternatives`: real rejected alternatives or rationale against other designs.
 - `drawbacks`: substantive costs, downsides, or trade-offs of the chosen design.
 - `open_questions`: unresolved/open questions, including resolved questions still visible in the document.
