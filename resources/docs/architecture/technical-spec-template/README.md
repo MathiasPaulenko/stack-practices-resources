@@ -47,7 +47,7 @@ python scripts/build_corpus_charts.py
 
 The test suite and chart generator were run on 2026-12-13. Chart SVGs are written to `results/charts/` and mirrored into the website's `public/assets/images/` directory.
 
-To regenerate the terminal evidence, install VHS and ffmpeg, then run:
+To regenerate the terminal evidence, install VHS and ffmpeg, then run these commands from this directory:
 
 ```bash
 vhs scripts/spec-validation-terminal.tape

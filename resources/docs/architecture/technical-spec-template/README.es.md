@@ -47,7 +47,7 @@ python scripts/build_corpus_charts.py
 
 La suite de tests y el generador de gráficos se ejecutaron el 2026-12-13. Los SVG quedan en `results/charts/` y se copian al directorio `public/assets/images/` del sitio.
 
-Para regenerar la evidencia de terminal, instala VHS y ffmpeg y ejecuta:
+Para regenerar la evidencia de terminal, instala VHS y ffmpeg y ejecuta estos comandos desde este directorio:
 
 ```bash
 vhs scripts/spec-validation-terminal.tape

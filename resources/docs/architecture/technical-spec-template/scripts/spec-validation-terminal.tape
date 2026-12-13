@@ -11,7 +11,6 @@ Set PlaybackSpeed 1.15
 Output results/captures/spec-validation-terminal.mp4
 
 Hide
-Type "cd /d/Proyectos/codigo/stack-practices-resources/resources/docs/architecture/technical-spec-template" Enter
 Type "clear" Enter
 Show
 
