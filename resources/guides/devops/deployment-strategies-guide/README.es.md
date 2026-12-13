@@ -65,6 +65,8 @@ La primera ejecución crea el clúster kind `deployment-strategies-lab`, compila
 | `results/raw/deployment-strategies-measurements-*-run-*.log` | Una fila CSV por request HTTP: timestamp, status, versión, latencia |
 | `results/raw/deployment-strategies-measurements-*-run-*-pods.json` | Muestras de cantidad de pods durante la corrida |
 | `results/charts/deployment-control-loop-*.svg` | Gráficos localizados desktop y mobile generados desde el resumen JSON |
+| `results/charts/deployment-traffic-timeline-*.svg` | Gráficos localizados de tráfico segundo a segundo, construidos desde logs crudos de requests para corridas medianas representativas |
+| `results/charts/deployment-capacity-timeline-*.svg` | Gráficos localizados de capacidad en el tiempo, construidos desde muestras crudas de pods para las mismas corridas representativas |
 | `results/captures/deployment-canary-abort.mp4` | Captura terminal recortada de la corrida canary 10 |
 
 ## Evidencia de la captura terminal

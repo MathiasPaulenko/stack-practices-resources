@@ -5,7 +5,10 @@ import argparse
 import html
 import json
 import math
+import statistics
 from pathlib import Path
+
+from run_experiment import SERVING_REPLICAS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,6 +58,88 @@ COPY = {
     },
 }
 
+TRAFFIC_COPY = {
+    "en": {
+        "title": "Measured traffic, second by second",
+        "mobile_title": "Measured traffic by second",
+        "subtitle": "Stacked one-second buckets from raw request logs · representative runs closest to the median zero-v2 time · 30 rps target",
+        "mobile_subtitle": "Raw one-second buckets · representative median runs · 30 rps target",
+        "stable": "stable v1 responses",
+        "v2ok": "v2 responses without error",
+        "v2err": "v2 HTTP 500 responses",
+        "mobile_stable": "stable v1",
+        "mobile_v2ok": "v2 without error",
+        "mobile_v2err": "v2 HTTP 500",
+        "detection": "detection",
+        "zero": "zero v2",
+        "responses": "responses/s",
+        "seconds": "seconds from trigger",
+        "run": "run {run}",
+        "errors": "{errors} failed v2",
+        "note_runs": "Representative runs: rolling {rolling}, blue-green {bluegreen}, canary {canary}.",
+        "note_meaning": "Gray traffic after the zero-v2 marker shows the reversal; red segments are failed v2 responses.",
+        "mobile_note": "Representative median runs. Gray traffic after zero v2 shows reversal.",
+    },
+    "es": {
+        "title": "Tráfico medido, segundo a segundo",
+        "mobile_title": "Tráfico medido por segundo",
+        "subtitle": "Intervalos de un segundo apilados desde logs crudos · corridas representativas más cercanas a la mediana de cero v2 · objetivo de 30 rps",
+        "mobile_subtitle": "Intervalos crudos de un segundo · corridas medianas representativas · objetivo de 30 rps",
+        "stable": "respuestas estables de v1",
+        "v2ok": "respuestas v2 sin error",
+        "v2err": "respuestas v2 HTTP 500",
+        "mobile_stable": "v1 estable",
+        "mobile_v2ok": "v2 sin error",
+        "mobile_v2err": "v2 HTTP 500",
+        "detection": "detección",
+        "zero": "cero v2",
+        "responses": "respuestas/s",
+        "seconds": "segundos desde el disparo",
+        "run": "corrida {run}",
+        "errors": "{errors} v2 fallidas",
+        "note_runs": "Corridas representativas: rolling {rolling}, blue-green {bluegreen}, canary {canary}.",
+        "note_meaning": "El tráfico gris tras el marcador de cero v2 muestra la reversión; los segmentos rojos son respuestas v2 fallidas.",
+        "mobile_note": "Corridas medianas representativas. El gris tras cero v2 muestra la reversión.",
+    },
+}
+
+CAPACITY_COPY = {
+    "en": {
+        "title": "Allocated capacity during the same runs",
+        "mobile_title": "Capacity during the same runs",
+        "subtitle": "Total pods normalized to serving baseline · raw pod-count samples · same representative median runs",
+        "mobile_subtitle": "Pods vs serving baseline · raw samples · same median runs",
+        "detection": "detection",
+        "zero": "zero v2",
+        "run": "run {run}",
+        "peak": "peak {peak}×",
+        "mean": "15s mean {mean}×",
+        "baseline_axis": "× serving baseline",
+        "seconds": "seconds from trigger",
+        "note_runs": "Representative runs: rolling {rolling}, blue-green {bluegreen}, canary {canary}.",
+        "note_meaning": "The step height is allocated pods divided by each arm's normal serving capacity.",
+        "note_warm": "Blue-green's flat 2.00× line is warm duplication, not a measurement artifact.",
+        "mobile_note": "Step height is allocated pods divided by normal serving capacity. Blue-green stays warm for the whole window.",
+    },
+    "es": {
+        "title": "Capacidad asignada durante las mismas corridas",
+        "mobile_title": "Capacidad durante las mismas corridas",
+        "subtitle": "Pods totales normalizados contra la capacidad de servicio · muestras crudas de pods · mismas corridas medianas representativas",
+        "mobile_subtitle": "Pods vs capacidad de servicio · muestras crudas · mismas corridas medianas",
+        "detection": "detección",
+        "zero": "cero v2",
+        "run": "corrida {run}",
+        "peak": "pico {peak}×",
+        "mean": "media 15s {mean}×",
+        "baseline_axis": "× capacidad de servicio",
+        "seconds": "segundos desde el disparo",
+        "note_runs": "Corridas representativas: rolling {rolling}, blue-green {bluegreen}, canary {canary}.",
+        "note_meaning": "La altura del escalón es la cantidad de pods asignados dividida por la capacidad de servicio normal de cada brazo.",
+        "note_warm": "La línea plana 2,00× de blue-green es duplicación warm, no un artefacto de medición.",
+        "mobile_note": "El escalón muestra pods asignados divididos por la capacidad de servicio normal. Blue-green se mantiene warm durante toda la ventana.",
+    },
+}
+
 ARMS = ["rolling", "bluegreen", "canary"]
 
 
@@ -77,6 +162,11 @@ def fmt(value, unit="", lang="en"):
     if lang == "es":
         rendered = rendered.replace(".", ",")
     return rendered + unit
+
+
+def fmt_fixed(value, lang="en"):
+    rendered = f"{value:.2f}"
+    return rendered.replace(".", ",") if lang == "es" else rendered
 
 
 def metric_rows(payload, metric):
@@ -207,6 +297,461 @@ def render_mobile(payload, lang):
     return svg(width, height, c["mobile_title"], body)
 
 
+def representative_runs(payload):
+    selected = {}
+    for arm in ARMS:
+        rows = [row for row in payload["runs"] if row["arm"] == arm]
+        median_zero = statistics.median(row["trigger_to_last_v2_s"] for row in rows)
+        selected[arm] = min(rows, key=lambda row: abs(row["trigger_to_last_v2_s"] - median_zero))
+    return selected
+
+
+def parse_response_row(line):
+    parts = line.strip().split(",")
+    if len(parts) < 4 or parts[0].startswith("#"):
+        return None
+    try:
+        return {
+            "t": float(parts[0]),
+            "status": int(parts[1]),
+            "version": parts[2],
+        }
+    except ValueError:
+        return None
+
+
+def traffic_buckets(run_row, raw_dir, seconds=15):
+    log_path = raw_dir / f"deployment-strategies-measurements-{run_row['arm']}-run-{run_row['run']}.log"
+    buckets = [
+        {"total": 0, "stable": 0, "v2_ok": 0, "v2_err": 0}
+        for _ in range(seconds)
+    ]
+    trigger = run_row["trigger_time"]
+    for line in log_path.read_text(encoding="utf-8").splitlines():
+        row = parse_response_row(line)
+        if row is None:
+            continue
+        offset = row["t"] - trigger
+        if offset < 0 or offset >= seconds:
+            continue
+        bucket = buckets[math.floor(offset)]
+        bucket["total"] += 1
+        if row["version"] == "v2":
+            if row["status"] >= 500 or row["status"] == 0:
+                bucket["v2_err"] += 1
+            else:
+                bucket["v2_ok"] += 1
+        else:
+            bucket["stable"] += 1
+    return buckets
+
+
+def capacity_samples(run_row, raw_dir):
+    pod_path = raw_dir / f"deployment-strategies-measurements-{run_row['arm']}-run-{run_row['run']}-pods.json"
+    trigger = run_row["trigger_time"]
+    samples = []
+    for sample in json.loads(pod_path.read_text(encoding="utf-8")):
+        samples.append({
+            "offset": sample["t"] - trigger,
+            "total": sample["total"],
+            "ready": sample["ready"],
+            "ratio": sample["total"] / SERVING_REPLICAS[run_row["arm"]],
+        })
+    return sorted(samples, key=lambda sample: sample["offset"])
+
+
+def capacity_series(samples, seconds=15):
+    if not samples:
+        return [(0.0, 0.0), (float(seconds), 0.0)]
+    before_zero = [sample for sample in samples if sample["offset"] <= 0]
+    initial = before_zero[-1] if before_zero else samples[0]
+    current = initial["ratio"]
+    series = [(0.0, current)]
+    for sample in samples:
+        offset = sample["offset"]
+        ratio = sample["ratio"]
+        if offset <= 0 or offset >= seconds:
+            continue
+        if abs(ratio - current) > 1e-9:
+            series.append((offset, ratio))
+            current = ratio
+    series.append((float(seconds), current))
+    return series
+
+
+def capacity_stats(series, seconds=15):
+    area = 0.0
+    for index, (offset, ratio) in enumerate(series[:-1]):
+        next_offset = series[index + 1][0]
+        area += (next_offset - offset) * ratio
+    return {
+        "peak": max(ratio for _, ratio in series),
+        "mean": area / seconds,
+    }
+
+
+def capacity_step_paths(series, plot_x, plot_y, plot_w, plot_h, seconds=15, max_y=2.25):
+    def point(offset, ratio):
+        x = plot_x + (offset / seconds) * plot_w
+        y = plot_y + plot_h - (ratio / max_y) * plot_h
+        return x, y
+
+    start_x, start_y = point(*series[0])
+    line = f"M{start_x:.2f} {start_y:.2f}"
+    current_y = start_y
+    for offset, ratio in series[1:-1]:
+        transition_x, next_y = point(offset, ratio)
+        line += f" L{transition_x:.2f} {current_y:.2f} L{transition_x:.2f} {next_y:.2f}"
+        current_y = next_y
+    end_x, _ = point(seconds, series[-1][1])
+    line += f" L{end_x:.2f} {current_y:.2f}"
+    baseline_y = plot_y + plot_h
+    fill = f"{line} L{end_x:.2f} {baseline_y:.2f} L{start_x:.2f} {baseline_y:.2f} Z"
+    return line, fill
+
+
+def capacity_run_meta(c, row, stats, lang):
+    peak = fmt_fixed(stats["peak"], lang)
+    mean = fmt_fixed(stats["mean"], lang)
+    return (
+        f"{c['run'].format(run=row['run'])} · "
+        f"{c['peak'].format(peak=peak)} · "
+        f"{c['mean'].format(mean=mean)}"
+    )
+
+
+def capacity_panel(c, row, series, stats, arm_label, plot_x, plot_y, plot_w, plot_h, label_x, meta_x, title_y, lang, mobile=False):
+    color = COLORS[row["arm"]]
+    max_seconds = 15
+    max_y = 2.25
+    body = text(label_x, title_y, arm_label, 12 if mobile else 13, COLORS["heading"], weight=700)
+    meta_y = title_y + 17 if mobile else title_y
+    body += text(meta_x, meta_y, capacity_run_meta(c, row, stats, lang), 9 if mobile else 10, COLORS["muted"])
+    scale_x = plot_w / max_seconds
+    scale_y = plot_h / max_y
+    for tick in (0, 1, 2):
+        y = plot_y + plot_h - tick * scale_y
+        body += f'<line x1="{plot_x}" y1="{y:.2f}" x2="{plot_x + plot_w}" y2="{y:.2f}" stroke="{COLORS["grid"]}" stroke-width="1"/>'
+        body += text(plot_x - 7, y + 3, f"{tick}×", 8 if mobile else 9, COLORS["muted"], anchor="end")
+    for tick in range(0, max_seconds + 1, 5):
+        x = plot_x + tick * scale_x
+        body += f'<line x1="{x:.2f}" y1="{plot_y}" x2="{x:.2f}" y2="{plot_y + plot_h}" stroke="{COLORS["grid"]}" stroke-width="1"/>'
+    line, fill = capacity_step_paths(series, plot_x, plot_y, plot_w, plot_h, max_seconds, max_y)
+    body += f'<path d="{fill}" fill="{color}" fill-opacity="0.14"/>'
+    body += f'<path d="{line}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round"/>'
+    detection_x = plot_x + row["trigger_to_detection_s"] * scale_x
+    zero_x = plot_x + row["trigger_to_last_v2_s"] * scale_x
+    body += f'<line x1="{detection_x:.2f}" y1="{plot_y - 4}" x2="{detection_x:.2f}" y2="{plot_y + plot_h + 4}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3 2"/>'
+    body += f'<line x1="{zero_x:.2f}" y1="{plot_y - 4}" x2="{zero_x:.2f}" y2="{plot_y + plot_h + 4}" stroke="{COLORS["heading"]}" stroke-width="2"/>'
+    body += f'<rect x="{plot_x}" y="{plot_y}" width="{plot_w}" height="{plot_h}" fill="none" stroke="{COLORS["grid"]}"/>'
+    return body
+
+
+def render_capacity_desktop(payload, lang):
+    c = CAPACITY_COPY[lang]
+    width, height = 980, 540
+    selected = representative_runs(payload)
+    raw_dir = ROOT / "results" / "raw"
+    samples = {arm: capacity_samples(row, raw_dir) for arm, row in selected.items()}
+    series = {arm: capacity_series(values) for arm, values in samples.items()}
+    stats = {arm: capacity_stats(values) for arm, values in series.items()}
+    plot_x, plot_w, plot_h = 92, 820, 56
+    starts = [124, 238, 352]
+
+    body = text(24, 34, c["title"], 21, COLORS["heading"], weight=700)
+    body += text(24, 57, c["subtitle"], 11, COLORS["muted"])
+    body += marker_legend(c, 24, 88)
+    body += text(plot_x + plot_w, starts[0] + 14, c["baseline_axis"], 9, COLORS["muted"], anchor="end")
+
+    for index, arm in enumerate(ARMS):
+        row = selected[arm]
+        title_y = starts[index]
+        plot_y = title_y + 22
+        body += capacity_panel(
+            c,
+            row,
+            series[arm],
+            stats[arm],
+            COPY[lang]["labels"][arm],
+            plot_x,
+            plot_y,
+            plot_w,
+            plot_h,
+            24,
+            176,
+            title_y,
+            lang,
+        )
+
+    axis_y = starts[-1] + 22 + plot_h + 18
+    for tick in range(0, 16, 5):
+        x = plot_x + tick * (plot_w / 15)
+        body += text(x, axis_y, tick, 9, COLORS["muted"], anchor="middle")
+    body += text(plot_x + plot_w, axis_y + 20, c["seconds"], 9, COLORS["muted"], anchor="end")
+    body += text(24, 492, c["note_runs"].format(
+        rolling=selected["rolling"]["run"],
+        bluegreen=selected["bluegreen"]["run"],
+        canary=selected["canary"]["run"],
+    ), 10, COLORS["muted"])
+    body += text(24, 510, c["note_meaning"], 10, COLORS["muted"])
+    body += text(24, 528, c["note_warm"], 10, COLORS["muted"])
+    return svg(width, height, c["title"], body)
+
+
+def render_capacity_mobile(payload, lang):
+    c = CAPACITY_COPY[lang]
+    width, height = 420, 660
+    selected = representative_runs(payload)
+    raw_dir = ROOT / "results" / "raw"
+    samples = {arm: capacity_samples(row, raw_dir) for arm, row in selected.items()}
+    series = {arm: capacity_series(values) for arm, values in samples.items()}
+    stats = {arm: capacity_stats(values) for arm, values in series.items()}
+    plot_x, plot_w, plot_h = 42, 348, 58
+    starts = [128, 298, 468]
+
+    body = text(18, 30, c["mobile_title"], 18, COLORS["heading"], weight=700)
+    subtitle_parts = [part.strip() for part in c["mobile_subtitle"].split("·")]
+    if len(subtitle_parts) > 1:
+        body += text(18, 50, " · ".join(subtitle_parts[:2]), 9, COLORS["muted"])
+        body += text(18, 65, " · ".join(subtitle_parts[2:]), 9, COLORS["muted"])
+    else:
+        body += text(18, 50, c["mobile_subtitle"], 9, COLORS["muted"])
+    body += marker_legend(c, 18, 94, mobile=True)
+
+    for index, arm in enumerate(ARMS):
+        row = selected[arm]
+        title_y = starts[index]
+        plot_y = title_y + 34
+        body += capacity_panel(
+            c,
+            row,
+            series[arm],
+            stats[arm],
+            COPY[lang]["labels"][arm],
+            plot_x,
+            plot_y,
+            plot_w,
+            plot_h,
+            18,
+            18,
+            title_y,
+            lang,
+            mobile=True,
+        )
+
+    axis_y = starts[-1] + 34 + plot_h + 18
+    for tick in range(0, 16, 5):
+        x = plot_x + tick * (plot_w / 15)
+        body += text(x, axis_y, tick, 8, COLORS["muted"], anchor="middle")
+    body += text(plot_x + plot_w, axis_y + 18, c["seconds"], 8, COLORS["muted"], anchor="end")
+    note_parts = c["mobile_note"].split(". ", 1)
+    body += text(18, 614, note_parts[0] + ".", 9, COLORS["muted"])
+    if len(note_parts) > 1:
+        body += text(18, 629, note_parts[1], 9, COLORS["muted"])
+    body += text(18, 648, c["note_runs"].format(
+        rolling=selected["rolling"]["run"],
+        bluegreen=selected["bluegreen"]["run"],
+        canary=selected["canary"]["run"],
+    ), 9, COLORS["muted"])
+    return svg(width, height, c["mobile_title"], body)
+
+
+def render_capacity(payload, lang="en", mobile=False):
+    return render_capacity_mobile(payload, lang) if mobile else render_capacity_desktop(payload, lang)
+
+
+def traffic_run_meta(c, row, lang):
+    zero = fmt(row["trigger_to_last_v2_s"], "s", lang)
+    return (
+        f"{c['run'].format(run=row['run'])} · "
+        f"{c['errors'].format(errors=row['v2_error_requests'])} · "
+        f"{c['zero']} {zero}"
+    )
+
+
+def traffic_legend(c, x, y, mobile=False):
+    stable_label = c["mobile_stable"] if mobile else c["stable"]
+    ok_label = c["mobile_v2ok"] if mobile else c["v2ok"]
+    err_label = c["mobile_v2err"] if mobile else c["v2err"]
+    size = 9 if mobile else 10
+    body = f'<rect x="{x}" y="{y - 9}" width="10" height="10" fill="#cbd5e1"/>'
+    body += text(x + 15, y, stable_label, size, COLORS["muted"])
+    ok_x = x + (112 if mobile else 170)
+    body += f'<rect x="{ok_x}" y="{y - 9}" width="4" height="10" fill="{COLORS["rolling"]}"/>'
+    body += f'<rect x="{ok_x + 4}" y="{y - 9}" width="4" height="10" fill="{COLORS["bluegreen"]}"/>'
+    body += f'<rect x="{ok_x + 8}" y="{y - 9}" width="4" height="10" fill="{COLORS["canary"]}"/>'
+    body += text(ok_x + 17, y, ok_label, size, COLORS["muted"])
+    err_x = x + (272 if mobile else 405)
+    body += f'<rect x="{err_x}" y="{y - 9}" width="10" height="10" fill="#dc2626"/>'
+    body += text(err_x + 15, y, err_label, size, COLORS["muted"])
+    return body
+
+
+def marker_legend(c, x, y, mobile=False):
+    size = 9 if mobile else 10
+    body = f'<line x1="{x}" y1="{y - 9}" x2="{x}" y2="{y + 2}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3 2"/>'
+    body += text(x + 7, y, c["detection"], size, COLORS["muted"])
+    zero_x = x + (92 if mobile else 105)
+    body += f'<line x1="{zero_x}" y1="{y - 9}" x2="{zero_x}" y2="{y + 2}" stroke="{COLORS["heading"]}" stroke-width="2"/>'
+    body += text(zero_x + 7, y, c["zero"], size, COLORS["muted"])
+    return body
+
+
+def traffic_bars(buckets, plot_x, plot_y, plot_w, plot_h, color, max_seconds=15, max_y=30):
+    body = ""
+    scale_y = plot_h / max_y
+    slot = plot_w / max_seconds
+    for second, bucket in enumerate(buckets):
+        bar_w = max(3, slot - 5)
+        x = plot_x + second * slot + 2
+        bottom = plot_y + plot_h
+        stable_h = bucket["stable"] * scale_y
+        ok_h = bucket["v2_ok"] * scale_y
+        err_h = bucket["v2_err"] * scale_y
+        if stable_h:
+            body += f'<rect x="{x:.2f}" y="{bottom - stable_h:.2f}" width="{bar_w:.2f}" height="{stable_h:.2f}" fill="#cbd5e1"/>'
+        if ok_h:
+            body += f'<rect x="{x:.2f}" y="{bottom - stable_h - ok_h:.2f}" width="{bar_w:.2f}" height="{ok_h:.2f}" fill="{color}"/>'
+        if err_h:
+            body += f'<rect x="{x:.2f}" y="{bottom - stable_h - ok_h - err_h:.2f}" width="{bar_w:.2f}" height="{err_h:.2f}" fill="#dc2626"/>'
+    return body
+
+
+def traffic_panel(c, row, buckets, arm_label, plot_x, plot_y, plot_w, plot_h, label_x, meta_x, title_y, lang, mobile=False):
+    color = COLORS[row["arm"]]
+    max_seconds = len(buckets)
+    body = text(label_x, title_y, arm_label, 12 if mobile else 13, COLORS["heading"], weight=700)
+    meta_y = title_y + 17 if mobile else title_y
+    body += text(meta_x, meta_y, traffic_run_meta(c, row, lang), 9 if mobile else 10, COLORS["muted"])
+    scale_x = plot_w / max_seconds
+    scale_y = plot_h / 30
+    for tick in (0, 15, 30):
+        y = plot_y + plot_h - tick * scale_y
+        body += f'<line x1="{plot_x}" y1="{y:.2f}" x2="{plot_x + plot_w}" y2="{y:.2f}" stroke="{COLORS["grid"]}" stroke-width="1"/>'
+        body += text(plot_x - 7, y + 3, tick, 8 if mobile else 9, COLORS["muted"], anchor="end")
+    for tick in range(0, max_seconds + 1, 5):
+        x = plot_x + tick * scale_x
+        body += f'<line x1="{x:.2f}" y1="{plot_y}" x2="{x:.2f}" y2="{plot_y + plot_h}" stroke="{COLORS["grid"]}" stroke-width="1"/>'
+    body += traffic_bars(buckets, plot_x, plot_y, plot_w, plot_h, color, max_seconds)
+    detection_x = plot_x + row["trigger_to_detection_s"] * scale_x
+    zero_x = plot_x + row["trigger_to_last_v2_s"] * scale_x
+    body += f'<line x1="{detection_x:.2f}" y1="{plot_y - 4}" x2="{detection_x:.2f}" y2="{plot_y + plot_h + 4}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3 2"/>'
+    body += f'<line x1="{zero_x:.2f}" y1="{plot_y - 4}" x2="{zero_x:.2f}" y2="{plot_y + plot_h + 4}" stroke="{COLORS["heading"]}" stroke-width="2"/>'
+    body += f'<rect x="{plot_x}" y="{plot_y}" width="{plot_w}" height="{plot_h}" fill="none" stroke="{COLORS["grid"]}"/>'
+    return body
+
+
+def render_traffic_desktop(payload, lang):
+    c = TRAFFIC_COPY[lang]
+    width, height = 980, 620
+    selected = representative_runs(payload)
+    raw_dir = ROOT / "results" / "raw"
+    buckets = {arm: traffic_buckets(row, raw_dir) for arm, row in selected.items()}
+    plot_x, plot_w, plot_h = 112, 800, 70
+    starts = [124, 272, 420]
+
+    body = text(24, 34, c["title"], 21, COLORS["heading"], weight=700)
+    body += text(24, 57, c["subtitle"], 11, COLORS["muted"])
+    body += traffic_legend(c, 24, 82)
+    body += marker_legend(c, 24, 100)
+
+    for index, arm in enumerate(ARMS):
+        row = selected[arm]
+        title_y = starts[index]
+        plot_y = title_y + 22
+        body += traffic_panel(
+            c,
+            row,
+            buckets[arm],
+            COPY[lang]["labels"][arm],
+            plot_x,
+            plot_y,
+            plot_w,
+            plot_h,
+            24,
+            176,
+            title_y,
+            lang,
+        )
+
+    axis_y = starts[-1] + 22 + plot_h + 18
+    for tick in range(0, 16, 5):
+        x = plot_x + tick * (plot_w / 15)
+        body += text(x, axis_y, tick, 9, COLORS["muted"], anchor="middle")
+    body += text(plot_x + plot_w, axis_y + 20, c["seconds"], 9, COLORS["muted"], anchor="end")
+    body += text(plot_x + plot_w, starts[0] + 14, c["responses"], 9, COLORS["muted"], anchor="end")
+    body += text(24, 584, c["note_runs"].format(
+        rolling=selected["rolling"]["run"],
+        bluegreen=selected["bluegreen"]["run"],
+        canary=selected["canary"]["run"],
+    ), 10, COLORS["muted"])
+    body += text(24, 602, c["note_meaning"], 10, COLORS["muted"])
+    return svg(width, height, c["title"], body)
+
+
+def render_traffic_mobile(payload, lang):
+    c = TRAFFIC_COPY[lang]
+    width, height = 420, 750
+    selected = representative_runs(payload)
+    raw_dir = ROOT / "results" / "raw"
+    buckets = {arm: traffic_buckets(row, raw_dir) for arm, row in selected.items()}
+    plot_x, plot_w, plot_h = 54, 336, 72
+    starts = [134, 320, 506]
+
+    body = text(18, 30, c["mobile_title"], 18, COLORS["heading"], weight=700)
+    subtitle_parts = [part.strip() for part in c["mobile_subtitle"].split("·")]
+    if len(subtitle_parts) > 1:
+        body += text(18, 50, " · ".join(subtitle_parts[:2]), 9, COLORS["muted"])
+        body += text(18, 65, " · ".join(subtitle_parts[2:]), 9, COLORS["muted"])
+    else:
+        body += text(18, 50, c["mobile_subtitle"], 9, COLORS["muted"])
+    body += traffic_legend(c, 18, 90, mobile=True)
+    body += marker_legend(c, 18, 108, mobile=True)
+
+    for index, arm in enumerate(ARMS):
+        row = selected[arm]
+        title_y = starts[index]
+        plot_y = title_y + 34
+        body += traffic_panel(
+            c,
+            row,
+            buckets[arm],
+            COPY[lang]["labels"][arm],
+            plot_x,
+            plot_y,
+            plot_w,
+            plot_h,
+            18,
+            18,
+            title_y,
+            lang,
+            mobile=True,
+        )
+    axis_y = starts[-1] + 34 + plot_h + 18
+    for tick in range(0, 16, 5):
+        x = plot_x + tick * (plot_w / 15)
+        body += text(x, axis_y, tick, 8, COLORS["muted"], anchor="middle")
+    body += text(plot_x + plot_w, axis_y + 18, c["seconds"], 8, COLORS["muted"], anchor="end")
+    note_parts = c["mobile_note"].split(". ", 1)
+    body += text(18, 690, note_parts[0] + ".", 9, COLORS["muted"])
+    if len(note_parts) > 1:
+        body += text(18, 705, note_parts[1], 9, COLORS["muted"])
+    body += text(18, 728, c["note_runs"].format(
+        rolling=selected["rolling"]["run"],
+        bluegreen=selected["bluegreen"]["run"],
+        canary=selected["canary"]["run"],
+    ), 9, COLORS["muted"])
+    return svg(width, height, c["mobile_title"], body)
+
+
+def render_traffic(payload, lang="en", mobile=False):
+    return render_traffic_mobile(payload, lang) if mobile else render_traffic_desktop(payload, lang)
+
+
+def render_capacity(payload, lang="en", mobile=False):
+    return render_capacity_mobile(payload, lang) if mobile else render_capacity_desktop(payload, lang)
+
+
 def render(payload, lang="en", mobile=False):
     return render_mobile(payload, lang) if mobile else render_desktop(payload, lang)
 
@@ -226,6 +771,12 @@ def main():
             path = output_dir / f"deployment-control-loop-{lang}-{suffix}.svg"
             path.write_text(render(payload, lang, mobile), encoding="utf-8")
             print(path)
+            traffic_path = output_dir / f"deployment-traffic-timeline-{lang}-{suffix}.svg"
+            traffic_path.write_text(render_traffic(payload, lang, mobile), encoding="utf-8")
+            print(traffic_path)
+            capacity_path = output_dir / f"deployment-capacity-timeline-{lang}-{suffix}.svg"
+            capacity_path.write_text(render_capacity(payload, lang, mobile), encoding="utf-8")
+            print(capacity_path)
 
 
 if __name__ == "__main__":

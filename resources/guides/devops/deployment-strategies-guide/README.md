@@ -65,6 +65,8 @@ The first run creates the `deployment-strategies-lab` kind cluster, builds `depl
 | `results/raw/deployment-strategies-measurements-*-run-*.log` | One CSV row per HTTP request: timestamp, status, version, latency |
 | `results/raw/deployment-strategies-measurements-*-run-*-pods.json` | Pod-count samples collected during the run |
 | `results/charts/deployment-control-loop-*.svg` | Localized desktop and mobile charts generated from the JSON summary |
+| `results/charts/deployment-traffic-timeline-*.svg` | Localized second-by-second traffic charts built from raw request logs for representative median runs |
+| `results/charts/deployment-capacity-timeline-*.svg` | Localized capacity-over-time charts built from raw pod-count samples for the same representative runs |
 | `results/captures/deployment-canary-abort.mp4` | Trimmed terminal capture of canary measurement run 10 |
 
 ## Terminal capture evidence
