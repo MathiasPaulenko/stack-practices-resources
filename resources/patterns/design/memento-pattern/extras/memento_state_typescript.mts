@@ -224,31 +224,3 @@ export class FormHistory {
     return this.history.length > 0;
   }
 }
-
-// ---------- Demo (runs on `node memento_history.ts`) ----------
-
-const editor = new TextEditor();
-const history = new EditorHistory();
-
-history.backup(editor);
-editor.type('Hello');
-history.backup(editor);
-editor.type(' World');
-
-console.log(editor.getContent()); // "Hello World"
-history.undo(editor);
-console.log(editor.getContent()); // "Hello"
-history.redo(editor);
-console.log(editor.getContent()); // "Hello World"
-
-const form = new FormEditor();
-const formHistory = new FormHistory();
-form.setField('email', 'user@test.com');
-form.setStep(1);
-formHistory.push(form.save());
-form.setField('name', 'Alice');
-form.setStep(2);
-
-const prev = formHistory.pop();
-if (prev) form.restore(prev);
-console.log(form.getState().step); // 1

@@ -94,6 +94,12 @@ def java_probe_commands() -> list[dict[str, object]]:
         "mkdir -p /tmp/memento-classes && "
         "javac -d /tmp/memento-classes src/MementoDemo.java probes/CaretakerPeeking.java"
     )
+    test_script = (
+        "mkdir -p /tmp/memento-classes && "
+        "javac -d /tmp/memento-classes src/MementoDemo.java src/UndoRedoHistory.java "
+        "tests/UndoRedoHistoryTest.java && "
+        "java -cp /tmp/memento-classes UndoRedoHistoryTest"
+    )
 
     return [
         run_capture(
@@ -111,6 +117,14 @@ def java_probe_commands() -> list[dict[str, object]]:
             shown_command=(
                 "javac -d /tmp/memento-classes src/MementoDemo.java "
                 "probes/CaretakerPeeking.java"
+            ),
+        ),
+        run_capture(
+            "tests-java.txt",
+            dockerize(test_script),
+            shown_command=(
+                "javac -d /tmp/memento-classes src/MementoDemo.java src/UndoRedoHistory.java "
+                "tests/UndoRedoHistoryTest.java && java -cp /tmp/memento-classes UndoRedoHistoryTest"
             ),
         ),
     ]
@@ -140,11 +154,41 @@ def main() -> int:
         ),
         run_capture("failure-lab-node.txt", ["node", "src/failure_lab.js"]),
         run_capture(
+            "typecheck-typescript.txt",
+            ["node", "node_modules/typescript/bin/tsc", "--noEmit"],
+            shown_command="npm run typecheck",
+        ),
+        run_capture(
+            "typescript-extras-demo.txt",
+            [
+                "node",
+                "--experimental-strip-types",
+                "extras/memento_state_typescript_demo.mts",
+            ],
+        ),
+        run_capture(
+            "tests-typescript.txt",
+            [
+                "node",
+                "--experimental-strip-types",
+                "--test",
+                "tests/memento_state_typescript.test.mts",
+            ],
+        ),
+        run_capture(
             "tests-python.txt",
             [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
             shown_command="python -m unittest discover -s tests -p 'test_*.py'",
         ),
-        run_capture("tests-node.txt", ["node", "--test", "tests/memento_pattern.test.js"]),
+        run_capture(
+            "tests-node.txt",
+            [
+                "node",
+                "--test",
+                "tests/memento_pattern.test.js",
+                "tests/undo_redo_history.test.js",
+            ],
+        ),
     ]
     probes.extend(java_probe_commands())
 

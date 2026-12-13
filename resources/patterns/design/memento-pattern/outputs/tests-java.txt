@@ -1,0 +1,2 @@
+$ javac -d /tmp/memento-classes src/MementoDemo.java src/UndoRedoHistory.java tests/UndoRedoHistoryTest.java && java -cp /tmp/memento-classes UndoRedoHistoryTest
+UndoRedoHistoryTest: 3/3 passed

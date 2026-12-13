@@ -1,0 +1,15 @@
+{
+  "name": "memento-pattern-companion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Runnable companion for the StackPractices Memento Pattern resource.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:typescript": "node --experimental-strip-types --test tests/memento_state_typescript.test.mts",
+    "demo:typescript": "node --experimental-strip-types extras/memento_state_typescript_demo.mts"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "typescript": "5.9.3"
+  }
+}

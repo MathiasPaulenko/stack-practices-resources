@@ -1,14 +1,17 @@
-$ node --test tests/memento_pattern.test.js
-✔ snapshot hides its state from caretaker code (0.8033ms)
-✔ restore is symmetric for content and cursor (0.148ms)
-✔ mid-text insertion preserves the tail (0.0719ms)
-✔ restore rejects an unsupported schema version (0.2681ms)
-✔ bounded history drops the oldest snapshot (0.4951ms)
-ℹ tests 5
+$ node --test tests/memento_pattern.test.js tests/undo_redo_history.test.js
+✔ snapshot hides its state from caretaker code (0.6606ms)
+✔ restore is symmetric for content and cursor (0.1481ms)
+✔ mid-text insertion preserves the tail (0.0494ms)
+✔ restore rejects an unsupported schema version (0.2156ms)
+✔ bounded history drops the oldest snapshot (13.4386ms)
+✔ guarded redo clears the stale future when a checkpoint branches (0.4928ms)
+✔ naive redo keeps the stale future for comparison (0.0772ms)
+✔ undo returns false before a previous checkpoint exists (0.0706ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 5
+ℹ pass 8
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 54.0036
+ℹ duration_ms 75.9265

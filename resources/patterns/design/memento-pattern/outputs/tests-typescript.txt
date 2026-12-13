@@ -1,0 +1,19 @@
+$ node --experimental-strip-types --test tests/memento_state_typescript.test.mts
+✔ undo restores the previous editor snapshot (0.4901ms)
+✔ redo replays forward after undo (0.1186ms)
+✔ new backup after undo drops the redo branch (0.0552ms)
+✔ undo at the oldest snapshot is a no-op (0.3658ms)
+✔ checkpoint is not mutated by later game state changes (0.3664ms)
+✔ checkpoint inventory is copied on the way out (0.0625ms)
+✔ form wizard restores the previous step (0.1276ms)
+✔ form snapshot does not share the fields map (0.0481ms)
+✔ form history stays bounded at fifty snapshots (0.1207ms)
+✔ demo redo returns to the final checkpoint (57.9099ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.974

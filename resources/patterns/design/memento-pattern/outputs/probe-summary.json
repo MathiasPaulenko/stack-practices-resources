@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:33:15.035244+00:00",
+  "generated_at": "2026-12-13T10:11:11.228800+00:00",
   "python": "3.15.2",
   "node": "v26.13.1",
   "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
@@ -30,6 +30,24 @@
       "expected_exit_code": 0
     },
     {
+      "output": "outputs/typecheck-typescript.txt",
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/typescript-extras-demo.txt",
+      "command": "node --experimental-strip-types extras/memento_state_typescript_demo.mts",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "output": "outputs/tests-typescript.txt",
+      "command": "node --experimental-strip-types --test tests/memento_state_typescript.test.mts",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
       "output": "outputs/tests-python.txt",
       "command": "python -m unittest discover -s tests -p 'test_*.py'",
       "exit_code": 0,
@@ -37,7 +55,7 @@
     },
     {
       "output": "outputs/tests-node.txt",
-      "command": "node --test tests/memento_pattern.test.js",
+      "command": "node --test tests/memento_pattern.test.js tests/undo_redo_history.test.js",
       "exit_code": 0,
       "expected_exit_code": 0
     },
@@ -52,6 +70,12 @@
       "command": "javac -d /tmp/memento-classes src/MementoDemo.java probes/CaretakerPeeking.java",
       "exit_code": 1,
       "expected_exit_code": 1
+    },
+    {
+      "output": "outputs/tests-java.txt",
+      "command": "javac -d /tmp/memento-classes src/MementoDemo.java src/UndoRedoHistory.java tests/UndoRedoHistoryTest.java && java -cp /tmp/memento-classes UndoRedoHistoryTest",
+      "exit_code": 0,
+      "expected_exit_code": 0
     }
   ],
   "status": "passed"

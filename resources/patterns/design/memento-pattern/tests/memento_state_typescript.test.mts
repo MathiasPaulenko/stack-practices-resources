@@ -1,17 +1,22 @@
-// Tests for the memento companion. Run: node --test test_memento_history.ts
+// Tests for the TypeScript state-snapshot extras. Run:
+// node --experimental-strip-types --test tests/memento_state_typescript.test.ts
 
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import {
   EditorHistory,
   FormEditor,
   FormHistory,
+  FormMemento,
+  GameCheckpoint,
   GameState,
   TextEditor,
-} from './memento_history.ts';
+} from '../extras/memento_state_typescript.mts';
 
-test('undo restores the previous snapshot', () => {
+test('undo restores the previous editor snapshot', () => {
   const editor = new TextEditor();
   const history = new EditorHistory();
   history.backup(editor);
@@ -41,7 +46,7 @@ test('new backup after undo drops the redo branch', () => {
   history.undo(editor);
   editor.type('B');
   history.backup(editor);
-  history.redo(editor); // should be a no-op — nothing to redo
+  history.redo(editor);
   assert.equal(editor.getContent(), 'B');
 });
 
@@ -50,11 +55,11 @@ test('undo at the oldest snapshot is a no-op', () => {
   const history = new EditorHistory();
   history.backup(editor);
   history.undo(editor);
-  history.undo(editor); // already at index 0 — must not throw or corrupt
+  history.undo(editor);
   assert.equal(editor.getContent(), '');
 });
 
-test('checkpoint is not mutated by later state changes', () => {
+test('checkpoint is not mutated by later game state changes', () => {
   const game = new GameState();
   game.addItem('sword');
   const checkpoint = game.createCheckpoint();
@@ -65,11 +70,12 @@ test('checkpoint is not mutated by later state changes', () => {
   assert.deepEqual(game.getInventory(), ['sword']);
 });
 
-test('getInventory returns a copy, not the live array', () => {
+test('checkpoint inventory is copied on the way out', () => {
   const game = new GameState();
   game.addItem('sword');
   const checkpoint = game.createCheckpoint();
-  const snapshotInventory = (checkpoint as { getInventory(): string[] }).getInventory();
+  if (!(checkpoint instanceof GameCheckpoint)) throw new Error('expected a game checkpoint');
+  const snapshotInventory = checkpoint.getInventory();
   snapshotInventory.push('hacked-item');
   game.loadCheckpoint(checkpoint);
   assert.deepEqual(game.getInventory(), ['sword']);
@@ -103,4 +109,35 @@ test('form snapshot does not share the fields map', () => {
   assert.ok(prev);
   form.restore(prev);
   assert.equal(form.getState().fields.email, 'a@b.c');
+});
+
+test('form history stays bounded at fifty snapshots', () => {
+  const history = new FormHistory();
+  for (let index = 0; index < 55; index++) {
+    history.push(
+      new FormMemento({ fields: { index: String(index) }, errors: {}, step: index }),
+    );
+  }
+
+  let count = 0;
+  while (history.pop()) count++;
+  assert.equal(count, 50);
+});
+
+
+test('demo redo returns to the final checkpoint', () => {
+  const companionRoot = fileURLToPath(new URL('..', import.meta.url));
+  const result = spawnSync(
+    process.execPath,
+    ['--experimental-strip-types', 'extras/memento_state_typescript_demo.mts'],
+    { cwd: companionRoot, encoding: 'utf-8' },
+  );
+
+  assert.equal(result.status, 0);
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/), [
+    'Hello World',
+    'Hello',
+    'Hello World',
+    '1',
+  ]);
 });
