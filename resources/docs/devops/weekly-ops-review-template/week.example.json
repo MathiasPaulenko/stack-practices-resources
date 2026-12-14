@@ -78,11 +78,11 @@
       "evidence": "Runbook linked in incident channel"
     }
   ],
-  "narrative": "The week was dominated by auth-service saturation and a cache eviction spike. Neither became a SEV-1, but both consumed paging capacity. Cost is the second escalation: S3 egress jumped after the new export feature shipped, and the total trend is now above the 5% review threshold.",
+  "narrative": "The week was dominated by a SEV-1 auth-service saturation incident and a cache eviction spike. Both consumed paging capacity. Cost is the second escalation: S3 egress jumped after the new export feature shipped, and the total trend is now above the 5% review threshold.",
   "incidents": [
     {
       "id": "INC-1042",
-      "severity": "SEV-2",
+      "severity": "SEV-1",
       "service": "auth-service",
       "root_cause": "Connection pool exhaustion during the Tuesday traffic peak",
       "detect_min": 3,

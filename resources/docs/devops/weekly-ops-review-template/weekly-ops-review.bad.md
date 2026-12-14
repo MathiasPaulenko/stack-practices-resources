@@ -33,13 +33,13 @@
 - Error budget remaining (42%) is below the agreed floor (50%); review release risk explicitly.
 - Unactionable paging alerts are 44%; tune, silence with expiry, or remove the noisy alert.
 
-The week was dominated by auth-service saturation and a cache eviction spike. Neither became a SEV-1, but both consumed paging capacity. Cost is the second escalation: S3 egress jumped after the new export feature shipped, and the total trend is now above the 5% review threshold.
+The week was dominated by a SEV-1 auth-service saturation incident and a cache eviction spike. Both consumed paging capacity. Cost is the second escalation: S3 egress jumped after the new export feature shipped, and the total trend is now above the 5% review threshold.
 
 ## 3. Incidents and themes
 
 | ID | Severity | Service | Root cause | MTTD | MTTR | Customer impact | Follow-up | Owner | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| INC-1042 | SEV-2 | auth-service | Connection pool exhaustion during the Tuesday traffic peak | 3 min | 27 min | 1 200 users saw intermittent login failures for 22 minutes | Raise pool headroom and add saturation alert | team | Open |
+| INC-1042 | SEV-1 | auth-service | Connection pool exhaustion during the Tuesday traffic peak | 3 min | 27 min | 1 200 users saw intermittent login failures for 22 minutes | Raise pool headroom and add saturation alert | team | Open |
 | INC-1044 | SEV-3 | cache | Cache eviction storm after a key-shape change | 6 min | 18 min | Dashboard p95 latency doubled; no hard outage | Version cache keys and alert on eviction rate | @bob | Open |
 | INC-1045 | SEV-3 | postgres-main | Slow query introduced by billing export deploy | 8 min | 21 min | Internal reporting delayed; no customer-facing impact | Add query plan review to export migrations | @dana | Done |
 
