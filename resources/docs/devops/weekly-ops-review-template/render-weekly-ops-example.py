@@ -159,6 +159,21 @@ def render(data: dict[str, Any]) -> str:
             ],
         ),
         "",
+        "### Efficiency measure",
+        "",
+        table(
+            ["Measure", "This week", "Last week", "Target", "Notes"],
+            [
+                [
+                    data["cost_efficiency"]["measure"],
+                    f"${data['cost_efficiency']['this_week']:.2f}",
+                    f"${data['cost_efficiency']['last_week']:.2f}",
+                    data["cost_efficiency"]["target"],
+                    data["cost_efficiency"]["notes"],
+                ]
+            ],
+        ) if data.get("cost_efficiency") else "",
+        "",
         "### Cost drivers and actions",
         "",
         table(

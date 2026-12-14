@@ -76,6 +76,12 @@ Rellena este documento antes de la reunión. Durante la reunión, dedica el tiem
 |---|---:|---:|---:|---:|---|
 | [compute/storage/transferencia/servicios gestionados] | [$ importe] | [$ importe] | [%] | [$ importe] | [driver] |
 
+### Medida de eficiencia, si el equipo ya tiene una
+
+| Medida | Esta semana | Semana anterior | Objetivo | Notas |
+|---|---:|---:|---|---|
+| [coste por 1M de peticiones/cliente activo/etc.] | [$ importe] | [$ importe] | [objetivo] | [por qué se movió] |
+
 ### Drivers de coste y acciones
 
 | Driver | Evidencia | Acción | Responsable | Fecha límite |

@@ -76,6 +76,12 @@ Fill this document before the meeting. During the meeting, spend time on excepti
 |---|---:|---:|---:|---:|---|
 | [compute/storage/transfer/managed service] | [$ amount] | [$ amount] | [%] | [$ amount] | [driver] |
 
+### Efficiency measure, if the team already has one
+
+| Measure | This week | Last week | Target | Notes |
+|---|---:|---:|---|---|
+| [cost per 1M requests/active customer/etc.] | [$ amount] | [$ amount] | [target] | [why it moved] |
+
 ### Cost drivers and actions
 
 | Driver | Evidence | Action | Owner | Due |

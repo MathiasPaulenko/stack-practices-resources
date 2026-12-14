@@ -306,5 +306,12 @@
       "due": "2026-07-14",
       "done_means": "No page during next batch window; ticket appears in operations queue"
     }
-  ]
+  ],
+  "cost_efficiency": {
+    "measure": "Cost per million successful API requests",
+    "this_week": 41.5,
+    "last_week": 38.9,
+    "target": "< $45.00",
+    "notes": "Still inside target, but rising because export traffic grew faster than successful requests"
+  }
 }

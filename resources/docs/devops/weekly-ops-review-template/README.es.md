@@ -8,7 +8,7 @@ Archivos descargables para la [Weekly Ops Review Template](https://stackpractice
 |---------|--------|
 | `weekly-ops-review.md` | Minuta en blanco en inglés. Cópiala en tu repo o wiki y rellénala antes de la revisión semanal. |
 | `weekly-ops-review.es.md` | Versión en español de la minuta en blanco. |
-| `week.example.json` | Exportación semanal sintética pero internamente consistente usada por el ejemplo trabajado. Incluye incidentes, paging, cambios de monitorización, salud de servicios, costes, riesgos y acciones. |
+| `week.example.json` | Exportación semanal sintética pero internamente consistente usada por el ejemplo trabajado. Incluye incidentes, paging, cambios de monitorización, salud de servicios, costes, una medida de eficiencia, riesgos y acciones. |
 | `summarize-week.py` | Script Python solo con stdlib que convierte el JSON en la tabla “Week at a glance” y sus warnings. |
 | `summary.expected.md` | Salida exacta de `summarize-week.py week.example.json` para el fixture versionado. |
 | `render-weekly-ops-example.py` | Genera la minuta Markdown rellenada desde `week.example.json`. |

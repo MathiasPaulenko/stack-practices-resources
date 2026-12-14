@@ -8,7 +8,7 @@ Downloadable files for the [Weekly Ops Review Template](https://stackpractices.c
 |------|------------|
 | `weekly-ops-review.md` | Blank English minute. Copy it into your repo or wiki and fill it before the weekly review. |
 | `weekly-ops-review.es.md` | Spanish version of the blank minute. |
-| `week.example.json` | Synthetic but internally consistent week export used by the worked example. It contains incidents, paging volume, monitoring changes, service health, cost categories, risks, and actions. |
+| `week.example.json` | Synthetic but internally consistent week export used by the worked example. It contains incidents, paging volume, monitoring changes, service health, cost categories, one efficiency measure, risks, and actions. |
 | `summarize-week.py` | Stdlib-only Python script that turns the JSON export into the “Week at a glance” table and warnings. |
 | `summary.expected.md` | Exact output of `summarize-week.py week.example.json` for the checked-in fixture. |
 | `render-weekly-ops-example.py` | Generates the filled Markdown minute from `week.example.json`. |
