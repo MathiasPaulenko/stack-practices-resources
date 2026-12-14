@@ -9,12 +9,8 @@
 - foreign key references email: ERROR:  there is no unique constraint matching given keys for referenced table "users"
 
 ## MySQL 8.4.13
-- insert active Ana: mysql: [Warning] Using a password on the command line interface can be insecure.
-- duplicate active Ana: mysql: [Warning] Using a password on the command line interface can be insecure.
-- soft-delete first Ana: mysql: [Warning] Using a password on the command line interface can be insecure.
-- reinsert Ana after soft delete: mysql: [Warning] Using a password on the command line interface can be insecure.
-- duplicate active Ana after reinsert: mysql: [Warning] Using a password on the command line interface can be insecure.
-- upsert through generated active_email: mysql: [Warning] Using a password on the command line interface can be insecure.
+- duplicate active Ana: ERROR 1062 (23000) at line 1: Duplicate entry 'ana@example.com' for key 'users.uq_users_active_email'
+- duplicate active Ana after reinsert: ERROR 1062 (23000) at line 1: Duplicate entry 'ana@example.com' for key 'users.uq_users_active_email'
 
 ## SQLite 3.53.4
 - naive UNIQUE(email, deleted_at) duplicate active row: second active row accepted

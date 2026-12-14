@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:02:09+00:00",
+  "generated_at": "2026-12-14T08:42:58+00:00",
   "probes": [
     {
       "engine": "PostgreSQL",
@@ -88,42 +88,42 @@
           "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana')",
           "expected": "success",
           "success": true,
-          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+          "output": ""
         },
         {
           "label": "duplicate active Ana",
           "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate')",
           "expected": "error",
           "success": false,
-          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+          "output": "ERROR 1062 (23000) at line 1: Duplicate entry 'ana@example.com' for key 'users.uq_users_active_email'"
         },
         {
           "label": "soft-delete first Ana",
           "sql": "UPDATE users SET deleted_at = UTC_TIMESTAMP(6) WHERE id = 1",
           "expected": "success",
           "success": true,
-          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+          "output": ""
         },
         {
           "label": "reinsert Ana after soft delete",
           "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana new')",
           "expected": "success",
           "success": true,
-          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+          "output": ""
         },
         {
           "label": "duplicate active Ana after reinsert",
           "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate again')",
           "expected": "error",
           "success": false,
-          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+          "output": "ERROR 1062 (23000) at line 1: Duplicate entry 'ana@example.com' for key 'users.uq_users_active_email'"
         },
         {
           "label": "upsert through generated active_email",
           "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Upsert') AS new ON DUPLICATE KEY UPDATE name = new.name",
           "expected": "success",
           "success": true,
-          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+          "output": ""
         }
       ]
     },

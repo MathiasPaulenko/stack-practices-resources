@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-14T06:02:14+00:00",
+  "generated_at": "2026-12-14T08:43:02+00:00",
   "restore": {
     "passed": true,
-    "event_id": "f1209194-fd7d-44a4-8600-9a62daaf0763",
+    "event_id": "856b9bf1-ce01-40cd-b7c4-27db337dd0ca",
     "conflict_error": "ERROR:  restore conflict: ana@example.com is already active",
     "posts_restored_with_parent": 1,
     "ana_active": 1,
     "cascaded_post_active": 1,
     "independent_post_still_deleted": 1,
-    "output": "restore_event=f1209194-fd7d-44a4-8600-9a62daaf0763\nrestore_conflict_error=ERROR:  restore conflict: ana@example.com is already active\nposts_restored_with_parent=1\nana_active=1\ncascaded_post_active=1\nindependent_post_still_deleted=1"
+    "output": "restore_event=856b9bf1-ce01-40cd-b7c4-27db337dd0ca\nrestore_conflict_error=ERROR:  restore conflict: ana@example.com is already active\nposts_restored_with_parent=1\nana_active=1\ncascaded_post_active=1\nindependent_post_still_deleted=1"
   },
   "purge": {
     "passed": true,
     "remaining_users": 2,
     "remaining_posts": 2,
     "remaining_tombstones": 2,
-    "output": "purge_start backlog=6 oldest_tombstone=2026-11-04T06:02:12.532288+00:00 cutoff=2026-11-14T06:02:13.251408+00:00\nposts batch 1: deleted 1\nposts batch 2: deleted 1\nposts batch 3: deleted 1\nposts total deleted: 3\nusers batch 1: deleted 1\nusers batch 2: deleted 1\nusers total deleted: 2\npurge_end backlog=2 oldest_tombstone=2026-12-04T06:02:12.532288+00:00\nremaining_users=2\nremaining_posts=2\nremaining_tombstones=2"
+    "output": "purge_start backlog=6 oldest_tombstone=2026-11-04T08:43:00.978246+00:00 cutoff=2026-11-14T08:43:01.704226+00:00\nposts batch 1: deleted 1\nposts batch 2: deleted 1\nposts batch 3: deleted 1\nposts total deleted: 3\nusers batch 1: deleted 1\nusers batch 2: deleted 1\nusers total deleted: 2\npurge_end backlog=2 oldest_tombstone=2026-12-04T08:43:00.978246+00:00\nremaining_users=2\nremaining_posts=2\nremaining_tombstones=2"
   }
 }

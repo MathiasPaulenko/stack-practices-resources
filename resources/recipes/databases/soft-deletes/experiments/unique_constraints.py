@@ -66,9 +66,22 @@ def reset_mysql() -> None:
         raise RuntimeError(result.stderr or result.stdout)
 
 
+MYSQL_PASSWORD_WARNING = "Using a password on the command line interface can be insecure"
+
+
 def first_error(result: subprocess.CompletedProcess[str]) -> str:
-    text = (result.stderr or result.stdout).strip()
-    return text.splitlines()[0] if text else ""
+    # The mysql client prints its password warning to stderr before anything
+    # else; the real error lines follow it. Skip the noise instead of taking
+    # the first stderr line blindly.
+    meaningful = [
+        line.strip()
+        for line in (result.stderr or "").splitlines()
+        if line.strip() and MYSQL_PASSWORD_WARNING not in line
+    ]
+    if meaningful:
+        return meaningful[0]
+    stdout = (result.stdout or "").strip()
+    return stdout.splitlines()[0] if stdout else ""
 
 
 def probe(label: str, runner, sql: str, expect_success: bool, steps: list[dict]) -> bool:

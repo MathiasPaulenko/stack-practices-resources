@@ -1,6 +1,6 @@
 # Unique constraint experiment
 
-Run date: 2026-12-14T06:02:09+00:00. Services came from this directory's docker-compose.yml; SQLite used Python's embedded sqlite3.
+Run date: 2026-12-14T08:42:58+00:00. Services came from this directory's docker-compose.yml; SQLite used Python's embedded sqlite3.
 
 | Engine | Working design | Duplicate active row | Same email after soft delete | Observed edge |
 |---|---|---|---|---|

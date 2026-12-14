@@ -51,7 +51,7 @@ class Post(SoftDeleteMixin, Base):
 
 
 @event.listens_for(Session, "do_orm_execute")
-def _hide_deleted_rows(execute_state) -> None:
+def hide_deleted_rows(execute_state) -> None:
     if (
         execute_state.is_select
         and not execute_state.is_column_load

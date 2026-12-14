@@ -1,6 +1,6 @@
 # ORM behavior matrix
 
-Generated: 2026-12-14T06:02:14+00:00. Each row comes from the harness outputs in this directory; the raw JSON and SQL logs are beside it.
+Generated: 2026-12-14T08:43:02+00:00. Each row comes from the harness outputs in this directory; the raw JSON and SQL logs are beside it.
 
 | Behavior verified on PostgreSQL 16 | SQLAlchemy 2.1.10 | Sequelize 6.37.8 | Hibernate 7.4.17.Final |
 |---|---|---|---|

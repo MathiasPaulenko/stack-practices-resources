@@ -1,4 +1,4 @@
-purge_start backlog=6 oldest_tombstone=2026-11-04T06:02:12.532288+00:00 cutoff=2026-11-14T06:02:13.251408+00:00
+purge_start backlog=6 oldest_tombstone=2026-11-04T08:43:00.978246+00:00 cutoff=2026-11-14T08:43:01.704226+00:00
 posts batch 1: deleted 1
 posts batch 2: deleted 1
 posts batch 3: deleted 1
@@ -6,7 +6,7 @@ posts total deleted: 3
 users batch 1: deleted 1
 users batch 2: deleted 1
 users total deleted: 2
-purge_end backlog=2 oldest_tombstone=2026-12-04T06:02:12.532288+00:00
+purge_end backlog=2 oldest_tombstone=2026-12-04T08:43:00.978246+00:00
 remaining_users=2
 remaining_posts=2
 remaining_tombstones=2
