@@ -13,4 +13,4 @@ WORKDIR /app
 COPY --from=build /app/target/classes ./classes
 COPY --from=build /app/target/dependency ./dependency
 
-CMD ["java", "-cp", "classes:dependency/*", "SqlInjectionHarness"]
+CMD ["java", "-Dorg.jooq.no-logo=true", "-Dorg.jooq.no-tips=true", "-cp", "classes:dependency/*", "SqlInjectionHarness"]

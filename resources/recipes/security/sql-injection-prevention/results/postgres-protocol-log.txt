@@ -1,0 +1,3 @@
+2026-12-14 00:58:52.566 UTC [76] LOG:  statement: /* probe concatenated */ SELECT id, name, email FROM protocol_probe_users WHERE email = 'x' OR '1'='1' AND active = true
+2026-12-14 00:58:52.567 UTC [76] LOG:  execute <unnamed>: /* probe bound */ SELECT id, name, email FROM protocol_probe_users WHERE email = $1 AND active = true
+2026-12-14 00:58:52.567 UTC [76] DETAIL:  parameters: $1 = 'x'' OR ''1''=''1'

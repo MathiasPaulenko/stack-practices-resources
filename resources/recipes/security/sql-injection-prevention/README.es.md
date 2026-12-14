@@ -40,6 +40,9 @@ PASS cross-stack harness: results/cross-stack-results.json and results/transcrip
 | `results/transcript.md` | Transcripción legible de la misma corrida, con versiones de drivers y base de datos. |
 | `results/python.json`, `results/node.json`, `results/java.json` | Salidas crudas por stack. |
 | `results/python.txt`, `results/node.txt`, `results/java.txt` | Transcripciones cortas de consola por stack. |
+| `results/postgres-protocol-log.txt` | Extracto filtrado del log de sentencias de PostgreSQL que muestra SQL concatenado junto a una ejecución por protocolo extendido con un parámetro `$1`. |
+| `results/captures/sql-injection-harness-terminal.mp4` | Grabación de terminal de los tres runners y el agregador pasando. |
+| `results/captures/sql-injection-harness-terminal-poster.webp` | Frame poster extraído del final de la grabación. |
 
 ## Archivos copiables
 
@@ -51,6 +54,21 @@ PASS cross-stack harness: results/cross-stack-results.json and results/transcrip
 | `python/runner.py`, `node/runner.js`, `java/src/main/java/SqlInjectionHarness.java` | Runners que siembran datos, ejecutan controles negativos y escriben la evidencia. |
 | `docker-compose.yml` | PostgreSQL más los tres servicios de runners aislados. |
 | `review-patterns.txt` | Patrones amplios de ripgrep para encontrar construcción de strings SQL antes de un merge. |
+| `python/protocol_probe.py` | Sonda pequeña usada para capturar el contraste en el log de sentencias de PostgreSQL. |
+| `lab/capture_protocol_log.py` | Reproduce y extrae la evidencia del log de protocolo. |
+| `scripts/sql-injection-harness-terminal.tape` | Cinta VHS de la grabación de terminal. |
+| `scripts/render_terminal_capture.py` | Construye las imágenes, graba la cinta, optimiza el MP4 y extrae el poster. |
+
+## Regenerar las capturas de evidencia
+
+El extracto de protocolo y el video de terminal son artefactos reproducibles, no capturas únicas:
+
+```bash
+python lab/capture_protocol_log.py
+python scripts/render_terminal_capture.py
+```
+
+`capture_protocol_log.py` construye el runner de Python, ejecuta la sonda, filtra el log de PostgreSQL y apaga el laboratorio. `render_terminal_capture.py` construye todas las imágenes, graba la cinta VHS, re-codifica el MP4 con faststart y extrae el frame final del poster. VHS y ffmpeg solo hacen falta para regenerar el video.
 
 ## Ejecución manual con contenedores
 

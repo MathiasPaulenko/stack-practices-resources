@@ -5,6 +5,10 @@ networks:
 services:
   db:
     image: postgres:16.11
+    command:
+      - postgres
+      - -c
+      - log_statement=all
     networks: [lab]
     container_name: sql-injection-prevention-db
     environment:

@@ -27,10 +27,14 @@
     "review-patterns.txt",
     "lab/run_harness.py",
     "lab/aggregate_results.py",
+    "lab/capture_protocol_log.py",
+    "scripts/sql-injection-harness-terminal.tape",
+    "scripts/render_terminal_capture.py",
     "python/Dockerfile",
     "python/requirements.txt",
     "python/parameterized_queries.py",
     "python/runner.py",
+    "python/protocol_probe.py",
     "node/Dockerfile",
     "node/package.json",
     "node/package-lock.json",
@@ -42,6 +46,9 @@
     "java/src/main/java/UserRepository.java",
     "java/src/main/java/SqlInjectionHarness.java",
     "results/cross-stack-results.json",
-    "results/transcript.md"
+    "results/transcript.md",
+    "results/postgres-protocol-log.txt",
+    "results/captures/sql-injection-harness-terminal.mp4",
+    "results/captures/sql-injection-harness-terminal-poster.webp"
   ]
 }

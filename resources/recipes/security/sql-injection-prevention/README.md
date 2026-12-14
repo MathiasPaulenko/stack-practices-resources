@@ -40,6 +40,9 @@ PASS cross-stack harness: results/cross-stack-results.json and results/transcrip
 | `results/transcript.md` | Readable transcript of the same run, including driver and database versions. |
 | `results/python.json`, `results/node.json`, `results/java.json` | Raw per-stack outputs. |
 | `results/python.txt`, `results/node.txt`, `results/java.txt` | Short per-stack console transcripts. |
+| `results/postgres-protocol-log.txt` | Filtered PostgreSQL statement-log excerpt showing concatenated SQL next to extended-protocol execution with a `$1` parameter. |
+| `results/captures/sql-injection-harness-terminal.mp4` | Terminal recording of the three runners and aggregator passing. |
+| `results/captures/sql-injection-harness-terminal-poster.webp` | Poster frame extracted from the end of the recording. |
 
 ## Copy-paste source files
 
@@ -51,6 +54,21 @@ PASS cross-stack harness: results/cross-stack-results.json and results/transcrip
 | `python/runner.py`, `node/runner.js`, `java/src/main/java/SqlInjectionHarness.java` | Case runners that seed data, execute the negative controls, and write evidence. |
 | `docker-compose.yml` | PostgreSQL plus the three isolated runner services. |
 | `review-patterns.txt` | Broad ripgrep patterns for finding SQL string construction before a merge. |
+| `python/protocol_probe.py` | Small probe used to capture the PostgreSQL statement-log contrast. |
+| `lab/capture_protocol_log.py` | Reproduces and extracts the protocol-log evidence. |
+| `scripts/sql-injection-harness-terminal.tape` | VHS tape for the terminal recording. |
+| `scripts/render_terminal_capture.py` | Builds the images, records the tape, optimizes the MP4, and extracts the poster. |
+
+## Regenerate the evidence captures
+
+The protocol excerpt and terminal video are reproducible artifacts, not one-off screenshots:
+
+```bash
+python lab/capture_protocol_log.py
+python scripts/render_terminal_capture.py
+```
+
+`capture_protocol_log.py` builds the Python runner, executes the probe, filters the PostgreSQL log, and tears the lab down. `render_terminal_capture.py` builds all runner images, records the VHS tape, re-encodes the MP4 with faststart, and extracts the final poster frame. VHS and ffmpeg are only needed for the video regeneration step.
 
 ## Manual container run
 

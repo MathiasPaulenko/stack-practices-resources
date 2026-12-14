@@ -7,5 +7,6 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY python/parameterized_queries.py /app/parameterized_queries.py
 COPY python/runner.py /app/runner.py
+COPY python/protocol_probe.py /app/protocol_probe.py
 
 CMD ["python", "/app/runner.py"]
