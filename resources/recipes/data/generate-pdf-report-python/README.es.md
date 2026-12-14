@@ -15,6 +15,8 @@ El experimento principal genera el mismo reporte de ingresos con fpdf2 y ReportL
 | `benchmark.py` | Mide la generación de un reporte y de 100 facturas con hyperfine |
 | `failure_modes.py` | Reproduce fallos de Unicode, ancho, wrapping, deprecación y peso de imágenes |
 | `render_proof.py` | Renderiza las pruebas visuales WebP desde los PDF generados |
+| `render_invoice_proof.py` | Renderiza la misma factura del lote desde ambos motores en una imagen comparativa |
+| `plot_benchmark.py` | Genera los SVG de distribución del benchmark (desktop/móvil, EN/ES) desde el export crudo de hyperfine |
 | `run_all.py` | Regenera dataset, PDF, verificación, fallos, imágenes y benchmark |
 | `data/orders_report_fixture.csv` | Fixture determinista de 73 filas con texto largo, Unicode, CJK, cero y negativos |
 | `assets/fonts/` | Subconjuntos de Noto Sans SC y licencia usados para la salida Unicode |
@@ -28,6 +30,8 @@ Los outputs versionados se produjeron el 2026-12-14 con Python 3.13.17, fpdf2 2.
 - `output/results.csv` / `.json` y exports crudos de hyperfine
 - `output/failures/failure_modes.txt` / `.json` y PDF de fallos
 - `output/report-proof-strip.webp` y `output/reportlab-wrap-proof.webp`
+- `output/invoice-proof.webp` más los dos PDF de factura fuente en `output/invoice_proof/`
+- `output/benchmark-distribution*.svg` (desktop/móvil, EN/ES)
 
 ## Ejecutarlo
 
@@ -56,6 +60,8 @@ python batch_invoices.py --engine fpdf2 --count 100
 python batch_invoices.py --engine reportlab --count 100
 python failure_modes.py
 python render_proof.py
+python render_invoice_proof.py
+python plot_benchmark.py
 ```
 
 ## Variantes pequeñas independientes

@@ -11,7 +11,16 @@
     "https://stackpractices.com/es/recipes/generate-pdf-report-python/"
   ],
   "language": "python",
-  "tags": ["pdf", "python", "reportlab", "fpdf2", "pandas", "matplotlib", "pypdf", "benchmark"],
+  "tags": [
+    "pdf",
+    "python",
+    "reportlab",
+    "fpdf2",
+    "pandas",
+    "matplotlib",
+    "pypdf",
+    "benchmark"
+  ],
   "files": [
     "generate_report_fpdf2.py",
     "generate_report_reportlab.py",
@@ -19,6 +28,8 @@
     "batch_invoices.py",
     "benchmark.py",
     "failure_modes.py",
+    "plot_benchmark.py",
+    "render_invoice_proof.py",
     "render_proof.py",
     "run_all.py",
     "basic_fpdf2.py",
@@ -50,6 +61,13 @@
     "output/failures/reportlab_too_wide_table.pdf",
     "output/report-proof-strip.webp",
     "output/reportlab-wrap-proof.webp",
+    "output/invoice-proof.webp",
+    "output/invoice_proof/fpdf2/invoice_0028_ORD-2626.pdf",
+    "output/invoice_proof/reportlab/invoice_0028_ORD-2626.pdf",
+    "output/benchmark-distribution.svg",
+    "output/benchmark-distribution-mobile.svg",
+    "output/benchmark-distribution.es.svg",
+    "output/benchmark-distribution-mobile.es.svg",
     "requirements.txt",
     "README.md",
     "README.es.md"

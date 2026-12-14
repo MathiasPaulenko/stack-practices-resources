@@ -27,6 +27,8 @@ def main() -> None:
         "verify_pdfs.py",
         "failure_modes.py",
         "render_proof.py",
+        "render_invoice_proof.py",
+        "plot_benchmark.py",
     ]
     if not args.skip_benchmark:
         steps.append("benchmark.py")
