@@ -1,3 +1,4 @@
+// src/assetMetadata.test.ts
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 

@@ -1,3 +1,4 @@
+// src/staticMarkup.test.tsx
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 

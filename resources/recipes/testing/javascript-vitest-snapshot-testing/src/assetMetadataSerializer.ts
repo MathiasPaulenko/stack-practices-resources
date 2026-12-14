@@ -1,3 +1,4 @@
+// src/assetMetadataSerializer.ts
 import type { AssetMetadata } from './assetMetadata';
 import { normalizeAssetPath } from './assetMetadata';
 

@@ -1,3 +1,4 @@
+// src/receipt.test.ts
 import { expect, test } from 'vitest';
 
 import { buildReceipt } from './receipt';

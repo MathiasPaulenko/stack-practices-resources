@@ -1,3 +1,4 @@
+// src/PriceTag.tsx
 type PriceTagProps = {
   name: string;
   price: number;
