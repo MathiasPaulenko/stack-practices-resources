@@ -14,7 +14,7 @@ Archivos descargables para la [Weekly Ops Review Template](https://stackpractice
 | `render-weekly-ops-example.py` | Genera la minuta Markdown rellenada desde `week.example.json`. |
 | `weekly-ops-review.example.md` | Ejemplo trabajado generado para la semana del 2026-07-06 al 2026-07-12. Nombres y servicios son ficticios; los cálculos y la validación son reales. |
 | `weekly-ops-review.bad.md` | Minuta incompleta a propósito para verificar los fallos del validador. |
-| `validate-weekly-ops-review.py` | Validador solo con stdlib que rechaza secciones ausentes, placeholders, responsables vagos, fechas no ISO y acciones sin condición de cierre. |
+| `validate-weekly-ops-review.py` | Validador solo con stdlib para las minutas EN/ES que rechaza secciones ausentes, placeholders, responsables vagos, fechas no ISO y acciones sin condición de cierre. |
 | `verify-companion.py` | Reejecuta la cadena reproducible completa: salida del resumen, render del ejemplo, validación correcta y fallos esperados. |
 | `coverage-matrix.csv` / `.md` | Comparación legible por máquina de campos de revisión entre Google SRE, PagerDuty, Cortex, Stoa y esta plantilla. Revisada el 2026-12-14. |
 

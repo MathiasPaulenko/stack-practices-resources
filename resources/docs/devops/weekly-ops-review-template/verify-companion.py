@@ -45,7 +45,7 @@ def main() -> int:
     valid_run = run("validate-weekly-ops-review.py", "weekly-ops-review.example.md")
     require(valid_run.returncode == 0, "filled example should pass validation")
 
-    for filename in ("weekly-ops-review.md", "weekly-ops-review.bad.md"):
+    for filename in ("weekly-ops-review.md", "weekly-ops-review.es.md", "weekly-ops-review.bad.md"):
         invalid_run = run("validate-weekly-ops-review.py", filename)
         require(invalid_run.returncode == 1, f"{filename} should fail validation")
 
@@ -53,7 +53,7 @@ def main() -> int:
     print("- summary fixture output matches summary.expected.md")
     print("- rendered example matches weekly-ops-review.example.md")
     print("- validator passes the filled example")
-    print("- validator rejects the blank template and weekly-ops-review.bad.md")
+    print("- validator rejects the EN/ES blank templates and weekly-ops-review.bad.md")
     return 0
 
 

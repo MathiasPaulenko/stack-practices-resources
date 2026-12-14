@@ -23,6 +23,7 @@
 | Mean time to detect | 6 min | 5 min | ↑ | ≤ 5 min |
 | Mean time to resolve | 22 min | 18 min | ↑ | ≤ 30 min |
 | Paging alerts | 9 | 5 | ↑ | ≤ 7 |
+| Off-hours pages | 5 | 2 | ↑ | ≤ 2 |
 | Unactionable paging alerts | 44% | 20% | ↑ | < 20% |
 | Cloud cost | $12 450 | $11 800 | ↑ | ≤ $15 000 |
 | Error budget remaining | 42% | 65% | ↓ | > 50% |
@@ -57,6 +58,12 @@ The week was dominated by auth-service saturation and a cache eviction spike. Ne
 | Storage | $1 650 | $1 600 | +3% | $2 000 | Normal growth |
 | Data transfer | $2 100 | $1 500 | +40% | $1 800 | 40% increase driven by billing export egress |
 | Managed services | $3 500 | $3 800 | -8% | $4 200 | Lower after worker migration |
+
+### Efficiency measure
+
+| Measure | This week | Last week | Target | Notes |
+|---|---|---|---|---|
+| Cost per million successful API requests | $41.50 | $38.90 | < $45.00 | Still inside target, but rising because export traffic grew faster than successful requests |
 
 ### Cost drivers and actions
 

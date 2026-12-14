@@ -14,7 +14,7 @@ Downloadable files for the [Weekly Ops Review Template](https://stackpractices.c
 | `render-weekly-ops-example.py` | Generates the filled Markdown minute from `week.example.json`. |
 | `weekly-ops-review.example.md` | Generated worked example for the week of 2026-07-06 to 2026-07-12. Names and services are fictional; the calculations and validation are real. |
 | `weekly-ops-review.bad.md` | Intentionally incomplete minute used to verify validator failures. |
-| `validate-weekly-ops-review.py` | Stdlib-only validator that rejects missing sections, placeholders, vague owners, non-ISO due dates, and action items without a completion condition. |
+| `validate-weekly-ops-review.py` | Stdlib-only validator for the EN/ES minutes that rejects missing sections, placeholders, vague owners, non-ISO due dates, and action items without a completion condition. |
 | `verify-companion.py` | Re-runs the full reproducibility chain: summary output, example rendering, validator pass, and expected validator failures. |
 | `coverage-matrix.csv` / `.md` | Machine-readable comparison of review fields across Google SRE, PagerDuty, Cortex, Stoa, and this template. Reviewed on 2026-12-14. |
 
