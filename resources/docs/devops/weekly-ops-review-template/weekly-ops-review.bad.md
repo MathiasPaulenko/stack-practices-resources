@@ -47,7 +47,7 @@ The week was dominated by a SEV-1 auth-service saturation incident and a cache e
 
 | Theme | Occurrences | Services | Why it matters | Action |
 |---|---|---|---|---|
-| Saturation signals are still discovered by symptoms | 2 incidents | auth-service, cache | MTTD is acceptable, but both incidents were visible earlier in pool and eviction metrics than in customer symptoms. | Create saturation alerts before expanding traffic tests |
+| Saturation signals are still discovered by symptoms | 2 incidents | auth-service, cache | MTTD only narrowly missed the 5-minute target, and both incidents were visible earlier in pool and eviction metrics than in customer symptoms. | Create saturation alerts before expanding traffic tests |
 | Export feature crossed reliability and cost boundaries | 1 incident + 1 cost driver | postgres-main, S3 | The same feature created query load and a 40% data-transfer increase; a product-only review would have missed the operational coupling. | Require export migrations to include query plan and egress estimates |
 
 ## 8. Cloud cost

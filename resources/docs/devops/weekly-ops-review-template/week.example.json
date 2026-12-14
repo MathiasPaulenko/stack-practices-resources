@@ -122,7 +122,7 @@
       "theme": "Saturation signals are still discovered by symptoms",
       "occurrences": "2 incidents",
       "services": "auth-service, cache",
-      "why_it_matters": "MTTD is acceptable, but both incidents were visible earlier in pool and eviction metrics than in customer symptoms.",
+      "why_it_matters": "MTTD only narrowly missed the 5-minute target, and both incidents were visible earlier in pool and eviction metrics than in customer symptoms.",
       "action": "Create saturation alerts before expanding traffic tests"
     },
     {
