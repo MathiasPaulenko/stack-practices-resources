@@ -15,7 +15,9 @@ Archivos descargables para la [Weekly Ops Review Template](https://stackpractice
 | `weekly-ops-review.example.md` | Ejemplo trabajado generado para la semana del 2026-07-06 al 2026-07-12. Nombres y servicios son ficticios; los cálculos y la validación son reales. |
 | `weekly-ops-review.bad.md` | Minuta incompleta a propósito para verificar los fallos del validador. |
 | `validate-weekly-ops-review.py` | Validador solo con stdlib para las minutas EN/ES que rechaza secciones ausentes, placeholders, responsables vagos, fechas no ISO y acciones sin condición de cierre. |
-| `verify-companion.py` | Reejecuta la cadena reproducible completa: salida del resumen, render del ejemplo, validación correcta y fallos esperados. |
+| `render-evidence-assets.py` | Genera los assets SVG deterministas de evidencia desde el fixture y el CSV de cobertura. |
+| `evidence/*.svg` | Evidencia visual localizada en desktop/móvil: paneles de decisión del fixture y matriz de cobertura de revisiones canónicas. |
+| `verify-companion.py` | Reejecuta la cadena reproducible completa: salida del resumen, render del ejemplo, regeneración de evidencia SVG, validación correcta y fallos esperados. |
 | `coverage-matrix.csv` / `.md` | Comparación legible por máquina de campos de revisión entre Google SRE, PagerDuty, Cortex, Stoa y esta plantilla. Revisada el 2026-12-14. |
 
 ## Uso
@@ -50,7 +52,13 @@ required sections present: 10/10
 new action items valid: 4/4
 ```
 
-La plantilla en blanco y `weekly-ops-review.bad.md` fallan la validación intencionadamente. Ejecuta toda la cadena con:
+La plantilla en blanco y `weekly-ops-review.bad.md` fallan la validación intencionadamente. Regenera la evidencia visual con:
+
+```bash
+python render-evidence-assets.py
+```
+
+Ejecuta toda la cadena con:
 
 ```bash
 python verify-companion.py

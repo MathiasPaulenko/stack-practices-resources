@@ -42,6 +42,19 @@ def main() -> int:
         expected_example = (ROOT / "weekly-ops-review.example.md").read_text(encoding="utf-8")
         require(rendered.read_text(encoding="utf-8") == expected_example, "rendered example no longer matches weekly-ops-review.example.md")
 
+        evidence_tmp = Path(tmp) / "evidence"
+        evidence_run = run("render-evidence-assets.py", "--output-dir", str(evidence_tmp))
+        require(evidence_run.returncode == 0, f"render-evidence-assets failed: {evidence_run.stderr}")
+        evidence_dir = ROOT / "evidence"
+        expected_names = sorted(path.name for path in evidence_dir.glob("*.svg"))
+        generated_names = sorted(path.name for path in evidence_tmp.glob("*.svg"))
+        require(generated_names == expected_names, "generated evidence asset names do not match evidence/")
+        for name in expected_names:
+            require(
+                (evidence_tmp / name).read_bytes() == (evidence_dir / name).read_bytes(),
+                f"generated evidence asset {name} no longer matches evidence/",
+            )
+
     valid_run = run("validate-weekly-ops-review.py", "weekly-ops-review.example.md")
     require(valid_run.returncode == 0, "filled example should pass validation")
 
@@ -52,6 +65,7 @@ def main() -> int:
     print("PASS companion verification")
     print("- summary fixture output matches summary.expected.md")
     print("- rendered example matches weekly-ops-review.example.md")
+    print("- regenerated SVG evidence matches evidence/ exactly")
     print("- validator passes the filled example")
     print("- validator rejects the EN/ES blank templates and weekly-ops-review.bad.md")
     return 0

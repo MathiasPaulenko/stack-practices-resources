@@ -15,7 +15,9 @@ Downloadable files for the [Weekly Ops Review Template](https://stackpractices.c
 | `weekly-ops-review.example.md` | Generated worked example for the week of 2026-07-06 to 2026-07-12. Names and services are fictional; the calculations and validation are real. |
 | `weekly-ops-review.bad.md` | Intentionally incomplete minute used to verify validator failures. |
 | `validate-weekly-ops-review.py` | Stdlib-only validator for the EN/ES minutes that rejects missing sections, placeholders, vague owners, non-ISO due dates, and action items without a completion condition. |
-| `verify-companion.py` | Re-runs the full reproducibility chain: summary output, example rendering, validator pass, and expected validator failures. |
+| `render-evidence-assets.py` | Generates the deterministic SVG evidence assets from the fixture and coverage CSV. |
+| `evidence/*.svg` | Localized desktop/mobile visual evidence: the fixture decision panels and the canonical-review coverage matrix. |
+| `verify-companion.py` | Re-runs the full reproducibility chain: summary output, example rendering, SVG evidence regeneration, validator pass, and expected validator failures. |
 | `coverage-matrix.csv` / `.md` | Machine-readable comparison of review fields across Google SRE, PagerDuty, Cortex, Stoa, and this template. Reviewed on 2026-12-14. |
 
 ## Usage
@@ -50,7 +52,13 @@ required sections present: 10/10
 new action items valid: 4/4
 ```
 
-The blank template and `weekly-ops-review.bad.md` intentionally fail validation. Run the whole chain with:
+The blank template and `weekly-ops-review.bad.md` intentionally fail validation. Regenerate the visual evidence with:
+
+```bash
+python render-evidence-assets.py
+```
+
+Run the whole chain with:
 
 ```bash
 python verify-companion.py
