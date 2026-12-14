@@ -1,5 +1,4 @@
 {
-  "generated_at": "2026-12-14T11:21:01+00:00",
   "python": "3.13.17",
   "fpdf2": "2.9.0",
   "reportlab": "5.1.3",
@@ -9,6 +8,7 @@
       "file": "output\\fpdf2_report.pdf",
       "pages": 3,
       "bytes": 53854,
+      "sha256": "343430973bf0da9b18b054584afea7f15583c4da670a0c58ea55ac48bbb3c874",
       "metadata_title": "Operations revenue report - Q3 2026",
       "checks": {
         "exists": true,
@@ -28,6 +28,7 @@
       "file": "output\\reportlab_report.pdf",
       "pages": 3,
       "bytes": 50568,
+      "sha256": "ca4a8e796e95f037a0306ec4c0bf4f360a1b21629e56879ca8d41584fe704a24",
       "metadata_title": "Operations revenue report - Q3 2026",
       "checks": {
         "exists": true,

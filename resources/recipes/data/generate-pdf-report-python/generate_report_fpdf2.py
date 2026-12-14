@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import io
 from collections import defaultdict
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -17,6 +18,8 @@ ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "orders_report_fixture.csv"
 FONT_DIR = ROOT / "assets" / "fonts"
 TITLE = "Operations revenue report - Q3 2026"
+# Fixed creation date so the harness outputs are byte-reproducible across runs.
+FIXED_CREATION_DATE = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 
 def load_orders(path: Path = DATA_PATH) -> list[dict[str, str]]:
@@ -129,6 +132,7 @@ def add_table(pdf: FPDF, rows: list[dict[str, str]]) -> None:
 
 def build_pdf(rows: list[dict[str, str]], output_path: Path) -> None:
     pdf = ReportPDF()
+    pdf.set_creation_date(FIXED_CREATION_DATE)
     pdf.alias_nb_pages()
     pdf.set_margins(10, 10, 10)
     pdf.set_auto_page_break(auto=True, margin=18)

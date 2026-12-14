@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 import sys
-from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -63,6 +63,7 @@ def verify_pdf(path: Path, rows: list[dict[str, str]]) -> dict[str, object]:
         "file": str(path.relative_to(ROOT)),
         "pages": len(reader.pages),
         "bytes": path.stat().st_size if path.exists() else 0,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else "",
         "metadata_title": metadata_title,
         "checks": checks,
         "passed": all(checks.values()),
@@ -76,7 +77,6 @@ def main() -> int:
         verify_pdf(OUTPUT_DIR / "reportlab_report.pdf", rows),
     ]
     payload = {
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "python": sys.version.split()[0],
         "fpdf2": fpdf.__version__,
         "reportlab": reportlab.Version,
@@ -92,7 +92,7 @@ def main() -> int:
     )
 
     lines = [
-        f"verification generated_at={payload['generated_at']} python={payload['python']} fpdf2={payload['fpdf2']} reportlab={payload['reportlab']}",
+        f"verification python={payload['python']} fpdf2={payload['fpdf2']} reportlab={payload['reportlab']}",
     ]
     for result in results:
         status = "PASS" if result["passed"] else "FAIL"
@@ -101,6 +101,8 @@ def main() -> int:
             + ", ".join(f"{name}={value}" for name, value in result["checks"].items())
         )
     lines.append(f"overall={'PASS' if payload['passed'] else 'FAIL'}")
+    for result in results:
+        lines.append(f"sha256 {result['file']}={result['sha256']}")
     transcript = "\n".join(lines) + "\n"
     (OUTPUT_DIR / "verification.txt").write_text(transcript, encoding="utf-8")
     print(transcript, end="")

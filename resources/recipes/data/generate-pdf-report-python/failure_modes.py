@@ -25,6 +25,8 @@ FONT_DIR = ROOT / "assets" / "fonts"
 OUTPUT_DIR = ROOT / "output" / "failures"
 LONG_PRODUCT = "Premium support retainer — multi-line item with verbose customer-facing description"
 PRODUCT_RIGHT_X = (15 + 105) * mm
+# Fixed creation date so failure-case PDFs are byte-reproducible across runs.
+FIXED_CREATION_DATE = datetime(2026, 1, 1, tzinfo=UTC)
 
 pdfmetrics.registerFont(TTFont("NotoSC", str(FONT_DIR / "NotoSansSC-Regular.subset.ttf")))
 pdfmetrics.registerFont(TTFont("NotoSC-Bold", str(FONT_DIR / "NotoSansSC-Bold.subset.ttf")))
@@ -39,6 +41,7 @@ def build_reportlab_wrap_case(output_path: Path, use_paragraph: bool) -> None:
         leftMargin=15 * mm,
         rightMargin=15 * mm,
         title="ReportLab wrapping failure case" if not use_paragraph else "ReportLab wrapping fixed case",
+        invariant=True,
     )
     product = Paragraph(escape(LONG_PRODUCT), styles["Normal"]) if use_paragraph else LONG_PRODUCT
     table = Table(
@@ -105,7 +108,7 @@ def txt_deprecation_warning() -> str:
 
 
 def build_reportlab_too_wide(output_path: Path) -> dict[str, object]:
-    doc = SimpleDocTemplate(str(output_path), pagesize=A4)
+    doc = SimpleDocTemplate(str(output_path), pagesize=A4, invariant=True)
     table = Table([["left", "right"]], colWidths=[500, 500])
     doc.build([table])
     printable_width = A4[0] - doc.leftMargin - doc.rightMargin
@@ -130,6 +133,7 @@ def chart_png(dpi: int) -> io.BytesIO:
 
 def build_chart_size_case(output_path: Path, dpi: int) -> None:
     pdf = FPDF()
+    pdf.set_creation_date(FIXED_CREATION_DATE)
     pdf.add_page()
     pdf.set_font("helvetica", size=12)
     pdf.cell(0, 8, f"Chart embedded at {dpi} DPI", new_x="LMARGIN", new_y="NEXT")
@@ -159,7 +163,6 @@ def main() -> None:
         dpi_sizes[dpi] = path.stat().st_size
 
     payload = {
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "reportlab_plain_string": {
             "file": str(raw_path.relative_to(ROOT)),
             "product_text_max_x_pt": round(raw_max_x, 2),
@@ -190,7 +193,6 @@ def main() -> None:
 
     transcript = "\n".join(
         [
-            f"failure modes generated_at={payload['generated_at']}",
             f"reportlab_plain_string_overflow={payload['reportlab_plain_string']['overflow_reproduced']} max_x={raw_max_x:.2f}pt column_edge={PRODUCT_RIGHT_X:.2f}pt",
             f"reportlab_paragraph_stays_inside={payload['reportlab_paragraph_fix']['stays_inside_column']} max_x={fixed_max_x:.2f}pt column_edge={PRODUCT_RIGHT_X:.2f}pt",
             f"fpdf2_core_font_unicode_error={payload['fpdf2_core_font_unicode_error']}",

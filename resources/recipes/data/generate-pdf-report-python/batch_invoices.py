@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import re
 import tempfile
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -27,6 +28,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "orders_report_fixture.csv"
 FONT_DIR = ROOT / "assets" / "fonts"
+# Fixed creation date so batch outputs are byte-reproducible across runs.
+FIXED_CREATION_DATE = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 pdfmetrics.registerFont(TTFont("NotoSC", str(FONT_DIR / "NotoSansSC-Regular.subset.ttf")))
 pdfmetrics.registerFont(TTFont("NotoSC-Bold", str(FONT_DIR / "NotoSansSC-Bold.subset.ttf")))
@@ -51,6 +54,7 @@ def safe_stem(value: str) -> str:
 
 def build_fpdf2_invoice(row: dict[str, str], number: int, output_path: Path) -> None:
     pdf = FPDF()
+    pdf.set_creation_date(FIXED_CREATION_DATE)
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_font("NotoSC", "", FONT_DIR / "NotoSansSC-Regular.subset.ttf")
     pdf.add_font("NotoSC", "B", FONT_DIR / "NotoSansSC-Bold.subset.ttf")
@@ -86,6 +90,7 @@ def build_reportlab_invoice(row: dict[str, str], number: int, output_path: Path)
         leftMargin=15 * mm,
         rightMargin=15 * mm,
         title=f"Invoice INV-{number:04d}",
+        invariant=True,
     )
     data = [
         ["Product", "Qty", "Unit price", "Total"],

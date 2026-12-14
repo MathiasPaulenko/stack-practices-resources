@@ -186,6 +186,8 @@ def build_pdf(rows: list[dict[str, str]], output_path: Path) -> None:
         author="StackPractices companion harness",
         subject="Validated ReportLab operations revenue report",
         creator="generate_report_reportlab.py",
+        # Invariant mode pins timestamps so harness outputs are byte-reproducible.
+        invariant=True,
     )
     styles = getSampleStyleSheet()
     title_style = ParagraphStyle(
