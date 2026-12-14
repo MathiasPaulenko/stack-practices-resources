@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-14T15:32:43Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v26.13.1",
+    "vitest": "5.1.2",
+    "vhs": "vhs version v2.0.0 (dda4e9d)",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "captureShell": "bash"
+  },
+  "sourceTape": "scripts/watch-update-demo.tape",
+  "fixture": ".tmp/watch-update-demo",
+  "capture": "artifacts/vitest-watch-update.mp4",
+  "poster": "artifacts/vitest-watch-update-poster.webp",
+  "durationSeconds": 8.24,
+  "captureBytes": 94569,
+  "posterBytes": 16698,
+  "captureSha256": "a5745162874be65ae38d26d74177318f1d5c478624dc55e46a7a9e404b112328",
+  "posterSha256": "45787a08aca956f9957e9c3b1867ea7f9cfc1bcd6ac14ac9a9b3171ede1e5775",
+  "verification": "The .tmp watch fixture snapshot contains the changed scenario-card--warning output after the real `u` keypress."
+}

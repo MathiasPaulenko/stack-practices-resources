@@ -47,7 +47,23 @@ El comando ejecuta primero la suite normal y después regenera:
 - `artifacts/inline-autofill.diff` — edición que Vitest hace en el archivo de test cuando rellena un inline snapshot vacío.
 - `artifacts/lifecycle-provenance.json` — entorno y metodología de los artefactos del ciclo de vida.
 
+Dos artefactos visuales se apoyan en esa evidencia textual:
+
+- `artifacts/vitest-update-matrix.svg`, `.es.svg`, `-mobile.svg` y `-mobile.es.svg` — representaciones localizadas desktop/mobile generadas desde `artifacts/update-matrix.json` con `python scripts/render-update-matrix-svg.py`.
+- `artifacts/vitest-watch-update.mp4` y `artifacts/vitest-watch-update-poster.webp` — secuencia real de watch mode capturada por `scripts/watch-update-demo.tape`: el snapshot cambiado falla, la pulsación `u` lo vuelve a ejecutar, Vitest escribe un snapshot actualizado y el test pasa. `artifacts/watch-update-capture.json` registra duración, bytes, hashes, versiones de las herramientas de captura y la verificación posterior del snapshot.
+
 El runner copia los fixtures en `.tmp/` antes de ejecutarlos y los corre con `vitest.scenario.config.ts`; la config principal excluye `.tmp/` para que los fixtures temporales no se filtren en la suite normal. No muta los ejemplos canónicos de `src/`. `.tmp/` es trabajo local y está gitignored a propósito.
+
+## Regenerar la evidencia visual
+
+El renderer SVG necesita Python 3.9+. La captura de terminal además necesita VHS 2.x y ffmpeg/ffprobe instalados en el host:
+
+```bash
+python scripts/render-update-matrix-svg.py
+python scripts/render-watch-update-capture.py
+```
+
+`render-watch-update-capture.py` ejecuta el `.tape`, verifica que el snapshot temporal realmente contiene la salida cambiada aprobada, recomprime el MP4, extrae el poster y escribe `artifacts/watch-update-capture.json`. El tape invoca el binario local `node_modules/.bin/vitest` porque el shim de `npx` en Windows no preservó el TTY interactivo de watch mode en este montaje de captura. También limpia variables de detección de agentes solo dentro del shell capturado; Vitest 5 desactiva watch mode cuando `std-env` detecta una terminal de agente.
 
 ## Qué mostró la matriz en este entorno
 
