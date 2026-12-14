@@ -243,15 +243,25 @@ def render_paging_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float,
 
     row_y = y + 164
     max_pages = max(item["pages"] for item in rows)
-    label_w = 170 if width < 500 else 205
-    max_bar_w = width - 2 * pad - label_w - 42
+    compact_rows = width < 400
+    label_w = 150 if compact_rows else (170 if width < 500 else 205)
+    max_bar_w = width - 2 * pad - (36 if compact_rows else label_w + 42)
+    row_gap = 52 if compact_rows else 44
     for index, item in enumerate(rows):
-        yy = row_y + index * 44
+        yy = row_y + index * row_gap
         color = BLUE if item["actionable"] == "Yes" else RED
-        body.append(text(x + pad, yy, item["alert"], 12 * fs, weight=600))
+        body.append(text(x + pad, yy, item["alert"], 11.5 * fs if compact_rows else 12 * fs, weight=600))
         bw = max_bar_w * item["pages"] / max_pages
-        body.append(rect(x + pad + label_w, yy - 12, bw, 15, color, rx=5))
-        body.append(text(x + pad + label_w + bw + 8, yy, str(item["pages"]), 12 * fs, fill=color, weight=700))
+        if compact_rows:
+            bar_x = x + pad
+            bar_y = yy + 8
+            value_x = bar_x + bw + 8
+        else:
+            bar_x = x + pad + label_w
+            bar_y = yy - 12
+            value_x = bar_x + bw + 8
+        body.append(rect(bar_x, bar_y, bw, 15, color, rx=5))
+        body.append(text(value_x, bar_y + 13, str(item["pages"]), 12 * fs, fill=color, weight=700))
 
     max_chars = max(34, int((width - 2 * pad) / (6.7 * fs)))
     decision_lines = wrap_words(copy["paging_decision"], max_chars)
@@ -271,13 +281,20 @@ def render_budget_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float,
     pad = 24
     body = [panel(x, y, width, height)]
     body.append(text(x + pad, y + 34, copy["budget_title"], 18 * fs, weight=700))
-    body.append(text(x + pad, y + 56, copy["budget_subtitle"], 12 * fs, fill=MUTED))
+    compact_panel = width < 400
+    if compact_panel:
+        max_chars = max(28, int((width - 2 * pad) / (6.5 * fs)))
+        subtitle_lines = wrap_words(copy["budget_subtitle"], max_chars)
+        body.append(multiline_text(x + pad, y + 56, subtitle_lines, 12 * fs, fill=MUTED, line_height=14 * fs))
+    else:
+        body.append(text(x + pad, y + 56, copy["budget_subtitle"], 12 * fs, fill=MUTED))
 
     bar_x = x + pad + 8
     bar_w = width - 2 * pad - 28
     floor_x = bar_x + bar_w * floor / 100
-    top = y + 102
-    body.append(line(floor_x, top - 18, floor_x, y + height - 52, stroke=AMBER, width=2, dash="5 4"))
+    top = y + (116 if compact_panel else 102)
+    floor_bottom = y + height - (90 if width < 400 else 52)
+    body.append(line(floor_x, top - 18, floor_x, floor_bottom, stroke=AMBER, width=2, dash="5 4"))
     body.append(text(floor_x, top - 27, copy["floor"], 11 * fs, fill=AMBER, weight=700, anchor="middle"))
 
     for index, service in enumerate(services):
@@ -307,13 +324,15 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
 
     deltas = [(item["category"], item["this_week"] - item["last_week"]) for item in categories]
     max_abs = max(abs(delta) for _, delta in deltas)
-    zero_x = x + width * (0.68 if compact else 0.43)
-    chart_half = width * (0.22 if compact else 0.23)
+    compact_rows = compact and width < 400
+    zero_x = x + width * (0.55 if compact_rows else 0.68 if compact else 0.43)
+    chart_half = width * (0.20 if compact_rows else 0.22 if compact else 0.23)
     label_x = x + pad
     row_start = y + (100 if compact else 96)
-    row_gap = 48 if compact else 42
+    row_gap = 50 if compact_rows else 48 if compact else 42
 
-    body.append(line(zero_x, row_start - 18, zero_x, row_start + row_gap * (len(deltas) - 1) + 18, stroke="#94a3b8", width=1.5))
+    line_end = row_start + row_gap * (len(deltas) - 1) + (30 if compact_rows else 18)
+    body.append(line(zero_x, row_start - (4 if compact_rows else 18), zero_x, line_end, stroke="#94a3b8", width=1.5))
     for index, (category, delta) in enumerate(deltas):
         yy = row_start + index * row_gap
         label = copy["categories"].get(category, category)
@@ -327,10 +346,17 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
             bar_x = zero_x - bar_len
             value_x = bar_x - 8
             anchor = "end"
-        body.append(text(label_x, yy + 5, label, 12.5 * fs, weight=600))
-        body.append(rect(bar_x, yy - 8, bar_len, 18, color, rx=6))
+        if compact_rows:
+            body.append(text(label_x, yy, label, 12.5 * fs, weight=600))
+            bar_y = yy + 10
+            value_y = bar_y + 14
+        else:
+            body.append(text(label_x, yy + 5, label, 12.5 * fs, weight=600))
+            bar_y = yy - 8
+            value_y = yy + 6
+        body.append(rect(bar_x, bar_y, bar_len, 18, color, rx=6))
         sign = "+" if delta > 0 else "−"
-        body.append(text(value_x, yy + 6, f"{sign}${abs(delta)}", 12 * fs, fill=color, weight=700, anchor=anchor))
+        body.append(text(value_x, value_y, f"{sign}${abs(delta)}", 12 * fs, fill=color, weight=700, anchor=anchor))
 
     if not compact:
         transfer = next(item for item in categories if item["category"] == "Data transfer")
@@ -357,14 +383,28 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
 def render_signals(fixture: dict[str, Any], lang: str, mobile: bool) -> str:
     copy = COPY[lang]
     if mobile:
-        width, height = 600, 1270
+        width = 360
+        margin = 16
+        panel_width = width - 2 * margin
+        font_scale = 1.08
+        title_lines = wrap_words(copy["signals_title"], 34)
+        subtitle_lines = wrap_words(copy["signals_subtitle"], 54)
+        paging_h = 390
+        budget_h = 390
+        cost_h = 400
+        title_line_height = 23
+        subtitle_line_height = 15
+        subtitle_y = 34 + len(title_lines) * title_line_height + 5
+        paging_y = subtitle_y + len(subtitle_lines) * subtitle_line_height + 10
+        budget_y = paging_y + paging_h + 20
+        cost_y = budget_y + budget_h + 20
+        height = int(cost_y + cost_h + 18)
         body = [rect(0, 0, width, height, "#ffffff")]
-        body.append(text(24, 42, copy["signals_title"], 24, weight=700))
-        subtitle_lines = wrap_words(copy["signals_subtitle"], 66)
-        body.append(multiline_text(24, 64, subtitle_lines, 14, fill=MUTED, line_height=18))
-        body.extend(render_paging_panel(fixture, copy, 20, 94, 560, 330, 1.28))
-        body.extend(render_budget_panel(fixture, copy, 20, 448, 560, 340, 1.28))
-        body.extend(render_cost_panel(fixture, copy, 20, 812, 560, 420, 1.28, compact=True))
+        body.append(multiline_text(20, 34, title_lines, 18.5, weight=700, line_height=title_line_height))
+        body.append(multiline_text(20, subtitle_y, subtitle_lines, 11.5, fill=MUTED, line_height=subtitle_line_height))
+        body.extend(render_paging_panel(fixture, copy, margin, paging_y, panel_width, paging_h, font_scale))
+        body.extend(render_budget_panel(fixture, copy, margin, budget_y, panel_width, budget_h, font_scale))
+        body.extend(render_cost_panel(fixture, copy, margin, cost_y, panel_width, cost_h, font_scale, compact=True))
     else:
         width, height = 980, 790
         body = [rect(0, 0, width, height, "#ffffff")]
@@ -398,42 +438,55 @@ def render_coverage(coverage: list[dict[str, str]], lang: str, mobile: bool) -> 
     rows = coverage_status_rows(coverage)
 
     if mobile:
-        width, height = 600, 1110
-        body = [rect(0, 0, width, height, "#ffffff")]
-        body.append(text(24, 42, copy["coverage_title"], 23, weight=700))
-        subtitle_lines = wrap_words(copy["coverage_subtitle"], 72)
-        body.append(multiline_text(24, 64, subtitle_lines, 13, fill=MUTED, line_height=17))
-        left_w = 218
-        col_w = 68
-        start_x = 250
+        width = 360
+        title_lines = wrap_words(copy["coverage_title"], 32)
+        subtitle_lines = wrap_words(copy["coverage_subtitle"], 50)
+        title_line_height = 23
+        subtitle_line_height = 15
+        subtitle_y = 34 + len(title_lines) * title_line_height + 5
+        header_y = subtitle_y + len(subtitle_lines) * subtitle_line_height + 28
+        left_w = 142
+        col_w = 34
+        start_x = 16 + left_w + 8
         centers = [start_x + col_w * index + col_w / 2 for index in range(5)]
-        header_y = 126
         column_labels = ["SRE", "PD", "Cortex", "Stoa", "This"]
         if lang == "es":
             column_labels[-1] = "Esta"
+        row_y0 = header_y + 44
+        row_h = 66
+        legend_y = row_y0 + len(rows) * row_h + 36
+        footer_y = legend_y + 28
+        footer_lines = wrap_words(copy["coverage_footer"], 50)
+        height = int(footer_y + len(footer_lines) * 15 + 16)
+
+        body = [rect(0, 0, width, height, "#ffffff")]
+        body.append(multiline_text(20, 34, title_lines, 18.5, weight=700, line_height=title_line_height))
+        body.append(multiline_text(20, subtitle_y, subtitle_lines, 11.5, fill=MUTED, line_height=subtitle_line_height))
         for center, label in zip(centers, column_labels):
-            body.append(text(center, header_y, label, 14, weight=700, anchor="middle"))
-        body.append(rect(start_x + col_w * 4 + 4, 142, col_w - 8, 790, "#eff6ff", rx=12, stroke="#bfdbfe"))
-        row_y0 = 178
-        row_h = 64
+            body.append(text(center, header_y, label, 9.5, weight=700, anchor="middle"))
+        body.append(rect(start_x + col_w * 4 + 2, header_y + 12, col_w - 4, len(rows) * row_h + 8, "#eff6ff", rx=10, stroke="#bfdbfe"))
         for row_index, (field, statuses) in enumerate(rows):
             yy = row_y0 + row_index * row_h
             if row_index % 2 == 0:
-                body.append(rect(18, yy - 34, 564, row_h - 4, "#f8fafc", rx=10))
-            field_lines = labels[field]
-            body.append(multiline_text(28, yy - 5 if len(field_lines) > 1 else yy + 5, field_lines, 16, weight=600, line_height=20))
+                body.append(rect(14, yy - 30, 332, row_h - 4, "#f8fafc", rx=9))
+            field_lines = wrap_words(" ".join(labels[field]), 22)
+            if len(field_lines) == 1:
+                label_y = yy + 5
+            elif len(field_lines) == 2:
+                label_y = yy - 4
+            else:
+                label_y = yy - 13
+            body.append(multiline_text(22, label_y, field_lines, 11.5, weight=600, line_height=14))
             for center, status in zip(centers, statuses):
-                body.append(render_cell(center, yy, status, 1.15))
-        legend_y = 1000
+                body.append(render_cell(center, yy, status, 0.78))
         if lang == "es":
-            legend = [("✓ sí", 24), ("P parcial", 130), ("× no", 285)]
+            legend = [("✓ sí", 20), ("P parcial", 100), ("× no", 210)]
         else:
-            legend = [("✓ yes", 24), ("P partial", 130), ("× no", 285)]
+            legend = [("✓ yes", 20), ("P partial", 100), ("× no", 210)]
         for label, x_pos in legend:
             color = GREEN if label.startswith("✓") else AMBER if label.startswith("P") else "#64748b"
-            body.append(text(x_pos, legend_y, label, 16, fill=color, weight=700))
-        footer_lines = wrap_words(copy["coverage_footer"], 72)
-        body.append(multiline_text(24, 1038, footer_lines, 12.5, fill=MUTED, line_height=17))
+            body.append(text(x_pos, legend_y, label, 11, fill=color, weight=700))
+        body.append(multiline_text(20, footer_y, footer_lines, 10.5, fill=MUTED, line_height=14))
     else:
         width, height = 980, 735
         body = [rect(0, 0, width, height, "#ffffff")]
