@@ -16,7 +16,7 @@ Archivos descargables para la [Weekly Ops Review Template](https://stackpractice
 | `weekly-ops-review.bad.md` | Minuta incompleta a propósito para verificar los fallos del validador. |
 | `validate-weekly-ops-review.py` | Validador solo con stdlib para las minutas EN/ES que rechaza secciones ausentes, placeholders, responsables vagos, fechas no ISO y acciones sin condición de cierre. |
 | `render-evidence-assets.py` | Genera los assets SVG deterministas de evidencia desde el fixture y el CSV de cobertura. |
-| `evidence/*.svg` | Evidencia visual localizada en desktop/móvil: paneles de decisión del fixture y matriz de cobertura de revisiones canónicas. |
+| `evidence/*.svg` | Evidencia visual localizada en desktop/tablet/móvil: paneles de decisión del fixture y matriz de cobertura de revisiones canónicas. |
 | `verify-companion.py` | Reejecuta la cadena reproducible completa: salida del resumen, render del ejemplo, regeneración de evidencia SVG, validación correcta y fallos esperados. |
 | `coverage-matrix.csv` / `.md` | Comparación legible por máquina de campos de revisión entre Google SRE, PagerDuty, Cortex, Stoa y esta plantilla. Revisada el 2026-12-14. |
 

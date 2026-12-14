@@ -325,8 +325,9 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
     deltas = [(item["category"], item["this_week"] - item["last_week"]) for item in categories]
     max_abs = max(abs(delta) for _, delta in deltas)
     compact_rows = compact and width < 400
-    zero_x = x + width * (0.55 if compact_rows else 0.68 if compact else 0.43)
-    chart_half = width * (0.20 if compact_rows else 0.22 if compact else 0.23)
+    medium_rows = not compact and 400 <= width < 800
+    zero_x = x + width * (0.55 if compact_rows else 0.68 if compact else 0.58 if medium_rows else 0.43)
+    chart_half = width * (0.20 if compact_rows else 0.22 if compact else 0.24 if medium_rows else 0.23)
     label_x = x + pad
     row_start = y + (100 if compact else 96)
     row_gap = 50 if compact_rows else 48 if compact else 42
@@ -358,7 +359,7 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
         sign = "+" if delta > 0 else "−"
         body.append(text(value_x, value_y, f"{sign}${abs(delta)}", 12 * fs, fill=color, weight=700, anchor=anchor))
 
-    if not compact:
+    if not compact and width >= 800:
         transfer = next(item for item in categories if item["category"] == "Data transfer")
         transfer_delta_pct = round((transfer["this_week"] / transfer["last_week"] - 1) * 100)
         card_x = x + width * 0.72
@@ -413,6 +414,18 @@ def render_signals(fixture: dict[str, Any], lang: str, mobile: bool) -> str:
         body.extend(render_paging_panel(fixture, copy, 24, 90, 452, 330, 1.0))
         body.extend(render_budget_panel(fixture, copy, 500, 90, 456, 330, 1.0))
         body.extend(render_cost_panel(fixture, copy, 24, 444, 932, 310, 1.0))
+    return svg_document(width, height, body, copy["signals_title"])
+
+
+def render_signals_tablet(fixture: dict[str, Any], lang: str) -> str:
+    copy = COPY[lang]
+    width, height = 700, 1132
+    body = [rect(0, 0, width, height, "#ffffff")]
+    body.append(text(24, 40, copy["signals_title"], 23, weight=700))
+    body.append(text(24, 64, copy["signals_subtitle"], 12.5, fill=MUTED))
+    body.extend(render_paging_panel(fixture, copy, 20, 90, 660, 330, 1.0))
+    body.extend(render_budget_panel(fixture, copy, 20, 444, 660, 330, 1.0))
+    body.extend(render_cost_panel(fixture, copy, 20, 798, 660, 310, 1.0))
     return svg_document(width, height, body, copy["signals_title"])
 
 
@@ -498,6 +511,8 @@ def render_coverage(coverage: list[dict[str, str]], lang: str, mobile: bool) -> 
         centers = [start_x + col_w * index + col_w / 2 for index in range(5)]
         header_y = 112
         column_labels = [label for _, label in COVERAGE_COLUMNS]
+        if lang == "es":
+            column_labels[-1] = "Esta plantilla" if col_w >= 100 else "Esta"
         for center, label in zip(centers, column_labels):
             body.append(text(center, header_y, label, 11.5, weight=700, anchor="middle"))
         body.append(rect(start_x + col_w * 4 + 6, 126, col_w - 12, 510, "#eff6ff", rx=12, stroke="#bfdbfe"))
@@ -518,11 +533,54 @@ def render_coverage(coverage: list[dict[str, str]], lang: str, mobile: bool) -> 
     return svg_document(width, height, body, copy["coverage_title"])
 
 
+def render_coverage_tablet(coverage: list[dict[str, str]], lang: str) -> str:
+    copy = COPY[lang]
+    labels = FIELD_LABELS[lang]
+    rows = coverage_status_rows(coverage)
+    width = 700
+    left_w = 250
+    col_w = 76
+    start_x = 20 + left_w + 10
+    centers = [start_x + col_w * index + col_w / 2 for index in range(5)]
+    header_y = 112
+    row_y0 = 156
+    row_h = 44
+    legend_y = row_y0 + len(rows) * row_h + 34
+    footer_y = legend_y + 28
+    footer_lines = wrap_words(copy["coverage_footer"], 100)
+    height = int(footer_y + len(footer_lines) * 15 + 14)
+
+    body = [rect(0, 0, width, height, "#ffffff")]
+    body.append(text(24, 40, copy["coverage_title"], 23, weight=700))
+    body.append(text(24, 64, copy["coverage_subtitle"], 12, fill=MUTED))
+    column_labels = [label for _, label in COVERAGE_COLUMNS]
+    if lang == "es":
+        column_labels[-1] = "Esta plantilla" if col_w >= 100 else "Esta"
+    for center, label in zip(centers, column_labels):
+        body.append(text(center, header_y, label, 10.5, weight=700, anchor="middle"))
+    body.append(rect(start_x + col_w * 4 + 4, header_y + 14, col_w - 8, len(rows) * row_h + 8, "#eff6ff", rx=12, stroke="#bfdbfe"))
+    for row_index, (field, statuses) in enumerate(rows):
+        yy = row_y0 + row_index * row_h
+        if row_index % 2 == 0:
+            body.append(rect(18, yy - 24, 664, row_h - 3, "#f8fafc", rx=8))
+        field_lines = wrap_words(" ".join(labels[field]), 34)
+        label_y = yy + 5 if len(field_lines) == 1 else yy - 4
+        body.append(multiline_text(28, label_y, field_lines, 12, weight=600, line_height=15))
+        for center, status in zip(centers, statuses):
+            body.append(render_cell(center, yy, status, 0.85))
+    body.append(text(32, legend_y, "✓ yes" if lang == "en" else "✓ sí", 12.5, fill=GREEN, weight=700))
+    body.append(text(125, legend_y, "P partial" if lang == "en" else "P parcial", 12.5, fill=AMBER, weight=700))
+    body.append(text(240, legend_y, "× no", 12.5, fill="#64748b", weight=700))
+    body.append(multiline_text(32, footer_y, footer_lines, 11, fill=MUTED, line_height=15))
+    return svg_document(width, height, body, copy["coverage_title"])
+
+
 def output_names() -> list[str]:
     names = []
     for base in ("weekly-ops-review-signals", "weekly-ops-coverage-matrix"):
         for lang_suffix in ("", ".es"):
             names.append(f"{base}{lang_suffix}.svg")
+            names.append(f"{base}-tablet{lang_suffix}.svg")
             names.append(f"{base}-mobile{lang_suffix}.svg")
     return names
 
@@ -533,13 +591,19 @@ def render_all(output_dir: Path) -> list[Path]:
     written = []
     for lang in ("en", "es"):
         lang_suffix = "" if lang == "en" else ".es"
-        for mobile in (False, True):
-            mobile_suffix = "-mobile" if mobile else ""
-            signal_path = output_dir / f"weekly-ops-review-signals{mobile_suffix}{lang_suffix}.svg"
-            signal_path.write_text(render_signals(fixture, lang, mobile), encoding="utf-8")
+        for variant, variant_suffix in (("desktop", ""), ("tablet", "-tablet"), ("mobile", "-mobile")):
+            signal_path = output_dir / f"weekly-ops-review-signals{variant_suffix}{lang_suffix}.svg"
+            if variant == "tablet":
+                signal_svg = render_signals_tablet(fixture, lang)
+                coverage_svg = render_coverage_tablet(coverage, lang)
+            else:
+                mobile = variant == "mobile"
+                signal_svg = render_signals(fixture, lang, mobile)
+                coverage_svg = render_coverage(coverage, lang, mobile)
+            signal_path.write_text(signal_svg, encoding="utf-8")
             written.append(signal_path)
-            coverage_path = output_dir / f"weekly-ops-coverage-matrix{mobile_suffix}{lang_suffix}.svg"
-            coverage_path.write_text(render_coverage(coverage, lang, mobile), encoding="utf-8")
+            coverage_path = output_dir / f"weekly-ops-coverage-matrix{variant_suffix}{lang_suffix}.svg"
+            coverage_path.write_text(coverage_svg, encoding="utf-8")
             written.append(coverage_path)
     return written
 
