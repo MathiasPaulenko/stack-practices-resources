@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-14T11:21:34+00:00",
+  "reportlab_plain_string": {
+    "file": "output\\failures\\reportlab_raw_string_overflow.pdf",
+    "product_text_max_x_pt": 448.4,
+    "product_column_right_edge_pt": 340.16,
+    "overflow_reproduced": true
+  },
+  "reportlab_paragraph_fix": {
+    "file": "output\\failures\\reportlab_paragraph_wrap.pdf",
+    "product_text_max_x_pt": 314.59,
+    "product_column_right_edge_pt": 340.16,
+    "stays_inside_column": true
+  },
+  "fpdf2_core_font_unicode_error": "FPDFUnicodeEncodingException: 'Character \"\\u5317\" at index 0 in text is outside the range of characters supported by the font used: \"helvetica\". Please consider using a Unicode font.'",
+  "fpdf2_wide_table_error": "ValueError: 'Invalid value provided width=220: effective page width is 190.0015555555555'",
+  "fpdf2_txt_deprecation_warning": "DeprecationWarning: The parameter \"txt\" has been renamed to \"text\" in 2.7.6",
+  "reportlab_too_wide_table": {
+    "built": true,
+    "table_width_pt": 1000,
+    "printable_width_pt": 451.28,
+    "file": "output\\failures\\reportlab_too_wide_table.pdf"
+  },
+  "embedded_chart_file_size": {
+    "dpi150_bytes": 74247,
+    "dpi300_bytes": 188116,
+    "ratio_300_to_150": 2.53
+  }
+}

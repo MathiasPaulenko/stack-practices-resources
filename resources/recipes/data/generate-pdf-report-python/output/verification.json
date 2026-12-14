@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-14T11:21:01+00:00",
+  "python": "3.13.17",
+  "fpdf2": "2.9.0",
+  "reportlab": "5.1.3",
+  "dataset_rows": 73,
+  "results": [
+    {
+      "file": "output\\fpdf2_report.pdf",
+      "pages": 3,
+      "bytes": 53854,
+      "metadata_title": "Operations revenue report - Q3 2026",
+      "checks": {
+        "exists": true,
+        "at_least_two_pages": true,
+        "metadata_title": true,
+        "report_title": true,
+        "row_count_summary": true,
+        "total_revenue_summary": true,
+        "unicode_customer": true,
+        "cjk_text_extracted": true,
+        "long_product_wrapped": true,
+        "header_repeated_on_page_2": true
+      },
+      "passed": true
+    },
+    {
+      "file": "output\\reportlab_report.pdf",
+      "pages": 3,
+      "bytes": 50568,
+      "metadata_title": "Operations revenue report - Q3 2026",
+      "checks": {
+        "exists": true,
+        "at_least_two_pages": true,
+        "metadata_title": true,
+        "report_title": true,
+        "row_count_summary": true,
+        "total_revenue_summary": true,
+        "unicode_customer": true,
+        "cjk_text_extracted": true,
+        "long_product_wrapped": true,
+        "header_repeated_on_page_2": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

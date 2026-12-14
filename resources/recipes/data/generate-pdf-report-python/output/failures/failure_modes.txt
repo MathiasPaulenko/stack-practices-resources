@@ -1,0 +1,8 @@
+failure modes generated_at=2026-12-14T11:21:34+00:00
+reportlab_plain_string_overflow=True max_x=448.40pt column_edge=340.16pt
+reportlab_paragraph_stays_inside=True max_x=314.59pt column_edge=340.16pt
+fpdf2_core_font_unicode_error=FPDFUnicodeEncodingException: 'Character "\u5317" at index 0 in text is outside the range of characters supported by the font used: "helvetica". Please consider using a Unicode font.'
+fpdf2_wide_table_error=ValueError: 'Invalid value provided width=220: effective page width is 190.0015555555555'
+fpdf2_txt_deprecation_warning=DeprecationWarning: The parameter "txt" has been renamed to "text" in 2.7.6
+reportlab_too_wide_table_built=True table_width=1000pt printable_width=451.28pt
+embedded_chart_size dpi150=74247 bytes dpi300=188116 bytes ratio=2.53

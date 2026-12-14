@@ -1,0 +1,4 @@
+verification generated_at=2026-12-14T11:21:01+00:00 python=3.13.17 fpdf2=2.9.0 reportlab=5.1.3
+PASS output\fpdf2_report.pdf: pages=3 bytes=53854 exists=True, at_least_two_pages=True, metadata_title=True, report_title=True, row_count_summary=True, total_revenue_summary=True, unicode_customer=True, cjk_text_extracted=True, long_product_wrapped=True, header_repeated_on_page_2=True
+PASS output\reportlab_report.pdf: pages=3 bytes=50568 exists=True, at_least_two_pages=True, metadata_title=True, report_title=True, row_count_summary=True, total_revenue_summary=True, unicode_customer=True, cjk_text_extracted=True, long_product_wrapped=True, header_repeated_on_page_2=True
+overall=PASS

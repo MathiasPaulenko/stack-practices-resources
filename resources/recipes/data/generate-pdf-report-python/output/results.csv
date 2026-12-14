@@ -1,0 +1,5 @@
+workload,engine,mean_seconds,median_seconds,stddev_seconds,min_seconds,max_seconds,runs,artifact_lines,pdf_bytes,invoices,aggregate_pdf_bytes
+single report,fpdf2,1.2747,1.2574,0.0458,1.2388,1.3963,10,178,53854,,
+single report,reportlab,1.0273,1.0303,0.0145,1.0044,1.05,10,245,50568,,
+100 invoices,fpdf2,2.8278,2.8046,0.0881,2.7507,3.0207,10,,,100,1399189
+100 invoices,reportlab,1.0604,1.0551,0.0151,1.0433,1.0823,10,,,100,1173111
