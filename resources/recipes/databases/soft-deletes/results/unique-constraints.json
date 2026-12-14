@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-12-14T06:02:09+00:00",
+  "probes": [
+    {
+      "engine": "PostgreSQL",
+      "version": "16.16",
+      "strategy": "partial unique index on users(email) where deleted_at is null",
+      "duplicate_active_rejected": true,
+      "reinsert_after_soft_delete_allowed": true,
+      "edge": "ON CONFLICT (email) fails without the partial-index predicate; a foreign key cannot reference email through the partial index",
+      "checks": {
+        "upsert_without_predicate_fails": true,
+        "upsert_with_predicate_works": true,
+        "fk_to_email_fails": true
+      },
+      "steps": [
+        {
+          "label": "insert active Ana",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana')",
+          "expected": "success",
+          "success": true,
+          "output": "INSERT 0 1"
+        },
+        {
+          "label": "duplicate active Ana",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate')",
+          "expected": "error",
+          "success": false,
+          "output": "ERROR:  duplicate key value violates unique constraint \"idx_users_email_active\""
+        },
+        {
+          "label": "soft-delete first Ana",
+          "sql": "UPDATE users SET deleted_at = now() WHERE id = 1",
+          "expected": "success",
+          "success": true,
+          "output": "UPDATE 1"
+        },
+        {
+          "label": "reinsert Ana after soft delete",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana new')",
+          "expected": "success",
+          "success": true,
+          "output": "INSERT 0 1"
+        },
+        {
+          "label": "duplicate active Ana after reinsert",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate again')",
+          "expected": "error",
+          "success": false,
+          "output": "ERROR:  duplicate key value violates unique constraint \"idx_users_email_active\""
+        },
+        {
+          "label": "upsert without partial-index predicate",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Upsert') ON CONFLICT (email) DO NOTHING",
+          "expected": "error",
+          "success": false,
+          "output": "ERROR:  there is no unique or exclusion constraint matching the ON CONFLICT specification"
+        },
+        {
+          "label": "upsert with partial-index predicate",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Upsert') ON CONFLICT (email) WHERE deleted_at IS NULL DO UPDATE SET name = EXCLUDED.name",
+          "expected": "success",
+          "success": true,
+          "output": "INSERT 0 1"
+        },
+        {
+          "label": "foreign key references email",
+          "sql": "CREATE TABLE user_notes(id bigint primary key, email varchar(255) REFERENCES users(email))",
+          "expected": "error",
+          "success": false,
+          "output": "ERROR:  there is no unique constraint matching given keys for referenced table \"users\""
+        }
+      ]
+    },
+    {
+      "engine": "MySQL",
+      "version": "8.4.13",
+      "strategy": "stored generated active_email column plus a normal unique key",
+      "duplicate_active_rejected": true,
+      "reinsert_after_soft_delete_allowed": true,
+      "edge": "ON DUPLICATE KEY UPDATE works because the generated active_email column carries the unique key",
+      "checks": {
+        "upsert_works": true
+      },
+      "steps": [
+        {
+          "label": "insert active Ana",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana')",
+          "expected": "success",
+          "success": true,
+          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+        },
+        {
+          "label": "duplicate active Ana",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate')",
+          "expected": "error",
+          "success": false,
+          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+        },
+        {
+          "label": "soft-delete first Ana",
+          "sql": "UPDATE users SET deleted_at = UTC_TIMESTAMP(6) WHERE id = 1",
+          "expected": "success",
+          "success": true,
+          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+        },
+        {
+          "label": "reinsert Ana after soft delete",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana new')",
+          "expected": "success",
+          "success": true,
+          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+        },
+        {
+          "label": "duplicate active Ana after reinsert",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate again')",
+          "expected": "error",
+          "success": false,
+          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+        },
+        {
+          "label": "upsert through generated active_email",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Upsert') AS new ON DUPLICATE KEY UPDATE name = new.name",
+          "expected": "success",
+          "success": true,
+          "output": "mysql: [Warning] Using a password on the command line interface can be insecure."
+        }
+      ]
+    },
+    {
+      "engine": "SQLite",
+      "version": "3.53.4",
+      "strategy": "partial unique index on users(email) where deleted_at is null",
+      "duplicate_active_rejected": true,
+      "reinsert_after_soft_delete_allowed": true,
+      "edge": "UNIQUE(email, deleted_at) accepted two active rows because both deleted_at values were NULL; the partial unique index rejected them",
+      "checks": {
+        "naive_composite_accepts_duplicate_active": true
+      },
+      "steps": [
+        {
+          "label": "naive UNIQUE(email, deleted_at) duplicate active row",
+          "sql": "INSERT INTO naive_users(email, deleted_at) VALUES ('ana@example.com', NULL)",
+          "expected": "accepted (the design flaw being demonstrated)",
+          "success": true,
+          "output": "second active row accepted"
+        },
+        {
+          "label": "insert active Ana",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana')",
+          "expected": "success",
+          "success": true,
+          "output": ""
+        },
+        {
+          "label": "duplicate active Ana",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate')",
+          "expected": "error",
+          "success": false,
+          "output": "UNIQUE constraint failed: users.email"
+        },
+        {
+          "label": "soft-delete first Ana",
+          "sql": "UPDATE users SET deleted_at = datetime('now') WHERE id = 1",
+          "expected": "success",
+          "success": true,
+          "output": ""
+        },
+        {
+          "label": "reinsert Ana after soft delete",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Ana new')",
+          "expected": "success",
+          "success": true,
+          "output": ""
+        },
+        {
+          "label": "duplicate active Ana after reinsert",
+          "sql": "INSERT INTO users(email, name) VALUES ('ana@example.com', 'Duplicate again')",
+          "expected": "error",
+          "success": false,
+          "output": "UNIQUE constraint failed: users.email"
+        }
+      ]
+    }
+  ]
+}

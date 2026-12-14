@@ -1,21 +1,55 @@
-version: "3.9"
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_DB: soft_deletes_demo
       POSTGRES_USER: demo
       POSTGRES_PASSWORD: demo_pass
-    ports:
-      - "5432:5432"
-    volumes:
-      - ./sql_schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
-      - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U demo -d soft_deletes_demo"]
-      interval: 5s
+      interval: 2s
       timeout: 3s
-      retries: 5
+      retries: 30
 
-volumes:
-  pgdata:
+  mysql:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: soft_deletes_demo
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -prootpass --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  python-lab:
+    build: ./python
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://demo:demo_pass@postgres:5432/soft_deletes_demo
+      RESULTS_DIR: /results
+    volumes:
+      - ./results:/results
+
+  javascript-lab:
+    build: ./javascript
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://demo:demo_pass@postgres:5432/soft_deletes_demo
+      RESULTS_DIR: /results
+    volumes:
+      - ./results:/results
+
+  java-lab:
+    build: ./java
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      RESULTS_DIR: /results
+    volumes:
+      - ./results:/results

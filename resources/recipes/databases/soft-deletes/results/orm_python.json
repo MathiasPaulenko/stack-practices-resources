@@ -1,0 +1,44 @@
+{
+  "orm": "SQLAlchemy",
+  "version": "2.1.10",
+  "visible_users_after_delete": 1,
+  "active_posts_for_carlos": 1,
+  "include_deleted_users": 2,
+  "raw_sql_users": 2,
+  "actor_rows": 2,
+  "select_filter_passed": true,
+  "relationship_filter_passed": true,
+  "escape_hatch_passed": true,
+  "raw_sql_bypassed": true,
+  "hard_delete_observed": true,
+  "actor_recorded": true,
+  "soft_delete_mode": "domain_method",
+  "actor_write_mode": "same ORM flush as deleted_at",
+  "escape_hatch_mode": "execution_options(include_deleted=True)",
+  "hard_delete_mode": "session.delete() remains a hard delete",
+  "select_sql": [
+    "SELECT count(*) FROM users",
+    "SELECT (SELECT count(*) FROM users WHERE email = 'ana@example.com' AND deleted_by = 'admin') + (SELECT count(*) FROM posts WHERE title = 'deleted post' AND deleted_by = 'admin')"
+  ],
+  "update_sql": [
+    "UPDATE users SET deleted_at=%(deleted_at)s::TIMESTAMP WITH TIME ZONE, deleted_by=%(deleted_by)s::VARCHAR WHERE users.id = %(users_id)s::INTEGER",
+    "UPDATE posts SET deleted_at=%(deleted_at)s::TIMESTAMP WITH TIME ZONE, deleted_by=%(deleted_by)s::VARCHAR WHERE posts.id = %(posts_id)s::INTEGER"
+  ],
+  "delete_sql": [
+    "DELETE FROM users WHERE users.id = %(id)s::INTEGER"
+  ],
+  "sql_statements": [
+    "INSERT INTO users (email, name, deleted_at, deleted_by) SELECT p0::VARCHAR, p1::VARCHAR, p2::TIMESTAMP WITH TIME ZONE, p3::VARCHAR FROM (VALUES (%(email__0)s::VARCHAR, %(name__0)s::VARCHAR, %(deleted_at__0)s::TIMESTAMP WITH TIME ZONE, %(deleted_by__0)s::VARCHAR, 0), (%(email__1)s::VARCHAR, %(name__1)s::VARCHAR, %(deleted_at__1)s::TIMESTAMP WITH TIME ZONE, %(deleted_by__1)s::VARCHAR, 1), (%(email__2)s::VARCHAR, %(name__2)s::VARCHAR, %(deleted_at__2)s::TIMESTAMP WITH TIME ZONE, %(deleted_by__2)s::VARCHAR, 2)) AS imp_sen(p0, p1, p2, p3, sen_counter) ORDER BY sen_counter RETURNING users.id, users.id AS id__1",
+    "INSERT INTO posts (user_id, title, body, deleted_at, deleted_by) SELECT p0::INTEGER, p1::VARCHAR, p2::VARCHAR, p3::TIMESTAMP WITH TIME ZONE, p4::VARCHAR FROM (VALUES (%(user_id__0)s::INTEGER, %(title__0)s::VARCHAR, %(body__0)s::VARCHAR, %(deleted_at__0)s::TIMESTAMP WITH TIME ZONE, %(deleted_by__0)s::VARCHAR, 0), (%(user_id__1)s::INTEGER, %(title__1)s::VARCHAR, %(body__1)s::VARCHAR, %(deleted_at__1)s::TIMESTAMP WITH TIME ZONE, %(deleted_by__1)s::VARCHAR, 1)) AS imp_sen(p0, p1, p2, p3, p4, sen_counter) ORDER BY sen_counter RETURNING posts.id, posts.id AS id__1",
+    "UPDATE users SET deleted_at=%(deleted_at)s::TIMESTAMP WITH TIME ZONE, deleted_by=%(deleted_by)s::VARCHAR WHERE users.id = %(users_id)s::INTEGER",
+    "UPDATE posts SET deleted_at=%(deleted_at)s::TIMESTAMP WITH TIME ZONE, deleted_by=%(deleted_by)s::VARCHAR WHERE posts.id = %(posts_id)s::INTEGER",
+    "SELECT posts.id, posts.user_id, posts.title, posts.body, posts.deleted_at, posts.deleted_by \nFROM posts \nWHERE %(param_1)s::INTEGER = posts.user_id",
+    "DELETE FROM users WHERE users.id = %(id)s::INTEGER",
+    "SELECT users.id, users.email, users.name, users.deleted_at, users.deleted_by \nFROM users \nWHERE users.deleted_at IS NULL ORDER BY users.id",
+    "SELECT users.id, users.email, users.name, users.deleted_at, users.deleted_by \nFROM users \nWHERE users.email = %(email_1)s::VARCHAR AND users.deleted_at IS NULL",
+    "SELECT posts.user_id, posts.id, posts.title, posts.body, posts.deleted_at, posts.deleted_by \nFROM posts \nWHERE posts.user_id IN (%(primary_keys_1)s::INTEGER) AND posts.deleted_at IS NULL",
+    "SELECT users.id, users.email, users.name, users.deleted_at, users.deleted_by \nFROM users",
+    "SELECT count(*) FROM users",
+    "SELECT (SELECT count(*) FROM users WHERE email = 'ana@example.com' AND deleted_by = 'admin') + (SELECT count(*) FROM posts WHERE title = 'deleted post' AND deleted_by = 'admin')"
+  ]
+}

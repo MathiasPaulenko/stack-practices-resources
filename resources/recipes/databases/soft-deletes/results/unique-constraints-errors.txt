@@ -1,0 +1,22 @@
+## PostgreSQL 16.16
+- insert active Ana: INSERT 0 1
+- duplicate active Ana: ERROR:  duplicate key value violates unique constraint "idx_users_email_active"
+- soft-delete first Ana: UPDATE 1
+- reinsert Ana after soft delete: INSERT 0 1
+- duplicate active Ana after reinsert: ERROR:  duplicate key value violates unique constraint "idx_users_email_active"
+- upsert without partial-index predicate: ERROR:  there is no unique or exclusion constraint matching the ON CONFLICT specification
+- upsert with partial-index predicate: INSERT 0 1
+- foreign key references email: ERROR:  there is no unique constraint matching given keys for referenced table "users"
+
+## MySQL 8.4.13
+- insert active Ana: mysql: [Warning] Using a password on the command line interface can be insecure.
+- duplicate active Ana: mysql: [Warning] Using a password on the command line interface can be insecure.
+- soft-delete first Ana: mysql: [Warning] Using a password on the command line interface can be insecure.
+- reinsert Ana after soft delete: mysql: [Warning] Using a password on the command line interface can be insecure.
+- duplicate active Ana after reinsert: mysql: [Warning] Using a password on the command line interface can be insecure.
+- upsert through generated active_email: mysql: [Warning] Using a password on the command line interface can be insecure.
+
+## SQLite 3.53.4
+- naive UNIQUE(email, deleted_at) duplicate active row: second active row accepted
+- duplicate active Ana: UNIQUE constraint failed: users.email
+- duplicate active Ana after reinsert: UNIQUE constraint failed: users.email

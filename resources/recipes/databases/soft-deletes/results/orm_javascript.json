@@ -1,0 +1,50 @@
+{
+  "orm": "Sequelize",
+  "version": "6.37.8",
+  "visible_users_after_delete": 1,
+  "active_posts_for_carlos": 1,
+  "include_deleted_users": 2,
+  "raw_sql_users": 2,
+  "actor_rows": 2,
+  "select_filter_passed": true,
+  "relationship_filter_passed": true,
+  "escape_hatch_passed": true,
+  "raw_sql_bypassed": true,
+  "hard_delete_observed": true,
+  "actor_recorded": true,
+  "soft_delete_mode": "destroy()",
+  "actor_write_mode": "separate update() before destroy()",
+  "escape_hatch_mode": "paranoid:false",
+  "hard_delete_mode": "destroy({ force:true })",
+  "select_sql": [
+    "SELECT count(*) AS count FROM users",
+    "SELECT (SELECT count(*) FROM users WHERE email = 'ana@example.com' AND deleted_by = 'admin') + (SELECT count(*) FROM posts WHERE title = 'deleted post' AND deleted_by = 'admin') AS count"
+  ],
+  "update_sql": [
+    "UPDATE \"users\" SET \"deleted_by\"=$1 WHERE \"id\" = $2",
+    "UPDATE \"users\" SET \"deleted_at\"=$1 WHERE \"id\" = $2",
+    "UPDATE \"posts\" SET \"deleted_by\"=$1 WHERE \"id\" = $2",
+    "UPDATE \"posts\" SET \"deleted_at\"=$1 WHERE \"id\" = $2"
+  ],
+  "delete_sql": [
+    "DELETE FROM \"users\" WHERE \"id\" = '3'"
+  ],
+  "sql_statements": [
+    "SELECT 1+1 AS result",
+    "INSERT INTO \"users\" (\"id\",\"email\",\"name\") VALUES (DEFAULT,$1,$2) RETURNING \"id\",\"email\",\"name\",\"deleted_at\",\"deleted_by\";",
+    "INSERT INTO \"users\" (\"id\",\"email\",\"name\") VALUES (DEFAULT,$1,$2) RETURNING \"id\",\"email\",\"name\",\"deleted_at\",\"deleted_by\";",
+    "INSERT INTO \"posts\" (\"id\",\"user_id\",\"title\") VALUES (DEFAULT,$1,$2) RETURNING \"id\",\"user_id\",\"title\",\"body\",\"deleted_at\",\"deleted_by\";",
+    "INSERT INTO \"posts\" (\"id\",\"user_id\",\"title\") VALUES (DEFAULT,$1,$2) RETURNING \"id\",\"user_id\",\"title\",\"body\",\"deleted_at\",\"deleted_by\";",
+    "INSERT INTO \"users\" (\"id\",\"email\",\"name\") VALUES (DEFAULT,$1,$2) RETURNING \"id\",\"email\",\"name\",\"deleted_at\",\"deleted_by\";",
+    "UPDATE \"users\" SET \"deleted_by\"=$1 WHERE \"id\" = $2",
+    "UPDATE \"users\" SET \"deleted_at\"=$1 WHERE \"id\" = $2",
+    "UPDATE \"posts\" SET \"deleted_by\"=$1 WHERE \"id\" = $2",
+    "UPDATE \"posts\" SET \"deleted_at\"=$1 WHERE \"id\" = $2",
+    "DELETE FROM \"users\" WHERE \"id\" = '3'",
+    "SELECT \"id\", \"email\", \"name\", \"deleted_at\" AS \"deletedAt\", \"deleted_by\" AS \"deletedBy\" FROM \"users\" AS \"User\" WHERE (\"User\".\"deleted_at\" IS NULL) ORDER BY \"User\".\"id\" ASC;",
+    "SELECT \"User\".*, \"Posts\".\"id\" AS \"Posts.id\", \"Posts\".\"user_id\" AS \"Posts.userId\", \"Posts\".\"title\" AS \"Posts.title\", \"Posts\".\"body\" AS \"Posts.body\", \"Posts\".\"deleted_at\" AS \"Posts.deletedAt\", \"Posts\".\"deleted_by\" AS \"Posts.deletedBy\" FROM (SELECT \"User\".\"id\", \"User\".\"email\", \"User\".\"name\", \"User\".\"deleted_at\" AS \"deletedAt\", \"User\".\"deleted_by\" AS \"deletedBy\" FROM \"users\" AS \"User\" WHERE (\"User\".\"deleted_at\" IS NULL AND \"User\".\"email\" = 'carlos@example.com') LIMIT 1) AS \"User\" LEFT OUTER JOIN \"posts\" AS \"Posts\" ON \"User\".\"id\" = \"Posts\".\"user_id\" AND (\"Posts\".\"deleted_at\" IS NULL);",
+    "SELECT \"id\", \"email\", \"name\", \"deleted_at\" AS \"deletedAt\", \"deleted_by\" AS \"deletedBy\" FROM \"users\" AS \"User\";",
+    "SELECT count(*) AS count FROM users",
+    "SELECT (SELECT count(*) FROM users WHERE email = 'ana@example.com' AND deleted_by = 'admin') + (SELECT count(*) FROM posts WHERE title = 'deleted post' AND deleted_by = 'admin') AS count"
+  ]
+}

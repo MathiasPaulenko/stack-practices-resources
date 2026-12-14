@@ -1,50 +1,38 @@
 # Soft Deletes Companion
 
-Implementations of the soft delete pattern in Python, JavaScript, and Java with tests.
+Executable companion for the soft delete recipe. It verifies what SQLAlchemy, Sequelize, and Hibernate emit on PostgreSQL, how unique constraints behave across PostgreSQL, MySQL, and SQLite, and how restore and purge flows behave with real rows.
 
-## Files
-
-| File | Language | Description |
-|------|----------|-------------|
-| `python_soft_deletes.py` | Python | SQLAlchemy SoftDeleteMixin, User/Post models, restore and purge functions |
-| `javascript_soft_deletes.js` | JavaScript | Sequelize paranoid models with restore and purge |
-| `java_soft_deletes.java` | Java | JPA/Hibernate with @Filter for soft delete filtering |
-| `sql_schema.sql` | SQL | PostgreSQL schema with partial unique indexes and audit table |
-| `test_soft_deletes.py` | Python | pytest tests for visibility, restore, purge, cascade |
-| `test_soft_deletes.js` | JavaScript | Jest tests for visibility, restore, purge |
-
-## Quick Start
-
-### Python
+## Run the verified lab
 
 ```bash
-pip install -r requirements.txt
-python python_soft_deletes.py
-pytest test_soft_deletes.py -v
+python verify_soft_deletes.py
 ```
 
-### JavaScript
+The script resets only the disposable compose services in this directory, builds the three ORM harnesses, reruns the experiments, renders the compact evidence tables, and validates the expected outputs. Use `--keep-up` if you want to inspect the databases afterwards.
 
-```bash
-npm install
-node javascript_soft_deletes.js
-npx jest test_soft_deletes.js
-```
+Generated evidence lives in `results/`. The most useful files are:
 
-### PostgreSQL (Docker)
+- `orm-comparison.md` — behavior matrix across the three ORMs.
+- `orm-sql-excerpts.md` — representative SQL captured from each harness.
+- `unique-constraints.md` — constraint matrix by database engine.
+- `restore-output.txt` — cascade restore and conflict output.
+- `purge-output.txt` — batch purge output.
 
-```bash
-docker-compose up -d
-psql -h localhost -U demo -d soft_deletes_demo -f sql_schema.sql
-```
+## Main files
 
-## Key Features
+| Path | Description |
+|------|-------------|
+| `python/soft_delete_sqlalchemy.py` | SQLAlchemy 2.x harness using `with_loader_criteria` and an include-deleted escape hatch |
+| `javascript/soft_delete_sequelize.js` | Sequelize paranoid harness with `paranoid: false` and force-delete paths |
+| `java/src/main/java/com/stackpractices/softdeletes/` | Hibernate `@SoftDelete` harness with User/Post entities and SQL capture |
+| `python/purge_job.py` | Batched tombstone purge used by the restore/purge probe |
+| `experiments/unique_constraints.py` | PostgreSQL/MySQL/SQLite unique-constraint behavior experiment |
+| `experiments/restore_purge.py` | Restore conflict, tree restore, and batch purge probes |
+| `render_evidence.py` | Renders `results/orm-comparison.*` and SQL excerpts from raw JSON outputs |
+| `verify_soft_deletes.py` | End-to-end reproducibility check for the full lab |
+| `sql/schema_postgres.sql` | PostgreSQL schema with partial unique indexes |
+| `sql/schema_mysql.sql` | MySQL schema using a generated active-email key |
+| `sql/restore_functions.sql` | Restore helpers used by the restore/purge probes |
+| `results/` | Outputs from the last verified run |
 
-- `deleted_at` timestamp column (NULL = active)
-- `deleted_by` audit column tracking who deleted
-- `query_visible()` / `paranoid: true` / `@Filter` for default filtering
-- Partial unique indexes (`WHERE deleted_at IS NULL`)
-- Restore flow (set `deleted_at = NULL`)
-- Purge job with retention window
-- Cascade soft delete and restore for related records
-- Prometheus metrics for monitoring
+The ORM files are intentionally executable harnesses rather than fragments that only look plausible in an article. The implementation pieces are at the top of each file; the assertions and SQL capture are what make the outputs reproducible.

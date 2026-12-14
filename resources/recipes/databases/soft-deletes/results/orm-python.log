@@ -1,0 +1,13 @@
+SQLAlchemy 2.1.10
+visible_users_after_delete=1
+active_posts_for_carlos=1
+include_deleted_users=2
+raw_sql_users=2
+actor_rows=2
+
+Representative SQL:
+UPDATE users SET deleted_at=%(deleted_at)s::TIMESTAMP WITH TIME ZONE, deleted_by=%(deleted_by)s::VARCHAR WHERE users.id = %(users_id)s::INTEGER
+SELECT users.id, users.email, users.name, users.deleted_at, users.deleted_by
+FROM users
+WHERE users.deleted_at IS NULL ORDER BY users.id
+DELETE FROM users WHERE users.id = %(id)s::INTEGER

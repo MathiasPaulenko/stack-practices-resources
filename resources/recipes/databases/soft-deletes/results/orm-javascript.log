@@ -1,0 +1,11 @@
+Sequelize 6.37.8
+visible_users_after_delete=1
+active_posts_for_carlos=1
+include_deleted_users=2
+raw_sql_users=2
+actor_rows=2
+
+Representative SQL:
+UPDATE "users" SET "deleted_at"=$1 WHERE "id" = $2
+SELECT "id", "email", "name", "deleted_at" AS "deletedAt", "deleted_by" AS "deletedBy" FROM "users" AS "User" WHERE ("User"."deleted_at" IS NULL) ORDER BY "User"."id" ASC;
+DELETE FROM "users" WHERE "id" = '3'

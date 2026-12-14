@@ -1,50 +1,38 @@
-# Companion de Soft Deletes
+# Companion de soft deletes
 
-Implementaciones del patrón soft delete en Python, JavaScript y Java con tests.
+Companion ejecutable de la receta de borrado lógico. Verifica qué SQL emiten SQLAlchemy, Sequelize y Hibernate sobre PostgreSQL, cómo se comportan los constraints únicos en PostgreSQL, MySQL y SQLite, y qué pasa al restaurar y purgar filas reales.
 
-## Archivos
-
-| Archivo | Lenguaje | Descripción |
-|---------|----------|-------------|
-| `python_soft_deletes.py` | Python | SQLAlchemy SoftDeleteMixin, modelos User/Post, funciones restore y purge |
-| `javascript_soft_deletes.js` | JavaScript | Sequelize paranoid models con restore y purge |
-| `java_soft_deletes.java` | Java | JPA/Hibernate con @Filter para filtrado de soft delete |
-| `sql_schema.sql` | SQL | Schema PostgreSQL con índices únicos parciales y tabla de auditoría |
-| `test_soft_deletes.py` | Python | Tests pytest para visibilidad, restore, purge, cascade |
-| `test_soft_deletes.js` | JavaScript | Tests Jest para visibilidad, restore, purge |
-
-## Inicio Rápido
-
-### Python
+## Ejecutar el lab verificado
 
 ```bash
-pip install -r requirements.txt
-python python_soft_deletes.py
-pytest test_soft_deletes.py -v
+python verify_soft_deletes.py
 ```
 
-### JavaScript
+El script reinicia solo los servicios desechables de Docker Compose en este directorio, construye los tres harness de ORM, ejecuta los experimentos, genera las tablas de evidencia y valida los outputs esperados. Usa `--keep-up` si quieres inspeccionar las bases de datos después.
 
-```bash
-npm install
-node javascript_soft_deletes.js
-npx jest test_soft_deletes.js
-```
+La evidencia generada queda en `results/`. Estos son los archivos más útiles:
 
-### PostgreSQL (Docker)
+- `orm-comparison.md` — matriz de comportamiento de los tres ORM.
+- `orm-sql-excerpts.md` — SQL representativo capturado en cada harness.
+- `unique-constraints.md` — matriz de constraints por motor.
+- `restore-output.txt` — salida del restore en cascada y del conflicto.
+- `purge-output.txt` — salida del purge por lotes.
 
-```bash
-docker-compose up -d
-psql -h localhost -U demo -d soft_deletes_demo -f sql_schema.sql
-```
+## Archivos principales
 
-## Features Clave
+| Ruta | Descripción |
+|------|-------------|
+| `python/soft_delete_sqlalchemy.py` | Harness de SQLAlchemy 2.x con `with_loader_criteria` y escape hatch para incluir borrados |
+| `javascript/soft_delete_sequelize.js` | Harness de Sequelize paranoid con `paranoid: false` y force-delete |
+| `java/src/main/java/com/stackpractices/softdeletes/` | Harness de Hibernate `@SoftDelete` con entidades User/Post y captura de SQL |
+| `python/purge_job.py` | Purge por lotes de tombstones usado en la prueba de restore/purge |
+| `experiments/unique_constraints.py` | Experimento de constraints únicos en PostgreSQL/MySQL/SQLite |
+| `experiments/restore_purge.py` | Pruebas de conflicto de restore, restore de árbol y purge por lotes |
+| `render_evidence.py` | Genera `results/orm-comparison.*` y los excerpts de SQL desde los JSON crudos |
+| `verify_soft_deletes.py` | Verificación end-to-end de la reproducibilidad del lab |
+| `sql/schema_postgres.sql` | Schema de PostgreSQL con índices únicos parciales |
+| `sql/schema_mysql.sql` | Schema de MySQL con clave activa generada |
+| `sql/restore_functions.sql` | Helpers de restore usados por las pruebas |
+| `results/` | Outputs de la última ejecución verificada |
 
-- Columna `deleted_at` timestamp (NULL = activo)
-- Columna `deleted_by` para auditoría de quién borró
-- `query_visible()` / `paranoid: true` / `@Filter` para filtrado por defecto
-- Índices únicos parciales (`WHERE deleted_at IS NULL`)
-- Flujo de restauración (setear `deleted_at = NULL`)
-- Purge job con ventana de retención
-- Soft delete y restore en cascada para registros relacionados
-- Métricas Prometheus para monitoreo
+Los archivos de ORM son harness ejecutables, no fragmentos escritos solo para verse bien en el artículo. La parte copiable de cada implementación está al inicio del archivo; las assertions y la captura de SQL son lo que hace reproducible la evidencia.
