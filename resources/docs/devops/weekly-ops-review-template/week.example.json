@@ -271,7 +271,7 @@
     {
       "risk": "auth-service error budget is burning faster than planned",
       "signal": "Budget remaining fell from 65% to 42% in one week",
-      "impact": "A second SEV-2 would force a feature freeze during the launch window",
+      "impact": "A second SEV-2 could push the budget into the freeze band during the launch window",
       "mitigation": "Saturation alert + deploy gate below 25% budget",
       "owner": "@alice",
       "escalation": "Engineering manager if budget reaches 35% before next review"

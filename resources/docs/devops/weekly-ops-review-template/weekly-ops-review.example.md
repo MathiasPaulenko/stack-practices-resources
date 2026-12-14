@@ -111,7 +111,7 @@ The week was dominated by a SEV-1 auth-service saturation incident and a cache e
 
 | Risk | Signal | Impact | Mitigation | Owner | Escalation |
 |---|---|---|---|---|---|
-| auth-service error budget is burning faster than planned | Budget remaining fell from 65% to 42% in one week | A second SEV-2 would force a feature freeze during the launch window | Saturation alert + deploy gate below 25% budget | @alice | Engineering manager if budget reaches 35% before next review |
+| auth-service error budget is burning faster than planned | Budget remaining fell from 65% to 42% in one week | A second SEV-2 could push the budget into the freeze band during the launch window | Saturation alert + deploy gate below 25% budget | @alice | Engineering manager if budget reaches 35% before next review |
 
 ## 10. New action items
 
