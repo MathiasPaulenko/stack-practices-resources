@@ -95,6 +95,8 @@ COPY = {
         "cost_subtitle": "Week-over-week delta by category",
         "cost_total": "Total +$650 (+5.5%); data transfer is the driver.",
         "cost_driver": "Driver evidence: billing export egress raised transfer spend by $600.",
+        "driver_title": "Cost driver",
+        "driver_name": "S3 egress from billing export",
         "coverage_title": "What the canonical weekly reviews cover",
         "coverage_subtitle": "✓ standing field · P discussed, not standing · × absent · reviewed 2026-12-14",
         "coverage_footer": "Source: coverage-matrix.csv. Labels are presentation translations; the CSV keeps the canonical field identifiers.",
@@ -122,6 +124,8 @@ COPY = {
         "cost_subtitle": "Delta semanal por categoría",
         "cost_total": "Total +$650 (+5,5%); transferencia de datos es el driver.",
         "cost_driver": "Evidencia del driver: el egress de billing export subió $600.",
+        "driver_title": "Driver de coste",
+        "driver_name": "egress de S3 desde billing export",
         "coverage_title": "Qué cubren las revisiones semanales canónicas",
         "coverage_subtitle": "✓ campo permanente · P tratado, no permanente · × ausente · revisado el 2026-12-14",
         "coverage_footer": "Fuente: coverage-matrix.csv. Las etiquetas son traducciones de presentación; el CSV conserva los identificadores canónicos.",
@@ -304,7 +308,7 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
     deltas = [(item["category"], item["this_week"] - item["last_week"]) for item in categories]
     max_abs = max(abs(delta) for _, delta in deltas)
     zero_x = x + width * (0.68 if compact else 0.43)
-    chart_half = width * (0.22 if compact else 0.26)
+    chart_half = width * (0.22 if compact else 0.23)
     label_x = x + pad
     row_start = y + (100 if compact else 96)
     row_gap = 48 if compact else 42
@@ -327,6 +331,18 @@ def render_cost_panel(fixture: dict[str, Any], copy: dict[str, Any], x: float, y
         body.append(rect(bar_x, yy - 8, bar_len, 18, color, rx=6))
         sign = "+" if delta > 0 else "−"
         body.append(text(value_x, yy + 6, f"{sign}${abs(delta)}", 12 * fs, fill=color, weight=700, anchor=anchor))
+
+    if not compact:
+        transfer = next(item for item in categories if item["category"] == "Data transfer")
+        transfer_delta_pct = round((transfer["this_week"] / transfer["last_week"] - 1) * 100)
+        card_x = x + width * 0.72
+        card_y = y + 90
+        card_w = x + width - pad - card_x
+        body.append(rect(card_x, card_y, card_w, 142, "#ffffff", rx=14, stroke=GRID))
+        body.append(text(card_x + 16, card_y + 28, copy["driver_title"], 11.5 * fs, fill=MUTED, weight=700))
+        body.append(text(card_x + 16, card_y + 66, f"+{transfer_delta_pct}%", 29 * fs, fill=RED, weight=700))
+        body.append(text(card_x + 16, card_y + 91, copy["driver_name"], 11.5 * fs, fill=INK, weight=600))
+        body.append(text(card_x + 16, card_y + 116, f"$1 500 → $2 100", 11.5 * fs, fill=MUTED))
 
     max_chars = max(34, int((width - 2 * pad) / (6.5 * fs)))
     total_lines = wrap_words(copy["cost_total"], max_chars)
