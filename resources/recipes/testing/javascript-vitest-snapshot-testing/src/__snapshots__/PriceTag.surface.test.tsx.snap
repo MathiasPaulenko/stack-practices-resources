@@ -1,0 +1,76 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`surface comparison: asFragment 1`] = `
+<DocumentFragment>
+  <button
+    class="price-tag price-tag--sale"
+    type="button"
+  >
+    <span
+      class="price-tag__name"
+    >
+      Weekend pass
+    </span>
+    <strong
+      class="price-tag__price"
+    >
+      $42.50
+    </strong>
+    <span
+      class="price-tag__badge"
+    >
+      Sale
+    </span>
+  </button>
+</DocumentFragment>
+`;
+
+exports[`surface comparison: container.firstChild 1`] = `
+<button
+  class="price-tag price-tag--sale"
+  type="button"
+>
+  <span
+    class="price-tag__name"
+  >
+    Weekend pass
+  </span>
+  <strong
+    class="price-tag__price"
+  >
+    $42.50
+  </strong>
+  <span
+    class="price-tag__badge"
+  >
+    Sale
+  </span>
+</button>
+`;
+
+exports[`surface comparison: document.body 1`] = `
+<body>
+  <div>
+    <button
+      class="price-tag price-tag--sale"
+      type="button"
+    >
+      <span
+        class="price-tag__name"
+      >
+        Weekend pass
+      </span>
+      <strong
+        class="price-tag__price"
+      >
+        $42.50
+      </strong>
+      <span
+        class="price-tag__badge"
+      >
+        Sale
+      </span>
+    </button>
+  </div>
+</body>
+`;

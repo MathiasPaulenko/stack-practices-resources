@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keeps unstable receipt fields out of the approved output 1`] = `
+{
+  "createdAt": Any<String>,
+  "id": Any<String>,
+  "subtotal": 42.5,
+  "tax": 8.92,
+  "total": 51.42,
+}
+`;

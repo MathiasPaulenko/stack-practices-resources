@@ -1,0 +1,47 @@
+# Command: npx vitest run --config vitest.scenario.config.ts .tmp/lifecycle-mismatch/Scenario.test.jsx
+# Exit code: 1
+
+
+ RUN  v5.1.2 <project>
+
+ ❯ .tmp/lifecycle-mismatch/Scenario.test.jsx (1 test | 1 failed) <ms>
+   × scenario snapshot <ms>
+
+  Snapshots  1 failed
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at <time>
+   Duration <duration>
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  .tmp/lifecycle-mismatch/Scenario.test.jsx > scenario snapshot
+Error: Snapshot `scenario snapshot 1` mismatched
+
+- Expected
++ Received
+
+  <DocumentFragment>
+    <div
+-     class="scenario-card"
++     class="scenario-card scenario-card--warning"
+    >
+-     <span>
++     <strong>
+        Ready
+-     </span>
++     </strong>
+    </div>
+  </DocumentFragment>
+
+ ❯ .tmp/lifecycle-mismatch/Scenario.test.jsx:8:24
+      6| test('scenario snapshot', () => {
+      7|   const { asFragment } = render(<ScenarioComponent />);
+      8|   expect(asFragment()).toMatchSnapshot();
+       |                        ^
+      9| });
+     10|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

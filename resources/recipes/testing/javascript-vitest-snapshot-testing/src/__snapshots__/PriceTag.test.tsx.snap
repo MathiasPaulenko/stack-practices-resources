@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`records the sale state without losing the behavioral assertion 1`] = `
+<DocumentFragment>
+  <button
+    class="price-tag price-tag--sale"
+    type="button"
+  >
+    <span
+      class="price-tag__name"
+    >
+      Weekend pass
+    </span>
+    <strong
+      class="price-tag__price"
+    >
+      $42.50
+    </strong>
+    <span
+      class="price-tag__badge"
+    >
+      Sale
+    </span>
+  </button>
+</DocumentFragment>
+`;

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-14T14:08:38.581Z",
+  "platform": "win32",
+  "node": "v26.13.1",
+  "vitest": "5.1.2",
+  "react": "19.3.1",
+  "testingLibraryReact": "16.3.3",
+  "methodology": "Counts are measured from the committed serializer output for the same PriceTag render. Lines and bytes exclude the trailing newline of the serialized payload, not the .snap wrapper.",
+  "surfaces": [
+    {
+      "surface": "document.body",
+      "lines": 24,
+      "bytes": 376,
+      "notes": "Includes the jsdom <body> and Testing Library container <div>; broadest and noisiest surface.",
+      "excerpt": "<body>\n  <div>\n    <button\n      class=\"price-tag price-tag--sale\"\n      type=\"button\"\n    >\n      <span\n        class=\"price-tag__name\""
+    },
+    {
+      "surface": "container.firstChild",
+      "lines": 20,
+      "bytes": 264,
+      "notes": "Smallest DOM serializer output here, but it only works when the render has exactly one meaningful root.",
+      "excerpt": "<button\n  class=\"price-tag price-tag--sale\"\n  type=\"button\"\n>\n  <span\n    class=\"price-tag__name\"\n  >\n    Weekend pass"
+    },
+    {
+      "surface": "asFragment",
+      "lines": 22,
+      "bytes": 343,
+      "notes": "Adds the DocumentFragment wrapper while representing the complete Testing Library render.",
+      "excerpt": "<DocumentFragment>\n  <button\n    class=\"price-tag price-tag--sale\"\n    type=\"button\"\n  >\n    <span\n      class=\"price-tag__name\"\n    >"
+    },
+    {
+      "surface": "toMatchFileSnapshot(renderToStaticMarkup)",
+      "lines": 1,
+      "bytes": 204,
+      "notes": "Keeps raw HTML in a .html file; compact but not pretty-printed by the DOM snapshot serializer.",
+      "excerpt": "<button type=\"button\" class=\"price-tag price-tag--sale\"><span class=\"price-tag__name\">Weekend pass</span><strong class=\"price-tag__price\">$42.50</strong><span class=\"price-tag__badge\">Sale</span></button>"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Command: npx vitest run --config vitest.scenario.config.ts .tmp/lifecycle-inline-autofill/InlineAutofill.test.jsx
+# Exit code: 0
+
+--- test before first run
++++ test after first run
+@@
+ import { expect, test } from 'vitest';
+ 
+ test('fills an empty inline snapshot', () => {
+-  expect({ status: 'ready', retries: 2 }).toMatchInlineSnapshot();
++  expect({ status: 'ready', retries: 2 }).toMatchInlineSnapshot(`
++    {
++      "retries": 2,
++      "status": "ready",
++    }
++  `);
+ });
+ 

@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`snapshots async output only after the injected data arrives 1`] = `
+<DocumentFragment>
+  <section
+    aria-label="Order status"
+  >
+    <h3>
+      Order status
+    </h3>
+    <p>
+      shipped
+    </p>
+    <time
+      datetime="2026-12-18"
+    >
+      2026-12-18
+    </time>
+  </section>
+</DocumentFragment>
+`;

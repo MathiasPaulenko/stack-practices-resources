@@ -1,0 +1,26 @@
+{
+  "name": "javascript-vitest-snapshot-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runnable Vitest + React snapshot lifecycle harness for the StackPractices recipe.",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:update": "vitest run --update=all",
+    "evidence": "npm test && node scripts/run-update-matrix.mjs && node scripts/compare-surfaces.mjs && node scripts/capture-lifecycle-diffs.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

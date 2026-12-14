@@ -1,0 +1,23 @@
+# Command: npx vitest run --config vitest.scenario.config.ts .tmp/lifecycle-mismatch/Scenario.test.jsx --update=all
+# Exit code: 0
+
+--- baseline .snap
++++ approved .snap
+@@
+ // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+ 
+ exports[`scenario snapshot 1`] = `
+ <DocumentFragment>
+   <div
+-    class="scenario-card"
++    class="scenario-card scenario-card--warning"
+   >
+-    <span>
++    <strong>
+       Ready
+-    </span>
++    </strong>
+   </div>
+ </DocumentFragment>
+ `;
+ 

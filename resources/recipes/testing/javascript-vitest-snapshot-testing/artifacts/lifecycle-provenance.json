@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-14T14:08:41.792Z",
+  "platform": "win32",
+  "node": "v26.13.1",
+  "vitest": "5.1.2",
+  "react": "19.3.1",
+  "testingLibraryReact": "16.3.3",
+  "files": [
+    "artifacts/mismatch-diff.txt",
+    "artifacts/approved-update.diff",
+    "artifacts/inline-autofill.diff"
+  ],
+  "methodology": "The mismatch fixture starts with a committed baseline and a changed component. The inline fixture starts with an empty toMatchInlineSnapshot() call. Both are regenerated under .tmp/ and never edit the canonical fixture. Project-local absolute paths and volatile runner timings are normalized in captured output."
+}
