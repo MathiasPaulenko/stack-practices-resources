@@ -1,0 +1,13 @@
+field,google_sre,pagerduty_on_call,cortex_opex,stoa_reliability,this_template,evidence_note
+previous action item review,yes,yes,yes,yes,yes,All reviewed formats close the loop; the differentiator is requiring evidence or an explicit decision.
+incident/outage review,yes,yes,yes,yes,yes,Common baseline.
+recurring incident themes,partial,yes,partial,yes,yes,Google records individual outages; Stoa makes themes central; this template makes themes a required table.
+paging events,yes,yes,yes,no,yes,Stoa focuses on SLOs and reliability initiatives rather than responder interruptions.
+non-paging signals,yes,partial,no,no,yes,Google names nonpaging events explicitly; PagerDuty discusses signals around interruptions but not as a standing minute field.
+unactionable alert decisions,yes,yes,partial,no,yes,"The template requires keep/tune/remove/silence decisions, not just alert counts."
+monitoring changes and silences,yes,partial,no,no,yes,Google logs monitoring changes and silences; most ops-review templates assume the change happened elsewhere.
+planned production changes,yes,no,partial,partial,yes,Google reviews coming production changes; Cortex/Stoa look forward mainly through initiatives or reliability risk.
+SLO/error budget consequence,yes,partial,yes,yes,yes,"PagerDuty service review covers service health, while the weekly on-call review is more responder-centric."
+on-call load and pain,partial,yes,yes,no,yes,PagerDuty is strongest here; Google exposes pages but not responder experience as a first-class field.
+cloud cost / efficiency,no,no,yes,no,yes,Cortex includes efficiency; this template brings week-over-week cloud cost into the team minute.
+"owner, due date, and done means",yes,yes,yes,yes,yes,All formats value action tracking; the validator rejects vague owner/date/done fields.

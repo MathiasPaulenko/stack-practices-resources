@@ -1,58 +1,95 @@
-# Weekly Ops Review: <Week of YYYY-MM-DD>
+# Weekly Ops Review: [YYYY-MM-DD] to [YYYY-MM-DD]
 
-Fill in every `X`/`Y`/`Z` and `[placeholder]` before the meeting.
-Keep the review under 30 minutes; discuss trends, not status.
+**Facilitator:** [name]
+**Attendees:** [names/roles]
+**Data sources:** [incident tracker], [monitoring/SLO dashboard], [paging tool], [cloud cost report], [deploy log]
 
-## 1. Executive Summary
+Fill this document before the meeting. During the meeting, spend time on exceptions, decisions, and owners — not on reading tables aloud.
 
-| Metric | This Week | Last Week | Trend | Target |
-|--------|-----------|-----------|-------|--------|
-| Incidents | X | Y | ↑ / ↓ / → | < 3 |
-| SEV 1–2 | X | Y | ↑ / ↓ / → | 0 |
-| MTTR (mean) | X min | Y min | ↑ / ↓ / → | < 30 min |
-| Cloud Cost | $X | $Y | ↑ / ↓ / → | < $Z |
-| Error Budget Remaining | X% | Y% | ↑ / ↓ / → | > 50% |
+## 1. Previous action items
 
-**Narrative:** [one paragraph: biggest issue, biggest win, biggest risk]
+| ID | Action | Owner | Due | Status | Evidence or decision |
+|---|---|---|---|---|---|
+| [PA-x] | [action] | [owner] | [YYYY-MM-DD] | [Done/In progress/Blocked/Cancelled] | [link, metric, or reason] |
 
-## 2. Incident Review
+## 2. Week at a glance
 
-| ID | Severity | Service | Root Cause | MTTR | Action Item | Owner | Status |
-|----|----------|---------|------------|------|-------------|-------|--------|
-| INC-### | SEV 1/2/3 | service | cause | X min | action | @name | Open/Closed |
+| Metric | This week | Last week | Trend | Target |
+|---|---:|---:|:---:|---|
+| Incidents | [n] | [n] | [↑/↓/→] | [target] |
+| SEV-1/SEV-2 incidents | [n] | [n] | [↑/↓/→] | [target] |
+| Mean time to detect | [n min] | [n min] | [↑/↓/→] | [target] |
+| Mean time to resolve | [n min] | [n min] | [↑/↓/→] | [target] |
+| Paging alerts | [n] | [n] | [↑/↓/→] | [target] |
+| Off-hours pages | [n] | [n] | [↑/↓/→] | [target] |
+| Unactionable paging alerts | [%] | [%] | [↑/↓/→] | [target] |
+| Cloud cost | [$ amount] | [$ amount] | [↑/↓/→] | [budget] |
+| Error budget remaining | [%] | [%] | [↑/↓/→] | [floor] |
 
-### Recurring themes
+[One short paragraph: what changed this week, what needs a decision, and what is only context.]
 
-- [theme: description and frequency]
+## 3. Incidents and themes
 
-### Follow-up from last week
+| ID | Severity | Service | Root cause | MTTD | MTTR | Customer impact | Follow-up | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| [INC-x] | [SEV-x] | [service] | [cause, not symptom] | [n min] | [n min] | [users/impact/duration] | [follow-up] | [owner] | [status] |
 
-- [ ] [action] — @owner — status
+### Themes that need action
 
-## 3. Cost Analysis
+| Theme | Occurrences | Services | Why it matters | Action |
+|---|---|---|---|---|
+| [pattern across incidents/alerts] | [n] | [services] | [operational consequence] | [specific action] |
 
-| Category | This Week | Last Week | Delta | Budget | Variance |
-|----------|-----------|-----------|-------|--------|----------|
-| Compute | $X | $Y | +/- Z% | $B | +/- V% |
-| Storage | $X | $Y | +/- Z% | $B | +/- V% |
-| Data Transfer | $X | $Y | +/- Z% | $B | +/- V% |
-| Managed Services | $X | $Y | +/- Z% | $B | +/- V% |
-| **Total** | $X | $Y | +/- Z% | $B | +/- V% |
+## 4. Paging and alert quality
 
-## 4. Performance & Reliability
+| Alert | Service | Pages | Actionable? | What happened | Decision |
+|---|---|---:|---|---|---|
+| [alert] | [service] | [n] | [Yes/No] | [outcome] | [keep/tune/remove/silence until date] |
 
-| Service | Availability | Latency P99 | Error Rate | Saturation | Status |
-|---------|--------------|-------------|------------|------------|--------|
-| API | X% | Y ms | Z% | W% | ✅/⚠️/❌ |
+### Non-paging signals worth acting on
 
-## 5. Action Items for Next Week
+| Signal | Service | Why it matters | Action |
+|---|---|---|---|
+| [metric/event that did not page] | [service] | [risk or explanatory value] | [action] |
 
-| Priority | Action | Owner | ETA | Success Criteria |
-|----------|--------|-------|-----|------------------|
-| P0 | | | | |
+## 5. Monitoring changes and silences
 
-## 6. Risks & Escalations
+| Change | Alert/service | Owner | Reason | Review date |
+|---|---|---|---|---|
+| [created/updated/silenced/removed] | [alert or service] | [owner] | [why] | [YYYY-MM-DD] |
 
-| Risk | Likelihood | Impact | Mitigation | Escalation |
-|------|------------|--------|------------|------------|
-| | | | | |
+## 6. Planned production changes
+
+| Change | Service/window | Risk | Rollback or mitigation | Owner |
+|---|---|---|---|---|
+| [change] | [service — window] | [Low/Medium/High + why] | [rollback trigger or mitigation] | [owner] |
+
+## 7. Service health and error budgets
+
+| Service | SLO | Actual | Error budget left | Saturation | Trend | Decision |
+|---|---|---|---|---|---|---|
+| [service] | [target] | [actual] | [%] | [CPU/memory/pool/disk peak] | [↑/↓/→ + burn note] | [proceed/restrict/freeze/exception] |
+
+## 8. Cloud cost
+
+| Category | This week | Last week | Delta | Budget | Notes |
+|---|---:|---:|---:|---:|---|
+| [compute/storage/transfer/managed service] | [$ amount] | [$ amount] | [%] | [$ amount] | [driver] |
+
+### Cost drivers and actions
+
+| Driver | Evidence | Action | Owner | Due |
+|---|---|---|---|---|
+| [cost driver] | [usage/billing evidence] | [specific action] | [owner] | [YYYY-MM-DD] |
+
+## 9. Risks and escalations
+
+| Risk | Signal | Impact | Mitigation | Owner | Escalation |
+|---|---|---|---|---|---|
+| [risk] | [metric/event] | [what breaks if ignored] | [mitigation] | [owner] | [who/when to escalate] |
+
+## 10. New action items
+
+| Priority | Action | Owner | Due | Done means |
+|---|---|---|---|---|
+| [P1/P2/P3] | [specific action] | [owner] | [YYYY-MM-DD] | [verifiable completion condition] |

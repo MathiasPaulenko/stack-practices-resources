@@ -1,0 +1,310 @@
+{
+  "week_start": "2026-07-06",
+  "week_end": "2026-07-12",
+  "meta": {
+    "facilitator": "Marta Ruiz",
+    "attendees": [
+      "@alice — auth-service owner",
+      "@bob — cache/platform owner",
+      "@charlie — FinOps analyst",
+      "@dana — incident commander rotation"
+    ],
+    "data_sources": [
+      "incident tracker export",
+      "PagerDuty analytics",
+      "Prometheus SLO dashboard",
+      "AWS Cost Explorer",
+      "deploy log"
+    ]
+  },
+  "previous_week": {
+    "incident_count": 2,
+    "sev_1_2_count": 0,
+    "mttd_min": 5,
+    "mttr_min": 18,
+    "paging_alerts": 5,
+    "unactionable_paging_alerts": 1,
+    "cloud_cost": 11800,
+    "error_budget_pct": 65,
+    "off_hours_pages": 2
+  },
+  "targets": {
+    "incident_max": "≤ 2",
+    "sev_1_2_max": "0",
+    "mttd_max": "≤ 5 min",
+    "mttr_max": "≤ 30 min",
+    "paging_alerts_max": "≤ 7",
+    "unactionable_page_max_pct": "< 20%",
+    "cloud_cost_budget": "≤ $15 000",
+    "error_budget_min": "> 50%",
+    "off_hours_pages_max": "≤ 2"
+  },
+  "paging_alerts": {
+    "total": 9,
+    "unactionable": 4,
+    "off_hours": 5
+  },
+  "cloud_cost": {
+    "this_week": 12450,
+    "budget": 15000
+  },
+  "error_budget": {
+    "this_week_pct": 42,
+    "target_min_pct": 50
+  },
+  "previous_action_items": [
+    {
+      "id": "PA-31",
+      "action": "Right-size the checkout worker EC2 family",
+      "owner": "@charlie",
+      "due": "2026-07-08",
+      "status": "Done",
+      "evidence": "m7g migration completed; compute spend fell $300/week"
+    },
+    {
+      "id": "PA-32",
+      "action": "Add synthetic checkout probe to the customer journey dashboard",
+      "owner": "@bob",
+      "due": "2026-07-10",
+      "status": "In progress — stale",
+      "evidence": "Probe exists in staging but has no production alert; owner reset the due date"
+    },
+    {
+      "id": "PA-33",
+      "action": "Document auth-service failover rollback",
+      "owner": "@alice",
+      "due": "2026-07-09",
+      "status": "Done",
+      "evidence": "Runbook linked in incident channel"
+    }
+  ],
+  "narrative": "The week was dominated by auth-service saturation and a cache eviction spike. Neither became a SEV-1, but both consumed paging capacity. Cost is the second escalation: S3 egress jumped after the new export feature shipped, and the total trend is now above the 5% review threshold.",
+  "incidents": [
+    {
+      "id": "INC-1042",
+      "severity": "SEV-2",
+      "service": "auth-service",
+      "root_cause": "Connection pool exhaustion during the Tuesday traffic peak",
+      "detect_min": 3,
+      "resolve_min": 27,
+      "customer_impact": "1 200 users saw intermittent login failures for 22 minutes",
+      "follow_up": "Raise pool headroom and add saturation alert",
+      "owner": "@alice",
+      "status": "Open"
+    },
+    {
+      "id": "INC-1044",
+      "severity": "SEV-3",
+      "service": "cache",
+      "root_cause": "Cache eviction storm after a key-shape change",
+      "detect_min": 6,
+      "resolve_min": 18,
+      "customer_impact": "Dashboard p95 latency doubled; no hard outage",
+      "follow_up": "Version cache keys and alert on eviction rate",
+      "owner": "@bob",
+      "status": "Open"
+    },
+    {
+      "id": "INC-1045",
+      "severity": "SEV-3",
+      "service": "postgres-main",
+      "root_cause": "Slow query introduced by billing export deploy",
+      "detect_min": 8,
+      "resolve_min": 21,
+      "customer_impact": "Internal reporting delayed; no customer-facing impact",
+      "follow_up": "Add query plan review to export migrations",
+      "owner": "@dana",
+      "status": "Done"
+    }
+  ],
+  "themes": [
+    {
+      "theme": "Saturation signals are still discovered by symptoms",
+      "occurrences": "2 incidents",
+      "services": "auth-service, cache",
+      "why_it_matters": "MTTD is acceptable, but both incidents were visible earlier in pool and eviction metrics than in customer symptoms.",
+      "action": "Create saturation alerts before expanding traffic tests"
+    },
+    {
+      "theme": "Export feature crossed reliability and cost boundaries",
+      "occurrences": "1 incident + 1 cost driver",
+      "services": "postgres-main, S3",
+      "why_it_matters": "The same feature created query load and a 40% data-transfer increase; a product-only review would have missed the operational coupling.",
+      "action": "Require export migrations to include query plan and egress estimates"
+    }
+  ],
+  "paging_events": [
+    {
+      "alert": "auth-service p99 latency",
+      "service": "auth-service",
+      "pages": 3,
+      "actionable": "Yes",
+      "what_happened": "Two pages matched INC-1042; one was a repeat notification after acknowledgment.",
+      "decision": "Increase repeat interval from 5 to 15 minutes"
+    },
+    {
+      "alert": "cache eviction rate",
+      "service": "cache",
+      "pages": 2,
+      "actionable": "Yes",
+      "what_happened": "Both pages identified INC-1044 before users reported it.",
+      "decision": "Keep paging; lower threshold only after key versioning ships"
+    },
+    {
+      "alert": "worker CPU > 80%",
+      "service": "checkout-worker",
+      "pages": 4,
+      "actionable": "No",
+      "what_happened": "All four pages recovered without intervention during normal batch windows.",
+      "decision": "Convert to business-hours ticket and remove paging"
+    }
+  ],
+  "non_paging_signals": [
+    {
+      "signal": "Retry rate on billing export API rose from 1.2% to 4.8%",
+      "service": "billing-export",
+      "why_it_matters": "It preceded the slow-query incident and explains part of the S3 egress increase.",
+      "action": "Add retry rate panel to the export dashboard"
+    }
+  ],
+  "monitoring_changes": [
+    {
+      "change": "Tightened p99 latency threshold from 1.5 s to 800 ms",
+      "alert_or_service": "auth-service",
+      "owner": "@alice",
+      "reason": "The old threshold fired after user-visible impact in INC-1042",
+      "review_date": "2026-07-20"
+    },
+    {
+      "change": "Silenced worker CPU paging; created business-hours ticket rule",
+      "alert_or_service": "checkout-worker",
+      "owner": "@bob",
+      "reason": "Four unactionable pages this week",
+      "review_date": "2026-08-03"
+    }
+  ],
+  "planned_changes": [
+    {
+      "change": "payment-service schema migration",
+      "service_window": "payment-service — Tuesday 09:00 UTC",
+      "risk": "Medium: write-heavy migration",
+      "rollback_or_mitigation": "Expand-contract migration; pause writes for 5 minutes if replication lag exceeds 30 s",
+      "owner": "@erin"
+    },
+    {
+      "change": "api-gateway canary rollout",
+      "service_window": "api-gateway — Thursday 14:00 UTC",
+      "risk": "Low: 5% canary",
+      "rollback_or_mitigation": "Automatic rollback on 2× error-rate increase for 5 minutes",
+      "owner": "@bob"
+    }
+  ],
+  "services": [
+    {
+      "service": "auth-service",
+      "slo": "99.9%",
+      "actual": "99.85%",
+      "error_budget_left": "42%",
+      "trend": "↓ fast burn",
+      "decision": "No feature freeze yet; freeze nonessential auth deploys if budget falls below 25%",
+      "saturation": "DB pool peak 96%; CPU 71%"
+    },
+    {
+      "service": "api-gateway",
+      "slo": "99.9%",
+      "actual": "99.95%",
+      "error_budget_left": "78%",
+      "trend": "→ stable",
+      "decision": "Proceed with canary as planned",
+      "saturation": "CPU 54%; memory 48%"
+    },
+    {
+      "service": "payment-service",
+      "slo": "99.95%",
+      "actual": "99.97%",
+      "error_budget_left": "65%",
+      "trend": "→ stable",
+      "decision": "Migration can proceed with rollback rehearsal",
+      "saturation": "DB connections 61%; disk 44%"
+    }
+  ],
+  "cost_categories": [
+    {
+      "category": "Compute",
+      "this_week": 5200,
+      "last_week": 4900,
+      "budget": 6000,
+      "notes": "Right-sizing offset part of the traffic growth"
+    },
+    {
+      "category": "Storage",
+      "this_week": 1650,
+      "last_week": 1600,
+      "budget": 2000,
+      "notes": "Normal growth"
+    },
+    {
+      "category": "Data transfer",
+      "this_week": 2100,
+      "last_week": 1500,
+      "budget": 1800,
+      "notes": "40% increase driven by billing export egress"
+    },
+    {
+      "category": "Managed services",
+      "this_week": 3500,
+      "last_week": 3800,
+      "budget": 4200,
+      "notes": "Lower after worker migration"
+    }
+  ],
+  "cost_drivers": [
+    {
+      "driver": "S3 egress from billing export",
+      "evidence": "Data transfer rose $600 week over week after the export rollout",
+      "action": "Compress exports and move internal consumers to same-region endpoints",
+      "owner": "@charlie",
+      "due": "2026-07-17"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "auth-service error budget is burning faster than planned",
+      "signal": "Budget remaining fell from 65% to 42% in one week",
+      "impact": "A second SEV-2 would force a feature freeze during the launch window",
+      "mitigation": "Saturation alert + deploy gate below 25% budget",
+      "owner": "@alice",
+      "escalation": "Engineering manager if budget reaches 35% before next review"
+    }
+  ],
+  "new_action_items": [
+    {
+      "priority": "P1",
+      "action": "Raise auth-service pool headroom and add saturation alert",
+      "owner": "@alice",
+      "due": "2026-07-15",
+      "done_means": "Alert fires in staging chaos test and production dashboard links it"
+    },
+    {
+      "priority": "P1",
+      "action": "Version cache keys and alert on eviction-rate spikes",
+      "owner": "@bob",
+      "due": "2026-07-16",
+      "done_means": "Eviction alert tested with a staged key-shape change"
+    },
+    {
+      "priority": "P2",
+      "action": "Compress billing exports and move internal consumers to same-region endpoints",
+      "owner": "@charlie",
+      "due": "2026-07-17",
+      "done_means": "Data-transfer cost returns below $1 800/week or exception documented"
+    },
+    {
+      "priority": "P2",
+      "action": "Remove worker CPU paging and verify ticket creation",
+      "owner": "@bob",
+      "due": "2026-07-14",
+      "done_means": "No page during next batch window; ticket appears in operations queue"
+    }
+  ]
+}

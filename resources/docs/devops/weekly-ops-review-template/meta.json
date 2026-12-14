@@ -1,21 +1,44 @@
 {
   "title": "Weekly Ops Review Template",
   "title_es": "Plantilla de Revisión Semanal de Operaciones",
-  "description": "Weekly operations review template: executive summary table, incident review, cost analysis, SLO status, action item tracker, plus a Python script that generates the summary table from a JSON export.",
-  "description_es": "Plantilla de revisión semanal de operaciones: tabla de resumen ejecutivo, revisión de incidentes, análisis de costos, estado de SLO, tracker de acciones, más un script Python que genera la tabla de resumen desde un JSON.",
+  "description": "Weekly production operations review minute integrating incidents, alert quality, monitoring changes, SLOs, cloud cost, and action tracking, with reproducible fixture, renderer, and validator.",
+  "description_es": "Minuta semanal de operaciones de producción que integra incidentes, calidad de alertas, cambios de monitorización, SLOs, coste cloud y acciones, con fixture reproducible, renderizador y validador.",
   "type": "docs",
   "topic": "devops",
   "slug": "weekly-ops-review-template",
   "source_urls": [
     "https://stackpractices.com/docs/weekly-ops-review-template/",
-    "https://sre.google/workbook/implementing-slos/",
-    "https://dora.dev/"
+    "https://sre.google/sre-book/communication-and-collaboration/",
+    "https://sre.google/sre-book/production-meeting/",
+    "https://docs.pagerduty.com/ops-guides/operational-reviews-guide/on-call-review",
+    "https://docs.cortex.io/solutions/drive-framework/running-an-opex-review",
+    "https://withstoa.com/templates/sre-reliability-review"
   ],
   "language": "bilingual",
-  "tags": ["ops-review", "sre", "incident-review", "cost-analysis", "slo", "devops", "template"],
+  "tags": [
+    "ops-review",
+    "production-meeting",
+    "sre",
+    "incident-review",
+    "alert-quality",
+    "cost-analysis",
+    "slo",
+    "devops",
+    "template"
+  ],
   "files": [
     "weekly-ops-review.md",
+    "weekly-ops-review.es.md",
+    "week.example.json",
     "summarize-week.py",
+    "summary.expected.md",
+    "render-weekly-ops-example.py",
+    "weekly-ops-review.example.md",
+    "weekly-ops-review.bad.md",
+    "validate-weekly-ops-review.py",
+    "verify-companion.py",
+    "coverage-matrix.csv",
+    "coverage-matrix.md",
     "README.md",
     "README.es.md"
   ]
