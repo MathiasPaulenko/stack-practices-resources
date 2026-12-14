@@ -18,6 +18,17 @@ La evidencia generada queda en `results/`. Estos son los archivos más útiles:
 - `restore-output.txt` — salida del restore en cascada y del conflicto.
 - `purge-output.txt` — salida del purge por lotes.
 
+## Capturas de terminal
+
+`results/captures/` contiene los vídeos de terminal embebidos en la página de la receta. Están programados, no grabados a mano: cada uno sale de un tape de vhs en `scripts/` que ejecuta los comandos reales del lab. Regenerarlos con los servicios de compose levantados:
+
+```bash
+vhs scripts/unique-constraints-live.tape
+vhs scripts/restore-purge-live.tape
+```
+
+Las capturas son corridas de regeneración: los mensajes de error de constraints son deterministas, pero los timestamps y el id del evento de restauración se generan por corrida y diferirán de las salidas canónicas en `results/`. Restaura esos archivos con `git checkout -- results/` tras recapturar si solo querías los vídeos.
+
 ## Archivos principales
 
 | Ruta | Descripción |
@@ -33,6 +44,7 @@ La evidencia generada queda en `results/`. Estos son los archivos más útiles:
 | `sql/schema_postgres.sql` | Schema de PostgreSQL con índices únicos parciales |
 | `sql/schema_mysql.sql` | Schema de MySQL con clave activa generada |
 | `sql/restore_functions.sql` | Helpers de restore usados por las pruebas |
+| `scripts/*.tape` | Tapes de vhs que regeneran las capturas de terminal en `results/captures/` |
 | `results/` | Outputs de la última ejecución verificada |
 
 Los archivos de ORM son harness ejecutables, no fragmentos escritos solo para verse bien en el artículo. La parte copiable de cada implementación está al inicio del archivo; las assertions y la captura de SQL son lo que hace reproducible la evidencia.
