@@ -1,55 +1,71 @@
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
-import java.util.Base64;
-import java.util.Map;
 
-/**
- * HMAC-SHA256 request signing.
- *
- * signHeaders returns BOTH the signature and the timestamp — the server
- * needs the timestamp to reconstruct the signed message, so it must
- * travel with the request.
- */
-public class RequestSigner {
-    private static final String HMAC_ALGO = "HmacSHA256";
-
-    public static Map<String, String> signHeaders(
-            String secret, String method, String path, String body) throws Exception {
-        String timestamp = Instant.now().toString();
-        String message = String.join("\n", method, path, timestamp, body);
-
-        Mac mac = Mac.getInstance(HMAC_ALGO);
-        mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGO));
-        byte[] signature = mac.doFinal(message.getBytes(StandardCharsets.UTF_8));
-
-        return Map.of(
-            "X-Request-Timestamp", timestamp,
-            "X-Request-Signature", Base64.getEncoder().encodeToString(signature)
-        );
+public class RequestSigner extends HmacSigner {
+    private static byte[] decode64(String value) {
+        return java.util.Base64.getDecoder().decode(value);
     }
 
-    public static boolean verify(String secret, String timestamp, String signature,
-                                 String method, String path, String body) throws Exception {
-        String message = String.join("\n", method, path, timestamp, body);
-        Mac mac = Mac.getInstance(HMAC_ALGO);
-        mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGO));
-        byte[] expected = mac.doFinal(message.getBytes(StandardCharsets.UTF_8));
-        // Constant-time compare
-        return java.security.MessageDigest.isEqual(
-            Base64.getEncoder().encodeToString(expected).getBytes(StandardCharsets.UTF_8),
-            signature.getBytes(StandardCharsets.UTF_8)
-        );
+    private static String jsonEscape(String value) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '\\': out.append("\\\\"); break;
+                case '"': out.append("\\\""); break;
+                case '\n': out.append("\\n"); break;
+                case '\r': out.append("\\r"); break;
+                case '\t': out.append("\\t"); break;
+                default:
+                    if (c < 0x20) out.append(String.format("\\u%04x", (int) c));
+                    else out.append(c);
+            }
+        }
+        return out.toString();
+    }
+
+    private static void conformance(String file) throws Exception {
+        StringBuilder json = new StringBuilder("[");
+        boolean first = true;
+        for (String line : Files.readAllLines(Path.of(file), StandardCharsets.UTF_8)) {
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] fields = line.split("\\t", -1);
+            String id = fields[0];
+            String secret = new String(decode64(fields[1]), StandardCharsets.UTF_8);
+            String method = fields[2];
+            String path = new String(decode64(fields[3]), StandardCharsets.UTF_8);
+            String query = new String(decode64(fields[4]), StandardCharsets.UTF_8);
+            String timestamp = fields[5];
+            byte[] body = decode64(fields[6]);
+            String canonical = new String(decode64(fields[7]), StandardCharsets.UTF_8);
+            String signature = fields[8];
+            String gotCanonical = canonicalString(method, path, query, timestamp, body);
+            String gotSignature = sign(secret, method, path, query, timestamp, body);
+            boolean verify = verify(secret, method, path, query, timestamp, body, signature, Instant.parse(timestamp), 300);
+            if (!first) json.append(',');
+            first = false;
+            json.append("{\"id\":\"").append(jsonEscape(id)).append("\",")
+                .append("\"canonical\":\"").append(jsonEscape(gotCanonical)).append("\",")
+                .append("\"canonicalMatches\":").append(gotCanonical.equals(canonical)).append(',')
+                .append("\"signature\":\"").append(gotSignature).append("\",")
+                .append("\"signatureMatches\":").append(gotSignature.equals(signature)).append(',')
+                .append("\"verify\":").append(verify).append('}');
+        }
+        json.append(']');
+        System.out.println(json);
     }
 
     public static void main(String[] args) throws Exception {
-        Map<String, String> headers =
-            signHeaders("my-secret-key", "POST", "/api/orders", "{\"item\": \"book\"}");
-        boolean ok = verify("my-secret-key",
-            headers.get("X-Request-Timestamp"),
-            headers.get("X-Request-Signature"),
-            "POST", "/api/orders", "{\"item\": \"book\"}");
-        System.out.println("signature verifies: " + ok);
+        if (args.length == 2 && args[0].equals("--conformance")) {
+            conformance(args[1]);
+            return;
+        }
+        byte[] body = "{\"item\":\"book\",\"qty\":1}".getBytes(StandardCharsets.UTF_8);
+        String timestamp = "2025-01-02T03:04:05Z";
+        String signature = sign("test-secret", "POST", "/api/orders", "b=two%20words&a=1&a=2", timestamp, body);
+        System.out.println(signature);
+        System.out.println(verify("test-secret", "POST", "/api/orders", "a=2&a=1&b=two%20words", timestamp, body, signature, Instant.parse(timestamp), 300));
     }
 }

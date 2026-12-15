@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img">
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="32" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="start">Official AWS SigV4 suite</text>
+<text x="32" y="66" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6b82" text-anchor="start">Vendored botocore/aws-c-auth vectors run against the signer</text>
+<text x="32" y="123" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033" text-anchor="start">canonical request</text>
+<rect x="220" y="106" width="430" height="24" rx="12" fill="#e2e8f0"/>
+<rect x="220" y="106" width="430" height="24" rx="12" fill="#1d4ed8"/>
+<text x="668" y="123" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#15803d" text-anchor="start">34/34</text>
+<text x="32" y="171" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033" text-anchor="start">string to sign</text>
+<rect x="220" y="154" width="430" height="24" rx="12" fill="#e2e8f0"/>
+<rect x="220" y="154" width="430" height="24" rx="12" fill="#1d4ed8"/>
+<text x="668" y="171" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#15803d" text-anchor="start">34/34</text>
+<text x="32" y="219" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#172033" text-anchor="start">authorization header</text>
+<rect x="220" y="202" width="430" height="24" rx="12" fill="#e2e8f0"/>
+<rect x="220" y="202" width="430" height="24" rx="12" fill="#1d4ed8"/>
+<text x="668" y="219" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#15803d" text-anchor="start">34/34</text>
+<text x="32" y="268" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">The session-token fixture repair is documented in results/sigv4-results.json</text>
+</svg>

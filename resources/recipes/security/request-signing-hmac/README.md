@@ -1,51 +1,83 @@
 # HMAC Request Signing — Companion Files
 
-Runnable sign/verify code for the recipe
-[HMAC Request Signing for API Authentication (AWS Sig v4)](https://stackpractices.com/recipes/request-signing-hmac/):
-per-language signing pairs, a full AWS Signature v4 signer, a webhook
-verifier with nonce replay protection, and overlap-window key rotation.
+Runnable evidence for the recipe [HMAC Request Signing: Verified Examples + AWS SigV4](https://stackpractices.com/recipes/request-signing-hmac/).
 
-## Files
+The repository does two jobs:
 
-| File | What it does |
-| --- | --- |
-| `sign_request.py` | Python sign/verify pair with `hmac.compare_digest`. Runs a self-contained round-trip demo. |
-| `sign-request.js` | Node.js sign/verify pair. The verifier guards `crypto.timingSafeEqual` with a length check (it throws on mismatched lengths). |
-| `RequestSigner.java` | Java signer returning both headers — the timestamp must travel with the request for verification to work. Includes a `main()` demo. |
-| `sign-request.go` | Go `SignRequest`/`VerifyRequest` with a 5-minute freshness check and `hmac.Equal`. |
-| `aws-sigv4.py` | Full AWS Signature v4 signer: canonical request, normalized+sorted query string, derived signing key chain, `Authorization` header. |
-| `webhook-verify.js` | Express webhook verifier: timestamp freshness window + Redis `SET NX` nonce uniqueness + HMAC check. |
-| `webhook-stripe-verify.js` | Stripe-style verifier — parses the `t=...,v1=...` signature header, checks every `v1` (rotation) and guards `timingSafeEqual` with a length check. |
-| `nonce-cache.py` | In-memory LRU nonce cache — replay protection without Redis for single-process services. |
-| `key-rotation.py` | `KeyRotation` dataclass — old and new secrets both verify during a 1-hour overlap. |
-| `key-rotator.py` | `KeyRotator` — signatures carry the key version (`v2:<hex>`) so verification picks the right secret directly. |
+1. Prove that one canonical HMAC contract produces the same bytes and signature in Python, JavaScript, Java and Go.
+2. Check a dependency-free AWS SigV4 signer against the 34 known-answer vectors vendored in `aws4_testsuite/`.
 
-## Run
+## Quick start
 
 ```bash
-python sign_request.py       # sign + verify round-trip
-python aws-sigv4.py          # prints a SigV4 Authorization header
-python key-rotation.py       # shows both keys valid during overlap
-python key-rotator.py        # version-tagged signatures across a rotation
-python nonce-cache.py        # nonce replay demo
-node sign-request.js         # JS round-trip
-node webhook-stripe-verify.js  # sign + verify in Stripe's header format
-go run sign-request.go       # compiles the Go pair
-
-# Webhook verifier needs express + redis
-npm install express redis && REDIS_URL=redis://localhost:6379 node webhook-verify.js
-
-# Java
-javac RequestSigner.java && java RequestSigner
+python generate_vectors.py   # only needed after changing vector inputs
+python run_conformance.py
 ```
 
-## Notes
+Expected output:
 
-- `timingSafeEqual`/`hmac.Equal`/`compare_digest` are constant-time —
-  but they throw when buffer lengths differ, so always guard length first.
-- Sign the raw request body, not re-serialized JSON — key ordering and
-  whitespace change the bytes and break the signature.
-- The nonce store is what actually stops replay inside the timestamp
-  window; without it a captured request replays until it goes stale.
-- Prefer the AWS SDK/`botocore` signer over `aws-sigv4.py` in production —
-  the file exists for interop testing and understanding the spec.
+```text
+hmac 20/20 language checks, 5/5 interop vectors, 7/7 negative scenarios; sigv4 34/34 vectors
+```
+
+Python and Node run locally. If `javac` or `go` are not installed, the harness uses the local Docker images `eclipse-temurin:21-jdk` and `golang:1.25-alpine` with this directory mounted at `/work`.
+
+## Canonical HMAC contract
+
+```text
+METHOD
+PATH
+CANONICAL_QUERY
+TIMESTAMP
+SHA256_HEX(RAW_BODY)
+```
+
+- `CANONICAL_QUERY` percent-decodes each key/value once, RFC 3986-encodes it again with uppercase hex, sorts after encoding and joins pairs as `key=value`.
+- `TIMESTAMP` is RFC 3339 UTC with whole seconds.
+- The signature is lowercase hex HMAC-SHA256 in every language.
+- `+` is a literal plus, not a space. A space is `%20`.
+
+The pinned inputs live in `golden-vectors.json`; the language-neutral runner input is `cases.tsv`. Do not edit either one manually. Change `generate_vectors.py`, regenerate both, and review the signature diff.
+
+## Main files
+
+| File | Role |
+| --- | --- |
+| `hmac_core.py` | Python signing and verification core shown verbatim in the recipe |
+| `hmac-core.js` | JavaScript signing and verification core shown verbatim in the recipe |
+| `HmacSigner.java` | Java signing and verification core shown verbatim in the recipe |
+| `sign-request.go` | Go implementation and conformance CLI |
+| `sign_request.py` | Python conformance CLI around `hmac_core.py` |
+| `sign-request.js` | JavaScript conformance CLI around `hmac-core.js` |
+| `RequestSigner.java` | Java conformance CLI; inherits the tested core from `HmacSigner` |
+| `example_usage.py` | Executable copy of the Python round-trip snippet shown in the recipe |
+| `run_conformance.py` | Cross-language harness, negative tests and SigV4 suite runner |
+| `aws-sigv4.py` | Dependency-free AWS Signature v4 signer and vendored-suite runner |
+| `results/` | Stable JSON results and generated SVG evidence panels |
+| `webhook-verify.js` | Express + Redis nonce verifier; signature is checked before consuming the nonce |
+| `webhook-stripe-verify.js` | Stripe-style `t=...,v1=...` verifier demo |
+| `nonce-cache.py` | Bounded in-memory nonce cache for single-process services |
+| `key-rotation.py` | Overlap-window rotation using the canonical contract |
+| `key-rotator.py` | Version-tagged rotation using the canonical contract |
+
+## AWS SigV4 suite
+
+`aws4_testsuite/` is vendored from botocore's `tests/unit/auth/aws4_testsuite`, which preserves the AWS Signature Version 4 test suite. The original Apache-2.0 license and notice files are included in that directory.
+
+Run it directly:
+
+```bash
+python aws-sigv4.py --test-suite
+```
+
+The runner compares canonical request, string to sign and authorization header independently. It documents one fixture repair: `get-vanilla-with-session-token` omits `X-Amz-Security-Token` from `.req`, while the expected `.creq/.sts/.authz` sign it. The runner restores the header from `.sreq` and records that fact in `results/sigv4-results.json`.
+
+## Evidence assets
+
+Generate the SVG panels after refreshing the JSON results:
+
+```bash
+python generate_visuals.py
+```
+
+Outputs are written to `results/` and copied manually into the web repository when the recipe changes. The JSON files intentionally contain no volatile timestamps; a clean rerun should not dirty the tree when nothing semantic changed.

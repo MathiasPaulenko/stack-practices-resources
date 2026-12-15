@@ -1,0 +1,255 @@
+{
+  "conformance": [
+    {
+      "canonicalMatches": true,
+      "language": "python",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "get-empty",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "python",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "post-json-reordered-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "python",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "utf8-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "python",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "unicode-json-body",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "python",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "empty-and-bare-query-keys",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "javascript",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "get-empty",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "javascript",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "post-json-reordered-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "javascript",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "utf8-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "javascript",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "unicode-json-body",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "javascript",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "empty-and-bare-query-keys",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "java",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "get-empty",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "java",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "post-json-reordered-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "java",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "utf8-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "java",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "unicode-json-body",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "java",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "empty-and-bare-query-keys",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "go",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "get-empty",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "go",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "post-json-reordered-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "go",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "utf8-query",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "go",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "unicode-json-body",
+      "verify": true
+    },
+    {
+      "canonicalMatches": true,
+      "language": "go",
+      "pass": true,
+      "signatureMatches": true,
+      "vector": "empty-and-bare-query-keys",
+      "verify": true
+    }
+  ],
+  "interop": [
+    {
+      "distinctSignatures": 1,
+      "pass": true,
+      "vector": "empty-and-bare-query-keys"
+    },
+    {
+      "distinctSignatures": 1,
+      "pass": true,
+      "vector": "get-empty"
+    },
+    {
+      "distinctSignatures": 1,
+      "pass": true,
+      "vector": "post-json-reordered-query"
+    },
+    {
+      "distinctSignatures": 1,
+      "pass": true,
+      "vector": "unicode-json-body"
+    },
+    {
+      "distinctSignatures": 1,
+      "pass": true,
+      "vector": "utf8-query"
+    }
+  ],
+  "methodology": {
+    "commands": {
+      "go": "docker run golang:1.25-alpine: go run sign-request.go --conformance cases.tsv",
+      "java": "docker run eclipse-temurin:21-jdk: javac && java RequestSigner --conformance cases.tsv",
+      "javascript": "node sign-request.js --conformance cases.tsv",
+      "python": "python sign_request.py --conformance cases.tsv"
+    },
+    "contractVersion": 1,
+    "languages": [
+      "go",
+      "java",
+      "javascript",
+      "python"
+    ],
+    "note": "Vector timestamps are fixed; verifiers receive the same fixed clock so freshness is tested independently of wall time.",
+    "vectors": 5
+  },
+  "negativeScenarios": [
+    {
+      "actual": true,
+      "expected": true,
+      "id": "valid-control"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "reordered-query-parameters"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "json-body-whitespace-mutation"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "plus-is-not-percent-encoded-space"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "stale-timestamp"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "truncated-signature"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "wrong-secret"
+    }
+  ],
+  "summary": {
+    "exampleUsagePassed": true,
+    "interopVectors": 5,
+    "interopVectorsPassed": 5,
+    "languageChecks": 20,
+    "languageChecksPassed": 20,
+    "negativeScenarios": 7,
+    "negativeScenariosPassed": 7,
+    "pass": true
+  }
+}

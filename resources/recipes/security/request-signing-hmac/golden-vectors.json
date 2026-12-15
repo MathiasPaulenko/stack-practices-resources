@@ -1,0 +1,66 @@
+{
+  "contractVersion": 1,
+  "canonicalForm": "METHOD\nPATH\nCANONICAL_QUERY\nTIMESTAMP\nSHA256_HEX(RAW_BODY)",
+  "vectors": [
+    {
+      "id": "get-empty",
+      "method": "GET",
+      "path": "/status",
+      "query": "",
+      "timestamp": "2025-01-02T03:04:05Z",
+      "body": "",
+      "secret": "correct-horse-test-key",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonical": "GET\n/status\n\n2025-01-02T03:04:05Z\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "5e1a5224dae577c5a340957054bd71f84027cd848594849d5a1d971dd1310b12"
+    },
+    {
+      "id": "post-json-reordered-query",
+      "method": "POST",
+      "path": "/api/orders",
+      "query": "b=two%20words&a=1&a=2",
+      "timestamp": "2025-01-02T03:04:06Z",
+      "body": "{\"item\":\"book\",\"qty\":1}",
+      "secret": "correct-horse-test-key",
+      "bodySha256": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "canonical": "POST\n/api/orders\na=1&a=2&b=two%20words\n2025-01-02T03:04:06Z\n4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "signature": "d49c725bbbd78cdd598a676541890902569dfe1b9d01169e31d70f4820bd3104"
+    },
+    {
+      "id": "utf8-query",
+      "method": "GET",
+      "path": "/api/notes",
+      "query": "z=caf%C3%A9&a=one%20two",
+      "timestamp": "2025-01-02T03:04:07Z",
+      "body": "",
+      "secret": "correct-horse-test-key",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonical": "GET\n/api/notes\na=one%20two&z=caf%C3%A9\n2025-01-02T03:04:07Z\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "265fbf270640fcd38d51c7dbe3b81d0a3c44030b35fd0c0afca0e7dd4d6061be"
+    },
+    {
+      "id": "unicode-json-body",
+      "method": "POST",
+      "path": "/api/webhooks",
+      "query": "event=payment.completed&region=eu%2Fwest",
+      "timestamp": "2025-01-02T03:04:08Z",
+      "body": "{\"mensaje\":\"cobro café\",\"amount\":42}",
+      "secret": "correct-horse-test-key",
+      "bodySha256": "36e6ad16dbab54fadd143dece6cec013d52aaac2e8aff7e3bd4062810e898d70",
+      "canonical": "POST\n/api/webhooks\nevent=payment.completed&region=eu%2Fwest\n2025-01-02T03:04:08Z\n36e6ad16dbab54fadd143dece6cec013d52aaac2e8aff7e3bd4062810e898d70",
+      "signature": "6544f91e3bfa3090151e793b1b918baa10d61340e83260cb0d557fc7b049079b"
+    },
+    {
+      "id": "empty-and-bare-query-keys",
+      "method": "GET",
+      "path": "/api/edge",
+      "query": "flag&empty=",
+      "timestamp": "2025-01-02T03:04:09Z",
+      "body": "",
+      "secret": "correct-horse-test-key",
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "canonical": "GET\n/api/edge\nempty=&flag=\n2025-01-02T03:04:09Z\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "89ca9c64a629a52c828427dd71b411e241909e946a5a670b098d7620e514d322"
+    }
+  ]
+}

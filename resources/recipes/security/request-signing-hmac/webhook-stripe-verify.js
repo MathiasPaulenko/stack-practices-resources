@@ -1,9 +1,10 @@
 // Stripe-style webhook verification — the signature header carries the
 // timestamp inside it ("t=...,v1=...") and may hold several v1 values
 // while the provider rotates secrets.
-const crypto = require('crypto');
+import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
-function verifyWebhook(rawBody, signatureHeader, secret) {
+export function verifyWebhook(rawBody, signatureHeader, secret) {
     const parts = signatureHeader.split(',');
     const timestamp = parts.find(p => p.startsWith('t='))?.split('=')[1];
     const signatures = parts
@@ -29,10 +30,8 @@ function verifyWebhook(rawBody, signatureHeader, secret) {
     );
 }
 
-module.exports = { verifyWebhook };
-
 // Demo: sign a payload in Stripe's format, then verify it
-if (require.main === module) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const secret = 'whsec_test_secret';
     const body = '{"type":"payment_intent.succeeded"}';
     const t = Math.floor(Date.now() / 1000);

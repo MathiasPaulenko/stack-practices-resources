@@ -1,0 +1,249 @@
+{
+  "authorizationPassed": 34,
+  "canonicalRequestPassed": 34,
+  "fixtureNote": "get-vanilla-with-session-token omits X-Amz-Security-Token from .req; the runner restores it from .sreq because .creq/.sts/.authz sign it",
+  "passed": 34,
+  "results": [
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-header-key-duplicate/get-header-key-duplicate",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-header-value-multiline/get-header-value-multiline",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-header-value-order/get-header-value-order",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-header-value-trim/get-header-value-trim",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-unreserved/get-unreserved",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-utf8/get-utf8",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla/get-vanilla",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-empty-query-key/get-vanilla-empty-query-key",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-query/get-vanilla-query",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-query-order-encoded/get-vanilla-query-order-encoded",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-query-order-key/get-vanilla-query-order-key",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-query-order-key-case/get-vanilla-query-order-key-case",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-query-order-value/get-vanilla-query-order-value",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-query-unreserved/get-vanilla-query-unreserved",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-utf8-query/get-vanilla-utf8-query",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "get-vanilla-with-session-token/get-vanilla-with-session-token",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-relative/get-relative",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-relative-relative/get-relative-relative",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-slash/get-slash",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-slash-dot-slash/get-slash-dot-slash",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-slash-pointless-dot/get-slash-pointless-dot",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-slashes/get-slashes",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-space/get-space",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "normalize-path/get-special-character/get-special-character",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-header-key-case/post-header-key-case",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-header-key-sort/post-header-key-sort",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-header-value-case/post-header-value-case",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-sts-token/post-sts-header-after/post-sts-header-after",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-sts-token/post-sts-header-before/post-sts-header-before",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-vanilla/post-vanilla",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-vanilla-empty-query-value/post-vanilla-empty-query-value",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-vanilla-query/post-vanilla-query",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-x-www-form-urlencoded/post-x-www-form-urlencoded",
+      "pass": true,
+      "stringToSign": true
+    },
+    {
+      "authorization": true,
+      "canonicalRequest": true,
+      "id": "post-x-www-form-urlencoded-parameters/post-x-www-form-urlencoded-parameters",
+      "pass": true,
+      "stringToSign": true
+    }
+  ],
+  "stringToSignPassed": 34,
+  "suite": "botocore tests/unit/auth/aws4_testsuite",
+  "vectors": 34
+}

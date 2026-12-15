@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="610" viewBox="0 0 430 610" role="img">
+<rect width="430" height="610" fill="#ffffff"/>
+<text x="24" y="40" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800" fill="#172033" text-anchor="start">HMAC conformance</text>
+<text x="24" y="64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82" text-anchor="start">5 vectors × 4 languages</text>
+<rect x="24" y="92" width="382" height="70" rx="10" fill="#f8fafc" stroke="#d8e0ea"/>
+<text x="36" y="114" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">empty-and-bare-query-keys</text>
+<text x="36" y="144" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">pyth</text>
+<text x="80" y="144" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="124" y="144" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="168" y="144" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="212" y="144" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="256" y="144" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="300" y="144" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">go</text>
+<text x="344" y="144" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<rect x="24" y="174" width="382" height="70" rx="10" fill="#f8fafc" stroke="#d8e0ea"/>
+<text x="36" y="196" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">get-empty</text>
+<text x="36" y="226" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">pyth</text>
+<text x="80" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="124" y="226" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="168" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="212" y="226" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="256" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="300" y="226" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">go</text>
+<text x="344" y="226" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<rect x="24" y="256" width="382" height="70" rx="10" fill="#f8fafc" stroke="#d8e0ea"/>
+<text x="36" y="278" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">post-json-reordered-query</text>
+<text x="36" y="308" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">pyth</text>
+<text x="80" y="308" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="124" y="308" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="168" y="308" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="212" y="308" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="256" y="308" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="300" y="308" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">go</text>
+<text x="344" y="308" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<rect x="24" y="338" width="382" height="70" rx="10" fill="#f8fafc" stroke="#d8e0ea"/>
+<text x="36" y="360" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">unicode-json-body</text>
+<text x="36" y="390" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">pyth</text>
+<text x="80" y="390" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="124" y="390" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="168" y="390" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="212" y="390" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="256" y="390" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="300" y="390" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">go</text>
+<text x="344" y="390" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<rect x="24" y="420" width="382" height="70" rx="10" fill="#f8fafc" stroke="#d8e0ea"/>
+<text x="36" y="442" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">utf8-query</text>
+<text x="36" y="472" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">pyth</text>
+<text x="80" y="472" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="124" y="472" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="168" y="472" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="212" y="472" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">java</text>
+<text x="256" y="472" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<text x="300" y="472" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#5d6b82" text-anchor="start">go</text>
+<text x="344" y="472" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#15803d" text-anchor="start">✓</text>
+<rect x="24" y="510" width="310" height="24" rx="12" fill="#dcfce7"/>
+<text x="179.0" y="526" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">7/7 negative scenarios rejected</text>
+</svg>
