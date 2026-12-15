@@ -10,26 +10,26 @@
 <text x="36" y="208" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">replay exacto</text>
 <text x="36" y="230" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="start">sig ✓ · estado × · acepta ×</text>
 <rect x="24" y="256" width="382" height="58" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="36" y="278" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">firma mala nueva</text>
+<text x="36" y="278" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">firma mala, clave nueva</text>
 <text x="36" y="300" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626" text-anchor="start">sig × · estado × · acepta ×</text>
 <rect x="24" y="326" width="382" height="58" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
 <text x="36" y="348" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">válida posterior</text>
 <text x="36" y="370" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="start">sig ✓ · estado ✓ · acepta ✓</text>
 <text x="24" y="406" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Rotación</text>
 <rect x="24" y="428" width="382" height="50" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="36" y="448" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">overlap: antes</text>
+<text x="36" y="448" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">solapamiento: antes</text>
 <text x="36" y="467" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">v1 ✓ · v2 ×</text>
 <rect x="24" y="488" width="382" height="50" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="36" y="508" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">overlap: ventana</text>
+<text x="36" y="508" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">solapamiento: ventana</text>
 <text x="36" y="527" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">v1 ✓ · v2 ✓</text>
 <rect x="24" y="548" width="382" height="50" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="36" y="568" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">overlap: expira</text>
+<text x="36" y="568" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">solapamiento: expira</text>
 <text x="36" y="587" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">v1 × · v2 ✓</text>
 <rect x="24" y="608" width="382" height="50" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="36" y="628" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">versionada: rollout</text>
+<text x="36" y="628" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">con versión: despliegue</text>
 <text x="36" y="647" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">v1 ✓ · v2 ✓</text>
 <rect x="24" y="668" width="382" height="50" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="36" y="688" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">versionada: v1 retirada</text>
+<text x="36" y="688" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#172033" text-anchor="start">con versión: v1 retirada</text>
 <text x="36" y="707" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">v1 × · v2 ✓</text>
 <text x="24" y="732" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">Fuente: results/replay-rotation.json</text>
 </svg>

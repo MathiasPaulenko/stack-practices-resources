@@ -49,7 +49,7 @@ def proxy_desktop(lang, result):
     summary = result["summary"]
     badge_label = f"{summary['accepted']} aceptado · {summary['rejected']} rechazados" if es else f"{summary['accepted']} accepted · {summary['rejected']} rejected"
     out += badge(32, 330, badge_label, width=250)
-    out += text(32, 372, "Fuente ejecutable: run_proxy_lab.py + results/proxy-lab.json" if es else "Runnable source: run_proxy_lab.py + results/proxy-lab.json", 11, 400, MUTED)
+    out += text(32, 372, "Fuente reproducible: run_proxy_lab.py + results/proxy-lab.json" if es else "Runnable source: run_proxy_lab.py + results/proxy-lab.json", 11, 400, MUTED)
     out += "</svg>\n"
     return out
 
@@ -97,7 +97,7 @@ def ops_desktop(lang, result):
     out = svg_open(760, 500)
     out += text(32, 42, title, 24, 800)
     out += text(32, 66, subtitle, 14, 400, MUTED)
-    out += text(32, 106, "Puerta anti-replay" if es else "Replay gate", 15, 800)
+    out += text(32, 106, "Control anti-replay" if es else "Replay gate", 15, 800)
     out += text(405, 106, "Rotación de claves" if es else "Key rotation", 15, 800)
     replay_headers = ["paso", "firma", "estado", "acepta"] if es else ["step", "sig", "state", "accept"]
     x_replay = [32, 205, 265, 330]
@@ -106,7 +106,7 @@ def ops_desktop(lang, result):
     replay_labels = {
         "valid-first": "primera válida" if es else "first valid",
         "exact-replay": "replay exacto" if es else "exact replay",
-        "bad-signature-fresh-key": "firma mala nueva" if es else "bad sig, fresh key",
+        "bad-signature-fresh-key": "firma mala, clave nueva" if es else "bad sig, fresh key",
         "valid-after-bad-signature": "válida posterior" if es else "later valid",
     }
     y = 158
@@ -119,11 +119,11 @@ def ops_desktop(lang, result):
     note = "La firma mala no quema la clave de replay" if es else "A bad signature does not burn the replay key"
     out += text(32, 368, note, 11, 500, MUTED)
     rot_labels = {
-        "overlap-before-rotation-v1": "overlap: antes" if es else "overlap: before",
-        "overlap-during-window": "overlap: ventana" if es else "overlap: window",
-        "overlap-after-window": "overlap: expira" if es else "overlap: expired",
-        "versioned-during-rollout": "versionada: rollout" if es else "versioned: rollout",
-        "versioned-after-v1-retired": "versionada: v1 retirada" if es else "versioned: v1 retired",
+        "overlap-before-rotation-v1": "solapamiento: antes" if es else "overlap: before",
+        "overlap-during-window": "solapamiento: ventana" if es else "overlap: window",
+        "overlap-after-window": "solapamiento: expira" if es else "overlap: expired",
+        "versioned-during-rollout": "con versión: despliegue" if es else "versioned: rollout",
+        "versioned-after-v1-retired": "con versión: v1 retirada" if es else "versioned: v1 retired",
     }
     rot_headers = ["paso", "v1", "v2"] if es else ["step", "v1", "v2"]
     x_rot = [405, 635, 690]
@@ -142,7 +142,7 @@ def ops_desktop(lang, result):
     else:
         label = "fallo" if es else "failed"
     out += badge(405, 402, label, width=180)
-    out += text(32, 454, "Fuente ejecutable: run_operational_evidence.py + results/replay-rotation.json" if es else "Runnable source: run_operational_evidence.py + results/replay-rotation.json", 11, 400, MUTED)
+    out += text(32, 454, "Fuente reproducible: run_operational_evidence.py + results/replay-rotation.json" if es else "Runnable source: run_operational_evidence.py + results/replay-rotation.json", 11, 400, MUTED)
     out += "</svg>\n"
     return out
 
@@ -157,7 +157,7 @@ def ops_mobile(lang, result):
     replay_labels = {
         "valid-first": "primera válida" if es else "first valid",
         "exact-replay": "replay exacto" if es else "exact replay",
-        "bad-signature-fresh-key": "firma mala nueva" if es else "bad sig, fresh key",
+        "bad-signature-fresh-key": "firma mala, clave nueva" if es else "bad sig, fresh key",
         "valid-after-bad-signature": "válida posterior" if es else "later valid",
     }
     y = 116
@@ -170,11 +170,11 @@ def ops_mobile(lang, result):
     out += text(24, y + 10, "Rotación" if es else "Rotation", 14, 800)
     y += 32
     rot_labels = {
-        "overlap-before-rotation-v1": "overlap: antes" if es else "overlap: before",
-        "overlap-during-window": "overlap: ventana" if es else "overlap: window",
-        "overlap-after-window": "overlap: expira" if es else "overlap: expired",
-        "versioned-during-rollout": "versionada: rollout" if es else "versioned: rollout",
-        "versioned-after-v1-retired": "versionada: v1 retirada" if es else "versioned: v1 retired",
+        "overlap-before-rotation-v1": "solapamiento: antes" if es else "overlap: before",
+        "overlap-during-window": "solapamiento: ventana" if es else "overlap: window",
+        "overlap-after-window": "solapamiento: expira" if es else "overlap: expired",
+        "versioned-during-rollout": "con versión: despliegue" if es else "versioned: rollout",
+        "versioned-after-v1-retired": "con versión: v1 retirada" if es else "versioned: v1 retired",
     }
     for row in result["rotation"]:
         out += f'<rect x="24" y="{y}" width="382" height="50" rx="9" fill="#f8fafc" stroke="{GRID}"/>\n'
