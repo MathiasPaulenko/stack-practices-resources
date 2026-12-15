@@ -50,7 +50,7 @@ def scenario(name, request, response):
 
 
 def main() -> None:
-    client = TestClient(create_app(clock=lambda: 1230.0))
+    client = TestClient(create_app(clock=lambda: 1782869430.0))
     scenarios = []
 
     response = client.post(
@@ -147,7 +147,7 @@ def main() -> None:
 
     payload = {
         "generated_by": "python verify_wire_contract.py",
-        "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1230.0)",
+        "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1782869430.0)",
         "scenarios": scenarios,
     }
     RESULTS.parent.mkdir(exist_ok=True)

@@ -8,7 +8,7 @@ from contract_app import INITIAL_ETAG, create_app
 
 @pytest.fixture()
 def client():
-    return TestClient(create_app(clock=lambda: 1230.0))
+    return TestClient(create_app(clock=lambda: 1782869430.0))
 
 
 def test_error_envelope_traces_request_id(client):

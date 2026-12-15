@@ -1,6 +1,6 @@
 {
   "generated_by": "python verify_wire_contract.py",
-  "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1230.0)",
+  "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1782869430.0)",
   "scenarios": [
     {
       "name": "validation_error_envelope",
@@ -186,7 +186,7 @@
         "headers": {
           "x-ratelimit-limit": "2",
           "x-ratelimit-remaining": "1",
-          "x-ratelimit-reset": "1260",
+          "x-ratelimit-reset": "1782869460",
           "content-type": "application/json",
           "x-request-id": "req_demo_rate_one"
         },
@@ -203,7 +203,7 @@
         "headers": {
           "x-ratelimit-limit": "2",
           "x-ratelimit-remaining": "0",
-          "x-ratelimit-reset": "1260",
+          "x-ratelimit-reset": "1782869460",
           "content-type": "application/json",
           "x-request-id": "req_demo_rate_two"
         },
@@ -221,7 +221,7 @@
           "content-type": "application/json",
           "x-ratelimit-limit": "2",
           "x-ratelimit-remaining": "0",
-          "x-ratelimit-reset": "1260",
+          "x-ratelimit-reset": "1782869460",
           "retry-after": "30",
           "x-request-id": "req_demo_rate_rejected"
         },
