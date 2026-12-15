@@ -28,10 +28,12 @@ isolation, but the contract app is the canonical example.
 ## Verify the contract
 
 ```bash
-pip install fastapi uvicorn pytest httpx
+pip install -r requirements.txt
 python -m pytest -q test_wire_contract.py
 python verify_wire_contract.py
 ```
+
+Tested with Python 3.15 and the pinned versions in `requirements.txt`.
 
 The verification script is deterministic: repeated runs produce the same
 `results/wire-contract.json` byte-for-byte. It covers:

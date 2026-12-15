@@ -29,10 +29,12 @@ ejemplo canónico.
 ## Verificar el contrato
 
 ```bash
-pip install fastapi uvicorn pytest httpx
+pip install -r requirements.txt
 python -m pytest -q test_wire_contract.py
 python verify_wire_contract.py
 ```
+
+Probado con Python 3.15 y las versiones pineadas de `requirements.txt`.
 
 El script de verificación es determinista: ejecuciones repetidas producen el
 mismo `results/wire-contract.json` byte por byte. Cubre:
