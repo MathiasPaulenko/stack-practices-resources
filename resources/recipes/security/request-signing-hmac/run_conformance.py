@@ -10,7 +10,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from sign_request import verify
+from sign_request import sign, verify
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT / "results"
@@ -72,6 +72,11 @@ def negative_scenarios(vector: dict) -> list[dict]:
             values["body"], values["signature"], now=values["now"],
         )
 
+    loose_timestamp = "2025-1-2T03:04:06Z"
+    loose_signature = sign(
+        vector["secret"], vector["method"], vector["path"], vector["query"], loose_timestamp, body
+    )
+
     return [
         {"id": "valid-control", "expected": True, "actual": check()},
         {"id": "reordered-query-parameters", "expected": True, "actual": check(query="a=2&a=1&b=two%20words")},
@@ -79,7 +84,9 @@ def negative_scenarios(vector: dict) -> list[dict]:
         {"id": "plus-is-not-percent-encoded-space", "expected": False, "actual": check(query="b=two+words&a=1&a=2")},
         {"id": "stale-timestamp", "expected": False, "actual": check(now=timestamp + timedelta(seconds=301))},
         {"id": "future-timestamp", "expected": False, "actual": check(now=timestamp - timedelta(seconds=301))},
+        {"id": "noncanonical-timestamp-format", "expected": False, "actual": check(timestamp=loose_timestamp, signature=loose_signature)},
         {"id": "missing-signature-header", "expected": False, "actual": check(signature="")},
+        {"id": "malformed-percent-escape", "expected": False, "actual": check(query="bad=%zz")},
         {"id": "truncated-signature", "expected": False, "actual": check(signature=vector["signature"][:-2])},
         {"id": "wrong-secret", "expected": False, "actual": check(secret="wrong-secret")},
     ]
@@ -92,6 +99,9 @@ def main() -> None:
     outputs = {}
     for language, (command, printable) in commands.items():
         rows = json.loads(run(command))
+        if language == "java":
+            for class_file in (ROOT / "HmacSigner.class", ROOT / "RequestSigner.class"):
+                class_file.unlink(missing_ok=True)
         outputs[language] = rows
         for row in rows:
             conformance_rows.append(

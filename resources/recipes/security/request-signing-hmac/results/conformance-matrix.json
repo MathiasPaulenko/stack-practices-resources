@@ -33,7 +33,17 @@
     {
       "actual": false,
       "expected": false,
+      "id": "noncanonical-timestamp-format"
+    },
+    {
+      "actual": false,
+      "expected": false,
       "id": "missing-signature-header"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "malformed-percent-escape"
     },
     {
       "actual": false,
@@ -265,8 +275,8 @@
     "interopVectorsPassed": 5,
     "languageChecks": 20,
     "languageChecksPassed": 20,
-    "negativeScenarios": 7,
-    "negativeScenariosPassed": 7,
+    "negativeScenarios": 9,
+    "negativeScenariosPassed": 9,
     "pass": true,
     "positiveControls": 2,
     "positiveControlsPassed": 2

@@ -17,7 +17,7 @@ python run_conformance.py
 Expected output:
 
 ```text
-hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 7/7 negative scenarios; sigv4 34/34 vectors
+hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 9/9 negative scenarios; sigv4 34/34 vectors
 ```
 
 Python and Node run locally. If `javac` or `go` are not installed, the harness uses the local Docker images `eclipse-temurin:21-jdk` and `golang:1.25-alpine` with this directory mounted at `/work`.
@@ -35,7 +35,7 @@ SHA256_HEX(RAW_BODY)
 - `CANONICAL_QUERY` percent-decodes each key/value once, RFC 3986-encodes it again with uppercase hex, sorts after encoding and joins pairs as `key=value`.
 - `TIMESTAMP` is RFC 3339 UTC with whole seconds.
 - The signature is lowercase hex HMAC-SHA256 in every language.
-- `+` is a literal plus, not a space. A space is `%20`.
+- `+` is a literal plus, not a space. A space is `%20`. Malformed percent escapes and invalid UTF-8 are rejected by the verifier.
 
 The pinned inputs live in `golden-vectors.json`; the language-neutral runner input is `cases.tsv`. Do not edit either one manually. Change `generate_vectors.py`, regenerate both, and review the signature diff.
 
@@ -54,7 +54,7 @@ The pinned inputs live in `golden-vectors.json`; the language-neutral runner inp
 | `run_conformance.py` | Cross-language harness, negative tests and SigV4 suite runner |
 | `aws-sigv4.py` | Dependency-free AWS Signature v4 signer and vendored-suite runner |
 | `results/` | Stable JSON results and generated SVG evidence panels |
-| `webhook-verify.js` | Express + Redis nonce verifier; signature is checked before consuming the nonce |
+| `webhook-verify.js` | Express + Redis nonce verifier; signature is checked before consuming the nonce, and direct execution runs a dependency-free demo |
 | `webhook-stripe-verify.js` | Stripe-style `t=...,v1=...` verifier demo |
 | `nonce-cache.py` | Bounded in-memory nonce cache for single-process services |
 | `key-rotation.py` | Overlap-window rotation using the canonical contract |

@@ -17,7 +17,7 @@ python run_conformance.py
 Salida esperada:
 
 ```text
-hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 7/7 negative scenarios; sigv4 34/34 vectors
+hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 9/9 negative scenarios; sigv4 34/34 vectors
 ```
 
 Python y Node corren en local. Si `javac` o `go` no están instalados, el harness usa las imágenes Docker locales `eclipse-temurin:21-jdk` y `golang:1.25-alpine` con este directorio montado en `/work`.
@@ -35,7 +35,7 @@ SHA256_HEX(RAW_BODY)
 - `CANONICAL_QUERY` decodifica una vez cada par clave/valor, lo vuelve a codificar con RFC 3986 y hex en mayúsculas, ordena después de codificar y une los pares como `key=value`.
 - `TIMESTAMP` es RFC 3339 UTC con segundos enteros.
 - La firma es HMAC-SHA256 hexadecimal en minúsculas en todos los lenguajes.
-- `+` es un carácter más literal, no un espacio. El espacio es `%20`.
+- `+` es un carácter más literal, no un espacio. El espacio es `%20`. Los escapes percent-encoded malformados y el UTF-8 inválido son rechazados por el verificador.
 
 Los inputs fijados están en `golden-vectors.json`; la entrada neutral del runner es `cases.tsv`. No edites ninguno a mano. Cambia `generate_vectors.py`, regenera ambos y revisa el diff de firmas.
 
@@ -54,7 +54,7 @@ Los inputs fijados están en `golden-vectors.json`; la entrada neutral del runne
 | `run_conformance.py` | Harness multilenguaje, pruebas negativas y runner de la suite SigV4 |
 | `aws-sigv4.py` | Firmante AWS Signature v4 sin dependencias y runner de la suite vendorizada |
 | `results/` | Resultados JSON estables y paneles SVG generados |
-| `webhook-verify.js` | Verificador Express + Redis; comprueba la firma antes de consumir el nonce |
+| `webhook-verify.js` | Verificador Express + Redis; comprueba la firma antes de consumir el nonce, y su ejecución directa corre una demo sin dependencias |
 | `webhook-stripe-verify.js` | Demo de verificador estilo Stripe `t=...,v1=...` |
 | `nonce-cache.py` | Cache de nonces acotada en memoria para servicios de un proceso |
 | `key-rotation.py` | Rotación por ventana de solapamiento usando el contrato canónico |

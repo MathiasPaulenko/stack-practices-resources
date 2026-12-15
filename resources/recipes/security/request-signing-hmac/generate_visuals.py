@@ -40,7 +40,7 @@ def conformance_desktop(lang, matrix):
     subtitle = "Mismos vectores golden, misma firma en los cuatro lenguajes" if es else "Same golden vectors, same signature in four languages"
     negative = "Resultados de escenarios de comportamiento" if es else "Behavior scenario outcomes"
     labels = {"python": "Python", "javascript": "JavaScript", "java": "Java", "go": "Go"}
-    out = svg_open(760, 470)
+    out = svg_open(760, 500)
     out += text(32, 42, title, 24, 800)
     out += text(32, 66, subtitle, 14, 400, MUTED)
     x0, y0, row_h = 32, 98, 38
@@ -95,10 +95,11 @@ def conformance_mobile(lang, matrix):
         out += f'<rect x="24" y="{y}" width="382" height="70" rx="10" fill="#f8fafc" stroke="{GRID}"/>\n'
         out += text(36, y + 22, vector, 12, 700)
         x = 36
+        short_labels = {"python": "py", "javascript": "js", "java": "java", "go": "go"}
         for language in ["python", "javascript", "java", "go"]:
             row = next(item for item in matrix["conformance"] if item["vector"] == vector and item["language"] == language)
             color = GREEN if row["pass"] else "#dc2626"
-            out += text(x, y + 52, language[:4], 10, 600, MUTED)
+            out += text(x, y + 52, short_labels[language], 10, 600, MUTED)
             out += text(x + 44, y + 52, "✓" if row["pass"] else "×", 16, 800, color)
             x += 88
         y += 82
@@ -149,7 +150,7 @@ def sigv4_mobile(lang, result):
         ("string-to-sign", result["stringToSignPassed"], result["vectors"]),
         ("authorization", result["authorizationPassed"], result["vectors"]),
     ]
-    out = svg_open(430, 330)
+    out = svg_open(430, 360)
     out += text(24, 40, title, 23, 800)
     out += text(24, 64, subtitle, 13, 400, MUTED)
     y = 98

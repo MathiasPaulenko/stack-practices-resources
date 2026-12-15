@@ -48,7 +48,7 @@ INPUTS = [
         "id": "empty-and-bare-query-keys",
         "method": "GET",
         "path": "/api/edge",
-        "query": "flag&empty=",
+        "query": "_&%2F&flag&empty=",
         "timestamp": "2025-01-02T03:04:09Z",
         "body": "",
     },

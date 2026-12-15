@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 const unreserved = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
@@ -45,6 +46,9 @@ func uriDecode(text string) (string, error) {
 			bytes = append(bytes, text[i])
 		}
 	}
+	if !utf8.Valid(bytes) {
+		return "", fmt.Errorf("invalid UTF-8 in percent-decoded query")
+	}
 	return string(bytes), nil
 }
 
@@ -53,9 +57,9 @@ type pair struct {
 	value string
 }
 
-func canonicalQuery(query string) string {
+func canonicalQueryE(query string) (string, error) {
 	if query == "" {
-		return ""
+		return "", nil
 	}
 	pairs := make([]pair, 0)
 	for _, part := range strings.Split(query, "&") {
@@ -63,10 +67,13 @@ func canonicalQuery(query string) string {
 		if !found {
 			valuePart = ""
 		}
-		key, err1 := uriDecode(keyPart)
-		value, err2 := uriDecode(valuePart)
-		if err1 != nil || err2 != nil {
-			continue
+		key, err := uriDecode(keyPart)
+		if err != nil {
+			return "", err
+		}
+		value, err := uriDecode(valuePart)
+		if err != nil {
+			return "", err
 		}
 		pairs = append(pairs, pair{uriEncode(key), uriEncode(value)})
 	}
@@ -80,18 +87,50 @@ func canonicalQuery(query string) string {
 	for _, item := range pairs {
 		encoded = append(encoded, item.key+"="+item.value)
 	}
-	return strings.Join(encoded, "&")
+	return strings.Join(encoded, "&"), nil
+}
+
+func canonicalQuery(query string) string {
+	result, err := canonicalQueryE(query)
+	if err != nil {
+		panic(err)
+	}
+	return result
+}
+
+func canonicalStringE(method, path, query, timestamp string, body []byte) (string, error) {
+	canonicalQuery, err := canonicalQueryE(query)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(body)
+	return strings.Join([]string{strings.ToUpper(method), path, canonicalQuery, timestamp, hex.EncodeToString(sum[:])}, "\n"), nil
 }
 
 func canonicalString(method, path, query, timestamp string, body []byte) string {
-	sum := sha256.Sum256(body)
-	return strings.Join([]string{strings.ToUpper(method), path, canonicalQuery(query), timestamp, hex.EncodeToString(sum[:])}, "\n")
+	result, err := canonicalStringE(method, path, query, timestamp, body)
+	if err != nil {
+		panic(err)
+	}
+	return result
+}
+
+func signE(secret, method, path, query, timestamp string, body []byte) (string, error) {
+	canonical, err := canonicalStringE(method, path, query, timestamp, body)
+	if err != nil {
+		return "", err
+	}
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write([]byte(canonical))
+	return hex.EncodeToString(mac.Sum(nil)), nil
 }
 
 func sign(secret, method, path, query, timestamp string, body []byte) string {
-	mac := hmac.New(sha256.New, []byte(secret))
-	mac.Write([]byte(canonicalString(method, path, query, timestamp, body)))
-	return hex.EncodeToString(mac.Sum(nil))
+	result, err := signE(secret, method, path, query, timestamp, body)
+	if err != nil {
+		panic(err)
+	}
+	return result
 }
 
 func verify(secret, method, path, query, timestamp string, body []byte, signature string, now time.Time, maxAge time.Duration) bool {
@@ -106,7 +145,10 @@ func verify(secret, method, path, query, timestamp string, body []byte, signatur
 	if diff > maxAge {
 		return false
 	}
-	expected := sign(secret, method, path, query, timestamp, body)
+	expected, err := signE(secret, method, path, query, timestamp, body)
+	if err != nil {
+		return false
+	}
 	return subtle.ConstantTimeCompare([]byte(expected), []byte(strings.ToLower(signature))) == 1
 }
 

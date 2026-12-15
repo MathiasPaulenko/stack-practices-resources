@@ -1,6 +1,9 @@
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Instant;
@@ -37,7 +40,15 @@ public class HmacSigner {
                 bytes.write(encoded, 0, encoded.length);
             }
         }
-        return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+        try {
+            return StandardCharsets.UTF_8.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(bytes.toByteArray()))
+                .toString();
+        } catch (CharacterCodingException e) {
+            throw new IllegalArgumentException("invalid UTF-8 in percent-decoded query", e);
+        }
     }
 
     public static String canonicalQuery(String query) {
@@ -60,10 +71,11 @@ public class HmacSigner {
     }
 
     public static String sign(String secret, String method, String path, String query, String timestamp, byte[] body) {
+        String canonical = canonicalString(method, path, query, timestamp, body);
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
-            return hex(mac.doFinal(canonicalString(method, path, query, timestamp, body).getBytes(StandardCharsets.UTF_8)));
+            return hex(mac.doFinal(canonical.getBytes(StandardCharsets.UTF_8)));
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
@@ -78,7 +90,13 @@ public class HmacSigner {
             return false;
         }
         if (Math.abs(now.getEpochSecond() - sentAt.getEpochSecond()) > maxAgeSeconds) return false;
-        String expected = sign(secret, method, path, query, timestamp, body);
+        if (signature == null) return false;
+        String expected;
+        try {
+            expected = sign(secret, method, path, query, timestamp, body);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
         return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), signature.toLowerCase().getBytes(StandardCharsets.UTF_8));
     }
 

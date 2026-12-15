@@ -54,13 +54,13 @@
       "id": "empty-and-bare-query-keys",
       "method": "GET",
       "path": "/api/edge",
-      "query": "flag&empty=",
+      "query": "_&%2F&flag&empty=",
       "timestamp": "2025-01-02T03:04:09Z",
       "body": "",
       "secret": "correct-horse-test-key",
       "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "canonical": "GET\n/api/edge\nempty=&flag=\n2025-01-02T03:04:09Z\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "signature": "89ca9c64a629a52c828427dd71b411e241909e946a5a670b098d7620e514d322"
+      "canonical": "GET\n/api/edge\n%2F=&_=&empty=&flag=\n2025-01-02T03:04:09Z\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "92ae2dead1969ebad7424e692b28aa9e396b8a840e11bc9f730e308a94983c06"
     }
   ]
 }

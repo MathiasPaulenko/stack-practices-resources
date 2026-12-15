@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import re
 from datetime import datetime, timezone
 
 UNRESERVED = frozenset(
@@ -67,6 +68,8 @@ def sign(secret: str, method: str, path: str, query: str, timestamp: str, body: 
 
 
 def _parse_timestamp(timestamp: str) -> datetime:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", timestamp):
+        raise ValueError("timestamp must use RFC 3339 UTC whole seconds")
     parsed = datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
     return parsed.replace(tzinfo=timezone.utc)
 
@@ -91,10 +94,15 @@ def verify(
         current = current.replace(tzinfo=timezone.utc)
     if abs((current - sent_at).total_seconds()) > max_age_seconds:
         return False
-    expected = sign(secret, method, path, query, timestamp, body)
+    if not isinstance(signature, str):
+        return False
+    try:
+        expected = sign(secret, method, path, query, timestamp, body)
+    except ValueError:
+        return False
     if len(expected) != len(signature):
         return False
-    return hmac.compare_digest(expected, signature.lower())
+    return hmac.compare_digest(expected.encode("ascii"), signature.lower().encode("utf-8"))
 
 
 def headers_for(secret: str, method: str, path: str, query: str, body: bytes, timestamp: str | None = None) -> dict[str, str]:

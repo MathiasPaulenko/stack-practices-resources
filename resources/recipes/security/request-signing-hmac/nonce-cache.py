@@ -1,5 +1,6 @@
 """In-memory nonce cache for replay protection — alternative to Redis
 SET NX for single-process services. Bounded LRU with per-entry TTL."""
+import threading
 import time
 from collections import OrderedDict
 
@@ -11,21 +12,23 @@ class NonceCache:
         self._cache: OrderedDict[str, float] = OrderedDict()
         self._max_size = max_size
         self._ttl = ttl_seconds
+        self._lock = threading.Lock()
 
     def check_and_add(self, nonce: str) -> bool:
         """True if the nonce is new, False on replay."""
-        now = time.time()
-        expired = [k for k, ts in self._cache.items() if now - ts > self._ttl]
-        for k in expired:
-            self._cache.pop(k, None)
+        with self._lock:
+            now = time.time()
+            expired = [k for k, ts in self._cache.items() if now - ts > self._ttl]
+            for k in expired:
+                self._cache.pop(k, None)
 
-        if nonce in self._cache:
-            return False
+            if nonce in self._cache:
+                return False
 
-        self._cache[nonce] = now
-        if len(self._cache) > self._max_size:
-            self._cache.popitem(last=False)
-        return True
+            self._cache[nonce] = now
+            if len(self._cache) > self._max_size:
+                self._cache.popitem(last=False)
+            return True
 
 
 if __name__ == "__main__":

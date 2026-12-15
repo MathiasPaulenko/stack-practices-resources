@@ -43,5 +43,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const header = `t=${t},v1=${sig}`;
     console.log('header:', header);
     console.log('verify:', verifyWebhook(body, header, secret));          // true
-    console.log('verify:', verifyWebhook(body, header, 'wrong-secret')); // false
+    console.log('wrong-secret:', verifyWebhook(body, header, 'wrong-secret')); // false
+    console.log('invalid-ts:', verifyWebhook(body, `t=abc,v1=${sig}`, secret)); // false
+    console.log('bad-hex:', verifyWebhook(body, `t=${t},v1=zz`, secret)); // false
 }

@@ -16,13 +16,21 @@ export function uriDecode(text) {
   for (let i = 0; i < text.length; i += 1) {
     if (text[i] === '%') {
       if (i + 2 >= text.length) throw new Error('truncated percent escape');
-      bytes.push(parseInt(text.slice(i + 1, i + 3), 16));
+      const hex = text.slice(i + 1, i + 3);
+      if (!/^[0-9A-Fa-f]{2}$/.test(hex)) throw new Error('invalid percent escape');
+      bytes.push(parseInt(hex, 16));
       i += 2;
     } else {
       bytes.push(...Buffer.from(text[i], 'utf8'));
     }
   }
-  return Buffer.from(bytes).toString('utf8');
+  return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bytes));
+}
+
+function compareEncodedAscii(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
 }
 
 export function canonicalQuery(query) {
@@ -34,7 +42,7 @@ export function canonicalQuery(query) {
       const value = index === -1 ? '' : part.slice(index + 1);
       return [uriEncode(uriDecode(key)), uriEncode(uriDecode(value))];
     })
-    .sort(([keyA, valueA], [keyB, valueB]) => keyA === keyB ? valueA.localeCompare(valueB) : keyA.localeCompare(keyB))
+    .sort(([keyA, valueA], [keyB, valueB]) => keyA === keyB ? compareEncodedAscii(valueA, valueB) : compareEncodedAscii(keyA, keyB))
     .map(([key, value]) => `${key}=${value}`)
     .join('&');
 }
@@ -60,7 +68,13 @@ export function verify(secret, method, path, query, timestamp, body, signature, 
   const sentAt = parseTimestamp(timestamp);
   if (!sentAt) return false;
   if (Math.abs((now.getTime() - sentAt.getTime()) / 1000) > maxAgeSeconds) return false;
-  const expected = sign(secret, method, path, query, timestamp, body);
+  if (typeof signature !== 'string') return false;
+  let expected;
+  try {
+    expected = sign(secret, method, path, query, timestamp, body);
+  } catch {
+    return false;
+  }
   const expectedBytes = Buffer.from(expected, 'utf8');
   const signatureBytes = Buffer.from(signature.toLowerCase(), 'utf8');
   return expectedBytes.length === signatureBytes.length && crypto.timingSafeEqual(expectedBytes, signatureBytes);
