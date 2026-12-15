@@ -247,8 +247,8 @@
   ],
   "methodology": {
     "commands": {
-      "go": "docker run golang:1.25-alpine: go run sign-request.go --conformance cases.tsv",
-      "java": "docker run eclipse-temurin:21-jdk: javac && java RequestSigner --conformance cases.tsv",
+      "go": "go run sign-request.go --conformance cases.tsv; Docker fallback: golang:1.25-alpine",
+      "java": "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv; Docker fallback: eclipse-temurin:21-jdk",
       "javascript": "node sign-request.js --conformance cases.tsv",
       "python": "python sign_request.py --conformance cases.tsv"
     },

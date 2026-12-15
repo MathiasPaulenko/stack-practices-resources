@@ -1,0 +1,51 @@
+{
+  "flows": [
+    {
+      "case": "valid-control",
+      "clientBodySha256": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "clientPath": "/api/orders?b=two%20words&a=1&a=2",
+      "mutation": "none",
+      "status": 200,
+      "upstreamBodySha256": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "upstreamBodySha256Observed": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "upstreamCanonicalQuery": "a=1&a=2&b=two%20words",
+      "upstreamPath": "/api/orders?b=two%20words&a=1&a=2",
+      "upstreamVerified": true
+    },
+    {
+      "case": "whitespace-mutation",
+      "clientBodySha256": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "clientPath": "/api/orders?b=two%20words&a=1&a=2",
+      "mutation": "insert one space in the JSON body without resigning",
+      "status": 401,
+      "upstreamBodySha256": "fd1c7a51461813d938cc44cec87ab4f6cfa593f5c871d68298728251b1ab5bfe",
+      "upstreamBodySha256Observed": "fd1c7a51461813d938cc44cec87ab4f6cfa593f5c871d68298728251b1ab5bfe",
+      "upstreamCanonicalQuery": "a=1&a=2&b=two%20words",
+      "upstreamPath": "/api/orders?b=two%20words&a=1&a=2",
+      "upstreamVerified": false
+    },
+    {
+      "case": "plus-mutation",
+      "clientBodySha256": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "clientPath": "/api/orders?b=two%20words&a=1&a=2",
+      "mutation": "rewrite %20 as + in the query without resigning",
+      "status": 401,
+      "upstreamBodySha256": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "upstreamBodySha256Observed": "4aa4ec241bf2361f80ae066124ae25357a3e5c6a9be730efcbd80724bbe02021",
+      "upstreamCanonicalQuery": "a=1&a=2&b=two%2Bwords",
+      "upstreamPath": "/api/orders?b=two+words&a=1&a=2",
+      "upstreamVerified": false
+    }
+  ],
+  "methodology": {
+    "note": "The client signs the original bytes. The proxy mutates bytes after signing and before upstream verification.",
+    "proxy": "mitmproxy 12.3.1",
+    "server": "proxy_lab_server.py"
+  },
+  "summary": {
+    "accepted": 1,
+    "flows": 3,
+    "pass": true,
+    "rejected": 2
+  }
+}

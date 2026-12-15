@@ -1,0 +1,86 @@
+{
+  "methodology": {
+    "note": "Deterministic logical-clock scenarios; rotation expiry is simulated by moving rotation_time beyond the overlap window.",
+    "timestamp": "2025-01-02T03:04:06Z"
+  },
+  "replay": [
+    {
+      "accepted": true,
+      "id": "valid-first",
+      "replayStateInserted": true,
+      "signatureVerified": true
+    },
+    {
+      "accepted": false,
+      "id": "exact-replay",
+      "replayStateInserted": false,
+      "signatureVerified": true
+    },
+    {
+      "accepted": false,
+      "id": "bad-signature-fresh-key",
+      "replayStateInserted": false,
+      "signatureVerified": false
+    },
+    {
+      "accepted": true,
+      "id": "valid-after-bad-signature",
+      "replayStateInserted": true,
+      "signatureVerified": true
+    }
+  ],
+  "rotation": [
+    {
+      "id": "overlap-before-rotation-v1",
+      "v1Accepted": true,
+      "v2Accepted": false,
+      "validKeys": [
+        "secret-v1"
+      ]
+    },
+    {
+      "id": "overlap-during-window",
+      "v1Accepted": true,
+      "v2Accepted": true,
+      "validKeys": [
+        "secret-v2",
+        "secret-v1"
+      ]
+    },
+    {
+      "id": "overlap-after-window",
+      "v1Accepted": false,
+      "v2Accepted": true,
+      "validKeys": [
+        "secret-v2"
+      ]
+    },
+    {
+      "id": "versioned-during-rollout",
+      "v1Accepted": true,
+      "v2Accepted": true
+    },
+    {
+      "id": "versioned-after-v1-retired",
+      "v1Accepted": false,
+      "v2Accepted": true
+    }
+  ],
+  "summary": {
+    "pass": true,
+    "replayActual": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "replayExpected": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "replayPass": true,
+    "rotationPass": true
+  }
+}

@@ -2,16 +2,21 @@
 
 Runnable evidence for the recipe [HMAC Request Signing: Verified Examples + AWS SigV4](https://stackpractices.com/recipes/request-signing-hmac/).
 
-The repository does two jobs:
+The repository does three jobs:
 
 1. Prove that one canonical HMAC contract produces the same bytes and signature in Python, JavaScript, Java and Go.
 2. Check a dependency-free AWS SigV4 signer against the 34 known-answer vectors vendored in `aws4_testsuite/`.
+3. Exercise replay ordering, key rotation, and a real mitmproxy byte-mutation lab so the operational claims have runnable evidence.
 
 ## Quick start
 
 ```bash
 python generate_vectors.py   # only needed after changing vector inputs
 python run_conformance.py
+python run_operational_evidence.py
+
+# optional byte-mutation lab, requires mitmproxy on PATH
+python run_proxy_lab.py
 ```
 
 Expected output:
@@ -52,6 +57,10 @@ The pinned inputs live in `golden-vectors.json`; the language-neutral runner inp
 | `RequestSigner.java` | Java conformance CLI; inherits the tested core from `HmacSigner` |
 | `example_usage.py` | Executable copy of the Python round-trip snippet shown in the recipe |
 | `run_conformance.py` | Cross-language harness, negative tests and SigV4 suite runner |
+| `run_operational_evidence.py` | Deterministic replay-ordering and key-rotation evidence runner |
+| `run_proxy_lab.py` | Orchestrates the local verifier plus mitmproxy byte-mutation lab |
+| `proxy_lab_server.py` | Minimal HMAC-verifying HTTP server used by the proxy lab |
+| `proxy_lab_addon.py` | mitmproxy addon that mutates signed bytes and records upstream outcomes |
 | `aws-sigv4.py` | Dependency-free AWS Signature v4 signer and vendored-suite runner |
 | `results/` | Stable JSON results and generated SVG evidence panels |
 | `webhook-verify.js` | Express + Redis nonce verifier; signature is checked before consuming the nonce, and direct execution runs a dependency-free demo |
@@ -74,10 +83,12 @@ The runner compares canonical request, string to sign and authorization header i
 
 ## Evidence assets
 
-Generate the SVG panels after refreshing the JSON results:
+Refresh the JSON results first, then generate the SVG panels:
 
 ```bash
+python run_operational_evidence.py
+python run_proxy_lab.py   # optional; requires mitmproxy
 python generate_visuals.py
 ```
 
-Outputs are written to `results/` and copied manually into the web repository when the recipe changes. The JSON files intentionally contain no volatile timestamps; a clean rerun should not dirty the tree when nothing semantic changed.
+Outputs are written to `results/` and copied manually into the web repository when the recipe changes. The JSON files intentionally contain no volatile timestamps; a clean rerun should not dirty the tree when nothing semantic changed. `run_proxy_lab.py` is optional for readers because it needs `mitmproxy`; its checked-in output is `results/proxy-lab.json`.

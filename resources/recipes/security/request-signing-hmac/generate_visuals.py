@@ -182,7 +182,10 @@ def main():
     }
     for name, content in outputs.items():
         (RESULTS / name).write_text(content, encoding="utf-8")
-    print(f"wrote {len(outputs)} svg files")
+    from generate_operational_visuals import write_operational_visuals
+
+    operational_count = write_operational_visuals(RESULTS)
+    print(f"wrote {len(outputs) + operational_count} svg files")
 
 
 if __name__ == "__main__":

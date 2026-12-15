@@ -37,13 +37,13 @@ def language_commands() -> dict[str, tuple[list[str], str]]:
         "javascript": (["node", "sign-request.js", "--conformance", "cases.tsv"], "node sign-request.js --conformance cases.tsv"),
     }
     if shutil.which("javac") and shutil.which("java"):
-        commands["java"] = (["sh", "-lc", "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv"], "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv")
+        commands["java"] = (["sh", "-lc", "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv"], "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv; Docker fallback: eclipse-temurin:21-jdk")
     else:
-        commands["java"] = (docker_command("eclipse-temurin:21-jdk", "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv"), "docker run eclipse-temurin:21-jdk: javac && java RequestSigner --conformance cases.tsv")
+        commands["java"] = (docker_command("eclipse-temurin:21-jdk", "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv"), "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv; Docker fallback: eclipse-temurin:21-jdk")
     if shutil.which("go"):
-        commands["go"] = (["go", "run", "sign-request.go", "--conformance", "cases.tsv"], "go run sign-request.go --conformance cases.tsv")
+        commands["go"] = (["go", "run", "sign-request.go", "--conformance", "cases.tsv"], "go run sign-request.go --conformance cases.tsv; Docker fallback: golang:1.25-alpine")
     else:
-        commands["go"] = (docker_command("golang:1.25-alpine", "go run sign-request.go --conformance cases.tsv"), "docker run golang:1.25-alpine: go run sign-request.go --conformance cases.tsv")
+        commands["go"] = (docker_command("golang:1.25-alpine", "go run sign-request.go --conformance cases.tsv"), "go run sign-request.go --conformance cases.tsv; Docker fallback: golang:1.25-alpine")
     return commands
 
 
