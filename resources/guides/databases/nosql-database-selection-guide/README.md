@@ -16,6 +16,7 @@ This repository does not try to prove that one NoSQL engine is universally faste
 | `cost-model/calculate_costs.py` | Converts the envelope into request units, fixed infrastructure estimates, and cost crossover points |
 | `operational-ownership.template.md` | Matrix for assigning restore, upgrade, failover, hot-partition, repair, access, and billing ownership |
 | `decision-record.template.md` | Copyable decision record for the final selection |
+| `results/example-decision-record.md` | Filled decision record for the tenant activity-stream example |
 | `results/` | Generated JSON, CSV, and SVG outputs from the recorded run |
 | `examples/` | Small per-engine API snippets kept as reference material; they are not the selection evidence |
 

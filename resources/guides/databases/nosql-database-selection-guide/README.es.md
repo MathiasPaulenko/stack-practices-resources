@@ -16,6 +16,7 @@ Este repositorio no intenta demostrar que un motor NoSQL es universalmente el m�
 | `cost-model/calculate_costs.py` | Convierte el envelope en request units, infraestructura fija y puntos de cruce de coste |
 | `operational-ownership.template.md` | Matriz para asignar restores, upgrades, failover, hot partitions, reparación, accesos y billing |
 | `decision-record.template.md` | Decision record copiable para la selección final |
+| `results/example-decision-record.md` | Decision record completo del ejemplo de tenant activity stream |
 | `results/` | JSON, CSV y SVG generados en la corrida registrada |
 | `examples/` | Snippets pequeños por motor conservados como referencia; no son la evidencia de selección |
 

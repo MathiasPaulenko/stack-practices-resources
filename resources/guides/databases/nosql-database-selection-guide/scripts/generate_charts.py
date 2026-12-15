@@ -21,7 +21,7 @@ def fmt_writes(value, lang):
 
 def cost_chart(report, mobile=False, lang="en"):
     width, height = (430, 520) if mobile else (780, 440)
-    left, right, top, bottom = (62, 18, 122, 76) if mobile else (74, 28, 92, 66)
+    left, right, top, bottom = (62, 18, 156, 76) if mobile else (74, 28, 92, 66)
     plot_w, plot_h = width - left - right, height - top - bottom
     rows = report["write_volume_sweep"]
     xs = [row["writes_per_month"] for row in rows]
@@ -53,7 +53,7 @@ def cost_chart(report, mobile=False, lang="en"):
             "y": "modeled USD/month",
             "ondemand": "DynamoDB on-demand",
             "provisioned": "DynamoDB provisioned, avg +20%",
-            "provisionedPeak": "DynamoDB provisioned, peak upper bound",
+            "provisionedPeak": "DynamoDB peak-sized bound",
             "mongodb": "Atlas M30 example (fixed sizing)",
             "cassandra": "Cassandra 3×i4i.xlarge (fixed sizing)",
         },
@@ -66,7 +66,7 @@ def cost_chart(report, mobile=False, lang="en"):
             "y": "USD/mes modelados",
             "ondemand": "DynamoDB on-demand",
             "provisioned": "DynamoDB provisioned, media +20%",
-            "provisionedPeak": "DynamoDB provisioned, techo de pico",
+            "provisionedPeak": "DynamoDB techo de pico",
             "mongodb": "Atlas M30 de ejemplo (tamaño fijo)",
             "cassandra": "Cassandra 3×i4i.xlarge (tamaño fijo)",
         },
@@ -95,7 +95,7 @@ def cost_chart(report, mobile=False, lang="en"):
     parts.append(f'<text transform="translate(16 {top+plot_h/2}) rotate(-90)" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">{esc(labels["y"])}</text>')
 
     if mobile:
-        legend_positions = [(left, 66), (left, 86), (left, 106), (left + 205, 66), (left + 205, 86)]
+        legend_positions = [(left, 66), (left, 84), (left, 102), (left, 120), (left, 138)]
     else:
         legend_positions = [(left, 62), (left + 240, 62), (left + 505, 62), (left, 82), (left + 240, 82)]
 

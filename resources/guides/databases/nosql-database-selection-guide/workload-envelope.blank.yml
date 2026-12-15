@@ -22,8 +22,10 @@ distribution:
 object_shape:
   average_item_kb: 0
   p99_item_kb: 0
-  monthly_growth_gb: 0
-  retention_months: 0
+  estimated_monthly_ingest_gb: 0
+  raw_event_retention_days: 0
+  summary_retention_months: 0
+  storage_reconciliation: ""
   dynamodb_gsi_count: 0
   dynamodb_gsi_projected_item_kb: 0
   dynamodb_gsi_storage_gb: 0

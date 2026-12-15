@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:44:21.514245+00:00",
+  "generated_at": "2026-12-15T06:02:21.106475+00:00",
   "currency": "USD",
   "region": "us-east-1",
   "price_snapshot_date": "2026-12-15",
@@ -60,15 +60,17 @@
     ],
     "distribution": {
       "key_cardinality": 500,
-      "hottest_key_share_percent": 12,
+      "hottest_key_share_percent": 19,
       "tenant_skew": "high",
       "zipf_exponent_estimate": 1.1
     },
     "object_shape": {
       "average_item_kb": 1.2,
       "p99_item_kb": 2.8,
-      "monthly_growth_gb": 20,
-      "retention_months": 13,
+      "estimated_monthly_ingest_gb": 360,
+      "raw_event_retention_days": 14,
+      "summary_retention_months": 13,
+      "storage_reconciliation": "hot raw events rotate out after 14 days; compact monthly summaries make up the remaining long-lived storage",
       "dynamodb_gsi_count": 1,
       "dynamodb_gsi_projected_item_kb": 0.25,
       "dynamodb_gsi_storage_gb": 42
