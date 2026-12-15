@@ -1,0 +1,33 @@
+{
+  "currency": "USD",
+  "region": "us-east-1",
+  "retrieved_at": "2026-12-15",
+  "notes": "Prices are inputs, not constants. Re-check the linked source before using this model for a real decision. Taxes, network egress, support plans, and engineering labor are excluded unless explicitly modeled.",
+  "dynamodb": {
+    "source": "https://aws.amazon.com/dynamodb/pricing/",
+    "on_demand_write_per_million_wru": 0.625,
+    "on_demand_read_per_million_rru": 0.125,
+    "provisioned_wcu_hour": 0.00065,
+    "provisioned_rcu_hour": 0.00013,
+    "standard_storage_gb_month": 0.25,
+    "pitr_gb_month": 0.20,
+    "free_tier_storage_gb": 25,
+    "write_unit_kb": 1,
+    "read_unit_kb": 4
+  },
+  "mongodb_atlas": {
+    "source": "https://www.mongodb.com/docs/atlas/billing/invoice-breakdown/",
+    "tier_source": "https://www.mongodb.com/pricing",
+    "m30_200gb_effective_hour": 0.65,
+    "m30_default_hour": 0.54,
+    "backup_gb_month_lowest_aws": 0.14,
+    "note": "MongoDB documents an M30 cluster at 200 GB changing from about $0.54/hour to about $0.65/hour. Use the configurator price for a real quote."
+  },
+  "cassandra_self_hosted_ec2": {
+    "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
+    "reference_price_source": "https://www.doit.com/compute/compute/aws/us-east-1/i4i.xlarge",
+    "i4i_xlarge_hour": 0.343,
+    "ebs_gp3_gb_month": 0.08,
+    "note": "i4i.xlarge is a sizing example, not a recommendation. Backup storage is modeled separately at the gp3 rate as a simple proxy; real deployments often use object storage and incremental snapshots."
+  }
+}

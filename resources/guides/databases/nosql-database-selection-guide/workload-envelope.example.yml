@@ -1,0 +1,86 @@
+schema_version: 1
+workload_name: "Tenant activity stream"
+decision_date: "2026-12-15"
+owner: "example platform team"
+
+access_paths:
+  - name: ingest_activity_event
+    operation: write
+    request_shape: append one activity event for one tenant
+    share_of_traffic_percent: 82
+    p99_latency_ms_budget: 25
+    consistency: eventual
+    atomicity_boundary: partition
+    native_or_required: native-required
+  - name: read_latest_tenant_events
+    operation: read
+    request_shape: latest 20 events for one tenant
+    share_of_traffic_percent: 12
+    p99_latency_ms_budget: 80
+    consistency: eventual
+    atomicity_boundary: partition
+    native_or_required: native-required
+  - name: read_tenant_configuration
+    operation: read
+    request_shape: point lookup of tenant configuration
+    share_of_traffic_percent: 5
+    p99_latency_ms_budget: 30
+    consistency: strong
+    atomicity_boundary: item
+    native_or_required: native-required
+  - name: investigate_events_by_type
+    operation: read
+    request_shape: recent events for one tenant and event type
+    share_of_traffic_percent: 1
+    p99_latency_ms_budget: 500
+    consistency: eventual
+    atomicity_boundary: partition
+    native_or_required: emulation-acceptable
+
+distribution:
+  key_cardinality: 500
+  hottest_key_share_percent: 12
+  tenant_skew: high
+  zipf_exponent_estimate: 1.1
+
+object_shape:
+  average_item_kb: 1.2
+  p99_item_kb: 2.8
+  monthly_growth_gb: 20
+  retention_months: 13
+
+demand:
+  logical_writes_per_month: 300000000
+  logical_reads_per_month: 45000000
+  write_peak_factor: 4
+  read_peak_factor: 3
+  seconds_per_month: 2628000
+
+correctness:
+  strong_read_fraction: 0.10
+  conditional_writes_required: false
+  multi_item_transactions_required: false
+  conflict_policy: last-writer-wins acceptable for activity events; tenant configuration uses conditional updates upstream
+
+geography:
+  writer_regions: 1
+  reader_regions: 1
+  residency_constraints: none in the example; document them before adapting the decision
+
+operations:
+  managed_only: false
+  self_hosting_allowed: true
+  team_can_own_repair_compaction: false
+  horizontal_write_scaling_required: true
+  writes_per_month_12mo_projection: 2000000000
+  backup_restore_owner: platform team, but no dedicated database SRE
+
+economics:
+  storage_gb: 200
+  monthly_budget_usd: 1000
+  pricing_region: us-east-1
+
+exit_constraints:
+  export_format_required: newline-delimited JSON or provider-native export
+  maximum_migration_downtime_minutes: 30
+  dual_write_window_allowed: true

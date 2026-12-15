@@ -1,0 +1,62 @@
+schema_version: 1
+workload_name: ""
+decision_date: ""
+owner: ""
+
+access_paths:
+  - name: ""
+    operation: read|write|mixed
+    request_shape: ""
+    share_of_traffic_percent: 0
+    p99_latency_ms_budget: 0
+    consistency: strong|eventual|read-your-writes|tunable
+    atomicity_boundary: item|document|partition|multi-item
+    native_or_required: native-required|emulation-acceptable
+
+distribution:
+  key_cardinality: 0
+  hottest_key_share_percent: 0
+  tenant_skew: none|moderate|high
+  zipf_exponent_estimate: null
+
+object_shape:
+  average_item_kb: 0
+  p99_item_kb: 0
+  monthly_growth_gb: 0
+  retention_months: 0
+
+demand:
+  logical_writes_per_month: 0
+  logical_reads_per_month: 0
+  write_peak_factor: 1
+  read_peak_factor: 1
+  seconds_per_month: 2628000
+
+correctness:
+  strong_read_fraction: 0
+  conditional_writes_required: false
+  multi_item_transactions_required: false
+  conflict_policy: ""
+
+geography:
+  writer_regions: 1
+  reader_regions: 1
+  residency_constraints: ""
+
+operations:
+  managed_only: false
+  self_hosting_allowed: true
+  team_can_own_repair_compaction: false
+  horizontal_write_scaling_required: false
+  writes_per_month_12mo_projection: 0
+  backup_restore_owner: ""
+
+economics:
+  storage_gb: 0
+  monthly_budget_usd: 0
+  pricing_region: us-east-1
+
+exit_constraints:
+  export_format_required: ""
+  maximum_migration_downtime_minutes: 0
+  dual_write_window_allowed: false

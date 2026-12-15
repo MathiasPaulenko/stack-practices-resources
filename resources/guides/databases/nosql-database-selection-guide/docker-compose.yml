@@ -1,0 +1,54 @@
+services:
+  mongo:
+    image: mongo:8.0
+    container_name: nosql-selection-mongo
+    ports:
+      - "27018:27017"
+    command: ["mongod", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  cassandra:
+    image: cassandra:5.0
+    container_name: nosql-selection-cassandra
+    ports:
+      - "9043:9042"
+    environment:
+      MAX_HEAP_SIZE: 1G
+      HEAP_NEWSIZE: 256M
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe cluster' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  dynamodb-local:
+    image: amazon/dynamodb-local:3.1.0
+    container_name: nosql-selection-dynamodb
+    ports:
+      - "8001:8000"
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+
+  runner:
+    build:
+      context: .
+      dockerfile: bakeoff/Dockerfile
+    container_name: nosql-selection-runner
+    profiles: ["runner"]
+    volumes:
+      - .:/workspace
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+      CASSANDRA_HOST: cassandra
+      CASSANDRA_PORT: "9042"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      cassandra:
+        condition: service_healthy
+      dynamodb-local:
+        condition: service_started

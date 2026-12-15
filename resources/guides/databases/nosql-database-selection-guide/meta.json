@@ -1,35 +1,61 @@
 {
-  "title": "NoSQL Database Selection — MongoDB, DynamoDB, Cassandra",
-  "title_es": "Guía de Selección NoSQL — MongoDB, DynamoDB, Cassandra",
-  "description": "Runnable reference schemas for the four NoSQL families: MongoDB embedded documents, DynamoDB partition/sort-key access, Redis cache/rate-limit/feed commands, and Cassandra query-first CQL tables.",
-  "description_es": "Esquemas de referencia ejecutables para las cuatro familias NoSQL: documentos embebidos en MongoDB, acceso por partition/sort key en DynamoDB, comandos de caché/rate-limit/feed en Redis, y tablas CQL query-first en Cassandra.",
+  "title": "NoSQL Database Selection with a Reproducible Decision Lab",
+  "title_es": "Selección NoSQL con un Laboratorio de Decisión Reproducible",
+  "description": "Runnable companion for the NoSQL selection guide: workload envelopes, hard disqualifiers, deterministic access probes, a versioned cost model, operational ownership and decision-record templates, raw results, and generated cost charts.",
+  "description_es": "Companion ejecutable de la guía de selección NoSQL: workload envelopes, disqualifiers, probes de acceso deterministas, modelo de costes versionado, plantillas de ownership operativo y decision record, resultados crudos y gráficos de coste generados.",
   "type": "guides",
   "topic": "databases",
   "slug": "nosql-database-selection-guide",
   "source_urls": [
     "https://stackpractices.com/guides/nosql-database-selection-guide/",
     "https://stackpractices.com/es/guides/nosql-database-selection-guide/",
-    "https://www.mongodb.com/docs/",
-    "https://docs.aws.amazon.com/dynamodb/",
-    "https://cassandra.apache.org/doc/latest/"
+    "https://aws.amazon.com/dynamodb/pricing/",
+    "https://www.mongodb.com/docs/atlas/billing/invoice-breakdown/",
+    "https://aws.amazon.com/ec2/pricing/on-demand/"
   ],
-  "language": "bilingual",
+  "language": [
+    "python",
+    "yaml",
+    "json",
+    "docker",
+    "cql",
+    "javascript",
+    "bash"
+  ],
   "tags": [
     "nosql",
     "mongodb",
     "dynamodb",
     "cassandra",
-    "redis",
     "database-selection",
-    "data-modeling",
-    "polyglot-persistence"
+    "cost-modeling",
+    "workload-analysis",
+    "decision-record"
   ],
   "files": [
-    "mongodb_example.js",
-    "dynamodb_example.py",
-    "redis_commands.sh",
-    "cassandra.cql",
     "README.md",
-    "README.es.md"
+    "README.es.md",
+    "docker-compose.yml",
+    "requirements.txt",
+    "workload-envelope.blank.yml",
+    "workload-envelope.example.yml",
+    "operational-ownership.template.md",
+    "decision-record.template.md",
+    "bakeoff/Dockerfile",
+    "bakeoff/run_access_probes.py",
+    "cost-model/prices.json",
+    "cost-model/calculate_costs.py",
+    "scripts/generate_charts.py",
+    "results/access-probes.json",
+    "results/probe-latencies.csv",
+    "results/cost-report.json",
+    "results/cost-crossover-desktop.svg",
+    "results/cost-crossover-mobile.svg",
+    "results/cost-crossover-desktop.es.svg",
+    "results/cost-crossover-mobile.es.svg",
+    "examples/mongodb_example.js",
+    "examples/dynamodb_example.py",
+    "examples/redis_commands.sh",
+    "examples/cassandra.cql"
   ]
 }

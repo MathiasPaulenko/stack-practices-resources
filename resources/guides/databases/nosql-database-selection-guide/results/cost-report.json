@@ -1,0 +1,255 @@
+{
+  "generated_at": "2026-12-15T05:42:09.354049+00:00",
+  "currency": "USD",
+  "region": "us-east-1",
+  "price_snapshot_date": "2026-12-15",
+  "workload": "Tenant activity stream",
+  "assumptions": {
+    "hours_per_month": 730,
+    "dynamodb_free_tier_applied": false,
+    "labor_included": false,
+    "taxes_included": false,
+    "network_egress_included": false
+  },
+  "input_envelope": {
+    "schema_version": 1,
+    "workload_name": "Tenant activity stream",
+    "decision_date": "2026-12-15",
+    "owner": "example platform team",
+    "access_paths": [
+      {
+        "name": "ingest_activity_event",
+        "operation": "write",
+        "request_shape": "append one activity event for one tenant",
+        "share_of_traffic_percent": 82,
+        "p99_latency_ms_budget": 25,
+        "consistency": "eventual",
+        "atomicity_boundary": "partition",
+        "native_or_required": "native-required"
+      },
+      {
+        "name": "read_latest_tenant_events",
+        "operation": "read",
+        "request_shape": "latest 20 events for one tenant",
+        "share_of_traffic_percent": 12,
+        "p99_latency_ms_budget": 80,
+        "consistency": "eventual",
+        "atomicity_boundary": "partition",
+        "native_or_required": "native-required"
+      },
+      {
+        "name": "read_tenant_configuration",
+        "operation": "read",
+        "request_shape": "point lookup of tenant configuration",
+        "share_of_traffic_percent": 5,
+        "p99_latency_ms_budget": 30,
+        "consistency": "strong",
+        "atomicity_boundary": "item",
+        "native_or_required": "native-required"
+      },
+      {
+        "name": "investigate_events_by_type",
+        "operation": "read",
+        "request_shape": "recent events for one tenant and event type",
+        "share_of_traffic_percent": 1,
+        "p99_latency_ms_budget": 500,
+        "consistency": "eventual",
+        "atomicity_boundary": "partition",
+        "native_or_required": "emulation-acceptable"
+      }
+    ],
+    "distribution": {
+      "key_cardinality": 500,
+      "hottest_key_share_percent": 12,
+      "tenant_skew": "high",
+      "zipf_exponent_estimate": 1.1
+    },
+    "object_shape": {
+      "average_item_kb": 1.2,
+      "p99_item_kb": 2.8,
+      "monthly_growth_gb": 20,
+      "retention_months": 13
+    },
+    "demand": {
+      "logical_writes_per_month": 300000000,
+      "logical_reads_per_month": 45000000,
+      "write_peak_factor": 4,
+      "read_peak_factor": 3,
+      "seconds_per_month": 2628000
+    },
+    "correctness": {
+      "strong_read_fraction": 0.1,
+      "conditional_writes_required": false,
+      "multi_item_transactions_required": false,
+      "conflict_policy": "last-writer-wins acceptable for activity events; tenant configuration uses conditional updates upstream"
+    },
+    "geography": {
+      "writer_regions": 1,
+      "reader_regions": 1,
+      "residency_constraints": "none in the example; document them before adapting the decision"
+    },
+    "operations": {
+      "managed_only": false,
+      "self_hosting_allowed": true,
+      "team_can_own_repair_compaction": false,
+      "horizontal_write_scaling_required": true,
+      "writes_per_month_12mo_projection": 2000000000,
+      "backup_restore_owner": "platform team, but no dedicated database SRE"
+    },
+    "economics": {
+      "storage_gb": 200,
+      "monthly_budget_usd": 1000,
+      "pricing_region": "us-east-1"
+    },
+    "exit_constraints": {
+      "export_format_required": "newline-delimited JSON or provider-native export",
+      "maximum_migration_downtime_minutes": 30,
+      "dual_write_window_allowed": true
+    }
+  },
+  "dynamodb": {
+    "write_units_per_write": 2,
+    "read_units_per_read": 0.55,
+    "monthly_write_units": 600000000,
+    "monthly_read_units": 24750000,
+    "provisioned_average_wcu": 228.31,
+    "provisioned_average_rcu": 9.42,
+    "provisioned_peak_wcu": 913.24,
+    "provisioned_peak_rcu": 28.25,
+    "on_demand": {
+      "breakdown": {
+        "writes": 375.0,
+        "reads": 3.09,
+        "storage": 50.0,
+        "pitr": 40.0
+      },
+      "total": 468.09
+    },
+    "provisioned_average_plus_20pct": {
+      "breakdown": {
+        "write_capacity": 130.0,
+        "read_capacity": 1.07,
+        "storage": 50.0,
+        "pitr": 40.0
+      },
+      "total": 221.07,
+      "interpretation": "lower bound if the average is correctly forecast and peaks are brief or absorbed by auto scaling"
+    },
+    "provisioned_peak_sized_upper_bound": {
+      "breakdown": {
+        "write_capacity": 433.33,
+        "read_capacity": 2.68,
+        "storage": 50.0,
+        "pitr": 40.0
+      },
+      "total": 526.01,
+      "interpretation": "upper bound if peak capacity must be provisioned for the whole month"
+    }
+  },
+  "mongodb_atlas": {
+    "assumed_configuration": "Atlas M30 at 200 GB, using the documented effective hourly example",
+    "breakdown": {
+      "cluster": 474.5,
+      "backup": 28.0
+    },
+    "total": 502.5,
+    "excluded": [
+      "data transfer",
+      "support plan",
+      "additional regions",
+      "labor",
+      "storage above the modeled configuration"
+    ]
+  },
+  "cassandra_self_hosted": {
+    "assumed_configuration": "3 x i4i.xlarge, replication factor 3",
+    "breakdown": {
+      "compute": 751.17,
+      "backup_proxy": 48.0
+    },
+    "total": 799.17,
+    "excluded": [
+      "labor",
+      "network egress",
+      "object-store backup API calls",
+      "spare nodes",
+      "multi-region replication"
+    ]
+  },
+  "write_volume_sweep": [
+    {
+      "writes_per_month": 10000000,
+      "reads_per_month": 1500000,
+      "dynamodb_on_demand": 102.6,
+      "dynamodb_provisioned_average_plus_20pct": 94.37,
+      "dynamodb_provisioned_peak_sized_upper_bound": 104.53,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    },
+    {
+      "writes_per_month": 30000000,
+      "reads_per_month": 4500000,
+      "dynamodb_on_demand": 127.81,
+      "dynamodb_provisioned_average_plus_20pct": 103.11,
+      "dynamodb_provisioned_peak_sized_upper_bound": 133.6,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    },
+    {
+      "writes_per_month": 100000000,
+      "reads_per_month": 15000000,
+      "dynamodb_on_demand": 216.03,
+      "dynamodb_provisioned_average_plus_20pct": 133.69,
+      "dynamodb_provisioned_peak_sized_upper_bound": 235.34,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    },
+    {
+      "writes_per_month": 300000000,
+      "reads_per_month": 45000000,
+      "dynamodb_on_demand": 468.09,
+      "dynamodb_provisioned_average_plus_20pct": 221.07,
+      "dynamodb_provisioned_peak_sized_upper_bound": 526.01,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    },
+    {
+      "writes_per_month": 1000000000,
+      "reads_per_month": 150000000,
+      "dynamodb_on_demand": 1350.31,
+      "dynamodb_provisioned_average_plus_20pct": 526.91,
+      "dynamodb_provisioned_peak_sized_upper_bound": 1543.38,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    },
+    {
+      "writes_per_month": 2000000000,
+      "reads_per_month": 300000000,
+      "dynamodb_on_demand": 2610.62,
+      "dynamodb_provisioned_average_plus_20pct": 963.82,
+      "dynamodb_provisioned_peak_sized_upper_bound": 2996.76,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    },
+    {
+      "writes_per_month": 5000000000,
+      "reads_per_month": 750000000,
+      "dynamodb_on_demand": 6391.56,
+      "dynamodb_provisioned_average_plus_20pct": 2274.54,
+      "dynamodb_provisioned_peak_sized_upper_bound": 7356.91,
+      "mongodb_atlas_m30": 502.5,
+      "cassandra_self_hosted_3xi4i_xlarge": 799.17
+    }
+  ],
+  "crossovers": {
+    "dynamodb_on_demand_reaches_mongodb_atlas_at_writes": 327302714,
+    "dynamodb_on_demand_reaches_cassandra_at_writes": 562696380,
+    "dynamodb_provisioned_average_reaches_mongodb_atlas_at_writes": 944130918,
+    "dynamodb_provisioned_average_reaches_cassandra_at_writes": 1623148932
+  },
+  "price_sources": {
+    "dynamodb": "https://aws.amazon.com/dynamodb/pricing/",
+    "mongodb_atlas": "https://www.mongodb.com/docs/atlas/billing/invoice-breakdown/",
+    "cassandra_self_hosted_ec2": "https://aws.amazon.com/ec2/pricing/on-demand/"
+  }
+}
