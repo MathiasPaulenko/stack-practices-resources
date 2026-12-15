@@ -11,6 +11,8 @@ Laboratorio complementario de la recipe de StackPractices [Leer y escribir archi
 - Tipos y mensajes reales de excepción para engines faltantes, archivos `.xls`, hojas desconocidas, colisiones de append y zips corruptos.
 - Cuándo `=1+1` se guarda como fórmula y cuándo queda como texto.
 - Tiempo local de lectura/escritura y RSS pico para pandas/openpyxl, pandas/calamine, openpyxl normal/read_only/write_only y xlsxwriter default/constant_memory.
+- La forma de memoria detrás de esos picos: RSS muestreado cada 5 ms durante la vida completa del proceso para los cuatro modos de escritura.
+- Cómo se ven realmente los workbooks generados: Excel real los imprime a PDF y el pipeline rasteriza las páginas (`results/renders/`).
 
 ## Estructura
 
@@ -29,6 +31,9 @@ scripts/security_lab.py        experimentos de almacenamiento de fórmulas e ins
 scripts/benchmark_one.py       una operación aislada de benchmark
 scripts/run_benchmarks.py      matriz en subprocesos con muestreo externo de RSS
 scripts/make_charts.py         generador de evidencia SVG bilingüe
+scripts/benchmark_series.py    medición de RSS en el tiempo para los cuatro modos de escritura
+scripts/make_series_chart.py   generador SVG bilingüe de RSS en el tiempo
+scripts/render_workbooks.py    pipeline de render de workbooks Excel COM -> PDF -> PNG
 scripts/run_all.py             regenera toda la evidencia en una corrida
 tests/test_lab.py              tests de comportamiento de los artefactos que usa el lector
 results/                       outputs, transcripts, workbooks, JSON de benchmark y SVGs versionados
@@ -48,6 +53,8 @@ python scripts/run_all.py
 
 `run_all.py` regenera los artefactos pequeños y después ejecuta la matriz completa: 9 operaciones × 2 tamaños × 3 repeticiones. En la máquina Windows medida tardó varios minutos porque las operaciones normales de openpyxl materializan worksheets grandes.
 
+`render_workbooks.py` (también invocado por `run_all.py`) requiere Windows con Microsoft Excel instalado: maneja el Excel real por automatización COM. Todo lo demás del laboratorio es multiplataforma.
+
 ## Entorno medido
 
 Windows 11, 32 CPUs lógicas, 66 GB RAM, Python 3.15.2, pandas 3.1.2, openpyxl 3.1.5, xlsxwriter 3.3.6, python-calamine 0.10.0. El entorno exacto y las repeticiones crudas están en `results/benchmark-results.json`. Los absolutos dependen de la máquina; lo útil es la forma de las curvas.
@@ -57,5 +64,6 @@ Windows 11, 32 CPUs lógicas, 66 GB RAM, Python 3.15.2, pandas 3.1.2, openpyxl 3
 - Leyendo 100K filas: mediana de pandas/calamine 0,51 s y 202 MB de RSS pico; pandas/openpyxl 3,40 s y 155 MB; openpyxl `read_only` 2,80 s manteniéndose en 104 MB.
 - Escribiendo 100K filas: xlsxwriter default fue el más rápido (2,23 s, 202 MB). openpyxl `write_only` y xlsxwriter `constant_memory` se mantuvieron planos cerca de 94 MB, pero costaron 3,88 s y 2,89 s. pandas/openpyxl costó 6,99 s y 415 MB.
 - openpyxl no calcula fórmulas. Sin valores cacheados, `data_only=True` devuelve `None`; pandas descarta las filas finales de fórmula que parecen vacías en el fixture. Después de insertar valores cacheados en el XML de la hoja, los mismos lectores devolvieron 60 y 20.
-- En este harness, un chart y una imagen simples creados con openpyxl sobrevivieron tanto al append directo con openpyxl como al append con pandas. Macros, pivot tables, shapes y form controls no se midieron y siguen siendo una suposición insegura.
+- En este harness, un chart y una imagen simples creados con openpyxl sobrevivieron tanto al append directo con openpyxl como al append con pandas. Macros, pivot tables, shapes y form controls no se midieron y siguen siendo una suposición insegura. Los renders impresos por Excel de ambos workbooks post-append son píxel a píxel idénticos (`results/renders/`).
+- Forma de memoria en corridas únicas de escritura a 100K filas: openpyxl normal subió a 369 MB mientras se anexaban las filas y xlsxwriter default subió a 202 MB; openpyxl `write_only` y xlsxwriter `constant_memory` se mantuvieron planos cerca de 94 MB durante toda la corrida. Cada muestra está en `results/benchmark-series.json`.
 - `=1+1` se convierte en celda de fórmula cuando se escribe de forma ingenua con openpyxl o con el `write()` genérico de xlsxwriter. Permanece como string cuando se fuerza `data_type` en openpyxl o xlsxwriter usa `strings_to_formulas=False` / `write_string()`.

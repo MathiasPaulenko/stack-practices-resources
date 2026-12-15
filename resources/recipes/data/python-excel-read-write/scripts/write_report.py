@@ -27,7 +27,7 @@ with pd.ExcelWriter("sales-report.xlsx", engine="openpyxl") as writer:
             cell.font = header_font
             cell.border = bottom
             cell.alignment = Alignment(horizontal="center")
-        for column, width in {"A": 12, "B": 20, "C": 18, "D": 10, "E": 12, "F": 10, "G": 18, "H": 12}.items():
+        for column, width in {"A": 12, "B": 20, "C": 18, "D": 10, "E": 12, "F": 13, "G": 18, "H": 12}.items():
             ws.column_dimensions[column].width = width
         ws.freeze_panes = "A2"
         ws.auto_filter.ref = ws.dimensions

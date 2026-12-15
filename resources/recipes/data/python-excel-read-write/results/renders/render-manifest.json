@@ -1,0 +1,79 @@
+{
+  "workbooks": {
+    "quickstart-report.xlsx": {
+      "pdf": "pdf/quickstart-report.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "file": "quickstart-report-p1.png",
+          "width": 594,
+          "height": 227
+        }
+      ]
+    },
+    "sales-report.xlsx": {
+      "pdf": "pdf/sales-report.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "file": "sales-report-p1.png",
+          "width": 1492,
+          "height": 214
+        },
+        {
+          "page": 2,
+          "file": "sales-report-p2.png",
+          "width": 1492,
+          "height": 214
+        }
+      ]
+    },
+    "append-base.xlsx": {
+      "pdf": "pdf/append-base.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "file": "append-base-p1.png",
+          "width": 1506,
+          "height": 559
+        }
+      ]
+    },
+    "append-openpyxl.xlsx": {
+      "pdf": "pdf/append-openpyxl.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "file": "append-openpyxl-p1.png",
+          "width": 1506,
+          "height": 559
+        },
+        {
+          "page": 2,
+          "file": "append-openpyxl-p2.png",
+          "width": 362,
+          "height": 96
+        }
+      ]
+    },
+    "append-pandas.xlsx": {
+      "pdf": "pdf/append-pandas.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "file": "append-pandas-p1.png",
+          "width": 1506,
+          "height": 559
+        },
+        {
+          "page": 2,
+          "file": "append-pandas-p2.png",
+          "width": 362,
+          "height": 140
+        }
+      ]
+    }
+  },
+  "excel_version": "16.0",
+  "rendered_at": "2026-12-15T10:43:42Z"
+}

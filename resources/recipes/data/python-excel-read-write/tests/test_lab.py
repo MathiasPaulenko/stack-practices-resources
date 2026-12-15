@@ -285,3 +285,72 @@ def test_stream_large_snippet_counts_rows_and_closes_workbook(tmp_path: Path) ->
 
     assert result.returncode == 0, result.stderr
     assert result.stdout == "streamed 200 data rows from bench-input.xlsx\n"
+
+
+def test_make_series_chart_generates_bilingual_desktop_and_mobile_svgs(tmp_path: Path) -> None:
+    output_dir = tmp_path / "charts"
+    result = run_script(
+        "make_series_chart.py",
+        tmp_path,
+        "--input",
+        str(ROOT / "results" / "benchmark-series.json"),
+        "--output-dir",
+        str(output_dir),
+    )
+
+    assert result.returncode == 0, result.stderr
+    for name in [
+        "excel-write-memory-timeline.svg",
+        "excel-write-memory-timeline-mobile.svg",
+        "excel-write-memory-timeline.es.svg",
+        "excel-write-memory-timeline-mobile.es.svg",
+    ]:
+        chart = output_dir / name
+        assert chart.exists()
+        content = chart.read_text(encoding="utf-8")
+        assert "<svg" in content
+        assert content.count("<polyline") == 4
+
+    desktop = (output_dir / "excel-write-memory-timeline.svg").read_text(encoding="utf-8")
+    mobile = (output_dir / "excel-write-memory-timeline-mobile.svg").read_text(encoding="utf-8")
+    assert 'viewBox="0 0 900 540"' in desktop
+    assert 'viewBox="0 0 360 580"' in mobile
+
+
+def test_series_chart_legend_does_not_collide_with_source(tmp_path: Path) -> None:
+    output_dir = tmp_path / "charts"
+    result = run_script(
+        "make_series_chart.py",
+        tmp_path,
+        "--input",
+        str(ROOT / "results" / "benchmark-series.json"),
+        "--output-dir",
+        str(output_dir),
+    )
+
+    assert result.returncode == 0, result.stderr
+    for name, width in [
+        ("excel-write-memory-timeline.svg", 900),
+        ("excel-write-memory-timeline-mobile.svg", 360),
+        ("excel-write-memory-timeline.es.svg", 900),
+        ("excel-write-memory-timeline-mobile.es.svg", 360),
+    ]:
+        chart = (output_dir / name).read_text(encoding="utf-8")
+        rows = []
+        for match in re.finditer(
+            r'<text x="([0-9.]+)" y="([0-9.]+)" font-size="([0-9.]+)"[^>]*>([^<]+)</text>',
+            chart,
+        ):
+            x, y, size, label = match.groups()
+            rows.append((float(y), float(x), float(size), label))
+        legend_rows = sorted(row for row in rows if "·" in row[3] and "MB" in row[3])
+        assert len(legend_rows) == 4, f"{name}: expected 4 legend rows"
+        gaps = [second[0] - first[0] for first, second in zip(legend_rows, legend_rows[1:])]
+        assert min(gaps) >= 17, f"{name}: legend rows too close"
+        source_rows = [row for row in rows if row[3].startswith(("Source:", "Fuente:"))]
+        assert source_rows, f"{name}: missing source line"
+        assert max(row[0] for row in legend_rows) < min(row[0] for row in source_rows), (
+            f"{name}: legend collides with source line"
+        )
+        for _, x, size, label in legend_rows:
+            assert x + len(label) * size * 0.55 <= width - 8, f"{name}: legend label overflows"

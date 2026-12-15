@@ -46,8 +46,11 @@ def create_base(path: Path) -> None:
     )
 
     chart = BarChart()
+    chart.type = "col"
     chart.title = "Scores"
     chart.add_data(Reference(ws, min_col=2, min_row=1, max_row=3), titles_from_data=True)
+    chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=3))
+    chart.legend = None
     ws.add_chart(chart, "F2")
     ws.add_image(Image(str(image_path)), "F18")
 

@@ -5,3 +5,5 @@ python-calamine==0.10.0
 psutil==7.2.2
 Pillow==13.0.0
 pytest==9.2.0
+pywin32==312; sys_platform == 'win32'
+pymupdf==1.28.2

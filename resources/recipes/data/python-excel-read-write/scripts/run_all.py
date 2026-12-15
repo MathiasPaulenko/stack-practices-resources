@@ -89,6 +89,10 @@ def main() -> None:
 
     run("run_benchmarks.py", ROOT)
     run("make_charts.py", ROOT)
+    run("benchmark_series.py", ROOT)
+    run("make_series_chart.py", SCRIPTS)
+    render = run("render_workbooks.py", ROOT)
+    print(render.stdout, end="")
     print(f"refreshed evidence in {RESULTS}")
 
 
