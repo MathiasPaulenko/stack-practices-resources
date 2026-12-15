@@ -4,13 +4,13 @@
 <text x="62" y="25" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#111827">Cost is a curve</text>
 <text x="62" y="44" font-family="Arial,sans-serif" font-size="11" fill="#4b5563">Example envelope · 2026-12-15 prices · labor excluded</text>
 <line x1="62" x2="412" y1="122.0" y2="122.0" stroke="#e5e7eb"/>
-<text x="54" y="126.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$7,945</text>
+<text x="54" y="126.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$11,866</text>
 <line x1="62" x2="412" y1="202.5" y2="202.5" stroke="#e5e7eb"/>
-<text x="54" y="206.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$5,959</text>
+<text x="54" y="206.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$8,899</text>
 <line x1="62" x2="412" y1="283.0" y2="283.0" stroke="#e5e7eb"/>
-<text x="54" y="287.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$3,973</text>
+<text x="54" y="287.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$5,933</text>
 <line x1="62" x2="412" y1="363.5" y2="363.5" stroke="#e5e7eb"/>
-<text x="54" y="367.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$1,986</text>
+<text x="54" y="367.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$2,966</text>
 <line x1="62" x2="412" y1="444.0" y2="444.0" stroke="#e5e7eb"/>
 <text x="54" y="448.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">$0</text>
 <line x1="62.0" x2="62.0" y1="122" y2="444" stroke="#f3f4f6"/>
@@ -29,54 +29,54 @@
 <text x="412.0" y="477" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">5B</text>
 <text x="237.0" y="506" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">logical writes per month (log scale)</text>
 <text transform="translate(16 283.0) rotate(-90)" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#374151">modeled USD/month</text>
-<polyline points="62.0,439.8 123.9,438.8 191.7,435.2 253.6,425.0 321.4,389.3 360.4,338.2 412.0,185.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-<circle cx="62.0" cy="439.8" r="3" fill="#2563eb"/>
-<circle cx="123.9" cy="438.8" r="3" fill="#2563eb"/>
-<circle cx="191.7" cy="435.2" r="3" fill="#2563eb"/>
-<circle cx="253.6" cy="425.0" r="3" fill="#2563eb"/>
-<circle cx="321.4" cy="389.3" r="3" fill="#2563eb"/>
-<circle cx="360.4" cy="338.2" r="3" fill="#2563eb"/>
-<circle cx="412.0" cy="185.0" r="3" fill="#2563eb"/>
+<polyline points="62.0,440.5 123.9,439.5 191.7,435.9 253.6,425.7 321.4,389.9 360.4,338.7 412.0,185.2" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="62.0" cy="440.5" r="3" fill="#2563eb"/>
+<circle cx="123.9" cy="439.5" r="3" fill="#2563eb"/>
+<circle cx="191.7" cy="435.9" r="3" fill="#2563eb"/>
+<circle cx="253.6" cy="425.7" r="3" fill="#2563eb"/>
+<circle cx="321.4" cy="389.9" r="3" fill="#2563eb"/>
+<circle cx="360.4" cy="338.7" r="3" fill="#2563eb"/>
+<circle cx="412.0" cy="185.2" r="3" fill="#2563eb"/>
 <line x1="62" x2="84" y1="66" y2="66" stroke="#2563eb" stroke-width="3"/>
 <text x="89" y="70" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">DynamoDB on-demand</text>
-<polyline points="62.0,440.2 123.9,439.8 191.7,438.6 253.6,435.0 321.4,422.6 360.4,404.9 412.0,351.8" fill="none" stroke="#059669" stroke-width="2.5"/>
-<circle cx="62.0" cy="440.2" r="3" fill="#059669"/>
-<circle cx="123.9" cy="439.8" r="3" fill="#059669"/>
-<circle cx="191.7" cy="438.6" r="3" fill="#059669"/>
-<circle cx="253.6" cy="435.0" r="3" fill="#059669"/>
-<circle cx="321.4" cy="422.6" r="3" fill="#059669"/>
-<circle cx="360.4" cy="404.9" r="3" fill="#059669"/>
-<circle cx="412.0" cy="351.8" r="3" fill="#059669"/>
+<polyline points="62.0,440.9 123.9,440.5 191.7,439.3 253.6,435.7 321.4,423.3 360.4,405.6 412.0,352.4" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="62.0" cy="440.9" r="3" fill="#059669"/>
+<circle cx="123.9" cy="440.5" r="3" fill="#059669"/>
+<circle cx="191.7" cy="439.3" r="3" fill="#059669"/>
+<circle cx="253.6" cy="435.7" r="3" fill="#059669"/>
+<circle cx="321.4" cy="423.3" r="3" fill="#059669"/>
+<circle cx="360.4" cy="405.6" r="3" fill="#059669"/>
+<circle cx="412.0" cy="352.4" r="3" fill="#059669"/>
 <line x1="62" x2="84" y1="86" y2="86" stroke="#059669" stroke-width="3"/>
 <text x="89" y="90" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">DynamoDB provisioned, avg +20%</text>
-<polyline points="62.0,439.8 123.9,438.6 191.7,434.5 253.6,422.7 321.4,381.5 360.4,322.6 412.0,145.9" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 5"/>
-<circle cx="62.0" cy="439.8" r="3" fill="#059669"/>
-<circle cx="123.9" cy="438.6" r="3" fill="#059669"/>
-<circle cx="191.7" cy="434.5" r="3" fill="#059669"/>
-<circle cx="253.6" cy="422.7" r="3" fill="#059669"/>
-<circle cx="321.4" cy="381.5" r="3" fill="#059669"/>
-<circle cx="360.4" cy="322.6" r="3" fill="#059669"/>
+<polyline points="62.0,440.5 123.9,439.3 191.7,435.1 253.6,423.3 321.4,382.0 360.4,323.0 412.0,145.9" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 5"/>
+<circle cx="62.0" cy="440.5" r="3" fill="#059669"/>
+<circle cx="123.9" cy="439.3" r="3" fill="#059669"/>
+<circle cx="191.7" cy="435.1" r="3" fill="#059669"/>
+<circle cx="253.6" cy="423.3" r="3" fill="#059669"/>
+<circle cx="321.4" cy="382.0" r="3" fill="#059669"/>
+<circle cx="360.4" cy="323.0" r="3" fill="#059669"/>
 <circle cx="412.0" cy="145.9" r="3" fill="#059669"/>
 <line x1="62" x2="84" y1="106" y2="106" stroke="#059669" stroke-width="3" stroke-dasharray="5 5"/>
 <text x="89" y="110" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">DynamoDB provisioned, peak upper bound</text>
-<polyline points="62.0,423.6 123.9,423.6 191.7,423.6 253.6,423.6 321.4,423.6 360.4,423.6 412.0,423.6" fill="none" stroke="#d97706" stroke-width="2.5"/>
-<circle cx="62.0" cy="423.6" r="3" fill="#d97706"/>
-<circle cx="123.9" cy="423.6" r="3" fill="#d97706"/>
-<circle cx="191.7" cy="423.6" r="3" fill="#d97706"/>
-<circle cx="253.6" cy="423.6" r="3" fill="#d97706"/>
-<circle cx="321.4" cy="423.6" r="3" fill="#d97706"/>
-<circle cx="360.4" cy="423.6" r="3" fill="#d97706"/>
-<circle cx="412.0" cy="423.6" r="3" fill="#d97706"/>
+<polyline points="62.0,430.4 123.9,430.4 191.7,430.4 253.6,430.4 321.4,430.4 360.4,430.4 412.0,430.4" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="62.0" cy="430.4" r="3" fill="#d97706"/>
+<circle cx="123.9" cy="430.4" r="3" fill="#d97706"/>
+<circle cx="191.7" cy="430.4" r="3" fill="#d97706"/>
+<circle cx="253.6" cy="430.4" r="3" fill="#d97706"/>
+<circle cx="321.4" cy="430.4" r="3" fill="#d97706"/>
+<circle cx="360.4" cy="430.4" r="3" fill="#d97706"/>
+<circle cx="412.0" cy="430.4" r="3" fill="#d97706"/>
 <line x1="267" x2="289" y1="66" y2="66" stroke="#d97706" stroke-width="3"/>
 <text x="294" y="70" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">Atlas M30 example (fixed sizing)</text>
-<polyline points="62.0,411.6 123.9,411.6 191.7,411.6 253.6,411.6 321.4,411.6 360.4,411.6 412.0,411.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-<circle cx="62.0" cy="411.6" r="3" fill="#dc2626"/>
-<circle cx="123.9" cy="411.6" r="3" fill="#dc2626"/>
-<circle cx="191.7" cy="411.6" r="3" fill="#dc2626"/>
-<circle cx="253.6" cy="411.6" r="3" fill="#dc2626"/>
-<circle cx="321.4" cy="411.6" r="3" fill="#dc2626"/>
-<circle cx="360.4" cy="411.6" r="3" fill="#dc2626"/>
-<circle cx="412.0" cy="411.6" r="3" fill="#dc2626"/>
+<polyline points="62.0,422.3 123.9,422.3 191.7,422.3 253.6,422.3 321.4,422.3 360.4,422.3 412.0,422.3" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="62.0" cy="422.3" r="3" fill="#dc2626"/>
+<circle cx="123.9" cy="422.3" r="3" fill="#dc2626"/>
+<circle cx="191.7" cy="422.3" r="3" fill="#dc2626"/>
+<circle cx="253.6" cy="422.3" r="3" fill="#dc2626"/>
+<circle cx="321.4" cy="422.3" r="3" fill="#dc2626"/>
+<circle cx="360.4" cy="422.3" r="3" fill="#dc2626"/>
+<circle cx="412.0" cy="422.3" r="3" fill="#dc2626"/>
 <line x1="267" x2="289" y1="86" y2="86" stroke="#dc2626" stroke-width="3"/>
 <text x="294" y="90" font-family="Arial,sans-serif" font-size="10.5" fill="#374151">Cassandra 3×i4i.xlarge (fixed sizing)</text>
 <line x1="253.6" x2="253.6" y1="122" y2="444" stroke="#111827" stroke-width="1.2" stroke-dasharray="3 4"/>

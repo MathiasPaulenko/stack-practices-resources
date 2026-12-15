@@ -258,7 +258,10 @@ class DynamoProbe:
                     {"AttributeName": "tenant_type", "KeyType": "HASH"},
                     {"AttributeName": "ts_event_id", "KeyType": "RANGE"},
                 ],
-                "Projection": {"ProjectionType": "ALL"},
+                "Projection": {
+                    "ProjectionType": "INCLUDE",
+                    "NonKeyAttributes": ["type", "status", "ts"],
+                },
             }],
         )
         with self.tenants.batch_writer() as batch:
@@ -502,7 +505,7 @@ def main():
             {
                 "probe": "investigate_events_by_type",
                 "mongodb": "single event document plus tenant/type/time secondary index",
-                "dynamodb_local": "GSI projects event copies and adds write/storage units in the managed service",
+                "dynamodb_local": "GSI projects compact investigation metadata and still adds write/storage units in the managed service",
                 "cassandra": "a second table is written explicitly, so each logical event costs two client-visible writes in this probe",
             },
             {

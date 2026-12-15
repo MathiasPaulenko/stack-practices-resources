@@ -24,6 +24,9 @@ object_shape:
   p99_item_kb: 0
   monthly_growth_gb: 0
   retention_months: 0
+  dynamodb_gsi_count: 0
+  dynamodb_gsi_projected_item_kb: 0
+  dynamodb_gsi_storage_gb: 0
 
 demand:
   logical_writes_per_month: 0

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:42:09.354049+00:00",
+  "generated_at": "2026-12-15T05:44:21.514245+00:00",
   "currency": "USD",
   "region": "us-east-1",
   "price_snapshot_date": "2026-12-15",
@@ -68,7 +68,10 @@
       "average_item_kb": 1.2,
       "p99_item_kb": 2.8,
       "monthly_growth_gb": 20,
-      "retention_months": 13
+      "retention_months": 13,
+      "dynamodb_gsi_count": 1,
+      "dynamodb_gsi_projected_item_kb": 0.25,
+      "dynamodb_gsi_storage_gb": 42
     },
     "demand": {
       "logical_writes_per_month": 300000000,
@@ -108,41 +111,46 @@
     }
   },
   "dynamodb": {
-    "write_units_per_write": 2,
+    "base_write_units_per_write": 2,
+    "gsi_write_units_per_write": 1,
+    "write_units_per_write": 3,
+    "base_storage_gb": 200,
+    "index_storage_gb": 42,
+    "billable_storage_gb": 242,
     "read_units_per_read": 0.55,
-    "monthly_write_units": 600000000,
+    "monthly_write_units": 900000000,
     "monthly_read_units": 24750000,
-    "provisioned_average_wcu": 228.31,
+    "provisioned_average_wcu": 342.47,
     "provisioned_average_rcu": 9.42,
-    "provisioned_peak_wcu": 913.24,
+    "provisioned_peak_wcu": 1369.86,
     "provisioned_peak_rcu": 28.25,
     "on_demand": {
       "breakdown": {
-        "writes": 375.0,
+        "writes": 562.5,
         "reads": 3.09,
-        "storage": 50.0,
-        "pitr": 40.0
+        "storage": 60.5,
+        "pitr": 48.4
       },
-      "total": 468.09
+      "total": 674.49
     },
     "provisioned_average_plus_20pct": {
       "breakdown": {
-        "write_capacity": 130.0,
+        "write_capacity": 195.0,
         "read_capacity": 1.07,
-        "storage": 50.0,
-        "pitr": 40.0
+        "storage": 60.5,
+        "pitr": 48.4
       },
-      "total": 221.07,
+      "total": 304.97,
       "interpretation": "lower bound if the average is correctly forecast and peaks are brief or absorbed by auto scaling"
     },
     "provisioned_peak_sized_upper_bound": {
       "breakdown": {
-        "write_capacity": 433.33,
+        "write_capacity": 650.0,
         "read_capacity": 2.68,
-        "storage": 50.0,
-        "pitr": 40.0
+        "storage": 60.5,
+        "pitr": 48.4
       },
-      "total": 526.01,
+      "total": 761.58,
       "interpretation": "upper bound if peak capacity must be provisioned for the whole month"
     }
   },
@@ -180,72 +188,72 @@
     {
       "writes_per_month": 10000000,
       "reads_per_month": 1500000,
-      "dynamodb_on_demand": 102.6,
-      "dynamodb_provisioned_average_plus_20pct": 94.37,
-      "dynamodb_provisioned_peak_sized_upper_bound": 104.53,
+      "dynamodb_on_demand": 127.75,
+      "dynamodb_provisioned_average_plus_20pct": 115.44,
+      "dynamodb_provisioned_peak_sized_upper_bound": 130.66,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     },
     {
       "writes_per_month": 30000000,
       "reads_per_month": 4500000,
-      "dynamodb_on_demand": 127.81,
-      "dynamodb_provisioned_average_plus_20pct": 103.11,
-      "dynamodb_provisioned_peak_sized_upper_bound": 133.6,
+      "dynamodb_on_demand": 165.46,
+      "dynamodb_provisioned_average_plus_20pct": 128.51,
+      "dynamodb_provisioned_peak_sized_upper_bound": 174.17,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     },
     {
       "writes_per_month": 100000000,
       "reads_per_month": 15000000,
-      "dynamodb_on_demand": 216.03,
-      "dynamodb_provisioned_average_plus_20pct": 133.69,
-      "dynamodb_provisioned_peak_sized_upper_bound": 235.34,
+      "dynamodb_on_demand": 297.43,
+      "dynamodb_provisioned_average_plus_20pct": 174.26,
+      "dynamodb_provisioned_peak_sized_upper_bound": 326.46,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     },
     {
       "writes_per_month": 300000000,
       "reads_per_month": 45000000,
-      "dynamodb_on_demand": 468.09,
-      "dynamodb_provisioned_average_plus_20pct": 221.07,
-      "dynamodb_provisioned_peak_sized_upper_bound": 526.01,
+      "dynamodb_on_demand": 674.49,
+      "dynamodb_provisioned_average_plus_20pct": 304.97,
+      "dynamodb_provisioned_peak_sized_upper_bound": 761.58,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     },
     {
       "writes_per_month": 1000000000,
       "reads_per_month": 150000000,
-      "dynamodb_on_demand": 1350.31,
-      "dynamodb_provisioned_average_plus_20pct": 526.91,
-      "dynamodb_provisioned_peak_sized_upper_bound": 1543.38,
+      "dynamodb_on_demand": 1994.21,
+      "dynamodb_provisioned_average_plus_20pct": 762.47,
+      "dynamodb_provisioned_peak_sized_upper_bound": 2284.5,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     },
     {
       "writes_per_month": 2000000000,
       "reads_per_month": 300000000,
-      "dynamodb_on_demand": 2610.62,
-      "dynamodb_provisioned_average_plus_20pct": 963.82,
-      "dynamodb_provisioned_peak_sized_upper_bound": 2996.76,
+      "dynamodb_on_demand": 3879.53,
+      "dynamodb_provisioned_average_plus_20pct": 1416.05,
+      "dynamodb_provisioned_peak_sized_upper_bound": 4460.11,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     },
     {
       "writes_per_month": 5000000000,
       "reads_per_month": 750000000,
-      "dynamodb_on_demand": 6391.56,
-      "dynamodb_provisioned_average_plus_20pct": 2274.54,
-      "dynamodb_provisioned_peak_sized_upper_bound": 7356.91,
+      "dynamodb_on_demand": 9535.46,
+      "dynamodb_provisioned_average_plus_20pct": 3376.77,
+      "dynamodb_provisioned_peak_sized_upper_bound": 10986.92,
       "mongodb_atlas_m30": 502.5,
       "cassandra_self_hosted_3xi4i_xlarge": 799.17
     }
   ],
   "crossovers": {
-    "dynamodb_on_demand_reaches_mongodb_atlas_at_writes": 327302714,
-    "dynamodb_on_demand_reaches_cassandra_at_writes": 562696380,
-    "dynamodb_provisioned_average_reaches_mongodb_atlas_at_writes": 944130918,
-    "dynamodb_provisioned_average_reaches_cassandra_at_writes": 1623148932
+    "dynamodb_on_demand_reaches_mongodb_atlas_at_writes": 208773140,
+    "dynamodb_on_demand_reaches_cassandra_at_writes": 366132210,
+    "dynamodb_provisioned_average_reaches_mongodb_atlas_at_writes": 602231694,
+    "dynamodb_provisioned_average_reaches_cassandra_at_writes": 1056152269
   },
   "price_sources": {
     "dynamodb": "https://aws.amazon.com/dynamodb/pricing/",

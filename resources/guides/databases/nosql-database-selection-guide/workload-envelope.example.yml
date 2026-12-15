@@ -48,6 +48,9 @@ object_shape:
   p99_item_kb: 2.8
   monthly_growth_gb: 20
   retention_months: 13
+  dynamodb_gsi_count: 1
+  dynamodb_gsi_projected_item_kb: 0.25
+  dynamodb_gsi_storage_gb: 42
 
 demand:
   logical_writes_per_month: 300000000

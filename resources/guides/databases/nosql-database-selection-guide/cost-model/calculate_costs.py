@@ -39,14 +39,20 @@ def dynamodb_costs(envelope, prices, writes_per_month=None, reads_per_month=None
     writes = demand["logical_writes_per_month"] if writes_per_month is None else writes_per_month
     reads = demand["logical_reads_per_month"] if reads_per_month is None else reads_per_month
 
-    write_units_per_write = ceil_units(obj["average_item_kb"], ddb["write_unit_kb"])
+    base_write_units_per_write = ceil_units(obj["average_item_kb"], ddb["write_unit_kb"])
+    gsi_count = obj.get("dynamodb_gsi_count", 0)
+    gsi_projected_kb = obj.get("dynamodb_gsi_projected_item_kb", 0)
+    gsi_write_units_per_write = gsi_count * ceil_units(gsi_projected_kb, ddb["write_unit_kb"]) if gsi_projected_kb else 0
+    write_units_per_write = base_write_units_per_write + gsi_write_units_per_write
     base_read_units = ceil_units(obj["average_item_kb"], ddb["read_unit_kb"])
     strong_fraction = correctness["strong_read_fraction"]
     read_units_per_read = base_read_units * (strong_fraction + (1 - strong_fraction) * 0.5)
 
     write_units = writes * write_units_per_write
     read_units = reads * read_units_per_read
-    storage_gb = econ["storage_gb"]
+    base_storage_gb = econ["storage_gb"]
+    index_storage_gb = obj.get("dynamodb_gsi_storage_gb", 0)
+    storage_gb = base_storage_gb + index_storage_gb
     billable_storage = max(0, storage_gb - (ddb["free_tier_storage_gb"] if apply_free_tier else 0))
 
     on_demand_breakdown = {
@@ -77,7 +83,12 @@ def dynamodb_costs(envelope, prices, writes_per_month=None, reads_per_month=None
     }
 
     return {
+        "base_write_units_per_write": base_write_units_per_write,
+        "gsi_write_units_per_write": gsi_write_units_per_write,
         "write_units_per_write": write_units_per_write,
+        "base_storage_gb": base_storage_gb,
+        "index_storage_gb": index_storage_gb,
+        "billable_storage_gb": storage_gb,
         "read_units_per_read": round(read_units_per_read, 3),
         "monthly_write_units": int(write_units),
         "monthly_read_units": int(read_units),
