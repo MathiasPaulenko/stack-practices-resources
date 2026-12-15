@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28" y="38" font-size="20" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">The 429 response tells the client when the window opens again</text>
+<text x="28" y="60" font-size="12" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">The deterministic clock advances between requests. Two requests are allowed in each 60-second demo window.</text>
+<rect x="70.0" y="102" width="677.1428571428571" height="166" fill="#eef5fc"/>
+<rect x="747.1428571428571" y="102" width="112.85714285714289" height="166" fill="#eef8f2"/>
+<text x="408.57142857142856" y="121" font-size="11.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">window 1 · 0–60 s</text>
+<text x="757.1428571428571" y="121" font-size="11.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">window 2 starts</text>
+<line x1="747.1428571428571" y1="102" x2="747.1428571428571" y2="268" stroke="#0e7a4f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="70.0" y1="185" x2="70.0" y2="193" stroke="#5c6b7a"/>
+<text x="70.0" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0</text>
+<line x1="182.85714285714283" y1="185" x2="182.85714285714283" y2="193" stroke="#5c6b7a"/>
+<text x="182.85714285714283" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10</text>
+<line x1="295.71428571428567" y1="185" x2="295.71428571428567" y2="193" stroke="#5c6b7a"/>
+<text x="295.71428571428567" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">20</text>
+<line x1="408.57142857142856" y1="185" x2="408.57142857142856" y2="193" stroke="#5c6b7a"/>
+<text x="408.57142857142856" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">30</text>
+<line x1="521.4285714285713" y1="185" x2="521.4285714285713" y2="193" stroke="#5c6b7a"/>
+<text x="521.4285714285713" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">40</text>
+<line x1="634.2857142857143" y1="185" x2="634.2857142857143" y2="193" stroke="#5c6b7a"/>
+<text x="634.2857142857143" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">50</text>
+<line x1="747.1428571428571" y1="185" x2="747.1428571428571" y2="193" stroke="#5c6b7a"/>
+<text x="747.1428571428571" y="210" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">60</text>
+<line x1="70" y1="185" x2="860" y2="185" stroke="#5c6b7a" stroke-width="1.8"/>
+<text x="860" y="228" font-size="10.5" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">seconds</text>
+<line x1="70.0" y1="180" x2="70.0" y2="177" stroke="#dbe3ea" stroke-width="1.2"/>
+<circle cx="70.0" cy="185" r="6" fill="#0e7a4f" stroke="#ffffff" stroke-width="2"/>
+<rect x="22" y="132" width="168" height="48" rx="8" fill="#ffffff" stroke="#dbe3ea"/>
+<text x="32" y="150" font-size="10.6" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">0 s · 200 accepted</text>
+<text x="32" y="167" font-size="10.2" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">remaining 1</text>
+<line x1="182.85714285714283" y1="220" x2="182.85714285714283" y2="193" stroke="#dbe3ea" stroke-width="1.2"/>
+<circle cx="182.85714285714283" cy="185" r="6" fill="#0e7a4f" stroke="#ffffff" stroke-width="2"/>
+<rect x="110.85714285714283" y="220" width="168" height="48" rx="8" fill="#ffffff" stroke="#dbe3ea"/>
+<text x="120.85714285714283" y="238" font-size="10.6" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">10 s · 200 accepted</text>
+<text x="120.85714285714283" y="255" font-size="10.2" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">remaining 0</text>
+<line x1="295.71428571428567" y1="180" x2="295.71428571428567" y2="177" stroke="#dbe3ea" stroke-width="1.2"/>
+<circle cx="295.71428571428567" cy="185" r="6" fill="#c43d3d" stroke="#ffffff" stroke-width="2"/>
+<rect x="223.71428571428567" y="132" width="168" height="48" rx="8" fill="#fdf1f0" stroke="#dbe3ea"/>
+<text x="233.71428571428567" y="150" font-size="10.6" fill="#c43d3d" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">20 s · 429 rejected</text>
+<text x="233.71428571428567" y="167" font-size="10.2" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Retry-After: 40 s</text>
+<line x1="758.4285714285714" y1="220" x2="758.4285714285714" y2="193" stroke="#dbe3ea" stroke-width="1.2"/>
+<circle cx="758.4285714285714" cy="185" r="6" fill="#0e7a4f" stroke="#ffffff" stroke-width="2"/>
+<rect x="686.4285714285714" y="220" width="168" height="48" rx="8" fill="#ffffff" stroke="#dbe3ea"/>
+<text x="696.4285714285714" y="238" font-size="10.6" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">61 s · 200 accepted</text>
+<text x="696.4285714285714" y="255" font-size="10.2" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">remaining 1 after reset</text>
+<line x1="295.71428571428567" y1="292" x2="747.1428571428571" y2="292" stroke="#c43d3d" stroke-width="1.5"/>
+<line x1="295.71428571428567" y1="287" x2="295.71428571428567" y2="297" stroke="#c43d3d" stroke-width="1.5"/>
+<line x1="747.1428571428571" y1="287" x2="747.1428571428571" y2="297" stroke="#c43d3d" stroke-width="1.5"/>
+<text x="521.4285714285713" y="315" font-size="11" fill="#c43d3d" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Retry-After: 40 s</text>
+<text x="28" y="374" font-size="10.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Source: results/wire-contract.json · rate_limit_first through rate_limit_after_reset</text>
+</svg>

@@ -1,5 +1,7 @@
 """Regression tests for the integrated REST contract harness."""
 
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -159,4 +161,18 @@ def test_openapi_fragment_documents_the_verified_wire_contract():
 
     assert len(checks) == 14
     assert all(check["passed"] for check in checks)
+
+
+def test_rate_limit_evidence_svg_is_generated_from_the_transcript(tmp_path):
+    from render_rate_limit_evidence import render_all
+
+    written = render_all(Path("results/wire-contract.json"), tmp_path)
+
+    assert len(written) == 4
+    desktop = (tmp_path / "rest-api-rate-limit-window.svg").read_text(encoding="utf-8")
+    mobile_es = (tmp_path / "rest-api-rate-limit-window-mobile.es.svg").read_text(encoding="utf-8")
+    assert "20 s · 429 rejected" in desktop
+    assert "Retry-After: 40 s" in desktop
+    assert "req_demo_rate_after_reset" in mobile_es
+    assert "ventana 1" in mobile_es
 

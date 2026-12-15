@@ -14,9 +14,13 @@ isolation, but the contract app is the canonical example.
 |---|---|
 | `contract_app.py` | Integrated mini API: error envelope, idempotency, ETag reads/writes, cursor pagination, rate-limit headers, deprecation headers, request IDs |
 | `verify_wire_contract.py` | Runs the real app with a deterministic clock and writes the verified transcript |
-| `results/wire-contract.json` | Thirteen verified request/response scenarios used by the guide |
+| `results/wire-contract.json` | Eighteen verified request/response scenarios used by the guide |
 | `test_wire_contract.py` | Regression tests for the contract behavior |
 | `openapi_snippet.yaml` | OpenAPI spec fragment matching the integrated contract |
+| `verify_openapi_alignment.py` | Checks that the spec documents the statuses and headers observed in the transcript |
+| `results/openapi-alignment.json` | Fourteen passing spec/transcript alignment checks |
+| `render_rate_limit_evidence.py` | Generates the rate-limit timeline SVGs from the verified transcript |
+| `results/assets/` | Generated SVG evidence assets copied into the site |
 | `error_envelope.py` | One consistent error shape (`code`, `message`, `field`, `documentation_url`, `trace_id`) in isolation |
 | `idempotency.py` | Focused `Idempotency-Key` example on `POST /v1/orders` |
 | `etag_conditional.py` | Focused `ETag` + `If-None-Match` example |
@@ -31,6 +35,8 @@ isolation, but the contract app is the canonical example.
 pip install -r requirements.txt
 python -m pytest -q test_wire_contract.py
 python verify_wire_contract.py
+python verify_openapi_alignment.py
+python render_rate_limit_evidence.py
 ```
 
 Tested with Python 3.15 and the pinned versions in `requirements.txt`.
@@ -41,11 +47,14 @@ The verification script is deterministic: repeated runs produce the same
 - `422` validation errors with one error envelope and a propagated request ID
 - `201 + Location + ETag` on order creation
 - idempotent replay with the same status, body, `Location`, and `ETag`
+- replay when the same JSON body arrives with keys in a different order
 - `409` when the same idempotency key carries a different body
 - `304` on a conditional read, with the validator still present
-- `412` on a stale `If-Match` write
+- a successful `If-Match` write rotating the `ETag`, followed by `412` on the older write
+- a post-rejection read proving the newer state survived
 - cursor pagination continuing at `usr_003` after `usr_002`
 - `429 + Retry-After` after two requests in the deterministic demo window
+- `200` again after the documented reset boundary
 - RFC 9745 `Deprecation` date syntax, `Sunset`, and successor `Link` headers
 
 ## Run it manually
