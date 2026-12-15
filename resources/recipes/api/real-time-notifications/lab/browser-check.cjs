@@ -11,6 +11,20 @@ function argValue(name, fallback) {
   return found ? found.slice(prefix.length) : fallback;
 }
 
+async function waitHealth(port, timeoutMs = 10_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/health`);
+      if (response.ok) return;
+    } catch {
+      // The container is still starting.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  throw new Error(`health check timed out on port ${port}`);
+}
+
 async function publish(port, target, text) {
   const response = await fetch(`http://127.0.0.1:${port}/notify`, {
     method: 'POST',
@@ -70,6 +84,7 @@ async function main() {
   const target = `room:browser-${runId}`;
   const consoleErrors = [];
 
+  await Promise.all([waitHealth(aPort), waitHealth(bPort)]);
   const browser = await launchBrowser();
   const context = await browser.newContext();
   try {
