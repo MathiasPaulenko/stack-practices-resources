@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-15T01:26:44.391Z",
+  "generatedAt": "2026-12-15T01:59:41.570Z",
   "backend": "node",
   "browser": "159.0.8154.59",
   "scenario": "browser closes, sibling publishes, browser reconnects with localStorage cursor",
-  "target": "room:browser-20261215012643",
-  "seedId": "1797298004181-0",
-  "missedId": "1797298004213-0",
+  "target": "room:browser-20261215015940",
+  "seedId": "1797299981375-0",
+  "seedVisibleExactlyOnce": true,
+  "missedId": "1797299981404-0",
   "replayedExactlyOnce": true,
   "consoleErrors": []
 }

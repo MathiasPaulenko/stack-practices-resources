@@ -22,6 +22,17 @@ async function publish(port, target, text) {
   return body;
 }
 
+function visibleNotificationCopies(logText, id) {
+  return logText.split('\n').filter((line) => {
+    try {
+      const message = JSON.parse(line);
+      return message.type === 'notification' && message.id === id;
+    } catch {
+      return false;
+    }
+  }).length;
+}
+
 async function connectPage(context, port, target, consoleErrors) {
   const page = await context.newPage();
   page.on('console', (message) => {
@@ -74,6 +85,9 @@ async function main() {
       `notifications:${target}:lastSeen`,
     );
     if (!seedId) throw new Error('browser did not store the seed cursor');
+    const initialVisible = await first.evaluate(() => [...document.querySelector('#log').children].map((row) => row.textContent).join('\n'));
+    const seedCopies = visibleNotificationCopies(initialVisible, seedId);
+    if (seedCopies !== 1) throw new Error(`expected one visible copy of ${seedId}, got ${seedCopies}`);
     await first.close();
 
     const missed = await publish(bPort, target, 'published while the browser page was closed');
@@ -83,8 +97,8 @@ async function main() {
       missed.id,
       { timeout: 5_000 },
     );
-    const visible = await second.evaluate(() => document.querySelector('#log').textContent);
-    const copies = visible.split(missed.id).length - 1;
+    const visible = await second.evaluate(() => [...document.querySelector('#log').children].map((row) => row.textContent).join('\n'));
+    const copies = visibleNotificationCopies(visible, missed.id);
     if (copies !== 1) throw new Error(`expected one visible copy of ${missed.id}, got ${copies}`);
     if (consoleErrors.length) throw new Error(`browser console errors: ${consoleErrors.join(' | ')}`);
     await second.close();
@@ -96,6 +110,7 @@ async function main() {
       scenario: 'browser closes, sibling publishes, browser reconnects with localStorage cursor',
       target,
       seedId,
+      seedVisibleExactlyOnce: true,
       missedId: missed.id,
       replayedExactlyOnce: true,
       consoleErrors,
