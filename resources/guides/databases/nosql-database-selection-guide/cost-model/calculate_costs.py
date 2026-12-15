@@ -54,12 +54,15 @@ def dynamodb_costs(envelope, prices, writes_per_month=None, reads_per_month=None
     index_storage_gb = obj.get("dynamodb_gsi_storage_gb", 0)
     storage_gb = base_storage_gb + index_storage_gb
     billable_storage = max(0, storage_gb - (ddb["free_tier_storage_gb"] if apply_free_tier else 0))
+    # AWS prices PITR on table data plus local secondary indexes. GSIs still
+    # incur write/storage charges, but they are not part of that PITR meter.
+    pitr_storage_gb = base_storage_gb
 
     on_demand_breakdown = {
         "writes": write_units / 1_000_000 * ddb["on_demand_write_per_million_wru"],
         "reads": read_units / 1_000_000 * ddb["on_demand_read_per_million_rru"],
         "storage": billable_storage * ddb["standard_storage_gb_month"],
-        "pitr": storage_gb * ddb["pitr_gb_month"],
+        "pitr": pitr_storage_gb * ddb["pitr_gb_month"],
     }
 
     seconds = demand["seconds_per_month"]
@@ -73,13 +76,13 @@ def dynamodb_costs(envelope, prices, writes_per_month=None, reads_per_month=None
         "write_capacity": headroom_wcu * ddb["provisioned_wcu_hour"] * HOURS_PER_MONTH,
         "read_capacity": headroom_rcu * ddb["provisioned_rcu_hour"] * HOURS_PER_MONTH,
         "storage": billable_storage * ddb["standard_storage_gb_month"],
-        "pitr": storage_gb * ddb["pitr_gb_month"],
+        "pitr": pitr_storage_gb * ddb["pitr_gb_month"],
     }
     provisioned_peak_breakdown = {
         "write_capacity": peak_wcu * ddb["provisioned_wcu_hour"] * HOURS_PER_MONTH,
         "read_capacity": peak_rcu * ddb["provisioned_rcu_hour"] * HOURS_PER_MONTH,
         "storage": billable_storage * ddb["standard_storage_gb_month"],
-        "pitr": storage_gb * ddb["pitr_gb_month"],
+        "pitr": pitr_storage_gb * ddb["pitr_gb_month"],
     }
 
     return {
@@ -89,6 +92,8 @@ def dynamodb_costs(envelope, prices, writes_per_month=None, reads_per_month=None
         "base_storage_gb": base_storage_gb,
         "index_storage_gb": index_storage_gb,
         "billable_storage_gb": storage_gb,
+        "pitr_storage_gb": pitr_storage_gb,
+        "pitr_storage_note": "PITR is priced on table data plus local secondary indexes; this envelope models no LSIs, so GSI storage is excluded from the PITR meter.",
         "read_units_per_read": round(read_units_per_read, 3),
         "monthly_write_units": int(write_units),
         "monthly_read_units": int(read_units),

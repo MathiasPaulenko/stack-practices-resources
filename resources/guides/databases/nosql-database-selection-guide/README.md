@@ -75,6 +75,8 @@ DynamoDB Local does not reproduce AWS latency, throttling, partitions, replicati
 
 `calculate_costs.py` is deliberately conservative and explicit. It excludes labor, taxes, support plans, network egress, and free-tier credits. DynamoDB provisioned output includes two bounds:
 
+PITR is metered on table data plus local secondary indexes. The GSI remains in ordinary storage and write-unit calculations, but not in the PITR meter because the example has no local secondary index.
+
 - average plus 20% headroom, useful when peaks are brief or auto scaling absorbs them;
 - peak-sized capacity held for the whole month, useful as an upper bound.
 

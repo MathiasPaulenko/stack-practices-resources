@@ -75,6 +75,8 @@ DynamoDB Local no reproduce la latencia, throttling, particiones, replicación n
 
 `calculate_costs.py` es conservador y explícito por diseño. Excluye labor, impuestos, planes de soporte, egress de red y créditos del free tier. La salida de DynamoDB provisioned incluye dos cotas:
 
+PITR se mide sobre los datos de la tabla más los local secondary indexes. El GSI sigue en los cálculos ordinarios de storage y write units, pero no en el medidor de PITR porque el ejemplo no tiene local secondary indexes.
+
 - media más 20% de headroom, útil cuando los picos son breves o auto scaling los absorbe;
 - capacidad dimensionada al pico durante todo el mes, útil como cota superior.
 
