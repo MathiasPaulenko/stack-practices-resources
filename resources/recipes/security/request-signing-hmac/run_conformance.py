@@ -121,6 +121,13 @@ def main() -> None:
             "vectors": len(vectors),
             "languages": sorted(commands),
             "commands": {language: printable for language, (_, printable) in sorted(commands.items())},
+            "recordedEnvironment": {
+                "date": "2026-12-15",
+                "python": "3.15.2",
+                "node": "v26.13.1",
+                "java": "OpenJDK Temurin 21.0.13.1+2 (eclipse-temurin:21-jdk)",
+                "go": "go1.25.14 linux/amd64 (golang:1.25-alpine)",
+            },
             "note": "Vector timestamps are fixed; verifiers receive the same fixed clock so freshness is tested independently of wall time.",
         },
         "conformance": conformance_rows,

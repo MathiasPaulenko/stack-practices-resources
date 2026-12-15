@@ -190,6 +190,12 @@ def run_suite(root: Path) -> dict:
         )
     return {
         "suite": "botocore tests/unit/auth/aws4_testsuite",
+        "methodology": {
+            "command": "python aws-sigv4.py --test-suite",
+            "date": "2026-12-15",
+            "python": "3.15.2",
+            "source": "Vendored from botocore tests/unit/auth/aws4_testsuite, preserving the AWS Signature Version 4 known-answer suite and license files",
+        },
         "vectors": len(rows),
         "fixtureNote": "get-vanilla-with-session-token omits X-Amz-Security-Token from .req; the runner restores it from .sreq because .creq/.sts/.authz sign it",
         "passed": sum(row["pass"] for row in rows),

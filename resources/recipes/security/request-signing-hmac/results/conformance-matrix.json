@@ -203,6 +203,13 @@
       "python"
     ],
     "note": "Vector timestamps are fixed; verifiers receive the same fixed clock so freshness is tested independently of wall time.",
+    "recordedEnvironment": {
+      "date": "2026-12-15",
+      "go": "go1.25.14 linux/amd64 (golang:1.25-alpine)",
+      "java": "OpenJDK Temurin 21.0.13.1+2 (eclipse-temurin:21-jdk)",
+      "node": "v26.13.1",
+      "python": "3.15.2"
+    },
     "vectors": 5
   },
   "negativeScenarios": [
