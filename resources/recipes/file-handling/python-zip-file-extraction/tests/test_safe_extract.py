@@ -1,3 +1,6 @@
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,6 +13,8 @@ from safe_extract import run_manifest, safe_extract
 
 
 FIXTURES = Path(__file__).parents[1] / "fixtures"
+RESOURCE_ROOT = Path(__file__).parents[1]
+EXAMPLE = RESOURCE_ROOT / "examples" / "basic_usage.py"
 
 
 class SafeExtractTests(unittest.TestCase):
@@ -43,6 +48,24 @@ class SafeExtractTests(unittest.TestCase):
                 archive.writestr("folder/../escape.txt", b"bad")
             report = safe_extract(archive_path, Path(temp_dir) / "output")
             self.assertEqual(report.decision, "rejected")
+
+    def test_versioned_basic_example_extracts_fixture(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            workspace = Path(temp_dir)
+            shutil.copy2(FIXTURES / "basic.zip", workspace / "upload.zip")
+            environment = os.environ.copy()
+            environment["PYTHONPATH"] = str(RESOURCE_ROOT)
+            result = subprocess.run(
+                [sys.executable, str(EXAMPLE)],
+                cwd=workspace,
+                env=environment,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "Extracted 1 files")
 
 
 if __name__ == "__main__":
