@@ -1,90 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="375" height="880" viewBox="0 0 375 880">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="18" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#101828" text-anchor="start">Notification delivery matrix</text>
-<text x="18" y="52" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-15; two instances per backend</text>
-<text x="18" y="78" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828" text-anchor="start">Node.js</text>
-<circle cx="29" cy="102" r="5" fill="#16803c"/>
-<text x="48" y="106" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">room fan-out</text>
-<text x="350" y="106" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="126" r="5" fill="#16803c"/>
-<text x="48" y="130" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">user target</text>
-<text x="350" y="130" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="150" r="5" fill="#16803c"/>
-<text x="48" y="154" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">offline loss</text>
-<text x="350" y="154" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="174" r="5" fill="#16803c"/>
-<text x="48" y="178" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">same replay</text>
-<text x="350" y="178" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="198" r="5" fill="#16803c"/>
-<text x="48" y="202" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">sibling replay</text>
-<text x="350" y="202" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="222" r="5" fill="#16803c"/>
-<text x="48" y="226" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">dedupe</text>
-<text x="350" y="226" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="246" r="5" fill="#16803c"/>
-<text x="48" y="250" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">expired gap</text>
-<text x="350" y="250" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="270" r="5" fill="#16803c"/>
-<text x="48" y="274" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">auth close</text>
-<text x="350" y="274" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="294" r="5" fill="#16803c"/>
-<text x="48" y="298" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">failover</text>
-<text x="350" y="298" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<text x="18" y="338" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828" text-anchor="start">Python</text>
-<circle cx="29" cy="362" r="5" fill="#16803c"/>
-<text x="48" y="366" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">room fan-out</text>
-<text x="350" y="366" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="386" r="5" fill="#16803c"/>
-<text x="48" y="390" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">user target</text>
-<text x="350" y="390" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="410" r="5" fill="#16803c"/>
-<text x="48" y="414" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">offline loss</text>
-<text x="350" y="414" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="434" r="5" fill="#16803c"/>
-<text x="48" y="438" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">same replay</text>
-<text x="350" y="438" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="458" r="5" fill="#16803c"/>
-<text x="48" y="462" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">sibling replay</text>
-<text x="350" y="462" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="482" r="5" fill="#16803c"/>
-<text x="48" y="486" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">dedupe</text>
-<text x="350" y="486" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="506" r="5" fill="#16803c"/>
-<text x="48" y="510" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">expired gap</text>
-<text x="350" y="510" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="530" r="5" fill="#16803c"/>
-<text x="48" y="534" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">auth close</text>
-<text x="350" y="534" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="554" r="5" fill="#16803c"/>
-<text x="48" y="558" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">failover</text>
-<text x="350" y="558" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<text x="18" y="598" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828" text-anchor="start">Java</text>
-<circle cx="29" cy="622" r="5" fill="#16803c"/>
-<text x="48" y="626" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">room fan-out</text>
-<text x="350" y="626" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="646" r="5" fill="#16803c"/>
-<text x="48" y="650" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">user target</text>
-<text x="350" y="650" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="670" r="5" fill="#16803c"/>
-<text x="48" y="674" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">offline loss</text>
-<text x="350" y="674" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="694" r="5" fill="#16803c"/>
-<text x="48" y="698" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">same replay</text>
-<text x="350" y="698" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="718" r="5" fill="#16803c"/>
-<text x="48" y="722" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">sibling replay</text>
-<text x="350" y="722" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="742" r="5" fill="#16803c"/>
-<text x="48" y="746" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">dedupe</text>
-<text x="350" y="746" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="766" r="5" fill="#16803c"/>
-<text x="48" y="770" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">expired gap</text>
-<text x="350" y="770" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="790" r="5" fill="#16803c"/>
-<text x="48" y="794" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">auth close</text>
-<text x="350" y="794" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<circle cx="29" cy="814" r="5" fill="#16803c"/>
-<text x="48" y="818" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">failover</text>
-<text x="350" y="818" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
-<text x="18" y="862" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">27/27 checks passed · run 20261215034706</text>
+<text x="18" y="52" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-15; two instances per backend</text>
+<text x="18" y="78" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#101828" text-anchor="start">Node.js</text>
+<circle cx="29" cy="104" r="5" fill="#16803c"/>
+<text x="48" y="108" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">room fan-out</text>
+<text x="350" y="108" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="128" r="5" fill="#16803c"/>
+<text x="48" y="132" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">user target</text>
+<text x="350" y="132" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="152" r="5" fill="#16803c"/>
+<text x="48" y="156" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">offline loss</text>
+<text x="350" y="156" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="176" r="5" fill="#16803c"/>
+<text x="48" y="180" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">same replay</text>
+<text x="350" y="180" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="200" r="5" fill="#16803c"/>
+<text x="48" y="204" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">sibling replay</text>
+<text x="350" y="204" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="224" r="5" fill="#16803c"/>
+<text x="48" y="228" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">dedupe</text>
+<text x="350" y="228" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="248" r="5" fill="#16803c"/>
+<text x="48" y="252" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">expired gap</text>
+<text x="350" y="252" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="272" r="5" fill="#16803c"/>
+<text x="48" y="276" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">auth close</text>
+<text x="350" y="276" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="296" r="5" fill="#16803c"/>
+<text x="48" y="300" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">failover</text>
+<text x="350" y="300" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<text x="18" y="340" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#101828" text-anchor="start">Python</text>
+<circle cx="29" cy="366" r="5" fill="#16803c"/>
+<text x="48" y="370" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">room fan-out</text>
+<text x="350" y="370" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="390" r="5" fill="#16803c"/>
+<text x="48" y="394" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">user target</text>
+<text x="350" y="394" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="414" r="5" fill="#16803c"/>
+<text x="48" y="418" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">offline loss</text>
+<text x="350" y="418" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="438" r="5" fill="#16803c"/>
+<text x="48" y="442" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">same replay</text>
+<text x="350" y="442" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="462" r="5" fill="#16803c"/>
+<text x="48" y="466" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">sibling replay</text>
+<text x="350" y="466" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="486" r="5" fill="#16803c"/>
+<text x="48" y="490" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">dedupe</text>
+<text x="350" y="490" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="510" r="5" fill="#16803c"/>
+<text x="48" y="514" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">expired gap</text>
+<text x="350" y="514" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="534" r="5" fill="#16803c"/>
+<text x="48" y="538" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">auth close</text>
+<text x="350" y="538" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="558" r="5" fill="#16803c"/>
+<text x="48" y="562" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">failover</text>
+<text x="350" y="562" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<text x="18" y="602" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#101828" text-anchor="start">Java</text>
+<circle cx="29" cy="628" r="5" fill="#16803c"/>
+<text x="48" y="632" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">room fan-out</text>
+<text x="350" y="632" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="652" r="5" fill="#16803c"/>
+<text x="48" y="656" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">user target</text>
+<text x="350" y="656" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="676" r="5" fill="#16803c"/>
+<text x="48" y="680" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">offline loss</text>
+<text x="350" y="680" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="700" r="5" fill="#16803c"/>
+<text x="48" y="704" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">same replay</text>
+<text x="350" y="704" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="724" r="5" fill="#16803c"/>
+<text x="48" y="728" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">sibling replay</text>
+<text x="350" y="728" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="748" r="5" fill="#16803c"/>
+<text x="48" y="752" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">dedupe</text>
+<text x="350" y="752" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="772" r="5" fill="#16803c"/>
+<text x="48" y="776" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">expired gap</text>
+<text x="350" y="776" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="796" r="5" fill="#16803c"/>
+<text x="48" y="800" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">auth close</text>
+<text x="350" y="800" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<circle cx="29" cy="820" r="5" fill="#16803c"/>
+<text x="48" y="824" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">failover</text>
+<text x="350" y="824" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c" text-anchor="end">PASS</text>
+<text x="18" y="868" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">27/27 checks passed · run 20261215034706</text>
 </svg>

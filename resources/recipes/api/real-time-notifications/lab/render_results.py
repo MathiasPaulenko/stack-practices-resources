@@ -113,22 +113,22 @@ def render_matrix(data: dict) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         text(18, 30, "Notification delivery matrix", 18, INK, 700),
-        text(18, 52, f"Measured {measured}; two instances per backend", 12),
+        text(18, 52, f"Measured {measured}; two instances per backend", 13),
     ]
     y = 78
     for name, backend in backend_items:
-        rows.append(text(18, y, BACKEND_LABELS.get(name, name), 15, INK, 700))
-        y += 28
+        rows.append(text(18, y, BACKEND_LABELS.get(name, name), 16, INK, 700))
+        y += 30
         results = {item["id"]: item for item in backend["scenarios"]}
         for scenario_id, label in SCENARIOS:
             result = results.get(scenario_id, {"passed": False})
             color = PASS if result["passed"] else FAIL
             rows.append(f'<circle cx="29" cy="{y - 4}" r="5" fill="{color}"/>')
-            rows.append(text(48, y, label, 12, INK, 700))
-            rows.append(text(350, y, "PASS" if result["passed"] else "FAIL", 12, color, 700, "end"))
+            rows.append(text(48, y, label, 13, INK, 700))
+            rows.append(text(350, y, "PASS" if result["passed"] else "FAIL", 13, color, 700, "end"))
             y += 24
         y += 16
-    rows.append(text(18, y + 4, f"{data['totals']['passed']}/{data['totals']['total']} checks passed · run {data['runId']}", 12, INK, 700))
+    rows.append(text(18, y + 4, f"{data['totals']['passed']}/{data['totals']['total']} checks passed · run {data['runId']}", 13, INK, 700))
     rows.append("</svg>")
     write(RESULTS / "notification-delivery-matrix-mobile.svg", "\n".join(rows))
 
@@ -176,7 +176,7 @@ def render_timeline(data: dict) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         text(18, 30, "Cursor reconnect timeline", 18, INK, 700),
-        text(18, 52, f"Measured {measured}", 12),
+        text(18, 52, f"Measured {measured}", 13),
         f'<line x1="{x}" y1="{top}" x2="{x}" y2="{bottom}" stroke="{GRID}" stroke-width="2"/>',
     ]
     previous_label_y = top - 32
@@ -187,8 +187,8 @@ def render_timeline(data: dict) -> None:
         color = BLUE if index < 2 else AMBER if index < 4 else PASS
         rows.append(f'<circle cx="{x}" cy="{yy}" r="6" fill="{color}"/>')
         rows.append(f'<line x1="{x + 6}" y1="{yy}" x2="137" y2="{label_y}" stroke="{color}" stroke-width="1"/>')
-        rows.append(text(145, label_y + 4, short_event(event["event"]), 12, color, 700))
-        rows.append(text(356, label_y + 4, f"+{event['elapsedMs']} ms", 12, MUTED, 400, "end"))
+        rows.append(text(145, label_y + 4, short_event(event["event"]), 13, color, 700))
+        rows.append(text(356, label_y + 4, f"+{event['elapsedMs']} ms", 13, MUTED, 400, "end"))
     rows.append(text(18, 545, "lastSeen made the cursor portable across instances.", 13, INK, 700))
     rows.append("</svg>")
     write(RESULTS / "notification-reconnect-timeline-mobile.svg", "\n".join(rows))
