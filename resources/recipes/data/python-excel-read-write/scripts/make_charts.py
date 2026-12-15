@@ -122,15 +122,18 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
     date = data.get("measured_at", "")[:10]
 
     if mobile:
-        width, height = 640, 1120
+        width, height = 360, 986
         panel_positions = {
-            "read_memory": (34, 108),
-            "write_memory": (34, 342),
-            "read_time": (34, 576),
-            "write_time": (34, 810),
+            "read_memory": (18, 118),
+            "write_memory": (18, 338),
+            "read_time": (18, 558),
+            "write_time": (18, 778),
         }
-        panel_w, panel_h = 572, 190
-        title_size, subtitle_size = 17, 10.5
+        panel_w, panel_h = 342, 180
+        title_size, subtitle_size = 15, 9.5
+        panel_title_size = 11
+        tick_size, axis_size, endpoint_size, source_size = 8.5, 9, 9.8, 8.5
+        endpoint_gap = 11
     else:
         width, height = 1180, 790
         panel_positions = {
@@ -141,13 +144,22 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
         }
         panel_w, panel_h = 500, 250
         title_size, subtitle_size = 22, 13
+        panel_title_size = 14
+        tick_size, axis_size, endpoint_size, source_size = 10, 10.5, 10.8, 10.5
+        endpoint_gap = 15
 
     parts = svg_open(width, height)
-    text(parts, 28, 38, labels["title"], size=title_size, weight="600")
-    subtitle_width = 100 if mobile else 140
-    subtitle_lines = textwrap.wrap(labels["subtitle"], width=subtitle_width) if mobile else [labels["subtitle"]]
-    for line_index, line in enumerate(subtitle_lines):
-        text(parts, 28, 60 + line_index * 14, line, size=subtitle_size, fill=MUTED)
+    if mobile:
+        title_lines = textwrap.wrap(labels["title"], width=46)
+        for line_index, line in enumerate(title_lines):
+            text(parts, 20, 30 + line_index * 19, line, size=title_size, weight="600")
+        subtitle_lines = textwrap.wrap(labels["subtitle"], width=64)
+        subtitle_top = 30 + (len(title_lines) - 1) * 19 + 18
+        for line_index, line in enumerate(subtitle_lines):
+            text(parts, 20, subtitle_top + line_index * 13, line, size=subtitle_size, fill=MUTED)
+    else:
+        text(parts, 28, 38, labels["title"], size=title_size, weight="600")
+        text(parts, 28, 60, labels["subtitle"], size=subtitle_size, fill=MUTED)
 
     def panel_metric(item: dict, metric: str) -> float:
         if metric == "memory":
@@ -157,7 +169,7 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
     def draw_panel(key: str, operations: list[str], metric: str) -> None:
         x0, y0 = panel_positions[key]
         title = labels[key]
-        text(parts, x0, y0, title, size=14, weight="600")
+        text(parts, x0, y0, title, size=panel_title_size, weight="600")
 
         points = {}
         values = []
@@ -176,9 +188,9 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
 
         min_value = min(values) * 0.82
         max_value = max(values) * 1.18
-        plot_x = x0 + (48 if mobile else 54)
+        plot_x = x0 + (40 if mobile else 54)
         plot_y = y0 + 22
-        plot_w = panel_w - (230 if mobile else 225)
+        plot_w = panel_w - (190 if mobile else 225)
         plot_h = panel_h - 62
         x_positions = [plot_x + 22, plot_x + plot_w - 22]
 
@@ -190,12 +202,12 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
             y = ymap(tick)
             parts.append(f'<line x1="{plot_x}" y1="{y:.1f}" x2="{plot_x + plot_w}" y2="{y:.1f}" stroke="{GRID}" stroke-width="0.8"/>')
             label = fmt_memory(tick) if metric == "memory" else fmt_time(tick)
-            text(parts, plot_x - 7, y + 4, label, size=10, fill=MUTED, anchor="end")
+            text(parts, plot_x - 7, y + 4, label, size=tick_size, fill=MUTED, anchor="end")
         parts.append(f'<rect x="{plot_x}" y="{plot_y}" width="{plot_w}" height="{plot_h}" fill="none" stroke="{GRID}"/>')
         for x, rows in zip(x_positions, sizes):
             parts.append(f'<line x1="{x}" y1="{plot_y}" x2="{x}" y2="{plot_y + plot_h}" stroke="{GRID}" stroke-width="0.5"/>')
             row_label = f"{rows // 1000}K"
-            text(parts, x, plot_y + plot_h + 18, row_label, size=10.5, fill=MUTED, anchor="middle")
+            text(parts, x, plot_y + plot_h + 18, row_label, size=axis_size, fill=MUTED, anchor="middle")
 
         endpoint_labels = []
         for operation, pair in points.items():
@@ -213,7 +225,7 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
             endpoint_labels.append([coords[1][1], operation, f"{labels['labels'][operation]} · {value_label}", color])
 
         endpoint_labels.sort()
-        min_gap = 14 if mobile else 15
+        min_gap = endpoint_gap
         for index in range(1, len(endpoint_labels)):
             if endpoint_labels[index][0] - endpoint_labels[index - 1][0] < min_gap:
                 endpoint_labels[index][0] = endpoint_labels[index - 1][0] + min_gap
@@ -223,14 +235,19 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
             for label in endpoint_labels:
                 label[0] -= overflow
         for y, _, label, color in endpoint_labels:
-            text(parts, plot_x + plot_w + 8, y + 4, label, size=10.2 if mobile else 10.8, fill=color)
+            text(parts, plot_x + plot_w + 8, y + 4, label, size=endpoint_size, fill=color)
 
     draw_panel("read_memory", READ_OPS, "memory")
     draw_panel("write_memory", WRITE_OPS, "memory")
     draw_panel("read_time", READ_OPS, "time")
     draw_panel("write_time", WRITE_OPS, "time")
 
-    text(parts, 28, height - 14, labels["source"].format(date=date), size=10.5, fill=MUTED)
+    if mobile:
+        source_lines = textwrap.wrap(labels["source"].format(date=date), width=76)
+        for line_index, line in enumerate(source_lines):
+            text(parts, 20, height - 14 - (len(source_lines) - 1 - line_index) * 12, line, size=source_size, fill=MUTED)
+    else:
+        text(parts, 28, height - 14, labels["source"].format(date=date), size=source_size, fill=MUTED)
     parts.append("</svg>")
     return "\n".join(parts)
 
