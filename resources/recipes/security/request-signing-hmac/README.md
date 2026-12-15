@@ -17,7 +17,7 @@ python run_conformance.py
 Expected output:
 
 ```text
-hmac 20/20 language checks, 5/5 interop vectors, 7/7 negative scenarios; sigv4 34/34 vectors
+hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 7/7 negative scenarios; sigv4 34/34 vectors
 ```
 
 Python and Node run locally. If `javac` or `go` are not installed, the harness uses the local Docker images `eclipse-temurin:21-jdk` and `golang:1.25-alpine` with this directory mounted at `/work`.

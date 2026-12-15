@@ -38,9 +38,9 @@ def conformance_desktop(lang, matrix):
     es = lang == "es"
     title = "Conformidad del contrato HMAC" if es else "HMAC contract conformance"
     subtitle = "Mismos vectores golden, misma firma en los cuatro lenguajes" if es else "Same golden vectors, same signature in four languages"
-    negative = "Escenarios negativos rechazados" if es else "Negative scenarios rejected"
+    negative = "Resultados de escenarios de comportamiento" if es else "Behavior scenario outcomes"
     labels = {"python": "Python", "javascript": "JavaScript", "java": "Java", "go": "Go"}
-    out = svg_open(760, 430)
+    out = svg_open(760, 470)
     out += text(32, 42, title, 24, 800)
     out += text(32, 66, subtitle, 14, 400, MUTED)
     x0, y0, row_h = 32, 98, 38
@@ -68,13 +68,13 @@ def conformance_desktop(lang, matrix):
         line = f"{summary['languageChecksPassed']}/{summary['languageChecks']} comprobaciones · {summary['interopVectorsPassed']}/{summary['interopVectors']} vectores interoperables"
     out += badge(32, 300, line, width=360)
     out += text(32, 352, negative, 15, 800)
-    scenarios = matrix["negativeScenarios"]
+    scenarios = matrix["behaviorScenarios"]
     for i, scenario in enumerate(scenarios):
         col = i % 2
         row = i // 2
         x = 32 + col * 350
         y = 366 + row * 22
-        state = "rechazado" if es else "rejected"
+        state = ("aceptado" if es else "accepted") if scenario["expected"] else ("rechazado" if es else "rejected")
         label = scenario["id"] if len(scenario["id"]) < 34 else scenario["id"][:31] + "…"
         out += text(x, y, label, 11, 500)
         out += text(x + 285, y, state, 11, 800, GREEN)
@@ -104,9 +104,12 @@ def conformance_mobile(lang, matrix):
         y += 82
     summary = matrix["summary"]
     line = f"{summary['negativeScenariosPassed']}/{summary['negativeScenarios']} negative scenarios rejected"
+    control = f"{summary['positiveControlsPassed']}/{summary['positiveControls']} positive controls accepted"
     if es:
         line = f"{summary['negativeScenariosPassed']}/{summary['negativeScenarios']} escenarios negativos rechazados"
-    out += badge(24, y + 8, line, width=310)
+        control = f"{summary['positiveControlsPassed']}/{summary['positiveControls']} controles positivos aceptados"
+    out += badge(24, y + 8, line, width=350)
+    out += badge(24, y + 40, control, width=350)
     out += "</svg>\n"
     return out
 

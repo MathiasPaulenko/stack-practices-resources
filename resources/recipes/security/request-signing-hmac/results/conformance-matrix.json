@@ -1,4 +1,51 @@
 {
+  "behaviorScenarios": [
+    {
+      "actual": true,
+      "expected": true,
+      "id": "valid-control"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "reordered-query-parameters"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "json-body-whitespace-mutation"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "plus-is-not-percent-encoded-space"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "stale-timestamp"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "future-timestamp"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "missing-signature-header"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "truncated-signature"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "wrong-secret"
+    }
+  ],
   "conformance": [
     {
       "canonicalMatches": true,
@@ -212,43 +259,6 @@
     },
     "vectors": 5
   },
-  "negativeScenarios": [
-    {
-      "actual": true,
-      "expected": true,
-      "id": "valid-control"
-    },
-    {
-      "actual": true,
-      "expected": true,
-      "id": "reordered-query-parameters"
-    },
-    {
-      "actual": false,
-      "expected": false,
-      "id": "json-body-whitespace-mutation"
-    },
-    {
-      "actual": false,
-      "expected": false,
-      "id": "plus-is-not-percent-encoded-space"
-    },
-    {
-      "actual": false,
-      "expected": false,
-      "id": "stale-timestamp"
-    },
-    {
-      "actual": false,
-      "expected": false,
-      "id": "truncated-signature"
-    },
-    {
-      "actual": false,
-      "expected": false,
-      "id": "wrong-secret"
-    }
-  ],
   "summary": {
     "exampleUsagePassed": true,
     "interopVectors": 5,
@@ -257,6 +267,8 @@
     "languageChecksPassed": 20,
     "negativeScenarios": 7,
     "negativeScenariosPassed": 7,
-    "pass": true
+    "pass": true,
+    "positiveControls": 2,
+    "positiveControlsPassed": 2
   }
 }

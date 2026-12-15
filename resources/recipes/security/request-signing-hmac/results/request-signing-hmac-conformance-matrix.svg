@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img">
-<rect width="760" height="430" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img">
+<rect width="760" height="470" fill="#ffffff"/>
 <text x="32" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="start">HMAC contract conformance</text>
 <text x="32" y="66" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6b82" text-anchor="start">Same golden vectors, same signature in four languages</text>
 <text x="40" y="88" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#5d6b82" text-anchor="start">vector</text>
@@ -39,19 +39,23 @@
 <text x="669.5" y="267" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#15803d" text-anchor="middle">✓</text>
 <rect x="32" y="300" width="360" height="24" rx="12" fill="#dcfce7"/>
 <text x="212.0" y="316" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">20/20 checks · 5/5 interop vectors</text>
-<text x="32" y="352" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#172033" text-anchor="start">Negative scenarios rejected</text>
+<text x="32" y="352" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#172033" text-anchor="start">Behavior scenario outcomes</text>
 <text x="32" y="366" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">valid-control</text>
-<text x="317" y="366" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
+<text x="317" y="366" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">accepted</text>
 <text x="382" y="366" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">reordered-query-parameters</text>
-<text x="667" y="366" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
+<text x="667" y="366" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">accepted</text>
 <text x="32" y="388" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">json-body-whitespace-mutation</text>
 <text x="317" y="388" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
 <text x="382" y="388" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">plus-is-not-percent-encoded-space</text>
 <text x="667" y="388" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
 <text x="32" y="410" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">stale-timestamp</text>
 <text x="317" y="410" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
-<text x="382" y="410" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">truncated-signature</text>
+<text x="382" y="410" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">future-timestamp</text>
 <text x="667" y="410" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
-<text x="32" y="432" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">wrong-secret</text>
+<text x="32" y="432" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">missing-signature-header</text>
 <text x="317" y="432" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
+<text x="382" y="432" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">truncated-signature</text>
+<text x="667" y="432" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
+<text x="32" y="454" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#172033" text-anchor="start">wrong-secret</text>
+<text x="317" y="454" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#15803d" text-anchor="start">rejected</text>
 </svg>

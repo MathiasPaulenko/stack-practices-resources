@@ -78,6 +78,8 @@ def negative_scenarios(vector: dict) -> list[dict]:
         {"id": "json-body-whitespace-mutation", "expected": False, "actual": check(body=b'{"item":"book", "qty":1}')},
         {"id": "plus-is-not-percent-encoded-space", "expected": False, "actual": check(query="b=two+words&a=1&a=2")},
         {"id": "stale-timestamp", "expected": False, "actual": check(now=timestamp + timedelta(seconds=301))},
+        {"id": "future-timestamp", "expected": False, "actual": check(now=timestamp - timedelta(seconds=301))},
+        {"id": "missing-signature-header", "expected": False, "actual": check(signature="")},
         {"id": "truncated-signature", "expected": False, "actual": check(signature=vector["signature"][:-2])},
         {"id": "wrong-secret", "expected": False, "actual": check(secret="wrong-secret")},
     ]
@@ -132,14 +134,16 @@ def main() -> None:
         },
         "conformance": conformance_rows,
         "interop": interop,
-        "negativeScenarios": scenarios,
+        "behaviorScenarios": scenarios,
         "summary": {
             "languageChecks": len(conformance_rows),
             "languageChecksPassed": sum(row["pass"] for row in conformance_rows),
             "interopVectorsPassed": sum(row["pass"] for row in interop),
             "interopVectors": len(interop),
-            "negativeScenariosPassed": sum(row["expected"] == row["actual"] for row in scenarios),
-            "negativeScenarios": len(scenarios),
+            "positiveControlsPassed": sum(row["expected"] == row["actual"] for row in scenarios if row["expected"]),
+            "positiveControls": sum(1 for row in scenarios if row["expected"]),
+            "negativeScenariosPassed": sum(row["expected"] == row["actual"] for row in scenarios if not row["expected"]),
+            "negativeScenarios": sum(1 for row in scenarios if not row["expected"]),
             "exampleUsagePassed": usage_passed,
             "pass": all(row["pass"] for row in conformance_rows) and all(row["pass"] for row in interop) and scenarios_passed and usage_passed,
         },
@@ -156,9 +160,10 @@ def main() -> None:
 
     summary = matrix["summary"]
     print(
-        "hmac {}/{} language checks, {}/{} interop vectors, {}/{} negative scenarios; sigv4 {}/{} vectors".format(
+        "hmac {}/{} language checks, {}/{} interop vectors, {}/{} positive controls, {}/{} negative scenarios; sigv4 {}/{} vectors".format(
             summary["languageChecksPassed"], summary["languageChecks"],
             summary["interopVectorsPassed"], summary["interopVectors"],
+            summary["positiveControlsPassed"], summary["positiveControls"],
             summary["negativeScenariosPassed"], summary["negativeScenarios"],
             sigv4["passed"], sigv4["vectors"],
         )
