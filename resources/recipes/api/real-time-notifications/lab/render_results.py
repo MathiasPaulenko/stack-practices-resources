@@ -94,7 +94,7 @@ def render_matrix(data: dict) -> None:
     rows.append("</svg>")
     write(RESULTS / "notification-delivery-matrix.svg", "\n".join(rows))
 
-    width, height = 375, 800
+    width, height = 375, 880
     rows = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
