@@ -1,0 +1,101 @@
+[
+  {
+    "case": "absolute",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "unsafe path: /absolute.txt",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "basic",
+    "expected": "accepted",
+    "decision": "accepted",
+    "reason": "policy passed",
+    "bytes_written_before_rejection": 4,
+    "files_created": 1,
+    "destination_exists": true
+  },
+  {
+    "case": "corrupt",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "File is not a zip file",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "dotted-name",
+    "expected": "accepted",
+    "decision": "accepted",
+    "reason": "policy passed",
+    "bytes_written_before_rejection": 5,
+    "files_created": 1,
+    "destination_exists": true
+  },
+  {
+    "case": "duplicate",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "duplicate entry: result.txt",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "nested",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "nested archive: inner.zip",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "oversized",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "declared size too large: 33 bytes (max 32)",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "ratio",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "compression ratio too high: zeros.txt",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "too-many-entries",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "too many entries: 5 (max 4)",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "traversal",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "unsafe path: ../escape.txt",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  },
+  {
+    "case": "windows-drive",
+    "expected": "rejected",
+    "decision": "rejected",
+    "reason": "drive path: C:/escape.txt",
+    "bytes_written_before_rejection": 0,
+    "files_created": 0,
+    "destination_exists": false
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "generated": "2026-12-15",
+  "policy": {
+    "max_entries": 4,
+    "max_total_size": 32,
+    "max_compression_ratio": 50
+  },
+  "cases": [
+    {
+      "name": "absolute",
+      "file": "absolute.zip",
+      "expected": "rejected",
+      "sha256": "57558c80b78972ced0cbf65f8ec242c90c88742fb85d6d31fa9352eee6b9db88",
+      "compressed_bytes": 133
+    },
+    {
+      "name": "basic",
+      "file": "basic.zip",
+      "expected": "accepted",
+      "sha256": "272447abf9ba19fdc8a9a230da02bd0c2c56956a29ff5b74811a134bd23402af",
+      "compressed_bytes": 140
+    },
+    {
+      "name": "corrupt",
+      "file": "corrupt.zip",
+      "expected": "rejected",
+      "sha256": "6b73de250c0513b43e61962e67def702c95e0d337fcdef59d3e6c2c672e3ea2b",
+      "compressed_bytes": 17
+    },
+    {
+      "name": "dotted-name",
+      "file": "dotted-name.zip",
+      "expected": "accepted",
+      "sha256": "2c6bc3f2d970bf32a8c87d96f42f21fd5714d109de81d448c540d93d9adf8537",
+      "compressed_bytes": 127
+    },
+    {
+      "name": "duplicate",
+      "file": "duplicate.zip",
+      "expected": "rejected",
+      "sha256": "694063a225c0643363b552a5223ce65bb1a01f3022991b6caeea252cfdae4a1a",
+      "compressed_bytes": 229
+    },
+    {
+      "name": "nested",
+      "file": "nested.zip",
+      "expected": "rejected",
+      "sha256": "8f1c30102190ed27ae0e3c1c1355a8ee99e489732aff13e9dfd8a8690d9a40e3",
+      "compressed_bytes": 131
+    },
+    {
+      "name": "oversized",
+      "file": "oversized.zip",
+      "expected": "rejected",
+      "sha256": "2431614b84c26537a970dcda13444a36cd409e322f7d6ed4d255cdd697069f9a",
+      "compressed_bytes": 121
+    },
+    {
+      "name": "ratio",
+      "file": "ratio.zip",
+      "expected": "rejected",
+      "sha256": "d624d9e8faf94edb3515db1ffc6a89b268b9dd8221d0ed76eda213ee790e4a35",
+      "compressed_bytes": 137
+    },
+    {
+      "name": "too-many-entries",
+      "file": "too-many-entries.zip",
+      "expected": "rejected",
+      "sha256": "06ded39df195c568319cd2ea6134e68dfb02fe42811a99fb465555bf8227671b",
+      "compressed_bytes": 467
+    },
+    {
+      "name": "traversal",
+      "file": "traversal.zip",
+      "expected": "rejected",
+      "sha256": "f9c32afc427f25d082b02b8724cdbd59c22cccd01b050c58b9a9a118c6593fe0",
+      "compressed_bytes": 133
+    },
+    {
+      "name": "windows-drive",
+      "file": "windows-drive.zip",
+      "expected": "rejected",
+      "sha256": "f19477bdf3d75b61d416f70fb87242b23392443c2ad7da0e55a767b7a6471283",
+      "compressed_bytes": 133
+    }
+  ]
+}

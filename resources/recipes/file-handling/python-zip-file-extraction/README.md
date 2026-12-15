@@ -1,34 +1,35 @@
-# Safe Zip Extraction — Companion Code
+# Safely Extract Zip Files with Python
 
-Runnable version of the validation helpers from the
-[Safely Extract Zip Files with Python](https://stackpractices.com/recipes/python-zip-file-extraction/)
-recipe on StackPractices.
+This companion contains the bounded extractor and the fixture corpus used by the
+StackPractices recipe:
+
+<https://stackpractices.com/recipes/python-zip-file-extraction/>
 
 ## Files
 
-| File | Description |
-|------|-------------|
-| `safe_extract.py` | `validate_zip` (count + size + suspicious-path checks), `safe_extract` (path traversal guard via `relative_to`), `check_duplicates`, `quarantine_zip`, and a `unittest` suite covering normal, traversal, absolute-path, oversized and duplicate-entry archives |
+- `safe_extract.py`: standard-library extractor, central-directory policy checks,
+  atomic staging, and result-matrix runner.
+- `tools/build_fixtures.py`: generates the ZIP corpus and SHA-256 manifest.
+- `tools/render_results_chart.py`: renders the decision distribution from
+  `evidence/results.json` as dependency-free SVG.
+- `fixtures/`: small archives for traversal, absolute and drive paths, duplicate
+  entries, size and ratio limits, nested archives, corruption, and valid names.
+- `tests/test_safe_extract.py`: four `unittest` cases covering the contract.
+- `evidence/results.json`: output from the recorded fixture run.
+- `evidence/results-chart*.svg`: EN/ES desktop and mobile charts derived from
+  the result matrix.
 
-## Requirements
+## Run
 
-- Python 3.10+ — no external dependencies.
-
-## Usage
-
-```python
-from safe_extract import safe_extract, validate_zip
-
-validate_zip("upload.zip", max_files=1000, max_total_size_mb=500)
-count = safe_extract("upload.zip", "output_dir")
+```text
+python tools/build_fixtures.py
+python -m unittest discover -s tests -v
+python safe_extract.py --fixtures fixtures/manifest.json --out evidence/results.json
+python tools/render_results_chart.py
 ```
 
-## Notes
-
-- `is_safe_path` uses `Path.relative_to` (Python 3.9+) instead of a string
-  `startswith` check, so it behaves correctly with Windows path separators
-  and resolves symlinks before comparing.
-- Validation happens before any byte is written to disk — a rejected
-  archive leaves the target directory untouched.
-- Quarantine rejected archives rather than deleting them if you need the
-  evidence for incident response.
+The fixture policy uses deliberately small limits (`4` entries, `32` declared
+bytes, and a `50x` compression ratio) so the lab is safe to run locally. Adjust
+these values for a real application based on its input contract. The extractor
+also counts bytes read during extraction; metadata checks alone are not a complete
+ZIP-bomb defense.

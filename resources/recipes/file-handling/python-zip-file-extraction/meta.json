@@ -1,14 +1,14 @@
 {
-  "title": "Safe Zip Extraction — Companion Code",
-  "title_es": "Extracción Segura de Zips — Código complementario",
-  "description": "Runnable safe zip extraction module in Python: path traversal validation, file count and size caps, duplicate-entry detection, and quarantine — with a unittest suite covering malicious archives.",
-  "description_es": "Módulo ejecutable de extracción segura de zips en Python: validación de path traversal, límites de cantidad y tamaño, detección de entradas duplicadas y cuarentena — con una suite unittest que cubre archivos maliciosos.",
+  "title": "Safely Extract Zip Files with Python",
+  "title_es": "Extraer Archivos Zip de Forma Segura con Python",
+  "description": "A reproducible lab for bounded ZIP extraction with Python's standard library.",
+  "description_es": "Un laboratorio reproducible para extraer ZIP con límites usando la biblioteca estándar de Python.",
   "type": "recipes",
   "topic": "file-handling",
   "slug": "python-zip-file-extraction",
   "source_urls": [
-    "https://stackpractices.com/recipes/python-zip-file-extraction/",
-    "https://stackpractices.com/es/recipes/python-zip-file-extraction/"
+    "https://docs.python.org/3/library/zipfile.html",
+    "https://best.openssf.org/Secure-Coding-Guide-for-Python/04_neutralization/pyscg-0012/"
   ],
   "language": "bilingual",
   "tags": [
@@ -22,7 +22,14 @@
   ],
   "files": [
     "safe_extract.py",
-    "README.md",
-    "README.es.md"
+    "tools/build_fixtures.py",
+    "tests/test_safe_extract.py",
+    "fixtures/manifest.json",
+    "evidence/results.json",
+    "evidence/results-chart.svg",
+    "evidence/results-chart-mobile.svg",
+    "evidence/results-chart.es.svg",
+    "evidence/results-chart-mobile.es.svg",
+    "tools/render_results_chart.py"
   ]
 }
