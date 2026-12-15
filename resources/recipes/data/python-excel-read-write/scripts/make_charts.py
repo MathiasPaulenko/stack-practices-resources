@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -129,7 +130,7 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
             "write_time": (34, 810),
         }
         panel_w, panel_h = 572, 190
-        title_size, subtitle_size = 19, 11
+        title_size, subtitle_size = 17, 10.5
     else:
         width, height = 1180, 790
         panel_positions = {
@@ -143,7 +144,10 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
 
     parts = svg_open(width, height)
     text(parts, 28, 38, labels["title"], size=title_size, weight="600")
-    text(parts, 28, 64, labels["subtitle"], size=subtitle_size, fill=MUTED)
+    subtitle_width = 100 if mobile else 140
+    subtitle_lines = textwrap.wrap(labels["subtitle"], width=subtitle_width) if mobile else [labels["subtitle"]]
+    for line_index, line in enumerate(subtitle_lines):
+        text(parts, 28, 60 + line_index * 14, line, size=subtitle_size, fill=MUTED)
 
     def panel_metric(item: dict, metric: str) -> float:
         if metric == "memory":
