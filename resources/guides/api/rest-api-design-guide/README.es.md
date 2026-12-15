@@ -45,7 +45,7 @@ mismo `results/wire-contract.json` byte por byte. Cubre:
 - `412` en una escritura con `If-Match` viejo
 - paginación por cursor continuando en `usr_003` después de `usr_002`
 - `429 + Retry-After` después de dos requests en la ventana determinista del demo
-- headers `Deprecation`, `Sunset` y `Link` al sucesor
+- sintaxis de fecha `Deprecation` de RFC 9745, `Sunset` y `Link` al sucesor
 
 ## Ejecutarlo manualmente
 

@@ -170,8 +170,8 @@ paths:
         "200":
           description: Legacy response with deprecation metadata
           headers:
-            Deprecation: { schema: { type: string } }
-            Sunset: { schema: { type: string } }
+            Deprecation: { schema: { type: string, example: "@1783728000" } }
+            Sunset: { schema: { type: string, example: "Sat, 31 Dec 2026 23:59:59 GMT" } }
             Link: { schema: { type: string } }
             X-Request-ID: { schema: { type: string } }
           content:

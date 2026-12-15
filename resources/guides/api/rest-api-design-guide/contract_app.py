@@ -177,7 +177,7 @@ def create_app(clock: Callable[[], float] = time.time) -> FastAPI:
         return JSONResponse(
             content={"data": users[:2], "next_cursor": None},
             headers={
-                "Deprecation": "true",
+                "Deprecation": "@1783728000",
                 "Sunset": "Sat, 31 Dec 2026 23:59:59 GMT",
                 "Link": '</v2/users>; rel="successor-version"',
             },

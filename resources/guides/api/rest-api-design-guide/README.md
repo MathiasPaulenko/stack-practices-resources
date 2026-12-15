@@ -44,7 +44,7 @@ The verification script is deterministic: repeated runs produce the same
 - `412` on a stale `If-Match` write
 - cursor pagination continuing at `usr_003` after `usr_002`
 - `429 + Retry-After` after two requests in the deterministic demo window
-- `Deprecation`, `Sunset`, and successor `Link` headers
+- RFC 9745 `Deprecation` date syntax, `Sunset`, and successor `Link` headers
 
 ## Run it manually
 

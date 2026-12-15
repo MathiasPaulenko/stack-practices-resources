@@ -142,7 +142,7 @@ def main() -> None:
     deprecated = client.get("/v1/legacy-users", headers={"X-Request-ID": "req_demo_deprecation"})
     scenarios.append(scenario("deprecated_endpoint", "GET /v1/legacy-users", deprecated))
     assert deprecated.status_code == 200
-    assert deprecated.headers["deprecation"] == "true"
+    assert deprecated.headers["deprecation"] == "@1783728000"
     assert "successor-version" in deprecated.headers["link"]
 
     payload = {
