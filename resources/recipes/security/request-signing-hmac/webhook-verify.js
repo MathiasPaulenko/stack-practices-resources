@@ -14,8 +14,13 @@ async function verifyWebhook(secret, req) {
   const nonce = req.headers['x-webhook-nonce'];
   const body = req.body;
 
+  if (!timestamp || !nonce) {
+    throw new Error('Missing timestamp or nonce');
+  }
+
+  const timestampSeconds = Number(timestamp);
   const now = Math.floor(Date.now() / 1000);
-  if (!timestamp || Math.abs(now - parseInt(timestamp, 10)) > REPLAY_WINDOW) {
+  if (!Number.isFinite(timestampSeconds) || Math.abs(now - timestampSeconds) > REPLAY_WINDOW) {
     throw new Error('Timestamp outside replay window');
   }
 

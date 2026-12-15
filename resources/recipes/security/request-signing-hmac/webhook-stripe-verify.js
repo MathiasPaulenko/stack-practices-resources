@@ -11,10 +11,10 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
         .filter(p => p.startsWith('v1='))
         .map(p => p.split('=')[1]);
 
-    if (!timestamp || signatures.length === 0) return false;
+    if (!timestamp || !/^\d+$/.test(timestamp) || signatures.length === 0) return false;
 
     // Reject stale timestamps (5 minute window)
-    const age = Math.floor(Date.now() / 1000) - parseInt(timestamp, 10);
+    const age = Math.floor(Date.now() / 1000) - Number(timestamp);
     if (age > 300 || age < -300) return false;
 
     // Stripe signs: timestamp + "." + raw body
@@ -23,11 +23,12 @@ export function verifyWebhook(rawBody, signatureHeader, secret) {
         .update(`${timestamp}.${rawBody}`, 'utf8')
         .digest('hex');
 
-    // timingSafeEqual throws on length mismatch — compare hex lengths first
-    return signatures.some(sig =>
-        sig.length === expected.length &&
-        crypto.timingSafeEqual(Buffer.from(sig, 'hex'), Buffer.from(expected, 'hex'))
-    );
+    // timingSafeEqual throws on length mismatch — validate hex before comparing
+    const expectedBytes = Buffer.from(expected, 'hex');
+    return signatures.some(sig => {
+        if (!/^[0-9a-fA-F]{64}$/.test(sig)) return false;
+        return crypto.timingSafeEqual(Buffer.from(sig, 'hex'), expectedBytes);
+    });
 }
 
 // Demo: sign a payload in Stripe's format, then verify it
