@@ -27,7 +27,7 @@ func main() {
 		Middleware:       lab.MiddlewareMatrix(),
 		LoggerComparison: lab.LoggerComparison(),
 		HTTP:             lab.HTTPMatrix(router, "demo-token"),
-		Shutdown:         lab.ShutdownProbe(),
+		Shutdown:         shutdownEvidence(),
 	}
 
 	if err := os.MkdirAll("evidence", 0o755); err != nil {
@@ -40,6 +40,13 @@ func main() {
 	writeText(filepath.Join("evidence", "logger-comparison.txt"), loggerTranscript(evidence))
 	writeText(filepath.Join("evidence", "shutdown-output.txt"), shutdownTranscript(evidence))
 	writeText(filepath.Join("evidence", "summary.txt"), summary(evidence))
+}
+
+func shutdownEvidence() lab.ShutdownResult {
+	if runtime.GOOS == "windows" {
+		return lab.ShutdownProbe()
+	}
+	return lab.SignalShutdownProbe()
 }
 
 func ginVersion() string {

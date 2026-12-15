@@ -46,7 +46,7 @@ Con un toolchain local de Go:
 sh scripts/capture-evidence.sh
 ```
 
-Con la imagen de contenedor pineada que se usó para la evidencia commiteada:
+Con la imagen de contenedor fijada que se usó para la evidencia commiteada:
 
 ```bash
 docker run --rm -v "$PWD:/src" -w /src golang:1.25.14-alpine sh scripts/capture-evidence.sh

@@ -55,5 +55,6 @@ authorization=Bearer demo-token
 request_body={"name":"alice","email":"alice@example.com","age":30}
 status=201
 x-request-id=req-create-valid
+location=/api/v1/users/1
 response_body={"id":1,"name":"alice","email":"alice@example.com","age":30}
 

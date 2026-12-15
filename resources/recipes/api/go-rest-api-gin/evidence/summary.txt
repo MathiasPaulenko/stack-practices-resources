@@ -25,5 +25,5 @@ gin.Default plus custom logger | lines=2
 gin.New plus custom logger | lines=1
 
 Shutdown
-events=handler-started,shutdown-started,shutdown-waiting,handler-released,client-status-200,shutdown-returned
+events=handler-started,sigterm-sent,shutdown-waiting,handler-released,client-status-200,shutdown-returned
 client_status=200

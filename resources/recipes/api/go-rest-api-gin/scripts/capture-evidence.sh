@@ -9,7 +9,7 @@ if go test -count=1 ./... > "$raw_output" 2>&1; then
 else
   test_status=1
 fi
-sed -E 's/[0-9]+\.[0-9]+s/elapsed/g' "$raw_output" > evidence/go-test-output.txt
+sed -E -e '/^go: downloading /d' -e 's/[0-9]+\.[0-9]+s/elapsed/g' "$raw_output" > evidence/go-test-output.txt
 rm "$raw_output"
 cat evidence/go-test-output.txt
 if [ "$test_status" -ne 0 ]; then
