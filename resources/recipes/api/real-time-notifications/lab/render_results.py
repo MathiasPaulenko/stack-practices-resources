@@ -217,7 +217,7 @@ def render_scaling(data: dict) -> None:
         y = baseline - value * scale
         rows.append(f'<line x1="72" y1="{y}" x2="720" y2="{y}" stroke="{GRID}" stroke-width="1"/>')
         rows.append(text(62, y + 4, str(value), 12, MUTED, 400, "end"))
-    rows.append(text(24, 116, "MiB at 10,000 targets", 12, MUTED, 700))
+    rows.append(text(720, 92, "MiB at 10,000 targets", 12, MUTED, 700, "end"))
 
     for index, sample in enumerate(samples):
         mib = sample["projectionFor10000Targets"]["usingMemoryUsageMiB"]
