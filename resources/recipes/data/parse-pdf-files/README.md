@@ -19,6 +19,12 @@ of this harness.
   `results/corpus-matrix.json` and `.csv`, with corpus hashes.
 - `run_ocr_demo.sh` — OCRs the scanned fixture with the official ocrmypdf
   Docker image and writes `results/scanned-ocr-output.pdf`.
+- `examples/` — the copyable snippets from the recipe page as runnable
+  scripts: `extract_tables_loop.py`, `crop_two_columns.py` and
+  `unlock_pikepdf.py`. Each runs against the real corpus.
+- `test_examples.py` — runs the three examples, checks their output and
+  byte-compares them against the inline blocks of the recipe page (EN and
+  ES), so drift in either direction fails loudly.
 - `results/` — committed outputs of the last run, so the evidence can be
   checked without re-running anything.
 
@@ -33,6 +39,7 @@ python run_benchmark.py     # writes results/python-results.json
 node run_benchmark.mjs      # writes results/node-results.json
 cd java && mvn -q compile exec:java && cd ..   # writes results/java-results.json
 python consolidate.py       # writes results/corpus-matrix.json/.csv
+python test_examples.py     # runs examples/ and byte-checks the page blocks
 ```
 
 The Java harness needs a JDK 21+ and Maven. The OCR demo needs Docker.

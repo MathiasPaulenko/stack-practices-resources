@@ -19,6 +19,12 @@ sale de este harness.
   y `.csv`, con los hashes del corpus.
 - `run_ocr_demo.sh` — aplica OCR al fixture escaneado con la imagen Docker
   oficial de ocrmypdf y escribe `results/scanned-ocr-output.pdf`.
+- `examples/` — los snippets copiables de la página como scripts ejecutables:
+  `extract_tables_loop.py`, `crop_two_columns.py` y `unlock_pikepdf.py`.
+  Cada uno corre contra el corpus real.
+- `test_examples.py` — ejecuta los tres ejemplos, verifica su salida y los
+  compara byte a byte con los bloques inline de la página (EN y ES), así que
+  cualquier drift en cualquiera de las dos direcciones falla en voz alta.
 - `results/` — salidas commiteadas de la última corrida, para verificar la
   evidencia sin reejecutar nada.
 
@@ -33,6 +39,7 @@ python run_benchmark.py     # escribe results/python-results.json
 node run_benchmark.mjs      # escribe results/node-results.json
 cd java && mvn -q compile exec:java && cd ..   # escribe results/java-results.json
 python consolidate.py       # escribe results/corpus-matrix.json/.csv
+python test_examples.py     # corre examples/ y compara los bloques de la página byte a byte
 ```
 
 El harness de Java necesita JDK 21+ y Maven. La demo de OCR necesita Docker.
