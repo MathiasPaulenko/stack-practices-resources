@@ -1,8 +1,6 @@
 package handlers
 
 import (
-	"bytes"
-	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -14,101 +12,52 @@ import (
 
 func setupRouter() *gin.Engine {
 	gin.SetMode(gin.TestMode)
-
 	r := gin.New()
 	r.Use(middleware.ErrorHandler())
-
-	api := r.Group("/api/v1")
-	{
-		api.GET("/users", ListUsers)
-		api.GET("/users/:id", GetUser)
-		api.POST("/users", CreateUser)
-		api.GET("/health", Health)
-	}
-
+	r.POST("/users", CreateUser)
 	return r
 }
 
-func TestListUsers(t *testing.T) {
-	router := setupRouter()
-
+func postUser(body string) *httptest.ResponseRecorder {
 	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("GET", "/api/v1/users", nil)
-	router.ServeHTTP(w, req)
-
-	if w.Code != http.StatusOK {
-		t.Fatalf("expected 200, got %d", w.Code)
-	}
-	if !strings.Contains(w.Body.String(), "alice") || !strings.Contains(w.Body.String(), "bob") {
-		t.Fatalf("expected users in response, got %s", w.Body.String())
-	}
-}
-
-func TestGetUser(t *testing.T) {
-	router := setupRouter()
-
-	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("GET", "/api/v1/users/42", nil)
-	router.ServeHTTP(w, req)
-
-	if w.Code != http.StatusOK {
-		t.Fatalf("expected 200, got %d", w.Code)
-	}
-	if !strings.Contains(w.Body.String(), "42") {
-		t.Fatalf("expected user id in response, got %s", w.Body.String())
-	}
+	req := httptest.NewRequest(http.MethodPost, "/users", strings.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	setupRouter().ServeHTTP(w, req)
+	return w
 }
 
 func TestCreateUser(t *testing.T) {
-	router := setupRouter()
-
-	body := `{"name":"alice","email":"alice@example.com","age":30}`
-	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("POST", "/api/v1/users", bytes.NewBufferString(body))
-	req.Header.Set("Content-Type", "application/json")
-	router.ServeHTTP(w, req)
-
+	w := postUser(`{"name":"alice","email":"alice@example.com","age":30}`)
 	if w.Code != http.StatusCreated {
 		t.Fatalf("expected 201, got %d: %s", w.Code, w.Body.String())
 	}
-
-	var resp map[string]interface{}
-	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
-		t.Fatalf("invalid JSON response: %v", err)
+	if !strings.Contains(w.Body.String(), "alice@example.com") {
+		t.Fatalf("expected created user, got %s", w.Body.String())
 	}
-	if resp["name"] != "alice" || resp["email"] != "alice@example.com" || resp["age"] != float64(30) {
-		t.Fatalf("unexpected response: %v", resp)
+	if location := w.Header().Get("Location"); location != "/api/v1/users/1" {
+		t.Fatalf("expected Location /api/v1/users/1, got %q", location)
 	}
 }
 
-func TestCreateUserValidation(t *testing.T) {
-	router := setupRouter()
-
-	body := `{"name":"a","email":"not-an-email","age":200}`
-	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("POST", "/api/v1/users", bytes.NewBufferString(body))
-	req.Header.Set("Content-Type", "application/json")
-	router.ServeHTTP(w, req)
-
+func TestCreateUserValidationErrorIsStable(t *testing.T) {
+	w := postUser(`{"name":"a","email":"not-an-email","age":200}`)
 	if w.Code != http.StatusBadRequest {
 		t.Fatalf("expected 400, got %d: %s", w.Code, w.Body.String())
 	}
 	if !strings.Contains(w.Body.String(), "validation_failed") {
-		t.Fatalf("expected validation_failed in response, got %s", w.Body.String())
+		t.Fatalf("expected validation_failed response, got %s", w.Body.String())
+	}
+	if strings.Contains(w.Body.String(), "validation error") || strings.Contains(w.Body.String(), "FieldError") {
+		t.Fatalf("response leaks validator internals: %s", w.Body.String())
 	}
 }
 
-func TestHealth(t *testing.T) {
-	router := setupRouter()
-
-	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("GET", "/health", nil)
-	router.ServeHTTP(w, req)
-
-	if w.Code != http.StatusOK {
-		t.Fatalf("expected 200, got %d", w.Code)
+func TestCreateUserMalformedJSON(t *testing.T) {
+	w := postUser(`{"name":`)
+	if w.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400, got %d: %s", w.Code, w.Body.String())
 	}
-	if !strings.Contains(w.Body.String(), "healthy") {
-		t.Fatalf("expected healthy status, got %s", w.Body.String())
+	if !strings.Contains(w.Body.String(), "invalid_json") {
+		t.Fatalf("expected invalid_json response, got %s", w.Body.String())
 	}
 }

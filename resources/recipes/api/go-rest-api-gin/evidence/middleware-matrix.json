@@ -1,0 +1,68 @@
+[
+  {
+    "name": "no-next",
+    "status": 200,
+    "body": "ok",
+    "events": [
+      "middleware-before",
+      "middleware-end",
+      "handler"
+    ]
+  },
+  {
+    "name": "with-next",
+    "status": 200,
+    "body": "ok",
+    "events": [
+      "middleware-before",
+      "handler",
+      "middleware-after"
+    ]
+  },
+  {
+    "name": "abort-no-return",
+    "status": 200,
+    "body": "",
+    "events": [
+      "middleware-before-abort",
+      "middleware-after-abort"
+    ]
+  },
+  {
+    "name": "abort-json-return",
+    "status": 401,
+    "body": "{\"error\":{\"code\":\"unauthorized\",\"message\":\"missing token\"}}",
+    "events": [
+      "middleware-before-abort"
+    ]
+  },
+  {
+    "name": "scope-order",
+    "status": 200,
+    "body": "ok",
+    "events": [
+      "global-before",
+      "group-before",
+      "route-before",
+      "handler",
+      "route-after",
+      "group-after",
+      "global-after"
+    ]
+  },
+  {
+    "name": "error-before-response",
+    "status": 400,
+    "body": "{\"error\":{\"code\":\"validation_failed\",\"message\":\"stable client message\"}}"
+  },
+  {
+    "name": "error-after-response",
+    "status": 200,
+    "body": "{\"status\":\"written\"}"
+  },
+  {
+    "name": "error-handler-registered-too-late",
+    "status": 200,
+    "body": ""
+  }
+]

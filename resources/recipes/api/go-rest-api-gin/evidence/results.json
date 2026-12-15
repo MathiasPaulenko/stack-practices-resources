@@ -1,0 +1,168 @@
+{
+  "goVersion": "go1.25.14",
+  "ginVersion": "v1.12.0",
+  "middleware": [
+    {
+      "name": "no-next",
+      "status": 200,
+      "body": "ok",
+      "events": [
+        "middleware-before",
+        "middleware-end",
+        "handler"
+      ]
+    },
+    {
+      "name": "with-next",
+      "status": 200,
+      "body": "ok",
+      "events": [
+        "middleware-before",
+        "handler",
+        "middleware-after"
+      ]
+    },
+    {
+      "name": "abort-no-return",
+      "status": 200,
+      "body": "",
+      "events": [
+        "middleware-before-abort",
+        "middleware-after-abort"
+      ]
+    },
+    {
+      "name": "abort-json-return",
+      "status": 401,
+      "body": "{\"error\":{\"code\":\"unauthorized\",\"message\":\"missing token\"}}",
+      "events": [
+        "middleware-before-abort"
+      ]
+    },
+    {
+      "name": "scope-order",
+      "status": 200,
+      "body": "ok",
+      "events": [
+        "global-before",
+        "group-before",
+        "route-before",
+        "handler",
+        "route-after",
+        "group-after",
+        "global-after"
+      ]
+    },
+    {
+      "name": "error-before-response",
+      "status": 400,
+      "body": "{\"error\":{\"code\":\"validation_failed\",\"message\":\"stable client message\"}}"
+    },
+    {
+      "name": "error-after-response",
+      "status": 200,
+      "body": "{\"status\":\"written\"}"
+    },
+    {
+      "name": "error-handler-registered-too-late",
+      "status": 200,
+      "body": ""
+    }
+  ],
+  "loggerComparison": [
+    {
+      "setup": "gin.Default plus custom logger",
+      "logLines": 2
+    },
+    {
+      "setup": "gin.New plus custom logger",
+      "logLines": 1
+    }
+  ],
+  "http": [
+    {
+      "name": "health-no-token",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "body": "{\"status\":\"ok\"}",
+      "requestId": "req-health-no-token"
+    },
+    {
+      "name": "protected-no-token",
+      "method": "GET",
+      "path": "/api/v1/users",
+      "status": 401,
+      "body": "{\"error\":{\"code\":\"missing_token\",\"message\":\"Authorization Bearer token required\"}}",
+      "requestId": "req-protected-no-token"
+    },
+    {
+      "name": "protected-wrong-scheme",
+      "method": "GET",
+      "path": "/api/v1/users",
+      "authorization": "Token demo-token",
+      "status": 401,
+      "body": "{\"error\":{\"code\":\"invalid_token_format\",\"message\":\"Authorization must use the Bearer scheme\"}}",
+      "requestId": "req-protected-wrong-scheme"
+    },
+    {
+      "name": "protected-invalid-token",
+      "method": "GET",
+      "path": "/api/v1/users",
+      "authorization": "Bearer wrong-token",
+      "status": 401,
+      "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"token is not valid\"}}",
+      "requestId": "req-protected-invalid-token"
+    },
+    {
+      "name": "protected-valid-token",
+      "method": "GET",
+      "path": "/api/v1/users",
+      "authorization": "Bearer demo-token",
+      "status": 200,
+      "body": "{\"users\":[\"alice\",\"bob\"]}",
+      "requestId": "req-protected-valid-token"
+    },
+    {
+      "name": "create-malformed-json",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "authorization": "Bearer demo-token",
+      "requestBody": "{\"name\":",
+      "status": 400,
+      "body": "{\"error\":{\"code\":\"invalid_json\",\"message\":\"request body must be valid JSON\"}}",
+      "requestId": "req-create-malformed-json"
+    },
+    {
+      "name": "create-invalid-fields",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "authorization": "Bearer demo-token",
+      "requestBody": "{\"name\":\"a\",\"email\":\"not-an-email\",\"age\":200}",
+      "status": 400,
+      "body": "{\"error\":{\"code\":\"validation_failed\",\"message\":\"user payload does not match the schema\"}}",
+      "requestId": "req-create-invalid-fields"
+    },
+    {
+      "name": "create-valid",
+      "method": "POST",
+      "path": "/api/v1/users",
+      "authorization": "Bearer demo-token",
+      "requestBody": "{\"name\":\"alice\",\"email\":\"alice@example.com\",\"age\":30}",
+      "status": 201,
+      "body": "{\"id\":1,\"name\":\"alice\",\"email\":\"alice@example.com\",\"age\":30}",
+      "requestId": "req-create-valid"
+    }
+  ],
+  "shutdown": {
+    "events": [
+      "handler-started",
+      "shutdown-started",
+      "shutdown-waiting",
+      "handler-released",
+      "client-status-200",
+      "shutdown-returned"
+    ],
+    "clientStatus": 200
+  }
+}

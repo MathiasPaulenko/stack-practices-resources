@@ -1,6 +1,9 @@
 package handlers
 
 import (
+	"encoding/json"
+	"errors"
+	"io"
 	"net/http"
 
 	"example.com/go-rest-api-gin/middleware"
@@ -13,26 +16,46 @@ type CreateUserRequest struct {
 	Age   int    `json:"age" binding:"gte=0,lte=150"`
 }
 
-func ListUsers(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"users": []string{"alice", "bob"}})
+type usersResponse struct {
+	Users []string `json:"users"`
 }
 
-func GetUser(c *gin.Context) {
-	id := c.Param("id")
-	c.JSON(http.StatusOK, gin.H{"id": id})
+type userResponse struct {
+	ID    int    `json:"id"`
+	Name  string `json:"name"`
+	Email string `json:"email"`
+	Age   int    `json:"age"`
+}
+
+type healthResponse struct {
+	Status string `json:"status"`
+}
+
+func ListUsers(c *gin.Context) {
+	c.JSON(http.StatusOK, usersResponse{Users: []string{"alice", "bob"}})
 }
 
 func CreateUser(c *gin.Context) {
 	var req CreateUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.Error(&middleware.APIError{Code: "validation_failed", Message: err.Error(), Status: http.StatusBadRequest})
+		bindingError(c, err)
 		return
 	}
 
-	user := gin.H{"id": 1, "name": req.Name, "email": req.Email, "age": req.Age}
-	c.JSON(http.StatusCreated, user)
+	c.Header("Location", "/api/v1/users/1")
+	c.JSON(http.StatusCreated, userResponse{ID: 1, Name: req.Name, Email: req.Email, Age: req.Age})
 }
 
 func Health(c *gin.Context) {
-	c.JSON(http.StatusOK, gin.H{"status": "healthy"})
+	c.JSON(http.StatusOK, healthResponse{Status: "ok"})
+}
+
+func bindingError(c *gin.Context, err error) {
+	var syntaxErr *json.SyntaxError
+	var typeErr *json.UnmarshalTypeError
+	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) || errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
+		c.Error(&middleware.APIError{Code: "invalid_json", Message: "request body must be valid JSON", Status: http.StatusBadRequest})
+		return
+	}
+	c.Error(&middleware.APIError{Code: "validation_failed", Message: "user payload does not match the schema", Status: http.StatusBadRequest})
 }

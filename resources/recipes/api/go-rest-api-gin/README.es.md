@@ -1,49 +1,62 @@
 # REST API en Go con Gin y Middleware
 
-Código companion para [REST API en Go con Gin y Middleware](https://stackpractices.com/es/recipes/go-rest-api-gin/).
+Companion ejecutable para [REST API en Go con Gin y Middleware](https://stackpractices.com/es/recipes/go-rest-api-gin/).
+
+Este repositorio es un laboratorio pequeño de contrato, no una plantilla completa de producción. Verifica cómo Gin v1.12.0 ejecuta middleware, qué hacen realmente `Next` y `Abort`, qué respuestas devuelve el baseline y cómo se comporta graceful shutdown con una request en curso.
 
 ## Archivos
 
-| Archivo | Descripción |
-| --- | --- |
-| `main.go` | Punto de entrada, setup del router y registro de middleware |
-| `middleware/logger.go` | Middleware de logging de requests |
-| `middleware/auth.go` | Middleware simple con header Authorization |
-| `middleware/auth_test.go` | Tests para el middleware de auth |
-| `middleware/error.go` | Tipo `APIError` y middleware de manejo de errores |
-| `middleware/error_test.go` | Tests para el middleware de errores |
-| `handlers/user.go` | Handlers de ejemplo con validación de requests |
-| `handlers/user_test.go` | Tests para los handlers de usuarios |
-| `server/server.go` | Wrapper de graceful shutdown |
-| `go.mod` | Módulo y dependencias |
+- `main.go`: punto de entrada y configuración del token de demostración.
+- `app/app.go`: wiring del router, trusted proxies, orden de middleware, ruta health y grupo protegido de API.
+- `middleware/`: request ID, logging estructurado, guarda de token Bearer y envelope estable de errores.
+- `handlers/user.go`: endpoints de health y usuarios con validación JSON mapeada a errores estables para el cliente.
+- `server/server.go`: timeouts de `http.Server` y graceful shutdown sin `log.Fatalf` dentro de la goroutine que sirve tráfico.
+- `lab/`: probes de middleware, HTTP, logger y shutdown.
+- `cmd/evidence/`: generador de evidencia.
+- `scripts/capture-evidence.sh`: ejecuta la suite de tests y regenera `evidence/`.
+- `evidence/`: outputs versionados de Go 1.25.14 y Gin v1.12.0.
 
-## Inicio rápido
+## Ejecutar la API
 
 ```bash
-cd resources/recipes/api/go-rest-api-gin
-go mod tidy
-go run main.go
+go mod download
+go run .
 ```
 
-El server inicia en `http://localhost:8080`.
-
-### Requests de ejemplo
+El servidor escucha en `http://localhost:8080`. Define `DEMO_BEARER_TOKEN` para reemplazar el token público de demostración local.
 
 ```bash
-# Health check
 curl http://localhost:8080/health
 
-# Listar usuarios
-curl -H "Authorization: Bearer token" http://localhost:8080/api/v1/users
+curl -H "Authorization: Bearer demo-token" \
+  http://localhost:8080/api/v1/users
 
-# Crear un usuario
-curl -X POST -H "Authorization: Bearer token" -H "Content-Type: application/json" \
+curl -X POST \
+  -H "Authorization: Bearer demo-token" \
+  -H "Content-Type: application/json" \
   -d '{"name":"alice","email":"alice@example.com","age":30}' \
   http://localhost:8080/api/v1/users
 ```
 
-## Correr tests
+## Ejecutar tests y regenerar evidencia
+
+Con un toolchain local de Go:
 
 ```bash
-go test ./...
+sh scripts/capture-evidence.sh
 ```
+
+Con la imagen de contenedor pineada que se usó para la evidencia commiteada:
+
+```bash
+docker run --rm -v "$PWD:/src" -w /src golang:1.25.14-alpine sh scripts/capture-evidence.sh
+```
+
+El script escribe `evidence/go-test-output.txt` y regenera los transcripts JSON, Markdown, HTTP, logger y shutdown. Los tiempos de paquete del transcript de tests están normalizados para que una nueva ejecución correcta no ensucie el repositorio.
+
+## Límites de alcance
+
+- El middleware Bearer es una demostración de filtrado de requests. No es validación JWT, autorización ni reemplazo de un proveedor de identidad.
+- `/health` queda fuera de `/api/v1` a propósito, para que una liveness probe no necesite una credencial de usuario.
+- Rate limiting queda fuera de alcance. Un limiter por cliente correcto necesita su propio ciclo de vida de estado, y un despliegue multiinstancia necesita estado compartido como Redis.
+- `SetTrustedProxies` confía solo en loopback en este baseline local. Cambia esa lista por las direcciones exactas de tus proxies en un despliegue real; no confíes en todos los proxies.

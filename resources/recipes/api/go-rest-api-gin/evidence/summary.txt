@@ -1,0 +1,29 @@
+go=go1.25.14 gin=v1.12.0
+
+Middleware flow
+no-next | status=200 | body="ok" | events=middleware-before,middleware-end,handler
+with-next | status=200 | body="ok" | events=middleware-before,handler,middleware-after
+abort-no-return | status=200 | body="" | events=middleware-before-abort,middleware-after-abort
+abort-json-return | status=401 | body="{\"error\":{\"code\":\"unauthorized\",\"message\":\"missing token\"}}" | events=middleware-before-abort
+scope-order | status=200 | body="ok" | events=global-before,group-before,route-before,handler,route-after,group-after,global-after
+error-before-response | status=400 | body="{\"error\":{\"code\":\"validation_failed\",\"message\":\"stable client message\"}}"
+error-after-response | status=200 | body="{\"status\":\"written\"}"
+error-handler-registered-too-late | status=200 | body=""
+
+HTTP contract
+health-no-token | GET /health | status=200 | request_id=req-health-no-token | body={"status":"ok"}
+protected-no-token | GET /api/v1/users | status=401 | request_id=req-protected-no-token | body={"error":{"code":"missing_token","message":"Authorization Bearer token required"}}
+protected-wrong-scheme | GET /api/v1/users | status=401 | request_id=req-protected-wrong-scheme | body={"error":{"code":"invalid_token_format","message":"Authorization must use the Bearer scheme"}}
+protected-invalid-token | GET /api/v1/users | status=401 | request_id=req-protected-invalid-token | body={"error":{"code":"invalid_token","message":"token is not valid"}}
+protected-valid-token | GET /api/v1/users | status=200 | request_id=req-protected-valid-token | body={"users":["alice","bob"]}
+create-malformed-json | POST /api/v1/users | status=400 | request_id=req-create-malformed-json | body={"error":{"code":"invalid_json","message":"request body must be valid JSON"}}
+create-invalid-fields | POST /api/v1/users | status=400 | request_id=req-create-invalid-fields | body={"error":{"code":"validation_failed","message":"user payload does not match the schema"}}
+create-valid | POST /api/v1/users | status=201 | request_id=req-create-valid | body={"id":1,"name":"alice","email":"alice@example.com","age":30}
+
+Logger comparison
+gin.Default plus custom logger | lines=2
+gin.New plus custom logger | lines=1
+
+Shutdown
+events=handler-started,shutdown-started,shutdown-waiting,handler-released,client-status-200,shutdown-returned
+client_status=200

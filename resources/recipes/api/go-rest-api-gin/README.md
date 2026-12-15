@@ -1,49 +1,62 @@
 # Go REST API with Gin and Middleware
 
-Companion code for [Go REST API with Gin and Middleware](https://stackpractices.com/recipes/go-rest-api-gin/).
+Runnable companion for [Go REST API with Gin and Middleware](https://stackpractices.com/recipes/go-rest-api-gin/).
+
+This repository is a small contract lab, not a full production template. It verifies how Gin v1.12.0 executes middleware, what `Next` and `Abort` really do, which responses the baseline returns, and how graceful shutdown treats an in-flight request.
 
 ## Files
 
-| File | Description |
-| --- | --- |
-| `main.go` | Entry point, router setup, and middleware registration |
-| `middleware/logger.go` | Request logging middleware |
-| `middleware/auth.go` | Simple Authorization header middleware |
-| `middleware/auth_test.go` | Tests for the auth middleware |
-| `middleware/error.go` | `APIError` type and error-handling middleware |
-| `middleware/error_test.go` | Tests for the error middleware |
-| `handlers/user.go` | Sample handlers with request validation |
-| `handlers/user_test.go` | Tests for the user handlers |
-| `server/server.go` | Graceful shutdown wrapper |
-| `go.mod` | Module and dependencies |
+- `main.go`: entry point and demo-token configuration.
+- `app/app.go`: router wiring, trusted proxies, middleware order, health route, and protected API group.
+- `middleware/`: request ID, structured logging, Bearer-token guard, and stable error envelope.
+- `handlers/user.go`: health and user endpoints with JSON validation mapped to stable client errors.
+- `server/server.go`: `http.Server` timeouts and graceful shutdown without `log.Fatalf` inside the serve goroutine.
+- `lab/`: middleware, HTTP, logger, and shutdown probes.
+- `cmd/evidence/`: evidence generator.
+- `scripts/capture-evidence.sh`: runs the test suite and regenerates `evidence/`.
+- `evidence/`: versioned outputs from Go 1.25.14 and Gin v1.12.0.
 
-## Quick start
+## Run the API
 
 ```bash
-cd resources/recipes/api/go-rest-api-gin
-go mod tidy
-go run main.go
+go mod download
+go run .
 ```
 
-The server starts on `http://localhost:8080`.
-
-### Example requests
+The server listens on `http://localhost:8080`. Set `DEMO_BEARER_TOKEN` to replace the public local demo token.
 
 ```bash
-# Health check
 curl http://localhost:8080/health
 
-# List users
-curl -H "Authorization: Bearer token" http://localhost:8080/api/v1/users
+curl -H "Authorization: Bearer demo-token" \
+  http://localhost:8080/api/v1/users
 
-# Create a user
-curl -X POST -H "Authorization: Bearer token" -H "Content-Type: application/json" \
+curl -X POST \
+  -H "Authorization: Bearer demo-token" \
+  -H "Content-Type: application/json" \
   -d '{"name":"alice","email":"alice@example.com","age":30}' \
   http://localhost:8080/api/v1/users
 ```
 
-## Running tests
+## Run tests and regenerate evidence
+
+With a local Go toolchain:
 
 ```bash
-go test ./...
+sh scripts/capture-evidence.sh
 ```
+
+With the pinned container image used for the committed evidence:
+
+```bash
+docker run --rm -v "$PWD:/src" -w /src golang:1.25.14-alpine sh scripts/capture-evidence.sh
+```
+
+The script writes `evidence/go-test-output.txt` and regenerates the JSON, Markdown, HTTP, logger, and shutdown transcripts. Package timings in the test transcript are normalized so a correct rerun does not dirty the repository.
+
+## Scope notes
+
+- The Bearer middleware is a request-filtering demonstration. It is not JWT validation, authorization, or a replacement for an identity provider.
+- `/health` is intentionally outside `/api/v1`, so a liveness probe does not need a user credential.
+- Rate limiting is out of scope here. A correct per-client limiter needs its own state lifecycle, and a multi-instance deployment needs shared state such as Redis.
+- `SetTrustedProxies` trusts only loopback in this local baseline. Change that list to the exact proxy addresses in a real deployment; do not trust every proxy.

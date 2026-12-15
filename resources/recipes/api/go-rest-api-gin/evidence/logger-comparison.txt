@@ -1,0 +1,4 @@
+go=go1.25.14 gin=v1.12.0
+
+gin.Default plus custom logger: 2 log line(s) for one request
+gin.New plus custom logger: 1 log line(s) for one request

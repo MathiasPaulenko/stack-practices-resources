@@ -1,7 +1,6 @@
 package middleware
 
 import (
-	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -12,7 +11,6 @@ import (
 
 func TestErrorHandlerWritesAPIError(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-
 	r := gin.New()
 	r.Use(ErrorHandler())
 	r.GET("/error", func(c *gin.Context) {
@@ -20,32 +18,34 @@ func TestErrorHandlerWritesAPIError(t *testing.T) {
 	})
 
 	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("GET", "/error", nil)
+	req := httptest.NewRequest(http.MethodGet, "/error", nil)
 	r.ServeHTTP(w, req)
 
 	if w.Code != http.StatusNotFound {
 		t.Fatalf("expected 404, got %d: %s", w.Code, w.Body.String())
 	}
-	body := w.Body.String()
-	if !strings.Contains(body, "not_found") || !strings.Contains(body, "user not found") {
-		t.Fatalf("expected APIError body, got %s", body)
+	if !strings.Contains(w.Body.String(), "not_found") || !strings.Contains(w.Body.String(), "user not found") {
+		t.Fatalf("expected APIError body, got %s", w.Body.String())
 	}
 }
 
-func TestErrorHandlerWritesInternalError(t *testing.T) {
+func TestErrorHandlerDoesNotOverwriteWrittenResponse(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-
 	r := gin.New()
 	r.Use(ErrorHandler())
 	r.GET("/error", func(c *gin.Context) {
-		c.Error(errors.New("unexpected failure"))
+		c.JSON(http.StatusOK, gin.H{"status": "written"})
+		c.Error(&APIError{Code: "internal_error", Message: "too late", Status: http.StatusInternalServerError})
 	})
 
 	w := httptest.NewRecorder()
-	req, _ := http.NewRequest("GET", "/error", nil)
+	req := httptest.NewRequest(http.MethodGet, "/error", nil)
 	r.ServeHTTP(w, req)
 
-	if w.Code != http.StatusInternalServerError {
-		t.Fatalf("expected 500, got %d: %s", w.Code, w.Body.String())
+	if w.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", w.Code, w.Body.String())
+	}
+	if !strings.Contains(w.Body.String(), "written") {
+		t.Fatalf("expected original body, got %s", w.Body.String())
 	}
 }

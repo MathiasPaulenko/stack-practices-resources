@@ -1,0 +1,59 @@
+go=go1.25.14 gin=v1.12.0
+
+health-no-token
+GET /health
+status=200
+x-request-id=req-health-no-token
+response_body={"status":"ok"}
+
+protected-no-token
+GET /api/v1/users
+status=401
+x-request-id=req-protected-no-token
+response_body={"error":{"code":"missing_token","message":"Authorization Bearer token required"}}
+
+protected-wrong-scheme
+GET /api/v1/users
+authorization=Token demo-token
+status=401
+x-request-id=req-protected-wrong-scheme
+response_body={"error":{"code":"invalid_token_format","message":"Authorization must use the Bearer scheme"}}
+
+protected-invalid-token
+GET /api/v1/users
+authorization=Bearer wrong-token
+status=401
+x-request-id=req-protected-invalid-token
+response_body={"error":{"code":"invalid_token","message":"token is not valid"}}
+
+protected-valid-token
+GET /api/v1/users
+authorization=Bearer demo-token
+status=200
+x-request-id=req-protected-valid-token
+response_body={"users":["alice","bob"]}
+
+create-malformed-json
+POST /api/v1/users
+authorization=Bearer demo-token
+request_body={"name":
+status=400
+x-request-id=req-create-malformed-json
+response_body={"error":{"code":"invalid_json","message":"request body must be valid JSON"}}
+
+create-invalid-fields
+POST /api/v1/users
+authorization=Bearer demo-token
+request_body={"name":"a","email":"not-an-email","age":200}
+status=400
+x-request-id=req-create-invalid-fields
+response_body={"error":{"code":"validation_failed","message":"user payload does not match the schema"}}
+
+create-valid
+POST /api/v1/users
+authorization=Bearer demo-token
+request_body={"name":"alice","email":"alice@example.com","age":30}
+status=201
+x-request-id=req-create-valid
+response_body={"id":1,"name":"alice","email":"alice@example.com","age":30}
+
