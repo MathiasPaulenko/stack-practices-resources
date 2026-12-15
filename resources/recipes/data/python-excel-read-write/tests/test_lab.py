@@ -12,6 +12,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+import re
+
 import openpyxl
 import pytest
 
@@ -228,6 +230,37 @@ def test_make_charts_generates_bilingual_desktop_and_mobile_svgs(tmp_path: Path)
         chart = output_dir / name
         assert chart.exists()
         assert "<svg" in chart.read_text(encoding="utf-8")
+
+
+def test_mobile_chart_endpoint_labels_do_not_overlap(tmp_path: Path) -> None:
+    output_dir = tmp_path / "charts"
+    result = run_script(
+        "make_charts.py",
+        tmp_path,
+        "--input",
+        str(ROOT / "results" / "benchmark-results.json"),
+        "--output-dir",
+        str(output_dir),
+    )
+
+    assert result.returncode == 0, result.stderr
+    chart = (output_dir / "excel-engine-benchmark-mobile.svg").read_text(encoding="utf-8")
+    endpoint_rows = []
+    for match in re.finditer(
+        r'<text x="([0-9.]+)" y="([0-9.]+)" font-size="([0-9.]+)"[^>]*>([^<]+)</text>',
+        chart,
+    ):
+        x, y, size, label = match.groups()
+        if float(x) > 200 and "·" in label:
+            endpoint_rows.append((float(y), float(size), label))
+    endpoint_rows.sort()
+
+    assert len(endpoint_rows) == 16
+    gaps = [
+        second[0] - first[0]
+        for first, second in zip(endpoint_rows, endpoint_rows[1:])
+    ]
+    assert min(gaps) >= 14
 
 
 def test_append_sheet_snippet_adds_sheet_without_replacing_workbook(tmp_path: Path) -> None:

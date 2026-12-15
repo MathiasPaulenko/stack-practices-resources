@@ -131,9 +131,9 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
         }
         panel_w, panel_h = 342, 180
         title_size, subtitle_size = 15, 9.5
-        panel_title_size = 11
-        tick_size, axis_size, endpoint_size, source_size = 8.5, 9, 9.8, 8.5
-        endpoint_gap = 11
+        panel_title_size = 11.5
+        tick_size, axis_size, endpoint_size, source_size = 9.2, 9.5, 10.5, 9
+        endpoint_gap = 14
     else:
         width, height = 1180, 790
         panel_positions = {
