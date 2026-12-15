@@ -41,7 +41,7 @@ DASHED = {"openpyxl-writeonly-write", "xlsxwriter-constant-memory-write"}
 T = {
     "en": {
         "title": "Excel workbook operations scale very differently",
-        "subtitle": "Median of 3 fresh subprocess runs, same generated rows. Lines connect 10K and 100K rows; labels show the 100K value.",
+        "subtitle": "Median of 3 fresh subprocess runs, same generated rows. Legend values are at 100K rows.",
         "read_memory": "Read: peak memory",
         "write_memory": "Write: peak memory",
         "read_time": "Read: elapsed time",
@@ -61,7 +61,7 @@ T = {
     },
     "es": {
         "title": "Las operaciones con workbooks Excel escalan de formas muy distintas",
-        "subtitle": "Mediana de 3 corridas en subprocesos nuevos, mismas filas generadas. Las líneas conectan 10K y 100K filas; las etiquetas muestran el valor de 100K.",
+        "subtitle": "Mediana de 3 subprocesos nuevos, mismas filas generadas. Los valores de la leyenda son de 100K filas.",
         "read_memory": "Lectura: memoria pico",
         "write_memory": "Escritura: memoria pico",
         "read_time": "Lectura: tiempo transcurrido",
@@ -126,31 +126,29 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
     date = data.get("measured_at", "")[:10]
 
     if mobile:
-        width, height = 360, 986
+        width, height = 360, 1060
         panel_positions = {
-            "read_memory": (18, 118),
-            "write_memory": (18, 338),
-            "read_time": (18, 558),
-            "write_time": (18, 778),
+            "read_memory": (18, 112),
+            "write_memory": (18, 340),
+            "read_time": (18, 568),
+            "write_time": (18, 796),
         }
-        panel_w, panel_h = 342, 180
-        title_size, subtitle_size = 15, 9.5
-        panel_title_size = 11.5
-        tick_size, axis_size, endpoint_size, source_size = 9.2, 9.5, 10.5, 9
-        endpoint_gap = 14
+        panel_w, panel_h = 324, 210
+        title_size, subtitle_size = 15, 10.5
+        panel_title_size = 12.5
+        tick_size, axis_size, endpoint_size, source_size = 11, 11, 12, 9.5
     else:
-        width, height = 1180, 790
+        width, height = 900, 640
         panel_positions = {
-            "read_memory": (54, 108),
-            "write_memory": (624, 108),
-            "read_time": (54, 414),
-            "write_time": (624, 414),
+            "read_memory": (24, 86),
+            "write_memory": (476, 86),
+            "read_time": (24, 350),
+            "write_time": (476, 350),
         }
-        panel_w, panel_h = 500, 250
-        title_size, subtitle_size = 22, 13
+        panel_w, panel_h = 400, 220
+        title_size, subtitle_size = 20, 12
         panel_title_size = 14
-        tick_size, axis_size, endpoint_size, source_size = 10, 10.5, 10.8, 10.5
-        endpoint_gap = 15
+        tick_size, axis_size, endpoint_size, source_size = 11.5, 11.5, 11.8, 11
 
     parts = svg_open(width, height)
     if mobile:
@@ -192,11 +190,12 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
 
         min_value = min(values) * 0.82
         max_value = max(values) * 1.18
-        plot_x = x0 + (40 if mobile else 54)
-        plot_y = y0 + 22
-        plot_w = panel_w - (190 if mobile else 225)
-        plot_h = panel_h - 62
-        x_positions = [plot_x + 22, plot_x + plot_w - 22]
+        plot_x = x0 + (40 if mobile else 48)
+        plot_y = y0 + (20 if mobile else 24)
+        plot_w = panel_w - (58 if mobile else 68)
+        plot_h = 90 if mobile else 118
+        x_padding = 20 if mobile else 25
+        x_positions = [plot_x + x_padding, plot_x + plot_w - x_padding]
 
         def ymap(value: float) -> float:
             return plot_y + plot_h - (math.log10(value) - math.log10(min_value)) / (math.log10(max_value) - math.log10(min_value)) * plot_h
@@ -213,7 +212,7 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
             row_label = f"{rows // 1000}K"
             text(parts, x, plot_y + plot_h + 18, row_label, size=axis_size, fill=MUTED, anchor="middle")
 
-        endpoint_labels = []
+        legend_labels = []
         for operation, pair in points.items():
             color = COLORS[operation]
             coords = [(x_positions[i], ymap(value)) for i, (_, value) in enumerate(pair)]
@@ -226,20 +225,19 @@ def build_chart(data: dict, lang: str, mobile: bool) -> str:
                 parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{color}"/>')
             final_value = pair[-1][1]
             value_label = fmt_memory(final_value) if metric == "memory" else fmt_time(final_value)
-            endpoint_labels.append([coords[1][1], operation, f"{labels['labels'][operation]} · {value_label}", color])
+            legend_labels.append((operation, f"{labels['labels'][operation]} · {value_label}", color))
 
-        endpoint_labels.sort()
-        min_gap = endpoint_gap
-        for index in range(1, len(endpoint_labels)):
-            if endpoint_labels[index][0] - endpoint_labels[index - 1][0] < min_gap:
-                endpoint_labels[index][0] = endpoint_labels[index - 1][0] + min_gap
-        max_label_y = plot_y + plot_h - 2
-        overflow = endpoint_labels[-1][0] - max_label_y if endpoint_labels else 0
-        if overflow > 0:
-            for label in endpoint_labels:
-                label[0] -= overflow
-        for y, _, label, color in endpoint_labels:
-            text(parts, plot_x + plot_w + 8, y + 4, label, size=endpoint_size, fill=color)
+        legend_xs = [x0 + 42] if mobile else [x0 + 48, x0 + 225]
+        legend_columns = 1 if mobile else 2
+        legend_start = y0 + (144 if mobile else 178)
+        legend_row_gap = 17 if mobile else 18
+        for index, (_, label, color) in enumerate(legend_labels):
+            column = index % legend_columns
+            row = index // legend_columns
+            legend_x = legend_xs[column]
+            legend_y = legend_start + row * legend_row_gap
+            parts.append(f'<circle cx="{legend_x - 11}" cy="{legend_y - 4}" r="3.4" fill="{color}"/>')
+            text(parts, legend_x, legend_y, label, size=endpoint_size, fill=color)
 
     draw_panel("read_memory", READ_OPS, "memory")
     draw_panel("write_memory", WRITE_OPS, "memory")

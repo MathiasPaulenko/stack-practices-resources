@@ -232,7 +232,7 @@ def test_make_charts_generates_bilingual_desktop_and_mobile_svgs(tmp_path: Path)
         assert "<svg" in chart.read_text(encoding="utf-8")
 
 
-def test_mobile_chart_endpoint_labels_do_not_overlap(tmp_path: Path) -> None:
+def test_mobile_chart_legend_labels_have_readable_spacing(tmp_path: Path) -> None:
     output_dir = tmp_path / "charts"
     result = run_script(
         "make_charts.py",
@@ -245,22 +245,24 @@ def test_mobile_chart_endpoint_labels_do_not_overlap(tmp_path: Path) -> None:
 
     assert result.returncode == 0, result.stderr
     chart = (output_dir / "excel-engine-benchmark-mobile.svg").read_text(encoding="utf-8")
-    endpoint_rows = []
+    assert 'viewBox="0 0 360 1060"' in chart
+    legend_rows = []
     for match in re.finditer(
         r'<text x="([0-9.]+)" y="([0-9.]+)" font-size="([0-9.]+)"[^>]*>([^<]+)</text>',
         chart,
     ):
         x, y, size, label = match.groups()
-        if float(x) > 200 and "·" in label:
-            endpoint_rows.append((float(y), float(size), label))
-    endpoint_rows.sort()
+        if float(size) == 12 and "·" in label:
+            legend_rows.append((float(y), float(x), float(size), label))
+    legend_rows.sort()
 
-    assert len(endpoint_rows) == 18
+    assert len(legend_rows) == 18
     gaps = [
         second[0] - first[0]
-        for first, second in zip(endpoint_rows, endpoint_rows[1:])
+        for first, second in zip(legend_rows, legend_rows[1:])
     ]
-    assert min(gaps) >= 14
+    assert min(gaps) >= 17
+    assert all(x + len(label) * size * 0.55 <= 350 for _, x, size, label in legend_rows)
 
 
 def test_append_sheet_snippet_adds_sheet_without_replacing_workbook(tmp_path: Path) -> None:
