@@ -16,6 +16,7 @@ READ_OPS = [
     "pandas-openpyxl-read",
     "pandas-calamine-read",
     "openpyxl-readonly-read",
+    "openpyxl-normal-read",
 ]
 WRITE_OPS = [
     "pandas-openpyxl-write",
@@ -28,6 +29,7 @@ COLORS = {
     "pandas-openpyxl-read": "#1e62b3",
     "pandas-calamine-read": "#0e7a4f",
     "openpyxl-readonly-read": "#6a4ca3",
+    "openpyxl-normal-read": "#c43d3d",
     "pandas-openpyxl-write": "#b3451e",
     "openpyxl-normal-write": "#a01e64",
     "openpyxl-writeonly-write": "#1e88a8",
@@ -49,6 +51,7 @@ T = {
             "pandas-openpyxl-read": "pandas/openpyxl",
             "pandas-calamine-read": "pandas/calamine",
             "openpyxl-readonly-read": "openpyxl read_only",
+            "openpyxl-normal-read": "openpyxl normal",
             "pandas-openpyxl-write": "pandas/openpyxl",
             "openpyxl-normal-write": "openpyxl normal",
             "openpyxl-writeonly-write": "openpyxl write_only",
@@ -68,6 +71,7 @@ T = {
             "pandas-openpyxl-read": "pandas/openpyxl",
             "pandas-calamine-read": "pandas/calamine",
             "openpyxl-readonly-read": "openpyxl read_only",
+            "openpyxl-normal-read": "openpyxl normal",
             "pandas-openpyxl-write": "pandas/openpyxl",
             "openpyxl-normal-write": "openpyxl normal",
             "openpyxl-writeonly-write": "openpyxl write_only",

@@ -255,7 +255,7 @@ def test_mobile_chart_endpoint_labels_do_not_overlap(tmp_path: Path) -> None:
             endpoint_rows.append((float(y), float(size), label))
     endpoint_rows.sort()
 
-    assert len(endpoint_rows) == 16
+    assert len(endpoint_rows) == 18
     gaps = [
         second[0] - first[0]
         for first, second in zip(endpoint_rows, endpoint_rows[1:])
