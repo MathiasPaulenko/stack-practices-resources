@@ -1,13 +1,18 @@
 {
-  "generatedAt": "2026-12-15T03:54:36.971Z",
+  "generatedAt": "2026-12-15T05:11:55.294Z",
   "backend": "node",
   "browser": "159.0.8154.59",
   "scenario": "browser page closes, sibling publishes, browser page reconnects with localStorage cursor",
-  "target": "room:browser-20261215035436",
-  "seedId": "1797306876770-0",
+  "target": "room:browser-20261215051147",
+  "seedId": "1797311509206-0",
   "seedVisibleExactlyOnce": true,
   "seedCopiesAfterReconnect": 0,
-  "missedId": "1797306876788-0",
+  "missedId": "1797311510948-0",
   "replayedExactlyOnce": true,
-  "consoleErrors": []
+  "consoleErrors": [],
+  "captureArtifacts": {
+    "video": "results/captures/notification-browser-replay.mp4",
+    "poster": "results/captures/notification-browser-replay-poster.webp",
+    "note": "Two real Chrome page recordings concatenated; the write between them was published through the sibling instance while the first page was closed. Capture CSS enlarges the demo page text for legibility without changing client behavior."
+  }
 }

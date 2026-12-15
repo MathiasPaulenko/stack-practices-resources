@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-15T05:05:33.517Z",
+  "redisUrl": "redis://127.0.0.1:16379",
+  "redisImage": "redis:7.4-alpine",
+  "keyCount": 100,
+  "entrySizes": [
+    1,
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "payload": {
+    "textLength": 39,
+    "fields": 5,
+    "trimming": "exact MAXLEN matching each measured retention size"
+  },
+  "samples": [
+    {
+      "entriesPerKey": 1,
+      "memoryUsageBytes": {
+        "min": 4776,
+        "median": 4776,
+        "max": 4776,
+        "averagePerStream": 4776
+      },
+      "bytesPerEntry": 4776,
+      "usedMemoryDeltaBytesPerKey": 4344,
+      "projectionFor10000Targets": {
+        "usingMemoryUsageBytes": 47760000,
+        "usingMemoryUsageMiB": 45.5
+      }
+    },
+    {
+      "entriesPerKey": 5,
+      "memoryUsageBytes": {
+        "min": 4776,
+        "median": 4776,
+        "max": 4776,
+        "averagePerStream": 4776
+      },
+      "bytesPerEntry": 955.2,
+      "usedMemoryDeltaBytesPerKey": 4344,
+      "projectionFor10000Targets": {
+        "usingMemoryUsageBytes": 47760000,
+        "usingMemoryUsageMiB": 45.5
+      }
+    },
+    {
+      "entriesPerKey": 10,
+      "memoryUsageBytes": {
+        "min": 4776,
+        "median": 4776,
+        "max": 4776,
+        "averagePerStream": 4776
+      },
+      "bytesPerEntry": 477.6,
+      "usedMemoryDeltaBytesPerKey": 4344,
+      "projectionFor10000Targets": {
+        "usingMemoryUsageBytes": 47760000,
+        "usingMemoryUsageMiB": 45.5
+      }
+    },
+    {
+      "entriesPerKey": 20,
+      "memoryUsageBytes": {
+        "min": 4776,
+        "median": 4776,
+        "max": 4776,
+        "averagePerStream": 4776
+      },
+      "bytesPerEntry": 238.8,
+      "usedMemoryDeltaBytesPerKey": 4344,
+      "projectionFor10000Targets": {
+        "usingMemoryUsageBytes": 47760000,
+        "usingMemoryUsageMiB": 45.5
+      }
+    },
+    {
+      "entriesPerKey": 50,
+      "memoryUsageBytes": {
+        "min": 9376,
+        "median": 9376,
+        "max": 9864,
+        "averagePerStream": 9425
+      },
+      "bytesPerEntry": 188.5,
+      "usedMemoryDeltaBytesPerKey": 8484,
+      "projectionFor10000Targets": {
+        "usingMemoryUsageBytes": 94250000,
+        "usingMemoryUsageMiB": 89.9
+      }
+    },
+    {
+      "entriesPerKey": 100,
+      "memoryUsageBytes": {
+        "min": 13732,
+        "median": 13732,
+        "max": 14464,
+        "averagePerStream": 13805
+      },
+      "bytesPerEntry": 138.1,
+      "usedMemoryDeltaBytesPerKey": 12621,
+      "projectionFor10000Targets": {
+        "usingMemoryUsageBytes": 138050000,
+        "usingMemoryUsageMiB": 131.7
+      }
+    }
+  ],
+  "caveat": "MEMORY USAGE measures the Redis object, not key-space overhead or allocator fragmentation; exact sizes depend on payload shape, Redis version, and allocator behavior."
+}

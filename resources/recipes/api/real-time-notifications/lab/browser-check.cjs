@@ -1,14 +1,20 @@
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
 
 const ROOT = path.resolve(__dirname, '..');
 const RESULTS = path.join(ROOT, 'results');
+const CAPTURES = path.join(RESULTS, 'captures');
 
 function argValue(name, fallback) {
   const prefix = `--${name}=`;
   const found = process.argv.slice(2).find((arg) => arg.startsWith(prefix));
   return found ? found.slice(prefix.length) : fallback;
+}
+
+function hasFlag(name) {
+  return process.argv.slice(2).includes(`--${name}`);
 }
 
 async function waitHealth(port, timeoutMs = 10_000) {
@@ -47,7 +53,7 @@ function visibleNotificationCopies(logText, id) {
   }).length;
 }
 
-async function connectPage(context, port, target, consoleErrors) {
+async function connectPage(context, port, target, consoleErrors, captureVideo) {
   const page = await context.newPage();
   page.on('console', (message) => {
     if (message.type() === 'error' && !message.location().url.endsWith('/favicon.ico')) {
@@ -56,6 +62,15 @@ async function connectPage(context, port, target, consoleErrors) {
   });
   page.on('pageerror', (error) => consoleErrors.push(error.message));
   await page.goto(`http://127.0.0.1:${port}/`);
+  if (captureVideo) {
+    await page.addStyleTag({
+      content: `
+        body { margin: 1rem; max-width: none; font-size: 18px; }
+        input, button { font-size: 18px; }
+        #log { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+      `,
+    });
+  }
   await page.fill('#target', target);
   await page.click('#connect');
   await page.waitForFunction(
@@ -63,17 +78,23 @@ async function connectPage(context, port, target, consoleErrors) {
     null,
     { timeout: 5_000 },
   );
+  if (captureVideo) await page.waitForTimeout(900);
   return page;
 }
 
-async function launchBrowser() {
+async function launchBrowser(captureVideo) {
   const executablePath = process.env.CHROME_PATH;
-  if (executablePath) return chromium.launch({ headless: true, executablePath });
+  const options = { headless: true, slowMo: captureVideo ? 250 : 0 };
+  if (executablePath) return chromium.launch({ ...options, executablePath });
   try {
-    return await chromium.launch({ headless: true, channel: 'chrome' });
+    return await chromium.launch({ ...options, channel: 'chrome' });
   } catch (error) {
     throw new Error(`Chrome is required for the browser check; set CHROME_PATH if it is not on the standard channel. ${error.message}`);
   }
+}
+
+function ffmpeg(args) {
+  execFileSync('ffmpeg', args, { stdio: 'inherit' });
 }
 
 async function main() {
@@ -83,12 +104,20 @@ async function main() {
   const runId = new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14);
   const target = `room:browser-${runId}`;
   const consoleErrors = [];
+  const captureVideo = hasFlag('video') || argValue('video', 'false') === 'true';
+  const captureDir = path.join(CAPTURES, `browser-replay-${runId}`);
+  const videos = [];
+  let report;
 
   await Promise.all([waitHealth(aPort), waitHealth(bPort)]);
-  const browser = await launchBrowser();
-  const context = await browser.newContext();
+  if (captureVideo) fs.mkdirSync(captureDir, { recursive: true });
+  const browser = await launchBrowser(captureVideo);
+  const context = await browser.newContext(captureVideo ? {
+    viewport: { width: 640, height: 760 },
+    recordVideo: { dir: captureDir, size: { width: 640, height: 760 } },
+  } : {});
   try {
-    const first = await connectPage(context, aPort, target, consoleErrors);
+    const first = await connectPage(context, aPort, target, consoleErrors, captureVideo);
     await first.click('#publish');
     await first.waitForFunction(
       () => document.querySelector('#log').textContent.includes('"type":"notification"'),
@@ -103,10 +132,14 @@ async function main() {
     const initialVisible = await first.evaluate(() => [...document.querySelector('#log').children].map((row) => row.textContent).join('\n'));
     const seedCopies = visibleNotificationCopies(initialVisible, seedId);
     if (seedCopies !== 1) throw new Error(`expected one visible copy of ${seedId}, got ${seedCopies}`);
+    if (captureVideo) {
+      await first.waitForTimeout(1_400);
+      videos.push(first.video());
+    }
     await first.close();
 
     const missed = await publish(bPort, target, 'published while the browser page was closed');
-    const second = await connectPage(context, aPort, target, consoleErrors);
+    const second = await connectPage(context, aPort, target, consoleErrors, captureVideo);
     await second.waitForFunction(
       (id) => document.querySelector('#log').textContent.includes(id),
       missed.id,
@@ -120,9 +153,14 @@ async function main() {
       throw new Error(`expected no replayed copy of cursor ${seedId}, got ${seedCopiesAfterReconnect}`);
     }
     if (consoleErrors.length) throw new Error(`browser console errors: ${consoleErrors.join(' | ')}`);
+    if (captureVideo) {
+      await second.waitForTimeout(2_400);
+      await second.screenshot({ path: path.join(captureDir, 'browser-final.png') });
+      videos.push(second.video());
+    }
     await second.close();
 
-    const report = {
+    report = {
       generatedAt: new Date().toISOString(),
       backend,
       browser: browser.version(),
@@ -135,13 +173,42 @@ async function main() {
       replayedExactlyOnce: true,
       consoleErrors,
     };
-    fs.mkdirSync(RESULTS, { recursive: true });
-    const out = path.join(RESULTS, 'browser-replay.json');
-    fs.writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
-    console.log(`PASS browser replay: ${missed.id} returned exactly once after reconnect; wrote ${out}`);
   } finally {
+    await context.close().catch(() => {});
     await browser.close();
   }
+
+  fs.mkdirSync(RESULTS, { recursive: true });
+  const out = path.join(RESULTS, 'browser-replay.json');
+  if (captureVideo) {
+    const videoPaths = [];
+    for (const video of videos) videoPaths.push(await video.path());
+    if (videoPaths.length !== 2) throw new Error(`expected two browser video segments, got ${videoPaths.length}`);
+
+    fs.mkdirSync(CAPTURES, { recursive: true });
+    const concatList = path.join(captureDir, 'concat.txt');
+    fs.writeFileSync(concatList, videoPaths.map((file) => `file '${file.replace(/\\/g, '/')}'`).join('\n'));
+    const mp4 = path.join(CAPTURES, 'notification-browser-replay.mp4');
+    const poster = path.join(CAPTURES, 'notification-browser-replay-poster.webp');
+    ffmpeg([
+      '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', concatList,
+      '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '27',
+      '-movflags', '+faststart', mp4,
+    ]);
+    ffmpeg([
+      '-y', '-v', 'error', '-i', path.join(captureDir, 'browser-final.png'),
+      '-quality', '82', poster,
+    ]);
+    fs.rmSync(captureDir, { recursive: true, force: true });
+    report.captureArtifacts = {
+      video: 'results/captures/notification-browser-replay.mp4',
+      poster: 'results/captures/notification-browser-replay-poster.webp',
+      note: 'Two real Chrome page recordings concatenated; the write between them was published through the sibling instance while the first page was closed. Capture CSS enlarges the demo page text for legibility without changing client behavior.',
+    };
+  }
+  fs.writeFileSync(out, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(`PASS browser replay: ${report.missedId} returned exactly once after reconnect; wrote ${out}`);
+  if (captureVideo) console.log('wrote results/captures/notification-browser-replay.mp4 and notification-browser-replay-poster.webp');
 }
 
 main().catch((error) => {

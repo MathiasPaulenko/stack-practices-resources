@@ -194,12 +194,87 @@ def render_timeline(data: dict) -> None:
     write(RESULTS / "notification-reconnect-timeline-mobile.svg", "\n".join(rows))
 
 
+def render_scaling(data: dict) -> None:
+    samples = data["samples"]
+    measured = data["generatedAt"][:10]
+    by_entries = {sample["entriesPerKey"]: sample for sample in samples}
+    growth_ratio = by_entries[100]["memoryUsageBytes"]["averagePerStream"] / by_entries[20]["memoryUsageBytes"]["averagePerStream"]
+    width, height = 760, 450
+    baseline, top = 340, 105
+    max_mib = 150
+    scale = (baseline - top) / max_mib
+    bar_w = 64
+    gap = 104
+    left = 104
+
+    rows = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        text(24, 34, "Redis Stream memory grows in allocation steps", 22, INK, 700),
+        text(24, 58, f"Measured {measured} on Redis 7.4 Alpine; 100 independent streams per point", 13),
+    ]
+    for value in (0, 50, 100, 150):
+        y = baseline - value * scale
+        rows.append(f'<line x1="72" y1="{y}" x2="720" y2="{y}" stroke="{GRID}" stroke-width="1"/>')
+        rows.append(text(62, y + 4, str(value), 12, MUTED, 400, "end"))
+    rows.append(text(24, 116, "MiB at 10,000 targets", 12, MUTED, 700))
+
+    for index, sample in enumerate(samples):
+        mib = sample["projectionFor10000Targets"]["usingMemoryUsageMiB"]
+        entries = sample["entriesPerKey"]
+        x = left + index * gap
+        bar_h = mib * scale
+        y = baseline - bar_h
+        color = BLUE if entries <= 20 else AMBER
+        rows.append(f'<rect x="{x}" y="{y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{color}" opacity="0.82"/>')
+        rows.append(text(x + bar_w / 2, y - 10, f"{mib:.1f}", 13, INK, 700, "middle"))
+        rows.append(text(x + bar_w / 2, baseline + 23, str(entries), 13, INK, 700, "middle"))
+        rows.append(text(x + bar_w / 2, baseline + 42, "entries", 11, MUTED, 400, "middle"))
+
+    plateau_y = top - 18
+    rows.append(f'<path d="M {left} {plateau_y} H {left + 3 * gap + bar_w}" stroke="{BLUE}" stroke-width="2"/>')
+    rows.append(text(left + 1.5 * gap + bar_w / 2, plateau_y - 10, "same object size from 1 through 20 retained entries", 13, BLUE, 700, "middle"))
+    rows.append(text(104, 416, f"The naive linear estimate is wrong here: 100 entries cost about {growth_ratio:.1f}× the 20-entry object, not 5×.", 13, INK, 700))
+    rows.append(text(104, 438, f"Dataset: results/retention-scaling.json · payload 39 chars, 5 fields · exact MAXLEN per point", 12))
+    rows.append("</svg>")
+    write(RESULTS / "notification-retention-scaling.svg", "\n".join(rows))
+
+    width, height = 375, 500
+    rows = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        text(18, 30, "Stream memory scaling", 18, INK, 700),
+        text(18, 52, f"Redis 7.4 · measured {measured}", 13),
+        text(18, 78, "MiB projected at 10,000 targets", 13, MUTED, 700),
+    ]
+    y = 112
+    max_bar_w = 196
+    for sample in samples:
+        mib = sample["projectionFor10000Targets"]["usingMemoryUsageMiB"]
+        entries = sample["entriesPerKey"]
+        bar_w_px = max(4, mib / max_mib * max_bar_w)
+        color = BLUE if entries <= 20 else AMBER
+        label = f"{entries} entries" if entries != 1 else "1 entry"
+        rows.append(text(18, y + 13, label, 13, INK, 700))
+        rows.append(f'<rect x="104" y="{y}" width="{bar_w_px}" height="18" rx="4" fill="{color}" opacity="0.84"/>')
+        rows.append(text(352, y + 14, f"{mib:.1f}", 13, INK, 700, "end"))
+        y += 42
+    rows.append(text(18, y + 18, "1–20 entries share one object size.", 13, BLUE, 700))
+    rows.append(text(18, y + 40, f"100 entries cost about {growth_ratio:.1f}×, not 5×.", 13, INK, 700))
+    rows.append(text(18, y + 68, "Dataset: results/retention-scaling.json", 12))
+    rows.append("</svg>")
+    write(RESULTS / "notification-retention-scaling-mobile.svg", "\n".join(rows))
+
+
 def main() -> None:
     matrix = json.loads((RESULTS / "delivery-matrix.json").read_text(encoding="utf-8"))
     render_matrix(matrix)
     timeline_path = RESULTS / "reconnect-timeline.json"
     if timeline_path.exists():
         render_timeline(json.loads(timeline_path.read_text(encoding="utf-8")))
+    scaling_path = RESULTS / "retention-scaling.json"
+    if scaling_path.exists():
+        render_scaling(json.loads(scaling_path.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

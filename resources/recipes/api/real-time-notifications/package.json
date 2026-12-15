@@ -9,6 +9,7 @@
     "lab": "node lab/run.js",
     "test:client": "node lab/test-client-core.mjs",
     "test:browser": "node lab/browser-check.cjs",
+    "capture:browser": "node lab/browser-check.cjs --video",
     "measure:retention": "node lab/measure-retention.cjs"
   },
   "dependencies": {

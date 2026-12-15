@@ -18,30 +18,32 @@ No son tres demos de WebSocket sin relación. Los servidores Node.js, FastAPI y 
 | `publish.js` | Publicador manual que usa la ruta de escritura HTTP en vez de saltársela |
 | `lab/run.js` | Escenarios black-box de fan-out, replay, retención, autorización y failover |
 | `lab/test-client-core.mjs` | Prueba con WebSocket simulado para persistencia de cursor, dedupe, reconexión y publicación |
-| `lab/browser-check.cjs` | Prueba en Chrome real la persistencia del cursor al cerrar la página y reconectar |
-| `lab/measure-retention.cjs` | Mide memoria Redis de streams acotados por target y proyecta el coste de retención |
+| `lab/browser-check.cjs` | Prueba en Chrome real la persistencia del cursor al cerrar la página y reconectar; `--video` graba la misma corrida |
+| `lab/measure-retention.cjs` | Mide memoria Redis de streams acotados por target en varios tamaños de retención |
 | `lab/render_results.py` | Genera los SVG de evidencia desde el JSON medido |
-| `results/` | Datasets medidos y gráficos generados |
+| `results/` | Datasets medidos, gráficos generados y captura del replay en navegador |
 | `docker-compose.yml` | Redis más dos instancias independientes de cada backend |
 
 ## Ejecutar todo el laboratorio
 
-Necesitas Docker con Compose, Node.js para el harness local y el publicador, Python para el renderer de SVG y Chrome para la prueba de navegador. Los servidores de aplicación corren en contenedores, así que no requieren Python, Node.js ni Java instalados localmente.
+Necesitas Docker con Compose, Node.js para el harness local y el publicador, Python para el renderer de SVG y Chrome para la prueba de navegador. FFmpeg solo hace falta para grabar la captura del navegador. Los servidores de aplicación corren en contenedores, así que no requieren Python, Node.js ni Java instalados localmente.
 
 ```bash
 docker compose build
 docker compose up -d redis node-a node-b python-a python-b java-a java-b
 npm ci
 node lab/test-client-core.mjs
-node lab/browser-check.cjs
+npm run capture:browser
 node lab/measure-retention.cjs
 node lab/run.js --backend=all
 python lab/render_results.py
 ```
 
+Usa `node lab/browser-check.cjs` en vez de `npm run capture:browser` cuando solo necesites la aserción y no el vídeo.
+
 `/health` comprueba Redis en vez de limitarse a informar que el proceso web está vivo.
 
-El runner escribe `results/delivery-matrix.json` y `results/reconnect-timeline.json`; la prueba de navegador escribe `results/browser-replay.json`; el renderer escribe los SVG. La corrida del 15 de diciembre de 2026 pasó 27/27 checks black-box: 9 escenarios en cada uno de los 3 runtimes.
+El runner escribe `results/delivery-matrix.json` y `results/reconnect-timeline.json`; la prueba de navegador escribe `results/browser-replay.json`; la medición de retención escribe `results/retention-memory.json` y `results/retention-scaling.json`; el renderer escribe los SVG. La corrida del 15 de diciembre de 2026 pasó 27/27 checks black-box: 9 escenarios en cada uno de los 3 runtimes.
 
 Para iterar con un solo backend:
 

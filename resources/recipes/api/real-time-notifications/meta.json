@@ -1,8 +1,8 @@
 {
   "title": "Real-Time Notifications: Multi-Instance Delivery Lab",
   "title_es": "Notificaciones en tiempo real: laboratorio de entrega multi-instancia",
-  "description": "Node.js, FastAPI, and Spring Boot implementations of one WebSocket notification delivery contract, with Redis pub/sub fan-out, Redis Streams replay, black-box scenarios, and generated evidence charts.",
-  "description_es": "Implementaciones en Node.js, FastAPI y Spring Boot de un mismo contrato de entrega de notificaciones WebSocket, con fan-out por Redis pub/sub, replay con Redis Streams, escenarios black-box y gráficos de evidencia generados.",
+  "description": "Node.js, FastAPI, and Spring Boot implementations of one WebSocket notification delivery contract, with Redis pub/sub fan-out, Redis Streams replay, black-box scenarios, browser capture, and memory-scaling evidence.",
+  "description_es": "Implementaciones en Node.js, FastAPI y Spring Boot de un mismo contrato de entrega de notificaciones WebSocket, con fan-out por Redis pub/sub, replay con Redis Streams, escenarios black-box, captura de navegador y evidencia de escalado de memoria.",
   "type": "recipes",
   "topic": "api",
   "slug": "real-time-notifications",
@@ -57,10 +57,15 @@
     "results/reconnect-timeline.json",
     "results/browser-replay.json",
     "results/retention-memory.json",
+    "results/retention-scaling.json",
+    "results/captures/notification-browser-replay.mp4",
+    "results/captures/notification-browser-replay-poster.webp",
     "results/notification-delivery-matrix.svg",
     "results/notification-delivery-matrix-mobile.svg",
     "results/notification-reconnect-timeline.svg",
     "results/notification-reconnect-timeline-mobile.svg",
+    "results/notification-retention-scaling.svg",
+    "results/notification-retention-scaling-mobile.svg",
     "README.md",
     "README.es.md"
   ]
