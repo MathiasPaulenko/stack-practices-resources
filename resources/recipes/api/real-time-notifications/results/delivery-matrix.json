@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T01:26:34.059Z",
-  "runId": "20261215012622",
+  "generatedAt": "2026-12-15T03:47:19.749Z",
+  "runId": "20261215034706",
   "topology": "redis plus two instances per backend; RETAINED_MESSAGES=20; exact MAXLEN trimming",
   "backends": {
     "node": {
@@ -9,64 +9,64 @@
           "id": "cross-instance-room",
           "title": "Cross-instance room delivery",
           "passed": true,
-          "detail": "same id 1797297983121-0 reached clients attached to node-a and node-b",
-          "durationMs": 50
+          "detail": "same id 1797306427265-0 reached clients attached to node-a and node-b",
+          "durationMs": 64
         },
         {
           "id": "user-targeting",
           "title": "User targeting across instances",
           "passed": true,
           "detail": "both alice connections received it; the bob connection on the same instance did not",
-          "durationMs": 311
+          "durationMs": 310
         },
         {
           "id": "ephemeral-offline-loss",
           "title": "Pub/sub-only offline loss",
           "passed": true,
-          "detail": "published id live-node-a-d56d5af2-2864-4a5e-8204-fe278a5a85aa while offline; reconnect received 0 copies",
-          "durationMs": 465
+          "detail": "published id live-node-a-3297e987-0ec3-41e4-a5bb-7c5a32e214c2 while offline; reconnect received 0 copies",
+          "durationMs": 480
         },
         {
           "id": "replay-same-instance",
           "title": "Replay after reconnect to the same instance",
           "passed": true,
-          "detail": "cursor 1797297983939-0 replayed exactly 1797297983983-0, 1797297983986-0",
-          "durationMs": 92
+          "detail": "cursor 1797306428101-0 replayed exactly 1797306428132-0, 1797306428136-0",
+          "durationMs": 78
         },
         {
           "id": "replay-sibling-instance",
           "title": "Replay after reconnect to a sibling instance",
           "passed": true,
           "detail": "cursor created on node-a replayed on node-b",
-          "durationMs": 63
+          "durationMs": 76
         },
         {
           "id": "dedupe-overlap",
           "title": "Client dedupe absorbs replay overlap",
           "passed": true,
-          "detail": "raw replay repeated 1797297984093-0; the shared client-side id set dropped the second copy",
-          "durationMs": 77
+          "detail": "raw replay repeated 1797306428255-0; the shared client-side id set dropped the second copy",
+          "durationMs": 62
         },
         {
           "id": "expired-cursor-gap",
           "title": "Expired cursor returns an explicit gap",
           "passed": true,
-          "detail": "base cursor 1797297984169-0 was trimmed after 25 writes; server returned cursor-expired",
-          "durationMs": 78
+          "detail": "base cursor 1797306428315-0 was trimmed after 25 writes; server returned cursor-expired",
+          "durationMs": 77
         },
         {
           "id": "unauthorized-user-close",
           "title": "Unauthorized user target is closed",
           "passed": true,
           "detail": "bob opened user:alice and the server closed the socket with 4403 before joining it",
-          "durationMs": 4
+          "durationMs": 3
         },
         {
           "id": "instance-failover-replay",
           "title": "Durable replay survives instance failure",
           "passed": true,
-          "detail": "node-a was stopped; node-b replayed 1797297984822-0 from the shared stream",
-          "durationMs": 1274
+          "detail": "node-a was stopped; node-b replayed 1797306429085-0 from the shared stream",
+          "durationMs": 1414
         }
       ]
     },
@@ -76,49 +76,49 @@
           "id": "cross-instance-room",
           "title": "Cross-instance room delivery",
           "passed": true,
-          "detail": "same id 1797297985855-0 reached clients attached to python-a and python-b",
-          "durationMs": 48
+          "detail": "same id 1797306430266-0 reached clients attached to python-a and python-b",
+          "durationMs": 79
         },
         {
           "id": "user-targeting",
           "title": "User targeting across instances",
           "passed": true,
           "detail": "both alice connections received it; the bob connection on the same instance did not",
-          "durationMs": 311
+          "durationMs": 309
         },
         {
           "id": "ephemeral-offline-loss",
           "title": "Pub/sub-only offline loss",
           "passed": true,
-          "detail": "published id live-python-a-4c10b0ab-2ad1-4a20-988a-45477a1fd123 while offline; reconnect received 0 copies",
-          "durationMs": 466
+          "detail": "published id live-python-a-a97dc218-3dbf-49f4-8e60-ab55a6faf516 while offline; reconnect received 0 copies",
+          "durationMs": 464
         },
         {
           "id": "replay-same-instance",
           "title": "Replay after reconnect to the same instance",
           "passed": true,
-          "detail": "cursor 1797297986673-0 replayed exactly 1797297986716-0, 1797297986720-0",
-          "durationMs": 92
+          "detail": "cursor 1797306431077-0 replayed exactly 1797306431119-0, 1797306431122-0",
+          "durationMs": 93
         },
         {
           "id": "replay-sibling-instance",
           "title": "Replay after reconnect to a sibling instance",
           "passed": true,
           "detail": "cursor created on python-a replayed on python-b",
-          "durationMs": 94
+          "durationMs": 61
         },
         {
           "id": "dedupe-overlap",
           "title": "Client dedupe absorbs replay overlap",
           "passed": true,
-          "detail": "raw replay repeated 1797297986859-0; the shared client-side id set dropped the second copy",
-          "durationMs": 77
+          "detail": "raw replay repeated 1797306431228-0; the shared client-side id set dropped the second copy",
+          "durationMs": 62
         },
         {
           "id": "expired-cursor-gap",
           "title": "Expired cursor returns an explicit gap",
           "passed": true,
-          "detail": "base cursor 1797297986934-0 was trimmed after 25 writes; server returned cursor-expired",
+          "detail": "base cursor 1797306431288-0 was trimmed after 25 writes; server returned cursor-expired",
           "durationMs": 93
         },
         {
@@ -132,8 +132,8 @@
           "id": "instance-failover-replay",
           "title": "Durable replay survives instance failure",
           "passed": true,
-          "detail": "python-a was stopped; python-b replayed 1797297987833-0 from the shared stream",
-          "durationMs": 1771
+          "detail": "python-a was stopped; python-b replayed 1797306432547-0 from the shared stream",
+          "durationMs": 2390
         }
       ]
     },
@@ -143,49 +143,49 @@
           "id": "cross-instance-room",
           "title": "Cross-instance room delivery",
           "passed": true,
-          "detail": "same id 1797297989332-0 reached clients attached to java-a and java-b",
-          "durationMs": 95
+          "detail": "same id 1797306434556-0 reached clients attached to java-a and java-b",
+          "durationMs": 290
         },
         {
           "id": "user-targeting",
           "title": "User targeting across instances",
           "passed": true,
           "detail": "both alice connections received it; the bob connection on the same instance did not",
-          "durationMs": 296
+          "durationMs": 287
         },
         {
           "id": "ephemeral-offline-loss",
           "title": "Pub/sub-only offline loss",
           "passed": true,
-          "detail": "published id live-java-a-d1d31d13-27fd-40a7-b408-105a18021caf while offline; reconnect received 0 copies",
-          "durationMs": 466
+          "detail": "published id live-java-a-976e8b74-d6f6-474b-9a5b-114a664dddab while offline; reconnect received 0 copies",
+          "durationMs": 479
         },
         {
           "id": "replay-same-instance",
           "title": "Replay after reconnect to the same instance",
           "passed": true,
-          "detail": "cursor 1797297990140-0 replayed exactly 1797297990145-0, 1797297990149-0",
-          "durationMs": 63
+          "detail": "cursor 1797306435341-0 replayed exactly 1797306435344-0, 1797306435348-0",
+          "durationMs": 45
         },
         {
           "id": "replay-sibling-instance",
           "title": "Replay after reconnect to a sibling instance",
           "passed": true,
           "detail": "cursor created on java-a replayed on java-b",
-          "durationMs": 93
+          "durationMs": 47
         },
         {
           "id": "dedupe-overlap",
           "title": "Client dedupe absorbs replay overlap",
           "passed": true,
-          "detail": "raw replay repeated 1797297990295-0; the shared client-side id set dropped the second copy",
+          "detail": "raw replay repeated 1797306435431-0; the shared client-side id set dropped the second copy",
           "durationMs": 78
         },
         {
           "id": "expired-cursor-gap",
           "title": "Expired cursor returns an explicit gap",
           "passed": true,
-          "detail": "base cursor 1797297990368-0 was trimmed after 25 writes; server returned cursor-expired",
+          "detail": "base cursor 1797306435506-0 was trimmed after 25 writes; server returned cursor-expired",
           "durationMs": 108
         },
         {
@@ -199,8 +199,8 @@
           "id": "instance-failover-replay",
           "title": "Durable replay survives instance failure",
           "passed": true,
-          "detail": "java-a was stopped; java-b replayed 1797297991435-0 from the shared stream",
-          "durationMs": 3580
+          "detail": "java-a was stopped; java-b replayed 1797306436602-0 from the shared stream",
+          "durationMs": 4131
         }
       ]
     }

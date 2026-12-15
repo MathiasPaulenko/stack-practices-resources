@@ -26,7 +26,7 @@ No son tres demos de WebSocket sin relación. Los servidores Node.js, FastAPI y 
 
 ## Ejecutar todo el laboratorio
 
-Necesitas Docker con Compose. Los servidores no requieren Python, Node.js ni Java instalados localmente. El runner black-box sí usa Node.js porque actúa como cliente WebSocket.
+Necesitas Docker con Compose, Node.js para el harness local y el publicador, Python para el renderer de SVG y Chrome para la prueba de navegador. Los servidores de aplicación corren en contenedores, así que no requieren Python, Node.js ni Java instalados localmente.
 
 ```bash
 docker compose build
@@ -75,7 +75,7 @@ node publish.js room:orders "pedido 123 enviado"
 PORT=18112 node publish.js room:orders "publicado desde python-b"
 ```
 
-El cliente del navegador guarda el último id de notificación en `localStorage` y lo envía como `lastSeen` al reconectar. Abre el mismo target en A, ciérralo, publica desde B y reconecta por la otra instancia.
+El cliente del navegador guarda el último id de notificación en `localStorage` y lo envía como `lastSeen` al reconectar. Abre el mismo target en A, cierra la página, publica desde B y vuelve a abrir la página en A: el stream compartido permite que A reenvíe una escritura aceptada por B. No esperes que el cursor se mueva al abrir directamente el puerto de B; puertos localhost distintos son orígenes distintos para el navegador. El failover de navegador entre instancias corresponde a un origen público único o balanceador, mientras `lab/run.js` demuestra la portabilidad del cursor a nivel de red pasando `lastSeen` por sí mismo.
 
 ## Qué demuestran los checks
 

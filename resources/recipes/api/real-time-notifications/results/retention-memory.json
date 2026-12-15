@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T01:13:01.111Z",
+  "generatedAt": "2026-12-15T03:47:06.839Z",
   "redisUrl": "redis://127.0.0.1:16379",
   "redisImage": "redis:7.4-alpine",
   "keyCount": 100,
@@ -15,7 +15,7 @@
     "max": 4776,
     "averagePer20EntryStream": 4776
   },
-  "usedMemoryDeltaBytesPerKey": 4349,
+  "usedMemoryDeltaBytesPerKey": 4354,
   "projectionFor10000Targets": {
     "usingMemoryUsageBytes": 47760000,
     "usingMemoryUsageMiB": 45.5

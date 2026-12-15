@@ -100,6 +100,10 @@ async function main() {
     const visible = await second.evaluate(() => [...document.querySelector('#log').children].map((row) => row.textContent).join('\n'));
     const copies = visibleNotificationCopies(visible, missed.id);
     if (copies !== 1) throw new Error(`expected one visible copy of ${missed.id}, got ${copies}`);
+    const seedCopiesAfterReconnect = visibleNotificationCopies(visible, seedId);
+    if (seedCopiesAfterReconnect !== 0) {
+      throw new Error(`expected no replayed copy of cursor ${seedId}, got ${seedCopiesAfterReconnect}`);
+    }
     if (consoleErrors.length) throw new Error(`browser console errors: ${consoleErrors.join(' | ')}`);
     await second.close();
 
@@ -107,10 +111,11 @@ async function main() {
       generatedAt: new Date().toISOString(),
       backend,
       browser: browser.version(),
-      scenario: 'browser closes, sibling publishes, browser reconnects with localStorage cursor',
+      scenario: 'browser page closes, sibling publishes, browser page reconnects with localStorage cursor',
       target,
       seedId,
       seedVisibleExactlyOnce: true,
+      seedCopiesAfterReconnect,
       missedId: missed.id,
       replayedExactlyOnce: true,
       consoleErrors,

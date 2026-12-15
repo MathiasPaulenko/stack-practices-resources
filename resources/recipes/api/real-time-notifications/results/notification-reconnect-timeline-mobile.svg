@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="375" height="610" viewBox="0 0 375 610">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="18" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#101828" text-anchor="start">Cursor reconnect timeline</text>
-<text x="18" y="52" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-15</text>
+<text x="18" y="52" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-15</text>
 <line x1="112" y1="105" x2="112" y2="500" stroke="#d0d5dd" stroke-width="2"/>
-<circle cx="112" cy="113.68131868131869" r="6" fill="#155eef"/>
-<line x1="118" y1="113.68131868131869" x2="137" y2="113.68131868131869" stroke="#155eef" stroke-width="1"/>
-<text x="145" y="117.68131868131869" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#155eef" text-anchor="start">connected to node-a</text>
-<text x="356" y="117.68131868131869" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="end">+2 ms</text>
-<circle cx="112" cy="235.2197802197802" r="6" fill="#155eef"/>
-<line x1="118" y1="235.2197802197802" x2="137" y2="235.2197802197802" stroke="#155eef" stroke-width="1"/>
-<text x="145" y="239.2197802197802" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#155eef" text-anchor="start">seed received</text>
-<text x="356" y="239.2197802197802" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="end">+30 ms</text>
-<circle cx="112" cy="239.56043956043956" r="6" fill="#b54708"/>
-<line x1="118" y1="239.56043956043956" x2="137" y2="267.2197802197802" stroke="#b54708" stroke-width="1"/>
-<text x="145" y="271.2197802197802" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#b54708" text-anchor="start">disconnected</text>
-<text x="356" y="271.2197802197802" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="end">+31 ms</text>
-<circle cx="112" cy="252.58241758241758" r="6" fill="#b54708"/>
-<line x1="118" y1="252.58241758241758" x2="137" y2="299.2197802197802" stroke="#b54708" stroke-width="1"/>
-<text x="145" y="303.2197802197802" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#b54708" text-anchor="start">missed publish</text>
-<text x="356" y="303.2197802197802" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="end">+34 ms</text>
-<circle cx="112" cy="369.78021978021974" r="6" fill="#16803c"/>
-<line x1="118" y1="369.78021978021974" x2="137" y2="369.78021978021974" stroke="#16803c" stroke-width="1"/>
-<text x="145" y="373.78021978021974" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#16803c" text-anchor="start">replayed by sibling</text>
-<text x="356" y="373.78021978021974" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="end">+61 ms</text>
-<text x="18" y="545" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828" text-anchor="start">lastSeen made the cursor portable across instances.</text>
+<circle cx="112" cy="112.52380952380952" r="6" fill="#155eef"/>
+<line x1="118" y1="112.52380952380952" x2="137" y2="112.52380952380952" stroke="#155eef" stroke-width="1"/>
+<text x="145" y="116.52380952380952" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#155eef" text-anchor="start">connected to node-a</text>
+<text x="356" y="116.52380952380952" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="end">+2 ms</text>
+<circle cx="112" cy="270.5238095238095" r="6" fill="#155eef"/>
+<line x1="118" y1="270.5238095238095" x2="137" y2="270.5238095238095" stroke="#155eef" stroke-width="1"/>
+<text x="145" y="274.5238095238095" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#155eef" text-anchor="start">seed received</text>
+<text x="356" y="274.5238095238095" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="end">+44 ms</text>
+<circle cx="112" cy="274.2857142857143" r="6" fill="#b54708"/>
+<line x1="118" y1="274.2857142857143" x2="137" y2="302.5238095238095" stroke="#b54708" stroke-width="1"/>
+<text x="145" y="306.5238095238095" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#b54708" text-anchor="start">disconnected</text>
+<text x="356" y="306.5238095238095" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="end">+45 ms</text>
+<circle cx="112" cy="281.8095238095238" r="6" fill="#b54708"/>
+<line x1="118" y1="281.8095238095238" x2="137" y2="334.5238095238095" stroke="#b54708" stroke-width="1"/>
+<text x="145" y="338.5238095238095" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#b54708" text-anchor="start">missed publish</text>
+<text x="356" y="338.5238095238095" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="end">+47 ms</text>
+<circle cx="112" cy="387.14285714285717" r="6" fill="#16803c"/>
+<line x1="118" y1="387.14285714285717" x2="137" y2="387.14285714285717" stroke="#16803c" stroke-width="1"/>
+<text x="145" y="391.14285714285717" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="start">replayed by sibling</text>
+<text x="356" y="391.14285714285717" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="end">+75 ms</text>
+<text x="18" y="545" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="start">lastSeen made the cursor portable across instances.</text>
 </svg>

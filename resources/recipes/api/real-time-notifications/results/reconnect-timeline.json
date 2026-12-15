@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T01:26:34.059Z",
-  "runId": "20261215012622",
+  "generatedAt": "2026-12-15T03:47:19.749Z",
+  "runId": "20261215034706",
   "backend": "node",
   "scenario": "replay-sibling-instance",
   "events": [
@@ -9,19 +9,19 @@
       "event": "client connected to node-a"
     },
     {
-      "elapsedMs": 30,
-      "event": "seed 1797297984031-0 received on node-a"
+      "elapsedMs": 44,
+      "event": "seed 1797306428180-0 received on node-a"
     },
     {
-      "elapsedMs": 31,
+      "elapsedMs": 45,
       "event": "client disconnected"
     },
     {
-      "elapsedMs": 34,
-      "event": "missed message 1797297984060-0 published through node-b"
+      "elapsedMs": 47,
+      "event": "missed message 1797306428222-0 published through node-b"
     },
     {
-      "elapsedMs": 61,
+      "elapsedMs": 75,
       "event": "missed message replayed by node-b"
     }
   ]

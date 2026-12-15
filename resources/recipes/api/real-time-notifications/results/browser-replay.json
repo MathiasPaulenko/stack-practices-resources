@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-15T01:59:41.570Z",
+  "generatedAt": "2026-12-15T03:51:30.856Z",
   "backend": "node",
   "browser": "159.0.8154.59",
-  "scenario": "browser closes, sibling publishes, browser reconnects with localStorage cursor",
-  "target": "room:browser-20261215015940",
-  "seedId": "1797299981375-0",
+  "scenario": "browser page closes, sibling publishes, browser page reconnects with localStorage cursor",
+  "target": "room:browser-20261215035130",
+  "seedId": "1797306690661-0",
   "seedVisibleExactlyOnce": true,
-  "missedId": "1797299981404-0",
+  "seedCopiesAfterReconnect": 0,
+  "missedId": "1797306690694-0",
   "replayedExactlyOnce": true,
   "consoleErrors": []
 }

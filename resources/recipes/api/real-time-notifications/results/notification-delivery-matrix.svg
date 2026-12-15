@@ -1,112 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24" y="34" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828" text-anchor="start">One notification contract, three runtimes</text>
-<text x="24" y="58" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-15 by lab/run.js against two live instances per backend</text>
-<text x="180.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">room fan-out</text>
-<text x="180.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">1</text>
-<text x="284.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">user target</text>
-<text x="284.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">2</text>
-<text x="388.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">offline loss</text>
-<text x="388.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">3</text>
-<text x="492.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">same replay</text>
-<text x="492.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">4</text>
-<text x="596.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">sibling replay</text>
-<text x="596.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">5</text>
-<text x="700.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">dedupe</text>
-<text x="700.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">6</text>
-<text x="804.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">expired gap</text>
-<text x="804.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">7</text>
-<text x="908.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">auth close</text>
-<text x="908.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">8</text>
-<text x="1012.0" y="86" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#101828" text-anchor="middle">failover</text>
-<text x="1012.0" y="100" font-family="Arial, sans-serif" font-size="9" font-weight="400" fill="#667085" text-anchor="middle">9</text>
-<text x="24" y="141" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">Node.js</text>
-<text x="24" y="160" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">2 instances</text>
-<rect x="128" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="128" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="175.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="232" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="232" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="279.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="336" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="336" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="383.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="440" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="440" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="487.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="544" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="544" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="591.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="648" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="648" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="695.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="752" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="752" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="799.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="856" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="856" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="903.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="960" y="116" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="960" y="116" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="1007.5" y="151" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<text x="24" y="223" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">Python</text>
-<text x="24" y="242" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">2 instances</text>
-<rect x="128" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="128" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="175.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="232" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="232" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="279.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="336" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="336" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="383.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="440" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="440" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="487.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="544" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="544" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="591.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="648" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="648" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="695.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="752" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="752" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="799.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="856" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="856" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="903.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="960" y="198" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="960" y="198" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="1007.5" y="233" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<text x="24" y="305" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828" text-anchor="start">Java</text>
-<text x="24" y="324" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">2 instances</text>
-<rect x="128" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="128" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="175.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="232" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="232" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="279.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="336" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="336" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="383.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="440" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="440" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="487.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="544" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="544" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="591.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="648" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="648" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="695.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="752" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="752" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="799.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="856" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="856" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="903.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<rect x="960" y="280" width="95" height="58" rx="6" fill="#16803c" opacity="0.12"/>
-<rect x="960" y="280" width="95" height="58" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
-<text x="1007.5" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
-<text x="24" y="378" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085" text-anchor="start">Every cell is a black-box WebSocket/HTTP scenario, not a source-code comparison. Redis Streams retained 20 messages per target.</text>
-<text x="24" y="400" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">Dataset: results/delivery-matrix.json · run 20261215012622 · 27/27 checks passed</text>
+<text x="24" y="58" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">Measured 2026-12-15 by lab/run.js against two live instances per backend</text>
+<text x="159.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">room</text>
+<text x="159.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">fan-out</text>
+<text x="251.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">user</text>
+<text x="251.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">target</text>
+<text x="343.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">offline</text>
+<text x="343.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">loss</text>
+<text x="435.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">same</text>
+<text x="435.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">replay</text>
+<text x="527.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">sibling</text>
+<text x="527.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">replay</text>
+<text x="619.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">client</text>
+<text x="619.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">dedupe</text>
+<text x="711.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">expired</text>
+<text x="711.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">gap</text>
+<text x="803.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">auth</text>
+<text x="803.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">close</text>
+<text x="895.5" y="104" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">instance</text>
+<text x="895.5" y="121" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#101828" text-anchor="middle">failover</text>
+<text x="24" y="169" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828" text-anchor="start">Node.js</text>
+<text x="24" y="189" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">2 instances</text>
+<rect x="118" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="118" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="159.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="210" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="210" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="251.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="302" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="302" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="343.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="394" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="394" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="435.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="486" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="486" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="527.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="578" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="578" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="619.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="670" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="670" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="711.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="762" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="762" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="803.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="854" y="142" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="854" y="142" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="895.5" y="180" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<text x="24" y="251" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828" text-anchor="start">Python</text>
+<text x="24" y="271" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">2 instances</text>
+<rect x="118" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="118" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="159.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="210" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="210" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="251.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="302" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="302" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="343.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="394" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="394" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="435.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="486" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="486" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="527.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="578" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="578" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="619.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="670" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="670" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="711.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="762" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="762" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="803.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="854" y="224" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="854" y="224" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="895.5" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<text x="24" y="333" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828" text-anchor="start">Java</text>
+<text x="24" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">2 instances</text>
+<rect x="118" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="118" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="159.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="210" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="210" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="251.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="302" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="302" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="343.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="394" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="394" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="435.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="486" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="486" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="527.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="578" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="578" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="619.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="670" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="670" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="711.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="762" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="762" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="803.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<rect x="854" y="306" width="83" height="62" rx="6" fill="#16803c" opacity="0.12"/>
+<rect x="854" y="306" width="83" height="62" rx="6" fill="none" stroke="#16803c" stroke-width="1.5"/>
+<text x="895.5" y="344" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c" text-anchor="middle">PASS</text>
+<text x="24" y="418" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">Every cell is a black-box WebSocket/HTTP scenario, not a source-code comparison.</text>
+<text x="24" y="441" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">Redis Streams retained 20 messages per target.</text>
+<text x="24" y="464" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#667085" text-anchor="start">Dataset: results/delivery-matrix.json · run 20261215034706 · 27/27 checks passed</text>
 </svg>
