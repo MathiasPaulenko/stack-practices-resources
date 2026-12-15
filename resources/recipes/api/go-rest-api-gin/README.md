@@ -52,7 +52,7 @@ With the pinned container image used for the committed evidence:
 docker run --rm -v "$PWD:/src" -w /src golang:1.25.14-alpine sh scripts/capture-evidence.sh
 ```
 
-The script writes `evidence/go-test-output.txt` and regenerates the JSON, Markdown, HTTP, logger, shutdown transcripts, and the bilingual SVG visuals derived from the measured data. Package timings in the test transcript are normalized so a correct rerun does not dirty the repository. Shutdown timings can vary by a few milliseconds between runs.
+The script writes `evidence/go-test-output.txt` and regenerates the JSON, Markdown, HTTP, logger, shutdown transcripts, and the bilingual SVG visuals derived from the measured data. Package timings in the test transcript are normalized. Shutdown timings are intentional measurements and can vary by a few milliseconds, so a rerun can update those timestamped artifacts while preserving the same contract.
 
 ## Scope notes
 
