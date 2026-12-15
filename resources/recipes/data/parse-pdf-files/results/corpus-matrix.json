@@ -1,0 +1,275 @@
+{
+  "generated_by": "consolidate.py",
+  "library_versions": {
+    "pypdf": "7.2.0",
+    "pdfplumber": "0.11.11",
+    "pymupdf": "1.28.2",
+    "pikepdf": "10.18.4",
+    "python": "3.15",
+    "node": "v26.13.1",
+    "pdfbox": "3.0.7",
+    "java": "21"
+  },
+  "corpus_hashes": {
+    "borderless-table.pdf": {
+      "sha256": "91944f358c25621c24a2a07cd39fbc6524bec2fb2b6c5cb0ae81778e42ae1321",
+      "bytes": 1382
+    },
+    "broken-encoding-cid.pdf": {
+      "sha256": "2783c4dc9f8f292e3c8b5f735eec51225e2267907da678d5084d76e0670ffeb1",
+      "bytes": 12087
+    },
+    "encrypted.pdf": {
+      "sha256": "c7eb7d48650dd4a0e1ba5b4172dc31ee87c37716860d0834b5f7df2c481423be",
+      "bytes": 2026
+    },
+    "invoice-bordered-table.pdf": {
+      "sha256": "15149da7bd8933e337f8e8b53b3b2991fcea58309e5cdd1ba8e78379d1843199",
+      "bytes": 1503
+    },
+    "malformed-truncated.pdf": {
+      "sha256": "f5c776a3833cdd7b1db8d06528fcfbdd1645c49c43852ffde3a52b18842886b1",
+      "bytes": 665
+    },
+    "scanned-image-only.pdf": {
+      "sha256": "1e7b6e63d9900e3b58cfd52c3d40affafbeb6466bdb8220c5c06a0b52b8e1d17",
+      "bytes": 37762
+    },
+    "simple-text.pdf": {
+      "sha256": "88d154e196c21ae510902b1617978409b24beff7f4c53b788e65db37809f8eae",
+      "bytes": 1210
+    },
+    "two-column-paper.pdf": {
+      "sha256": "6a01ce5fa0b511d7c2931f2453256a3850e181bbe25c51bf737968c184cce43a",
+      "bytes": 1642
+    }
+  },
+  "text_extraction": {
+    "borderless-table.pdf": {
+      "pypdf": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdfplumber": {
+        "status": "correct",
+        "detail": null
+      },
+      "pymupdf": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdf-parse-v2": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdfbox": {
+        "status": "correct",
+        "detail": null
+      }
+    },
+    "broken-encoding-cid.pdf": {
+      "pypdf": {
+        "status": "garbage",
+        "detail": "match ratio 0.0"
+      },
+      "pdfplumber": {
+        "status": "garbage",
+        "detail": "match ratio 0.0"
+      },
+      "pymupdf": {
+        "status": "garbage",
+        "detail": "match ratio 0.0"
+      },
+      "pdf-parse-v2": {
+        "status": "garbage",
+        "detail": "match ratio 0"
+      },
+      "pdfbox": {
+        "status": "correct",
+        "detail": "match ratio 1.0"
+      }
+    },
+    "encrypted.pdf": {
+      "pypdf": {
+        "status": "error",
+        "detail": "FileNotDecryptedError"
+      },
+      "pdfplumber": {
+        "status": "error",
+        "detail": "PdfminerException"
+      },
+      "pymupdf": {
+        "status": "error",
+        "detail": "ValueError"
+      },
+      "pdf-parse-v2": {
+        "status": "error",
+        "detail": "PasswordException: No password given"
+      },
+      "pdfbox": {
+        "status": "error",
+        "detail": "InvalidPasswordException: Cannot decrypt PDF, the password is incorrect"
+      }
+    },
+    "invoice-bordered-table.pdf": {
+      "pypdf": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdfplumber": {
+        "status": "correct",
+        "detail": null
+      },
+      "pymupdf": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdf-parse-v2": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdfbox": {
+        "status": "correct",
+        "detail": null
+      }
+    },
+    "malformed-truncated.pdf": {
+      "pypdf": {
+        "status": "error",
+        "detail": "PdfStreamError"
+      },
+      "pdfplumber": {
+        "status": "error",
+        "detail": "PdfminerException"
+      },
+      "pymupdf": {
+        "status": "recovered",
+        "detail": "297 chars recovered"
+      },
+      "pdf-parse-v2": {
+        "status": "error",
+        "detail": "InvalidPDFException: Invalid PDF structure."
+      },
+      "pdfbox": {
+        "status": "recovered",
+        "detail": "300 chars recovered"
+      }
+    },
+    "scanned-image-only.pdf": {
+      "pypdf": {
+        "status": "empty",
+        "detail": null
+      },
+      "pdfplumber": {
+        "status": "empty",
+        "detail": null
+      },
+      "pymupdf": {
+        "status": "empty",
+        "detail": null
+      },
+      "pdf-parse-v2": {
+        "status": "empty",
+        "detail": null
+      },
+      "pdfbox": {
+        "status": "empty",
+        "detail": null
+      }
+    },
+    "simple-text.pdf": {
+      "pypdf": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdfplumber": {
+        "status": "correct",
+        "detail": null
+      },
+      "pymupdf": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdf-parse-v2": {
+        "status": "correct",
+        "detail": null
+      },
+      "pdfbox": {
+        "status": "correct",
+        "detail": null
+      }
+    },
+    "two-column-paper.pdf": {
+      "pypdf": {
+        "status": "garbage",
+        "detail": "reading order broken"
+      },
+      "pdfplumber": {
+        "status": "garbage",
+        "detail": "reading order broken"
+      },
+      "pymupdf": {
+        "status": "garbage",
+        "detail": "reading order broken"
+      },
+      "pdf-parse-v2": {
+        "status": "garbage",
+        "detail": "reading order broken"
+      },
+      "pdfbox": {
+        "status": "garbage",
+        "detail": "reading order broken"
+      }
+    }
+  },
+  "tables": {
+    "borderless-table.pdf": {
+      "pypdf": {
+        "status": "unsupported",
+        "detail": "no table API"
+      },
+      "pdfplumber": {
+        "status": "garbage",
+        "detail": "default: 0 tables"
+      },
+      "pymupdf": {
+        "status": "unsupported",
+        "detail": "not measured here"
+      },
+      "pdfbox": {
+        "status": "unsupported",
+        "detail": "no table API"
+      },
+      "pdf-parse-v2": {
+        "status": "garbage",
+        "detail": "0 tables found"
+      },
+      "pdfplumber-text-strategy": {
+        "status": "correct",
+        "detail": "text strategy: 100% cells"
+      }
+    },
+    "invoice-bordered-table.pdf": {
+      "pypdf": {
+        "status": "unsupported",
+        "detail": "no table API"
+      },
+      "pdfplumber": {
+        "status": "correct",
+        "detail": "1 tables, 100% cells"
+      },
+      "pymupdf": {
+        "status": "unsupported",
+        "detail": "not measured here"
+      },
+      "pdfbox": {
+        "status": "unsupported",
+        "detail": "no table API"
+      },
+      "pdf-parse-v2": {
+        "status": "garbage",
+        "detail": "0 tables found"
+      }
+    }
+  }
+}

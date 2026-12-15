@@ -1,37 +1,61 @@
-# Extraer Texto de PDFs en Python, JavaScript y Java
+# Extraer texto de PDFs — benchmark de corpus
 
 Recurso complementario de [Extraer Texto de PDFs en Python, JavaScript y Java](https://stackpractices.com/es/recipes/parse-pdf-files/).
 
-## Archivos
+Ocho PDFs sintéticos que rompen pipelines de extracción reales, ejecutados
+contra siete combinaciones de librería y lenguaje. Cada número de la página
+sale de este harness.
 
-- `pdf_examples.py` — ejemplos en Python (pypdf, pdfplumber, pikepdf) ejecutables como comandos independientes.
-- `pdf_examples.mjs` — ejemplos en Node.js (pdf-parse, pdf-lib).
-- `requirements.txt` — dependencias de Python.
-- `package.json` — dependencias de Node.js.
+## Estructura
 
-## Uso
+- `corpus/` — los ocho fixtures con sus notas de procedencia. Se regenera con
+  `python generate_corpus.py`.
+- `quickstart.py`, `quickstart.mjs`, `java/src/main/java/ExtractText.java` —
+  los extractores copiables, uno por lenguaje.
+- `run_benchmark.py` — harness de Python (pypdf, pdfplumber, pymupdf, pikepdf).
+- `run_benchmark.mjs` — harness de Node (pdf-parse v2, pdf-parse v1 y pdf-lib).
+- `java/` — harness de PDFBox, proyecto Maven (`PdfBenchmark.java`).
+- `consolidate.py` — fusiona los tres JSON en `results/corpus-matrix.json`
+  y `.csv`, con los hashes del corpus.
+- `run_ocr_demo.sh` — aplica OCR al fixture escaneado con la imagen Docker
+  oficial de ocrmypdf y escribe `results/scanned-ocr-output.pdf`.
+- `results/` — salidas commiteadas de la última corrida, para verificar la
+  evidencia sin reejecutar nada.
+
+## Ejecución
 
 ```bash
 pip install -r requirements.txt
-python pdf_examples.py sample      # crea sample.pdf primero
-python pdf_examples.py text
-python pdf_examples.py metadata
-python pdf_examples.py tables
-python pdf_examples.py encrypted
-
 npm install
-node pdf_examples.mjs text         # requiere el sample.pdf del paso anterior
-node pdf_examples.mjs metadata
+
+python generate_corpus.py   # solo si falta corpus/
+python run_benchmark.py     # escribe results/python-results.json
+node run_benchmark.mjs      # escribe results/node-results.json
+cd java && mvn -q compile exec:java && cd ..   # escribe results/java-results.json
+python consolidate.py       # escribe results/corpus-matrix.json/.csv
 ```
 
-## Ejemplos
+El harness de Java necesita JDK 21+ y Maven. La demo de OCR necesita Docker.
 
-| Comando | Descripción |
-|---------|-------------|
-| `sample` | Crea `sample.pdf` con texto y una tabla (ejecutar primero) |
-| `text` | Extrae texto página a página con `pypdf` |
-| `metadata` | Lee la información del documento y escribe un campo `Producer` actualizado |
-| `tables` | Extrae la tabla de la página 2 y coordenadas de palabras con `pdfplumber` |
-| `encrypted` | Cifra una copia con `pikepdf` y luego la descifra y analiza |
-| `text` (mjs) | Extrae texto con `pdf-parse` en Node.js |
-| `metadata` (mjs) | Lee título/autor con `pdf-lib` en Node.js |
+## Lo que midió la última corrida
+
+Las versiones de las librerías quedan pineadas en cada JSON de resultados.
+Hallazgos principales:
+
+- Todas las librerías en todos los lenguajes leen bien el texto simple a una columna.
+- Todas fallan igual con el paper a dos columnas — líneas intercaladas —
+  incluidos el `sort=True` de PyMuPDF y el `sortByPosition` de PDFBox.
+  Solo el recorte geométrico recuperó el orden de lectura.
+- `broken-encoding-cid.pdf` sale como basura en pypdf, pdfplumber, PyMuPDF
+  y pdf-parse v2. PDFBox lo extrae correctamente — la única librería de
+  cualquier lenguaje que lo logró.
+- `malformed-truncated.pdf` lanza error en pypdf, pdfplumber y pdf-parse v2,
+  pero PyMuPDF y PDFBox recuperan el texto completo.
+- pdfplumber encuentra la tabla con bordes con la configuración por defecto
+  pero pierde la borderless hasta cambiar `vertical_strategy`/`horizontal_strategy`
+  a `"text"`; el `getTable()` de pdf-parse v2 no encontró tablas en ninguna.
+- pdf-parse v1 ni siquiera abre estos archivos (`bad XRef entry` en los
+  fixtures generados con fpdf2) y su import ESM crashea con el documentado
+  ENOENT de `05-versions-space.pdf`. v2 corrige ambos.
+- El fixture escaneado no produce texto en ninguna librería; tras `ocrmypdf`
+  el mismo código de extracción recupera el texto completo.

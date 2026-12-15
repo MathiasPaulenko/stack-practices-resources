@@ -1,0 +1,188 @@
+{
+  "libraries": {
+    "node": "v26.13.1"
+  },
+  "fixtures": {
+    "borderless-table.pdf": {
+      "size_bytes": 1382,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-042\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20\n\n-- 1 of 1 --\n\n",
+          "total": 1,
+          "ms": 36.4,
+          "chars": 252
+        }
+      },
+      "checks": {
+        "table_v2": {
+          "status": "ok",
+          "error": null,
+          "tables": 0,
+          "rawKeys": [
+            "pages",
+            "mergedTables",
+            "total"
+          ],
+          "ms": 3.6
+        }
+      }
+    },
+    "broken-encoding-cid.pdf": {
+      "size_bytes": 12087,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "ok",
+          "error": null,
+          "text": "\u0001\u0002\u0003\u0003\u0004\u0005\u0006\u0007 \b \u0006 \u0006 \u0007\u000e\u000f \u0010\u0011\u0010\u0012\n\u0013\u000f\u0006 \u0014 \u0004 \u000e\u0006 \u000e \u0007\u0007\u0005\u0006\u0015 \u0016\u0017\u0007\u0018 \u0007\u0015 \u0005\b \u0019\u001a\u001b\u001c\u0010\u001d\u001e\u0011\u001d \u001f ! \u0006 \u0006\u0007 \b \u0007\u0006 \u000f\u0005\u0007 ! \u0015 !\b \u0016\u0007\u0017 \u000f\u0006\n\b \u0006 \u0006 \u0015 \u0006\u001d \"\u0006\u0016\u0006\u0007\u0006 \u000e\u0006 \u000f\u0005\b \b \u0006 \u0006 \u0002 \u0014\u0006\u0007 \u0017 \u0006#\u0006\u0007! \u0007 \b\u0016\u0006\u0007 \b\u0017 \u0007\u0006\u000e\u0017 \u000e\u0005\u0004\u0005 \u0005\u0017\n\u0015\u0017\u0006\b \u0017 \u000f #\u0006 \u0017 $\u0002\u0006\b\b\u001d\n\n-- 1 of 1 --\n\n",
+          "total": 1,
+          "ms": 39.3,
+          "chars": 198
+        }
+      },
+      "checks": {
+        "visible_text_match_ratio": {
+          "pdf-parse-v2": 0
+        }
+      }
+    },
+    "encrypted.pdf": {
+      "size_bytes": 2026,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "error",
+          "error": "PasswordException: No password given",
+          "text": "",
+          "ms": 24.2,
+          "chars": 0
+        }
+      },
+      "checks": {
+        "with_password": {
+          "pdf-parse-v2": {
+            "status": "ok",
+            "error": null,
+            "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.\n\n-- 1 of 1 --\n\n",
+            "total": 1,
+            "ms": 31.7,
+            "chars": 311
+          }
+        }
+      }
+    },
+    "invoice-bordered-table.pdf": {
+      "size_bytes": 1503,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-041\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20\n\n-- 1 of 1 --\n\n",
+          "total": 1,
+          "ms": 1.2,
+          "chars": 252
+        }
+      },
+      "checks": {
+        "table_v2": {
+          "status": "ok",
+          "error": null,
+          "tables": 0,
+          "rawKeys": [
+            "pages",
+            "mergedTables",
+            "total"
+          ],
+          "ms": 2.7
+        }
+      }
+    },
+    "malformed-truncated.pdf": {
+      "size_bytes": 665,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "error",
+          "error": "InvalidPDFException: Invalid PDF structure.",
+          "text": "",
+          "ms": 0.6,
+          "chars": 0
+        }
+      },
+      "checks": {}
+    },
+    "scanned-image-only.pdf": {
+      "size_bytes": 37762,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "ok",
+          "error": null,
+          "text": "\n\n-- 1 of 1 --\n\n",
+          "total": 1,
+          "ms": 0.8,
+          "chars": 12
+        }
+      },
+      "checks": {
+        "empty_extraction": {
+          "pdf-parse-v2": true
+        },
+        "marker_chars": 12
+      }
+    },
+    "simple-text.pdf": {
+      "size_bytes": 1210,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "ok",
+          "error": null,
+          "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.\n\n-- 1 of 1 --\n\n",
+          "total": 1,
+          "ms": 1,
+          "chars": 311
+        }
+      },
+      "checks": {
+        "marker_found": {
+          "pdf-parse-v2": true
+        },
+        "v1_vs_v2": {
+          "v1": {
+            "chars": 0,
+            "ms": 33.9,
+            "status": "error",
+            "error": "Error: bad XRef entry"
+          },
+          "v2": {
+            "total": 1,
+            "chars": 311,
+            "ms": 1,
+            "status": "ok"
+          }
+        },
+        "pdf_lib": {
+          "pageCount": 1,
+          "title": null,
+          "author": null
+        }
+      }
+    },
+    "two-column-paper.pdf": {
+      "size_bytes": 1642,
+      "text_extraction": {
+        "pdf-parse-v2": {
+          "status": "ok",
+          "error": null,
+          "text": "Notes on PDF text extraction\n1. Introduction the reading order survived, and how many table cells matched the\nground truth typed into the generator.\nExtraction pipelines fail in ways that are hard to predict from\nthe outside. A document that renders perfectly in a viewer can 2. Method\nstill produce scrambled text, because the content stream is not\nrequired to follow visual reading order. Each document was generated by script so the corpus can be rebuilt\nbyte for byte. The scanned fixture is a rendered image of the first\nWe measured eight documents against seven library and languagepage, re-embedded without a text layer. The malformed fixture is a\ncombinations, recording whether extraction completed, whether valid file truncated in the middle of its content stream.\n\n-- 1 of 1 --\n\n",
+          "total": 1,
+          "ms": 1.5,
+          "chars": 788
+        }
+      },
+      "checks": {
+        "reading_order_ok": {
+          "pdf-parse-v2": false
+        }
+      }
+    }
+  }
+}

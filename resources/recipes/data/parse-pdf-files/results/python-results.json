@@ -1,0 +1,327 @@
+{
+  "libraries": {
+    "pypdf": "7.2.0",
+    "pdfplumber": "0.11.11",
+    "pymupdf": "1.28.2",
+    "pikepdf": "10.18.4",
+    "python": "3.15"
+  },
+  "fixtures": {
+    "borderless-table.pdf": {
+      "size_bytes": 1382,
+      "fonts": 2,
+      "text_extraction": {
+        "pypdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-042\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20",
+          "ms": 5.8,
+          "chars": 238
+        },
+        "pdfplumber": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-042\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20",
+          "ms": 6.1,
+          "chars": 238
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-042\nItem\nDescription\nQty\nUnit price\nAmount\nHP-1042\nStainless hex bolts M8 x 40 (box of 100)\n12\n18.40\n220.80\nHP-2210\nNitrile gasket sheet 300 x 300 mm\n4\n9.75\n39.00\nHP-3307\nCopper sealing washer M8 (pack of 50)\n6\n3.20\n19.20\n",
+          "ms": 4.4,
+          "chars": 238
+        }
+      },
+      "checks": {
+        "table_default": {
+          "status": "ok",
+          "error": null,
+          "tables": 0,
+          "cell_accuracy": 0.0,
+          "ms": 3.1
+        },
+        "table_text_strategy": {
+          "status": "ok",
+          "error": null,
+          "tables": 1,
+          "cell_accuracy": 1.0,
+          "first_row": [
+            "Item",
+            "Description",
+            "Qty",
+            "Unit price",
+            "Amount"
+          ],
+          "ms": 4.9
+        }
+      }
+    },
+    "broken-encoding-cid.pdf": {
+      "size_bytes": 12087,
+      "fonts": 1,
+      "text_extraction": {
+        "pypdf": {
+          "status": "ok",
+          "error": null,
+          "text": "\u0001\u0002\u0003\u0003\u0004\u0005\u0006\u0007 \b\t\n\t\u0006\u000b\u0006\f\t \r\n\u0007\u000e\u000f \u0010\u0011\u0010\u0012\n\u0013\u000f\u0006  \u0014\n\u0004\n\f\u000e\u0006  \u000e\n\u0007\u0007\u0005\u0006\u0015  \u0016\u0017\u0007\u0018\n\u0007\u0015  \u0005\b  \u0019\u001a\u001b\u001c\u0010\u001d\u001e\u0011\u001d  \u001f\n!\u000b\u0006\f\t  \t\u0006\u0007\u000b\b  \n\u0007\u0006  \t\u000f\u0005\u0007\t!  \u0015\n!\b  \u0016\u0007\u0017\u000b  \t\u000f\u0006\n\b\t\n\t\u0006\u000b\u0006\f\t  \u0015\n\t\u0006\u001d  \"\u0006\u0016\u0006\u0007\u0006\f\u000e\u0006  \t\u000f\u0005\b  \b\t\n\t\u0006\u000b\u0006\f\t  \f\u0002\u000b\u0014\u0006\u0007  \u0017\f  \u0006#\u0006\u0007!  \t\u0007\n\f\b\u0016\u0006\u0007  \b\u0017  \u0007\u0006\u000e\u0017\f\u000e\u0005\u0004\u0005\n\t\u0005\u0017\f\n\u0015\u0017\u0006\b \f\u0017\t \u000f\n#\u0006 \t\u0017 $\u0002\u0006\b\b\u001d",
+          "ms": 1.8,
+          "chars": 238
+        },
+        "pdfplumber": {
+          "status": "ok",
+          "error": null,
+          "text": "(cid:1)(cid:2) ,.01r246408094rM61PRrSTSa\nbR0 rc6,69P0 rP611.0d ref1g61d r.2 rhilmSnoTn rp6s8094 r40182 r610 r4R.14s rd6s2 re1f8 r4R0\n246408094rd640nrt0e0109P0r4R.2r246408094r9(cid:2)8c01rf9r0u01sr41692e01r2fr10Pf9P.,.64.f9\ndf02r9f4rR6u0r4frv(cid:2)022n",
+          "ms": 3.4,
+          "chars": 252
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "\u0001\u0002\u0003\u0003\u0004\u0005\u0006\u0007 \b\t\n\t\u0006\u000b\u0006\f\t \r\n\u0007\u000e\u000f \u0010\u0011\u0010\u0012\n\u0013\u000f\u0006 \u0014\n\u0004\n\f\u000e\u0006 \u000e\n\u0007\u0007\u0005\u0006\u0015 \u0016\u0017\u0007\u0018\n\u0007\u0015 \u0005\b \u0019\u001a\u001b\u001c\u0010\u001d\u001e\u0011\u001d \u001f\n!\u000b\u0006\f\t \t\u0006\u0007\u000b\b \n\u0007\u0006 \t\u000f\u0005\u0007\t! \u0015\n!\b \u0016\u0007\u0017\u000b \t\u000f\u0006\n\b\t\n\t\u0006\u000b\u0006\f\t \u0015\n\t\u0006\u001d \"\u0006\u0016\u0006\u0007\u0006\f\u000e\u0006 \t\u000f\u0005\b \b\t\n\t\u0006\u000b\u0006\f\t \f\u0002\u000b\u0014\u0006\u0007 \u0017\f \u0006#\u0006\u0007! \t\u0007\n\f\b\u0016\u0006\u0007 \b\u0017 \u0007\u0006\u000e\u0017\f\u000e\u0005\u0004\u0005\n\t\u0005\u0017\f\n\u0015\u0017\u0006\b \f\u0017\t \u000f\n#\u0006 \t\u0017 $\u0002\u0006\b\b\u001d\n",
+          "ms": 1.1,
+          "chars": 216
+        }
+      },
+      "checks": {
+        "visible_text_match_ratio": {
+          "pypdf": 0.0,
+          "pdfplumber": 0.0,
+          "pymupdf": 0.0
+        }
+      }
+    },
+    "encrypted.pdf": {
+      "size_bytes": 2026,
+      "fonts": 1,
+      "text_extraction": {
+        "pypdf": {
+          "status": "error",
+          "error": "FileNotDecryptedError",
+          "text": "",
+          "ms": 4.2,
+          "chars": 0
+        },
+        "pdfplumber": {
+          "status": "error",
+          "error": "PdfminerException",
+          "text": "",
+          "ms": 2.0,
+          "chars": 0
+        },
+        "pymupdf": {
+          "status": "error",
+          "error": "ValueError",
+          "text": "",
+          "ms": 19.3,
+          "chars": 0
+        }
+      },
+      "checks": {
+        "with_password": {
+          "pypdf": {
+            "status": "ok",
+            "error": null,
+            "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.",
+            "ms": 4.9,
+            "chars": 297
+          },
+          "pdfplumber": {
+            "status": "ok",
+            "error": null,
+            "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.",
+            "ms": 18.9,
+            "chars": 297
+          },
+          "pymupdf": {
+            "status": "ok",
+            "error": null,
+            "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.\n",
+            "ms": 21.2,
+            "chars": 297
+          }
+        }
+      }
+    },
+    "invoice-bordered-table.pdf": {
+      "size_bytes": 1503,
+      "fonts": 2,
+      "text_extraction": {
+        "pypdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-041\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20",
+          "ms": 1.6,
+          "chars": 238
+        },
+        "pdfplumber": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-041\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20",
+          "ms": 4.9,
+          "chars": 238
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Invoice INV-2026-041\nItem\nDescription\nQty\nUnit price\nAmount\nHP-1042\nStainless hex bolts M8 x 40 (box of 100)\n12\n18.40\n220.80\nHP-2210\nNitrile gasket sheet 300 x 300 mm\n4\n9.75\n39.00\nHP-3307\nCopper sealing washer M8 (pack of 50)\n6\n3.20\n19.20\n",
+          "ms": 1.7,
+          "chars": 238
+        }
+      },
+      "checks": {
+        "table_default": {
+          "status": "ok",
+          "error": null,
+          "tables": 1,
+          "cell_accuracy": 1.0,
+          "first_row": [
+            "Item",
+            "Description",
+            "Qty",
+            "Unit price",
+            "Amount"
+          ],
+          "ms": 5.5
+        }
+      }
+    },
+    "malformed-truncated.pdf": {
+      "size_bytes": 665,
+      "fonts": null,
+      "text_extraction": {
+        "pypdf": {
+          "status": "error",
+          "error": "PdfStreamError",
+          "text": "",
+          "ms": 0.3,
+          "chars": 0
+        },
+        "pdfplumber": {
+          "status": "error",
+          "error": "PdfminerException",
+          "text": "",
+          "ms": 0.4,
+          "chars": 0
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.\n",
+          "ms": 0.9,
+          "chars": 297
+        }
+      },
+      "checks": {
+        "pikepdf_repair": {
+          "status": "ok",
+          "error": null,
+          "chars_after_repair": 0
+        }
+      }
+    },
+    "scanned-image-only.pdf": {
+      "size_bytes": 37762,
+      "fonts": 0,
+      "text_extraction": {
+        "pypdf": {
+          "status": "ok",
+          "error": null,
+          "text": "",
+          "ms": 0.6,
+          "chars": 0
+        },
+        "pdfplumber": {
+          "status": "ok",
+          "error": null,
+          "text": "",
+          "ms": 0.8,
+          "chars": 0
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "",
+          "ms": 0.5,
+          "chars": 0
+        }
+      },
+      "checks": {
+        "empty_extraction": {
+          "pypdf": true,
+          "pdfplumber": true,
+          "pymupdf": true
+        }
+      }
+    },
+    "simple-text.pdf": {
+      "size_bytes": 1210,
+      "fonts": 1,
+      "text_extraction": {
+        "pypdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.",
+          "ms": 0.7,
+          "chars": 297
+        },
+        "pdfplumber": {
+          "status": "ok",
+          "error": null,
+          "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.",
+          "ms": 3.7,
+          "chars": 297
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.\n",
+          "ms": 0.9,
+          "chars": 297
+        }
+      },
+      "checks": {
+        "marker_found": {
+          "pypdf": true,
+          "pdfplumber": true,
+          "pymupdf": true
+        }
+      }
+    },
+    "two-column-paper.pdf": {
+      "size_bytes": 1642,
+      "fonts": 2,
+      "text_extraction": {
+        "pypdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Notes on PDF text extraction\n1. Introduction the reading order survived, and how many table cells matched the\nground truth typed into the generator.\nExtraction pipelines fail in ways that are hard to predict from\nthe outside. A document that renders perfectly in a viewer can 2. Method\nstill produce scrambled text, because the content stream is not\nrequired to follow visual reading order. Each document was generated by script so the corpus can be rebuilt\nbyte for byte. The scanned fixture is a rendered image of the first\nWe measured eight documents against seven library and languagepage, re-embedded without a text layer. The malformed fixture is a\ncombinations, recording whether extraction completed, whether valid file truncated in the middle of its content stream.",
+          "ms": 1.2,
+          "chars": 774
+        },
+        "pdfplumber": {
+          "status": "ok",
+          "error": null,
+          "text": "Notes on PDF text extraction\n1. Introduction the reading order survived, and how many table cells matched the\nground truth typed into the generator.\nExtraction pipelines fail in ways that are hard to predict from\nthe outside. A document that renders perfectly in a viewer can 2. Method\nstill produce scrambled text, because the content stream is not\nrequired to follow visual reading order. Each document was generated by script so the corpus can be rebuilt\nbyte for byte. The scanned fixture is a rendered image of the first\nWe measured eight documents against seven library and languagepage, re-embedded without a text layer. The malformed fixture is a\ncombinations, recording whether extraction completed, whether valid file truncated in the middle of its content stream.",
+          "ms": 9.7,
+          "chars": 774
+        },
+        "pymupdf": {
+          "status": "ok",
+          "error": null,
+          "text": "Notes on PDF text extraction\n1. Introduction\nthe reading order survived, and how many table cells matched the\nground truth typed into the generator.\nExtraction pipelines fail in ways that are hard to predict from\nthe outside. A document that renders perfectly in a viewer can\n2. Method\nstill produce scrambled text, because the content stream is not\nrequired to follow visual reading order.\nEach document was generated by script so the corpus can be rebuilt\nbyte for byte. The scanned fixture is a rendered image of the first\nWe measured eight documents against seven library and languagepage, re-embedded without a text layer. The malformed fixture is a\ncombinations, recording whether extraction completed, whether\nvalid file truncated in the middle of its content stream.\n",
+          "ms": 1.4,
+          "chars": 774
+        }
+      },
+      "checks": {
+        "reading_order_ok": {
+          "pypdf": false,
+          "pdfplumber": false,
+          "pymupdf": false
+        },
+        "reading_order_after_crop": true
+      }
+    }
+  }
+}

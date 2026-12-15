@@ -1,0 +1,41 @@
+fixture,library,status,detail
+borderless-table.pdf,pypdf,correct,
+borderless-table.pdf,pdfplumber,correct,
+borderless-table.pdf,pymupdf,correct,
+borderless-table.pdf,pdf-parse-v2,correct,
+borderless-table.pdf,pdfbox,correct,
+broken-encoding-cid.pdf,pypdf,garbage,match ratio 0.0
+broken-encoding-cid.pdf,pdfplumber,garbage,match ratio 0.0
+broken-encoding-cid.pdf,pymupdf,garbage,match ratio 0.0
+broken-encoding-cid.pdf,pdf-parse-v2,garbage,match ratio 0
+broken-encoding-cid.pdf,pdfbox,correct,match ratio 1.0
+encrypted.pdf,pypdf,error,FileNotDecryptedError
+encrypted.pdf,pdfplumber,error,PdfminerException
+encrypted.pdf,pymupdf,error,ValueError
+encrypted.pdf,pdf-parse-v2,error,PasswordException: No password given
+encrypted.pdf,pdfbox,error,"InvalidPasswordException: Cannot decrypt PDF, the password is incorrect"
+invoice-bordered-table.pdf,pypdf,correct,
+invoice-bordered-table.pdf,pdfplumber,correct,
+invoice-bordered-table.pdf,pymupdf,correct,
+invoice-bordered-table.pdf,pdf-parse-v2,correct,
+invoice-bordered-table.pdf,pdfbox,correct,
+malformed-truncated.pdf,pypdf,error,PdfStreamError
+malformed-truncated.pdf,pdfplumber,error,PdfminerException
+malformed-truncated.pdf,pymupdf,recovered,297 chars recovered
+malformed-truncated.pdf,pdf-parse-v2,error,InvalidPDFException: Invalid PDF structure.
+malformed-truncated.pdf,pdfbox,recovered,300 chars recovered
+scanned-image-only.pdf,pypdf,empty,
+scanned-image-only.pdf,pdfplumber,empty,
+scanned-image-only.pdf,pymupdf,empty,
+scanned-image-only.pdf,pdf-parse-v2,empty,
+scanned-image-only.pdf,pdfbox,empty,
+simple-text.pdf,pypdf,correct,
+simple-text.pdf,pdfplumber,correct,
+simple-text.pdf,pymupdf,correct,
+simple-text.pdf,pdf-parse-v2,correct,
+simple-text.pdf,pdfbox,correct,
+two-column-paper.pdf,pypdf,garbage,reading order broken
+two-column-paper.pdf,pdfplumber,garbage,reading order broken
+two-column-paper.pdf,pymupdf,garbage,reading order broken
+two-column-paper.pdf,pdf-parse-v2,garbage,reading order broken
+two-column-paper.pdf,pdfbox,garbage,reading order broken
