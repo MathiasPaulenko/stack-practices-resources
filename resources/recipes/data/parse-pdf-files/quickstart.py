@@ -1,8 +1,8 @@
 """Copy-paste starter: extract text from a PDF in Python.
 
 pymupdf is the resilient default: in the corpus benchmark it was the only
-Python library that still read the malformed-truncated fixture, and it is
-the fastest of the three on every file. Switch to pdfplumber when tables
+Python library that still read the malformed-truncated fixture. Switch to
+pdfplumber when tables
 are the point (see extract_tables below) and to pypdf when you need to
 write PDFs, not just read them.
 """

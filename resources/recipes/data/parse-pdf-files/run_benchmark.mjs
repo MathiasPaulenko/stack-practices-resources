@@ -93,7 +93,20 @@ async function tablesV2(file) {
 
 async function main() {
   fs.mkdirSync(RESULTS, { recursive: true });
-  const report = { libraries: { node: process.version }, fixtures: {} };
+  const pdfParsePkg = JSON.parse(
+    fs.readFileSync(path.join(HERE, "node_modules", "pdf-parse", "package.json"), "utf8")
+  );
+  const pdfParseV1Pkg = JSON.parse(
+    fs.readFileSync(path.join(HERE, "node_modules", "pdf-parse-v1", "package.json"), "utf8")
+  );
+  const report = {
+    libraries: {
+      node: process.version,
+      "pdf-parse": pdfParsePkg.version,
+      "pdf-parse-v1": pdfParseV1Pkg.version,
+    },
+    fixtures: {},
+  };
 
   const fixtures = fs.readdirSync(CORPUS).filter((f) => f.endsWith(".pdf")).sort();
   for (const name of fixtures) {
@@ -102,6 +115,10 @@ async function main() {
 
     const v2 = await extractV2(file);
     entry.text_extraction = { "pdf-parse-v2": v2 };
+
+    // v1 on every fixture: the migration evidence.
+    const v1 = await extractV1(file);
+    entry.v1_legacy = { status: v1.status, error: v1.error, chars: v1.chars, ms: v1.ms };
 
     const checks = {};
     if (name === "simple-text.pdf") {

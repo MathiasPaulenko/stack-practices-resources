@@ -5,6 +5,7 @@ harnesses measured:
 
   correct    extraction matches the visible text / ground truth
   garbage    extraction completes but the output does not match visible text
+  interleaved extraction completes but reading order is scrambled (multi-column)
   empty      extraction completes with no text (scan without a text layer)
   error      the library raises (error type recorded)
   recovered  the library extracts text from a file others cannot even open
@@ -100,7 +101,7 @@ def categorize(r: dict, fixture: str, lib: str, checks: dict) -> dict:
         orders = checks.get("reading_order_ok", {})
         key = lib if lib in orders else "pdf-parse-v2" if lib == "pdf-parse-v2" else lib
         ok = orders.get(key, False)
-        cell["status"] = "correct" if ok else "garbage"
+        cell["status"] = "correct" if ok else "interleaved"
         cell["detail"] = "reading order" + (" preserved" if ok else " broken")
         return cell
 

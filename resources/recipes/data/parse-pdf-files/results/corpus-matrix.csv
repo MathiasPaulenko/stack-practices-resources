@@ -34,8 +34,8 @@ simple-text.pdf,pdfplumber,correct,
 simple-text.pdf,pymupdf,correct,
 simple-text.pdf,pdf-parse-v2,correct,
 simple-text.pdf,pdfbox,correct,
-two-column-paper.pdf,pypdf,garbage,reading order broken
-two-column-paper.pdf,pdfplumber,garbage,reading order broken
-two-column-paper.pdf,pymupdf,garbage,reading order broken
-two-column-paper.pdf,pdf-parse-v2,garbage,reading order broken
-two-column-paper.pdf,pdfbox,garbage,reading order broken
+two-column-paper.pdf,pypdf,interleaved,reading order broken
+two-column-paper.pdf,pdfplumber,interleaved,reading order broken
+two-column-paper.pdf,pymupdf,interleaved,reading order broken
+two-column-paper.pdf,pdf-parse-v2,interleaved,reading order broken
+two-column-paper.pdf,pdfbox,interleaved,reading order broken

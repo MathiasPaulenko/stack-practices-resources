@@ -1,6 +1,8 @@
 {
   "libraries": {
-    "node": "v26.13.1"
+    "node": "v26.13.1",
+    "pdf-parse": "2.4.5",
+    "pdf-parse-v1": "1.1.1"
   },
   "fixtures": {
     "borderless-table.pdf": {
@@ -11,9 +13,15 @@
           "error": null,
           "text": "Invoice INV-2026-042\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20\n\n-- 1 of 1 --\n\n",
           "total": 1,
-          "ms": 36.4,
+          "ms": 37.6,
           "chars": 252
         }
+      },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: bad XRef entry",
+        "chars": 0,
+        "ms": 32.9
       },
       "checks": {
         "table_v2": {
@@ -25,7 +33,7 @@
             "mergedTables",
             "total"
           ],
-          "ms": 3.6
+          "ms": 4.2
         }
       }
     },
@@ -37,9 +45,15 @@
           "error": null,
           "text": "\u0001\u0002\u0003\u0003\u0004\u0005\u0006\u0007 \b \u0006 \u0006 \u0007\u000e\u000f \u0010\u0011\u0010\u0012\n\u0013\u000f\u0006 \u0014 \u0004 \u000e\u0006 \u000e \u0007\u0007\u0005\u0006\u0015 \u0016\u0017\u0007\u0018 \u0007\u0015 \u0005\b \u0019\u001a\u001b\u001c\u0010\u001d\u001e\u0011\u001d \u001f ! \u0006 \u0006\u0007 \b \u0007\u0006 \u000f\u0005\u0007 ! \u0015 !\b \u0016\u0007\u0017 \u000f\u0006\n\b \u0006 \u0006 \u0015 \u0006\u001d \"\u0006\u0016\u0006\u0007\u0006 \u000e\u0006 \u000f\u0005\b \b \u0006 \u0006 \u0002 \u0014\u0006\u0007 \u0017 \u0006#\u0006\u0007! \u0007 \b\u0016\u0006\u0007 \b\u0017 \u0007\u0006\u000e\u0017 \u000e\u0005\u0004\u0005 \u0005\u0017\n\u0015\u0017\u0006\b \u0017 \u000f #\u0006 \u0017 $\u0002\u0006\b\b\u001d\n\n-- 1 of 1 --\n\n",
           "total": 1,
-          "ms": 39.3,
+          "ms": 39.4,
           "chars": 198
         }
+      },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: bad XRef entry",
+        "chars": 0,
+        "ms": 0.7
       },
       "checks": {
         "visible_text_match_ratio": {
@@ -54,9 +68,15 @@
           "status": "error",
           "error": "PasswordException: No password given",
           "text": "",
-          "ms": 24.2,
+          "ms": 23.7,
           "chars": 0
         }
+      },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: bad XRef entry",
+        "chars": 0,
+        "ms": 0.4
       },
       "checks": {
         "with_password": {
@@ -65,7 +85,7 @@
             "error": null,
             "text": "Quarterly maintenance report\nAll forty-eight sites were inspected between March and September. Most sites passed; sites marked\nfollow-up need a second visit before the end of December. Total spend on replacement parts was\n12,480.55 across the period, with gaskets and fasteners driving most of it.\n\n-- 1 of 1 --\n\n",
             "total": 1,
-            "ms": 31.7,
+            "ms": 31.5,
             "chars": 311
           }
         }
@@ -79,9 +99,15 @@
           "error": null,
           "text": "Invoice INV-2026-041\nItem Description Qty Unit price Amount\nHP-1042 Stainless hex bolts M8 x 40 (box of 100) 12 18.40 220.80\nHP-2210 Nitrile gasket sheet 300 x 300 mm 4 9.75 39.00\nHP-3307 Copper sealing washer M8 (pack of 50) 6 3.20 19.20\n\n-- 1 of 1 --\n\n",
           "total": 1,
-          "ms": 1.2,
+          "ms": 1.4,
           "chars": 252
         }
+      },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: bad XRef entry",
+        "chars": 0,
+        "ms": 0.6
       },
       "checks": {
         "table_v2": {
@@ -93,7 +119,7 @@
             "mergedTables",
             "total"
           ],
-          "ms": 2.7
+          "ms": 3
         }
       }
     },
@@ -108,6 +134,12 @@
           "chars": 0
         }
       },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: Invalid PDF structure",
+        "chars": 0,
+        "ms": 0.4
+      },
       "checks": {}
     },
     "scanned-image-only.pdf": {
@@ -118,9 +150,15 @@
           "error": null,
           "text": "\n\n-- 1 of 1 --\n\n",
           "total": 1,
-          "ms": 0.8,
+          "ms": 0.7,
           "chars": 12
         }
+      },
+      "v1_legacy": {
+        "status": "ok",
+        "error": null,
+        "chars": 0,
+        "ms": 2.1
       },
       "checks": {
         "empty_extraction": {
@@ -141,6 +179,12 @@
           "chars": 311
         }
       },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: bad XRef entry",
+        "chars": 0,
+        "ms": 0.2
+      },
       "checks": {
         "marker_found": {
           "pdf-parse-v2": true
@@ -148,7 +192,7 @@
         "v1_vs_v2": {
           "v1": {
             "chars": 0,
-            "ms": 33.9,
+            "ms": 0.1,
             "status": "error",
             "error": "Error: bad XRef entry"
           },
@@ -174,9 +218,15 @@
           "error": null,
           "text": "Notes on PDF text extraction\n1. Introduction the reading order survived, and how many table cells matched the\nground truth typed into the generator.\nExtraction pipelines fail in ways that are hard to predict from\nthe outside. A document that renders perfectly in a viewer can 2. Method\nstill produce scrambled text, because the content stream is not\nrequired to follow visual reading order. Each document was generated by script so the corpus can be rebuilt\nbyte for byte. The scanned fixture is a rendered image of the first\nWe measured eight documents against seven library and languagepage, re-embedded without a text layer. The malformed fixture is a\ncombinations, recording whether extraction completed, whether valid file truncated in the middle of its content stream.\n\n-- 1 of 1 --\n\n",
           "total": 1,
-          "ms": 1.5,
+          "ms": 1.1,
           "chars": 788
         }
+      },
+      "v1_legacy": {
+        "status": "error",
+        "error": "Error: bad XRef entry",
+        "chars": 0,
+        "ms": 0.2
       },
       "checks": {
         "reading_order_ok": {
