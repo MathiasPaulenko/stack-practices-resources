@@ -1,0 +1,7 @@
+case,exception,message
+missing_optional_engine,ImportError,`Import xlrd` failed. Install xlrd >= 2.0.2 for xls Excel support Use pip, conda, or your preferred package management tool to install the xlrd package.
+xls_with_openpyxl,InvalidFileException,openpyxl does not support the old .xls file format, please use xlrd to read this file, or convert it to the more recent .xlsx file format.
+missing_sheet,ValueError,Worksheet named 'Missing' not found
+append_collision,ValueError,Sheet 'Sheet1' already exists and if_sheet_exists is set to 'error'.
+corrupt_xlsx,BadZipFile,File is not a zip file
+unknown_engine,ValueError,Unknown engine: notreal

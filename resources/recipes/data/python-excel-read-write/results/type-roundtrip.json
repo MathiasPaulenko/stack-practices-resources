@@ -1,0 +1,146 @@
+{
+  "leading zeros": {
+    "openpyxl": {
+      "value": "00123",
+      "type": "str"
+    },
+    "pandas_openpyxl": {
+      "value": "00123",
+      "type": "str",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": "00123",
+      "type": "str",
+      "is_nan": false
+    }
+  },
+  "unicode": {
+    "openpyxl": {
+      "value": "Jos\u00e9 \u2014 Caf\u00e9",
+      "type": "str"
+    },
+    "pandas_openpyxl": {
+      "value": "Jos\u00e9 \u2014 Caf\u00e9",
+      "type": "str",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": "Jos\u00e9 \u2014 Caf\u00e9",
+      "type": "str",
+      "is_nan": false
+    }
+  },
+  "date": {
+    "openpyxl": {
+      "value": "2026-01-15T10:30:00",
+      "type": "datetime"
+    },
+    "pandas_openpyxl": {
+      "value": "2026-01-15T10:30:00",
+      "type": "datetime",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": "2026-01-15T10:30:00",
+      "type": "datetime",
+      "is_nan": false
+    }
+  },
+  "boolean true": {
+    "openpyxl": {
+      "value": true,
+      "type": "bool"
+    },
+    "pandas_openpyxl": {
+      "value": true,
+      "type": "bool",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": true,
+      "type": "bool",
+      "is_nan": false
+    }
+  },
+  "boolean false": {
+    "openpyxl": {
+      "value": false,
+      "type": "bool"
+    },
+    "pandas_openpyxl": {
+      "value": false,
+      "type": "bool",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": false,
+      "type": "bool",
+      "is_nan": false
+    }
+  },
+  "integer": {
+    "openpyxl": {
+      "value": 42,
+      "type": "int"
+    },
+    "pandas_openpyxl": {
+      "value": 42,
+      "type": "int",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": 42,
+      "type": "int",
+      "is_nan": false
+    }
+  },
+  "float": {
+    "openpyxl": {
+      "value": 2.5,
+      "type": "float"
+    },
+    "pandas_openpyxl": {
+      "value": 2.5,
+      "type": "float",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": 2.5,
+      "type": "float",
+      "is_nan": false
+    }
+  },
+  "empty": {
+    "openpyxl": {
+      "value": null,
+      "type": "NoneType"
+    },
+    "pandas_openpyxl": {
+      "value": null,
+      "type": "float",
+      "is_nan": true
+    },
+    "pandas_calamine": {
+      "value": null,
+      "type": "float",
+      "is_nan": true
+    }
+  },
+  "ratio": {
+    "openpyxl": {
+      "value": 0.15,
+      "type": "float"
+    },
+    "pandas_openpyxl": {
+      "value": 0.15,
+      "type": "float",
+      "is_nan": false
+    },
+    "pandas_calamine": {
+      "value": 0.15,
+      "type": "float",
+      "is_nan": false
+    }
+  }
+}

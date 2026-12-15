@@ -1,0 +1,32 @@
+{
+  "openpyxl_naive": {
+    "cell_xml": "<c r=\"A1\"><f>1+1</f><v /></c>",
+    "stored_as": "formula"
+  },
+  "openpyxl_forced_string": {
+    "cell_xml": "<c r=\"A1\" t=\"inlineStr\"><is><t>=1+1</t></is></c>",
+    "stored_as": "string"
+  },
+  "xlsxwriter_default_write": {
+    "cell_xml": "<c r=\"A1\"><f>1+1</f><v>0</v></c>",
+    "stored_as": "formula"
+  },
+  "xlsxwriter_safe_option": {
+    "cell_xml": "<c r=\"A1\" t=\"s\"><v>0</v></c>",
+    "stored_as": "string"
+  },
+  "xlsxwriter_write_string": {
+    "cell_xml": "<c r=\"A1\" t=\"s\"><v>0</v></c>",
+    "stored_as": "string"
+  },
+  "zip_guard": {
+    "entries_checked": 9,
+    "compressed_bytes": 3859,
+    "uncompressed_bytes": 16780,
+    "compression_ratio": 4.35,
+    "max_uncompressed_bytes": 50000000,
+    "max_ratio": 500.0,
+    "rejected": false
+  },
+  "mitigation_note": "A string cell cannot execute as a formula. Prefer rejecting formula-like user input or forcing string storage; do not rely on quote characters as a universal escape."
+}

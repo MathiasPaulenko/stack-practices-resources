@@ -1,0 +1,43 @@
+{
+  "base_file": "append-base.xlsx",
+  "modes": {
+    "openpyxl": {
+      "appended_sheet": true,
+      "header_fill": true,
+      "column_width": true,
+      "freeze_panes": true,
+      "autofilter": true,
+      "formula_string": true,
+      "data_validation": true,
+      "conditional_formatting": true,
+      "simple_chart": true,
+      "simple_image": true,
+      "sheetnames": [
+        "Report",
+        "Added"
+      ]
+    },
+    "pandas": {
+      "appended_sheet": true,
+      "header_fill": true,
+      "column_width": true,
+      "freeze_panes": true,
+      "autofilter": true,
+      "formula_string": true,
+      "data_validation": true,
+      "conditional_formatting": true,
+      "simple_chart": true,
+      "simple_image": true,
+      "sheetnames": [
+        "Report",
+        "Added"
+      ]
+    }
+  },
+  "not_measured": [
+    "macros",
+    "pivot_tables",
+    "shapes_and_form_controls"
+  ],
+  "scope_note": "The measured chart and image are simple openpyxl-created objects. Survival here does not prove that macros, pivot tables, shapes, form controls, or unsupported Excel extensions survive."
+}

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 790" width="1180" height="790" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28" y="38" font-size="22" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Excel workbook operations scale very differently</text>
+<text x="28" y="64" font-size="13" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Median of 3 fresh subprocess runs, same generated rows. Lines connect 10K and 100K rows; labels show the 100K value.</text>
+<text x="54" y="108" font-size="14" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Read: peak memory</text>
+<line x1="108" y1="275.9" x2="383" y2="275.9" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="279.92818286647577" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100 MB</text>
+<line x1="108" y1="159.3" x2="383" y2="159.3" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="163.34928257072843" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">200 MB</text>
+<rect x="108" y="130" width="275" height="188" fill="none" stroke="#dbe3ea"/>
+<line x1="130" y1="130" x2="130" y2="318" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="130" y="336" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10K</text>
+<line x1="361" y1="130" x2="361" y2="318" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="361" y="336" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100K</text>
+<path d="M130.0,277.8 L361.0,202.1" fill="none" stroke="#1e62b3" stroke-width="2.3"/>
+<circle cx="130.0" cy="277.8" r="3.6" fill="#1e62b3"/>
+<circle cx="361.0" cy="202.1" r="3.6" fill="#1e62b3"/>
+<path d="M130.0,267.6 L361.0,157.8" fill="none" stroke="#0e7a4f" stroke-width="2.3"/>
+<circle cx="130.0" cy="267.6" r="3.6" fill="#0e7a4f"/>
+<circle cx="361.0" cy="157.8" r="3.6" fill="#0e7a4f"/>
+<path d="M130.0,284.6 L361.0,270.0" fill="none" stroke="#6a4ca3" stroke-width="2.3"/>
+<circle cx="130.0" cy="284.6" r="3.6" fill="#6a4ca3"/>
+<circle cx="361.0" cy="270.0" r="3.6" fill="#6a4ca3"/>
+<text x="391" y="161.83750949574093" font-size="10.8" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas/calamine · 202 MB</text>
+<text x="391" y="206.06266211298518" font-size="10.8" fill="#1e62b3" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas/openpyxl · 155 MB</text>
+<text x="391" y="274.032857952261" font-size="10.8" fill="#6a4ca3" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl read_only · 104 MB</text>
+<text x="624" y="108" font-size="14" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Write: peak memory</text>
+<line x1="678" y1="291.3" x2="953" y2="291.3" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="671" y="295.33587639196395" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100 MB</text>
+<line x1="678" y1="220.9" x2="953" y2="220.9" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="671" y="224.94390813077172" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">200 MB</text>
+<rect x="678" y="130" width="275" height="188" fill="none" stroke="#dbe3ea"/>
+<line x1="700" y1="130" x2="700" y2="318" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="700" y="336" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10K</text>
+<line x1="931" y1="130" x2="931" y2="318" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="931" y="336" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100K</text>
+<path d="M700.0,269.4 L931.0,146.8" fill="none" stroke="#b3451e" stroke-width="2.3"/>
+<circle cx="700.0" cy="269.4" r="3.6" fill="#b3451e"/>
+<circle cx="931.0" cy="146.8" r="3.6" fill="#b3451e"/>
+<path d="M700.0,275.3 L931.0,158.1" fill="none" stroke="#a01e64" stroke-width="2.3"/>
+<circle cx="700.0" cy="275.3" r="3.6" fill="#a01e64"/>
+<circle cx="931.0" cy="158.1" r="3.6" fill="#a01e64"/>
+<path d="M700.0,297.2 L931.0,297.4" fill="none" stroke="#1e88a8" stroke-width="2.3" stroke-dasharray="5 4"/>
+<circle cx="700.0" cy="297.2" r="3.6" fill="#1e88a8"/>
+<circle cx="931.0" cy="297.4" r="3.6" fill="#1e88a8"/>
+<path d="M700.0,287.0 L931.0,220.0" fill="none" stroke="#7a6410" stroke-width="2.3"/>
+<circle cx="700.0" cy="287.0" r="3.6" fill="#7a6410"/>
+<circle cx="931.0" cy="220.0" r="3.6" fill="#7a6410"/>
+<path d="M700.0,297.7 L931.0,297.8" fill="none" stroke="#d97706" stroke-width="2.3" stroke-dasharray="5 4"/>
+<circle cx="700.0" cy="297.7" r="3.6" fill="#d97706"/>
+<circle cx="931.0" cy="297.8" r="3.6" fill="#d97706"/>
+<text x="961" y="150.80867704124609" font-size="10.8" fill="#b3451e" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas/openpyxl · 415 MB</text>
+<text x="961" y="165.80867704124609" font-size="10.8" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl normal · 371 MB</text>
+<text x="961" y="223.9939832871085" font-size="10.8" fill="#7a6410" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">xlsxwriter · 202 MB</text>
+<text x="961" y="301.3774526711586" font-size="10.8" fill="#1e88a8" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl write_only · 94 MB</text>
+<text x="961" y="316.3774526711586" font-size="10.8" fill="#d97706" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">xlsxwriter constant · 94 MB</text>
+<text x="54" y="414" font-size="14" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Read: elapsed time</text>
+<line x1="108" y1="618.3" x2="383" y2="618.3" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="622.2512963029792" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0.05s</text>
+<line x1="108" y1="589.4" x2="383" y2="589.4" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="593.4386879222757" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0.10s</text>
+<line x1="108" y1="560.6" x2="383" y2="560.6" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="564.6260795415722" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0.20s</text>
+<line x1="108" y1="522.5" x2="383" y2="522.5" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="526.5378830361333" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0.50s</text>
+<line x1="108" y1="493.7" x2="383" y2="493.7" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="497.72527465542976" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1.0s</text>
+<line x1="108" y1="464.9" x2="383" y2="464.9" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="101" y="468.91266627472623" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">2.0s</text>
+<rect x="108" y="436" width="275" height="188" fill="none" stroke="#dbe3ea"/>
+<line x1="130" y1="436" x2="130" y2="624" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="130" y="642" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10K</text>
+<line x1="361" y1="436" x2="361" y2="624" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="361" y="642" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100K</text>
+<path d="M130.0,545.1 L361.0,442.9" fill="none" stroke="#1e62b3" stroke-width="2.3"/>
+<circle cx="130.0" cy="545.1" r="3.6" fill="#1e62b3"/>
+<circle cx="361.0" cy="442.9" r="3.6" fill="#1e62b3"/>
+<path d="M130.0,615.8 L361.0,521.5" fill="none" stroke="#0e7a4f" stroke-width="2.3"/>
+<circle cx="130.0" cy="615.8" r="3.6" fill="#0e7a4f"/>
+<circle cx="361.0" cy="521.5" r="3.6" fill="#0e7a4f"/>
+<path d="M130.0,554.2 L361.0,450.9" fill="none" stroke="#6a4ca3" stroke-width="2.3"/>
+<circle cx="130.0" cy="554.2" r="3.6" fill="#6a4ca3"/>
+<circle cx="361.0" cy="450.9" r="3.6" fill="#6a4ca3"/>
+<text x="391" y="446.8800722717416" font-size="10.8" fill="#1e62b3" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas/openpyxl · 3.4s</text>
+<text x="391" y="461.8800722717416" font-size="10.8" fill="#6a4ca3" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl read_only · 2.8s</text>
+<text x="391" y="525.5358047754851" font-size="10.8" fill="#0e7a4f" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas/calamine · 0.51s</text>
+<text x="624" y="414" font-size="14" fill="#1c2530" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600">Write: elapsed time</text>
+<line x1="678" y1="578.3" x2="953" y2="578.3" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="671" y="582.3282216064908" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">0.50s</text>
+<line x1="678" y1="543.1" x2="953" y2="543.1" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="671" y="547.1390280655561" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">1.0s</text>
+<line x1="678" y1="507.9" x2="953" y2="507.9" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="671" y="511.9498345246214" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">2.0s</text>
+<line x1="678" y1="461.4" x2="953" y2="461.4" stroke="#dbe3ea" stroke-width="0.8"/>
+<text x="671" y="465.4322509464309" font-size="10" fill="#5c6b7a" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">5.0s</text>
+<rect x="678" y="436" width="275" height="188" fill="none" stroke="#dbe3ea"/>
+<line x1="700" y1="436" x2="700" y2="624" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="700" y="642" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">10K</text>
+<line x1="931" y1="436" x2="931" y2="624" stroke="#dbe3ea" stroke-width="0.5"/>
+<text x="931" y="642" font-size="10.5" fill="#5c6b7a" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">100K</text>
+<path d="M700.0,569.0 L931.0,444.4" fill="none" stroke="#b3451e" stroke-width="2.3"/>
+<circle cx="700.0" cy="569.0" r="3.6" fill="#b3451e"/>
+<circle cx="931.0" cy="444.4" r="3.6" fill="#b3451e"/>
+<path d="M700.0,585.7 L931.0,462.1" fill="none" stroke="#a01e64" stroke-width="2.3"/>
+<circle cx="700.0" cy="585.7" r="3.6" fill="#a01e64"/>
+<circle cx="931.0" cy="462.1" r="3.6" fill="#a01e64"/>
+<path d="M700.0,588.5 L931.0,474.3" fill="none" stroke="#1e88a8" stroke-width="2.3" stroke-dasharray="5 4"/>
+<circle cx="700.0" cy="588.5" r="3.6" fill="#1e88a8"/>
+<circle cx="931.0" cy="474.3" r="3.6" fill="#1e88a8"/>
+<path d="M700.0,613.9 L931.0,502.4" fill="none" stroke="#7a6410" stroke-width="2.3"/>
+<circle cx="700.0" cy="613.9" r="3.6" fill="#7a6410"/>
+<circle cx="931.0" cy="502.4" r="3.6" fill="#7a6410"/>
+<path d="M700.0,600.4 L931.0,489.3" fill="none" stroke="#d97706" stroke-width="2.3" stroke-dasharray="5 4"/>
+<circle cx="700.0" cy="600.4" r="3.6" fill="#d97706"/>
+<circle cx="931.0" cy="489.3" r="3.6" fill="#d97706"/>
+<text x="961" y="448.402717017043" font-size="10.8" fill="#b3451e" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">pandas/openpyxl · 7.0s</text>
+<text x="961" y="466.0883238174441" font-size="10.8" fill="#a01e64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl normal · 4.9s</text>
+<text x="961" y="481.0883238174441" font-size="10.8" fill="#1e88a8" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">openpyxl write_only · 3.9s</text>
+<text x="961" y="496.0883238174441" font-size="10.8" fill="#d97706" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">xlsxwriter constant · 2.9s</text>
+<text x="961" y="511.0883238174441" font-size="10.8" fill="#7a6410" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">xlsxwriter · 2.2s</text>
+<text x="28" y="776" font-size="10.5" fill="#5c6b7a" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">Source: results/benchmark-results.json · measured 2026-12-15 · Python 3.15.2, pandas 3.1.2, openpyxl 3.1.5</text>
+</svg>

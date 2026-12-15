@@ -1,0 +1,7 @@
+openpyxl wrote formulas-no-cache.xlsx (formula strings only)
+data_only=False: A4='=SUM(A1:A3)', A5='=AVERAGE(A1:A3)'
+data_only=True without cache: A4=None, A5=None
+pandas/openpyxl shape without cache: (3, 1)
+injected cached values into formulas-with-cache.xlsx at XML level
+data_only=True with cache: A4=60, A5=20
+pandas/openpyxl shape with cache: (5, 1)

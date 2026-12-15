@@ -1,0 +1,53 @@
+{
+  "no_cache": {
+    "openpyxl_formula_view": {
+      "A4": "=SUM(A1:A3)",
+      "A5": "=AVERAGE(A1:A3)"
+    },
+    "openpyxl_data_only": {
+      "A4": null,
+      "A5": null
+    },
+    "pandas_shape": [
+      3,
+      1
+    ],
+    "pandas_column_0": [
+      10,
+      20,
+      30
+    ],
+    "sheet_xml": {
+      "A4_has_formula": true,
+      "A4_has_cached_value": false,
+      "A4_cached_value": null
+    }
+  },
+  "with_cache": {
+    "openpyxl_formula_view": {
+      "A4": "=SUM(A1:A3)",
+      "A5": "=AVERAGE(A1:A3)"
+    },
+    "openpyxl_data_only": {
+      "A4": 60,
+      "A5": 20
+    },
+    "pandas_shape": [
+      5,
+      1
+    ],
+    "pandas_column_0": [
+      10,
+      20,
+      30,
+      60,
+      20
+    ],
+    "sheet_xml": {
+      "A4_has_formula": true,
+      "A4_has_cached_value": true,
+      "A4_cached_value": "60"
+    }
+  },
+  "cache_injection_note": "The cached values in formulas-with-cache.xlsx were inserted into sheet XML to reproduce what a spreadsheet application writes after recalculation."
+}

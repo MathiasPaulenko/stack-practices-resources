@@ -1,0 +1,10 @@
+case,openpyxl,pandas/openpyxl,pandas/calamine
+leading zeros,'00123' (str),'00123' (str),'00123' (str)
+unicode,'José — Café' (str),'José — Café' (str),'José — Café' (str)
+date,'2026-01-15T10:30:00' (datetime),'2026-01-15T10:30:00' (datetime),'2026-01-15T10:30:00' (datetime)
+boolean true,True (bool),True (bool),True (bool)
+boolean false,False (bool),False (bool),False (bool)
+integer,42 (int),42 (int),42 (int)
+float,2.5 (float),2.5 (float),2.5 (float)
+empty,None (NoneType),NaN (float),NaN (float)
+ratio,0.15 (float),0.15 (float),0.15 (float)
