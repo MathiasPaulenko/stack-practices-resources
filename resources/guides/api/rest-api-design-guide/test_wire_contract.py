@@ -78,6 +78,31 @@ def test_cursor_pages_continue_at_the_next_record(client):
     assert [user["id"] for user in second.json()["data"]] == ["usr_003", "usr_004"]
 
 
+def test_collection_limit_is_bounded_with_the_error_envelope(client):
+    response = client.get("/v1/users", params={"limit": 101})
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "INVALID_LIMIT"
+    assert response.json()["error"]["field"] == "limit"
+
+
+def test_idempotent_replay_uses_the_canonical_json_body(client):
+    payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 2}]}
+    reordered = '{"items":[{"quantity":2,"sku":"PROD-001"}],"customer_id":"usr_123"}'
+    headers = {"Idempotency-Key": "canonical-key"}
+
+    first = client.post("/v1/orders", json=payload, headers=headers)
+    replay = client.post(
+        "/v1/orders",
+        content=reordered,
+        headers={**headers, "Content-Type": "application/json"},
+    )
+
+    assert first.status_code == replay.status_code == 201
+    assert replay.json() == first.json()
+    assert replay.headers["location"] == first.headers["location"]
+
+
 def test_rate_limiter_rejects_third_request_in_window(client):
     headers = {"X-Api-Key": "demo-client"}
 

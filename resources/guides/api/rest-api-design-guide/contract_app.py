@@ -64,6 +64,13 @@ def create_app(clock: Callable[[], float] = time.time) -> FastAPI:
     def decode_cursor(cursor: str) -> str | None:
         return json.loads(base64.urlsafe_b64decode(cursor)).get("last_id")
 
+    def canonical_body_hash(body: bytes) -> str:
+        try:
+            canonical = json.dumps(json.loads(body), sort_keys=True, separators=(",", ":")).encode()
+        except ValueError:
+            canonical = body
+        return hashlib.sha256(canonical).hexdigest()
+
     @app.middleware("http")
     async def request_id_middleware(request: Request, call_next):
         request.state.request_id = request.headers.get("x-request-id", str(uuid.uuid4()))
@@ -86,7 +93,7 @@ def create_app(clock: Callable[[], float] = time.time) -> FastAPI:
     async def create_order(request: Request):
         key = request.headers.get("idempotency-key")
         body = await request.body()
-        body_hash = hashlib.sha256(body).hexdigest()
+        body_hash = canonical_body_hash(body)
 
         if key and key in idempotency_store:
             record = idempotency_store[key]
@@ -140,7 +147,9 @@ def create_app(clock: Callable[[], float] = time.time) -> FastAPI:
         return JSONResponse(content=orders[order_id], headers={"ETag": etags[order_id]})
 
     @app.get("/v1/users")
-    async def list_users(cursor: str | None = None, limit: int = 20):
+    async def list_users(request: Request, cursor: str | None = None, limit: int = 20):
+        if limit < 1 or limit > 100:
+            return error_response(request, 422, "INVALID_LIMIT", "Limit must be between 1 and 100.", field="limit")
         start = 0
         if cursor:
             last_id = decode_cursor(cursor)
@@ -178,7 +187,7 @@ def create_app(clock: Callable[[], float] = time.time) -> FastAPI:
             content={"data": users[:2], "next_cursor": None},
             headers={
                 "Deprecation": "@1783728000",
-                "Sunset": "Sat, 31 Dec 2026 23:59:59 GMT",
+                "Sunset": "Thu, 31 Dec 2026 23:59:59 GMT",
                 "Link": '</v2/users>; rel="successor-version"',
             },
         )
