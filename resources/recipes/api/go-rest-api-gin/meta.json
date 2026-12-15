@@ -43,6 +43,7 @@
     "lab/http.go",
     "lab/shutdown.go",
     "cmd/evidence/main.go",
+    "cmd/evidence/visuals.go",
     "scripts/capture-evidence.sh",
     "evidence/go-test-output.txt",
     "evidence/results.json",
@@ -52,6 +53,14 @@
     "evidence/logger-comparison.txt",
     "evidence/shutdown-output.txt",
     "evidence/summary.txt",
+    "evidence/middleware-flow.svg",
+    "evidence/middleware-flow.es.svg",
+    "evidence/middleware-flow-mobile.svg",
+    "evidence/middleware-flow-mobile.es.svg",
+    "evidence/shutdown-timeline.svg",
+    "evidence/shutdown-timeline.es.svg",
+    "evidence/shutdown-timeline-mobile.svg",
+    "evidence/shutdown-timeline-mobile.es.svg",
     "README.md",
     "README.es.md"
   ]

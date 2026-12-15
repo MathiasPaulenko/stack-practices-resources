@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="620" viewBox="0 0 520 620">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28.0" y="36.0" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828">SIGTERM while a request is in flight</text>
+<text x="28.0" y="60.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">elapsed time measured from client-started; this run held the request for ~700 ms</text>
+<rect x="16" y="82" width="488" height="292" rx="14" fill="#f8fafc" stroke="#d0d5dd"/>
+<text x="24.0" y="147.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#175cd3">client</text>
+<line x1="110" y1="142.0" x2="480" y2="142.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="24.0" y="209.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#16803c">handler</text>
+<line x1="110" y1="204.0" x2="480" y2="204.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="24.0" y="271.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#b54708">shutdown</text>
+<line x1="110" y1="266.0" x2="480" y2="266.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="110.0" y1="142.0" x2="345.8" y2="142.0" stroke="#175cd3" stroke-width="9" stroke-linecap="round" opacity="0.20"/>
+<line x1="110.0" y1="142.0" x2="345.8" y2="142.0" stroke="#175cd3" stroke-width="2" stroke-linecap="round"/>
+<line x1="110.0" y1="204.0" x2="345.8" y2="204.0" stroke="#16803c" stroke-width="9" stroke-linecap="round" opacity="0.20"/>
+<line x1="110.0" y1="204.0" x2="345.8" y2="204.0" stroke="#16803c" stroke-width="2" stroke-linecap="round"/>
+<line x1="110.0" y1="266.0" x2="475.6" y2="266.0" stroke="#b54708" stroke-width="9" stroke-linecap="round" opacity="0.20"/>
+<line x1="110.0" y1="266.0" x2="475.6" y2="266.0" stroke="#b54708" stroke-width="2" stroke-linecap="round"/>
+<text x="110.0" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">0</text>
+<text x="177.3" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">200</text>
+<text x="244.5" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">400</text>
+<text x="311.8" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">600</text>
+<text x="379.1" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">800</text>
+<text x="446.4" y="340.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">1000</text>
+<text x="260.0" y="110.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828">Shutdown waits while the handler remains blocked</text>
+<circle cx="110.0" cy="142.0" r="15" fill="#175cd3" stroke="#ffffff" stroke-width="2"/>
+<text x="110.0" y="147.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<circle cx="110.0" cy="204.0" r="15" fill="#16803c" stroke="#ffffff" stroke-width="2"/>
+<text x="110.0" y="209.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<circle cx="110.0" cy="266.0" r="15" fill="#b54708" stroke="#ffffff" stroke-width="2"/>
+<text x="110.0" y="271.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<circle cx="345.8" cy="266.0" r="15" fill="#b54708" stroke="#ffffff" stroke-width="2"/>
+<text x="345.8" y="271.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<circle cx="345.8" cy="204.0" r="15" fill="#16803c" stroke="#ffffff" stroke-width="2"/>
+<text x="345.8" y="209.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">5</text>
+<circle cx="345.8" cy="142.0" r="15" fill="#175cd3" stroke="#ffffff" stroke-width="2"/>
+<text x="345.8" y="147.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">6</text>
+<circle cx="475.6" cy="266.0" r="15" fill="#b54708" stroke="#ffffff" stroke-width="2"/>
+<text x="475.6" y="271.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">7</text>
+<text x="28.0" y="404.0" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828">source: measured shutdown timeline</text>
+<text x="32.0" y="432.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">1  client-started · 0 ms</text>
+<text x="32.0" y="458.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">2  handler-started · 0 ms</text>
+<text x="32.0" y="484.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">3  sigterm-sent · 0 ms</text>
+<text x="32.0" y="510.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">4  shutdown-waiting · 701 ms</text>
+<text x="32.0" y="536.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">5  handler-released · 701 ms</text>
+<text x="32.0" y="562.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">6  client-status-200 · 701 ms</text>
+<text x="32.0" y="588.0" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">7  shutdown-returned · 1087 ms</text>
+</svg>

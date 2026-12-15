@@ -88,6 +88,31 @@ func TestShutdownWaitsForInFlightRequest(t *testing.T) {
 	if !strings.Contains(joined, "shutdown-waiting") || !strings.Contains(joined, "client-status-200") {
 		t.Fatalf("unexpected shutdown events: %v", result.Events)
 	}
+	assertShutdownTimeline(t, result)
+}
+
+func assertShutdownTimeline(t *testing.T, result lab.ShutdownResult) {
+	t.Helper()
+	if result.HoldMilliseconds != 700 {
+		t.Fatalf("expected a 700 ms controlled hold, got %d", result.HoldMilliseconds)
+	}
+	if len(result.Timeline) != len(result.Events) {
+		t.Fatalf("timeline/events length mismatch: %d vs %d", len(result.Timeline), len(result.Events))
+	}
+	if len(result.Timeline) == 0 || result.Timeline[0].Name != "client-started" || result.Timeline[0].ElapsedMS != 0 {
+		t.Fatalf("timeline must start at client-started elapsed_ms=0: %+v", result.Timeline)
+	}
+	for i, event := range result.Timeline {
+		if event.Name != result.Events[i] {
+			t.Fatalf("timeline/event mismatch at %d: %s vs %s", i, event.Name, result.Events[i])
+		}
+		if i > 0 && event.ElapsedMS < result.Timeline[i-1].ElapsedMS {
+			t.Fatalf("timeline is not monotonic: %+v", result.Timeline)
+		}
+		if event.Name == "shutdown-waiting" && event.ElapsedMS < 650 {
+			t.Fatalf("shutdown-waiting was observed too early: %+v", result.Timeline)
+		}
+	}
 }
 
 func TestSignalShutdownWaitsForInFlightRequest(t *testing.T) {
@@ -107,4 +132,5 @@ func TestSignalShutdownWaitsForInFlightRequest(t *testing.T) {
 			t.Fatalf("expected event %s in %v", event, result.Events)
 		}
 	}
+	assertShutdownTimeline(t, result)
 }

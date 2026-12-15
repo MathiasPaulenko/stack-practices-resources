@@ -19,9 +19,27 @@ type clientResult struct {
 	err    error
 }
 
+const shutdownHoldMilliseconds = 700
+
+func newShutdownRecorder(result *ShutdownResult) func(string) {
+	result.HoldMilliseconds = shutdownHoldMilliseconds
+	var startedAt time.Time
+	return func(event string) {
+		if startedAt.IsZero() {
+			startedAt = time.Now()
+		}
+		result.Events = append(result.Events, event)
+		result.Timeline = append(result.Timeline, ShutdownEvent{
+			Name:      event,
+			ElapsedMS: time.Since(startedAt).Milliseconds(),
+		})
+	}
+}
+
 func ShutdownProbe() ShutdownResult {
 	gin.SetMode(gin.TestMode)
 	result := ShutdownResult{}
+	mark := newShutdownRecorder(&result)
 
 	started := make(chan struct{})
 	release := make(chan struct{})
@@ -43,6 +61,7 @@ func ShutdownProbe() ShutdownResult {
 	go func() { serveErr <- srv.Serve(listener) }()
 
 	clientDone := make(chan clientResult, 1)
+	mark("client-started")
 	go func() {
 		client := &http.Client{Timeout: 3 * time.Second}
 		resp, err := client.Get("http://" + listener.Addr().String() + "/slow")
@@ -50,14 +69,14 @@ func ShutdownProbe() ShutdownResult {
 			clientDone <- clientResult{err: err}
 			return
 		}
-		defer resp.Body.Close()
 		_, _ = io.Copy(io.Discard, resp.Body)
+		_ = resp.Body.Close()
 		clientDone <- clientResult{status: resp.StatusCode}
 	}()
 
 	select {
 	case <-started:
-		result.Events = append(result.Events, "handler-started")
+		mark("handler-started")
 	case <-time.After(time.Second):
 		result.Error = "slow handler did not start"
 		return result
@@ -69,34 +88,34 @@ func ShutdownProbe() ShutdownResult {
 		defer cancel()
 		shutdownDone <- srv.Shutdown(ctx)
 	}()
-	result.Events = append(result.Events, "shutdown-started")
+	mark("shutdown-started")
 
-	time.Sleep(50 * time.Millisecond)
+	time.Sleep(shutdownHoldMilliseconds * time.Millisecond)
 	var shutdownErr error
 	shutdownReturned := false
 	select {
 	case shutdownErr = <-shutdownDone:
 		shutdownReturned = true
-		result.Events = append(result.Events, "shutdown-returned-before-release")
+		mark("shutdown-returned-before-release")
 	default:
-		result.Events = append(result.Events, "shutdown-waiting")
+		mark("shutdown-waiting")
 	}
 
 	close(release)
-	result.Events = append(result.Events, "handler-released")
+	mark("handler-released")
 
 	client := <-clientDone
 	if client.err != nil {
 		result.Error = client.err.Error()
 	} else {
 		result.ClientStatus = client.status
-		result.Events = append(result.Events, fmt.Sprintf("client-status-%d", client.status))
+		mark(fmt.Sprintf("client-status-%d", client.status))
 	}
 
 	if !shutdownReturned {
 		shutdownErr = <-shutdownDone
 	}
-	result.Events = append(result.Events, "shutdown-returned")
+	mark("shutdown-returned")
 	if shutdownErr != nil && result.Error == "" {
 		result.Error = shutdownErr.Error()
 	}
@@ -114,6 +133,7 @@ func ShutdownProbe() ShutdownResult {
 func SignalShutdownProbe() ShutdownResult {
 	gin.SetMode(gin.TestMode)
 	result := ShutdownResult{}
+	mark := newShutdownRecorder(&result)
 
 	addr, err := freeTCPAddr()
 	if err != nil {
@@ -144,6 +164,7 @@ func SignalShutdownProbe() ShutdownResult {
 	}
 
 	clientDone := make(chan clientResult, 1)
+	mark("client-started")
 	go func() {
 		client := &http.Client{Timeout: 3 * time.Second}
 		resp, err := client.Get("http://" + addr + "/slow")
@@ -151,14 +172,14 @@ func SignalShutdownProbe() ShutdownResult {
 			clientDone <- clientResult{err: err}
 			return
 		}
-		defer resp.Body.Close()
 		_, _ = io.Copy(io.Discard, resp.Body)
+		_ = resp.Body.Close()
 		clientDone <- clientResult{status: resp.StatusCode}
 	}()
 
 	select {
 	case <-started:
-		result.Events = append(result.Events, "handler-started")
+		mark("handler-started")
 	case <-time.After(time.Second):
 		result.Error = "slow handler did not start"
 		return result
@@ -173,21 +194,21 @@ func SignalShutdownProbe() ShutdownResult {
 		result.Error = err.Error()
 		return result
 	}
-	result.Events = append(result.Events, "sigterm-sent")
+	mark("sigterm-sent")
 
-	time.Sleep(50 * time.Millisecond)
+	time.Sleep(shutdownHoldMilliseconds * time.Millisecond)
 	var runErr error
 	runReturned := false
 	select {
 	case runErr = <-runDone:
 		runReturned = true
-		result.Events = append(result.Events, "shutdown-returned-before-release")
+		mark("shutdown-returned-before-release")
 	default:
-		result.Events = append(result.Events, "shutdown-waiting")
+		mark("shutdown-waiting")
 	}
 
 	close(release)
-	result.Events = append(result.Events, "handler-released")
+	mark("handler-released")
 
 	select {
 	case client := <-clientDone:
@@ -195,7 +216,7 @@ func SignalShutdownProbe() ShutdownResult {
 			result.Error = client.err.Error()
 		} else {
 			result.ClientStatus = client.status
-			result.Events = append(result.Events, fmt.Sprintf("client-status-%d", client.status))
+			mark(fmt.Sprintf("client-status-%d", client.status))
 		}
 	case <-time.After(3 * time.Second):
 		result.Error = "client did not finish"
@@ -210,7 +231,7 @@ func SignalShutdownProbe() ShutdownResult {
 			}
 		}
 	}
-	result.Events = append(result.Events, "shutdown-returned")
+	mark("shutdown-returned")
 	if runErr != nil && result.Error == "" {
 		result.Error = runErr.Error()
 	}

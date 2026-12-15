@@ -52,7 +52,7 @@ Con la imagen de contenedor fijada que se usó para la evidencia commiteada:
 docker run --rm -v "$PWD:/src" -w /src golang:1.25.14-alpine sh scripts/capture-evidence.sh
 ```
 
-El script escribe `evidence/go-test-output.txt` y regenera los transcripts JSON, Markdown, HTTP, logger y shutdown. Los tiempos de paquete del transcript de tests están normalizados para que una nueva ejecución correcta no ensucie el repositorio.
+El script escribe `evidence/go-test-output.txt` y regenera los transcripts JSON, Markdown, HTTP, logger y shutdown, además de los SVG bilingües derivados de los datos medidos. Los tiempos de paquete del transcript de tests están normalizados para que una nueva ejecución correcta no ensucie el repositorio. Los tiempos de shutdown pueden variar unos pocos milisegundos entre corridas.
 
 ## Límites de alcance
 

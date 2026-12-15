@@ -24,10 +24,17 @@ type HTTPResult struct {
 	Location      string `json:"location,omitempty"`
 }
 
+type ShutdownEvent struct {
+	Name      string `json:"name"`
+	ElapsedMS int64  `json:"elapsedMs"`
+}
+
 type ShutdownResult struct {
-	Events       []string `json:"events"`
-	ClientStatus int      `json:"clientStatus"`
-	Error        string   `json:"error,omitempty"`
+	Events           []string        `json:"events"`
+	Timeline         []ShutdownEvent `json:"timeline,omitempty"`
+	ClientStatus     int             `json:"clientStatus"`
+	HoldMilliseconds int             `json:"holdMilliseconds,omitempty"`
+	Error            string          `json:"error,omitempty"`
 }
 
 type Evidence struct {

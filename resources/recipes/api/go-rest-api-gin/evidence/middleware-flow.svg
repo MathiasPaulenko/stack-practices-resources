@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28.0" y="36.0" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#101828">Measured Gin middleware execution order</text>
+<text x="28.0" y="60.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">Generated from evidence/results.json · go1.25.14 · Gin v1.12.0</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#667085"/></marker></defs>
+<rect x="24" y="82" width="912" height="306" rx="14" fill="#f8fafc" stroke="#d0d5dd"/>
+<text x="44.0" y="146.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#175cd3">global</text>
+<line x1="130" y1="142.0" x2="886" y2="142.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="44.0" y="206.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#6941c6">group</text>
+<line x1="130" y1="202.0" x2="886" y2="202.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="44.0" y="266.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#b54708">route</text>
+<line x1="130" y1="262.0" x2="886" y2="262.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="44.0" y="326.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#16803c">handler</text>
+<line x1="130" y1="322.0" x2="886" y2="322.0" stroke="#d0d5dd" stroke-width="1" stroke-dasharray="4 5"/>
+<line x1="168.0" y1="142.0" x2="244.0" y2="202.0" stroke="#667085" stroke-width="2" opacity="0.68" marker-end="url(#arrow)"/>
+<line x1="280.0" y1="202.0" x2="356.0" y2="262.0" stroke="#667085" stroke-width="2" opacity="0.68" marker-end="url(#arrow)"/>
+<line x1="392.0" y1="262.0" x2="468.0" y2="322.0" stroke="#667085" stroke-width="2" opacity="0.68" marker-end="url(#arrow)"/>
+<line x1="504.0" y1="322.0" x2="580.0" y2="262.0" stroke="#667085" stroke-width="2" opacity="0.68" marker-end="url(#arrow)"/>
+<line x1="616.0" y1="262.0" x2="692.0" y2="202.0" stroke="#667085" stroke-width="2" opacity="0.68" marker-end="url(#arrow)"/>
+<line x1="728.0" y1="202.0" x2="804.0" y2="142.0" stroke="#667085" stroke-width="2" opacity="0.68" marker-end="url(#arrow)"/>
+<circle cx="150.0" cy="142.0" r="18" fill="#175cd3"/>
+<text x="150.0" y="147.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="150.0" y="177.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">global</text>
+<text x="150.0" y="191.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">before</text>
+<circle cx="262.0" cy="202.0" r="18" fill="#6941c6"/>
+<text x="262.0" y="207.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<text x="262.0" y="237.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">group</text>
+<text x="262.0" y="251.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">before</text>
+<circle cx="374.0" cy="262.0" r="18" fill="#b54708"/>
+<text x="374.0" y="267.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<text x="374.0" y="297.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">route</text>
+<text x="374.0" y="311.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">before</text>
+<circle cx="486.0" cy="322.0" r="18" fill="#16803c"/>
+<text x="486.0" y="327.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<text x="486.0" y="357.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">handler</text>
+<circle cx="598.0" cy="262.0" r="18" fill="#b54708"/>
+<text x="598.0" y="267.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<text x="598.0" y="297.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">route</text>
+<text x="598.0" y="311.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">after</text>
+<circle cx="710.0" cy="202.0" r="18" fill="#6941c6"/>
+<text x="710.0" y="207.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">6</text>
+<text x="710.0" y="237.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">group</text>
+<text x="710.0" y="251.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">after</text>
+<circle cx="822.0" cy="142.0" r="18" fill="#175cd3"/>
+<text x="822.0" y="147.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">7</text>
+<text x="822.0" y="177.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#101828">global</text>
+<text x="822.0" y="191.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">after</text>
+<text x="44.0" y="374.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">Observed path: enter global → group → route, run the handler, then unwind in reverse.</text>
+<text x="28.0" y="424.0" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#101828">What the edge cases change</text>
+<rect x="32.0" y="444.0" width="276" height="158" rx="12" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="50.0" y="474.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828">with-next</text>
+<rect x="50.0" y="484.0" width="52" height="4" rx="2" fill="#16803c"/>
+<text x="50.0" y="522.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16803c">before → handler → after</text>
+<text x="50.0" y="550.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">post-handler logic runs</text>
+<rect x="342.0" y="444.0" width="276" height="158" rx="12" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="360.0" y="474.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828">no-next</text>
+<rect x="360.0" y="484.0" width="52" height="4" rx="2" fill="#b54708"/>
+<text x="360.0" y="522.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#b54708">before/end → handler</text>
+<text x="360.0" y="550.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">the handler still runs; no after</text>
+<text x="360.0" y="568.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">phase</text>
+<rect x="652.0" y="444.0" width="276" height="158" rx="12" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="670.0" y="474.0" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#101828">abort-no-return</text>
+<rect x="670.0" y="484.0" width="52" height="4" rx="2" fill="#b42318"/>
+<text x="670.0" y="522.0" text-anchor="start" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#b42318">before abort → after abort</text>
+<text x="670.0" y="550.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">handler skipped; client gets 200</text>
+<text x="670.0" y="568.0" text-anchor="start" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#667085">with an empty body</text>
+<text x="28.0" y="656.0" text-anchor="start" font-family="Arial, sans-serif" font-size="11" font-weight="400" fill="#667085">source: measured middleware matrix</text>
+</svg>

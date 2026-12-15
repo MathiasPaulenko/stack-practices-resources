@@ -157,6 +157,7 @@
   ],
   "shutdown": {
     "events": [
+      "client-started",
       "handler-started",
       "sigterm-sent",
       "shutdown-waiting",
@@ -164,6 +165,37 @@
       "client-status-200",
       "shutdown-returned"
     ],
-    "clientStatus": 200
+    "timeline": [
+      {
+        "name": "client-started",
+        "elapsedMs": 0
+      },
+      {
+        "name": "handler-started",
+        "elapsedMs": 0
+      },
+      {
+        "name": "sigterm-sent",
+        "elapsedMs": 0
+      },
+      {
+        "name": "shutdown-waiting",
+        "elapsedMs": 701
+      },
+      {
+        "name": "handler-released",
+        "elapsedMs": 701
+      },
+      {
+        "name": "client-status-200",
+        "elapsedMs": 701
+      },
+      {
+        "name": "shutdown-returned",
+        "elapsedMs": 1087
+      }
+    ],
+    "clientStatus": 200,
+    "holdMilliseconds": 700
   }
 }

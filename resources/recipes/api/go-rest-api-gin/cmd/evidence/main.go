@@ -40,6 +40,7 @@ func main() {
 	writeText(filepath.Join("evidence", "logger-comparison.txt"), loggerTranscript(evidence))
 	writeText(filepath.Join("evidence", "shutdown-output.txt"), shutdownTranscript(evidence))
 	writeText(filepath.Join("evidence", "summary.txt"), summary(evidence))
+	writeEvidenceVisuals(evidence)
 }
 
 func shutdownEvidence() lab.ShutdownResult {
@@ -127,9 +128,15 @@ func loggerTranscript(evidence lab.Evidence) string {
 
 func shutdownTranscript(evidence lab.Evidence) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "go=%s gin=%s\n\n", evidence.GoVersion, evidence.GinVersion)
-	for _, event := range evidence.Shutdown.Events {
-		fmt.Fprintf(&b, "%s\n", event)
+	fmt.Fprintf(&b, "go=%s gin=%s hold_ms=%d\n\n", evidence.GoVersion, evidence.GinVersion, evidence.Shutdown.HoldMilliseconds)
+	if len(evidence.Shutdown.Timeline) > 0 {
+		for _, event := range evidence.Shutdown.Timeline {
+			fmt.Fprintf(&b, "%s elapsed_ms=%d\n", event.Name, event.ElapsedMS)
+		}
+	} else {
+		for _, event := range evidence.Shutdown.Events {
+			fmt.Fprintf(&b, "%s\n", event)
+		}
 	}
 	fmt.Fprintf(&b, "client_status=%d\n", evidence.Shutdown.ClientStatus)
 	if evidence.Shutdown.Error != "" {
@@ -161,7 +168,10 @@ func summary(evidence lab.Evidence) string {
 		fmt.Fprintf(&b, "%s | lines=%d\n", row.Setup, row.LogLines)
 	}
 
-	fmt.Fprintf(&b, "\nShutdown\nevents=%s\nclient_status=%d\n", strings.Join(evidence.Shutdown.Events, ","), evidence.Shutdown.ClientStatus)
+	fmt.Fprintf(&b, "\nShutdown\nhold_ms=%d\nevents=%s\nclient_status=%d\n", evidence.Shutdown.HoldMilliseconds, strings.Join(evidence.Shutdown.Events, ","), evidence.Shutdown.ClientStatus)
+	for _, event := range evidence.Shutdown.Timeline {
+		fmt.Fprintf(&b, "%s elapsed_ms=%d\n", event.Name, event.ElapsedMS)
+	}
 	if evidence.Shutdown.Error != "" {
 		fmt.Fprintf(&b, "error=%s\n", evidence.Shutdown.Error)
 	}

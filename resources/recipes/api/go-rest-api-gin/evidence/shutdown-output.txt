@@ -1,9 +1,10 @@
-go=go1.25.14 gin=v1.12.0
+go=go1.25.14 gin=v1.12.0 hold_ms=700
 
-handler-started
-sigterm-sent
-shutdown-waiting
-handler-released
-client-status-200
-shutdown-returned
+client-started elapsed_ms=0
+handler-started elapsed_ms=0
+sigterm-sent elapsed_ms=0
+shutdown-waiting elapsed_ms=701
+handler-released elapsed_ms=701
+client-status-200 elapsed_ms=701
+shutdown-returned elapsed_ms=1087
 client_status=200
