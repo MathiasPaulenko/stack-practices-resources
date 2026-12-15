@@ -1,5 +1,6 @@
 """Regression tests for the integrated REST contract harness."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -175,4 +176,14 @@ def test_rate_limit_evidence_svg_is_generated_from_the_transcript(tmp_path):
     assert "Retry-After: 40 s" in desktop
     assert "req_demo_rate_after_reset" in mobile_es
     assert "ventana 1" in mobile_es
+    assert 'x="860" y="177"' in desktop
+
+    for path in written:
+        svg = path.read_text(encoding="utf-8")
+        height = float(re.search(r'<svg[^>]* height="(\d+)"', svg).group(1))
+        text_baseline_offsets = [
+            float(value)
+            for value in re.findall(r'<text[^>]* y="([\d.]+)"', svg)
+        ]
+        assert all(y <= height - 10 for y in text_baseline_offsets)
 

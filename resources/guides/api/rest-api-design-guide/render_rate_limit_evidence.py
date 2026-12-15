@@ -133,7 +133,7 @@ def draw_desktop(points: list[dict], lang: str) -> str:
         parts.append(f'<line x1="{x}" y1="{axis_y}" x2="{x}" y2="{axis_y + 8}" stroke="{MUTED}"/>')
         text(parts, x, axis_y + 25, str(seconds), size=10.5, fill=MUTED, anchor="middle")
     parts.append(f'<line x1="{plot_x}" y1="{axis_y}" x2="{plot_x + plot_w}" y2="{axis_y}" stroke="{MUTED}" stroke-width="1.8"/>')
-    text(parts, plot_x + plot_w, axis_y + 43, labels["seconds"], size=10.5, fill=MUTED, anchor="end")
+    text(parts, plot_x + plot_w, axis_y - 8, labels["seconds"], size=10.5, fill=MUTED, anchor="end")
 
     for index, point in enumerate(points):
         x = xmap(point["seconds"])
@@ -197,7 +197,7 @@ def draw_mobile(points: list[dict], lang: str) -> str:
         text(parts, 100, card_y + 38, point["detail"], size=10.1, fill=MUTED)
         text(parts, 100, card_y + 55, point["request_id"], size=8.8, fill=MUTED)
 
-    wrapped(parts, 20, height - 14, labels["source"], width=65, size=9, fill=MUTED, line_height=10)
+    wrapped(parts, 20, height - 26, labels["source"], width=65, size=9, fill=MUTED, line_height=10)
     parts.append("</svg>")
     return "\n".join(parts)
 
