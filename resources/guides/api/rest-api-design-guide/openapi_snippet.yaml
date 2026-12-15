@@ -51,8 +51,7 @@ paths:
       parameters:
         - name: Idempotency-Key
           in: header
-          required: true
-          schema: { type: string, format: uuid }
+          schema: { type: string }
       requestBody:
         required: true
         content:
@@ -101,6 +100,7 @@ paths:
           headers:
             ETag: { schema: { type: string } }
             Cache-Control: { schema: { type: string } }
+            X-Request-ID: { schema: { type: string } }
         "404":
           description: Order not found
           headers:
@@ -151,6 +151,9 @@ paths:
             X-RateLimit-Remaining: { schema: { type: integer } }
             X-RateLimit-Reset: { schema: { type: integer } }
             X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EmptyDataResponse" }
         "429":
           description: Rate limit exceeded
           headers:
@@ -222,6 +225,12 @@ components:
         status: { type: string, enum: [pending, paid, shipped, cancelled] }
         total: { type: number }
         created_at: { type: string, format: date-time }
+    EmptyDataResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { type: object }
     Error:
       type: object
       properties:
