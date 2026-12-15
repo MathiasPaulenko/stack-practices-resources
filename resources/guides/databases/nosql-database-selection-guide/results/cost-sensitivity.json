@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-15T07:36:08.838849+00:00",
+  "purpose": "one-at-a-time input sensitivity of the DynamoDB cost model; same formulas and prices as cost-report.json",
+  "baseline": {
+    "on_demand_total": 666.09,
+    "provisioned_average_total": 296.57
+  },
+  "scenarios": [
+    {
+      "id": "average_item_kb",
+      "label_en": "average item size",
+      "label_es": "tama\u00f1o medio del item",
+      "unit": "KB",
+      "baseline_input": 1.2,
+      "note": "DynamoDB rounds write units up to whole KB: 0.9 KB costs 1 WRU, 1.2 KB costs 2, 2.1 KB costs 3.",
+      "low": {
+        "input_value": 0.9,
+        "on_demand_total": 478.59,
+        "on_demand_delta": -187.5,
+        "provisioned_average_total": 231.57,
+        "write_units_per_write": 2,
+        "read_units_per_read": 0.55
+      },
+      "high": {
+        "input_value": 2.1,
+        "on_demand_total": 853.59,
+        "on_demand_delta": 187.5,
+        "provisioned_average_total": 361.57,
+        "write_units_per_write": 4,
+        "read_units_per_read": 0.55
+      }
+    },
+    {
+      "id": "gsi_projected_item_kb",
+      "label_en": "GSI projection size",
+      "label_es": "tama\u00f1o proyectado del GSI",
+      "unit": "KB",
+      "baseline_input": 0.25,
+      "note": "GSI storage scales with the projected bytes: 0 KB removes the 42 GB index copy, 0.5 KB doubles it to 84 GB.",
+      "low": {
+        "input_value": 0.0,
+        "on_demand_total": 468.09,
+        "on_demand_delta": -198.0,
+        "provisioned_average_total": 221.07,
+        "write_units_per_write": 2,
+        "read_units_per_read": 0.55
+      },
+      "high": {
+        "input_value": 0.5,
+        "on_demand_total": 676.59,
+        "on_demand_delta": 10.5,
+        "provisioned_average_total": 307.07,
+        "write_units_per_write": 3,
+        "read_units_per_read": 0.55
+      }
+    },
+    {
+      "id": "strong_read_fraction",
+      "label_en": "strong-read fraction",
+      "label_es": "fracci\u00f3n de lecturas fuertes",
+      "unit": "fraction",
+      "baseline_input": 0.1,
+      "note": "Strongly consistent reads cost double the read units of eventually consistent ones.",
+      "low": {
+        "input_value": 0.0,
+        "on_demand_total": 665.81,
+        "on_demand_delta": -0.28,
+        "provisioned_average_total": 296.47,
+        "write_units_per_write": 3,
+        "read_units_per_read": 0.5
+      },
+      "high": {
+        "input_value": 0.5,
+        "on_demand_total": 667.22,
+        "on_demand_delta": 1.13,
+        "provisioned_average_total": 296.96,
+        "write_units_per_write": 3,
+        "read_units_per_read": 0.75
+      }
+    },
+    {
+      "id": "storage_gb",
+      "label_en": "steady-state storage",
+      "label_es": "almacenamiento steady-state",
+      "unit": "GB",
+      "baseline_input": 200,
+      "note": "Retention changes scale both ordinary storage and the PITR meter.",
+      "low": {
+        "input_value": 100,
+        "on_demand_total": 621.09,
+        "on_demand_delta": -45.0,
+        "provisioned_average_total": 251.57,
+        "write_units_per_write": 3,
+        "read_units_per_read": 0.55
+      },
+      "high": {
+        "input_value": 400,
+        "on_demand_total": 756.09,
+        "on_demand_delta": 90.0,
+        "provisioned_average_total": 386.57,
+        "write_units_per_write": 3,
+        "read_units_per_read": 0.55
+      }
+    }
+  ],
+  "interpretation": "Deltas measure cost sensitivity only. They say nothing about whether a configuration can carry the load."
+}

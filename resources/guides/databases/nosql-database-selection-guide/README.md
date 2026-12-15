@@ -14,6 +14,10 @@ This repository does not try to prove that one NoSQL engine is universally faste
 | `bakeoff/run_access_probes.py` | Seeds deterministic Zipf-distributed tenant events and runs four access probes against all three engines |
 | `cost-model/prices.json` | Public pricing snapshot with retrieval date, region, and source URLs |
 | `cost-model/calculate_costs.py` | Converts the envelope into request units, fixed infrastructure estimates, and cost crossover points |
+| `cost-model/sensitivity.py` | Re-prices the on-demand line changing one input at a time (item size, GSI projection, strong-read fraction, storage) |
+| `scripts/generate_charts.py` | Cost crossover charts from `cost-report.json` |
+| `scripts/generate_skew_charts.py` | Tenant-skew distribution charts rebuilt from the probe fixture |
+| `scripts/generate_sensitivity_charts.py` | Tornado charts from `cost-sensitivity.json` |
 | `operational-ownership.template.md` | Matrix for assigning restore, upgrade, failover, hot-partition, repair, access, and billing ownership |
 | `decision-record.template.md` | Copyable decision record for the final selection |
 | `results/example-decision-record.md` | Filled decision record for the tenant activity-stream example |
@@ -29,7 +33,10 @@ docker compose up -d mongo dynamodb-local cassandra
 docker compose --profile runner build runner
 docker compose --profile runner run --rm runner bakeoff/run_access_probes.py
 docker compose --profile runner run --rm runner cost-model/calculate_costs.py
+docker compose --profile runner run --rm runner cost-model/sensitivity.py
 docker compose --profile runner run --rm runner scripts/generate_charts.py
+docker compose --profile runner run --rm runner scripts/generate_skew_charts.py
+docker compose --profile runner run --rm runner scripts/generate_sensitivity_charts.py
 ```
 
 The first Cassandra startup can take a minute or two. Compose waits for the MongoDB and Cassandra health checks before starting the runner.
@@ -40,6 +47,10 @@ The runner writes:
 - `results/probe-latencies.csv` — raw client-side timings for every probe iteration
 - `results/cost-report.json` — cost inputs, breakdowns, sweep points, crossover calculations, and exclusions
 - `results/cost-crossover-*.svg` — charts generated from `cost-report.json`, not hand-drawn illustrations
+- `results/cost-sensitivity.json` — one-at-a-time input sensitivity of the DynamoDB on-demand model
+- `results/cost-sensitivity-*.svg` — tornado charts generated from `cost-sensitivity.json`
+- `results/tenant-skew.json` — ranked per-tenant event distribution of the deterministic fixture
+- `results/tenant-skew-*.svg` — skew charts rebuilt with the same `build_fixture()` the probes use
 
 ## Run it against your own workload
 
