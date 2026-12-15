@@ -1,0 +1,90 @@
+"""Regression tests for the integrated REST contract harness."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from contract_app import INITIAL_ETAG, create_app
+
+
+@pytest.fixture()
+def client():
+    return TestClient(create_app(clock=lambda: 1230.0))
+
+
+def test_error_envelope_traces_request_id(client):
+    response = client.post(
+        "/v1/users",
+        json={"email": "not-an-email"},
+        headers={"X-Request-ID": "req_test_validation"},
+    )
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "INVALID_EMAIL"
+    assert response.json()["error"]["trace_id"] == "req_test_validation"
+    assert response.headers["x-request-id"] == "req_test_validation"
+
+
+def test_idempotent_replay_returns_same_response_and_headers(client):
+    payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 2}]}
+    headers = {"Idempotency-Key": "test-key"}
+
+    first = client.post("/v1/orders", json=payload, headers=headers)
+    replay = client.post("/v1/orders", json=payload, headers=headers)
+
+    assert first.status_code == replay.status_code == 201
+    assert replay.json() == first.json()
+    assert replay.headers["location"] == first.headers["location"]
+    assert replay.headers["etag"] == first.headers["etag"]
+
+
+def test_same_key_with_different_body_returns_409(client):
+    headers = {"Idempotency-Key": "test-key"}
+    first_payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 2}]}
+    different_payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 3}]}
+
+    assert client.post("/v1/orders", json=first_payload, headers=headers).status_code == 201
+    mismatch = client.post("/v1/orders", json=different_payload, headers=headers)
+
+    assert mismatch.status_code == 409
+    assert mismatch.json()["error"]["code"] == "IDEMPOTENCY_MISMATCH"
+
+
+def test_conditional_read_returns_304_with_etag(client):
+    assert client.get("/v1/orders/ord_789").status_code == 200
+
+    response = client.get("/v1/orders/ord_789", headers={"If-None-Match": INITIAL_ETAG})
+
+    assert response.status_code == 304
+    assert response.content == b""
+    assert response.headers["etag"] == INITIAL_ETAG
+
+
+def test_stale_if_match_returns_412(client):
+    response = client.patch(
+        "/v1/orders/ord_789",
+        json={"status": "paid"},
+        headers={"If-Match": '"stale-version"'},
+    )
+
+    assert response.status_code == 412
+    assert response.json()["error"]["code"] == "ETAG_MISMATCH"
+
+
+def test_cursor_pages_continue_at_the_next_record(client):
+    first = client.get("/v1/users", params={"limit": 2})
+    second = client.get("/v1/users", params={"limit": 2, "cursor": first.json()["next_cursor"]})
+
+    assert [user["id"] for user in first.json()["data"]] == ["usr_001", "usr_002"]
+    assert [user["id"] for user in second.json()["data"]] == ["usr_003", "usr_004"]
+
+
+def test_rate_limiter_rejects_third_request_in_window(client):
+    headers = {"X-Api-Key": "demo-client"}
+
+    assert client.get("/v1/rate-limited", headers=headers).status_code == 200
+    assert client.get("/v1/rate-limited", headers=headers).status_code == 200
+    rejected = client.get("/v1/rate-limited", headers=headers)
+
+    assert rejected.status_code == 429
+    assert rejected.headers["retry-after"] == "30"
+    assert rejected.headers["x-ratelimit-remaining"] == "0"

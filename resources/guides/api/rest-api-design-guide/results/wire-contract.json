@@ -1,0 +1,266 @@
+{
+  "generated_by": "python verify_wire_contract.py",
+  "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1230.0)",
+  "scenarios": [
+    {
+      "name": "validation_error_envelope",
+      "request": "POST /v1/users with an invalid email",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_demo_validation"
+        },
+        "body": {
+          "error": {
+            "code": "INVALID_EMAIL",
+            "message": "The email format is invalid.",
+            "documentation_url": "https://docs.example.com/errors/INVALID_EMAIL",
+            "trace_id": "req_demo_validation",
+            "field": "email"
+          }
+        }
+      }
+    },
+    {
+      "name": "create_order",
+      "request": "POST /v1/orders with Idempotency-Key",
+      "response": {
+        "status": 201,
+        "headers": {
+          "location": "/v1/orders/ord_789",
+          "etag": "\"ord789-v1\"",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_order"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "pending",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
+        }
+      }
+    },
+    {
+      "name": "idempotent_replay",
+      "request": "Retry the same POST with the same key and body",
+      "response": {
+        "status": 201,
+        "headers": {
+          "location": "/v1/orders/ord_789",
+          "etag": "\"ord789-v1\"",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_order"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "pending",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
+        }
+      }
+    },
+    {
+      "name": "idempotency_mismatch",
+      "request": "Reuse the same key with a different body",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_demo_order"
+        },
+        "body": {
+          "error": {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "message": "Same idempotency key with a different body.",
+            "documentation_url": "https://docs.example.com/errors/IDEMPOTENCY_MISMATCH",
+            "trace_id": "req_demo_order"
+          }
+        }
+      }
+    },
+    {
+      "name": "read_order_with_etag",
+      "request": "GET /v1/orders/ord_789",
+      "response": {
+        "status": 200,
+        "headers": {
+          "etag": "\"ord789-v1\"",
+          "cache-control": "private, max-age=60",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_read"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "pending",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
+        }
+      }
+    },
+    {
+      "name": "conditional_read_304",
+      "request": "Repeat the GET with If-None-Match",
+      "response": {
+        "status": 304,
+        "headers": {
+          "etag": "\"ord789-v1\"",
+          "cache-control": "private, max-age=60",
+          "x-request-id": "req_demo_conditional_read"
+        },
+        "body": null
+      }
+    },
+    {
+      "name": "conditional_write_412",
+      "request": "PATCH with an If-Match tag that no longer matches",
+      "response": {
+        "status": 412,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_demo_stale_write"
+        },
+        "body": {
+          "error": {
+            "code": "ETAG_MISMATCH",
+            "message": "The order changed after you read it. Refresh it and retry the update.",
+            "documentation_url": "https://docs.example.com/errors/ETAG_MISMATCH",
+            "trace_id": "req_demo_stale_write"
+          }
+        }
+      }
+    },
+    {
+      "name": "cursor_page_one",
+      "request": "GET /v1/users?limit=2",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_demo_page_one"
+        },
+        "body": {
+          "data": [
+            {
+              "id": "usr_001",
+              "email": "user1@example.com"
+            },
+            {
+              "id": "usr_002",
+              "email": "user2@example.com"
+            }
+          ],
+          "next_cursor": "eyJsYXN0X2lkIjogInVzcl8wMDIifQ=="
+        }
+      }
+    },
+    {
+      "name": "cursor_page_two",
+      "request": "GET /v1/users?limit=2&cursor=<next_cursor>",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_demo_page_two"
+        },
+        "body": {
+          "data": [
+            {
+              "id": "usr_003",
+              "email": "user3@example.com"
+            },
+            {
+              "id": "usr_004",
+              "email": "user4@example.com"
+            }
+          ],
+          "next_cursor": "eyJsYXN0X2lkIjogInVzcl8wMDQifQ=="
+        }
+      }
+    },
+    {
+      "name": "rate_limit_first",
+      "request": "First request inside a two-request demo window",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "2",
+          "x-ratelimit-remaining": "1",
+          "x-ratelimit-reset": "1260",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_rate_one"
+        },
+        "body": {
+          "data": []
+        }
+      }
+    },
+    {
+      "name": "rate_limit_second",
+      "request": "Second request inside the same window",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "2",
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": "1260",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_rate_two"
+        },
+        "body": {
+          "data": []
+        }
+      }
+    },
+    {
+      "name": "rate_limit_rejected",
+      "request": "Third request inside the same window",
+      "response": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit": "2",
+          "x-ratelimit-remaining": "0",
+          "x-ratelimit-reset": "1260",
+          "retry-after": "30",
+          "x-request-id": "req_demo_rate_rejected"
+        },
+        "body": {
+          "error": {
+            "code": "RATE_LIMITED",
+            "message": "Too many requests.",
+            "documentation_url": "https://docs.example.com/errors/RATE_LIMITED",
+            "trace_id": "req_demo_rate_rejected"
+          }
+        }
+      }
+    },
+    {
+      "name": "deprecated_endpoint",
+      "request": "GET /v1/legacy-users",
+      "response": {
+        "status": 200,
+        "headers": {
+          "deprecation": "true",
+          "sunset": "Sat, 31 Dec 2026 23:59:59 GMT",
+          "link": "</v2/users>; rel=\"successor-version\"",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_deprecation"
+        },
+        "body": {
+          "data": [
+            {
+              "id": "usr_001",
+              "email": "user1@example.com"
+            },
+            {
+              "id": "usr_002",
+              "email": "user2@example.com"
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    }
+  ]
+}

@@ -2,8 +2,49 @@ openapi: 3.0.3
 info:
   title: Orders API
   version: 1.0.0
-  description: Minimal spec showing the conventions from the REST API Design Guide.
+  description: Minimal spec fragment matching the verified contract harness in contract_app.py.
 paths:
+  /v1/users:
+    get:
+      summary: List users with cursor pagination
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        "200":
+          description: A page of users
+          headers:
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserPage" }
+    post:
+      summary: Create a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateUserRequest" }
+      responses:
+        "201":
+          description: User created
+          headers:
+            Location: { schema: { type: string } }
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+        "422":
+          description: Validation failed
+          headers:
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
   /v1/orders:
     post:
       summary: Create an order
@@ -12,17 +53,25 @@ paths:
           in: header
           required: true
           schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateOrderRequest" }
       responses:
         "201":
-          description: Order created
+          description: Order created, or stored result replayed for the same idempotency key and body
           headers:
             Location: { schema: { type: string } }
             ETag: { schema: { type: string } }
+            X-Request-ID: { schema: { type: string } }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Order" }
-        "422":
-          description: Validation failed
+        "409":
+          description: Same idempotency key with a different body
+          headers:
+            X-Request-ID: { schema: { type: string } }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
@@ -42,18 +91,130 @@ paths:
           description: The order
           headers:
             ETag: { schema: { type: string } }
+            Cache-Control: { schema: { type: string } }
+            X-Request-ID: { schema: { type: string } }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Order" }
         "304":
           description: Not modified
+          headers:
+            ETag: { schema: { type: string } }
+            Cache-Control: { schema: { type: string } }
         "404":
           description: Order not found
+          headers:
+            X-Request-ID: { schema: { type: string } }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+    patch:
+      summary: Update an order conditionally
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: If-Match
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PatchOrderRequest" }
+      responses:
+        "200":
+          description: Updated order
+          headers:
+            ETag: { schema: { type: string } }
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+        "412":
+          description: The stored ETag no longer matches
+          headers:
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /v1/rate-limited:
+    get:
+      summary: Endpoint with explicit rate-limit headers
+      responses:
+        "200":
+          description: Request accepted
+          headers:
+            X-RateLimit-Limit: { schema: { type: integer } }
+            X-RateLimit-Remaining: { schema: { type: integer } }
+            X-RateLimit-Reset: { schema: { type: integer } }
+            X-Request-ID: { schema: { type: string } }
+        "429":
+          description: Rate limit exceeded
+          headers:
+            Retry-After: { schema: { type: integer } }
+            X-RateLimit-Limit: { schema: { type: integer } }
+            X-RateLimit-Remaining: { schema: { type: integer } }
+            X-RateLimit-Reset: { schema: { type: integer } }
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /v1/legacy-users:
+    get:
+      summary: Deprecated user collection
+      deprecated: true
+      responses:
+        "200":
+          description: Legacy response with deprecation metadata
+          headers:
+            Deprecation: { schema: { type: string } }
+            Sunset: { schema: { type: string } }
+            Link: { schema: { type: string } }
+            X-Request-ID: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserPage" }
 components:
   schemas:
+    CreateUserRequest:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        email: { type: string, format: email }
+    UserPage:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/User" }
+        next_cursor:
+          type: string
+          nullable: true
+    CreateOrderRequest:
+      type: object
+      required: [customer_id, items]
+      properties:
+        customer_id: { type: string }
+        items:
+          type: array
+          items:
+            type: object
+            required: [sku, quantity]
+            properties:
+              sku: { type: string }
+              quantity: { type: integer, minimum: 1 }
+    PatchOrderRequest:
+      type: object
+      properties:
+        status: { type: string, enum: [pending, paid, shipped, cancelled] }
     Order:
       type: object
       properties:

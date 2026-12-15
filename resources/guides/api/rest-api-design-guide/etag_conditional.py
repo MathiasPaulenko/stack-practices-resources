@@ -23,5 +23,5 @@ async def get_product(sku: str, request: Request, response: Response):
     response.headers["ETag"] = etag
     response.headers["Cache-Control"] = "private, max-age=60"
     if request.headers.get("if-none-match") == etag:
-        return Response(status_code=304)
+        return Response(status_code=304, headers={"ETag": etag, "Cache-Control": "private, max-age=60"})
     return PRODUCT

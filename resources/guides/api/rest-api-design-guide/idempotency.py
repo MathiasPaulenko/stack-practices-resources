@@ -33,9 +33,16 @@ async def create_order(request: Request):
                 content={"error": {"code": "IDEMPOTENCY_MISMATCH", "message": "Same key, different body."}},
             )
         else:
-            return JSONResponse(status_code=record["status"], content=record["response"])
+            return JSONResponse(status_code=record["status"], content=record["response"], headers=record["headers"])
 
     order = {"id": "ord_789", "status": "pending", "created_at": "2026-07-11T14:30:00Z"}
+    headers = {"Location": "/v1/orders/ord_789"}
     if key:
-        STORE[key] = {"body_hash": body_hash, "status": 201, "response": order, "created_at": time.time()}
-    return JSONResponse(status_code=201, content=order, headers={"Location": "/v1/orders/ord_789"})
+        STORE[key] = {
+            "body_hash": body_hash,
+            "status": 201,
+            "response": order,
+            "headers": headers,
+            "created_at": time.time(),
+        }
+    return JSONResponse(status_code=201, content=order, headers=headers)

@@ -1,8 +1,8 @@
 {
   "title": "REST API Design Guide",
   "title_es": "Guía de Diseño de APIs REST",
-  "description": "Runnable FastAPI snippets implementing the conventions from the REST API Design Guide: consistent error envelope, Idempotency-Key handling, ETag conditional requests, rate-limit headers, deprecation headers, cursor pagination, request IDs, and an OpenAPI spec fragment.",
-  "description_es": "Snippets ejecutables de FastAPI que implementan las convenciones de la Guía de Diseño de APIs REST: envelope de error consistente, manejo de Idempotency-Key, requests condicionales con ETag, headers de rate limit, headers de deprecación, paginación por cursor, request IDs y un fragmento de spec OpenAPI.",
+  "description": "Runnable FastAPI contract harness for the REST API Design Guide: verified error envelope, Idempotency-Key replay, ETag conditional reads and writes, cursor pagination, rate-limit headers, deprecation headers, request IDs, and a matching OpenAPI fragment.",
+  "description_es": "Harness ejecutable de contrato FastAPI para la Guía de Diseño de APIs REST: envelope de error verificado, replay de Idempotency-Key, lecturas y escrituras condicionales con ETag, paginación por cursor, headers de rate limit, headers de deprecación, request IDs y un fragmento OpenAPI alineado.",
   "type": "guides",
   "topic": "api",
   "slug": "rest-api-design-guide",
@@ -24,6 +24,10 @@
     "openapi"
   ],
   "files": [
+    "contract_app.py",
+    "verify_wire_contract.py",
+    "test_wire_contract.py",
+    "results/wire-contract.json",
     "error_envelope.py",
     "idempotency.py",
     "etag_conditional.py",
