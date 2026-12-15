@@ -1,0 +1,187 @@
+{
+  "generated_by": "python verify_openapi_alignment.py",
+  "spec": "openapi_snippet.yaml",
+  "transcript": "results/wire-contract.json",
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "validation-error-envelope",
+      "scenario": "validation_error_envelope",
+      "operation": "POST /v1/users",
+      "status": 422,
+      "headers": [
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "create-order",
+      "scenario": "create_order",
+      "operation": "POST /v1/orders",
+      "status": 201,
+      "headers": [
+        "location",
+        "etag",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "idempotent-replay",
+      "scenario": "idempotent_replay",
+      "operation": "POST /v1/orders",
+      "status": 201,
+      "headers": [
+        "location",
+        "etag",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "canonical-idempotent-replay",
+      "scenario": "idempotent_replay_canonical_body",
+      "operation": "POST /v1/orders",
+      "status": 201,
+      "headers": [
+        "location",
+        "etag",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "idempotency-mismatch",
+      "scenario": "idempotency_mismatch",
+      "operation": "POST /v1/orders",
+      "status": 409,
+      "headers": [
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "read-order",
+      "scenario": "read_order_with_etag",
+      "operation": "GET /v1/orders/{id}",
+      "status": 200,
+      "headers": [
+        "etag",
+        "cache-control",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "conditional-read",
+      "scenario": "conditional_read_304",
+      "operation": "GET /v1/orders/{id}",
+      "status": 304,
+      "headers": [
+        "etag",
+        "cache-control",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "conditional-write-success",
+      "scenario": "conditional_write_success",
+      "operation": "PATCH /v1/orders/{id}",
+      "status": 200,
+      "headers": [
+        "etag",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "conditional-write-stale",
+      "scenario": "conditional_write_412",
+      "operation": "PATCH /v1/orders/{id}",
+      "status": 412,
+      "headers": [
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "cursor-page-one",
+      "scenario": "cursor_page_one",
+      "operation": "GET /v1/users",
+      "status": 200,
+      "headers": [
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "rate-limit-accepted",
+      "scenario": "rate_limit_first",
+      "operation": "GET /v1/rate-limited",
+      "status": 200,
+      "headers": [
+        "x-ratelimit-limit",
+        "x-ratelimit-remaining",
+        "x-ratelimit-reset",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "rate-limit-rejected",
+      "scenario": "rate_limit_rejected",
+      "operation": "GET /v1/rate-limited",
+      "status": 429,
+      "headers": [
+        "retry-after",
+        "x-ratelimit-limit",
+        "x-ratelimit-remaining",
+        "x-ratelimit-reset",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "rate-limit-after-reset",
+      "scenario": "rate_limit_after_reset",
+      "operation": "GET /v1/rate-limited",
+      "status": 200,
+      "headers": [
+        "x-ratelimit-limit",
+        "x-ratelimit-remaining",
+        "x-ratelimit-reset",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    {
+      "check": "deprecated-endpoint",
+      "scenario": "deprecated_endpoint",
+      "operation": "GET /v1/legacy-users",
+      "status": 200,
+      "headers": [
+        "deprecation",
+        "sunset",
+        "link",
+        "x-request-id"
+      ],
+      "passed": true,
+      "problems": []
+    }
+  ]
+}

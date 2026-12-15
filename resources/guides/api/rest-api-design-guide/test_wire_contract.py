@@ -3,7 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from contract_app import INITIAL_ETAG, create_app
+from contract_app import INITIAL_ETAG, UPDATED_ETAG, create_app
 
 
 @pytest.fixture()
@@ -59,15 +59,26 @@ def test_conditional_read_returns_304_with_etag(client):
     assert response.headers["etag"] == INITIAL_ETAG
 
 
-def test_stale_if_match_returns_412(client):
-    response = client.patch(
+def test_stale_if_match_returns_412_after_a_successful_write(client):
+    first_write = client.patch(
         "/v1/orders/ord_789",
         json={"status": "paid"},
-        headers={"If-Match": '"stale-version"'},
+        headers={"If-Match": INITIAL_ETAG},
+    )
+    stale_write = client.patch(
+        "/v1/orders/ord_789",
+        json={"status": "shipped"},
+        headers={"If-Match": INITIAL_ETAG},
     )
 
-    assert response.status_code == 412
-    assert response.json()["error"]["code"] == "ETAG_MISMATCH"
+    assert first_write.status_code == 200
+    assert first_write.headers["etag"] == UPDATED_ETAG
+    assert stale_write.status_code == 412
+    assert stale_write.json()["error"]["code"] == "ETAG_MISMATCH"
+
+    after_stale = client.get("/v1/orders/ord_789")
+    assert after_stale.headers["etag"] == UPDATED_ETAG
+    assert after_stale.json()["status"] == "paid"
 
 
 def test_cursor_pages_continue_at_the_next_record(client):
@@ -113,3 +124,39 @@ def test_rate_limiter_rejects_third_request_in_window(client):
     assert rejected.status_code == 429
     assert rejected.headers["retry-after"] == "30"
     assert rejected.headers["x-ratelimit-remaining"] == "0"
+
+def test_rate_limiter_accepts_requests_after_the_reset_boundary():
+    class Clock:
+        def __init__(self):
+            self.now = 1782869400.0
+
+        def __call__(self):
+            return self.now
+
+    clock = Clock()
+    timed_client = TestClient(create_app(clock=clock))
+    headers = {"X-Api-Key": "demo-client"}
+
+    assert timed_client.get("/v1/rate-limited", headers=headers).status_code == 200
+    clock.now += 10
+    assert timed_client.get("/v1/rate-limited", headers=headers).status_code == 200
+    clock.now += 10
+    rejected = timed_client.get("/v1/rate-limited", headers=headers)
+    clock.now += 41
+    recovered = timed_client.get("/v1/rate-limited", headers=headers)
+
+    assert rejected.status_code == 429
+    assert rejected.headers["retry-after"] == "40"
+    assert recovered.status_code == 200
+    assert recovered.headers["x-ratelimit-remaining"] == "1"
+    assert recovered.headers["x-ratelimit-reset"] == "1782869520"
+
+
+def test_openapi_fragment_documents_the_verified_wire_contract():
+    from verify_openapi_alignment import collect_checks
+
+    checks = collect_checks()
+
+    assert len(checks) == 14
+    assert all(check["passed"] for check in checks)
+

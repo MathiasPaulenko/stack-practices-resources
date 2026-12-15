@@ -14,9 +14,22 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from contract_app import INITIAL_ETAG, create_app
+from contract_app import INITIAL_ETAG, UPDATED_ETAG, create_app
 
 RESULTS = Path(__file__).parent / "results" / "wire-contract.json"
+
+
+class MutableClock:
+    def __init__(self, now: float):
+        self.now = now
+
+    def __call__(self) -> float:
+        return self.now
+
+    def advance(self, seconds: float) -> None:
+        self.now += seconds
+
+
 HEADERS = {
     "cache-control",
     "content-type",
@@ -45,12 +58,16 @@ def snapshot(response):
     }
 
 
-def scenario(name, request, response):
-    return {"name": name, "request": request, "response": snapshot(response)}
+def scenario(name, request, response, at_seconds=None):
+    item = {"name": name, "request": request, "response": snapshot(response)}
+    if at_seconds is not None:
+        item["at_seconds"] = at_seconds
+    return item
 
 
 def main() -> None:
-    client = TestClient(create_app(clock=lambda: 1782869430.0))
+    clock = MutableClock(1782869400.0)
+    client = TestClient(create_app(clock=clock))
     scenarios = []
 
     response = client.post(
@@ -81,16 +98,39 @@ def main() -> None:
     assert replay.headers["location"] == first.headers["location"]
     assert replay.headers["etag"] == first.headers["etag"]
 
+    canonical_headers = {**idempotency_key, "X-Request-ID": "req_demo_order_canonical_replay"}
+    reordered_body = '{"items":[{"quantity":2,"sku":"PROD-001"}],"customer_id":"usr_123"}'
+    canonical_replay = client.post(
+        "/v1/orders",
+        content=reordered_body,
+        headers={**canonical_headers, "Content-Type": "application/json"},
+    )
+    scenarios.append(
+        scenario(
+            "idempotent_replay_canonical_body",
+            "Retry the same operation with reordered JSON bytes",
+            canonical_replay,
+        )
+    )
+    assert canonical_replay.status_code == 201
+    assert canonical_replay.json() == first.json()
+    assert canonical_replay.headers["location"] == first.headers["location"]
+
     mismatch_payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 3}]}
     mismatch = client.post("/v1/orders", json=mismatch_payload, headers=mismatch_headers)
     scenarios.append(scenario("idempotency_mismatch", "Reuse the same key with a different body", mismatch))
     assert mismatch.status_code == 409
     assert mismatch.json()["error"]["code"] == "IDEMPOTENCY_MISMATCH"
 
-    read = client.get("/v1/orders/ord_789", headers={"X-Request-ID": "req_demo_read"})
-    scenarios.append(scenario("read_order_with_etag", "GET /v1/orders/ord_789", read))
+    read = client.get("/v1/orders/ord_789", headers={"X-Request-ID": "req_demo_editor_a_read"})
+    scenarios.append(scenario("read_order_with_etag", "Editor A reads GET /v1/orders/ord_789", read))
     assert read.status_code == 200
     assert read.headers["etag"] == INITIAL_ETAG
+
+    second_read = client.get("/v1/orders/ord_789", headers={"X-Request-ID": "req_demo_editor_b_read"})
+    scenarios.append(scenario("read_order_with_etag_second_editor", "Editor B reads the same order before either write", second_read))
+    assert second_read.status_code == 200
+    assert second_read.headers["etag"] == INITIAL_ETAG
 
     conditional = client.get(
         "/v1/orders/ord_789",
@@ -101,14 +141,31 @@ def main() -> None:
     assert conditional.content == b""
     assert conditional.headers["etag"] == INITIAL_ETAG
 
-    stale_write = client.patch(
+    successful_write = client.patch(
         "/v1/orders/ord_789",
         json={"status": "paid"},
-        headers={"If-Match": '"stale-version"', "X-Request-ID": "req_demo_stale_write"},
+        headers={"If-Match": INITIAL_ETAG, "X-Request-ID": "req_demo_successful_write"},
     )
-    scenarios.append(scenario("conditional_write_412", "PATCH with an If-Match tag that no longer matches", stale_write))
+    scenarios.append(
+        scenario("conditional_write_success", "PATCH with the current If-Match tag", successful_write)
+    )
+    assert successful_write.status_code == 200
+    assert successful_write.headers["etag"] != INITIAL_ETAG
+
+    stale_write = client.patch(
+        "/v1/orders/ord_789",
+        json={"status": "shipped"},
+        headers={"If-Match": INITIAL_ETAG, "X-Request-ID": "req_demo_stale_write"},
+    )
+    scenarios.append(scenario("conditional_write_412", "Retry the older write after another editor updated the order", stale_write))
     assert stale_write.status_code == 412
     assert stale_write.json()["error"]["code"] == "ETAG_MISMATCH"
+
+    after_stale = client.get("/v1/orders/ord_789", headers={"X-Request-ID": "req_demo_after_stale_read"})
+    scenarios.append(scenario("read_order_after_stale_write", "Read the order after the rejected stale write", after_stale))
+    assert after_stale.status_code == 200
+    assert after_stale.headers["etag"] == UPDATED_ETAG
+    assert after_stale.json()["status"] == "paid"
 
     page_one = client.get("/v1/users", params={"limit": 2}, headers={"X-Request-ID": "req_demo_page_one"})
     scenarios.append(scenario("cursor_page_one", "GET /v1/users?limit=2", page_one))
@@ -128,16 +185,28 @@ def main() -> None:
 
     rate_headers = {"X-Api-Key": "demo-client"}
     first_limited = client.get("/v1/rate-limited", headers={**rate_headers, "X-Request-ID": "req_demo_rate_one"})
+    clock.advance(10)
     second_limited = client.get("/v1/rate-limited", headers={**rate_headers, "X-Request-ID": "req_demo_rate_two"})
+    clock.advance(10)
     rejected = client.get("/v1/rate-limited", headers={**rate_headers, "X-Request-ID": "req_demo_rate_rejected"})
-    scenarios.append(scenario("rate_limit_first", "First request inside a two-request demo window", first_limited))
-    scenarios.append(scenario("rate_limit_second", "Second request inside the same window", second_limited))
-    scenarios.append(scenario("rate_limit_rejected", "Third request inside the same window", rejected))
+    scenarios.append(scenario("rate_limit_first", "First request at the start of a two-request demo window", first_limited, at_seconds=0))
+    scenarios.append(scenario("rate_limit_second", "Second request ten seconds later in the same window", second_limited, at_seconds=10))
+    scenarios.append(scenario("rate_limit_rejected", "Third request twenty seconds into the same window", rejected, at_seconds=20))
     assert first_limited.status_code == 200
     assert second_limited.status_code == 200
     assert rejected.status_code == 429
-    assert rejected.headers["retry-after"] == "30"
+    assert rejected.headers["retry-after"] == "40"
     assert rejected.headers["x-ratelimit-remaining"] == "0"
+
+    clock.advance(41)
+    recovered = client.get(
+        "/v1/rate-limited",
+        headers={**rate_headers, "X-Request-ID": "req_demo_rate_after_reset"},
+    )
+    scenarios.append(scenario("rate_limit_after_reset", "First request after the documented reset boundary", recovered, at_seconds=61))
+    assert recovered.status_code == 200
+    assert recovered.headers["x-ratelimit-remaining"] == "1"
+    assert recovered.headers["x-ratelimit-reset"] == "1782869520"
 
     deprecated = client.get("/v1/legacy-users", headers={"X-Request-ID": "req_demo_deprecation"})
     scenarios.append(scenario("deprecated_endpoint", "GET /v1/legacy-users", deprecated))
@@ -147,7 +216,7 @@ def main() -> None:
 
     payload = {
         "generated_by": "python verify_wire_contract.py",
-        "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1782869430.0)",
+        "service": "contract_app.py (FastAPI, deterministic demo clock starting at 1782869400.0 and advanced between rate-limit requests)",
         "scenarios": scenarios,
     }
     RESULTS.parent.mkdir(exist_ok=True)

@@ -1,6 +1,6 @@
 {
   "generated_by": "python verify_wire_contract.py",
-  "service": "contract_app.py (FastAPI, deterministic demo clock fixed at 1782869430.0)",
+  "service": "contract_app.py (FastAPI, deterministic demo clock starting at 1782869400.0 and advanced between rate-limit requests)",
   "scenarios": [
     {
       "name": "validation_error_envelope",
@@ -61,6 +61,25 @@
       }
     },
     {
+      "name": "idempotent_replay_canonical_body",
+      "request": "Retry the same operation with reordered JSON bytes",
+      "response": {
+        "status": 201,
+        "headers": {
+          "location": "/v1/orders/ord_789",
+          "etag": "\"ord789-v1\"",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_order_canonical_replay"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "pending",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
+        }
+      }
+    },
+    {
       "name": "idempotency_mismatch",
       "request": "Reuse the same key with a different body",
       "response": {
@@ -81,14 +100,33 @@
     },
     {
       "name": "read_order_with_etag",
-      "request": "GET /v1/orders/ord_789",
+      "request": "Editor A reads GET /v1/orders/ord_789",
       "response": {
         "status": 200,
         "headers": {
           "etag": "\"ord789-v1\"",
           "cache-control": "private, max-age=60",
           "content-type": "application/json",
-          "x-request-id": "req_demo_read"
+          "x-request-id": "req_demo_editor_a_read"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "pending",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
+        }
+      }
+    },
+    {
+      "name": "read_order_with_etag_second_editor",
+      "request": "Editor B reads the same order before either write",
+      "response": {
+        "status": 200,
+        "headers": {
+          "etag": "\"ord789-v1\"",
+          "cache-control": "private, max-age=60",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_editor_b_read"
         },
         "body": {
           "id": "ord_789",
@@ -112,8 +150,26 @@
       }
     },
     {
+      "name": "conditional_write_success",
+      "request": "PATCH with the current If-Match tag",
+      "response": {
+        "status": 200,
+        "headers": {
+          "etag": "\"ord789-v2\"",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_successful_write"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "paid",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
+        }
+      }
+    },
+    {
       "name": "conditional_write_412",
-      "request": "PATCH with an If-Match tag that no longer matches",
+      "request": "Retry the older write after another editor updated the order",
       "response": {
         "status": 412,
         "headers": {
@@ -127,6 +183,25 @@
             "documentation_url": "https://docs.example.com/errors/ETAG_MISMATCH",
             "trace_id": "req_demo_stale_write"
           }
+        }
+      }
+    },
+    {
+      "name": "read_order_after_stale_write",
+      "request": "Read the order after the rejected stale write",
+      "response": {
+        "status": 200,
+        "headers": {
+          "etag": "\"ord789-v2\"",
+          "cache-control": "private, max-age=60",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_after_stale_read"
+        },
+        "body": {
+          "id": "ord_789",
+          "status": "paid",
+          "total": 59.98,
+          "created_at": "2026-07-11T14:30:00Z"
         }
       }
     },
@@ -180,7 +255,7 @@
     },
     {
       "name": "rate_limit_first",
-      "request": "First request inside a two-request demo window",
+      "request": "First request at the start of a two-request demo window",
       "response": {
         "status": 200,
         "headers": {
@@ -193,11 +268,12 @@
         "body": {
           "data": []
         }
-      }
+      },
+      "at_seconds": 0
     },
     {
       "name": "rate_limit_second",
-      "request": "Second request inside the same window",
+      "request": "Second request ten seconds later in the same window",
       "response": {
         "status": 200,
         "headers": {
@@ -210,11 +286,12 @@
         "body": {
           "data": []
         }
-      }
+      },
+      "at_seconds": 10
     },
     {
       "name": "rate_limit_rejected",
-      "request": "Third request inside the same window",
+      "request": "Third request twenty seconds into the same window",
       "response": {
         "status": 429,
         "headers": {
@@ -222,7 +299,7 @@
           "x-ratelimit-limit": "2",
           "x-ratelimit-remaining": "0",
           "x-ratelimit-reset": "1782869460",
-          "retry-after": "30",
+          "retry-after": "40",
           "x-request-id": "req_demo_rate_rejected"
         },
         "body": {
@@ -233,7 +310,26 @@
             "trace_id": "req_demo_rate_rejected"
           }
         }
-      }
+      },
+      "at_seconds": 20
+    },
+    {
+      "name": "rate_limit_after_reset",
+      "request": "First request after the documented reset boundary",
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-ratelimit-limit": "2",
+          "x-ratelimit-remaining": "1",
+          "x-ratelimit-reset": "1782869520",
+          "content-type": "application/json",
+          "x-request-id": "req_demo_rate_after_reset"
+        },
+        "body": {
+          "data": []
+        }
+      },
+      "at_seconds": 61
     },
     {
       "name": "deprecated_endpoint",
