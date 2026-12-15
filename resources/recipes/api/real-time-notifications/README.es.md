@@ -1,31 +1,124 @@
-# Notificaciones en tiempo real con WebSockets — Recursos complementarios
+# Notificaciones en tiempo real: laboratorio de entrega multi-instancia
 
-Archivos complementarios de [Construir notificaciones en tiempo real con WebSockets](https://stackpractices.com/es/recipes/real-time-notifications/) en StackPractices.
+Companion ejecutable de la receta [real-time notifications](https://stackpractices.com/es/recipes/real-time-notifications/) de StackPractices.
 
-## Archivos
+No son tres demos de WebSocket sin relación. Los servidores Node.js, FastAPI y Spring Boot implementan el mismo contrato de entrega: persistir antes, empujar por Redis pub/sub, mantener un Redis Stream acotado por target, reenviar desde un cursor de cliente y devolver un gap explícito cuando ese cursor expiró.
 
-| Archivo | Qué demuestra |
-|---------|---------------|
-| `server.js` | Servidor WebSocket con enrutado por rooms y fan-out por Redis pub/sub entre instancias |
-| `client.html` | Cliente de navegador que se une a un room, muestra notificaciones y reconecta con backoff exponencial |
-| `publish.js` | CLI que publica un mensaje `{room, text}` en el canal `notifications` |
-| `package.json` | Dependencias (`ws`, `ioredis`) y scripts de arranque |
-| `docker-compose.yml` | Redis 7 de un solo servicio para pruebas locales |
+## Estructura
 
-## Cómo usarlo
+| Ruta | Propósito |
+|------|-----------|
+| `contract.js` | Núcleo JavaScript de replay/entrega local copiado verbatim en la receta |
+| `contract.py` | Núcleo Python de replay/entrega local copiado verbatim en la receta |
+| `src/main/java/com/stackpractices/notifications/NotificationContract.java` | Núcleo Java de replay/entrega local copiado verbatim en la receta |
+| `server.js` | Servidor de laboratorio Node.js construido sobre `contract.js` |
+| `server.py` | Servidor de laboratorio FastAPI construido sobre `contract.py` |
+| `src/main/java/com/stackpractices/notifications/NotificationServer.java` | Servidor de laboratorio Spring Boot construido sobre `NotificationContract.java` |
+| `client.html` / `client-core.mjs` | Cliente de navegador con persistencia de cursor y deduplicación |
+| `publish.js` | Publicador manual que usa la ruta de escritura HTTP en vez de saltársela |
+| `lab/run.js` | Escenarios black-box de fan-out, replay, retención, autorización y failover |
+| `lab/test-client-core.mjs` | Prueba con WebSocket simulado para persistencia de cursor, dedupe, reconexión y publicación |
+| `lab/browser-check.cjs` | Prueba en Chrome real la persistencia del cursor al cerrar la página y reconectar |
+| `lab/measure-retention.cjs` | Mide memoria Redis de streams acotados por target y proyecta el coste de retención |
+| `lab/render_results.py` | Genera los SVG de evidencia desde el JSON medido |
+| `results/` | Datasets medidos y gráficos generados |
+| `docker-compose.yml` | Redis más dos instancias independientes de cada backend |
+
+## Ejecutar todo el laboratorio
+
+Necesitas Docker con Compose. Los servidores no requieren Python, Node.js ni Java instalados localmente. El runner black-box sí usa Node.js porque actúa como cliente WebSocket.
 
 ```bash
-docker compose up -d        # arranca Redis
-npm install                 # instala ws + ioredis
-npm start                   # arranca el servidor WebSocket en :8080
+docker compose build
+docker compose up -d redis node-a node-b python-a python-b java-a java-b
+npm ci
+node lab/test-client-core.mjs
+node lab/browser-check.cjs
+node lab/measure-retention.cjs
+node lab/run.js --backend=all
+python lab/render_results.py
 ```
 
-Abre `client.html` en el navegador (opcionalmente con `?room=orders` en la URL) y desde otra terminal:
+`/health` comprueba Redis en vez de limitarse a informar que el proceso web está vivo.
+
+El runner escribe `results/delivery-matrix.json` y `results/reconnect-timeline.json`; la prueba de navegador escribe `results/browser-replay.json`; el renderer escribe los SVG. La corrida del 15 de diciembre de 2026 pasó 27/27 checks black-box: 9 escenarios en cada uno de los 3 runtimes.
+
+Para iterar con un solo backend:
 
 ```bash
-node publish.js orders "¡Nuevo pedido!"   # envía una notificación al room
+node lab/run.js --backend=node
+node lab/run.js --backend=python
+node lab/run.js --backend=java
 ```
 
-Para ver el fan-out entre instancias, ejecuta `PORT=8081 node server.js` junto a la instancia por defecto — un publish alcanza a los clientes de ambas.
+Al terminar:
 
-Sin dependencias más allá de Node.js ≥ 18, Docker y los dos paquetes npm.
+```bash
+docker compose down
+```
+
+## Probarlo manualmente
+
+Abre una de estas URLs y usa los botones para conectar y publicar:
+
+- Node A: <http://127.0.0.1:18101/>
+- Node B: <http://127.0.0.1:18102/>
+- Python A: <http://127.0.0.1:18111/>
+- Python B: <http://127.0.0.1:18112/>
+- Java A: <http://127.0.0.1:18121/>
+- Java B: <http://127.0.0.1:18122/>
+
+También puedes publicar por la API de escritura:
+
+```bash
+node publish.js room:orders "pedido 123 enviado"
+PORT=18112 node publish.js room:orders "publicado desde python-b"
+```
+
+El cliente del navegador guarda el último id de notificación en `localStorage` y lo envía como `lastSeen` al reconectar. Abre el mismo target en A, ciérralo, publica desde B y reconecta por la otra instancia.
+
+## Qué demuestran los checks
+
+`delivery-matrix.json` compara comportamiento en vivo, no similitud de código fuente:
+
+- un mensaje de room publicado por una instancia llega a sockets conectados a la otra;
+- los mensajes `user:<id>` llegan a todas las conexiones de ese usuario y no a sockets ajenos en la misma instancia;
+- un mensaje `ephemeral:*` publicado mientras el cliente está desconectado se pierde, lo que demuestra la base at-most-once de pub/sub;
+- un target durable `room:*` reenvía solo entradas posteriores a `lastSeen` cuando el cliente vuelve;
+- el mismo cursor funciona aunque la reconexión caiga en la instancia hermana;
+- el solapamiento de replay es seguro porque el cliente deduplica ids estables;
+- cuando la retención exacta de `MAXLEN` recorta el cursor, el servidor devuelve `cursor-expired` en vez de saltarse historia en silencio;
+- una conexión al target `user:*` de otra persona se cierra con código 4403;
+- parar una instancia de aplicación no destruye el estado durable de replay, porque el stream vive en Redis.
+
+## Resumen del protocolo
+
+Publica por cualquier instancia:
+
+```bash
+curl -X POST http://127.0.0.1:18101/notify \
+  -H 'content-type: application/json' \
+  -d '{"target":"room:orders","text":"pedido enviado","type":"info"}'
+```
+
+Conecta un cliente:
+
+```text
+ws://127.0.0.1:18102/ws?target=room:orders&user=alice&lastSeen=1797295158822-0
+```
+
+El servidor primero envía un mensaje de control `connected`. Las notificaciones durables tienen esta forma:
+
+```json
+{"type":"notification","id":"1797295158851-0","target":"room:orders","kind":"info","text":"pedido enviado","ts":1797295158851,"instance":"node-a"}
+```
+
+Si el cursor es inválido o expiró, el servidor envía:
+
+```json
+{"type":"gap","reason":"cursor-expired","target":"room:orders"}
+```
+
+## Frontera operativa
+
+El laboratorio es pequeño a propósito. Demuestra semántica de entrega entre instancias; no implementa verificación JWT de producción, políticas de autorización por usuario, consumer groups, cifrado extremo a extremo ni una inbox durable de notificaciones. El parámetro `user` es un hook de identidad para probar el comportamiento multi-instancia sin ocultar el contrato de entrega detrás de una integración de auth. Sustitúyelo por autenticación real antes de usar esta topología en producción.

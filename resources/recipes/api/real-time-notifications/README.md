@@ -1,31 +1,124 @@
-# Real-Time Notifications with WebSockets — Companion Resources
+# Real-Time Notifications: Multi-Instance Delivery Lab
 
-Companion files for [Build Real-Time Notifications with WebSockets](https://stackpractices.com/recipes/real-time-notifications/) on StackPractices.
+Runnable companion for the [real-time notifications](https://stackpractices.com/recipes/real-time-notifications/) recipe on StackPractices.
 
-## Files
+This is not three unrelated WebSocket demos. The Node.js, FastAPI, and Spring Boot servers implement the same delivery contract: write durable entries first, publish through Redis pub/sub, keep a bounded Redis Stream per target, replay from a client cursor, and return an explicit gap when that cursor expired.
 
-| File | What it demonstrates |
-|------|----------------------|
-| `server.js` | WebSocket server with room-based routing and Redis pub/sub fan-out across instances |
-| `client.html` | Browser client that joins a room, renders notifications, and reconnects with exponential backoff |
-| `publish.js` | CLI that publishes a `{room, text}` message to the `notifications` channel |
-| `package.json` | Dependencies (`ws`, `ioredis`) and start scripts |
-| `docker-compose.yml` | Single-service Redis 7 for local testing |
+## Layout
 
-## How to use
+| Path | Purpose |
+|------|---------|
+| `contract.js` | JavaScript replay/local-delivery core copied verbatim into the recipe |
+| `contract.py` | Python replay/local-delivery core copied verbatim into the recipe |
+| `src/main/java/com/stackpractices/notifications/NotificationContract.java` | Java replay/local-delivery core copied verbatim into the recipe |
+| `server.js` | Node.js lab server built on `contract.js` |
+| `server.py` | FastAPI lab server built on `contract.py` |
+| `src/main/java/com/stackpractices/notifications/NotificationServer.java` | Spring Boot lab server built on `NotificationContract.java` |
+| `client.html` / `client-core.mjs` | Browser client with cursor persistence and duplicate suppression |
+| `publish.js` | Manual publisher that uses the HTTP write path instead of bypassing it |
+| `lab/run.js` | Black-box scenarios for fan-out, replay, retention, authorization, and failover |
+| `lab/test-client-core.mjs` | Mock WebSocket test for cursor persistence, dedupe, reconnect, and publish behavior |
+| `lab/browser-check.cjs` | Real Chrome check for cursor persistence across a page close and reconnect |
+| `lab/measure-retention.cjs` | Measures Redis memory for capped per-target streams and projects the retention cost |
+| `lab/render_results.py` | Generates SVG evidence charts from the measured JSON |
+| `results/` | Measured datasets and generated charts |
+| `docker-compose.yml` | Redis plus two independent instances of each backend |
+
+## Run the full lab
+
+Requires Docker with Compose. The servers do not need a local Python, Node.js, or Java installation. The black-box runner itself uses Node.js because it is a WebSocket client.
 
 ```bash
-docker compose up -d        # start Redis
-npm install                 # install ws + ioredis
-npm start                   # start the WebSocket server on :8080
+docker compose build
+docker compose up -d redis node-a node-b python-a python-b java-a java-b
+npm ci
+node lab/test-client-core.mjs
+node lab/browser-check.cjs
+node lab/measure-retention.cjs
+node lab/run.js --backend=all
+python lab/render_results.py
 ```
 
-Open `client.html` in a browser (optionally with `?room=orders` in the URL), then from another terminal:
+`/health` checks Redis rather than merely reporting that the web process is alive.
+
+The runner writes `results/delivery-matrix.json` and `results/reconnect-timeline.json`; the browser check writes `results/browser-replay.json`; the renderer writes the SVG charts. The December 15, 2026 run passed 27/27 black-box checks: 9 scenarios in each of the 3 runtimes.
+
+Run only one backend while iterating:
 
 ```bash
-node publish.js orders "New order!"   # push a notification to the room
+node lab/run.js --backend=node
+node lab/run.js --backend=python
+node lab/run.js --backend=java
 ```
 
-To see multi-instance fan-out, run `PORT=8081 node server.js` next to the default instance — a publish reaches clients on both.
+Stop the lab when finished:
 
-No dependencies beyond Node.js ≥ 18, Docker, and the two npm packages.
+```bash
+docker compose down
+```
+
+## Try it manually
+
+Open one of these URLs and use the buttons to connect and publish:
+
+- Node A: <http://127.0.0.1:18101/>
+- Node B: <http://127.0.0.1:18102/>
+- Python A: <http://127.0.0.1:18111/>
+- Python B: <http://127.0.0.1:18112/>
+- Java A: <http://127.0.0.1:18121/>
+- Java B: <http://127.0.0.1:18122/>
+
+Or publish through the write API:
+
+```bash
+node publish.js room:orders "order 123 shipped"
+PORT=18112 node publish.js room:orders "published through python-b"
+```
+
+The browser client stores the last notification id in `localStorage` and sends it as `lastSeen` on reconnect. Open the same target in A, close it, publish through B, then reconnect through the other instance.
+
+## What the checks prove
+
+`delivery-matrix.json` compares live behavior, not source similarity:
+
+- a room message published through one instance reaches sockets attached to the other instance;
+- `user:<id>` messages reach every matching connection for that user and not unrelated sockets on the same instance;
+- an `ephemeral:*` message published while the client is offline is gone, which demonstrates the at-most-once pub/sub baseline;
+- a durable `room:*` target replays only entries after `lastSeen` when the client reconnects;
+- the same cursor works when the reconnect lands on the sibling instance;
+- replay overlap is safe because the client deduplicates stable ids;
+- when exact `MAXLEN` retention trims the cursor, the server returns `cursor-expired` instead of silently skipping history;
+- a connection to another user's `user:*` target closes with code 4403;
+- stopping one application instance does not destroy durable replay state, because the stream lives in Redis.
+
+## Protocol summary
+
+Publish through any instance:
+
+```bash
+curl -X POST http://127.0.0.1:18101/notify \
+  -H 'content-type: application/json' \
+  -d '{"target":"room:orders","text":"order shipped","type":"info"}'
+```
+
+Connect a client:
+
+```text
+ws://127.0.0.1:18102/ws?target=room:orders&user=alice&lastSeen=1797295158822-0
+```
+
+The server first sends a `connected` control message. Durable notifications look like this:
+
+```json
+{"type":"notification","id":"1797295158851-0","target":"room:orders","kind":"info","text":"order shipped","ts":1797295158851,"instance":"node-a"}
+```
+
+If the cursor is invalid or expired, the server sends:
+
+```json
+{"type":"gap","reason":"cursor-expired","target":"room:orders"}
+```
+
+## Operational boundary
+
+The lab is intentionally small. It proves delivery semantics across instances; it does not implement production JWT verification, per-user authorization policies, consumer groups, end-to-end encryption, or a durable notification inbox. The `user` query parameter is a test identity hook so the multi-instance behavior can be exercised without hiding the delivery contract behind an auth integration. Replace that hook with real authentication before using the topology in production.

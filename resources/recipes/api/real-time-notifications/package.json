@@ -2,14 +2,20 @@
   "name": "real-time-notifications",
   "version": "1.0.0",
   "private": true,
-  "description": "WebSocket + Redis pub/sub notification demo for the StackPractices recipe",
+  "description": "Multi-instance WebSocket notification delivery lab for the StackPractices recipe",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "publish": "node publish.js"
+    "lab": "node lab/run.js",
+    "test:client": "node lab/test-client-core.mjs",
+    "test:browser": "node lab/browser-check.cjs",
+    "measure:retention": "node lab/measure-retention.cjs"
   },
   "dependencies": {
-    "ioredis": "^5.4.0",
-    "ws": "^8.18.0"
+    "ioredis": "6.1.1",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
   }
 }

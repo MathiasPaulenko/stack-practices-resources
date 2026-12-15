@@ -1,5 +1,101 @@
 services:
   redis:
-    image: redis:7-alpine
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "no"]
     ports:
-      - "6379:6379"
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 1s
+      retries: 20
+
+  node-a:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    environment:
+      PORT: "8000"
+      REDIS_URL: redis://redis:6379
+      INSTANCE: node-a
+      RETAINED_MESSAGES: "20"
+    ports:
+      - "127.0.0.1:18101:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  node-b:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    environment:
+      PORT: "8000"
+      REDIS_URL: redis://redis:6379
+      INSTANCE: node-b
+      RETAINED_MESSAGES: "20"
+    ports:
+      - "127.0.0.1:18102:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  python-a:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    environment:
+      PORT: "8000"
+      REDIS_URL: redis://redis:6379
+      INSTANCE: python-a
+      RETAINED_MESSAGES: "20"
+    ports:
+      - "127.0.0.1:18111:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  python-b:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    environment:
+      PORT: "8000"
+      REDIS_URL: redis://redis:6379
+      INSTANCE: python-b
+      RETAINED_MESSAGES: "20"
+    ports:
+      - "127.0.0.1:18112:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  java-a:
+    build:
+      context: .
+      dockerfile: Dockerfile.java
+    environment:
+      SERVER_PORT: "8000"
+      REDIS_URL: redis://redis:6379
+      INSTANCE: java-a
+      RETAINED_MESSAGES: "20"
+    ports:
+      - "127.0.0.1:18121:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  java-b:
+    build:
+      context: .
+      dockerfile: Dockerfile.java
+    environment:
+      SERVER_PORT: "8000"
+      REDIS_URL: redis://redis:6379
+      INSTANCE: java-b
+      RETAINED_MESSAGES: "20"
+    ports:
+      - "127.0.0.1:18122:8000"
+    depends_on:
+      redis:
+        condition: service_healthy

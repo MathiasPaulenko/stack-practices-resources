@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-15T01:13:01.111Z",
+  "redisUrl": "redis://127.0.0.1:16379",
+  "redisImage": "redis:7.4-alpine",
+  "keyCount": 100,
+  "entriesPerKey": 20,
+  "payload": {
+    "textLength": 39,
+    "fields": 5,
+    "trimming": "exact MAXLEN 20"
+  },
+  "memoryUsageBytes": {
+    "min": 4776,
+    "median": 4776,
+    "max": 4776,
+    "averagePer20EntryStream": 4776
+  },
+  "usedMemoryDeltaBytesPerKey": 4349,
+  "projectionFor10000Targets": {
+    "usingMemoryUsageBytes": 47760000,
+    "usingMemoryUsageMiB": 45.5
+  },
+  "caveat": "MEMORY USAGE measures the Redis object, not key-space overhead or allocator fragmentation; the used-memory delta is included as a second noisy signal."
+}

@@ -1,56 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notification client</title>
+  <title>Notification delivery lab</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-    #status { font-weight: 600; }
-    #status.connected { color: #15803d; }
-    #status.disconnected { color: #b91c1c; }
-    ul { list-style: none; padding: 0; }
-    li { background: #f1f5f9; border-radius: 6px; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; }
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 760px; }
+    label { display: block; margin: 0.75rem 0 0.25rem; }
+    input, button { font: inherit; padding: 0.45rem; }
+    input { width: 100%; box-sizing: border-box; }
+    button { margin-top: 0.75rem; margin-right: 0.5rem; }
+    #log { border: 1px solid #d0d5dd; padding: 1rem; min-height: 12rem; margin-top: 1rem; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+    .gap { color: #b42318; }
   </style>
 </head>
 <body>
-  <h1>Notification client</h1>
-  <p>Status: <span id="status">connecting…</span></p>
-  <ul id="notifications"></ul>
+  <h1>Notification delivery lab</h1>
+  <p>The client stores one cursor per target, deduplicates notification ids, and reconnects with bounded exponential backoff.</p>
 
-  <script>
-    // Room comes from ?room= in the page URL, defaulting to "orders".
-    const room = new URLSearchParams(location.search).get('room') || 'orders';
-    const statusEl = document.getElementById('status');
-    const list = document.getElementById('notifications');
-    let retries = 0;
+  <label for="target">Target</label>
+  <input id="target" value="room:orders">
+  <label for="user">User</label>
+  <input id="user" value="alice">
+  <button id="connect">Connect</button>
+  <button id="publish">Publish test notification</button>
+  <button id="clear">Clear cursor</button>
+  <div id="log" aria-live="polite"></div>
 
-    function showNotification(text) {
-      const li = document.createElement('li');
-      li.textContent = `${new Date().toLocaleTimeString()} — ${text}`;
-      list.prepend(li);
-    }
+<script type="module">
+import { createNotificationClient } from './client-core.mjs';
 
-    function connect() {
-      const ws = new WebSocket(`ws://localhost:8080/ws?room=${room}`);
-      statusEl.textContent = 'connecting…';
-      statusEl.className = '';
+const log = document.querySelector('#log');
+const targetInput = document.querySelector('#target');
+const userInput = document.querySelector('#user');
+let client;
 
-      ws.onopen = () => {
-        retries = 0;
-        statusEl.textContent = `connected to room "${room}"`;
-        statusEl.className = 'connected';
-      };
-      ws.onmessage = (event) => showNotification(event.data);
-      ws.onclose = () => {
-        statusEl.textContent = 'disconnected — retrying…';
-        statusEl.className = 'disconnected';
-        const delay = Math.min(1000 * 2 ** retries++, 30_000);
-        setTimeout(connect, delay);
-      };
-    }
+function line(value, className) {
+  const row = document.createElement('div');
+  if (className) row.className = className;
+  row.textContent = typeof value === 'string' ? value : JSON.stringify(value);
+  log.prepend(row);
+}
 
-    connect();
-  </script>
+function connect() {
+  client = createNotificationClient({
+    target: targetInput.value.trim(),
+    user: userInput.value.trim(),
+    onEvent: (event) => line(event, event.type === 'gap' ? 'gap' : ''),
+  });
+  client.connect();
+}
+
+document.querySelector('#connect').addEventListener('click', connect);
+document.querySelector('#publish').addEventListener('click', async () => {
+  if (!client) connect();
+  const published = await client.publish(`browser test ${new Date().toLocaleTimeString()}`);
+  line(`published ${published.id}`);
+});
+document.querySelector('#clear').addEventListener('click', () => {
+  if (!client) connect();
+  client.clearCursor();
+  line(`cursor cleared for ${targetInput.value.trim()}`);
+});
+</script>
 </body>
 </html>
