@@ -64,17 +64,17 @@ def main() -> None:
     assert response.json()["error"]["trace_id"] == "req_demo_validation"
 
     order_payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 2}]}
-    idempotency_headers = {
-        "Idempotency-Key": "550e8400-e29b-41d4-a716-446655440000",
-        "X-Request-ID": "req_demo_order",
-    }
-    first = client.post("/v1/orders", json=order_payload, headers=idempotency_headers)
+    idempotency_key = {"Idempotency-Key": "550e8400-e29b-41d4-a716-446655440000"}
+    first_headers = {**idempotency_key, "X-Request-ID": "req_demo_order_create"}
+    replay_headers = {**idempotency_key, "X-Request-ID": "req_demo_order_retry"}
+    mismatch_headers = {**idempotency_key, "X-Request-ID": "req_demo_order_mismatch"}
+    first = client.post("/v1/orders", json=order_payload, headers=first_headers)
     scenarios.append(scenario("create_order", "POST /v1/orders with Idempotency-Key", first))
     assert first.status_code == 201
     assert first.headers["location"] == "/v1/orders/ord_789"
     assert first.headers["etag"] == INITIAL_ETAG
 
-    replay = client.post("/v1/orders", json=order_payload, headers=idempotency_headers)
+    replay = client.post("/v1/orders", json=order_payload, headers=replay_headers)
     scenarios.append(scenario("idempotent_replay", "Retry the same POST with the same key and body", replay))
     assert replay.status_code == 201
     assert replay.json() == first.json()
@@ -82,7 +82,7 @@ def main() -> None:
     assert replay.headers["etag"] == first.headers["etag"]
 
     mismatch_payload = {"customer_id": "usr_123", "items": [{"sku": "PROD-001", "quantity": 3}]}
-    mismatch = client.post("/v1/orders", json=mismatch_payload, headers=idempotency_headers)
+    mismatch = client.post("/v1/orders", json=mismatch_payload, headers=mismatch_headers)
     scenarios.append(scenario("idempotency_mismatch", "Reuse the same key with a different body", mismatch))
     assert mismatch.status_code == 409
     assert mismatch.json()["error"]["code"] == "IDEMPOTENCY_MISMATCH"

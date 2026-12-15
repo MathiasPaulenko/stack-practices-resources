@@ -31,7 +31,7 @@
           "location": "/v1/orders/ord_789",
           "etag": "\"ord789-v1\"",
           "content-type": "application/json",
-          "x-request-id": "req_demo_order"
+          "x-request-id": "req_demo_order_create"
         },
         "body": {
           "id": "ord_789",
@@ -50,7 +50,7 @@
           "location": "/v1/orders/ord_789",
           "etag": "\"ord789-v1\"",
           "content-type": "application/json",
-          "x-request-id": "req_demo_order"
+          "x-request-id": "req_demo_order_retry"
         },
         "body": {
           "id": "ord_789",
@@ -67,14 +67,14 @@
         "status": 409,
         "headers": {
           "content-type": "application/json",
-          "x-request-id": "req_demo_order"
+          "x-request-id": "req_demo_order_mismatch"
         },
         "body": {
           "error": {
             "code": "IDEMPOTENCY_MISMATCH",
             "message": "Same idempotency key with a different body.",
             "documentation_url": "https://docs.example.com/errors/IDEMPOTENCY_MISMATCH",
-            "trace_id": "req_demo_order"
+            "trace_id": "req_demo_order_mismatch"
           }
         }
       }
