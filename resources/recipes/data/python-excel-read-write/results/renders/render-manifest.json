@@ -7,7 +7,8 @@
           "page": 1,
           "file": "quickstart-report-p1.png",
           "width": 594,
-          "height": 227
+          "height": 227,
+          "sha256": "282b3e8bad9f9b0eb2e72e4df127339cbf38425d87573295eb45c2bb7d92921f"
         }
       ]
     },
@@ -18,13 +19,15 @@
           "page": 1,
           "file": "sales-report-p1.png",
           "width": 1492,
-          "height": 214
+          "height": 214,
+          "sha256": "c009081f7d2cbebbf5dfa2e790b4f01b518b4139d4b3f3d304ff59ca142180d0"
         },
         {
           "page": 2,
           "file": "sales-report-p2.png",
           "width": 1492,
-          "height": 214
+          "height": 214,
+          "sha256": "f757ad43dc8ea24a958cfdc003fdc3b20d5591dc4b8f604e7e8446c73d7faacd"
         }
       ]
     },
@@ -35,7 +38,8 @@
           "page": 1,
           "file": "append-base-p1.png",
           "width": 1506,
-          "height": 559
+          "height": 559,
+          "sha256": "ee8ea10df86a3ca2a89997d8960210f17e9c547635ea7658905ab4fbae165639"
         }
       ]
     },
@@ -46,13 +50,15 @@
           "page": 1,
           "file": "append-openpyxl-p1.png",
           "width": 1506,
-          "height": 559
+          "height": 559,
+          "sha256": "ee8ea10df86a3ca2a89997d8960210f17e9c547635ea7658905ab4fbae165639"
         },
         {
           "page": 2,
           "file": "append-openpyxl-p2.png",
           "width": 362,
-          "height": 96
+          "height": 96,
+          "sha256": "e8183f183bc04567266172f307da8168293eaa3a86e1fddcb871972bb9bf84f9"
         }
       ]
     },
@@ -63,17 +69,37 @@
           "page": 1,
           "file": "append-pandas-p1.png",
           "width": 1506,
-          "height": 559
+          "height": 559,
+          "sha256": "ee8ea10df86a3ca2a89997d8960210f17e9c547635ea7658905ab4fbae165639"
         },
         {
           "page": 2,
           "file": "append-pandas-p2.png",
           "width": 362,
-          "height": 140
+          "height": 140,
+          "sha256": "0e9aaf666d23da53669be7662a28b7bd5c412cb64681d14c72f9d4d09f45484f"
         }
       ]
     }
   },
   "excel_version": "16.0",
-  "rendered_at": "2026-12-15T10:43:42Z"
+  "environment": {
+    "excel_version": "16.0",
+    "windows_user_locale": "es-ES",
+    "windows_system_locale": "es-ES",
+    "excel_ui_language_lcid": 3082,
+    "decimal_separator": ",",
+    "thousands_separator": ".",
+    "list_separator": ";"
+  },
+  "rendered_with": {
+    "excel_version": "16.0",
+    "windows_user_locale": "es-ES",
+    "windows_system_locale": "es-ES",
+    "excel_ui_language_lcid": 3082,
+    "decimal_separator": ",",
+    "thousands_separator": ".",
+    "list_separator": ";"
+  },
+  "rendered_at": "2026-12-15T11:25:14Z"
 }

@@ -55,6 +55,10 @@ python scripts/run_all.py
 
 `render_workbooks.py` (also invoked by `run_all.py`) requires Windows with Microsoft Excel installed: it drives real Excel through COM automation. Everything else in the lab is cross-platform.
 
+## Render reproducibility
+
+The renders in `results/renders/` are machine-dependent artifacts: real Excel decides how booleans print (TRUE/FALSE vs VERDADERO/FALSO), how decimals separate, and how fonts rasterize, so the PNG bytes are only stable for a given Windows + Excel + locale combination. The canonical environment is recorded in `results/renders/render-manifest.json` (Windows locale es-ES, Office UI LCID 3082, Excel 16.0) along with the sha256 of every page. Re-running `render_workbooks.py` in a different environment produces different bytes without that being a defect; the script warns on stderr when the current locale, Office UI language, or Excel version diverges from the canonical one, but it does not block. Regenerated renders should only be committed when the source workbooks change, not when the machine changes. If the canonical render environment is ever migrated deliberately, the PNGs must also be re-copied into `public/assets/images/` of the stack-practices-web repo and the EN/ES alt texts re-checked, because they cite VERDADERO/FALSO explicitly.
+
 ## Measured environment
 
 Windows 11, 32 logical CPUs, 66 GB RAM, Python 3.15.2, pandas 3.1.2, openpyxl 3.1.5, xlsxwriter 3.3.6, python-calamine 0.10.0. Exact environment and raw repetitions are in `results/benchmark-results.json`. Treat absolute numbers as machine-specific; the shape is the useful part.
@@ -64,6 +68,6 @@ Windows 11, 32 logical CPUs, 66 GB RAM, Python 3.15.2, pandas 3.1.2, openpyxl 3.
 - Reading 100K rows: pandas/calamine median 0.51 s and 202 MB peak RSS; pandas/openpyxl 3.40 s and 155 MB; openpyxl `read_only` 2.80 s while staying at 104 MB.
 - Writing 100K rows: xlsxwriter default was fastest (2.23 s, 202 MB). openpyxl `write_only` and xlsxwriter `constant_memory` stayed flat at about 94 MB but cost 3.88 s and 2.89 s. pandas/openpyxl cost 6.99 s and 415 MB.
 - openpyxl does not calculate formulas. Without cached values, `data_only=True` returns `None`; pandas drops the trailing empty-looking formula rows from the fixture. After cached values were inserted into the sheet XML, the same readers returned 60 and 20.
-- In this harness, a simple openpyxl-created chart and image survived both direct openpyxl append and pandas append. Macros, pivot tables, shapes, and form controls were not measured and remain unsafe assumptions. The Excel-printed renders of both post-append workbooks are pixel-identical (`results/renders/`).
+- In this harness, a simple openpyxl-created chart and image survived both direct openpyxl append and pandas append. Macros, pivot tables, shapes, and form controls were not measured and remain unsafe assumptions. The Excel-printed render of the artifact-laden first sheet is pixel-identical across both post-append workbooks (`results/renders/`; the appended second sheet differs by design, since each path writes different rows).
 - Memory shape in single 100K-row write runs: openpyxl normal climbed to 369 MB while rows were appended and xlsxwriter default climbed to 202 MB; openpyxl `write_only` and xlsxwriter `constant_memory` stayed flat near 94 MB for the whole run. Every sample is in `results/benchmark-series.json`.
 - `=1+1` becomes a formula cell when written naively by openpyxl or xlsxwriter's generic `write()`. It stays a string when openpyxl's `data_type` is forced or xlsxwriter uses `strings_to_formulas=False` / `write_string()`.
