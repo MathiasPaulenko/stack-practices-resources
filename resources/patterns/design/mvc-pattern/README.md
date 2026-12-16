@@ -13,6 +13,8 @@ Runnable Model-View-Controller examples and synchronization experiments. Source:
 | `experiments/passive_web_flow.py` | Passive web MVC: the controller updates the model and then chooses the render |
 | `experiments/active_flow.js` | Instrumented active flow showing `controller.update`, `model.change`, `model.notify`, and two view renders |
 | `experiments/notification_flood.js` | Counts renders after 1,000 model updates with naive and batched views |
+| `experiments/burst_scaling.js` | Repeats the count with updates split into 1, 10, 100, or 1,000 synchronous bursts; batched renders scale with bursts, not updates |
+| `experiments/flood_visual.js` | Paced live demo of the flood counters for terminal watching or recording; `--lang es` switches the labels |
 | `layer_placement.py` | Small before/after example showing validation duplicated across interfaces, then moved into the model |
 | `run_all.py` | Regenerates every output in `outputs/` |
 | `tests/test_companion.py` | Executes the examples and checks their exact output |
@@ -26,6 +28,8 @@ java UserMvc.java
 python experiments/passive_web_flow.py
 node experiments/active_flow.js
 node experiments/notification_flood.js
+node experiments/burst_scaling.js
+node experiments/flood_visual.js
 python layer_placement.py
 ```
 
@@ -49,4 +53,5 @@ The suite expects Python, Node.js, and a JDK 11+ on `PATH`. Java classes are com
 - `outputs/passive-flow-python.txt` shows the passive request/response flow.
 - `outputs/active-flow-node.txt` shows the active observer flow.
 - `outputs/notification-flood-node.csv` contains the render counts used on the page.
+- `outputs/burst-scaling-node.csv` shows that batched renders grow with the number of synchronous bursts, not with the number of updates.
 - `outputs/layer-placement-python.txt` shows the duplication fixed when email normalization moves into the model.

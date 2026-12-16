@@ -25,6 +25,17 @@ FLOOD_OUTPUT = (
     "naive,1000,1000,1000\n"
     "batched,1000,1000,1"
 )
+BURST_OUTPUT = (
+    "mode,bursts,updates,notifications,render_count\n"
+    "naive,1,1000,1000,1000\n"
+    "batched,1,1000,1000,1\n"
+    "naive,10,1000,1000,1000\n"
+    "batched,10,1000,1000,10\n"
+    "naive,100,1000,1000,1000\n"
+    "batched,100,1000,1000,100\n"
+    "naive,1000,1000,1000,1000\n"
+    "batched,1000,1000,1000,1000"
+)
 LAYER_OUTPUT = (
     "before web: alice@example.com\n"
     "before cli: ALICE@EXAMPLE.COM\n"
@@ -74,6 +85,38 @@ class CompanionTests(unittest.TestCase):
     def test_notification_flood(self):
         output = run_command(["node", "experiments/notification_flood.js"])
         self.assertEqual(output, FLOOD_OUTPUT)
+
+    def test_burst_scaling_matrix(self):
+        output = run_command(["node", "experiments/burst_scaling.js"])
+        self.assertEqual(output, BURST_OUTPUT)
+
+    def test_burst_scaling_degenerates_to_naive(self):
+        output = run_command(
+            ["node", "experiments/burst_scaling.js", "--updates", "50", "--bursts", "50"]
+        )
+        self.assertEqual(
+            output,
+            "mode,bursts,updates,notifications,render_count\n"
+            "naive,50,50,50,50\n"
+            "batched,50,50,50,50",
+        )
+
+    def test_flood_visual_smoke(self):
+        output = run_command(
+            [
+                "node",
+                "experiments/flood_visual.js",
+                "--updates",
+                "12",
+                "--bursts",
+                "3",
+                "--inner-pace",
+                "0",
+                "--burst-pause",
+                "0",
+            ]
+        )
+        self.assertIn("done: 12 notifications -> naive 12 renders, batched 3", output)
 
     def test_layer_placement(self):
         output = run_command([sys.executable, "layer_placement.py"])

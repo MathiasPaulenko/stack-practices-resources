@@ -29,6 +29,8 @@
     "experiments/passive_web_flow.py",
     "experiments/active_flow.js",
     "experiments/notification_flood.js",
+    "experiments/burst_scaling.js",
+    "experiments/flood_visual.js",
     "tests/test_companion.py",
     "run_all.py",
     "outputs/active-python.txt",
@@ -37,6 +39,7 @@
     "outputs/passive-flow-python.txt",
     "outputs/active-flow-node.txt",
     "outputs/notification-flood-node.csv",
+    "outputs/burst-scaling-node.csv",
     "outputs/layer-placement-python.txt",
     "README.md",
     "README.es.md"

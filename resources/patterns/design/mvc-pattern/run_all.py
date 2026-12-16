@@ -47,6 +47,10 @@ def main() -> None:
         "notification-flood-node.csv",
         run_command(["node", "experiments/notification_flood.js"]),
     )
+    write_output(
+        "burst-scaling-node.csv",
+        run_command(["node", "experiments/burst_scaling.js"]),
+    )
     write_output("layer-placement-python.txt", run_command([sys.executable, "layer_placement.py"]))
     print("outputs regenerated in", OUTPUTS)
 
