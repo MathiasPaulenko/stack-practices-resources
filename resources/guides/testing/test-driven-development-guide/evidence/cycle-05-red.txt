@@ -1,0 +1,14 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+.....F                                                                   [100%]
+================================== FAILURES ===================================
+____________________ test_rounds_discount_half_up_to_cents ____________________
+test_order_pricing.py:44: in test_rounds_discount_half_up_to_cents
+    assert pricing.total_cents(items, discount_code="SAVE10") == 899
+E   AssertionError: assert 900 == 899
+E    +  where 900 = total_cents([LineItem(unit_price_cents=999, quantity=1)], discount_code='SAVE10')
+E    +    where total_cents = <order_pricing.OrderPricing object at <object-address>>.total_cents
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_rounds_discount_half_up_to_cents - Asserti...
+1 failed, 5 passed in <elapsed>s

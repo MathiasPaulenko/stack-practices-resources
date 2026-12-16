@@ -1,0 +1,15 @@
+TDD cycle replay
+================
+
+cycle 01: red exit 2 -> green exit 0 (1 tests)
+cycle 02: red exit 1 -> green exit 0 (2 tests)
+cycle 03: red exit 1 -> green exit 0 (4 tests)
+cycle 04: red exit 1 -> green exit 0 (5 tests)
+cycle 05: red exit 1 -> green exit 0 (6 tests)
+cycle 06: red exit 1 -> green exit 0 (7 tests)
+cycle 07: red exit 1 -> green exit 0 (8 tests)
+cycle 08: red exit 1 -> green exit 0 (9 tests)
+cycle 09: red exit 1 -> green exit 0 (10 tests)
+cycle 10: red exit 1 -> green exit 0 (11 tests)
+
+Expected shape: every red exit is non-zero and every green exit is zero.

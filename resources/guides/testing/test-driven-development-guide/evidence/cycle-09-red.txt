@@ -1,0 +1,14 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+.........F                                                               [100%]
+================================== FAILURES ===================================
+_____________________ test_calculates_tax_after_discount ______________________
+test_order_pricing.py:72: in test_calculates_tax_after_discount
+    assert pricing.total_cents(items, discount_code="SAVE10", tax_basis_points=1000) == 1980
+E   AssertionError: assert 2000 == 1980
+E    +  where 2000 = total_cents([LineItem(unit_price_cents=2000, quantity=1)], discount_code='SAVE10', tax_basis_points=1000)
+E    +    where total_cents = <order_pricing.OrderPricing object at <object-address>>.total_cents
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_calculates_tax_after_discount - AssertionE...
+1 failed, 9 passed in <elapsed>s

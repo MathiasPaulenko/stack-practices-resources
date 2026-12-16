@@ -1,0 +1,19 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+..FF                                                                     [100%]
+================================== FAILURES ===================================
+____________________ test_rejects_negative_amounts[item0] _____________________
+test_order_pricing.py:29: in test_rejects_negative_amounts
+    with pytest.raises(ValueError, match="cannot be negative"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+____________________ test_rejects_negative_amounts[item1] _____________________
+test_order_pricing.py:29: in test_rejects_negative_amounts
+    with pytest.raises(ValueError, match="cannot be negative"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_rejects_negative_amounts[item0] - Failed: ...
+FAILED test_order_pricing.py::test_rejects_negative_amounts[item1] - Failed: ...
+2 failed, 2 passed in <elapsed>s

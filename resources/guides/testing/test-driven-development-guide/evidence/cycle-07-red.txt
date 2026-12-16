@@ -1,0 +1,14 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+.......F                                                                 [100%]
+================================== FAILURES ===================================
+__________________________ test_caps_large_discounts __________________________
+test_order_pricing.py:58: in test_caps_large_discounts
+    assert pricing.total_cents(items, discount_code="SAVE20CAPPED") == 17500
+E   AssertionError: assert 20000 == 17500
+E    +  where 20000 = total_cents([LineItem(unit_price_cents=20000, quantity=1)], discount_code='SAVE20CAPPED')
+E    +    where total_cents = <order_pricing.OrderPricing object at <object-address>>.total_cents
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_caps_large_discounts - AssertionError: ass...
+1 failed, 7 passed in <elapsed>s

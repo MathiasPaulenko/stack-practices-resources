@@ -1,0 +1,18 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=2
+
+=================================== ERRORS ====================================
+___________________ ERROR collecting test_order_pricing.py ____________________
+ImportError while importing test module '<cycle-workdir>\test_order_pricing.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Python315\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_order_pricing.py:3: in <module>
+    from order_pricing import LineItem, OrderPricing
+E   ModuleNotFoundError: No module named 'order_pricing'. Did you mean: 'test_order_pricing'?
+=========================== short test summary info ===========================
+ERROR test_order_pricing.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in <elapsed>s

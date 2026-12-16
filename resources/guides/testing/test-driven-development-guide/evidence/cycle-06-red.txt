@@ -1,0 +1,14 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+......F                                                                  [100%]
+================================== FAILURES ===================================
+_____________________ test_ignores_unknown_discount_codes _____________________
+test_order_pricing.py:51: in test_ignores_unknown_discount_codes
+    assert pricing.total_cents(items, discount_code="NOPE") == 2000
+E   AssertionError: assert 1800 == 2000
+E    +  where 1800 = total_cents([LineItem(unit_price_cents=2000, quantity=1)], discount_code='NOPE')
+E    +    where total_cents = <order_pricing.OrderPricing object at <object-address>>.total_cents
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_ignores_unknown_discount_codes - Assertion...
+1 failed, 6 passed in <elapsed>s

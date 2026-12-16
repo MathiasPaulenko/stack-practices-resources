@@ -1,0 +1,5 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=0
+
+........                                                                 [100%]
+8 passed in <elapsed>s

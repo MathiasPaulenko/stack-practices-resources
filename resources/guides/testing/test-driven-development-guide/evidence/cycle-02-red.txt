@@ -1,0 +1,14 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_________________________ test_sums_line_item_totals __________________________
+test_order_pricing.py:16: in test_sums_line_item_totals
+    assert pricing.total_cents(items) == 2250
+E   assert 0 == 2250
+E    +  where 0 = total_cents([LineItem(unit_price_cents=1000, quantity=2), LineItem(unit_price_cents=250, quantity=1)])
+E    +    where total_cents = <order_pricing.OrderPricing object at <object-address>>.total_cents
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_sums_line_item_totals - assert 0 == 2250
+1 failed, 1 passed in <elapsed>s

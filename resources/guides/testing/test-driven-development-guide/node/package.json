@@ -1,12 +1,16 @@
 {
-  "name": "tdd-transfers-example",
+  "name": "tdd-order-pricing",
   "private": true,
-  "description": "Jest + supertest suite from the StackPractices TDD guide (POST /api/transfers). Wire your Express app into the stubs before enabling the tests.",
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "test": "jest --watch"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "mutate": "stryker run"
   },
   "devDependencies": {
-    "jest": "^29.0.0",
-    "supertest": "^7.0.0"
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "vitest": "5.1.2"
   }
 }

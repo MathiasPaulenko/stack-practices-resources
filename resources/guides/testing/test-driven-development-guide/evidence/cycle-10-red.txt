@@ -1,0 +1,13 @@
+$ python -m pytest -q --tb=short test_order_pricing.py
+exit=1
+
+..........F                                                              [100%]
+================================== FAILURES ===================================
+_______________________ test_rejects_negative_tax_rates _______________________
+test_order_pricing.py:79: in test_rejects_negative_tax_rates
+    with pytest.raises(ValueError, match="tax rate cannot be negative"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ===========================
+FAILED test_order_pricing.py::test_rejects_negative_tax_rates - Failed: DID N...
+1 failed, 10 passed in <elapsed>s

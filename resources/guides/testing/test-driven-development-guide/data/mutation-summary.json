@@ -1,0 +1,97 @@
+{
+  "artifact": "order-pricing-mutation-summary",
+  "methodology": {
+    "date": "2026-12-16",
+    "tool": "Stryker 10.1.1 with the Vitest runner",
+    "target": "node/orderPricing.js",
+    "suite": "11 Vitest behavior tests",
+    "meaning": "Mutation result for one small artifact. It shows which semantic changes the suite detects; it is not evidence that TDD always produces this score."
+  },
+  "totals": {
+    "mutants": 44,
+    "killed": 42,
+    "survived": 2,
+    "no_coverage": 0,
+    "mutation_score": 95.45
+  },
+  "survivors": [
+    {
+      "line": 13,
+      "mutator": "EqualityOperator",
+      "original": "item.unitPriceCents < 0",
+      "replacement": "item.unitPriceCents <= 0",
+      "tests_completed": 9,
+      "interpretation": "The tests never say whether a zero-price line item is valid. Stryker is exposing an unspecified business rule, not proving the implementation wrong."
+    },
+    {
+      "line": 13,
+      "mutator": "EqualityOperator",
+      "original": "item.quantity < 0",
+      "replacement": "item.quantity <= 0",
+      "tests_completed": 8,
+      "interpretation": "The tests never say whether a zero-quantity line item is valid. That is another business-rule decision missing from the test list."
+    }
+  ],
+  "by_mutator": [
+    {
+      "mutator": "ArithmeticOperator",
+      "killed": 10,
+      "survived": 0,
+      "total": 10
+    },
+    {
+      "mutator": "ArrowFunction",
+      "killed": 1,
+      "survived": 0,
+      "total": 1
+    },
+    {
+      "mutator": "BlockStatement",
+      "killed": 7,
+      "survived": 0,
+      "total": 7
+    },
+    {
+      "mutator": "BooleanLiteral",
+      "killed": 1,
+      "survived": 0,
+      "total": 1
+    },
+    {
+      "mutator": "ConditionalExpression",
+      "killed": 10,
+      "survived": 0,
+      "total": 10
+    },
+    {
+      "mutator": "EqualityOperator",
+      "killed": 5,
+      "survived": 2,
+      "total": 7
+    },
+    {
+      "mutator": "LogicalOperator",
+      "killed": 1,
+      "survived": 0,
+      "total": 1
+    },
+    {
+      "mutator": "MethodExpression",
+      "killed": 2,
+      "survived": 0,
+      "total": 2
+    },
+    {
+      "mutator": "ObjectLiteral",
+      "killed": 3,
+      "survived": 0,
+      "total": 3
+    },
+    {
+      "mutator": "StringLiteral",
+      "killed": 2,
+      "survived": 0,
+      "total": 2
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "artifact": "order-pricing-tdd-cycles",
+  "methodology": {
+    "date": "2026-12-16",
+    "runner": "pytest 9.2.0 on Python 3.15.2",
+    "meaning": "Replayable executable snapshots of the TDD sequence. Red output is produced by the previous green implementation plus the next test; green output is produced by the minimal implementation snapshot for that cycle. These are not human coding-time measurements."
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "behavior_added": "An empty order totals zero cents.",
+      "red_kind": "import error: the production module does not exist yet",
+      "green_change": "Create the smallest public API and return zero.",
+      "tests_in_suite": 1,
+      "red_exit_code": 2,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-01/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-01/order_pricing.green.py",
+        "red_output": "evidence/cycle-01-red.txt",
+        "green_output": "evidence/cycle-01-green.txt"
+      }
+    },
+    {
+      "cycle": 2,
+      "behavior_added": "Line item totals are unit price times quantity.",
+      "red_kind": "assertion failure: the empty-order implementation still returns zero",
+      "green_change": "Sum unit price multiplied by quantity.",
+      "tests_in_suite": 2,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-02/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-02/order_pricing.green.py",
+        "red_output": "evidence/cycle-02-red.txt",
+        "green_output": "evidence/cycle-02-green.txt"
+      }
+    },
+    {
+      "cycle": 3,
+      "behavior_added": "Negative prices or quantities are rejected.",
+      "red_kind": "missing validation: invalid input produces a negative total",
+      "green_change": "Reject negative line-item amounts before calculating.",
+      "tests_in_suite": 4,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-03/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-03/order_pricing.green.py",
+        "red_output": "evidence/cycle-03-red.txt",
+        "green_output": "evidence/cycle-03-green.txt"
+      }
+    },
+    {
+      "cycle": 4,
+      "behavior_added": "SAVE10 takes ten percent off the subtotal.",
+      "red_kind": "assertion failure: no discount is applied",
+      "green_change": "Apply the hard-coded ten percent discount requested by the test.",
+      "tests_in_suite": 5,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-04/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-04/order_pricing.green.py",
+        "red_output": "evidence/cycle-04-red.txt",
+        "green_output": "evidence/cycle-04-green.txt"
+      }
+    },
+    {
+      "cycle": 5,
+      "behavior_added": "Percentage discounts round half-up to whole cents.",
+      "red_kind": "off-by-one assertion failure: integer division floors the discount",
+      "green_change": "Round fractional cents half-up instead of truncating them.",
+      "tests_in_suite": 6,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-05/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-05/order_pricing.green.py",
+        "red_output": "evidence/cycle-05-red.txt",
+        "green_output": "evidence/cycle-05-green.txt"
+      }
+    },
+    {
+      "cycle": 6,
+      "behavior_added": "Unknown discount codes do not change the total.",
+      "red_kind": "assertion failure: the hard-coded implementation discounts every code",
+      "green_change": "Look up SAVE10 explicitly and treat unknown codes as no discount.",
+      "tests_in_suite": 7,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-06/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-06/order_pricing.green.py",
+        "red_output": "evidence/cycle-06-red.txt",
+        "green_output": "evidence/cycle-06-green.txt"
+      }
+    },
+    {
+      "cycle": 7,
+      "behavior_added": "SAVE20CAPPED cannot discount more than 2,500 cents.",
+      "red_kind": "assertion failure: the new code is unknown, so no discount is applied",
+      "green_change": "Add the second discount rule and enforce its cap.",
+      "tests_in_suite": 8,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-07/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-07/order_pricing.green.py",
+        "red_output": "evidence/cycle-07-red.txt",
+        "green_output": "evidence/cycle-07-green.txt"
+      }
+    },
+    {
+      "cycle": 8,
+      "behavior_added": "Tax rounds half-up to whole cents.",
+      "red_kind": "assertion failure: the tax argument is ignored",
+      "green_change": "Add the smallest tax calculation that passes the no-discount case.",
+      "tests_in_suite": 9,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-08/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-08/order_pricing.green.py",
+        "red_output": "evidence/cycle-08-red.txt",
+        "green_output": "evidence/cycle-08-green.txt"
+      }
+    },
+    {
+      "cycle": 9,
+      "behavior_added": "Tax is calculated after the discount, not before it.",
+      "red_kind": "ordering regression: tax is still calculated on the pre-discount subtotal",
+      "green_change": "Calculate tax from the discounted amount, then extract discount and tax helpers while green.",
+      "tests_in_suite": 10,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-09/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-09/order_pricing.green.py",
+        "red_output": "evidence/cycle-09-red.txt",
+        "green_output": "evidence/cycle-09-green.txt"
+      }
+    },
+    {
+      "cycle": 10,
+      "behavior_added": "Negative tax rates are rejected.",
+      "red_kind": "missing validation: a negative tax rate is accepted",
+      "green_change": "Reject negative tax rates before calculating.",
+      "tests_in_suite": 11,
+      "red_exit_code": 1,
+      "green_exit_code": 0,
+      "artifacts": {
+        "test_snapshot": "cycles/python/cycle-10/test_order_pricing.py",
+        "green_implementation": "cycles/python/cycle-10/order_pricing.green.py",
+        "red_output": "evidence/cycle-10-red.txt",
+        "green_output": "evidence/cycle-10-green.txt"
+      }
+    }
+  ]
+}
