@@ -105,11 +105,11 @@ def render_desktop(rows, lang):
         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
         text(32, 42, title, 24, 800),
         text(32, 66, subtitle, 14, 400, MUTED),
-        text(40, 94, capability_label, 12, 700, MUTED),
+        text(40, 94, capability_label, 12.5, 700, MUTED),
     ]
     col_x = {"Kafka": 350, "RabbitMQ": 545, "EventBridge": 740}
     for broker, x in col_x.items():
-        parts.append(text(x, 94, broker, 12, 700, MUTED, "middle"))
+        parts.append(text(x, 94, broker, 12.5, 700, MUTED, "middle"))
     parts.append('<line x1="32" y1="102" x2="888" y2="102" stroke="#d8e0ea"/>')
 
     row_y = 102
@@ -119,7 +119,7 @@ def render_desktop(rows, lang):
         wrapped_capability = textwrap.wrap(row["capability"], width=34)
         cap_start = center - (len(wrapped_capability) - 1) * 7
         for index, line in enumerate(wrapped_capability):
-            parts.append(text(40, cap_start + index * 14 + 4, line, 12, 650, INK))
+            parts.append(text(40, cap_start + index * 14 + 4, line, 12.5, 650, INK))
         for broker, x in col_x.items():
             value = row[broker]
             fg, bg, state = colors(value)
@@ -129,7 +129,7 @@ def render_desktop(rows, lang):
             wrapped = textwrap.wrap(str(value), width=24)
             start = center - (len(wrapped) - 1) * 6
             for index, line in enumerate(wrapped[:2]):
-                parts.append(text(x, start + index * 13 + 4, line, 10.5, 650, fg, "middle"))
+                parts.append(text(x, start + index * 13 + 4, line, 12, 650, fg, "middle"))
         parts.append(f'<line x1="32" y1="{row_y + row_h}" x2="888" y2="{row_y + row_h}" stroke="{GRID}"/>')
         row_y += row_h
 
@@ -138,40 +138,40 @@ def render_desktop(rows, lang):
         if lang == "en"
         else "Medido el 2026-12-16 · harness y JSON: resources/recipes/architecture/event-driven-architecture"
     )
-    parts.append(text(32, 496, footer, 11, 400, MUTED))
+    parts.append(text(32, 496, footer, 11.5, 400, MUTED))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
 def render_mobile(rows, lang):
-    width = 420
-    row_h = 132
+    width = 360
+    row_h = 138
     height = 106 + row_h * len(rows) + 34
     title = "Measured broker semantics" if lang == "en" else "Semántica medida de brokers"
     subtitle = "Kafka · RabbitMQ · EventBridge/SQS"
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
-        text(24, 38, title, 21, 800),
+        text(24, 38, title, 20, 800),
         text(24, 61, subtitle, 12.5, 400, MUTED),
     ]
     y = 82
     for row in rows:
-        parts.append(f'<rect x="20" y="{y}" width="380" height="{row_h - 10}" rx="10" fill="#f7f9fc" stroke="{GRID}"/>')
-        capability = textwrap.wrap(row["capability"], width=38)
+        parts.append(f'<rect x="20" y="{y}" width="320" height="{row_h - 10}" rx="10" fill="#f7f9fc" stroke="{GRID}"/>')
+        capability = textwrap.wrap(row["capability"], width=34)
         for index, line in enumerate(capability[:2]):
-            parts.append(text(32, y + 20 + index * 13, line, 11.5, 750, INK))
+            parts.append(text(32, y + 20 + index * 15, line, 12.5, 750, INK))
         line_y = y + 47 if len(capability) == 1 else y + 34
         for broker in ["Kafka", "RabbitMQ", "EventBridge"]:
             value = row[broker]
             fg, _bg, _state = colors(value)
-            wrapped = textwrap.wrap(f"{broker}: {value}", width=50)
+            wrapped = textwrap.wrap(f"{broker}: {value}", width=44)
             for line in wrapped[:2]:
-                line_y += 13
-                parts.append(text(32, line_y, line, 10.5, 600, fg))
+                line_y += 16
+                parts.append(text(32, line_y, line, 12.5, 600, fg))
         y += row_h
     footer = "Measured 2026-12-16" if lang == "en" else "Medido el 2026-12-16"
-    parts.append(text(24, height - 14, footer, 10.5, 400, MUTED))
+    parts.append(text(24, height - 14, footer, 11.5, 400, MUTED))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
