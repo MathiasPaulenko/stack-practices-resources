@@ -64,6 +64,13 @@
         1,
         2
       ],
+      "redeliveryTimeline": {
+        "firstReceiveAtMs": 60.6,
+        "publishedAtMs": 0.0,
+        "sameMessage": true,
+        "secondReceiveAtMs": 2151.9,
+        "visibilityTimeoutMs": 1000
+      },
       "sqsRedelivered": true
     },
     "kafka": {
@@ -114,6 +121,56 @@
       "replayed": 6
     },
     "rabbitmq": {
+      "competitionTrace": [
+        {
+          "durationMs": 20.3,
+          "finishedAtMs": 20.3,
+          "id": "compete-2",
+          "sequence": 2,
+          "startedAtMs": 0.0,
+          "worker": "worker-2"
+        },
+        {
+          "durationMs": 350.2,
+          "finishedAtMs": 350.4,
+          "id": "compete-1",
+          "sequence": 1,
+          "startedAtMs": 0.1,
+          "worker": "worker-1"
+        },
+        {
+          "durationMs": 20.2,
+          "finishedAtMs": 86.3,
+          "id": "compete-3",
+          "sequence": 3,
+          "startedAtMs": 66.1,
+          "worker": "worker-2"
+        },
+        {
+          "durationMs": 20.5,
+          "finishedAtMs": 154.5,
+          "id": "compete-4",
+          "sequence": 4,
+          "startedAtMs": 134.0,
+          "worker": "worker-2"
+        },
+        {
+          "durationMs": 20.2,
+          "finishedAtMs": 218.2,
+          "id": "compete-5",
+          "sequence": 5,
+          "startedAtMs": 198.1,
+          "worker": "worker-2"
+        },
+        {
+          "durationMs": 20.5,
+          "finishedAtMs": 286.6,
+          "id": "compete-6",
+          "sequence": 6,
+          "startedAtMs": 266.1,
+          "worker": "worker-2"
+        }
+      ],
       "completionSequences": [
         2,
         3,

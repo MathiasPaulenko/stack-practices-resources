@@ -18,6 +18,7 @@ No es una colección de hello-worlds de brokers. El laboratorio publica un batch
 | `scripts/run_semantics_matrix.py` | Harness reproducible principal |
 | `scripts/test_examples.py` | Smoke tests de los ejemplos JavaScript independientes |
 | `scripts/render_semantics_matrix.py` | Genera CSV y SVG localizados desde el JSON medido |
+| `scripts/render_failure_timeline.py` | Genera carriles temporales SVG localizados desde las trazas medidas de RabbitMQ/SQS |
 | `results/` | Artefactos de evidencia estables generados por el harness |
 
 ## Ejecutar el laboratorio
@@ -31,6 +32,7 @@ npm install
 docker compose up -d kafka rabbitmq localstack
 python scripts/run_semantics_matrix.py
 python scripts/render_semantics_matrix.py
+python scripts/render_failure_timeline.py
 python scripts/test_examples.py
 ```
 
@@ -53,7 +55,10 @@ Publica los mismos seis eventos en `orders.placed`. El harness principal recrea 
 - `results/rabbitmq-drill.txt` — fan-out, orden de cola, reordenamiento de finalización con competing consumers, flag de reentrega y salida DLX.
 - `results/eventbridge-drill.txt` — fan-out de EventBridge en LocalStack hacia dos colas SQS y reentrega SQS tras visibility timeout.
 - `results/semantics-matrix.json` / `.csv` — matriz machine-readable con versiones de imágenes y clientes.
+- `results/failure-timeline.json` — traza temporal medida de la carrera de workers RabbitMQ y la reentrega SQS.
+- `results/rabbitmq-competition-trace.csv` / `results/sqs-redelivery-trace.csv` — trazas CSV detrás del timeline de fallos.
 - `results/event-driven-architecture-semantics-matrix*.svg` — matrices desktop/mobile renderizadas en inglés y español.
+- `results/event-driven-architecture-failure-timeline*.svg` — carriles temporales desktop/mobile renderizados en inglés y español.
 
 La pata de EventBridge usa LocalStack. Demuestra localmente el fan-out gestionado y la reentrega de SQS; no sustituye una validación en una cuenta AWS de IAM, archiving ni cuotas de servicio.
 

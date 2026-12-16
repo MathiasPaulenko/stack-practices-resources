@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run the multi-broker semantics lab and write stable evidence artifacts."""
+import csv
 import json
 import subprocess
 import sys
@@ -344,13 +345,17 @@ def run_rabbit_competition(events):
                     continue
                 event = json.loads(body.decode("utf-8"))
                 sequence = event["data"]["sequence"]
+                started_at = time.perf_counter()
                 time.sleep(0.35 if sequence == 1 else 0.02)
+                finished_at = time.perf_counter()
                 channel.basic_ack(method.delivery_tag)
                 with lock:
                     results.append({
                         "worker": name,
                         "id": event["id"],
                         "sequence": sequence,
+                        "startedAt": started_at,
+                        "finishedAt": finished_at,
                     })
             connection.close()
         except Exception as error:
@@ -423,6 +428,18 @@ def run_rabbit_drill(events):
         rabbit_publish(channel, "compete.q", event, exchange="")
     competition = run_rabbit_competition(competition_events)
     completion_sequences = [row["sequence"] for row in competition]
+    competition_zero = min(row["startedAt"] for row in competition)
+    competition_trace = [
+        {
+            "worker": row["worker"],
+            "id": row["id"],
+            "sequence": row["sequence"],
+            "startedAtMs": round((row["startedAt"] - competition_zero) * 1000, 1),
+            "finishedAtMs": round((row["finishedAt"] - competition_zero) * 1000, 1),
+            "durationMs": round((row["finishedAt"] - row["startedAt"]) * 1000, 1),
+        }
+        for row in sorted(competition, key=lambda item: item["startedAt"])
+    ]
     lines.append(
         "competing-consumers publish=[1,2,3,4,5,6] "
         f"completion={completion_sequences}"
@@ -481,6 +498,7 @@ def run_rabbit_drill(events):
     evidence = {
         "fanout": {"inventory": len(inventory), "billing": len(billing)},
         "completionSequences": completion_sequences,
+        "competitionTrace": competition_trace,
         "redelivered": True,
         "dlq": 1,
     }
@@ -616,12 +634,15 @@ def run_eventbridge_drill(events):
 
     # Redelivery is easier to read with one message in the queue: the second
     # receive must be the same message, not another member of the batch.
+    redelivery_zero = time.perf_counter()
     put_order_events([events[0]])
     inventory_message = receive_sqs_message(sqs, queues["eda-inventory"], delete=False)
+    first_received_at = time.perf_counter()
     first_receive_count = int(inventory_message["Attributes"]["ApproximateReceiveCount"])
     first_message_id = inventory_message["MessageId"]
     time.sleep(2)
     redelivered_message = receive_sqs_message(sqs, queues["eda-inventory"], delete=True)
+    second_received_at = time.perf_counter()
     second_receive_count = int(redelivered_message["Attributes"]["ApproximateReceiveCount"])
     same_message = redelivered_message["MessageId"] == first_message_id
     lines.append(
@@ -638,6 +659,13 @@ def run_eventbridge_drill(events):
         "matchedDetailIds": matched,
         "sqsRedelivered": same_message,
         "receiveCounts": [first_receive_count, second_receive_count],
+        "redeliveryTimeline": {
+            "publishedAtMs": 0.0,
+            "firstReceiveAtMs": round((first_received_at - redelivery_zero) * 1000, 1),
+            "visibilityTimeoutMs": 1000,
+            "secondReceiveAtMs": round((second_received_at - redelivery_zero) * 1000, 1),
+            "sameMessage": same_message,
+        },
     }
     return lines, evidence
 
@@ -732,6 +760,50 @@ def main():
         json.dumps(dataset, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+
+    timing_dataset = {
+        "methodology": {
+            "runDate": RUN_DATE,
+            "command": "python scripts/run_semantics_matrix.py",
+            "units": "milliseconds since the first measured event in each drill",
+            "note": "Timing traces explain ordering behavior; they are not throughput or latency benchmarks.",
+        },
+        "rabbitmqCompetition": {
+            "description": "Two workers drain one RabbitMQ queue; sequence 1 is deliberately slow.",
+            "completionSequences": rabbit_evidence["completionSequences"],
+            "trace": rabbit_evidence["competitionTrace"],
+        },
+        "sqsRedelivery": {
+            "description": "One SQS message is received, left undeleted past the visibility timeout, and received again.",
+            "receiveCounts": eventbridge_evidence["receiveCounts"],
+            "timeline": eventbridge_evidence["redeliveryTimeline"],
+        },
+    }
+    (RESULTS / "failure-timeline.json").write_text(
+        json.dumps(timing_dataset, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+    with (RESULTS / "rabbitmq-competition-trace.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["worker", "id", "sequence", "startedAtMs", "finishedAtMs", "durationMs"],
+        )
+        writer.writeheader()
+        writer.writerows(rabbit_evidence["competitionTrace"])
+    with (RESULTS / "sqs-redelivery-trace.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "publishedAtMs",
+                "firstReceiveAtMs",
+                "visibilityTimeoutMs",
+                "secondReceiveAtMs",
+                "sameMessage",
+            ],
+        )
+        writer.writeheader()
+        writer.writerow(eventbridge_evidence["redeliveryTimeline"])
     print("\n".join(transcript))
     print(f"\nWrote {RESULTS / 'semantics-matrix.json'}")
 

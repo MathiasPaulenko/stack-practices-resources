@@ -1,0 +1,83 @@
+{
+  "methodology": {
+    "command": "python scripts/run_semantics_matrix.py",
+    "note": "Timing traces explain ordering behavior; they are not throughput or latency benchmarks.",
+    "runDate": "2026-12-16",
+    "units": "milliseconds since the first measured event in each drill"
+  },
+  "rabbitmqCompetition": {
+    "completionSequences": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      1
+    ],
+    "description": "Two workers drain one RabbitMQ queue; sequence 1 is deliberately slow.",
+    "trace": [
+      {
+        "durationMs": 20.3,
+        "finishedAtMs": 20.3,
+        "id": "compete-2",
+        "sequence": 2,
+        "startedAtMs": 0.0,
+        "worker": "worker-2"
+      },
+      {
+        "durationMs": 350.2,
+        "finishedAtMs": 350.4,
+        "id": "compete-1",
+        "sequence": 1,
+        "startedAtMs": 0.1,
+        "worker": "worker-1"
+      },
+      {
+        "durationMs": 20.2,
+        "finishedAtMs": 86.3,
+        "id": "compete-3",
+        "sequence": 3,
+        "startedAtMs": 66.1,
+        "worker": "worker-2"
+      },
+      {
+        "durationMs": 20.5,
+        "finishedAtMs": 154.5,
+        "id": "compete-4",
+        "sequence": 4,
+        "startedAtMs": 134.0,
+        "worker": "worker-2"
+      },
+      {
+        "durationMs": 20.2,
+        "finishedAtMs": 218.2,
+        "id": "compete-5",
+        "sequence": 5,
+        "startedAtMs": 198.1,
+        "worker": "worker-2"
+      },
+      {
+        "durationMs": 20.5,
+        "finishedAtMs": 286.6,
+        "id": "compete-6",
+        "sequence": 6,
+        "startedAtMs": 266.1,
+        "worker": "worker-2"
+      }
+    ]
+  },
+  "sqsRedelivery": {
+    "description": "One SQS message is received, left undeleted past the visibility timeout, and received again.",
+    "receiveCounts": [
+      1,
+      2
+    ],
+    "timeline": {
+      "firstReceiveAtMs": 60.6,
+      "publishedAtMs": 0.0,
+      "sameMessage": true,
+      "secondReceiveAtMs": 2151.9,
+      "visibilityTimeoutMs": 1000
+    }
+  }
+}
