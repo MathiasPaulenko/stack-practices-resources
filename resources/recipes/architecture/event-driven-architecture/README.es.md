@@ -1,65 +1,62 @@
-# Arquitectura Event-Driven — ejemplos complementarios
+# Arquitectura event-driven — laboratorio de semántica multi-broker
 
-Esta carpeta contiene ejemplos ejecutables de productores y consumidores
-para la receta de StackPractices
-[Diseñar Sistemas Event-Driven con Event Buses y Brokers](https://stackpractices.com/es/recipes/event-driven-architecture/).
+Repositorio complementario de la receta de StackPractices
+[Ejemplo de arquitectura event-driven en tres brokers](https://stackpractices.com/es/recipes/event-driven-architecture/).
 
-## Archivos
+No es una colección de hello-worlds de brokers. El laboratorio publica un batch fijo de seis eventos `OrderPlaced` compatibles con CloudEvents y mide qué cambia cuando el mismo evento de negocio pasa por Kafka, RabbitMQ y EventBridge/SQS: fan-out, orden bajo consumidores paralelos, reentrega, replay y tratamiento de mensajes venenosos.
 
-| Archivo | Descripción |
+## Qué incluye
+
+| Ruta | Propósito |
 | --- | --- |
-| `kafka_publisher.py` | Productor Python que publica `OrderPlaced` en Kafka (`kafka-python`, `acks=all`) |
-| `schema_registry_avro.py` | Productor serializado con Avro + Confluent Schema Registry y callback de entrega |
-| `requirements.txt` | Dependencias de Python |
-| `rabbitmq_consumer.mjs` | Consumidor Node.js con acks manuales y dead-lettering (`amqplib`) |
-| `eventbridge_producer.mjs` | Publica en AWS EventBridge y consume desde su target SQS |
-| `package.json` | Dependencias y scripts de Node |
-| `eventbridge.tf` | Event bus + regla + targets de Terraform (SQS y Lambda) |
-| `pom.xml` | Proyecto Maven para el ejemplo de Java |
-| `src/main/java/OrderEventStore.java` | Event sourcing con Kafka Streams y state store consultable |
+| `docker-compose.yml` | Kafka 7.5.0, RabbitMQ 4.4.1, LocalStack 4.11.1 y un runner Java con Maven |
+| `order_events.py` | Envelope CloudEvents canónico y validador compartido por el harness Python |
+| `kafka_publisher.py` | Publicador Kafka en Python usado verbatim por el harness |
+| `src/main/java/KafkaOrderPublisher.java` | Productor Kafka en Java para el mismo batch fijo |
+| `rabbitmq_consumer.mjs` | Consumidor RabbitMQ en Node.js con acks manuales, hook de idempotencia y DLX |
+| `eventbridge_producer.mjs` | Productor EventBridge en Node.js; funciona contra LocalStack con `LOCALSTACK_ENDPOINT` |
+| `scripts/run_semantics_matrix.py` | Harness reproducible principal |
+| `scripts/test_examples.py` | Smoke tests de los ejemplos JavaScript independientes |
+| `scripts/render_semantics_matrix.py` | Genera CSV y SVG localizados desde el JSON medido |
+| `results/` | Artefactos de evidencia estables generados por el harness |
 
-## Cómo ejecutar los ejemplos
-
-### Python
+## Ejecutar el laboratorio
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # o .venv\Scripts\activate en Windows
+source .venv/bin/activate  # .venv\Scripts\activate en Windows
 pip install -r requirements.txt
-python kafka_publisher.py      # requiere un broker Kafka en kafka:9092
-python schema_registry_avro.py # además necesita Schema Registry en :8081
-```
-
-### Node.js
-
-```bash
 npm install
-npm run rabbitmq    # requiere RabbitMQ en amqp://rabbitmq
-npm run eventbridge # requiere credenciales AWS e INVENTORY_QUEUE_URL
+
+docker compose up -d kafka rabbitmq localstack
+python scripts/run_semantics_matrix.py
+python scripts/render_semantics_matrix.py
+python scripts/test_examples.py
 ```
 
-### Java
+El harness recrea sus topics de Kafka y purga sus colas de RabbitMQ antes de medir. Con los contenedores sanos, la corrida suele tardar menos de un minuto.
+
+## Productor Java
+
+La implementación Java se compila y ejecuta dentro de Docker, así que no hace falta Maven local:
 
 ```bash
-mvn compile
-mvn exec:java -Dexec.mainClass="OrderEventStore"
+docker compose run --rm java-producer
 ```
 
-El `pom.xml` usa Java 17 y Kafka Streams 3.7.1. Los tipos de dominio
-(`OrderEvent`, `OrderEventSerde`, `OrderStateSerde`, `getStreamsConfig`)
-son stubs — conecta tu propia serialización y configuración del broker.
+Publica los mismos seis eventos en `orders.placed`. El harness principal recrea el topic al ejecutarse, así que los offsets del productor Java pueden cambiar si lo ejecutas sobre un topic que ya tiene mensajes.
 
-### Terraform
+## Artefactos de evidencia
 
-```bash
-terraform init
-terraform plan   # define primero aws_sqs_queue.inventory_queue y una Lambda
-```
+- `results/run-transcript.txt` — transcripción compacta de la corrida medida.
+- `results/kafka-drill.txt` — particiones, offsets, fan-out, reentrega duplicada, replay y copia a DLQ implementada por el consumer.
+- `results/rabbitmq-drill.txt` — fan-out, orden de cola, reordenamiento de finalización con competing consumers, flag de reentrega y salida DLX.
+- `results/eventbridge-drill.txt` — fan-out de EventBridge en LocalStack hacia dos colas SQS y reentrega SQS tras visibility timeout.
+- `results/semantics-matrix.json` / `.csv` — matriz machine-readable con versiones de imágenes y clientes.
+- `results/event-driven-architecture-semantics-matrix*.svg` — matrices desktop/mobile renderizadas en inglés y español.
 
-## Notas
+La pata de EventBridge usa LocalStack. Demuestra localmente el fan-out gestionado y la reentrega de SQS; no sustituye una validación en una cuenta AWS de IAM, archiving ni cuotas de servicio.
 
-- Todos los ejemplos esperan infraestructura en ejecución (broker Kafka,
-  RabbitMQ, cuenta AWS). Son implementaciones de referencia para la
-  receta, no despliegues listos para usar.
-- `save_order()` / `reserveInventory()` quedan como stubs a propósito —
-  conecta tu capa de persistencia o servicio de inventario.
+## Input fijo
+
+El input es determinista: seis eventos para `order-1001` y `order-1003`, secuencias 1–3 intercaladas, `time` fijo e ids estables. `semantics-matrix.json` no tiene campo `generatedAt` a propósito; la procedencia vive en `methodology.runDate` para que los datos sin cambios no ensucien el diff.

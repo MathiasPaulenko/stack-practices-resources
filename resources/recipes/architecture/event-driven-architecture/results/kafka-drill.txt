@@ -1,0 +1,14 @@
+KAFKA DRILL
+published
+  order-1001-1 key=order-1001 partition=0 offset=0
+  order-1003-1 key=order-1003 partition=1 offset=0
+  order-1001-2 key=order-1001 partition=0 offset=1
+  order-1003-2 key=order-1003 partition=1 offset=1
+  order-1001-3 key=order-1001 partition=0 offset=2
+  order-1003-3 key=order-1003 partition=1 offset=2
+fanout inventory=6 billing=6 expected=6+6
+ordering order-1001 partitions=[0] offsets=[0, 1, 2] sequences=[1, 2, 3]
+ordering order-1003 partitions=[1] offsets=[0, 1, 2] sequences=[1, 2, 3]
+duplicate-after-crash id=order-1001-1 duplicate=true reason=processed-before-offset-commit
+replay committed=6 replayed-after-seek=6
+poison id=order-9000-1 kafka-dlq=1 reason="missing data fields: totalCents" mechanism=consumer-copy

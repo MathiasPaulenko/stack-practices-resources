@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="932" viewBox="0 0 420 932" role="img">
+<rect width="420" height="932" fill="#ffffff"/>
+<text x="24" y="38" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800" fill="#172033" text-anchor="start">Semántica medida de brokers</text>
+<text x="24" y="61" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d6b82" text-anchor="start">Kafka · RabbitMQ · EventBridge/SQS</text>
+<rect x="20" y="82" width="380" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="102" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#172033" text-anchor="start">fan-out a consumidores independientes</text>
+<text x="32" y="142" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">Kafka: sí — consumer groups</text>
+<text x="32" y="155" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">RabbitMQ: sí — bindings del exchange</text>
+<text x="32" y="168" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">EventBridge: sí — targets de la regla</text>
+<rect x="20" y="214" width="380" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="234" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#172033" text-anchor="start">orden bajo consumo paralelo</text>
+<text x="32" y="274" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">Kafka: solo por clave/partición</text>
+<text x="32" y="287" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">RabbitMQ: orden de recepción; la finalización se</text>
+<text x="32" y="300" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">reordena</text>
+<text x="32" y="313" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">EventBridge: sin promesa de orden medida</text>
+<rect x="20" y="346" width="380" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="366" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#172033" text-anchor="start">replay tras procesamiento confirmado</text>
+<text x="32" y="406" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">Kafka: sí — log retenido</text>
+<text x="32" y="419" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#8f3d46" text-anchor="start">RabbitMQ: no después del ack</text>
+<text x="32" y="432" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">EventBridge: archive aparte; no ejecutado</text>
+<rect x="20" y="478" width="380" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="498" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#172033" text-anchor="start">exposición a duplicados o reentregas</text>
+<text x="32" y="538" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">Kafka: sí antes de confirmar el offset</text>
+<text x="32" y="551" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">RabbitMQ: sí redelivered=true</text>
+<text x="32" y="564" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">EventBridge: sí por visibility timeout de SQS</text>
+<rect x="20" y="610" width="380" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="630" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#172033" text-anchor="start">dead-lettering de un evento venenoso</text>
+<text x="32" y="670" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">Kafka: copia implementada por el consumer</text>
+<text x="32" y="683" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#16794c" text-anchor="start">RabbitMQ: sí — DLX observado</text>
+<text x="32" y="696" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9a5b00" text-anchor="start">EventBridge: depende del target; no ejercido</text>
+<rect x="20" y="742" width="380" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="762" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#172033" text-anchor="start">el broker valida el esquema del evento</text>
+<text x="32" y="802" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#8f3d46" text-anchor="start">Kafka: no</text>
+<text x="32" y="815" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#8f3d46" text-anchor="start">RabbitMQ: no</text>
+<text x="32" y="828" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#8f3d46" text-anchor="start">EventBridge: no</text>
+<text x="24" y="918" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="start">Medido el 2026-12-16</text>
+</svg>

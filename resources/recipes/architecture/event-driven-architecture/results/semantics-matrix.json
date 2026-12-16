@@ -1,0 +1,132 @@
+{
+  "matrix": [
+    {
+      "EventBridge": "yes \u2014 rule targets",
+      "Kafka": "yes \u2014 consumer groups",
+      "RabbitMQ": "yes \u2014 exchange bindings",
+      "capability": "fan-out to independent consumers"
+    },
+    {
+      "EventBridge": "no ordering promise measured",
+      "Kafka": "per key/partition only",
+      "RabbitMQ": "receipt order only; completion reorders",
+      "capability": "ordering under parallel consumption"
+    },
+    {
+      "EventBridge": "separate archive feature, not run",
+      "Kafka": "yes \u2014 retained log",
+      "RabbitMQ": "no after ack",
+      "capability": "replay after committed processing"
+    },
+    {
+      "EventBridge": "yes through SQS visibility timeout",
+      "Kafka": "yes before offset commit",
+      "RabbitMQ": "yes redelivered=true",
+      "capability": "duplicate or redelivery exposure"
+    },
+    {
+      "EventBridge": "target-specific; not exercised",
+      "Kafka": "consumer-implemented copy",
+      "RabbitMQ": "yes \u2014 DLX observed",
+      "capability": "dead-lettering a poison event"
+    },
+    {
+      "EventBridge": "no",
+      "Kafka": "no",
+      "RabbitMQ": "no",
+      "capability": "broker validates the event schema"
+    }
+  ],
+  "methodology": {
+    "clients": {
+      "boto3": "1.44.19",
+      "kafka-python": "2.2.15",
+      "pika": "1.5.1"
+    },
+    "command": "python scripts/run_semantics_matrix.py",
+    "images": {
+      "kafka": "confluentinc/cp-kafka:7.5.0",
+      "localstack": "localstack/localstack:4.11.1",
+      "rabbitmq": "rabbitmq:4.4.1-management-alpine"
+    },
+    "input": "6 fixed OrderPlaced CloudEvents; order-1001/order-1003 sequences 1-3 interleaved",
+    "note": "EventBridge evidence is LocalStack-managed fan-out into SQS, not an AWS account run.",
+    "runDate": "2026-12-16"
+  },
+  "scenarios": {
+    "eventbridge": {
+      "fanout": {
+        "billing": 1,
+        "inventory": 1
+      },
+      "receiveCounts": [
+        1,
+        2
+      ],
+      "sqsRedelivered": true
+    },
+    "kafka": {
+      "dlq": 1,
+      "duplicate": true,
+      "fanout": {
+        "billing": 6,
+        "inventory": 6
+      },
+      "published": [
+        {
+          "id": "order-1001-1",
+          "key": "order-1001",
+          "offset": 0,
+          "partition": 0
+        },
+        {
+          "id": "order-1003-1",
+          "key": "order-1003",
+          "offset": 0,
+          "partition": 1
+        },
+        {
+          "id": "order-1001-2",
+          "key": "order-1001",
+          "offset": 1,
+          "partition": 0
+        },
+        {
+          "id": "order-1003-2",
+          "key": "order-1003",
+          "offset": 1,
+          "partition": 1
+        },
+        {
+          "id": "order-1001-3",
+          "key": "order-1001",
+          "offset": 2,
+          "partition": 0
+        },
+        {
+          "id": "order-1003-3",
+          "key": "order-1003",
+          "offset": 2,
+          "partition": 1
+        }
+      ],
+      "replayed": 6
+    },
+    "rabbitmq": {
+      "completionSequences": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        1
+      ],
+      "dlq": 1,
+      "fanout": {
+        "billing": 6,
+        "inventory": 6
+      },
+      "redelivered": true
+    }
+  }
+}

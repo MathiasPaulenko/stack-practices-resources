@@ -1,35 +1,43 @@
-"""Publish an OrderPlaced event to Kafka with acks=all."""
+"""Publish the canonical OrderPlaced batch to Kafka."""
 import json
+import sys
 
 from kafka import KafkaProducer
 
-producer = KafkaProducer(
-    bootstrap_servers=["kafka:9092"],
-    value_serializer=lambda v: json.dumps(v).encode("utf-8"),
-    acks="all",
-    retries=3,
-)
+from order_events import build_batch, dumps
+
+TOPIC = "orders.placed"
 
 
-def place_order(order_data):
-    """Save the order, then publish the domain event."""
-    order = save_order(order_data)
-
-    event = {
-        "type": "OrderPlaced",
-        "aggregate_id": order.id,
-        "payload": {
-            "customer_id": order.customer_id,
-            "items": [item.to_dict() for item in order.items],
-            "total": order.total(),
-        },
-        "occurred_at": order.created_at.isoformat(),
-    }
-
-    producer.send("orders", key=order.id.encode(), value=event)
-    producer.flush()
-    return order
+def create_producer(bootstrap_servers="127.0.0.1:9092"):
+    return KafkaProducer(
+        bootstrap_servers=[bootstrap_servers],
+        key_serializer=lambda key: key.encode("utf-8"),
+        value_serializer=lambda event: dumps(event).encode("utf-8"),
+        acks="all",
+        retries=5,
+        max_in_flight_requests_per_connection=1,
+    )
 
 
-def save_order(order_data):
-    raise NotImplementedError("Provide your own persistence layer")
+def publish_order_batch(bootstrap_servers="127.0.0.1:9092", topic=TOPIC):
+    producer = create_producer(bootstrap_servers)
+    try:
+        for event in build_batch():
+            metadata = producer.send(
+                topic,
+                key=event["subject"],
+                value=event,
+            ).get(timeout=10)
+            print(json.dumps({
+                "id": event["id"],
+                "key": event["subject"],
+                "partition": metadata.partition,
+                "offset": metadata.offset,
+            }, sort_keys=True))
+    finally:
+        producer.close()
+
+
+if __name__ == "__main__":
+    publish_order_batch(*(sys.argv[1:] or []))

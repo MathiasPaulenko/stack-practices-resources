@@ -1,35 +1,72 @@
 #!/usr/bin/env node
-// Consume OrderPlaced events from RabbitMQ with manual acks and dead-lettering.
+// Consume OrderPlaced events from RabbitMQ with manual acknowledgements.
 import amqp from "amqplib";
 
-async function startInventoryConsumer() {
-  const connection = await amqp.connect("amqp://rabbitmq");
-  const channel = await connection.createChannel();
+const url = process.env.RABBITMQ_URL ?? "amqp://localhost";
+const once = process.argv.includes("--once");
+const processed = new Set();
 
-  const queue = "inventory_updates";
-  await channel.assertQueue(queue, { durable: true });
-  await channel.bindQueue(queue, "orders", "OrderPlaced");
-
-  channel.consume(queue, async (msg) => {
-    if (msg !== null) {
-      const event = JSON.parse(msg.content.toString());
-      console.log(`Processing ${event.type} for order ${event.aggregate_id}`);
-
-      try {
-        await reserveInventory(event.payload.items);
-        channel.ack(msg); // Confirm processing
-      } catch (error) {
-        channel.nack(msg, false, false); // Dead-letter, don't requeue
-      }
-    }
-  });
+function validateOrderPlaced(event) {
+  for (const field of ["specversion", "id", "source", "type", "subject", "data"]) {
+    if (!(field in event)) throw new Error(`missing envelope field: ${field}`);
+  }
+  for (const field of ["orderId", "sequence", "customerId", "totalCents"]) {
+    if (!(field in event.data)) throw new Error(`missing data field: ${field}`);
+  }
 }
 
-async function reserveInventory(items) {
-  throw new Error("Provide your own inventory service");
+function reserveInventory(event) {
+  if (processed.has(event.id)) return "duplicate-skipped";
+  processed.add(event.id);
+  return "reserved";
 }
 
-startInventoryConsumer().catch((err) => {
-  console.error("Consumer failed to start:", err);
-  process.exit(1);
+const connection = await amqp.connect(url);
+const channel = await connection.createChannel();
+
+await channel.assertExchange("orders.events", "topic", { durable: true });
+await channel.assertExchange("orders.dlx", "fanout", { durable: true });
+await channel.assertQueue("inventory.dlq", { durable: true });
+await channel.bindQueue("inventory.dlq", "orders.dlx", "");
+await channel.assertQueue("inventory.q", {
+  durable: true,
+  arguments: {
+    "x-dead-letter-exchange": "orders.dlx",
+    "x-dead-letter-routing-key": "inventory.poison",
+  },
 });
+await channel.bindQueue("inventory.q", "orders.events", "order.placed");
+await channel.prefetch(1);
+
+async function shutdown() {
+  await channel.close();
+  await connection.close();
+}
+
+await channel.consume("inventory.q", async (message) => {
+  if (!message) return;
+  const event = JSON.parse(message.content.toString());
+
+  try {
+    validateOrderPlaced(event);
+    const outcome = reserveInventory(event);
+    console.log(JSON.stringify({
+      id: event.id,
+      subject: event.subject,
+      sequence: event.data.sequence,
+      redelivered: message.fields.redelivered,
+      outcome,
+    }));
+    channel.ack(message);
+  } catch (error) {
+    console.log(JSON.stringify({
+      id: event.id ?? "unknown",
+      redelivered: message.fields.redelivered,
+      outcome: "dead-lettered",
+      reason: error.message,
+    }));
+    channel.nack(message, false, false);
+  }
+
+  if (once) await shutdown();
+}, { noAck: false });

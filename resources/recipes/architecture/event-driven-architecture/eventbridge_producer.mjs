@@ -1,68 +1,52 @@
 #!/usr/bin/env node
-// Publish to AWS EventBridge and consume from the SQS target.
-import {
-  EventBridgeClient,
-  PutEventsCommand,
-} from "@aws-sdk/client-eventbridge";
-import {
-  SQSClient,
-  ReceiveMessageCommand,
-  DeleteMessageCommand,
-} from "@aws-sdk/client-sqs";
+// Publish the canonical OrderPlaced event to EventBridge or LocalStack.
+import { EventBridgeClient, PutEventsCommand } from "@aws-sdk/client-eventbridge";
 
-const eventBridge = new EventBridgeClient({ region: "us-east-1" });
-const sqs = new SQSClient({ region: "us-east-1" });
+const endpoint = process.env.LOCALSTACK_ENDPOINT;
+const clientConfig = { region: process.env.AWS_DEFAULT_REGION ?? "us-east-1" };
 
-// Publishing to EventBridge
-export async function publishOrderEvent(order) {
-  const command = new PutEventsCommand({
-    Entries: [
-      {
-        EventBusName: "stackpractices-events",
-        Source: "order-service",
-        DetailType: "OrderPlaced",
-        Detail: JSON.stringify({
-          orderId: order.id,
-          customerId: order.customerId,
-          total: order.total,
-          items: order.items,
-        }),
-      },
-    ],
-  });
-  await eventBridge.send(command);
+if (endpoint) {
+  clientConfig.endpoint = endpoint;
+  clientConfig.credentials = {
+    accessKeyId: "test",
+    secretAccessKey: "test",
+  };
 }
 
-// Consuming from SQS (EventBridge target)
-export async function processOrderEvents() {
-  const result = await sqs.send(
-    new ReceiveMessageCommand({
-      QueueUrl: process.env.INVENTORY_QUEUE_URL,
-      MaxNumberOfMessages: 10,
-      WaitTimeSeconds: 20,
-    })
-  );
+const eventBridge = new EventBridgeClient(clientConfig);
 
-  for (const message of result.Messages || []) {
-    try {
-      const event = JSON.parse(message.Body);
-      const detail = JSON.parse(event.detail);
+export async function publishOrderPlaced(detail, busName = "orders-bus") {
+  const response = await eventBridge.send(new PutEventsCommand({
+    Entries: [{
+      EventBusName: busName,
+      Source: "lab.order-service",
+      DetailType: "com.stackpractices.order.placed.v1",
+      Detail: JSON.stringify(detail),
+    }],
+  }));
 
-      await reserveInventory(detail.items);
-      await sqs.send(
-        new DeleteMessageCommand({
-          QueueUrl: process.env.INVENTORY_QUEUE_URL,
-          ReceiptHandle: message.ReceiptHandle,
-        })
-      );
-    } catch (error) {
-      // Message becomes visible again after the visibility timeout;
-      // after max retries it moves to the DLQ
-      console.error("Failed to process order event:", error);
-    }
+  if (response.FailedEntryCount !== 0) {
+    throw new Error(`EventBridge rejected ${response.FailedEntryCount} entries`);
   }
+  return response.Entries[0].EventId;
 }
 
-async function reserveInventory(items) {
-  throw new Error("Provide your own inventory service");
+if (process.argv[1].endsWith("eventbridge_producer.mjs")) {
+  const detail = {
+    specversion: "1.0",
+    id: "order-1001-1",
+    source: "//stackpractices/eda-lab/order-service",
+    type: "com.stackpractices.order.placed.v1",
+    subject: "order-1001",
+    time: "2026-10-01T12:00:00Z",
+    datacontenttype: "application/json",
+    data: {
+      orderId: "order-1001",
+      sequence: 1,
+      customerId: "customer-17",
+      totalCents: 4200,
+    },
+  };
+  const eventId = await publishOrderPlaced(detail);
+  console.log(JSON.stringify({ eventId, bus: "orders-bus" }));
 }

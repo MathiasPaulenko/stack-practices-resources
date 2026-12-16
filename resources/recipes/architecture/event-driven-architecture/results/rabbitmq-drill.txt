@@ -1,0 +1,7 @@
+RABBITMQ DRILL
+fanout inventory=6 billing=6 expected=6+6
+queue-order order-1001 sequences=[1, 2, 3]
+queue-order order-1003 sequences=[1, 2, 3]
+competing-consumers publish=[1,2,3,4,5,6] completion=[2, 3, 4, 5, 6, 1]
+redelivery id=redelivery-order-1 first=false second=true
+poison id=order-9000-1 rabbitmq-dlq=1 redelivered=false reason="missing data fields: totalCents"

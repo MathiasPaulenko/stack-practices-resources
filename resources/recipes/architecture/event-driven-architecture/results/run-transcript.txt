@@ -1,0 +1,29 @@
+event-driven-architecture semantics matrix run
+input: 6 fixed OrderPlaced CloudEvents; order-1001/order-1003 sequences 1-3 interleaved
+
+KAFKA DRILL
+published
+  order-1001-1 key=order-1001 partition=0 offset=0
+  order-1003-1 key=order-1003 partition=1 offset=0
+  order-1001-2 key=order-1001 partition=0 offset=1
+  order-1003-2 key=order-1003 partition=1 offset=1
+  order-1001-3 key=order-1001 partition=0 offset=2
+  order-1003-3 key=order-1003 partition=1 offset=2
+fanout inventory=6 billing=6 expected=6+6
+ordering order-1001 partitions=[0] offsets=[0, 1, 2] sequences=[1, 2, 3]
+ordering order-1003 partitions=[1] offsets=[0, 1, 2] sequences=[1, 2, 3]
+duplicate-after-crash id=order-1001-1 duplicate=true reason=processed-before-offset-commit
+replay committed=6 replayed-after-seek=6
+poison id=order-9000-1 kafka-dlq=1 reason="missing data fields: totalCents" mechanism=consumer-copy
+
+RABBITMQ DRILL
+fanout inventory=6 billing=6 expected=6+6
+queue-order order-1001 sequences=[1, 2, 3]
+queue-order order-1003 sequences=[1, 2, 3]
+competing-consumers publish=[1,2,3,4,5,6] completion=[2, 3, 4, 5, 6, 1]
+redelivery id=redelivery-order-1 first=false second=true
+poison id=order-9000-1 rabbitmq-dlq=1 redelivered=false reason="missing data fields: totalCents"
+
+EVENTBRIDGE DRILL
+fanout inventory=1 billing=1 failedTargetCount=0 detailIds=order-1001-1,order-1001-1
+sqs-redelivery sameMessage=true receiveCounts=1->2

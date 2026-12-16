@@ -1,0 +1,7 @@
+capability,Kafka,RabbitMQ,EventBridge
+fan-out to independent consumers,yes — consumer groups,yes — exchange bindings,yes — rule targets
+ordering under parallel consumption,per key/partition only,receipt order only; completion reorders,no ordering promise measured
+replay after committed processing,yes — retained log,no after ack,"separate archive feature, not run"
+duplicate or redelivery exposure,yes before offset commit,yes redelivered=true,yes through SQS visibility timeout
+dead-lettering a poison event,consumer-implemented copy,yes — DLX observed,target-specific; not exercised
+broker validates the event schema,no,no,no

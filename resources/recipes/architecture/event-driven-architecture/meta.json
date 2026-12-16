@@ -1,8 +1,8 @@
 {
-  "title": "Event-Driven Architecture — Event Buses and Brokers",
-  "title_es": "Arquitectura Event-Driven — Event Buses y Brokers",
-  "description": "Runnable producer and consumer examples for event-driven systems: Kafka with Python, RabbitMQ with Node.js, AWS EventBridge with Terraform and TypeScript, Kafka Streams event sourcing in Java, and Avro with Schema Registry.",
-  "description_es": "Ejemplos ejecutables de productores y consumidores para sistemas event-driven: Kafka con Python, RabbitMQ con Node.js, AWS EventBridge con Terraform y TypeScript, event sourcing con Kafka Streams en Java, y Avro con Schema Registry.",
+  "title": "Event-Driven Architecture — Multi-Broker Semantics Lab",
+  "title_es": "Arquitectura Event-Driven — Laboratorio de Semántica Multi-Broker",
+  "description": "Runnable lab that sends one fixed OrderPlaced CloudEvents batch through Kafka, RabbitMQ, and EventBridge/SQS, then records fan-out, ordering, redelivery, replay, and poison-message behavior.",
+  "description_es": "Laboratorio ejecutable que envía un batch fijo de OrderPlaced compatible con CloudEvents por Kafka, RabbitMQ y EventBridge/SQS, y registra fan-out, orden, reentrega, replay y mensajes venenosos.",
   "type": "recipes",
   "topic": "architecture",
   "slug": "event-driven-architecture",
@@ -11,18 +11,31 @@
     "https://stackpractices.com/es/recipes/event-driven-architecture/"
   ],
   "language": "bilingual",
-  "tags": ["event-driven", "kafka", "rabbitmq", "eventbridge", "aws", "avro", "terraform", "architecture"],
+  "tags": ["event-driven", "cloudevents", "kafka", "rabbitmq", "eventbridge", "sqs", "localstack", "architecture"],
   "files": [
     "README.md",
     "README.es.md",
+    "docker-compose.yml",
+    "order_events.py",
     "kafka_publisher.py",
-    "schema_registry_avro.py",
     "requirements.txt",
     "rabbitmq_consumer.mjs",
     "eventbridge_producer.mjs",
     "package.json",
-    "eventbridge.tf",
     "pom.xml",
-    "src/main/java/OrderEventStore.java"
+    "src/main/java/KafkaOrderPublisher.java",
+    "scripts/run_semantics_matrix.py",
+    "scripts/test_examples.py",
+    "scripts/render_semantics_matrix.py",
+    "results/run-transcript.txt",
+    "results/kafka-drill.txt",
+    "results/rabbitmq-drill.txt",
+    "results/eventbridge-drill.txt",
+    "results/semantics-matrix.json",
+    "results/semantics-matrix.csv",
+    "results/event-driven-architecture-semantics-matrix.svg",
+    "results/event-driven-architecture-semantics-matrix-mobile.svg",
+    "results/event-driven-architecture-semantics-matrix.es.svg",
+    "results/event-driven-architecture-semantics-matrix-mobile.es.svg"
   ]
 }
