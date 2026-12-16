@@ -1,0 +1,47 @@
+{
+  "model": "50 undo checkpoints; compact JSON payload sizes measured from the companion TextEditor",
+  "inverse_payload": "{\"op\":\"delete\",\"offset\":431,\"length\":12}",
+  "units": "bytes",
+  "rows": [
+    {
+      "state_bytes": 1000,
+      "snapshot_payload_bytes": 1050,
+      "inverse_payload_bytes": 40,
+      "snapshot_50_bytes": 52500,
+      "inverse_50_bytes": 2000,
+      "memory_ratio": 26.25
+    },
+    {
+      "state_bytes": 10000,
+      "snapshot_payload_bytes": 10051,
+      "inverse_payload_bytes": 40,
+      "snapshot_50_bytes": 502550,
+      "inverse_50_bytes": 2000,
+      "memory_ratio": 251.275
+    },
+    {
+      "state_bytes": 50000,
+      "snapshot_payload_bytes": 50051,
+      "inverse_payload_bytes": 40,
+      "snapshot_50_bytes": 2502550,
+      "inverse_50_bytes": 2000,
+      "memory_ratio": 1251.275
+    },
+    {
+      "state_bytes": 100000,
+      "snapshot_payload_bytes": 100052,
+      "inverse_payload_bytes": 40,
+      "snapshot_50_bytes": 5002600,
+      "inverse_50_bytes": 2000,
+      "memory_ratio": 2501.3
+    },
+    {
+      "state_bytes": 200000,
+      "snapshot_payload_bytes": 200052,
+      "inverse_payload_bytes": 40,
+      "snapshot_50_bytes": 10002600,
+      "inverse_50_bytes": 2000,
+      "memory_ratio": 5001.3
+    }
+  ]
+}

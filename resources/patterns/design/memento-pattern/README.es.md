@@ -25,8 +25,9 @@ Código companion del [Patrón Memento](https://stackpractices.com/es/patterns/m
 | `outputs/` | Salidas capturadas de pruebas, tests, demo, typecheck y laboratorio, regeneradas por `run_probes.py` |
 | `package.json`, `tsconfig.json` | Toolchain estricto de TypeScript para los extras; sin dependencias de paquetes en runtime |
 | `scripts/build_redo_visual.py` | Regenera los diagramas localizados de la rama redo en `results/charts/` |
-| `scripts/memento-evidence-terminal.tape` | Tape de VHS para grabar la captura terminal de la evidencia |
-| `results/` | Evidencia visual generada que usa el artículo: diagramas redo, vídeo de terminal y poster |
+| `scripts/build_memory_model.cjs` | Mide payloads JSON representativos, escribe los datos CSV/JSON del modelo de memoria y regenera los gráficos localizados del trade-off |
+| `scripts/memento-evidence-terminal.tape` | Tape de VHS de la captura terminal histórica conservada en `results/captures/` |
+| `results/` | Evidencia visual y tabular generada que usa el artículo: diagramas redo, gráficos del trade-off de memoria y datos del modelo |
 
 ## Inicio rápido
 
@@ -59,10 +60,10 @@ Regenera los assets visuales de evidencia:
 
 ```bash
 python scripts/build_redo_visual.py
-vhs scripts/memento-evidence-terminal.tape
+node scripts/build_memory_model.cjs
 ```
 
-El poster es un frame extraído del MP4 con ffmpeg.
+`build_memory_model.cjs` reescribe `results/data/memento-memory-model.csv`, `results/data/memento-memory-model.json` y los cuatro gráficos localizados `memento-memory-tradeoff*.svg`. La captura terminal histórica puede regenerarse aparte con `vhs scripts/memento-evidence-terminal.tape`; su poster es un frame extraído del MP4 con ffmpeg.
 
 ## Requisitos
 

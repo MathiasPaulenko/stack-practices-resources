@@ -1,8 +1,8 @@
 {
   "title": "Memento Pattern — Runnable Examples and Opacity Probes",
   "title_es": "Patrón Memento — Ejemplos ejecutables y pruebas de opacidad",
-  "description": "Runnable Memento implementations in Python, JavaScript, and Java, plus strict TypeScript state-snapshot extras, reproducible opacity probes, failure-mode outputs, and tests for snapshots, bounded history, schema versioning, and redo invalidation.",
-  "description_es": "Implementaciones ejecutables del patrón Memento en Python, JavaScript y Java, con extras estrictos de snapshots de estado en TypeScript, pruebas reproducibles de opacidad, salidas de fallos y tests para instantáneas, historial acotado, versionado de esquema e invalidación de redo.",
+  "description": "Runnable Memento implementations in Python, JavaScript, and Java, plus strict TypeScript state-snapshot extras, reproducible opacity probes, failure-mode outputs, memory-cost data, and tests for snapshots, bounded history, schema versioning, and redo invalidation.",
+  "description_es": "Implementaciones ejecutables del patrón Memento en Python, JavaScript y Java, con extras estrictos de snapshots de estado en TypeScript, pruebas reproducibles de opacidad, salidas de fallos, datos de coste de memoria y tests para instantáneas, historial acotado, versionado de esquema e invalidación de redo.",
   "type": "patterns",
   "topic": "design",
   "slug": "memento-pattern",
@@ -61,6 +61,7 @@
     "outputs/probe-summary.json",
     "outputs/probe-summary.md",
     "scripts/build_redo_visual.py",
+    "scripts/build_memory_model.cjs",
     "scripts/memento-evidence-terminal.tape",
     "results/captures/memento-evidence-terminal.mp4",
     "results/captures/memento-evidence-terminal-poster.webp",
@@ -68,6 +69,12 @@
     "results/charts/memento-redo-branch.es.svg",
     "results/charts/memento-redo-branch-mobile.svg",
     "results/charts/memento-redo-branch-mobile.es.svg",
+    "results/charts/memento-memory-tradeoff.svg",
+    "results/charts/memento-memory-tradeoff.es.svg",
+    "results/charts/memento-memory-tradeoff-mobile.svg",
+    "results/charts/memento-memory-tradeoff-mobile.es.svg",
+    "results/data/memento-memory-model.csv",
+    "results/data/memento-memory-model.json",
     "README.md",
     "README.es.md"
   ]
