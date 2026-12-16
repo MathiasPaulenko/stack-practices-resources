@@ -97,6 +97,10 @@ def copy_implementation(source: Path | None, workdir: Path) -> None:
         shutil.copyfile(source, target)
 
 
+def tests_in_suite(number: int) -> int:
+    return number + (1 if number >= 3 else 0)
+
+
 def main() -> int:
     EVIDENCE.mkdir(exist_ok=True)
     DATA.mkdir(exist_ok=True)
@@ -138,7 +142,7 @@ def main() -> int:
         if green_code != 0:
             failures.append(f"cycle {number:02d}: green stage failed")
 
-        test_count = number + (1 if number >= 3 else 0)
+        test_count = tests_in_suite(number)
         records.append(
             {
                 "cycle": number,

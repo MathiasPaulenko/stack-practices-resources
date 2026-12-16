@@ -17,8 +17,8 @@ The artifact is a small order-pricing calculator with percentage discounts, a di
 | `data/mutation-summary.json` | Stable summary of the Stryker run: 42 killed mutants, 2 survivors, 95.45 mutation score. |
 | `data/feedback-times.json` | Hyperfine measurement of the three local test commands. |
 | `evidence/` | Normalized pytest output captured for every red and green replay. |
-| `results/` | Generated SVGs for the feedback-time chart. |
-| `scripts/` | Harnesses that replay the cycles, summarize mutation results, measure feedback time, and render the chart. |
+| `results/` | Generated SVGs for the feedback-time and mutation charts, plus the terminal capture of the replay. |
+| `scripts/` | Harnesses that replay the cycles, summarize mutation results, measure feedback time, render the charts, and regenerate the terminal capture. |
 
 ## Run the final suites
 
@@ -55,6 +55,17 @@ Expected result:
 The script copies each snapshot into a temporary directory, runs pytest against the previous green implementation first, records the red output in `evidence/cycle-XX-red.txt`, then copies the cycle's green implementation and records `evidence/cycle-XX-green.txt`. It also verifies that the final Python implementation and test suite are byte-identical to the cycle-10 snapshots.
 
 These snapshots are replayable evidence of the design sequence. They are not human coding-time measurements, and the guide does not treat them as such.
+
+## Regenerate the visual evidence
+
+```bash
+python scripts/visual_replay.py --pace 0
+python scripts/render_mutation_chart.py
+vhs scripts/tdd-cycle-replay.tape
+ffmpeg -y -sseof -0.6 -i results/captures/tdd-cycle-replay.mp4 -frames:v 1 results/captures/tdd-cycle-replay-poster.webp
+```
+
+`visual_replay.py` is a compact terminal view over the same snapshots used by `replay_tdd_cycles.py`: it still executes pytest for every red and green state, but prints one line per state instead of the full test output. The VHS tape runs that script for real; it does not type a canned transcript. The committed MP4 is the resulting capture, and the WebP poster is extracted from its final frame.
 
 ## Mutation testing
 

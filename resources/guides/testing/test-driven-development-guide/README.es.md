@@ -17,8 +17,8 @@ El artefacto es una calculadora pequeña de pricing de pedidos con descuentos po
 | `data/mutation-summary.json` | Resumen estable de la corrida de Stryker: 42 mutantes eliminados, 2 supervivientes y un mutation score de 95,45. |
 | `data/feedback-times.json` | Medición con hyperfine de los tres comandos locales de test. |
 | `evidence/` | Salida normalizada de pytest capturada para cada red y green reproducido. |
-| `results/` | SVG generados para el gráfico de feedback. |
-| `scripts/` | Scripts que reproducen ciclos, resumen los resultados de mutation testing, miden feedback y generan el gráfico. |
+| `results/` | SVG generados para los gráficos de feedback y mutation testing, además de la captura de terminal de la reproducción. |
+| `scripts/` | Scripts que reproducen ciclos, resumen los resultados de mutation testing, miden feedback, generan los gráficos y regeneran la captura de terminal. |
 
 ## Ejecutar las suites finales
 
@@ -55,6 +55,17 @@ Resultado esperado:
 El script copia cada snapshot en un directorio temporal, ejecuta pytest primero contra la implementación green anterior, guarda la salida red en `evidence/cycle-XX-red.txt`, copia después la implementación green del ciclo y guarda `evidence/cycle-XX-green.txt`. También verifica que la implementación y la suite final de Python sean idénticas byte a byte a los snapshots del ciclo 10.
 
 Estos snapshots son evidencia reproducible de la secuencia de diseño. No son mediciones del tiempo humano de codificación, y la guía no los trata como tales.
+
+## Regenerar la evidencia visual
+
+```bash
+python scripts/visual_replay.py --pace 0
+python scripts/render_mutation_chart.py
+vhs scripts/tdd-cycle-replay.tape
+ffmpeg -y -sseof -0.6 -i results/captures/tdd-cycle-replay.mp4 -frames:v 1 results/captures/tdd-cycle-replay-poster.webp
+```
+
+`visual_replay.py` es una vista compacta de terminal sobre los mismos snapshots que usa `replay_tdd_cycles.py`: sigue ejecutando pytest para cada estado red y green, pero imprime una línea por estado en lugar de la salida completa de los tests. El tape de VHS ejecuta ese script de verdad; no teclea una transcripción prefabricada. El MP4 versionado es la captura resultante, y el poster WebP se extrae de su frame final.
 
 ## Mutation testing
 
