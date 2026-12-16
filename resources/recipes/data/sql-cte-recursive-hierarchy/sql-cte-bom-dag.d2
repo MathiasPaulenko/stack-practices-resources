@@ -1,0 +1,64 @@
+# Thesis: PART-X is reachable through two assemblies; the converging arrows
+# are the structural reason quantities must be aggregated after the explosion.
+# Generated from BOM_ROWS in run_harness.py - do not edit by hand.
+direction: down
+
+PART-X: "PART-X (shared: 2 parents)" {
+  style.fill: "#dbeafe"
+  style.stroke: "#2563eb"
+  style.stroke-width: 3
+  style.font-color: "#172033"
+  style.bold: true
+}
+PART-Y: "PART-Y" {
+  style.fill: "#f6f8fb"
+  style.stroke: "#5d6b82"
+  style.font-color: "#172033"
+}
+PART-Z: "PART-Z" {
+  style.fill: "#f6f8fb"
+  style.stroke: "#5d6b82"
+  style.font-color: "#172033"
+}
+PRODUCT-001: "PRODUCT-001" {
+  style.fill: "#f6f8fb"
+  style.stroke: "#5d6b82"
+  style.font-color: "#172033"
+}
+RAW-MATERIAL-1: "RAW-MATERIAL-1" {
+  style.fill: "#f6f8fb"
+  style.stroke: "#5d6b82"
+  style.font-color: "#172033"
+}
+SUB-ASSY-A: "SUB-ASSY-A" {
+  style.fill: "#f6f8fb"
+  style.stroke: "#5d6b82"
+  style.font-color: "#172033"
+}
+SUB-ASSY-B: "SUB-ASSY-B" {
+  style.fill: "#f6f8fb"
+  style.stroke: "#5d6b82"
+  style.font-color: "#172033"
+}
+
+PRODUCT-001 -> SUB-ASSY-A: x1 {
+  style.stroke-width: 1
+}
+PRODUCT-001 -> SUB-ASSY-B: x2 {
+  style.stroke-width: 1
+}
+SUB-ASSY-A -> PART-X: x3 {
+  style.stroke-width: 3
+}
+SUB-ASSY-A -> PART-Y: x1 {
+  style.stroke-width: 1
+}
+SUB-ASSY-B -> PART-X: x4 {
+  style.stroke-width: 3
+}
+SUB-ASSY-B -> PART-Z: x5 {
+  style.stroke-width: 1
+}
+PART-X -> RAW-MATERIAL-1: x2 {
+  style.stroke-width: 1
+}

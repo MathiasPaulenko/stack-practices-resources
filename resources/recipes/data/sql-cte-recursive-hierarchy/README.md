@@ -36,11 +36,27 @@ python generate_engine_matrix.py
 
 This produces:
 
-- `results/benchmark.json` — PostgreSQL 16 index/no-index measurements at 1k, 10k, and 100k rows. Each timing is the median `Execution Time` from seven `EXPLAIN (ANALYZE)` runs after two warmups.
+- `results/benchmark.json` — PostgreSQL 16 index/no-index measurements at 1k, 10k, and 100k rows. Each timing is the median `Execution Time` from seven `EXPLAIN (ANALYZE)` runs after two warmups, and each measurement embeds the full captured query plan that produced it.
 - `results/engine-matrix.json` — executed versus docs-only dialect support.
 - `results/sql-cte-index-benchmark*.svg` — desktop and mobile charts in English and Spanish.
 
 The benchmark is a local container comparison. It is useful for understanding the shape of the problem, not as a production SLA.
+
+## Runaway recursion experiment
+
+```bash
+python run_runaway.py
+```
+
+Loads the dirty cyclic fixture (1 -> 12 -> 3 -> 2 -> 1) into every engine and runs the traversal with no depth predicate and no cycle guard. Writes `results/runaway.json` with what each engine actually does: MySQL and SQL Server abort on their default recursion caps in milliseconds, PostgreSQL only stops at `statement_timeout`, and SQLite has no engine-side stop at all. Elapsed times are single-run wall times; the outcomes and verbatim error texts are the durable facts.
+
+## BOM diagram
+
+```bash
+python generate_bom_diagram.py
+```
+
+Generates `sql-cte-bom-dag.d2` / `sql-cte-bom-dag.es.d2` from `BOM_ROWS` in `run_harness.py` and renders them with the d2 CLI to `results/sql-cte-bom-dag*.svg`. The converging arrows into PART-X are the structural reason aggregation has to happen after the explosion. Requires the d2 binary on PATH or at the default Windows install location.
 
 ## Files
 
@@ -49,7 +65,9 @@ The benchmark is a local container comparison. It is useful for understanding th
 | `setup_test_data.sql` | Portable logical fixture using plain `INT`, `VARCHAR`, and `DECIMAL` types |
 | `queries/` | Canonical SQL files executed by the harness |
 | `run_harness.py` | Multi-engine correctness harness and expected outputs |
-| `run_benchmark.py` | PostgreSQL index/no-index benchmark |
+| `run_benchmark.py` | PostgreSQL index/no-index benchmark with captured plans |
+| `run_runaway.py` | Unguarded-recursion experiment across the four engines |
+| `generate_bom_diagram.py` | Generates the BOM DAG diagram sources and renders them with d2 |
 | `generate_engine_matrix.py` | Builds `results/engine-matrix.json` |
 | `generate_visuals.py` | Generates the SVG benchmark charts |
 | `docker-compose.yml` | PostgreSQL 16, MySQL 8.4, and SQL Server 2022 test containers |

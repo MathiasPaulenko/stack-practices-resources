@@ -15,35 +15,37 @@
       "start_id": 500,
       "no_index": {
         "descendants": 1,
-        "median_ms": 0.058,
+        "median_ms": 0.126,
         "runs_ms": [
-          0.059,
-          0.058,
-          0.056,
-          0.061,
-          0.062,
-          0.055,
-          0.055
+          0.114,
+          0.168,
+          0.586,
+          0.122,
+          0.126,
+          0.187,
+          0.07
         ],
         "recursive_iterations": 1,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=1 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 500)\n          ->  Hash Join (actual rows=0 loops=1)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=1000 loops=1)\n                ->  Hash (actual rows=1 loops=1)\n                      Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                      ->  WorkTable Scan on tree t (actual rows=1 loops=1)\n  ->  CTE Scan on tree (actual rows=1 loops=1)\nPlanning Time: 0.179 ms\nExecution Time: 0.070 ms"
       },
       "indexed": {
         "descendants": 1,
-        "median_ms": 0.054,
+        "median_ms": 0.09,
         "runs_ms": [
-          0.058,
-          0.054,
-          0.054,
-          0.054,
-          0.053,
-          0.053,
-          0.053
+          0.08,
+          0.071,
+          0.121,
+          0.078,
+          0.111,
+          0.093,
+          0.09
         ],
         "recursive_iterations": 1,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=1 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 500)\n          ->  Hash Join (actual rows=0 loops=1)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=1000 loops=1)\n                ->  Hash (actual rows=1 loops=1)\n                      Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                      ->  WorkTable Scan on tree t (actual rows=1 loops=1)\n  ->  CTE Scan on tree (actual rows=1 loops=1)\nPlanning Time: 0.089 ms\nExecution Time: 0.090 ms"
       },
-      "speedup": 1.07
+      "speedup": 1.4
     },
     {
       "table_rows": 1000,
@@ -52,35 +54,37 @@
       "start_id": 2,
       "no_index": {
         "descendants": 488,
-        "median_ms": 0.228,
+        "median_ms": 0.391,
         "runs_ms": [
-          0.228,
-          0.224,
-          0.227,
-          0.239,
-          0.228,
-          0.225,
-          0.229
+          0.535,
+          0.553,
+          0.416,
+          0.33,
+          0.391,
+          0.253,
+          0.271
         ],
         "recursive_iterations": 4,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=488 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 2)\n          ->  Hash Join (actual rows=122 loops=4)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=1000 loops=4)\n                ->  Hash (actual rows=122 loops=4)\n                      Buckets: 1024  Batches: 1  Memory Usage: 25kB\n                      ->  WorkTable Scan on tree t (actual rows=122 loops=4)\n  ->  CTE Scan on tree (actual rows=488 loops=1)\nPlanning Time: 0.084 ms\nExecution Time: 0.271 ms"
       },
       "indexed": {
         "descendants": 488,
-        "median_ms": 0.229,
+        "median_ms": 0.328,
         "runs_ms": [
-          0.228,
-          0.228,
-          0.23,
-          0.24,
-          0.227,
-          0.229,
-          0.242
+          0.417,
+          0.377,
+          0.253,
+          0.301,
+          0.328,
+          0.278,
+          0.494
         ],
         "recursive_iterations": 4,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=488 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 2)\n          ->  Hash Join (actual rows=122 loops=4)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=1000 loops=4)\n                ->  Hash (actual rows=122 loops=4)\n                      Buckets: 1024  Batches: 1  Memory Usage: 25kB\n                      ->  WorkTable Scan on tree t (actual rows=122 loops=4)\n  ->  CTE Scan on tree (actual rows=488 loops=1)\nPlanning Time: 0.098 ms\nExecution Time: 0.494 ms"
       },
-      "speedup": 1.0
+      "speedup": 1.19
     },
     {
       "table_rows": 10000,
@@ -89,35 +93,37 @@
       "start_id": 500,
       "no_index": {
         "descendants": 9,
-        "median_ms": 0.624,
+        "median_ms": 1.204,
         "runs_ms": [
-          0.651,
-          0.655,
-          0.643,
-          0.623,
-          0.624,
-          0.623,
-          0.623
+          1.545,
+          1.204,
+          1.624,
+          0.811,
+          1.531,
+          0.75,
+          0.789
         ],
         "recursive_iterations": 2,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=9 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 500)\n          ->  Hash Join (actual rows=4 loops=2)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=10000 loops=2)\n                ->  Hash (actual rows=4 loops=2)\n                      Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                      ->  WorkTable Scan on tree t (actual rows=4 loops=2)\n  ->  CTE Scan on tree (actual rows=9 loops=1)\nPlanning Time: 0.097 ms\nExecution Time: 0.789 ms"
       },
       "indexed": {
         "descendants": 9,
-        "median_ms": 0.026,
+        "median_ms": 0.043,
         "runs_ms": [
-          0.027,
-          0.026,
-          0.028,
-          0.027,
-          0.025,
-          0.025,
-          0.025
+          0.047,
+          0.041,
+          0.049,
+          0.081,
+          0.043,
+          0.03,
+          0.034
         ],
         "recursive_iterations": 2,
-        "join_shape": "nested loop + parent_id index scan"
+        "join_shape": "nested loop + parent_id index scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=9 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 500)\n          ->  Nested Loop (actual rows=4 loops=2)\n                ->  WorkTable Scan on tree t (actual rows=4 loops=2)\n                ->  Index Scan using idx_bench_nodes_parent on bench_nodes n (actual rows=1 loops=9)\n                      Index Cond: (parent_id = t.id)\n  ->  CTE Scan on tree (actual rows=9 loops=1)\nPlanning Time: 0.089 ms\nExecution Time: 0.034 ms"
       },
-      "speedup": 24.0
+      "speedup": 28.0
     },
     {
       "table_rows": 10000,
@@ -126,35 +132,37 @@
       "start_id": 2,
       "no_index": {
         "descendants": 4681,
-        "median_ms": 2.451,
+        "median_ms": 4.065,
         "runs_ms": [
-          2.431,
-          2.475,
-          2.445,
-          2.453,
-          2.451,
-          2.527,
-          2.383
+          6.243,
+          4.264,
+          6.811,
+          4.039,
+          3.397,
+          3.446,
+          4.065
         ],
         "recursive_iterations": 5,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=4681 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 2)\n          ->  Hash Join (actual rows=936 loops=5)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=10000 loops=5)\n                ->  Hash (actual rows=936 loops=5)\n                      Buckets: 4096 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 192kB\n                      ->  WorkTable Scan on tree t (actual rows=936 loops=5)\n  ->  CTE Scan on tree (actual rows=4681 loops=1)\nPlanning Time: 0.231 ms\nExecution Time: 4.065 ms"
       },
       "indexed": {
         "descendants": 4681,
-        "median_ms": 1.977,
+        "median_ms": 3.7,
         "runs_ms": [
-          1.988,
-          1.938,
-          2.006,
-          1.977,
-          1.946,
-          1.949,
-          2.439
+          6.049,
+          4.328,
+          4.118,
+          3.134,
+          2.411,
+          2.691,
+          3.7
         ],
         "recursive_iterations": 5,
-        "join_shape": "nested loop + parent_id index scan"
+        "join_shape": "nested loop + parent_id index scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=4681 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 2)\n          ->  Nested Loop (actual rows=936 loops=5)\n                ->  WorkTable Scan on tree t (actual rows=936 loops=5)\n                ->  Index Scan using idx_bench_nodes_parent on bench_nodes n (actual rows=1 loops=4681)\n                      Index Cond: (parent_id = t.id)\n  ->  CTE Scan on tree (actual rows=4681 loops=1)\nPlanning Time: 0.122 ms\nExecution Time: 3.700 ms"
       },
-      "speedup": 1.24
+      "speedup": 1.1
     },
     {
       "table_rows": 100000,
@@ -163,35 +171,37 @@
       "start_id": 500,
       "no_index": {
         "descendants": 73,
-        "median_ms": 9.516,
+        "median_ms": 16.728,
         "runs_ms": [
-          9.516,
-          9.463,
-          9.475,
-          9.711,
-          9.567,
-          9.466,
-          9.564
+          14.049,
+          12.88,
+          12.712,
+          16.728,
+          19.541,
+          17.991,
+          18.313
         ],
         "recursive_iterations": 3,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=73 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 500)\n          ->  Hash Join (actual rows=24 loops=3)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=100000 loops=3)\n                ->  Hash (actual rows=24 loops=3)\n                      Buckets: 1024  Batches: 1  Memory Usage: 11kB\n                      ->  WorkTable Scan on tree t (actual rows=24 loops=3)\n  ->  CTE Scan on tree (actual rows=73 loops=1)\nPlanning Time: 0.176 ms\nExecution Time: 18.313 ms"
       },
       "indexed": {
         "descendants": 73,
-        "median_ms": 0.057,
+        "median_ms": 0.129,
         "runs_ms": [
-          0.06,
-          0.074,
-          0.088,
-          0.057,
-          0.054,
-          0.055,
-          0.055
+          0.164,
+          0.179,
+          0.129,
+          0.146,
+          0.096,
+          0.085,
+          0.126
         ],
         "recursive_iterations": 3,
-        "join_shape": "nested loop + parent_id index scan"
+        "join_shape": "nested loop + parent_id index scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=73 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 500)\n          ->  Nested Loop (actual rows=24 loops=3)\n                ->  WorkTable Scan on tree t (actual rows=24 loops=3)\n                ->  Index Scan using idx_bench_nodes_parent on bench_nodes n (actual rows=1 loops=73)\n                      Index Cond: (parent_id = t.id)\n  ->  CTE Scan on tree (actual rows=73 loops=1)\nPlanning Time: 0.179 ms\nExecution Time: 0.126 ms"
       },
-      "speedup": 166.95
+      "speedup": 129.67
     },
     {
       "table_rows": 100000,
@@ -200,35 +210,37 @@
       "start_id": 2,
       "no_index": {
         "descendants": 37449,
-        "median_ms": 28.823,
+        "median_ms": 56.248,
         "runs_ms": [
-          28.313,
-          28.551,
-          28.437,
-          28.823,
-          29.456,
-          29.266,
-          28.985
+          56.248,
+          45.921,
+          37.456,
+          65.396,
+          59.478,
+          66.209,
+          36.45
         ],
         "recursive_iterations": 6,
-        "join_shape": "hash join + sequential scan"
+        "join_shape": "hash join + sequential scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=37449 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 2)\n          ->  Hash Join (actual rows=6241 loops=6)\n                Hash Cond: (n.parent_id = t.id)\n                ->  Seq Scan on bench_nodes n (actual rows=100000 loops=6)\n                ->  Hash (actual rows=6242 loops=6)\n                      Buckets: 32768 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 1536kB\n                      ->  WorkTable Scan on tree t (actual rows=6242 loops=6)\n  ->  CTE Scan on tree (actual rows=37449 loops=1)\nPlanning Time: 0.166 ms\nExecution Time: 36.450 ms"
       },
       "indexed": {
         "descendants": 37449,
-        "median_ms": 18.425,
+        "median_ms": 30.362,
         "runs_ms": [
-          18.872,
-          18.588,
-          18.493,
-          18.425,
-          18.277,
-          18.256,
-          17.976
+          25.945,
+          24.25,
+          28.281,
+          37.647,
+          30.921,
+          30.362,
+          37.556
         ],
         "recursive_iterations": 6,
-        "join_shape": "nested loop + parent_id index scan"
+        "join_shape": "nested loop + parent_id index scan",
+        "plan": "Aggregate (actual rows=1 loops=1)\n  CTE tree\n    ->  Recursive Union (actual rows=37449 loops=1)\n          ->  Index Scan using bench_nodes_pkey on bench_nodes (actual rows=1 loops=1)\n                Index Cond: (id = 2)\n          ->  Nested Loop (actual rows=6241 loops=6)\n                ->  WorkTable Scan on tree t (actual rows=6242 loops=6)\n                ->  Index Scan using idx_bench_nodes_parent on bench_nodes n (actual rows=1 loops=37449)\n                      Index Cond: (parent_id = t.id)\n  ->  CTE Scan on tree (actual rows=37449 loops=1)\nPlanning Time: 0.224 ms\nExecution Time: 37.556 ms"
       },
-      "speedup": 1.56
+      "speedup": 1.85
     }
   ]
 }

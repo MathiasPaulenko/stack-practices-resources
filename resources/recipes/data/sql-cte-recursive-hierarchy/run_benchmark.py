@@ -106,6 +106,7 @@ def measure(cur, start_id: int) -> dict:
         "runs_ms": [round(value, 3) for value in times],
         "recursive_iterations": recursive_loops,
         "join_shape": join_shape,
+        "plan": last_plan,
     }
 
 

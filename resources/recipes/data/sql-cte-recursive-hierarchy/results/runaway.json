@@ -1,0 +1,44 @@
+{
+  "methodology": {
+    "date": "2026-12-16",
+    "fixture": "dirty graph 1 -> 12 -> 3 -> 2 -> 1 (cycle back to the root)",
+    "query": "unguarded recursive traversal, count(*) over the result; no depth predicate, no cycle guard, no MAXRECURSION hint",
+    "command": "docker compose up -d --wait && python run_runaway.py",
+    "caveat": "elapsed times are single-run wall times in local containers; the durable facts are the outcomes and the verbatim error texts"
+  },
+  "results": {
+    "postgres": {
+      "outcome": "killed_by_statement_timeout",
+      "elapsed_ms": 10019,
+      "timeout_s": 10,
+      "error": "canceling statement due to statement timeout",
+      "capped_100k": {
+        "rows": 100000,
+        "elapsed_ms": 134
+      }
+    },
+    "mysql": {
+      "outcome": "engine_cap_error",
+      "elapsed_ms": 2,
+      "cap": "cte_max_recursion_depth = 1000",
+      "error": "(3636, 'Recursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value.')"
+    },
+    "sqlite": {
+      "outcome": "killed_externally",
+      "elapsed_ms": 10001,
+      "timeout_s": 10,
+      "error": "interrupted",
+      "note": "SQLite has no recursion cap and no statement timeout; sqlite3 interrupt() after the timeout is an external kill, not engine behavior",
+      "capped_100k": {
+        "rows": 100000,
+        "elapsed_ms": 23
+      }
+    },
+    "sqlserver": {
+      "outcome": "engine_cap_error",
+      "elapsed_ms": 21,
+      "cap": "MAXRECURSION default 100",
+      "error": "(530, b'The statement terminated. The maximum recursion 100 has been exhausted before statement completion.DB-Lib error message 20018, severity 16:\\nGeneral SQL Server error: Check messages from the SQL Server\\n')"
+    }
+  }
+}
