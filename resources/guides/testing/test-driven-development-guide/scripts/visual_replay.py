@@ -17,7 +17,7 @@ from replay_tdd_cycles import (
     tests_in_suite,
 )
 
-RED = "\033[31mRED  \033[0m"
+RED = "\033[31mRED\033[0m"
 GREEN = "\033[32mGREEN\033[0m"
 MUTED = "\033[90m"
 RESET = "\033[0m"
@@ -33,10 +33,6 @@ def short_red_kind(kind: str) -> str:
     if kind.startswith("ordering regression"):
         return "ordering regression"
     return "assertion failure"
-
-
-def plural(count: int, singular: str, plural_form: str) -> str:
-    return singular if count == 1 else plural_form
 
 
 def main() -> int:
@@ -69,16 +65,17 @@ def main() -> int:
             copy_implementation(previous_green, workdir)
             red_code, _red_output = run_pytest(workdir)
             red_kind = short_red_kind(CYCLE_DETAILS[number]["red_kind"])
-            print(f"{number:02d} {RED} exit {red_code}  {red_kind}")
+            print(
+                f"{number:02d} {RED} exit {red_code} {red_kind:<20}",
+                end="",
+                flush=True,
+            )
             time.sleep(args.pace)
 
             copy_implementation(green_file, workdir)
             green_code, _green_output = run_pytest(workdir)
             count = tests_in_suite(number)
-            print(
-                f"   {GREEN} exit {green_code}  "
-                f"{count} {plural(count, 'test', 'tests')} passed"
-            )
+            print(f"  {GREEN} exit {green_code}  {count} passed")
             time.sleep(args.pace)
 
         if red_code == 0:

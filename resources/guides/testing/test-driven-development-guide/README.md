@@ -62,10 +62,10 @@ These snapshots are replayable evidence of the design sequence. They are not hum
 python scripts/visual_replay.py --pace 0
 python scripts/render_mutation_chart.py
 vhs scripts/tdd-cycle-replay.tape
-ffmpeg -y -sseof -0.6 -i results/captures/tdd-cycle-replay.mp4 -frames:v 1 results/captures/tdd-cycle-replay-poster.webp
+ffmpeg -y -sseof -0.2 -i results/captures/tdd-cycle-replay.mp4 -frames:v 1 -update 1 results/captures/tdd-cycle-replay-poster.webp
 ```
 
-`visual_replay.py` is a compact terminal view over the same snapshots used by `replay_tdd_cycles.py`: it still executes pytest for every red and green state, but prints one line per state instead of the full test output. The VHS tape runs that script for real; it does not type a canned transcript. The committed MP4 is the resulting capture, and the WebP poster is extracted from its final frame.
+`visual_replay.py` is a compact terminal view over the same snapshots used by `replay_tdd_cycles.py`: it still executes pytest for every red and green state, but prints one row per cycle instead of the full test output. The red state appears first and the green result completes the same row. The VHS tape runs that script for real; it does not type a canned transcript. On Windows, run VHS from Git Bash so `Set Shell "bash"` does not resolve to the WSL launcher. The committed MP4 is the resulting capture, and the WebP poster is extracted from its final frame.
 
 ## Mutation testing
 
