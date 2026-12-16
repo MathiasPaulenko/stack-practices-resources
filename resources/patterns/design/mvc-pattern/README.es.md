@@ -1,29 +1,52 @@
 # Patrón MVC — Código complementario
 
-Implementaciones Modelo-Vista-Controlador ejecutables. Fuente:
+Ejemplos ejecutables de Modelo-Vista-Controlador y experimentos de sincronización. Fuente:
 <https://stackpractices.com/es/patterns/mvc-pattern/>
 
 ## Archivos
 
-| Archivo | Lenguaje | Qué muestra |
-| --- | --- | --- |
-| `mvc.py` | Python | MVC mínimo de 3 clases con un controlador que orquesta modelo + vista |
-| `mvc.js` | JavaScript | La misma estructura en JS plano |
-| `UserMvc.java` | Java | La misma estructura en un solo archivo (`javac UserMvc.java && java UserMvc`) |
-| `dashboard.ts` | TypeScript | Caso real: el modelo notifica a sus suscriptores y la vista se re-renderiza sola — lo que hace que MVC merezca la pena |
+| Archivo | Qué muestra |
+| --- | --- |
+| `mvc.py` | MVC de modelo activo en Python: una mutación actualiza dos vistas mediante suscriptores |
+| `mvc.js` | La misma implementación de modelo activo en JavaScript plano |
+| `UserMvc.java` | La misma implementación de modelo activo en Java |
+| `experiments/passive_web_flow.py` | MVC web pasivo: el controlador actualiza el modelo y después elige el render |
+| `experiments/active_flow.js` | Flujo activo instrumentado con `controller.update`, `model.change`, `model.notify` y dos renders de vista |
+| `experiments/notification_flood.js` | Cuenta renders después de 1.000 actualizaciones del modelo con vistas naive y batching |
+| `layer_placement.py` | Ejemplo antes/después de validación duplicada entre interfaces y movida después al modelo |
+| `run_all.py` | Regenera todos los outputs en `outputs/` |
+| `tests/test_companion.py` | Ejecuta los ejemplos y comprueba su output exacto |
 
 ## Ejecutar
 
 ```bash
 python mvc.py
 node mvc.js
-javac UserMvc.java && java UserMvc
+java UserMvc.java
+python experiments/passive_web_flow.py
+node experiments/active_flow.js
+node experiments/notification_flood.js
+python layer_placement.py
 ```
 
-`dashboard.ts` apunta a una página del navegador (`document.getElementById("dashboard")`);
-compila con `tsc --strict --lib es2020,dom dashboard.ts` o inclúyelo en tu bundler.
+Regenera los archivos de evidencia:
 
-## Notas
+```bash
+python run_all.py
+```
 
-- Mantén el modelo ignorante de las vistas — notifica, no sabe quién lo pinta.
-- Las mutaciones pasan por el controlador; las vistas son de solo lectura sobre el modelo.
+Ejecuta la suite de tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+La suite espera Python, Node.js y un JDK 11+ en `PATH`. Las clases Java se compilan en un directorio temporal, así que el repositorio no acumula archivos `.class`.
+
+## Outputs
+
+- `outputs/active-python.txt`, `outputs/active-node.txt` y `outputs/active-java.txt` muestran la misma mutación renderizada por dos vistas en tres lenguajes.
+- `outputs/passive-flow-python.txt` muestra el flujo pasivo de request/response.
+- `outputs/active-flow-node.txt` muestra el flujo activo con observadores.
+- `outputs/notification-flood-node.csv` contiene los conteos de renders usados en la página.
+- `outputs/layer-placement-python.txt` muestra la duplicación corregida cuando la normalización del email se mueve al modelo.

@@ -1,10 +1,10 @@
 {
   "title": "MVC Pattern — Companion Code",
   "title_es": "Patrón MVC — Código complementario",
-  "description": "Runnable MVC implementations in Python, JavaScript, and Java, plus a TypeScript dashboard with model-to-view subscriptions that updates itself.",
-  "description_es": "Implementaciones MVC ejecutables en Python, JavaScript y Java, más un dashboard TypeScript con suscripciones modelo→vista que se actualiza solo.",
+  "description": "Runnable MVC implementations in Python, JavaScript, and Java, plus reproducible passive/active synchronization and notification-flood experiments.",
+  "description_es": "Implementaciones MVC ejecutables en Python, JavaScript y Java, más experimentos reproducibles de sincronización pasiva/activa e inundación de notificaciones.",
   "type": "patterns",
-  "topic": "architecture",
+  "topic": "design",
   "slug": "mvc-pattern",
   "source_urls": [
     "https://stackpractices.com/patterns/mvc-pattern/",
@@ -19,14 +19,25 @@
     "separation-of-concerns",
     "python",
     "javascript",
-    "typescript",
     "java"
   ],
   "files": [
     "mvc.py",
     "mvc.js",
     "UserMvc.java",
-    "dashboard.ts",
+    "layer_placement.py",
+    "experiments/passive_web_flow.py",
+    "experiments/active_flow.js",
+    "experiments/notification_flood.js",
+    "tests/test_companion.py",
+    "run_all.py",
+    "outputs/active-python.txt",
+    "outputs/active-node.txt",
+    "outputs/active-java.txt",
+    "outputs/passive-flow-python.txt",
+    "outputs/active-flow-node.txt",
+    "outputs/notification-flood-node.csv",
+    "outputs/layer-placement-python.txt",
     "README.md",
     "README.es.md"
   ]
