@@ -22,7 +22,7 @@ python run_proxy_lab.py
 Salida esperada:
 
 ```text
-hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 9/9 negative scenarios; sigv4 34/34 vectors
+hmac 20/20 language checks, 5/5 interop vectors, 2/2 positive controls, 9/9 negative scenarios, 20/20 edge cases; sigv4 34/34 vectors
 ```
 
 Python y Node corren en local. Si `javac` o `go` no están instalados, el harness usa las imágenes Docker locales `eclipse-temurin:21-jdk` y `golang:1.25-alpine` con este directorio montado en `/work`.
@@ -44,6 +44,8 @@ SHA256_HEX(RAW_BODY)
 
 Los inputs fijados están en `golden-vectors.json`; la entrada neutral del runner es `cases.tsv`. No edites ninguno a mano. Cambia `generate_vectors.py`, regenera ambos y revisa el diff de firmas.
 
+La matriz edge cross-language permanente vive en `edge-cases.tsv`; a diferencia de los vectores golden generados, esas filas son casos de regresión curados con relojes fijos.
+
 ## Archivos principales
 
 | Archivo | Papel |
@@ -56,6 +58,7 @@ Los inputs fijados están en `golden-vectors.json`; la entrada neutral del runne
 | `sign-request.js` | CLI JavaScript de conformidad sobre `hmac-core.js` |
 | `RequestSigner.java` | CLI Java de conformidad; hereda el núcleo testeado de `HmacSigner` |
 | `example_usage.py` | Copia ejecutable del round trip Python mostrado en la receta |
+| `edge-cases.tsv` | Casos edge curados del verificador cross-language |
 | `run_conformance.py` | Harness multilenguaje, pruebas negativas y runner de la suite SigV4 |
 | `run_operational_evidence.py` | Runner determinista de evidencia de orden anti-replay y rotación de claves |
 | `run_proxy_lab.py` | Orquesta el verificador local y el laboratorio de mutación de bytes con mitmproxy |

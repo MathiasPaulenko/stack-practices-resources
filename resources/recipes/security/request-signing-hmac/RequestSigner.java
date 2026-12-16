@@ -57,9 +57,49 @@ public class RequestSigner extends HmacSigner {
         System.out.println(json);
     }
 
+    private static void edgeCases(String file) throws Exception {
+        StringBuilder json = new StringBuilder("[");
+        boolean first = true;
+        for (String line : Files.readAllLines(Path.of(file), StandardCharsets.UTF_8)) {
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] fields = line.split("\\t", -1);
+            String id = fields[0];
+            String secret = new String(decode64(fields[1]), StandardCharsets.UTF_8);
+            String method = fields[2];
+            String path = new String(decode64(fields[3]), StandardCharsets.UTF_8);
+            String query = new String(decode64(fields[4]), StandardCharsets.UTF_8);
+            String timestamp = fields[5];
+            String now = fields[6];
+            byte[] body = decode64(fields[7]);
+            String signature = fields[8];
+            boolean expected = Boolean.parseBoolean(fields[9]);
+            boolean actual = false;
+            boolean threw = false;
+            try {
+                actual = verify(secret, method, path, query, timestamp, body, signature, Instant.parse(now), 300);
+            } catch (Exception e) {
+                threw = true;
+            }
+            boolean pass = !threw && actual == expected;
+            if (!first) json.append(',');
+            first = false;
+            json.append("{\"id\":\"").append(jsonEscape(id)).append("\",")
+                .append("\"expected\":").append(expected).append(',')
+                .append("\"actual\":").append(actual).append(',')
+                .append("\"threw\":").append(threw).append(',')
+                .append("\"pass\":").append(pass).append('}');
+        }
+        json.append(']');
+        System.out.println(json);
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length == 2 && args[0].equals("--conformance")) {
             conformance(args[1]);
+            return;
+        }
+        if (args.length == 2 && args[0].equals("--edge-cases")) {
+            edgeCases(args[1]);
             return;
         }
         byte[] body = "{\"item\":\"book\",\"qty\":1}".getBytes(StandardCharsets.UTF_8);

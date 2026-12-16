@@ -218,6 +218,168 @@
       "verify": true
     }
   ],
+  "edgeCases": [
+    {
+      "actual": true,
+      "case": "valid-control",
+      "expected": true,
+      "language": "python",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "impossible-calendar-date",
+      "expected": false,
+      "language": "python",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-invalid-hex",
+      "expected": false,
+      "language": "python",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-truncated",
+      "expected": false,
+      "language": "python",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "truncated-signature",
+      "expected": false,
+      "language": "python",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": true,
+      "case": "valid-control",
+      "expected": true,
+      "language": "javascript",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "impossible-calendar-date",
+      "expected": false,
+      "language": "javascript",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-invalid-hex",
+      "expected": false,
+      "language": "javascript",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-truncated",
+      "expected": false,
+      "language": "javascript",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "truncated-signature",
+      "expected": false,
+      "language": "javascript",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": true,
+      "case": "valid-control",
+      "expected": true,
+      "language": "java",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "impossible-calendar-date",
+      "expected": false,
+      "language": "java",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-invalid-hex",
+      "expected": false,
+      "language": "java",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-truncated",
+      "expected": false,
+      "language": "java",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "truncated-signature",
+      "expected": false,
+      "language": "java",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": true,
+      "case": "valid-control",
+      "expected": true,
+      "language": "go",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "impossible-calendar-date",
+      "expected": false,
+      "language": "go",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-invalid-hex",
+      "expected": false,
+      "language": "go",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "malformed-percent-escape-truncated",
+      "expected": false,
+      "language": "go",
+      "pass": true,
+      "threw": false
+    },
+    {
+      "actual": false,
+      "case": "truncated-signature",
+      "expected": false,
+      "language": "go",
+      "pass": true,
+      "threw": false
+    }
+  ],
   "interop": [
     {
       "distinctSignatures": 1,
@@ -253,6 +415,13 @@
       "python": "python sign_request.py --conformance cases.tsv"
     },
     "contractVersion": 1,
+    "edgeCaseSource": "edge-cases.tsv",
+    "edgeCommands": {
+      "go": "go run sign-request.go --edge-cases edge-cases.tsv; Docker fallback: golang:1.25-alpine",
+      "java": "javac HmacSigner.java RequestSigner.java && java RequestSigner --edge-cases edge-cases.tsv; Docker fallback: eclipse-temurin:21-jdk",
+      "javascript": "node sign-request.js --edge-cases edge-cases.tsv",
+      "python": "python sign_request.py --edge-cases edge-cases.tsv"
+    },
     "languages": [
       "go",
       "java",
@@ -261,7 +430,7 @@
     ],
     "note": "Vector timestamps are fixed; verifiers receive the same fixed clock so freshness is tested independently of wall time.",
     "recordedEnvironment": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "go": "go1.25.14 linux/amd64 (golang:1.25-alpine)",
       "java": "OpenJDK Temurin 21.0.13.1+2 (eclipse-temurin:21-jdk)",
       "node": "v26.13.1",
@@ -270,6 +439,8 @@
     "vectors": 5
   },
   "summary": {
+    "edgeCaseChecks": 20,
+    "edgeCaseChecksPassed": 20,
     "exampleUsagePassed": true,
     "interopVectors": 5,
     "interopVectorsPassed": 5,

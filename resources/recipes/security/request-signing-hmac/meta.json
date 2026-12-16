@@ -1,8 +1,8 @@
 {
   "title": "HMAC Request Signing — Verified Companion Files",
   "title_es": "Firma de peticiones HMAC — Archivos complementarios verificados",
-  "description": "Conformance-tested HMAC-SHA256 request signing in Python, JavaScript, Java and Go, with pinned golden vectors, negative replay/canonicalization tests, deterministic replay/rotation evidence, a mitmproxy mutation lab, and a dependency-free AWS SigV4 signer validated against 34 vendored official vectors.",
-  "description_es": "Firma de peticiones HMAC-SHA256 con conformidad verificada en Python, JavaScript, Java y Go, con vectores golden fijados, pruebas negativas de replay/canonicalización, evidencia determinista de replay/rotación, un laboratorio de mutación con mitmproxy y un firmante AWS SigV4 sin dependencias validado contra 34 vectores oficiales vendorizados.",
+  "description": "Conformance-tested HMAC-SHA256 request signing in Python, JavaScript, Java and Go, with pinned golden vectors, negative replay/canonicalization tests, a permanent cross-language edge-case matrix, deterministic replay/rotation evidence, a mitmproxy mutation lab, and a dependency-free AWS SigV4 signer validated against 34 vendored official vectors.",
+  "description_es": "Firma de peticiones HMAC-SHA256 con conformidad verificada en Python, JavaScript, Java y Go, con vectores golden fijados, pruebas negativas de replay/canonicalización, una matriz permanente de edge cases cross-language, evidencia determinista de replay/rotación, un laboratorio de mutación con mitmproxy y un firmante AWS SigV4 sin dependencias validado contra 34 vectores oficiales vendorizados.",
   "type": "recipes",
   "topic": "security",
   "slug": "request-signing-hmac",
@@ -36,6 +36,7 @@
     "generate_vectors.py",
     "golden-vectors.json",
     "cases.tsv",
+    "edge-cases.tsv",
     "run_conformance.py",
     "run_operational_evidence.py",
     "run_proxy_lab.py",

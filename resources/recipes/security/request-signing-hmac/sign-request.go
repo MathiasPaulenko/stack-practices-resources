@@ -201,9 +201,68 @@ func conformance(file string) {
 	fmt.Println(string(encoded))
 }
 
+type edgeResult struct {
+	ID       string `json:"id"`
+	Expected bool   `json:"expected"`
+	Actual   bool   `json:"actual"`
+	Threw    bool   `json:"threw"`
+	Pass     bool   `json:"pass"`
+}
+
+func safeVerify(secret, method, path, query, timestamp string, body []byte, signature string, now time.Time, maxAge time.Duration) (actual bool, threw bool) {
+	defer func() {
+		if recover() != nil {
+			actual = false
+			threw = true
+		}
+	}()
+	actual = verify(secret, method, path, query, timestamp, body, signature, now, maxAge)
+	return
+}
+
+func edgeCases(file string) {
+	data, err := os.ReadFile(file)
+	if err != nil {
+		panic(err)
+	}
+	results := make([]edgeResult, 0)
+	for _, line := range strings.Split(strings.ReplaceAll(string(data), "\r\n", "\n"), "\n") {
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		fields := strings.Split(line, "\t")
+		secret := string(decode64(fields[1]))
+		method := fields[2]
+		path := string(decode64(fields[3]))
+		query := string(decode64(fields[4]))
+		timestamp := fields[5]
+		body := decode64(fields[7])
+		signature := fields[8]
+		expected := fields[9] == "true"
+		actual := false
+		threw := false
+		now, err := time.Parse("2006-01-02T15:04:05Z", fields[6])
+		if err != nil {
+			threw = true
+		} else {
+			actual, threw = safeVerify(secret, method, path, query, timestamp, body, signature, now, 5*time.Minute)
+		}
+		pass := !threw && actual == expected
+		results = append(results, edgeResult{
+			ID: fields[0], Expected: expected, Actual: actual, Threw: threw, Pass: pass,
+		})
+	}
+	encoded, _ := json.Marshal(results)
+	fmt.Println(string(encoded))
+}
+
 func main() {
 	if len(os.Args) == 3 && os.Args[1] == "--conformance" {
 		conformance(os.Args[2])
+		return
+	}
+	if len(os.Args) == 3 && os.Args[1] == "--edge-cases" {
+		edgeCases(os.Args[2])
 		return
 	}
 	body := []byte(`{"item":"book","qty":1}`)

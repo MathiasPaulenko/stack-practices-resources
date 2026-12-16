@@ -52,9 +52,60 @@ def conformance(path: str) -> None:
     print(json.dumps(rows, ensure_ascii=False, sort_keys=True))
 
 
+def _read_edge_cases(path: Path) -> list[dict[str, object]]:
+    cases = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        ident, secret64, method, path64, query64, timestamp, now, body64, signature, expected = line.split("\t")
+        cases.append(
+            {
+                "id": ident,
+                "secret": base64.b64decode(secret64).decode("utf-8"),
+                "method": method,
+                "path": base64.b64decode(path64).decode("utf-8"),
+                "query": base64.b64decode(query64).decode("utf-8"),
+                "timestamp": timestamp,
+                "now": now,
+                "body": base64.b64decode(body64),
+                "signature": signature,
+                "expected": expected == "true",
+            }
+        )
+    return cases
+
+
+def edge_cases(path: str) -> None:
+    rows = []
+    for case in _read_edge_cases(Path(path)):
+        actual = False
+        threw = False
+        try:
+            now = _parse_timestamp(case["now"])
+            actual = verify(
+                case["secret"], case["method"], case["path"], case["query"], case["timestamp"],
+                case["body"], case["signature"], now=now,
+            )
+        except Exception:
+            threw = True
+        rows.append(
+            {
+                "id": case["id"],
+                "expected": case["expected"],
+                "actual": actual,
+                "threw": threw,
+                "pass": not threw and actual == case["expected"],
+            }
+        )
+    print(json.dumps(rows, ensure_ascii=False, sort_keys=True))
+
+
 def main() -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "--conformance":
         conformance(sys.argv[2])
+        return
+    if len(sys.argv) == 3 and sys.argv[1] == "--edge-cases":
+        edge_cases(sys.argv[2])
         return
     body = b'{"item":"book","qty":1}'
     headers = headers_for(

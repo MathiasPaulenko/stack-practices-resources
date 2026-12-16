@@ -31,20 +31,29 @@ def docker_command(image: str, command: str) -> list[str]:
     ]
 
 
-def language_commands() -> dict[str, tuple[list[str], str]]:
+def language_commands(mode: str, case_file: str) -> dict[str, tuple[list[str], str]]:
     commands: dict[str, tuple[list[str], str]] = {
-        "python": ([sys.executable, "sign_request.py", "--conformance", "cases.tsv"], "python sign_request.py --conformance cases.tsv"),
-        "javascript": (["node", "sign-request.js", "--conformance", "cases.tsv"], "node sign-request.js --conformance cases.tsv"),
+        "python": ([sys.executable, "sign_request.py", mode, case_file], f"python sign_request.py {mode} {case_file}"),
+        "javascript": (["node", "sign-request.js", mode, case_file], f"node sign-request.js {mode} {case_file}"),
     }
+    java_command = f"javac HmacSigner.java RequestSigner.java && java RequestSigner {mode} {case_file}"
+    java_printable = f"{java_command}; Docker fallback: eclipse-temurin:21-jdk"
     if shutil.which("javac") and shutil.which("java"):
-        commands["java"] = (["sh", "-lc", "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv"], "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv; Docker fallback: eclipse-temurin:21-jdk")
+        commands["java"] = (["sh", "-lc", java_command], java_printable)
     else:
-        commands["java"] = (docker_command("eclipse-temurin:21-jdk", "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv"), "javac HmacSigner.java RequestSigner.java && java RequestSigner --conformance cases.tsv; Docker fallback: eclipse-temurin:21-jdk")
+        commands["java"] = (docker_command("eclipse-temurin:21-jdk", java_command), java_printable)
+    go_command = f"go run sign-request.go {mode} {case_file}"
+    go_printable = f"{go_command}; Docker fallback: golang:1.25-alpine"
     if shutil.which("go"):
-        commands["go"] = (["go", "run", "sign-request.go", "--conformance", "cases.tsv"], "go run sign-request.go --conformance cases.tsv; Docker fallback: golang:1.25-alpine")
+        commands["go"] = (["go", "run", "sign-request.go", mode, case_file], go_printable)
     else:
-        commands["go"] = (docker_command("golang:1.25-alpine", "go run sign-request.go --conformance cases.tsv"), "go run sign-request.go --conformance cases.tsv; Docker fallback: golang:1.25-alpine")
+        commands["go"] = (docker_command("golang:1.25-alpine", go_command), go_printable)
     return commands
+
+
+def cleanup_java_classes() -> None:
+    for class_file in (ROOT / "HmacSigner.class", ROOT / "RequestSigner.class"):
+        class_file.unlink(missing_ok=True)
 
 
 def load_vectors() -> list[dict]:
@@ -95,13 +104,12 @@ def negative_scenarios(vector: dict) -> list[dict]:
 def main() -> None:
     vectors = load_vectors()
     conformance_rows = []
-    commands = language_commands()
+    commands = language_commands("--conformance", "cases.tsv")
     outputs = {}
     for language, (command, printable) in commands.items():
         rows = json.loads(run(command))
         if language == "java":
-            for class_file in (ROOT / "HmacSigner.class", ROOT / "RequestSigner.class"):
-                class_file.unlink(missing_ok=True)
+            cleanup_java_classes()
         outputs[language] = rows
         for row in rows:
             conformance_rows.append(
@@ -122,6 +130,25 @@ def main() -> None:
         {"vector": ident, "distinctSignatures": len(values), "pass": len(values) == 1}
         for ident, values in sorted(signatures_by_vector.items())
     ]
+
+    edge_commands = language_commands("--edge-cases", "edge-cases.tsv")
+    edge_case_rows = []
+    for language, (command, printable) in edge_commands.items():
+        rows = json.loads(run(command))
+        if language == "java":
+            cleanup_java_classes()
+        for row in rows:
+            edge_case_rows.append(
+                {
+                    "case": row["id"],
+                    "language": language,
+                    "expected": row["expected"],
+                    "actual": row["actual"],
+                    "threw": row["threw"],
+                    "pass": row["pass"],
+                }
+            )
+
     usage_output = run([sys.executable, "example_usage.py"])
     usage_passed = vectors[1]["signature"] in usage_output and usage_output.splitlines()[-1] == "True"
 
@@ -133,8 +160,10 @@ def main() -> None:
             "vectors": len(vectors),
             "languages": sorted(commands),
             "commands": {language: printable for language, (_, printable) in sorted(commands.items())},
+            "edgeCommands": {language: printable for language, (_, printable) in sorted(edge_commands.items())},
+            "edgeCaseSource": "edge-cases.tsv",
             "recordedEnvironment": {
-                "date": "2026-12-15",
+                "date": "2026-12-16",
                 "python": "3.15.2",
                 "node": "v26.13.1",
                 "java": "OpenJDK Temurin 21.0.13.1+2 (eclipse-temurin:21-jdk)",
@@ -145,6 +174,7 @@ def main() -> None:
         "conformance": conformance_rows,
         "interop": interop,
         "behaviorScenarios": scenarios,
+        "edgeCases": edge_case_rows,
         "summary": {
             "languageChecks": len(conformance_rows),
             "languageChecksPassed": sum(row["pass"] for row in conformance_rows),
@@ -154,8 +184,10 @@ def main() -> None:
             "positiveControls": sum(1 for row in scenarios if row["expected"]),
             "negativeScenariosPassed": sum(row["expected"] == row["actual"] for row in scenarios if not row["expected"]),
             "negativeScenarios": sum(1 for row in scenarios if not row["expected"]),
+            "edgeCaseChecksPassed": sum(row["pass"] for row in edge_case_rows),
+            "edgeCaseChecks": len(edge_case_rows),
             "exampleUsagePassed": usage_passed,
-            "pass": all(row["pass"] for row in conformance_rows) and all(row["pass"] for row in interop) and scenarios_passed and usage_passed,
+            "pass": all(row["pass"] for row in conformance_rows) and all(row["pass"] for row in interop) and scenarios_passed and all(row["pass"] for row in edge_case_rows) and usage_passed,
         },
     }
     RESULTS.mkdir(exist_ok=True)
@@ -170,11 +202,12 @@ def main() -> None:
 
     summary = matrix["summary"]
     print(
-        "hmac {}/{} language checks, {}/{} interop vectors, {}/{} positive controls, {}/{} negative scenarios; sigv4 {}/{} vectors".format(
+        "hmac {}/{} language checks, {}/{} interop vectors, {}/{} positive controls, {}/{} negative scenarios, {}/{} edge cases; sigv4 {}/{} vectors".format(
             summary["languageChecksPassed"], summary["languageChecks"],
             summary["interopVectorsPassed"], summary["interopVectors"],
             summary["positiveControlsPassed"], summary["positiveControls"],
             summary["negativeScenariosPassed"], summary["negativeScenarios"],
+            summary["edgeCaseChecksPassed"], summary["edgeCaseChecks"],
             sigv4["passed"], sigv4["vectors"],
         )
     )

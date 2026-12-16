@@ -1,0 +1,7 @@
+# id	secret_b64	method	path_b64	query_b64	timestamp	now	body_b64	signature	expected
+# impossible-calendar-date uses a signature that is mathematically valid for the impossible timestamp; now is the normalized JavaScript date (2025-03-03), so a lenient calendar parser would accept it.
+valid-control	Y29ycmVjdC1ob3JzZS10ZXN0LWtleQ==	POST	L2FwaS9vcmRlcnM=	Yj10d28lMjB3b3JkcyZhPTEmYT0y	2025-01-02T03:04:06Z	2025-01-02T03:04:06Z	eyJpdGVtIjoiYm9vayIsInF0eSI6MX0=	d49c725bbbd78cdd598a676541890902569dfe1b9d01169e31d70f4820bd3104	true
+impossible-calendar-date	Y29ycmVjdC1ob3JzZS10ZXN0LWtleQ==	POST	L2FwaS9vcmRlcnM=	Yj10d28lMjB3b3JkcyZhPTEmYT0y	2025-02-31T00:00:00Z	2025-03-03T00:00:00Z	eyJpdGVtIjoiYm9vayIsInF0eSI6MX0=	1fdac93c959b8e039dc5e85abfa8298df8d5eb4ee9eacbd03d0e6b70ade4d330	false
+malformed-percent-escape-invalid-hex	Y29ycmVjdC1ob3JzZS10ZXN0LWtleQ==	POST	L2FwaS9vcmRlcnM=	YmFkPSV6eg==	2025-01-02T03:04:06Z	2025-01-02T03:04:06Z	eyJpdGVtIjoiYm9vayIsInF0eSI6MX0=	d49c725bbbd78cdd598a676541890902569dfe1b9d01169e31d70f4820bd3104	false
+malformed-percent-escape-truncated	Y29ycmVjdC1ob3JzZS10ZXN0LWtleQ==	POST	L2FwaS9vcmRlcnM=	YmFkPSU=	2025-01-02T03:04:06Z	2025-01-02T03:04:06Z	eyJpdGVtIjoiYm9vayIsInF0eSI6MX0=	d49c725bbbd78cdd598a676541890902569dfe1b9d01169e31d70f4820bd3104	false
+truncated-signature	Y29ycmVjdC1ob3JzZS10ZXN0LWtleQ==	POST	L2FwaS9vcmRlcnM=	Yj10d28lMjB3b3JkcyZhPTEmYT0y	2025-01-02T03:04:06Z	2025-01-02T03:04:06Z	eyJpdGVtIjoiYm9vayIsInF0eSI6MX0=	d49c725bbbd78cdd598a676541890902569dfe1b9d01169e31d70f4820bd31	false
