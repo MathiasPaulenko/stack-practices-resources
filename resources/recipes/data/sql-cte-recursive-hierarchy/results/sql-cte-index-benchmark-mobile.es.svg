@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="640" viewBox="0 0 430 640" role="img">
 <rect width="430" height="640" fill="#ffffff"/>
-<text x="28" y="40" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#172033" text-anchor="start">Lo que compra el índice en parent_id</text>
-<text x="28" y="64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">PostgreSQL 16 · mediana de 7 ejecuciones EXPLAIN ANALYZE · 2026-12-16</text>
+<text x="28" y="40" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#172033" text-anchor="start">Qué compra el índice en parent_id</text>
+<text x="28" y="64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">PostgreSQL 16 · mediana de 7 tiempos de ejecución · 2026-12-16</text>
 <rect x="28" y="78" width="12" height="12" rx="2" fill="#d97706"/>
 <text x="46" y="89" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">sin índice</text>
 <rect x="133" y="78" width="12" height="12" rx="2" fill="#2563eb"/>
@@ -55,5 +55,5 @@
 <text x="28" y="514" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">El índice cambia mucho en subárboles selectivos;</text>
 <text x="28" y="532" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">en recorridos amplios el planner puede preferir</text>
 <text x="28" y="550" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">leer gran parte de la tabla.</text>
-<text x="28" y="616" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="start">Fuente: results/benchmark.json · fanout 8 determinista · contenedor postgres:16</text>
+<text x="28" y="616" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="start">Fuente: results/benchmark.json · fanout 8 determinista · postgres:16</text>
 </svg>

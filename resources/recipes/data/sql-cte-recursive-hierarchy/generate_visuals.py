@@ -54,14 +54,22 @@ def bar_chart(data: dict, mobile: bool, lang: str) -> str:
         )
 
     if lang == "es":
-        title = "Lo que compra el índice en parent_id"
-        subtitle = "PostgreSQL 16 · mediana de 7 ejecuciones EXPLAIN ANALYZE · 2026-12-16"
+        title = "Qué compra el índice en parent_id" if mobile else "Lo que compra el índice en parent_id"
+        subtitle = (
+            "PostgreSQL 16 · mediana de 7 tiempos de ejecución · 2026-12-16"
+            if mobile
+            else "PostgreSQL 16 · mediana de 7 ejecuciones EXPLAIN ANALYZE · 2026-12-16"
+        )
         no_index = "sin índice"
         indexed = "con índice"
         selective = "selectiva"
         broad = "amplia"
         note = "El índice cambia mucho en subárboles selectivos; en recorridos amplios el planner puede preferir leer gran parte de la tabla."
-        source = "Fuente: results/benchmark.json · fanout 8 determinista · contenedor postgres:16"
+        source = (
+            "Fuente: results/benchmark.json · fanout 8 determinista · postgres:16"
+            if mobile
+            else "Fuente: results/benchmark.json · fanout 8 determinista · contenedor postgres:16"
+        )
     else:
         title = "What the parent_id index buys"
         subtitle = "PostgreSQL 16 · median of 7 EXPLAIN ANALYZE runs · 2026-12-16"
@@ -70,7 +78,11 @@ def bar_chart(data: dict, mobile: bool, lang: str) -> str:
         selective = "selective"
         broad = "broad"
         note = "The index matters most for selective subtrees; broad traversals can still scan much of the table."
-        source = "Source: results/benchmark.json · deterministic fanout-8 tree · postgres:16 container"
+        source = (
+            "Source: results/benchmark.json · deterministic fanout-8 · postgres:16"
+            if mobile
+            else "Source: results/benchmark.json · deterministic fanout-8 tree · postgres:16 container"
+        )
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
