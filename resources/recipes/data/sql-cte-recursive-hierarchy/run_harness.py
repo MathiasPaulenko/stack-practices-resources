@@ -309,7 +309,10 @@ def engine_version(conn, engine: str) -> str:
         return f"MySQL {cur.fetchone()[0]}"
     if engine == "sqlserver":
         cur.execute("SELECT SERVERPROPERTY('ProductVersion')")
-        return f"SQL Server {cur.fetchone()[0]}"
+        version = cur.fetchone()[0]
+        if isinstance(version, bytes):
+            version = version.decode("ascii")
+        return f"SQL Server {version}"
     return f"SQLite {sqlite3.sqlite_version}"
 
 

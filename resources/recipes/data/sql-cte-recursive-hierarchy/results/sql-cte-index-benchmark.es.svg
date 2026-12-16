@@ -7,9 +7,9 @@
 <rect x="535" y="78" width="12" height="12" rx="2" fill="#2563eb"/>
 <text x="553" y="89" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">con índice</text>
 <line x1="205.0" y1="104" x2="205.0" y2="432" stroke="#d8e0ea" stroke-width="1"/>
-<text x="205.0" y="452" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="middle">0.01 ms</text>
+<text x="205.0" y="452" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="middle">0,01 ms</text>
 <line x1="335.2" y1="104" x2="335.2" y2="432" stroke="#d8e0ea" stroke-width="1"/>
-<text x="335.25" y="452" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="middle">0.1 ms</text>
+<text x="335.25" y="452" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="middle">0,1 ms</text>
 <line x1="465.5" y1="104" x2="465.5" y2="432" stroke="#d8e0ea" stroke-width="1"/>
 <text x="465.5" y="452" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="middle">1 ms</text>
 <line x1="595.8" y1="104" x2="595.8" y2="432" stroke="#d8e0ea" stroke-width="1"/>
@@ -18,40 +18,40 @@
 <text x="726.0" y="452" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="middle">100 ms</text>
 <text x="32" y="126" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">1k filas · selectiva</text>
 <rect x="205.0" y="130" width="99.4" height="10" rx="2" fill="#d97706"/>
-<text x="311.43649616157256" y="139" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.058 ms</text>
+<text x="311.43649616157256" y="139" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,058 ms</text>
 <rect x="205.0" y="145" width="95.4" height="10" rx="2" fill="#2563eb"/>
-<text x="307.3942872169416" y="154" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.054 ms</text>
-<text x="726" y="126" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1.07×</text>
+<text x="307.3942872169416" y="154" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,054 ms</text>
+<text x="726" y="126" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1,07×</text>
 <text x="32" y="178" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">1k filas · amplia</text>
 <rect x="205.0" y="182" width="176.9" height="10" rx="2" fill="#d97706"/>
-<text x="388.87101382180913" y="191" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.23 ms</text>
+<text x="388.87101382180913" y="191" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,23 ms</text>
 <rect x="205.0" y="197" width="177.1" height="10" rx="2" fill="#2563eb"/>
-<text x="389.1185715747704" y="206" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.23 ms</text>
+<text x="389.1185715747704" y="206" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,23 ms</text>
 <text x="726" y="178" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1×</text>
 <text x="32" y="230" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">10k filas · selectiva</text>
 <rect x="205.0" y="234" width="233.8" height="10" rx="2" fill="#d97706"/>
-<text x="445.8227928061357" y="243" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.62 ms</text>
+<text x="445.8227928061357" y="243" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,62 ms</text>
 <rect x="205.0" y="249" width="54.1" height="10" rx="2" fill="#2563eb"/>
-<text x="266.050278573199" y="258" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.026 ms</text>
+<text x="266.050278573199" y="258" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,026 ms</text>
 <text x="726" y="230" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">24×</text>
 <text x="32" y="282" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">10k filas · amplia</text>
 <rect x="205.0" y="286" width="311.2" height="10" rx="2" fill="#d97706"/>
-<text x="523.2119662905832" y="295" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">2.5 ms</text>
+<text x="523.2119662905832" y="295" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">2,5 ms</text>
 <rect x="205.0" y="301" width="299.1" height="10" rx="2" fill="#2563eb"/>
 <text x="511.05486867810583" y="310" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">2 ms</text>
-<text x="726" y="282" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1.24×</text>
+<text x="726" y="282" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1,24×</text>
 <text x="32" y="334" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">100k filas · selectiva</text>
 <rect x="205.0" y="338" width="387.9" height="10" rx="2" fill="#d97706"/>
-<text x="599.943689945821" y="347" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">9.5 ms</text>
+<text x="599.943689945821" y="347" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">9,5 ms</text>
 <rect x="205.0" y="353" width="98.5" height="10" rx="2" fill="#2563eb"/>
-<text x="310.452699951342" y="362" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0.057 ms</text>
-<text x="726" y="334" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">166.95×</text>
+<text x="310.452699951342" y="362" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">0,057 ms</text>
+<text x="726" y="334" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">166,95×</text>
 <text x="32" y="386" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">100k filas · amplia</text>
 <rect x="205.0" y="390" width="450.6" height="10" rx="2" fill="#d97706"/>
-<text x="662.6310284215776" y="399" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">28.8 ms</text>
+<text x="662.6310284215776" y="399" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">28,8 ms</text>
 <rect x="205.0" y="405" width="425.3" height="10" rx="2" fill="#2563eb"/>
-<text x="637.3193264231743" y="414" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">18.4 ms</text>
-<text x="726" y="386" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1.56×</text>
+<text x="637.3193264231743" y="414" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#172033" text-anchor="start">18,4 ms</text>
+<text x="726" y="386" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="end">1,56×</text>
 <text x="32" y="480" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">El índice cambia mucho en subárboles selectivos; en recorridos amplios el planner puede preferir</text>
 <text x="32" y="498" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">leer gran parte de la tabla.</text>
 <text x="32" y="546" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="start">Fuente: results/benchmark.json · fanout 8 determinista · contenedor postgres:16</text>

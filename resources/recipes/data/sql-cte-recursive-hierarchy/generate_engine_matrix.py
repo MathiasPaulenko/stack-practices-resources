@@ -69,7 +69,7 @@ def main() -> None:
             "date": harness["methodology"]["date"],
             "command": harness["methodology"]["command"],
             "executed_checks": harness["summary"],
-            "meaning": "executed means the shared fixture produced byte-equivalent canonical outputs in run_harness.py; docs-only means syntax is documented but unverified here",
+            "meaning": "executed means the shared fixture produced the expected canonical rows in run_harness.py; docs-only means syntax is documented but unverified here",
         },
         "rows": rows,
     }

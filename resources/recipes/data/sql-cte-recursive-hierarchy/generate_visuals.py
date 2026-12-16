@@ -21,12 +21,19 @@ COLORS = {
 }
 
 
-def fmt_ms(value: float) -> str:
+def fmt_ms(value: float, lang: str) -> str:
     if value < 0.1:
-        return f"{value:.3f}".rstrip("0").rstrip(".")
-    if value < 1:
-        return f"{value:.2f}".rstrip("0").rstrip(".")
-    return f"{value:.1f}".rstrip("0").rstrip(".")
+        formatted = f"{value:.3f}".rstrip("0").rstrip(".")
+    elif value < 1:
+        formatted = f"{value:.2f}".rstrip("0").rstrip(".")
+    else:
+        formatted = f"{value:.1f}".rstrip("0").rstrip(".")
+    return formatted.replace(".", ",") if lang == "es" else formatted
+
+
+def fmt_decimal(value: float, lang: str) -> str:
+    formatted = f"{value:.2f}".rstrip("0").rstrip(".")
+    return formatted.replace(".", ",") if lang == "es" else formatted
 
 
 def bar_chart(data: dict, mobile: bool, lang: str) -> str:
@@ -87,6 +94,8 @@ def bar_chart(data: dict, mobile: bool, lang: str) -> str:
         x = xscale(tick)
         parts.append(f'<line x1="{x:.1f}" y1="{plot_top - 8}" x2="{x:.1f}" y2="{plot_bottom}" stroke="{COLORS["grid"]}" stroke-width="1"/>')
         label = "0.01" if tick == 0.01 else ("0.1" if tick == 0.1 else str(tick))
+        if lang == "es":
+            label = label.replace(".", ",")
         parts.append(text(x, plot_bottom + 20, 11, f"{label} ms", fill=COLORS["muted"], anchor="middle"))
 
     for index, row in enumerate(rows):
@@ -106,10 +115,10 @@ def bar_chart(data: dict, mobile: bool, lang: str) -> str:
             bar_y = y + offset
             parts.append(f'<rect x="{x0:.1f}" y="{bar_y}" width="{max(2, x1 - x0):.1f}" height="10" rx="2" fill="{color}"/>')
             label_x = min(x1 + 7, right - 42)
-            parts.append(text(label_x, bar_y + 9, 11, f"{fmt_ms(value)} ms", fill=COLORS["ink"], weight=600))
+            parts.append(text(label_x, bar_y + 9, 11, f"{fmt_ms(value, lang)} ms", fill=COLORS["ink"], weight=600))
 
         speedup = row["speedup"]
-        speed_text = f"{speedup:.2f}".rstrip("0").rstrip(".") + "×"
+        speed_text = fmt_decimal(speedup, lang) + "×"
         parts.append(text(right, y + 14, 11, speed_text, fill=COLORS["muted"], weight=700, anchor="end"))
 
     note_y = plot_bottom + (52 if mobile else 48)
