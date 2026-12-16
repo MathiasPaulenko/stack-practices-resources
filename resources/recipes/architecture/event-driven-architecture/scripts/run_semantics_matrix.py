@@ -8,6 +8,7 @@ import threading
 import time
 import warnings
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 import boto3
@@ -42,7 +43,7 @@ KAFKA_VALIDATION_TOPIC = "orders.validation"
 KAFKA_DLQ_TOPIC = "orders.dlq"
 RABBIT_URL = "amqp://localhost"
 LOCALSTACK_ENDPOINT = "http://localhost:4566"
-RUN_DATE = "2026-12-16"
+RUN_DATE = date.today().isoformat()
 
 
 def write_lines(path, lines):

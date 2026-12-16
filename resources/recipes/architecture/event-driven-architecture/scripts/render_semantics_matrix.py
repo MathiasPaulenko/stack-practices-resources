@@ -91,7 +91,7 @@ def text(x, y, value, size=12, weight=400, fill=INK, anchor="start"):
     )
 
 
-def render_desktop(rows, lang):
+def render_desktop(rows, lang, run_date):
     width, height = 920, 520
     title = "Broker semantics measured in one run" if lang == "en" else "Semántica de brokers medida en una corrida"
     subtitle = (
@@ -134,16 +134,16 @@ def render_desktop(rows, lang):
         row_y += row_h
 
     footer = (
-        "Measured 2026-12-16 · harness and JSON: resources/recipes/architecture/event-driven-architecture"
+        f"Measured {run_date} · harness and JSON: resources/recipes/architecture/event-driven-architecture"
         if lang == "en"
-        else "Medido el 2026-12-16 · harness y JSON: resources/recipes/architecture/event-driven-architecture"
+        else f"Medido el {run_date} · harness y JSON: resources/recipes/architecture/event-driven-architecture"
     )
     parts.append(text(32, 496, footer, 11.5, 400, MUTED))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
-def render_mobile(rows, lang):
+def render_mobile(rows, lang, run_date):
     width = 360
     row_h = 138
     height = 106 + row_h * len(rows) + 34
@@ -170,14 +170,16 @@ def render_mobile(rows, lang):
                 line_y += 16
                 parts.append(text(32, line_y, line, 12.5, 600, fg))
         y += row_h
-    footer = "Measured 2026-12-16" if lang == "en" else "Medido el 2026-12-16"
+    footer = f"Measured {run_date}" if lang == "en" else f"Medido el {run_date}"
     parts.append(text(24, height - 14, footer, 11.5, 400, MUTED))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
 def main():
-    rows = json.loads((RESULTS / "semantics-matrix.json").read_text(encoding="utf-8"))["matrix"]
+    matrix_data = json.loads((RESULTS / "semantics-matrix.json").read_text(encoding="utf-8"))
+    rows = matrix_data["matrix"]
+    run_date = matrix_data["methodology"]["runDate"]
     with (RESULTS / "semantics-matrix.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=["capability", "Kafka", "RabbitMQ", "EventBridge"])
         writer.writeheader()
@@ -185,10 +187,10 @@ def main():
     for lang, suffix in [("en", ""), ("es", ".es")]:
         localized = translate_rows(rows, lang)
         (RESULTS / f"event-driven-architecture-semantics-matrix{suffix}.svg").write_text(
-            render_desktop(localized, lang), encoding="utf-8"
+            render_desktop(localized, lang, run_date), encoding="utf-8"
         )
         (RESULTS / f"event-driven-architecture-semantics-matrix-mobile{suffix}.svg").write_text(
-            render_mobile(localized, lang), encoding="utf-8"
+            render_mobile(localized, lang, run_date), encoding="utf-8"
         )
     print("rendered semantics matrix SVGs")
 

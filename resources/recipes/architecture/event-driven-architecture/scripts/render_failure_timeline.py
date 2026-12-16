@@ -33,7 +33,7 @@ LABELS = {
         "receive2": "receive #2",
         "same_message": "same message",
         "second_at": "second receive at",
-        "footer": "Measured 2026-12-16 · timings explain ordering, not throughput",
+        "footer": "Measured {date} · timings explain ordering, not throughput",
     },
     "es": {
         "title": "Timing de fallos medido",
@@ -49,7 +49,7 @@ LABELS = {
         "receive2": "recepción #2",
         "same_message": "mismo mensaje",
         "second_at": "segunda recepción a los",
-        "footer": "Medido el 2026-12-16 · los timings explican orden, no throughput",
+        "footer": "Medido el {date} · los timings explican orden, no throughput",
     },
 }
 
@@ -202,7 +202,7 @@ def render_desktop(data, lang):
     sqs = data["sqsRedelivery"]
     rabbit_panel(parts, rabbit["trace"], rabbit["completionSequences"], 32, 88, 856, 238, 172, 686, lang)
     sqs_panel(parts, sqs["timeline"], sqs["receiveCounts"], 32, 346, 856, 174, 172, 686, lang)
-    parts.append(text(32, 544, labels["footer"], 11.5, 400, MUTED))
+    parts.append(text(32, 544, labels["footer"].format(date=data["methodology"]["runDate"]), 11.5, 400, MUTED))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -220,7 +220,7 @@ def render_mobile(data, lang):
     sqs = data["sqsRedelivery"]
     rabbit_panel(parts, rabbit["trace"], rabbit["completionSequences"], 20, 108, 320, 304, 94, 232, lang, compact=True)
     sqs_panel(parts, sqs["timeline"], sqs["receiveCounts"], 20, 432, 320, 258, 94, 232, lang, compact=True)
-    add_wrapped_text(parts, 24, 714, labels["footer"], 52, 10.5, 400, MUTED, 13)
+    add_wrapped_text(parts, 24, 714, labels["footer"].format(date=data["methodology"]["runDate"]), 52, 10.5, 400, MUTED, 13)
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
