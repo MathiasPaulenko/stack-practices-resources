@@ -1,5 +1,5 @@
 -- PostgreSQL: using ARRAY for path with cycle prevention.
--- PostgreSQL 16+ only (uses ARRAY type and != ALL operator).
+-- PostgreSQL syntax (uses the ARRAY type and != ALL operator).
 -- Run: psql -d testdb -f setup_test_data.sql && psql -d testdb -f 10_postgresql_array_path.sql
 
 WITH RECURSIVE category_tree AS (
