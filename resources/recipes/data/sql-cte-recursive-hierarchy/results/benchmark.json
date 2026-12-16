@@ -1,0 +1,234 @@
+{
+  "methodology": {
+    "date": "2026-12-16",
+    "engine": "PostgreSQL 16 in postgres:16 Docker container",
+    "command": "docker compose up -d --wait && python run_benchmark.py",
+    "dataset": "deterministic fanout-8 adjacency tree; parent of i is ((i - 2) / 8) + 1",
+    "measurement": "median PostgreSQL Execution Time from EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF), 7 runs after 2 warmups",
+    "caveat": "single-container local benchmark; use it to compare shapes, not as a universal production SLA"
+  },
+  "results": [
+    {
+      "table_rows": 1000,
+      "shape": "selective",
+      "shape_label": "deep selective subtree",
+      "start_id": 500,
+      "no_index": {
+        "descendants": 1,
+        "median_ms": 0.058,
+        "runs_ms": [
+          0.059,
+          0.058,
+          0.056,
+          0.061,
+          0.062,
+          0.055,
+          0.055
+        ],
+        "recursive_iterations": 1,
+        "join_shape": "hash join + sequential scan"
+      },
+      "indexed": {
+        "descendants": 1,
+        "median_ms": 0.054,
+        "runs_ms": [
+          0.058,
+          0.054,
+          0.054,
+          0.054,
+          0.053,
+          0.053,
+          0.053
+        ],
+        "recursive_iterations": 1,
+        "join_shape": "hash join + sequential scan"
+      },
+      "speedup": 1.07
+    },
+    {
+      "table_rows": 1000,
+      "shape": "broad",
+      "shape_label": "broad subtree under node 2",
+      "start_id": 2,
+      "no_index": {
+        "descendants": 488,
+        "median_ms": 0.228,
+        "runs_ms": [
+          0.228,
+          0.224,
+          0.227,
+          0.239,
+          0.228,
+          0.225,
+          0.229
+        ],
+        "recursive_iterations": 4,
+        "join_shape": "hash join + sequential scan"
+      },
+      "indexed": {
+        "descendants": 488,
+        "median_ms": 0.229,
+        "runs_ms": [
+          0.228,
+          0.228,
+          0.23,
+          0.24,
+          0.227,
+          0.229,
+          0.242
+        ],
+        "recursive_iterations": 4,
+        "join_shape": "hash join + sequential scan"
+      },
+      "speedup": 1.0
+    },
+    {
+      "table_rows": 10000,
+      "shape": "selective",
+      "shape_label": "deep selective subtree",
+      "start_id": 500,
+      "no_index": {
+        "descendants": 9,
+        "median_ms": 0.624,
+        "runs_ms": [
+          0.651,
+          0.655,
+          0.643,
+          0.623,
+          0.624,
+          0.623,
+          0.623
+        ],
+        "recursive_iterations": 2,
+        "join_shape": "hash join + sequential scan"
+      },
+      "indexed": {
+        "descendants": 9,
+        "median_ms": 0.026,
+        "runs_ms": [
+          0.027,
+          0.026,
+          0.028,
+          0.027,
+          0.025,
+          0.025,
+          0.025
+        ],
+        "recursive_iterations": 2,
+        "join_shape": "nested loop + parent_id index scan"
+      },
+      "speedup": 24.0
+    },
+    {
+      "table_rows": 10000,
+      "shape": "broad",
+      "shape_label": "broad subtree under node 2",
+      "start_id": 2,
+      "no_index": {
+        "descendants": 4681,
+        "median_ms": 2.451,
+        "runs_ms": [
+          2.431,
+          2.475,
+          2.445,
+          2.453,
+          2.451,
+          2.527,
+          2.383
+        ],
+        "recursive_iterations": 5,
+        "join_shape": "hash join + sequential scan"
+      },
+      "indexed": {
+        "descendants": 4681,
+        "median_ms": 1.977,
+        "runs_ms": [
+          1.988,
+          1.938,
+          2.006,
+          1.977,
+          1.946,
+          1.949,
+          2.439
+        ],
+        "recursive_iterations": 5,
+        "join_shape": "nested loop + parent_id index scan"
+      },
+      "speedup": 1.24
+    },
+    {
+      "table_rows": 100000,
+      "shape": "selective",
+      "shape_label": "deep selective subtree",
+      "start_id": 500,
+      "no_index": {
+        "descendants": 73,
+        "median_ms": 9.516,
+        "runs_ms": [
+          9.516,
+          9.463,
+          9.475,
+          9.711,
+          9.567,
+          9.466,
+          9.564
+        ],
+        "recursive_iterations": 3,
+        "join_shape": "hash join + sequential scan"
+      },
+      "indexed": {
+        "descendants": 73,
+        "median_ms": 0.057,
+        "runs_ms": [
+          0.06,
+          0.074,
+          0.088,
+          0.057,
+          0.054,
+          0.055,
+          0.055
+        ],
+        "recursive_iterations": 3,
+        "join_shape": "nested loop + parent_id index scan"
+      },
+      "speedup": 166.95
+    },
+    {
+      "table_rows": 100000,
+      "shape": "broad",
+      "shape_label": "broad subtree under node 2",
+      "start_id": 2,
+      "no_index": {
+        "descendants": 37449,
+        "median_ms": 28.823,
+        "runs_ms": [
+          28.313,
+          28.551,
+          28.437,
+          28.823,
+          29.456,
+          29.266,
+          28.985
+        ],
+        "recursive_iterations": 6,
+        "join_shape": "hash join + sequential scan"
+      },
+      "indexed": {
+        "descendants": 37449,
+        "median_ms": 18.425,
+        "runs_ms": [
+          18.872,
+          18.588,
+          18.493,
+          18.425,
+          18.277,
+          18.256,
+          17.976
+        ],
+        "recursive_iterations": 6,
+        "join_shape": "nested loop + parent_id index scan"
+      },
+      "speedup": 1.56
+    }
+  ]
+}

@@ -1,40 +1,29 @@
--- Roll-up: sum child values to all ancestors using path containment.
--- This version uses a recursive path array for accurate roll-up.
--- Run: psql -d testdb -f setup_test_data.sql && psql -d testdb -f 06_rollup.sql
+-- Roll-up that separates own amounts, strict descendants, and total including self.
+-- Mirrors queries/rollup_correct.sql, which is executed by run_harness.py.
+-- Load setup_test_data.sql first when running this file interactively.
 
-WITH RECURSIVE descendants AS (
-    SELECT
-        id,
-        parent_id,
-        name,
-        amount,
-        1 AS depth,
-        ARRAY[id] AS path
+WITH RECURSIVE ancestry AS (
+    SELECT id AS descendant_id, id AS ancestor_id
     FROM nodes
-    WHERE id = 1  -- Root node
 
     UNION ALL
 
-    SELECT
-        n.id,
-        n.parent_id,
-        n.name,
-        n.amount,
-        d.depth + 1,
-        d.path || n.id
-    FROM nodes n
-    INNER JOIN descendants d ON n.parent_id = d.id
+    SELECT a.descendant_id, current_node.parent_id
+    FROM ancestry a
+    INNER JOIN nodes current_node ON current_node.id = a.ancestor_id
+    WHERE current_node.parent_id IS NOT NULL
 )
 SELECT
-    d.id,
-    d.name,
-    d.depth,
-    d.amount AS own_amount,
-    (
-        SELECT SUM(child.amount)
-        FROM descendants child
-        WHERE child.id != d.id
-          AND child.path[1:d.depth] = d.path[1:d.depth]
-    ) AS descendant_total
-FROM descendants d
-ORDER BY d.depth, d.name;
+    n.id,
+    n.name,
+    ROUND(n.amount, 2) AS own_amount,
+    ROUND(COALESCE(SUM(CASE
+        WHEN a.descendant_id <> a.ancestor_id THEN child.amount
+        ELSE 0
+    END), 0), 2) AS strict_descendant_total,
+    ROUND(COALESCE(SUM(child.amount), 0), 2) AS total_including_self
+FROM nodes n
+LEFT JOIN ancestry a ON a.ancestor_id = n.id
+LEFT JOIN nodes child ON child.id = a.descendant_id
+GROUP BY n.id, n.name, n.amount
+ORDER BY n.id;

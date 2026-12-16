@@ -1,25 +1,18 @@
--- Find all ancestors (bottom-up traversal).
--- Run: psql -d testdb -f setup_test_data.sql && psql -d testdb -f 04_ancestors_bottom_up.sql
+-- Bottom-up ancestor chain for Gaming Laptops.
+-- Mirrors queries/ancestors.sql, which is executed by run_harness.py.
+-- Load setup_test_data.sql first when running this file interactively.
 
 WITH RECURSIVE ancestors AS (
-    -- Anchor: starting node (e.g., iPhone category)
-    SELECT
-        id,
-        parent_id,
-        name,
-        1 AS depth
+    SELECT id, parent_id, name, 0 AS steps_up
     FROM categories
-    WHERE id = 11
+    WHERE id = 8  -- Gaming Laptops
 
     UNION ALL
 
-    -- Recursive: go up to parent
-    SELECT
-        c.id,
-        c.parent_id,
-        c.name,
-        a.depth + 1
+    SELECT c.id, c.parent_id, c.name, a.steps_up + 1
     FROM categories c
     INNER JOIN ancestors a ON c.id = a.parent_id
 )
-SELECT * FROM ancestors ORDER BY depth DESC;
+SELECT id, name, steps_up
+FROM ancestors
+ORDER BY steps_up;

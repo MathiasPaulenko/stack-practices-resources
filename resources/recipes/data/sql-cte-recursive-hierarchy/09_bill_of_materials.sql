@@ -1,33 +1,35 @@
--- Bill of materials explosion.
--- Run: psql -d testdb -f setup_test_data.sql && psql -d testdb -f 09_bill_of_materials.sql
+-- Bill-of-materials explosion with multiplied quantities and repeated components aggregated.
+-- Mirrors queries/bom.sql, which is executed by run_harness.py.
+-- Load setup_test_data.sql first when running this file interactively.
 
-WITH RECURSIVE bom AS (
-    -- Anchor: top-level assembly
+WITH RECURSIVE bom_explosion AS (
     SELECT
         component_id,
         assembly_id,
         quantity,
-        1 AS level,
-        CAST(component_id AS VARCHAR(1000)) AS component_path
+        quantity AS extended_quantity,
+        1 AS bom_level
     FROM bill_of_materials
     WHERE assembly_id = 'PRODUCT-001'
 
     UNION ALL
 
-    -- Recursive: components of components
     SELECT
         b.component_id,
         b.assembly_id,
-        b.quantity * bom.quantity AS total_quantity,
-        bom.level + 1,
-        bom.component_path || ' -> ' || CAST(b.component_id AS VARCHAR)
+        b.quantity,
+        b.quantity * be.extended_quantity,
+        be.bom_level + 1
     FROM bill_of_materials b
-    INNER JOIN bom ON b.assembly_id = bom.component_id
+    INNER JOIN bom_explosion be ON b.assembly_id = be.component_id
+    WHERE be.bom_level < 20
 )
 SELECT
     component_id,
-    level,
-    total_quantity,
-    component_path
-FROM bom
-ORDER BY level, component_id;
+    SUM(extended_quantity) AS total_required,
+    COUNT(*) AS path_count,
+    MIN(bom_level) AS first_level,
+    MAX(bom_level) AS deepest_level
+FROM bom_explosion
+GROUP BY component_id
+ORDER BY MIN(bom_level), component_id;

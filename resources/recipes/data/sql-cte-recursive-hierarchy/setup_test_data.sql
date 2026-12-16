@@ -1,11 +1,17 @@
--- Test data for recursive CTE examples.
--- Works in PostgreSQL 16+, MySQL 8.0+, SQLite 3.8.4+, SQL Server 2019+.
--- Run this first before any other script.
+-- Shared fixture for the recursive-CTE examples.
+-- Uses plain INT/VARCHAR/DECIMAL types so the same logical rows can be loaded in
+-- PostgreSQL, MySQL, SQLite, and SQL Server. Drop and recreate the tables before rerunning.
 
--- Categories tree
-CREATE TABLE IF NOT EXISTS categories (
-    id SERIAL PRIMARY KEY,
-    parent_id INTEGER REFERENCES categories(id),
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS employees;
+DROP TABLE IF EXISTS nodes;
+DROP TABLE IF EXISTS bill_of_materials;
+DROP TABLE IF EXISTS graph_nodes;
+
+CREATE TABLE categories (
+    id INT PRIMARY KEY,
+    parent_id INT NULL,
     name VARCHAR(100) NOT NULL
 );
 
@@ -20,13 +26,28 @@ INSERT INTO categories (id, parent_id, name) VALUES
     (8, 4, 'Gaming Laptops'),
     (9, 4, 'Ultrabooks'),
     (10, 6, 'Android'),
-    (11, 6, 'iPhone')
-ON CONFLICT (id) DO NOTHING;
+    (11, 6, 'iPhone'),
+    (12, 7, 'Chargers');
 
--- Employees (org chart)
-CREATE TABLE IF NOT EXISTS employees (
-    employee_id SERIAL PRIMARY KEY,
-    manager_id INTEGER REFERENCES employees(employee_id),
+CREATE TABLE products (
+    id INT PRIMARY KEY,
+    category_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL
+);
+
+INSERT INTO products (id, category_id, name, price) VALUES
+    (1, 8, 'Alienware m15', 1999.99),
+    (2, 9, 'MacBook Air M3', 1199.99),
+    (3, 10, 'Samsung Galaxy S24', 899.99),
+    (4, 11, 'iPhone 15 Pro', 1099.99),
+    (5, 7, 'USB-C Cable', 19.99),
+    (6, 5, 'Dell OptiPlex', 799.99),
+    (7, 12, 'USB-C Charger', 29.99);
+
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    manager_id INT NULL,
     employee_name VARCHAR(100) NOT NULL
 );
 
@@ -40,32 +61,13 @@ INSERT INTO employees (employee_id, manager_id, employee_name) VALUES
     (7, 4, 'Senior Developer'),
     (8, 4, 'Junior Developer'),
     (9, 5, 'DevOps Engineer'),
-    (10, 6, 'Sales Rep')
-ON CONFLICT (employee_id) DO NOTHING;
+    (10, 6, 'Sales Rep');
 
--- Products (for aggregation example)
-CREATE TABLE IF NOT EXISTS products (
-    id SERIAL PRIMARY KEY,
-    category_id INTEGER REFERENCES categories(id),
+CREATE TABLE nodes (
+    id INT PRIMARY KEY,
+    parent_id INT NULL,
     name VARCHAR(100) NOT NULL,
-    price DECIMAL(10, 2) NOT NULL
-);
-
-INSERT INTO products (category_id, name, price) VALUES
-    (8, 'Alienware m15', 1999.99),
-    (9, 'MacBook Air M3', 1199.99),
-    (10, 'Samsung Galaxy S24', 899.99),
-    (11, 'iPhone 15 Pro', 1099.99),
-    (7, 'USB-C Cable', 19.99),
-    (5, 'Dell OptiPlex', 799.99)
-ON CONFLICT DO NOTHING;
-
--- Nodes (for cycle detection and roll-up)
-CREATE TABLE IF NOT EXISTS nodes (
-    id SERIAL PRIMARY KEY,
-    parent_id INTEGER REFERENCES nodes(id),
-    name VARCHAR(100) NOT NULL,
-    amount DECIMAL(10, 2) DEFAULT 0
+    amount DECIMAL(10, 2) NOT NULL
 );
 
 INSERT INTO nodes (id, parent_id, name, amount) VALUES
@@ -74,27 +76,39 @@ INSERT INTO nodes (id, parent_id, name, amount) VALUES
     (3, 1, 'Child B', 75.00),
     (4, 2, 'Grandchild A1', 25.00),
     (5, 2, 'Grandchild A2', 30.00),
-    (6, 3, 'Grandchild B1', 40.00)
-ON CONFLICT (id) DO NOTHING;
+    (6, 3, 'Grandchild B1', 40.00);
 
--- Bill of materials
-CREATE TABLE IF NOT EXISTS bill_of_materials (
-    id SERIAL PRIMARY KEY,
+CREATE TABLE bill_of_materials (
+    id INT PRIMARY KEY,
     assembly_id VARCHAR(50) NOT NULL,
     component_id VARCHAR(50) NOT NULL,
-    quantity INTEGER NOT NULL DEFAULT 1
+    quantity INT NOT NULL
 );
 
-INSERT INTO bill_of_materials (assembly_id, component_id, quantity) VALUES
-    ('PRODUCT-001', 'SUB-ASSY-A', 1),
-    ('PRODUCT-001', 'SUB-ASSY-B', 2),
-    ('SUB-ASSY-A', 'PART-X', 3),
-    ('SUB-ASSY-A', 'PART-Y', 1),
-    ('SUB-ASSY-B', 'PART-Z', 5),
-    ('PART-X', 'RAW-MATERIAL-1', 2)
-ON CONFLICT DO NOTHING;
+INSERT INTO bill_of_materials (id, assembly_id, component_id, quantity) VALUES
+    (1, 'PRODUCT-001', 'SUB-ASSY-A', 1),
+    (2, 'PRODUCT-001', 'SUB-ASSY-B', 2),
+    (3, 'SUB-ASSY-A', 'PART-X', 3),
+    (4, 'SUB-ASSY-A', 'PART-Y', 1),
+    (5, 'SUB-ASSY-B', 'PART-X', 4),
+    (6, 'SUB-ASSY-B', 'PART-Z', 5),
+    (7, 'PART-X', 'RAW-MATERIAL-1', 2);
 
--- Create indexes for performance
-CREATE INDEX IF NOT EXISTS idx_categories_parent ON categories(parent_id);
-CREATE INDEX IF NOT EXISTS idx_employees_manager ON employees(manager_id);
-CREATE INDEX IF NOT EXISTS idx_nodes_parent ON nodes(parent_id);
+CREATE TABLE graph_nodes (
+    id INT PRIMARY KEY,
+    parent_id INT NULL,
+    name VARCHAR(100) NOT NULL
+);
+
+INSERT INTO graph_nodes (id, parent_id, name) VALUES
+    (1, NULL, 'Root'),
+    (12, 1, 'Node 12'),
+    (3, 12, 'Node 3'),
+    (2, 3, 'Node 2');
+
+CREATE INDEX idx_categories_parent ON categories(parent_id);
+CREATE INDEX idx_products_category ON products(category_id);
+CREATE INDEX idx_employees_manager ON employees(manager_id);
+CREATE INDEX idx_nodes_parent ON nodes(parent_id);
+CREATE INDEX idx_bom_assembly ON bill_of_materials(assembly_id);
+CREATE INDEX idx_graph_nodes_parent ON graph_nodes(parent_id);

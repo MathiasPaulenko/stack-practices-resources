@@ -1,0 +1,2117 @@
+{
+  "methodology": {
+    "date": "2026-12-16",
+    "command": "docker compose up -d --wait && python run_harness.py",
+    "containers": {
+      "postgres": "postgres:16",
+      "mysql": "mysql:8.4",
+      "sqlserver": "mcr.microsoft.com/mssql/server:2022-latest"
+    },
+    "sqlite": "embedded Python sqlite3",
+    "fixture": "same logical rows inserted into every engine by run_harness.py"
+  },
+  "engines": {
+    "postgres": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1)",
+    "mysql": "MySQL 8.4.13",
+    "sqlite": "SQLite 3.53.4",
+    "sqlserver": "SQL Server b'16.0.4315.2'"
+  },
+  "summary": {
+    "checks": 43,
+    "passed": 43,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "scenario": "setup_file_loads",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "portable setup file loads expected row counts",
+      "rows": [
+        [
+          12,
+          10,
+          6,
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "self_contained_descendants",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          1,
+          "1"
+        ],
+        [
+          2,
+          "Computers",
+          2,
+          "1 > 2"
+        ],
+        [
+          4,
+          "Laptops",
+          3,
+          "1 > 2 > 4"
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          4,
+          "1 > 2 > 4 > 8"
+        ],
+        [
+          9,
+          "Ultrabooks",
+          4,
+          "1 > 2 > 4 > 9"
+        ],
+        [
+          5,
+          "Desktops",
+          3,
+          "1 > 2 > 5"
+        ],
+        [
+          3,
+          "Phones",
+          2,
+          "1 > 3"
+        ],
+        [
+          6,
+          "Smartphones",
+          3,
+          "1 > 3 > 6"
+        ],
+        [
+          10,
+          "Android",
+          4,
+          "1 > 3 > 6 > 10"
+        ],
+        [
+          11,
+          "iPhone",
+          4,
+          "1 > 3 > 6 > 11"
+        ],
+        [
+          7,
+          "Accessories",
+          3,
+          "1 > 3 > 7"
+        ],
+        [
+          12,
+          "Chargers",
+          4,
+          "1 > 3 > 7 > 12"
+        ]
+      ]
+    },
+    {
+      "scenario": "descendants",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "NULL",
+          "Electronics",
+          1
+        ],
+        [
+          2,
+          1,
+          "Computers",
+          2
+        ],
+        [
+          3,
+          1,
+          "Phones",
+          2
+        ],
+        [
+          4,
+          2,
+          "Laptops",
+          3
+        ],
+        [
+          5,
+          2,
+          "Desktops",
+          3
+        ],
+        [
+          6,
+          3,
+          "Smartphones",
+          3
+        ],
+        [
+          7,
+          3,
+          "Accessories",
+          3
+        ],
+        [
+          8,
+          4,
+          "Gaming Laptops",
+          4
+        ],
+        [
+          9,
+          4,
+          "Ultrabooks",
+          4
+        ],
+        [
+          10,
+          6,
+          "Android",
+          4
+        ],
+        [
+          11,
+          6,
+          "iPhone",
+          4
+        ],
+        [
+          12,
+          7,
+          "Chargers",
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "org_chart",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          4,
+          "Engineering Manager",
+          2,
+          1
+        ],
+        [
+          5,
+          "DevOps Lead",
+          2,
+          1
+        ],
+        [
+          7,
+          "Senior Developer",
+          4,
+          2
+        ],
+        [
+          8,
+          "Junior Developer",
+          4,
+          2
+        ],
+        [
+          9,
+          "DevOps Engineer",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "scenario": "ancestors",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          8,
+          "Gaming Laptops",
+          0
+        ],
+        [
+          4,
+          "Laptops",
+          1
+        ],
+        [
+          2,
+          "Computers",
+          2
+        ],
+        [
+          1,
+          "Electronics",
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "aggregation",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          0,
+          7,
+          7,
+          6049.93
+        ],
+        [
+          2,
+          "Computers",
+          0,
+          3,
+          3,
+          3999.97
+        ],
+        [
+          3,
+          "Phones",
+          0,
+          4,
+          4,
+          2049.96
+        ],
+        [
+          4,
+          "Laptops",
+          0,
+          2,
+          2,
+          3199.98
+        ],
+        [
+          5,
+          "Desktops",
+          1,
+          0,
+          1,
+          799.99
+        ],
+        [
+          6,
+          "Smartphones",
+          0,
+          2,
+          2,
+          1999.98
+        ],
+        [
+          7,
+          "Accessories",
+          1,
+          1,
+          2,
+          49.98
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          1,
+          0,
+          1,
+          1999.99
+        ],
+        [
+          9,
+          "Ultrabooks",
+          1,
+          0,
+          1,
+          1199.99
+        ],
+        [
+          10,
+          "Android",
+          1,
+          0,
+          1,
+          899.99
+        ],
+        [
+          11,
+          "iPhone",
+          1,
+          0,
+          1,
+          1099.99
+        ],
+        [
+          12,
+          "Chargers",
+          1,
+          0,
+          1,
+          29.99
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_wrong",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          320
+        ],
+        [
+          2,
+          "Child A",
+          145
+        ],
+        [
+          3,
+          "Child B",
+          170
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_correct",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          100,
+          220,
+          320
+        ],
+        [
+          2,
+          "Child A",
+          50,
+          55,
+          105
+        ],
+        [
+          3,
+          "Child B",
+          75,
+          40,
+          115
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25,
+          0,
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30,
+          0,
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40,
+          0,
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "bom",
+      "engine": "postgres",
+      "status": "pass",
+      "rows": [
+        [
+          "SUB-ASSY-A",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "SUB-ASSY-B",
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          "PART-X",
+          11,
+          2,
+          2,
+          2
+        ],
+        [
+          "PART-Y",
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          "PART-Z",
+          10,
+          1,
+          2,
+          2
+        ],
+        [
+          "RAW-MATERIAL-1",
+          22,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_substring_false_positive",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "clean tree marks node 2 as a cycle because id 2 is a substring of id 12",
+      "rows": [
+        [
+          1,
+          1,
+          "false",
+          "1"
+        ],
+        [
+          12,
+          2,
+          "false",
+          "1 -> 12"
+        ],
+        [
+          3,
+          3,
+          "false",
+          "1 -> 12 -> 3"
+        ],
+        [
+          2,
+          4,
+          "true",
+          "1 -> 12 -> 3 -> 2"
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_array_clean_control",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "clean tree has no cycle flags with typed array membership",
+      "rows": [
+        [
+          1,
+          1,
+          "false",
+          "1"
+        ],
+        [
+          12,
+          2,
+          "false",
+          "1 > 12"
+        ],
+        [
+          3,
+          3,
+          "false",
+          "1 > 12 > 3"
+        ],
+        [
+          2,
+          4,
+          "false",
+          "1 > 12 > 3 > 2"
+        ]
+      ]
+    },
+    {
+      "scenario": "ordering_depth_first",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "SEARCH returns all fixture rows in deterministic order",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          "{(1)}"
+        ],
+        [
+          2,
+          "Computers",
+          "{(1),(2)}"
+        ],
+        [
+          4,
+          "Laptops",
+          "{(1),(2),(4)}"
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          "{(1),(2),(4),(8)}"
+        ],
+        [
+          9,
+          "Ultrabooks",
+          "{(1),(2),(4),(9)}"
+        ],
+        [
+          5,
+          "Desktops",
+          "{(1),(2),(5)}"
+        ],
+        [
+          3,
+          "Phones",
+          "{(1),(3)}"
+        ],
+        [
+          6,
+          "Smartphones",
+          "{(1),(3),(6)}"
+        ],
+        [
+          10,
+          "Android",
+          "{(1),(3),(6),(10)}"
+        ],
+        [
+          11,
+          "iPhone",
+          "{(1),(3),(6),(11)}"
+        ],
+        [
+          7,
+          "Accessories",
+          "{(1),(3),(7)}"
+        ],
+        [
+          12,
+          "Chargers",
+          "{(1),(3),(7),(12)}"
+        ]
+      ]
+    },
+    {
+      "scenario": "ordering_breadth_first",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "SEARCH returns all fixture rows in deterministic order",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          "(0,1)"
+        ],
+        [
+          2,
+          "Computers",
+          "(1,2)"
+        ],
+        [
+          3,
+          "Phones",
+          "(1,3)"
+        ],
+        [
+          4,
+          "Laptops",
+          "(2,4)"
+        ],
+        [
+          5,
+          "Desktops",
+          "(2,5)"
+        ],
+        [
+          6,
+          "Smartphones",
+          "(2,6)"
+        ],
+        [
+          7,
+          "Accessories",
+          "(2,7)"
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          "(3,8)"
+        ],
+        [
+          9,
+          "Ultrabooks",
+          "(3,9)"
+        ],
+        [
+          10,
+          "Android",
+          "(3,10)"
+        ],
+        [
+          11,
+          "iPhone",
+          "(3,11)"
+        ],
+        [
+          12,
+          "Chargers",
+          "(3,12)"
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_guard_dirty_tree",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "dirty tree stops when id 1 repeats at depth 5; no earlier false positive",
+      "rows": [
+        [
+          1,
+          1,
+          "false",
+          "1"
+        ],
+        [
+          12,
+          2,
+          "false",
+          "1 > 12"
+        ],
+        [
+          3,
+          3,
+          "false",
+          "1 > 12 > 3"
+        ],
+        [
+          2,
+          4,
+          "false",
+          "1 > 12 > 3 > 2"
+        ],
+        [
+          1,
+          5,
+          "true",
+          "1 > 12 > 3 > 2 > 1"
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_array_dirty_tree",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "typed array path marks only the repeated root at depth 5",
+      "rows": [
+        [
+          1,
+          1,
+          "false",
+          "1"
+        ],
+        [
+          12,
+          2,
+          "false",
+          "1 > 12"
+        ],
+        [
+          3,
+          3,
+          "false",
+          "1 > 12 > 3"
+        ],
+        [
+          2,
+          4,
+          "false",
+          "1 > 12 > 3 > 2"
+        ],
+        [
+          1,
+          5,
+          "true",
+          "1 > 12 > 3 > 2 > 1"
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_native_postgres",
+      "engine": "postgres",
+      "status": "pass",
+      "assertion": "PostgreSQL CYCLE marks the repeated root at depth 5",
+      "rows": [
+        [
+          1,
+          1,
+          "false",
+          "{(1)}"
+        ],
+        [
+          12,
+          2,
+          "false",
+          "{(1),(12)}"
+        ],
+        [
+          3,
+          3,
+          "false",
+          "{(1),(12),(3)}"
+        ],
+        [
+          2,
+          4,
+          "false",
+          "{(1),(12),(3),(2)}"
+        ],
+        [
+          1,
+          5,
+          "true",
+          "{(1),(12),(3),(2),(1)}"
+        ]
+      ]
+    },
+    {
+      "scenario": "setup_file_loads",
+      "engine": "mysql",
+      "status": "pass",
+      "assertion": "portable setup file loads expected row counts",
+      "rows": [
+        [
+          12,
+          10,
+          6,
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "descendants",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "NULL",
+          "Electronics",
+          1
+        ],
+        [
+          2,
+          1,
+          "Computers",
+          2
+        ],
+        [
+          3,
+          1,
+          "Phones",
+          2
+        ],
+        [
+          4,
+          2,
+          "Laptops",
+          3
+        ],
+        [
+          5,
+          2,
+          "Desktops",
+          3
+        ],
+        [
+          6,
+          3,
+          "Smartphones",
+          3
+        ],
+        [
+          7,
+          3,
+          "Accessories",
+          3
+        ],
+        [
+          8,
+          4,
+          "Gaming Laptops",
+          4
+        ],
+        [
+          9,
+          4,
+          "Ultrabooks",
+          4
+        ],
+        [
+          10,
+          6,
+          "Android",
+          4
+        ],
+        [
+          11,
+          6,
+          "iPhone",
+          4
+        ],
+        [
+          12,
+          7,
+          "Chargers",
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "org_chart",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          4,
+          "Engineering Manager",
+          2,
+          1
+        ],
+        [
+          5,
+          "DevOps Lead",
+          2,
+          1
+        ],
+        [
+          7,
+          "Senior Developer",
+          4,
+          2
+        ],
+        [
+          8,
+          "Junior Developer",
+          4,
+          2
+        ],
+        [
+          9,
+          "DevOps Engineer",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "scenario": "ancestors",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          8,
+          "Gaming Laptops",
+          0
+        ],
+        [
+          4,
+          "Laptops",
+          1
+        ],
+        [
+          2,
+          "Computers",
+          2
+        ],
+        [
+          1,
+          "Electronics",
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "aggregation",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          0,
+          7,
+          7,
+          6049.93
+        ],
+        [
+          2,
+          "Computers",
+          0,
+          3,
+          3,
+          3999.97
+        ],
+        [
+          3,
+          "Phones",
+          0,
+          4,
+          4,
+          2049.96
+        ],
+        [
+          4,
+          "Laptops",
+          0,
+          2,
+          2,
+          3199.98
+        ],
+        [
+          5,
+          "Desktops",
+          1,
+          0,
+          1,
+          799.99
+        ],
+        [
+          6,
+          "Smartphones",
+          0,
+          2,
+          2,
+          1999.98
+        ],
+        [
+          7,
+          "Accessories",
+          1,
+          1,
+          2,
+          49.98
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          1,
+          0,
+          1,
+          1999.99
+        ],
+        [
+          9,
+          "Ultrabooks",
+          1,
+          0,
+          1,
+          1199.99
+        ],
+        [
+          10,
+          "Android",
+          1,
+          0,
+          1,
+          899.99
+        ],
+        [
+          11,
+          "iPhone",
+          1,
+          0,
+          1,
+          1099.99
+        ],
+        [
+          12,
+          "Chargers",
+          1,
+          0,
+          1,
+          29.99
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_wrong",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          320
+        ],
+        [
+          2,
+          "Child A",
+          145
+        ],
+        [
+          3,
+          "Child B",
+          170
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_correct",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          100,
+          220,
+          320
+        ],
+        [
+          2,
+          "Child A",
+          50,
+          55,
+          105
+        ],
+        [
+          3,
+          "Child B",
+          75,
+          40,
+          115
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25,
+          0,
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30,
+          0,
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40,
+          0,
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "bom",
+      "engine": "mysql",
+      "status": "pass",
+      "rows": [
+        [
+          "SUB-ASSY-A",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "SUB-ASSY-B",
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          "PART-X",
+          11,
+          2,
+          2,
+          2
+        ],
+        [
+          "PART-Y",
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          "PART-Z",
+          10,
+          1,
+          2,
+          2
+        ],
+        [
+          "RAW-MATERIAL-1",
+          22,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_guard_dirty_tree",
+      "engine": "mysql",
+      "status": "pass",
+      "assertion": "dirty tree stops when id 1 repeats at depth 5; no earlier false positive",
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          "|1|"
+        ],
+        [
+          12,
+          2,
+          0,
+          "|1|12|"
+        ],
+        [
+          3,
+          3,
+          0,
+          "|1|12|3|"
+        ],
+        [
+          2,
+          4,
+          0,
+          "|1|12|3|2|"
+        ],
+        [
+          1,
+          5,
+          1,
+          "|1|12|3|2|1|"
+        ]
+      ]
+    },
+    {
+      "scenario": "setup_file_loads",
+      "engine": "sqlite",
+      "status": "pass",
+      "assertion": "portable setup file loads expected row counts",
+      "rows": [
+        [
+          12,
+          10,
+          6,
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "descendants",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "NULL",
+          "Electronics",
+          1
+        ],
+        [
+          2,
+          1,
+          "Computers",
+          2
+        ],
+        [
+          3,
+          1,
+          "Phones",
+          2
+        ],
+        [
+          4,
+          2,
+          "Laptops",
+          3
+        ],
+        [
+          5,
+          2,
+          "Desktops",
+          3
+        ],
+        [
+          6,
+          3,
+          "Smartphones",
+          3
+        ],
+        [
+          7,
+          3,
+          "Accessories",
+          3
+        ],
+        [
+          8,
+          4,
+          "Gaming Laptops",
+          4
+        ],
+        [
+          9,
+          4,
+          "Ultrabooks",
+          4
+        ],
+        [
+          10,
+          6,
+          "Android",
+          4
+        ],
+        [
+          11,
+          6,
+          "iPhone",
+          4
+        ],
+        [
+          12,
+          7,
+          "Chargers",
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "org_chart",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          4,
+          "Engineering Manager",
+          2,
+          1
+        ],
+        [
+          5,
+          "DevOps Lead",
+          2,
+          1
+        ],
+        [
+          7,
+          "Senior Developer",
+          4,
+          2
+        ],
+        [
+          8,
+          "Junior Developer",
+          4,
+          2
+        ],
+        [
+          9,
+          "DevOps Engineer",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "scenario": "ancestors",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          8,
+          "Gaming Laptops",
+          0
+        ],
+        [
+          4,
+          "Laptops",
+          1
+        ],
+        [
+          2,
+          "Computers",
+          2
+        ],
+        [
+          1,
+          "Electronics",
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "aggregation",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          0,
+          7,
+          7,
+          6049.93
+        ],
+        [
+          2,
+          "Computers",
+          0,
+          3,
+          3,
+          3999.97
+        ],
+        [
+          3,
+          "Phones",
+          0,
+          4,
+          4,
+          2049.96
+        ],
+        [
+          4,
+          "Laptops",
+          0,
+          2,
+          2,
+          3199.98
+        ],
+        [
+          5,
+          "Desktops",
+          1,
+          0,
+          1,
+          799.99
+        ],
+        [
+          6,
+          "Smartphones",
+          0,
+          2,
+          2,
+          1999.98
+        ],
+        [
+          7,
+          "Accessories",
+          1,
+          1,
+          2,
+          49.98
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          1,
+          0,
+          1,
+          1999.99
+        ],
+        [
+          9,
+          "Ultrabooks",
+          1,
+          0,
+          1,
+          1199.99
+        ],
+        [
+          10,
+          "Android",
+          1,
+          0,
+          1,
+          899.99
+        ],
+        [
+          11,
+          "iPhone",
+          1,
+          0,
+          1,
+          1099.99
+        ],
+        [
+          12,
+          "Chargers",
+          1,
+          0,
+          1,
+          29.99
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_wrong",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          320
+        ],
+        [
+          2,
+          "Child A",
+          145
+        ],
+        [
+          3,
+          "Child B",
+          170
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_correct",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          100,
+          220,
+          320
+        ],
+        [
+          2,
+          "Child A",
+          50,
+          55,
+          105
+        ],
+        [
+          3,
+          "Child B",
+          75,
+          40,
+          115
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25,
+          0,
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30,
+          0,
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40,
+          0,
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "bom",
+      "engine": "sqlite",
+      "status": "pass",
+      "rows": [
+        [
+          "SUB-ASSY-A",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "SUB-ASSY-B",
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          "PART-X",
+          11,
+          2,
+          2,
+          2
+        ],
+        [
+          "PART-Y",
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          "PART-Z",
+          10,
+          1,
+          2,
+          2
+        ],
+        [
+          "RAW-MATERIAL-1",
+          22,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_guard_dirty_tree",
+      "engine": "sqlite",
+      "status": "pass",
+      "assertion": "dirty tree stops when id 1 repeats at depth 5; no earlier false positive",
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          "|1|"
+        ],
+        [
+          12,
+          2,
+          0,
+          "|1|12|"
+        ],
+        [
+          3,
+          3,
+          0,
+          "|1|12|3|"
+        ],
+        [
+          2,
+          4,
+          0,
+          "|1|12|3|2|"
+        ],
+        [
+          1,
+          5,
+          1,
+          "|1|12|3|2|1|"
+        ]
+      ]
+    },
+    {
+      "scenario": "setup_file_loads",
+      "engine": "sqlserver",
+      "status": "pass",
+      "assertion": "portable setup file loads expected row counts",
+      "rows": [
+        [
+          12,
+          10,
+          6,
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "descendants",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "NULL",
+          "Electronics",
+          1
+        ],
+        [
+          2,
+          1,
+          "Computers",
+          2
+        ],
+        [
+          3,
+          1,
+          "Phones",
+          2
+        ],
+        [
+          4,
+          2,
+          "Laptops",
+          3
+        ],
+        [
+          5,
+          2,
+          "Desktops",
+          3
+        ],
+        [
+          6,
+          3,
+          "Smartphones",
+          3
+        ],
+        [
+          7,
+          3,
+          "Accessories",
+          3
+        ],
+        [
+          8,
+          4,
+          "Gaming Laptops",
+          4
+        ],
+        [
+          9,
+          4,
+          "Ultrabooks",
+          4
+        ],
+        [
+          10,
+          6,
+          "Android",
+          4
+        ],
+        [
+          11,
+          6,
+          "iPhone",
+          4
+        ],
+        [
+          12,
+          7,
+          "Chargers",
+          4
+        ]
+      ]
+    },
+    {
+      "scenario": "org_chart",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          4,
+          "Engineering Manager",
+          2,
+          1
+        ],
+        [
+          5,
+          "DevOps Lead",
+          2,
+          1
+        ],
+        [
+          7,
+          "Senior Developer",
+          4,
+          2
+        ],
+        [
+          8,
+          "Junior Developer",
+          4,
+          2
+        ],
+        [
+          9,
+          "DevOps Engineer",
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "scenario": "ancestors",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          8,
+          "Gaming Laptops",
+          0
+        ],
+        [
+          4,
+          "Laptops",
+          1
+        ],
+        [
+          2,
+          "Computers",
+          2
+        ],
+        [
+          1,
+          "Electronics",
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "aggregation",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Electronics",
+          0,
+          7,
+          7,
+          6049.93
+        ],
+        [
+          2,
+          "Computers",
+          0,
+          3,
+          3,
+          3999.97
+        ],
+        [
+          3,
+          "Phones",
+          0,
+          4,
+          4,
+          2049.96
+        ],
+        [
+          4,
+          "Laptops",
+          0,
+          2,
+          2,
+          3199.98
+        ],
+        [
+          5,
+          "Desktops",
+          1,
+          0,
+          1,
+          799.99
+        ],
+        [
+          6,
+          "Smartphones",
+          0,
+          2,
+          2,
+          1999.98
+        ],
+        [
+          7,
+          "Accessories",
+          1,
+          1,
+          2,
+          49.98
+        ],
+        [
+          8,
+          "Gaming Laptops",
+          1,
+          0,
+          1,
+          1999.99
+        ],
+        [
+          9,
+          "Ultrabooks",
+          1,
+          0,
+          1,
+          1199.99
+        ],
+        [
+          10,
+          "Android",
+          1,
+          0,
+          1,
+          899.99
+        ],
+        [
+          11,
+          "iPhone",
+          1,
+          0,
+          1,
+          1099.99
+        ],
+        [
+          12,
+          "Chargers",
+          1,
+          0,
+          1,
+          29.99
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_wrong",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          320
+        ],
+        [
+          2,
+          "Child A",
+          145
+        ],
+        [
+          3,
+          "Child B",
+          170
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "rollup_correct",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          1,
+          "Root",
+          100,
+          220,
+          320
+        ],
+        [
+          2,
+          "Child A",
+          50,
+          55,
+          105
+        ],
+        [
+          3,
+          "Child B",
+          75,
+          40,
+          115
+        ],
+        [
+          4,
+          "Grandchild A1",
+          25,
+          0,
+          25
+        ],
+        [
+          5,
+          "Grandchild A2",
+          30,
+          0,
+          30
+        ],
+        [
+          6,
+          "Grandchild B1",
+          40,
+          0,
+          40
+        ]
+      ]
+    },
+    {
+      "scenario": "bom",
+      "engine": "sqlserver",
+      "status": "pass",
+      "rows": [
+        [
+          "SUB-ASSY-A",
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          "SUB-ASSY-B",
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          "PART-X",
+          11,
+          2,
+          2,
+          2
+        ],
+        [
+          "PART-Y",
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          "PART-Z",
+          10,
+          1,
+          2,
+          2
+        ],
+        [
+          "RAW-MATERIAL-1",
+          22,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "scenario": "cycle_guard_dirty_tree",
+      "engine": "sqlserver",
+      "status": "pass",
+      "assertion": "dirty tree stops when id 1 repeats at depth 5; no earlier false positive",
+      "rows": [
+        [
+          1,
+          1,
+          0,
+          "|1|"
+        ],
+        [
+          12,
+          2,
+          0,
+          "|1|12|"
+        ],
+        [
+          3,
+          3,
+          0,
+          "|1|12|3|"
+        ],
+        [
+          2,
+          4,
+          0,
+          "|1|12|3|2|"
+        ],
+        [
+          1,
+          5,
+          1,
+          "|1|12|3|2|1|"
+        ]
+      ]
+    }
+  ]
+}

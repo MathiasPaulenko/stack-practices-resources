@@ -2,62 +2,61 @@
 
 Companion code for [Recursive CTEs for Hierarchical Data Queries](https://stackpractices.com/recipes/sql-cte-recursive-hierarchy/).
 
+This repository is a small verification lab, not just a bag of SQL snippets. The same logical fixture is loaded into PostgreSQL, MySQL, SQLite, and SQL Server; `run_harness.py` then compares exact outputs for tree traversal, org charts, aggregation, rollups, BOM explosion, ordering, and cycle detection.
+
+## Quick start
+
+Requirements: Docker with Compose, Python 3.10+, and pip.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+docker compose up -d --wait
+python run_harness.py
+```
+
+Expected final line:
+
+```text
+recursive CTE harness: 43/43 checks passed
+```
+
+The harness writes `results/harness-results.json` with engine versions, the command, methodology, and every actual row it compared.
+
+## Benchmark
+
+```bash
+python run_benchmark.py
+python generate_visuals.py
+python generate_engine_matrix.py
+```
+
+This produces:
+
+- `results/benchmark.json` — PostgreSQL 16 index/no-index measurements at 1k, 10k, and 100k rows. Each timing is the median `Execution Time` from seven `EXPLAIN (ANALYZE)` runs after two warmups.
+- `results/engine-matrix.json` — executed versus docs-only dialect support.
+- `results/sql-cte-index-benchmark*.svg` — desktop and mobile charts in English and Spanish.
+
+The benchmark is a local container comparison. It is useful for understanding the shape of the problem, not as a production SLA.
+
 ## Files
 
-| File | Description |
+| Path | Description |
 | --- | --- |
-| `setup_test_data.sql` | Test data for all examples (categories, employees, products, nodes, BOM) |
-| `01_basic_recursive_cte.sql` | Basic recursive CTE structure |
-| `02_org_chart.sql` | Org chart: all reports of a specific manager |
-| `03_category_tree.sql` | Category tree with full path |
-| `04_ancestors_bottom_up.sql` | Find all ancestors (bottom-up traversal) |
-| `05_aggregation_hierarchy.sql` | Aggregating across hierarchy |
-| `06_rollup.sql` | Roll-up: sum child values to ancestors using path containment |
-| `07_cycle_detection.sql` | Cycle detection with path tracking |
-| `08_depth_limit.sql` | Limiting recursion depth |
-| `09_bill_of_materials.sql` | Bill of materials explosion |
-| `10_postgresql_array_path.sql` | PostgreSQL: using ARRAY for path with cycle prevention |
-| `11_mysql_recursive.sql` | MySQL 8.0+: recursive CTE syntax |
-| `12_sql_server_no_recursive.sql` | SQL Server: no RECURSIVE keyword, OPTION (MAXRECURSION) |
-| `13_snowflake_connect_by.sql` | Snowflake: using CONNECT BY (alternative) |
+| `setup_test_data.sql` | Portable logical fixture using plain `INT`, `VARCHAR`, and `DECIMAL` types |
+| `queries/` | Canonical SQL files executed by the harness |
+| `run_harness.py` | Multi-engine correctness harness and expected outputs |
+| `run_benchmark.py` | PostgreSQL index/no-index benchmark |
+| `generate_engine_matrix.py` | Builds `results/engine-matrix.json` |
+| `generate_visuals.py` | Generates the SVG benchmark charts |
+| `docker-compose.yml` | PostgreSQL 16, MySQL 8.4, and SQL Server 2022 test containers |
+| `requirements.txt` | Python database drivers |
+| `01_*.sql` through `13_*.sql` | Interactive examples kept for browsing; the harness-validated source of truth is `queries/` |
 
-## Requirements
-
-- PostgreSQL 16+ (recommended for testing, supports all examples)
-- MySQL 8.0+ (for `11_mysql_recursive.sql`)
-- SQL Server 2019+ (for `12_sql_server_no_recursive.sql`)
-- Snowflake (for `13_snowflake_connect_by.sql`)
-- SQLite 3.8.4+ (supports recursive CTEs, but no SERIAL type — modify schema)
-
-## Running
-
-### PostgreSQL
-
-```bash
-# Create database
-createdb testdb
-
-# Load test data
-psql -d testdb -f setup_test_data.sql
-
-# Run any example
-psql -d testdb -f 01_basic_recursive_cte.sql
-```
-
-### MySQL 8.0+
-
-```bash
-mysql -u root -p -e "CREATE DATABASE testdb"
-mysql -u root -p testdb < setup_test_data.sql
-mysql -u root -p testdb < 11_mysql_recursive.sql
-```
-
-### SQL Server
-
-```bash
-sqlcmd -S localhost -d testdb -i setup_test_data.sql -E
-sqlcmd -S localhost -d testdb -i 12_sql_server_no_recursive.sql -E
-```
+Snowflake appears in the matrix as `docs-only`: its recursive `WITH` and `CONNECT BY` syntax is documented, but this harness does not claim to have executed it.
 
 ## License
 

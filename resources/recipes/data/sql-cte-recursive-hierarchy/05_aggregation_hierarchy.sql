@@ -1,24 +1,32 @@
--- Aggregating across hierarchy.
--- Run: psql -d testdb -f setup_test_data.sql && psql -d testdb -f 05_aggregation_hierarchy.sql
+-- Category aggregation that separates own products from descendant products.
+-- Mirrors queries/aggregation.sql, which is executed by run_harness.py.
+-- Load setup_test_data.sql first when running this file interactively.
 
-WITH RECURSIVE category_tree AS (
-    SELECT id, parent_id, name, 1 AS depth
+WITH RECURSIVE category_descendants AS (
+    SELECT id AS root_category_id, id AS category_id
     FROM categories
-    WHERE parent_id IS NULL
 
     UNION ALL
 
-    SELECT c.id, c.parent_id, c.name, ct.depth + 1
+    SELECT cd.root_category_id, c.id
     FROM categories c
-    INNER JOIN category_tree ct ON c.parent_id = ct.id
+    INNER JOIN category_descendants cd ON c.parent_id = cd.category_id
 )
 SELECT
-    ct.id,
-    ct.name,
-    ct.depth,
-    COUNT(p.id) AS product_count,
-    COALESCE(SUM(p.price), 0) AS total_value
-FROM category_tree ct
-LEFT JOIN products p ON p.category_id = ct.id
-GROUP BY ct.id, ct.name, ct.depth
-ORDER BY ct.depth, ct.name;
+    c.id,
+    c.name,
+    SUM(CASE
+        WHEN p.id IS NOT NULL AND p.category_id = c.id THEN 1
+        ELSE 0
+    END) AS own_product_count,
+    SUM(CASE
+        WHEN p.id IS NOT NULL AND p.category_id <> c.id THEN 1
+        ELSE 0
+    END) AS descendant_product_count,
+    COUNT(p.id) AS total_product_count,
+    ROUND(COALESCE(SUM(p.price), 0), 2) AS total_value_including_descendants
+FROM category_descendants cd
+INNER JOIN categories c ON c.id = cd.root_category_id
+LEFT JOIN products p ON p.category_id = cd.category_id
+GROUP BY c.id, c.name
+ORDER BY c.id;

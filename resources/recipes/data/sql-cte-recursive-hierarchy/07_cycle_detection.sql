@@ -1,14 +1,15 @@
--- Cycle detection in recursive traversal.
--- Run: psql -d testdb -f setup_test_data.sql && psql -d testdb -f 07_cycle_detection.sql
+-- PostgreSQL typed-array cycle detection. Run setup first, then create a cycle with: UPDATE graph_nodes SET parent_id = 2 WHERE id = 1;
+-- Mirrors queries/cycle_array_postgres.sql, which is executed by run_harness.py.
+-- Load setup_test_data.sql first when running this file interactively.
 
 WITH RECURSIVE traversal AS (
     SELECT
         id,
         parent_id,
-        CAST(id AS VARCHAR(1000)) AS path,
+        ARRAY[id] AS path,
         1 AS depth,
         false AS has_cycle
-    FROM nodes
+    FROM graph_nodes
     WHERE id = 1
 
     UNION ALL
@@ -16,16 +17,18 @@ WITH RECURSIVE traversal AS (
     SELECT
         n.id,
         n.parent_id,
-        t.path || ' -> ' || CAST(n.id AS VARCHAR),
+        t.path || n.id,
         t.depth + 1,
-        POSITION(CAST(n.id AS VARCHAR) IN t.path) > 0 AS has_cycle
-    FROM nodes n
+        n.id = ANY(t.path)
+    FROM graph_nodes n
     INNER JOIN traversal t ON n.parent_id = t.id
-    WHERE t.has_cycle = false
-    AND t.depth < 100  -- Safety limit
+    WHERE NOT t.has_cycle
+      AND t.depth < 20
 )
-SELECT * FROM traversal WHERE has_cycle = true;
-
--- If no cycles exist in test data, this returns empty.
--- To test cycle detection, insert a cycle:
--- UPDATE nodes SET parent_id = 4 WHERE id = 1;  -- Creates cycle: 1→2→4→1
+SELECT
+    id,
+    depth,
+    has_cycle,
+    array_to_string(path, ' > ') AS path
+FROM traversal
+ORDER BY depth, id;

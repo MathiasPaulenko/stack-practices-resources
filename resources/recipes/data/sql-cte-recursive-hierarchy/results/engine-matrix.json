@@ -1,0 +1,59 @@
+{
+  "methodology": {
+    "date": "2026-12-16",
+    "command": "docker compose up -d --wait && python run_harness.py",
+    "executed_checks": {
+      "checks": 43,
+      "passed": 43,
+      "failed": 0
+    },
+    "meaning": "executed means the shared fixture produced byte-equivalent canonical outputs in run_harness.py; docs-only means syntax is documented but unverified here"
+  },
+  "rows": [
+    {
+      "engine": "PostgreSQL 16",
+      "status": "executed",
+      "recursive_keyword": "WITH RECURSIVE",
+      "recursion_guard": "depth predicate; no small engine default cap",
+      "path_type": "typed arrays; string paths also work",
+      "native_order_cycle": "SEARCH and CYCLE since PostgreSQL 14",
+      "notes": "reference dialect for the page; array membership avoids substring false positives"
+    },
+    {
+      "engine": "MySQL 8.4",
+      "status": "executed",
+      "recursive_keyword": "WITH RECURSIVE",
+      "recursion_guard": "cte_max_recursion_depth, default 1000; depth predicate",
+      "path_type": "delimited strings; no array type",
+      "native_order_cycle": "no SEARCH/CYCLE clause",
+      "notes": "use CONCAT; || is not portable string concatenation in default SQL modes"
+    },
+    {
+      "engine": "SQLite 3.x",
+      "status": "executed",
+      "recursive_keyword": "WITH RECURSIVE accepted; RECURSIVE is optional",
+      "recursion_guard": "depth predicate; no small engine default cap",
+      "path_type": "delimited strings; no array type",
+      "native_order_cycle": "no SEARCH/CYCLE clause",
+      "notes": "embedded copy in the harness; DECIMAL behaves differently, so expected values are canonicalized"
+    },
+    {
+      "engine": "SQL Server 2022",
+      "status": "executed",
+      "recursive_keyword": "WITH (omit RECURSIVE)",
+      "recursion_guard": "OPTION (MAXRECURSION n); default 100",
+      "path_type": "delimited strings; no array type",
+      "native_order_cycle": "no SEARCH/CYCLE clause",
+      "notes": "string concatenation needs explicit CAST/CONVERT types; MAXRECURSION 0 removes the safety net"
+    },
+    {
+      "engine": "Snowflake",
+      "status": "docs-only",
+      "recursive_keyword": "documents recursive WITH and CONNECT BY",
+      "recursion_guard": "check the current account/docs before relying on a limit",
+      "path_type": "CONNECT BY exposes SYS_CONNECT_BY_PATH",
+      "native_order_cycle": "CONNECT BY syntax; not executed here",
+      "notes": "included because search demand is real, but no Snowflake account was available to this harness"
+    }
+  ]
+}
