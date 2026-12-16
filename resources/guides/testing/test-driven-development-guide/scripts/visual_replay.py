@@ -44,7 +44,7 @@ def main() -> int:
     parser.add_argument(
         "--pace",
         type=float,
-        default=0.0,
+        default=0.12,
         help="seconds to pause between visible red and green beats",
     )
     args = parser.parse_args()
@@ -53,7 +53,7 @@ def main() -> int:
     previous_green: Path | None = None
 
     print("TDD replay: order pricing")
-    print(f"{MUTED}10 real pytest cycles · plugin autoload disabled{RESET}")
+    print(f"{MUTED}10 pytest cycles · plugins disabled{RESET}")
     print()
     time.sleep(args.pace)
 
@@ -93,7 +93,7 @@ def main() -> int:
             print(failure, file=sys.stderr)
         return 1
 
-    print("10/10 cycles: every red failed, every green passed")
+    print("10/10 cycles: red failed, green passed")
     return 0
 
 
