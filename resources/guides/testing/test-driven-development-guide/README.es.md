@@ -77,7 +77,7 @@ python scripts/measure_feedback.py
 python scripts/render_feedback_chart.py
 ```
 
-Si Maven no está en `PATH`, define primero `MAVEN_CMD` apuntando al ejecutable. La medición versionada usó hyperfine 2.0.0, 3 ejecuciones de calentamiento y 15 ejecuciones medidas por suite en Windows 11 con un AMD Ryzen 9 9950X3D:
+Si Maven no está en `PATH`, define primero `MAVEN_CMD` apuntando al ejecutable (`mvn.cmd` en Windows). La medición de pytest desactiva la autocarga de plugins con `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` para que los plugins instalados globalmente no formen parte del tiempo de feedback del artefacto. La medición versionada usó hyperfine 2.0.0, 3 ejecuciones de calentamiento y 15 ejecuciones medidas por suite en Windows 11 con un AMD Ryzen 9 9950X3D:
 
 | Suite | Media wall-clock |
 |---|---:|

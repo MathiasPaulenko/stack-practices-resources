@@ -77,7 +77,7 @@ python scripts/measure_feedback.py
 python scripts/render_feedback_chart.py
 ```
 
-If Maven is not on `PATH`, point `MAVEN_CMD` at the executable first. The committed measurement used hyperfine 2.0.0, 3 warmups and 15 measured runs per suite on Windows 11 with an AMD Ryzen 9 9950X3D:
+If Maven is not on `PATH`, point `MAVEN_CMD` at the executable first (`mvn.cmd` on Windows). The pytest measurement disables plugin autoload with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` so globally installed plugins do not become part of the artifact's feedback time. The committed measurement used hyperfine 2.0.0, 3 warmups and 15 measured runs per suite on Windows 11 with an AMD Ryzen 9 9950X3D:
 
 | Suite | Mean wall-clock |
 |---|---:|

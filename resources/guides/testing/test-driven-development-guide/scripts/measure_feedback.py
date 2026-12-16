@@ -5,8 +5,10 @@ from __future__ import annotations
 import json
 import os
 import platform
+import re
 import subprocess
 import tempfile
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,8 +56,76 @@ def summarize(result: dict) -> dict:
     }
 
 
+def command_text(command: str) -> str:
+    result = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=20)
+    return (result.stdout + result.stderr).strip()
+
+
+def java_version() -> str:
+    try:
+        output = command_text("java -version")
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    version = re.search(r'version "([^"]+)"', output)
+    if version and "OpenJDK" in output:
+        return f"OpenJDK {version.group(1)}"
+    if version:
+        return version.group(1)
+    return output.splitlines()[0] if output else "unknown"
+
+
+def maven_version(maven_cmd: str) -> str:
+    command = f'"{maven_cmd}" --version' if maven_cmd != "mvn" else "mvn --version"
+    try:
+        output = command_text(command)
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    version = re.search(r"Apache Maven ([^\s]+)", output)
+    return f"Apache Maven {version.group(1)}" if version else "unknown"
+
+
+def node_version() -> str:
+    try:
+        output = command_text("node --version")
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    return output.splitlines()[0] if output else "unknown"
+
+
+def processor_name() -> str:
+    if platform.system() == "Windows":
+        try:
+            output = command_text(
+                'powershell -NoProfile -Command "(Get-CimInstance Win32_Processor).Name"'
+            )
+            if output:
+                return output.splitlines()[0].strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    if platform.system() == "Linux":
+        cpuinfo = Path("/proc/cpuinfo")
+        if cpuinfo.exists():
+            match = re.search(
+                r"^model name\s*:\s*(.+)$",
+                cpuinfo.read_text(encoding="utf-8", errors="ignore"),
+                re.M,
+            )
+            if match:
+                return match.group(1).strip()
+    return platform.processor() or platform.machine() or "unknown"
+
+
 def main() -> int:
     maven_cmd = os.environ.get("MAVEN_CMD", "mvn")
+    is_windows_custom_maven = (
+        platform.system() == "Windows"
+        and maven_cmd != "mvn"
+        and not maven_cmd.lower().endswith((".cmd", ".bat", ".exe"))
+    )
+    if is_windows_custom_maven:
+        cmd_candidate = Path(maven_cmd + ".cmd")
+        if cmd_candidate.exists():
+            maven_cmd = str(cmd_candidate)
     measurements = [
         {
             "language": "Python",
@@ -81,28 +151,29 @@ def main() -> int:
     rows = []
     for item in measurements:
         result = hyperfine(item["command"], item["cwd"], item.get("env_assignment"))
-        rows.append(
-            {
-                "language": item["language"],
-                "runner": item["runner"],
-                "command": item["command"] if item["language"] != "Java" else "mvn -q test",
-                **summarize(result),
-            }
-        )
+        row = {
+            "language": item["language"],
+            "runner": item["runner"],
+            "command": item["command"] if item["language"] != "Java" else "mvn -q test",
+            **summarize(result),
+        }
+        if item.get("env_assignment"):
+            row["environment_variables"] = item["env_assignment"]
+        rows.append(row)
 
     payload = {
         "artifact": "order-pricing-feedback-times",
         "methodology": {
-            "date": "2026-12-16",
+            "date": date.today().isoformat(),
             "runs_per_suite": RUNS,
             "warmup_runs": WARMUP,
             "environment": {
                 "os": f"{platform.system()} {platform.release()}",
                 "python": platform.python_version(),
-                "java": "OpenJDK 21.0.13.1",
-                "maven": "Apache Maven 3.9.9",
-                "node": "v26.13.1",
-                "processor": "AMD Ryzen 9 9950X3D 16-Core Processor",
+                "java": java_version(),
+                "maven": maven_version(maven_cmd),
+                "node": node_version(),
+                "processor": processor_name(),
             },
             "meaning": "Wall-clock time of the complete local test command, including process and build-tool startup. It measures the feedback loop of this toy artifact on one machine; it is not a language benchmark.",
         },

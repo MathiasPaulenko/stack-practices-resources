@@ -23,19 +23,19 @@ COLORS = {"Python": PYTHON, "JavaScript": JS, "Java": JAVA}
 LABELS = {
     "en": {
         "title": "The TDD feedback loop, measured",
-        "subtitle": "Mean wall-clock time for the 11-test pricing suite · 15 runs per suite",
-        "note": "Includes process and build-tool startup. This is one toy artifact on one Windows 11 machine, not a language benchmark.",
+        "subtitle": "Mean wall-clock time for the pricing test suites · 15 runs per suite",
+        "note": "Includes startup. Pytest plugin autoload is disabled. One machine, not a language benchmark.",
         "seconds": "seconds",
         "stddev": "σ",
-        "footer": "Measured 2026-12-16 · pytest 9.2.0 · Vitest 5.1.2 · JUnit 6.1.3/Maven 3.9.9",
+        "footer": "Measured {date} · pytest 9.2.0 · Vitest 5.1.2 · JUnit 6.1.3/Maven 3.9.9",
     },
     "es": {
         "title": "El ciclo de feedback de TDD, medido",
-        "subtitle": "Tiempo medio wall-clock de la suite de pricing de 11 tests · 15 corridas por suite",
-        "note": "Incluye arranque del proceso y del build tool. Es un artefacto pequeño en una máquina Windows 11, no un benchmark de lenguajes.",
+        "subtitle": "Tiempo medio wall-clock de las suites de pricing · 15 corridas por suite",
+        "note": "Incluye arranque. Autocarga de plugins de pytest desactivada. Una máquina, no una comparativa.",
         "seconds": "segundos",
         "stddev": "σ",
-        "footer": "Medido el 2026-12-16 · pytest 9.2.0 · Vitest 5.1.2 · JUnit 6.1.3/Maven 3.9.9",
+        "footer": "Medido el {date} · pytest 9.2.0 · Vitest 5.1.2 · JUnit 6.1.3/Maven 3.9.9",
     },
 }
 
@@ -72,8 +72,8 @@ def fmt_seconds(value: float, lang: str) -> str:
     return rendered.replace(".", ",") if lang == "es" else rendered
 
 
-def render(rows: list[dict], lang: str, mobile: bool) -> str:
-    labels = LABELS[lang]
+def render(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str:
+    labels = {**LABELS[lang], "footer": LABELS[lang]["footer"].format(date=measured_date)}
     width = 390 if mobile else 780
     height = 430 if mobile else 380
     chart_x = 112 if mobile else 132
@@ -140,11 +140,12 @@ def render(rows: list[dict], lang: str, mobile: bool) -> str:
 def main() -> int:
     payload = json.loads(DATA.read_text(encoding="utf-8"))
     rows = payload["results"]
+    measured_date = payload["methodology"]["date"]
     RESULTS.mkdir(exist_ok=True)
     for lang in ["en", "es"]:
         suffix = ".es" if lang == "es" else ""
-        (RESULTS / f"tdd-feedback-loop{suffix}.svg").write_text(render(rows, lang, False), encoding="utf-8", newline="\n")
-        (RESULTS / f"tdd-feedback-loop-mobile{suffix}.svg").write_text(render(rows, lang, True), encoding="utf-8", newline="\n")
+        (RESULTS / f"tdd-feedback-loop{suffix}.svg").write_text(render(rows, lang, False, measured_date), encoding="utf-8", newline="\n")
+        (RESULTS / f"tdd-feedback-loop-mobile{suffix}.svg").write_text(render(rows, lang, True, measured_date), encoding="utf-8", newline="\n")
     print("rendered 4 SVG files")
     return 0
 

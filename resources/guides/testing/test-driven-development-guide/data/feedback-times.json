@@ -22,7 +22,8 @@
       "mean_seconds": 0.391,
       "stddev_seconds": 0.043,
       "min_seconds": 0.3601,
-      "max_seconds": 0.5164
+      "max_seconds": 0.5164,
+      "environment_variables": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1"
     },
     {
       "language": "JavaScript",
