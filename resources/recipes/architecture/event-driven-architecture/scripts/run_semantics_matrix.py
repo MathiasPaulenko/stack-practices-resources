@@ -580,26 +580,44 @@ def run_eventbridge_drill(events):
     if target_response["FailedEntryCount"] != 0:
         raise AssertionError(f"EventBridge target setup failed: {target_response}")
 
-    event = events[0]
-    put_response = events_client.put_events(Entries=[{
-        "EventBusName": "orders-bus",
-        "Source": "lab.order-service",
-        "DetailType": EVENT_TYPE,
-        "Detail": json.dumps(event, separators=(",", ":"), sort_keys=True),
-    }])
-    if put_response["FailedEntryCount"] != 0:
-        raise AssertionError(f"EventBridge put_events failed: {put_response}")
+    def put_order_events(batch):
+        response = events_client.put_events(Entries=[{
+            "EventBusName": "orders-bus",
+            "Source": "lab.order-service",
+            "DetailType": EVENT_TYPE,
+            "Detail": json.dumps(event, separators=(",", ":"), sort_keys=True),
+        } for event in batch])
+        if response["FailedEntryCount"] != 0:
+            raise AssertionError(f"EventBridge put_events failed: {response}")
+        return response
 
-    inventory_message = receive_sqs_message(sqs, queues["eda-inventory"], delete=False)
-    billing_message = receive_sqs_message(sqs, queues["eda-billing"], delete=True)
-    inventory_body = json.loads(inventory_message["Body"])
-    billing_body = json.loads(billing_message["Body"])
+    put_response = put_order_events(events)
+    inventory_messages = [
+        receive_sqs_message(sqs, queues["eda-inventory"], delete=True)
+        for _ in events
+    ]
+    billing_messages = [
+        receive_sqs_message(sqs, queues["eda-billing"], delete=True)
+        for _ in events
+    ]
+    expected_ids = sorted(event["id"] for event in events)
+    inventory_ids = sorted(json.loads(message["Body"])["detail"]["id"] for message in inventory_messages)
+    billing_ids = sorted(json.loads(message["Body"])["detail"]["id"] for message in billing_messages)
+    matched = inventory_ids == expected_ids and billing_ids == expected_ids
     lines.append(
-        "fanout inventory=1 billing=1 "
+        f"fanout inventory={len(inventory_messages)} billing={len(billing_messages)} "
         f"failedTargetCount={put_response['FailedEntryCount']} "
-        f"detailIds={inventory_body['detail']['id']},{billing_body['detail']['id']}"
+        f"matchedDetailIds={str(matched).lower()}"
     )
+    if not matched:
+        raise AssertionError(
+            f"EventBridge fan-out ids diverged: inventory={inventory_ids} billing={billing_ids}"
+        )
 
+    # Redelivery is easier to read with one message in the queue: the second
+    # receive must be the same message, not another member of the batch.
+    put_order_events([events[0]])
+    inventory_message = receive_sqs_message(sqs, queues["eda-inventory"], delete=False)
     first_receive_count = int(inventory_message["Attributes"]["ApproximateReceiveCount"])
     first_message_id = inventory_message["MessageId"]
     time.sleep(2)
@@ -613,7 +631,11 @@ def run_eventbridge_drill(events):
         raise AssertionError("SQS redelivery drill failed")
 
     evidence = {
-        "fanout": {"inventory": 1, "billing": 1},
+        "fanout": {
+            "inventory": len(inventory_messages),
+            "billing": len(billing_messages),
+        },
+        "matchedDetailIds": matched,
         "sqsRedelivered": same_message,
         "receiveCounts": [first_receive_count, second_receive_count],
     }

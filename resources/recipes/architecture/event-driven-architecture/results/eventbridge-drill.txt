@@ -1,3 +1,3 @@
 EVENTBRIDGE DRILL
-fanout inventory=1 billing=1 failedTargetCount=0 detailIds=order-1001-1,order-1001-1
+fanout inventory=6 billing=6 failedTargetCount=0 matchedDetailIds=true
 sqs-redelivery sameMessage=true receiveCounts=1->2

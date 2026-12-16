@@ -56,9 +56,10 @@
   "scenarios": {
     "eventbridge": {
       "fanout": {
-        "billing": 1,
-        "inventory": 1
+        "billing": 6,
+        "inventory": 6
       },
+      "matchedDetailIds": true,
       "receiveCounts": [
         1,
         2
