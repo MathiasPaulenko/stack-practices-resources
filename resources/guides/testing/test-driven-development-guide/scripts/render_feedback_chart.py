@@ -75,11 +75,11 @@ def fmt_seconds(value: float, lang: str) -> str:
 def render(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str:
     labels = {**LABELS[lang], "footer": LABELS[lang]["footer"].format(date=measured_date)}
     width = 390 if mobile else 780
-    height = 430 if mobile else 380
+    height = 490 if mobile else 380
     chart_x = 112 if mobile else 132
     chart_w = width - chart_x - (44 if mobile else 92)
-    first_y = 112 if mobile else 106
-    lane_gap = 64 if mobile else 58
+    first_y = 118 if mobile else 106
+    lane_gap = 66 if mobile else 58
     bar_h = 27 if mobile else 25
     max_value = max(row["mean_seconds"] + row["stddev_seconds"] for row in rows) * 1.12
 
@@ -93,9 +93,9 @@ def render(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str
         f'<rect width="{width}" height="{height}" rx="16" fill="#ffffff"/>',
         text(24, 38, labels["title"], 17 if mobile else 20, 780),
     ]
-    subtitle_lines = wrap_text(labels["subtitle"], 47 if mobile else 82)
+    subtitle_lines = wrap_text(labels["subtitle"], 43 if mobile else 82)
     for index, line in enumerate(subtitle_lines):
-        parts.append(text(24, 59 + index * 15, line, 11.5 if mobile else 12.5, 450, MUTED))
+        parts.append(text(24, 59 + index * 16, line, 12.8 if mobile else 12.5, 450, MUTED))
 
     for tick in [0, 0.5, 1.0, 1.5, 2.0, 2.5]:
         if tick > max_value:
@@ -103,14 +103,14 @@ def render(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str
         x = sx(tick)
         parts.append(f'<line x1="{x:.1f}" y1="{first_y - 18}" x2="{x:.1f}" y2="{first_y + lane_gap * len(rows) - 12}" stroke="{GRID}" stroke-width="1"/>')
         label = fmt_seconds(tick, lang).replace("s", "")
-        parts.append(text(x, first_y + lane_gap * len(rows) + 8, label, 10.5, 450, MUTED, "middle"))
+        parts.append(text(x, first_y + lane_gap * len(rows) + 10, label, 12.8 if mobile else 11.2, 450, MUTED, "middle"))
 
     for index, row in enumerate(rows):
         y = first_y + index * lane_gap
         mean = row["mean_seconds"]
         stddev = row["stddev_seconds"]
         color = COLORS[row["language"]]
-        parts.append(text(chart_x - 12, y + bar_h / 2 + 4, row["language"], 11.5, 700, INK, "end"))
+        parts.append(text(chart_x - 12, y + bar_h / 2 + 4, row["language"], 12.8 if mobile else 12, 700, INK, "end"))
         parts.append(f'<rect x="{chart_x}" y="{y}" width="{sx(mean) - chart_x:.1f}" height="{bar_h}" rx="6" fill="{color}"/>')
         err_x1 = sx(max(0, mean - stddev))
         err_x2 = sx(mean + stddev)
@@ -119,20 +119,20 @@ def render(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str
         parts.append(f'<line x1="{err_x1:.1f}" y1="{err_y - 5}" x2="{err_x1:.1f}" y2="{err_y + 5}" stroke="{ERROR}" stroke-width="2"/>')
         parts.append(f'<line x1="{err_x2:.1f}" y1="{err_y - 5}" x2="{err_x2:.1f}" y2="{err_y + 5}" stroke="{ERROR}" stroke-width="2"/>')
         value_x = min(sx(mean + stddev) + 8, width - 62)
-        parts.append(text(value_x, err_y + 4, fmt_seconds(mean, lang), 11.5, 760, color))
+        parts.append(text(value_x, err_y + 4, fmt_seconds(mean, lang), 12.8 if mobile else 12, 760, color))
 
-    note_y = first_y + lane_gap * len(rows) + 38
-    note_lines = wrap_text(labels["note"], 45 if mobile else 86)
-    parts.append(f'<rect x="20" y="{note_y - 20}" width="{width - 40}" height="{34 + len(note_lines) * 14}" rx="10" fill="{CARD}" stroke="{GRID}"/>')
+    note_y = first_y + lane_gap * len(rows) + 40
+    note_lines = wrap_text(labels["note"], 40 if mobile else 86)
+    parts.append(f'<rect x="20" y="{note_y - 22}" width="{width - 40}" height="{38 + len(note_lines) * 16}" rx="10" fill="{CARD}" stroke="{GRID}"/>')
     for index, line in enumerate(note_lines):
-        parts.append(text(32, note_y + index * 15, line, 10.8 if mobile else 11.5, 500, MUTED))
+        parts.append(text(32, note_y + index * 16, line, 12.8 if mobile else 11.5, 500, MUTED))
     if mobile:
-        footer_parts = labels["footer"].split(" · ", 1)
-        parts.append(text(width / 2, height - 25, footer_parts[0], 9.8, 450, MUTED, "middle"))
-        if len(footer_parts) > 1:
-            parts.append(text(width / 2, height - 10, footer_parts[1], 9.3, 450, MUTED, "middle"))
+        footer_parts = labels["footer"].split(" · ")
+        footer_lines = [footer_parts[0], " · ".join(footer_parts[1:3]), *footer_parts[3:]]
+        for index, line in enumerate(footer_lines):
+            parts.append(text(width / 2, height - 51 + index * 17, line, 12.5, 450, MUTED, "middle"))
     else:
-        parts.append(text(width / 2, height - 15, labels["footer"], 10.5, 450, MUTED, "middle"))
+        parts.append(text(width / 2, height - 15, labels["footer"], 11.2, 450, MUTED, "middle"))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
