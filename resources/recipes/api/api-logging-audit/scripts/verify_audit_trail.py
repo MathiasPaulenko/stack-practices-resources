@@ -287,7 +287,7 @@ def write_tamper_report(entries: list[dict[str, Any]]) -> None:
         )
     else:
         lines.append("result: NOT DETECTED")
-    (FIXTURES / "tamper-report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (FIXTURES / "tamper-report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def write_reports(result: dict[str, Any]) -> None:
@@ -300,6 +300,7 @@ def write_reports(result: dict[str, Any]) -> None:
     (FIXTURES / "verification-report.json").write_text(
         json.dumps(report_json, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     lines = ["audit-trail verification report"]
     lines.extend(f"{check['status']} {check['name']}: {check['detail']}" for check in result["checks"])
@@ -311,7 +312,7 @@ def write_reports(result: dict[str, Any]) -> None:
             f"stored entries {metrics['stored_entry_bytes_min']}-{metrics['stored_entry_bytes_max']} bytes"
         )
     lines.append(f"summary: {result['passed']} passed, {result['failed']} failed")
-    (FIXTURES / "verification-report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (FIXTURES / "verification-report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> int:

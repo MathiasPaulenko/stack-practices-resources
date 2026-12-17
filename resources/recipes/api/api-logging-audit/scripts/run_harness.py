@@ -182,6 +182,7 @@ def main() -> int:
     (FIXTURES / "harness-responses.json").write_text(
         json.dumps(responses, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -189,6 +190,8 @@ def main() -> int:
 
     result = verify_audit_trail.verify_fixtures()
     print((FIXTURES / "verification-report.txt").read_text(encoding="utf-8"))
+    if result["failed"] == 0:
+        shutil.rmtree(OUT)
     return 0 if result["failed"] == 0 else 1
 
 
