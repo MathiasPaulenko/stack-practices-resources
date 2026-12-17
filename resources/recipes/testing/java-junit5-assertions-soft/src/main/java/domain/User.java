@@ -29,4 +29,9 @@ public class User {
     public boolean isActive() {
         return active;
     }
+
+    @Override
+    public String toString() {
+        return "User[id=" + id + ", email=" + email + ", role=" + role + ", active=" + active + "]";
+    }
 }

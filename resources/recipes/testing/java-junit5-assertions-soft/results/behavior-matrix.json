@@ -172,7 +172,7 @@
     {
       "id": "multiple-exception-assertions",
       "className": "MultipleExceptionAssertionsScenario",
-      "label": "several exception assertions in one collector",
+      "label": "two exception assertions in one collector",
       "mechanism": "assertThatExceptionOfType",
       "proves": "multiple missing-exception failures are collected together in AssertJ 3.27.7",
       "outcome": "failure",

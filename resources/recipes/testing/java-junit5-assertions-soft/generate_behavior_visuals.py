@@ -196,7 +196,11 @@ def desktop(lang: str, matrix: dict) -> str:
 def mobile(lang: str, matrix: dict) -> str:
     es = lang == "es"
     title = "Soft Assertions: comportamiento" if es else "Soft Assertions behavior"
-    subtitle = "17 escenarios Surefire" if es else "17 Surefire scenarios"
+    subtitle = (
+        f"{matrix['summary']['scenarios']} escenarios Surefire"
+        if es else
+        f"{matrix['summary']['scenarios']} Surefire scenarios"
+    )
     height = 1090 + max(0, len(matrix["scenarios"]) - 17) * 54
     out = svg_open(430, height)
     out += text(22, 40, title, 22, 800)

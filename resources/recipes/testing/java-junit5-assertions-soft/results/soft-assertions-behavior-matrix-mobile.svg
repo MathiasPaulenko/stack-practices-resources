@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="1144" viewBox="0 0 430 1144" role="img">
 <rect width="430" height="1144" fill="#ffffff"/>
 <text x="22" y="40" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#172033" text-anchor="start">Soft Assertions behavior</text>
-<text x="22" y="64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82" text-anchor="start">17 Surefire scenarios</text>
+<text x="22" y="64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82" text-anchor="start">18 Surefire scenarios</text>
 <rect x="22" y="92" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
 <text x="32" y="110" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">manual collector without assertAll()</text>
 <text x="32" y="130" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">no assertAll() → silent pass</text>
@@ -63,7 +63,7 @@
 <text x="359.0" y="601" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
 <text x="359" y="618" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="632" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="650" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">several exception assertions in one colle…</text>
+<text x="32" y="650" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">two exception assertions in one collector</text>
 <text x="32" y="670" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fixed regression stays fixed</text>
 <rect x="326" y="639" width="66" height="24" rx="12" fill="#fee2e2"/>
 <text x="359.0" y="655" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
