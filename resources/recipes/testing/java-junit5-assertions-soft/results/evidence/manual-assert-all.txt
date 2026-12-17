@@ -1,0 +1,16 @@
+scenario: manual-assert-all
+class: behavior.ManualAssertAllScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+[user id] 
+expected: 99L
+ but was: 1L
+at ManualAssertAllScenario.assertAll_reports_every_collected_failure(ManualAssertAllScenario.java:13)
+-- failure 2 --
+[role] 
+expected: "admin"
+ but was: "user"
+at ManualAssertAllScenario.assertAll_reports_every_collected_failure(ManualAssertAllScenario.java:14)

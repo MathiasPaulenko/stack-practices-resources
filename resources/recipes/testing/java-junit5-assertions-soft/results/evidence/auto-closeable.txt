@@ -1,0 +1,16 @@
+scenario: auto-closeable
+class: behavior.AutoCloseableScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+[first auto-closeable failure] 
+expected: "one"
+ but was: "first"
+at AutoCloseableScenario.close_reports_collected_failures(AutoCloseableScenario.java:11)
+-- failure 2 --
+[second auto-closeable failure] 
+expected: "two"
+ but was: "second"
+at AutoCloseableScenario.close_reports_collected_failures(AutoCloseableScenario.java:12)

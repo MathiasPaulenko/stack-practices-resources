@@ -1,0 +1,33 @@
+scenario: recursive-comparison
+class: behavior.RecursiveComparisonScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+[recursive user comparison] 
+Expecting actual:
+  User[id=1, email=alice@example.com, role=user, active=true, createdAt=2026-01-10]
+to be equal to:
+  User[id=1, email=alice@example.com, role=admin, active=true, createdAt=2026-01-10]
+when recursively comparing field by field, but found the following difference:
+
+field/property 'role' differ:
+- actual value  : "user"
+- expected value: "admin"
+Compared objects have java types and were thus compared with equals method
+
+The recursive comparison was performed with this configuration:
+- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)
+- these types were compared with the following comparators:
+  - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  - java.nio.file.Path -> lexicographic comparator (Path natural order)
+- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy
+at RecursiveComparisonScenario.recursive_comparison_failures_are_collected_through_the_soft_proxy(RecursiveComparisonScenario.java:17)
+-- failure 2 --
+[assertion after recursive comparison] 
+expected: "before"
+ but was: "after"
+at RecursiveComparisonScenario.recursive_comparison_failures_are_collected_through_the_soft_proxy(RecursiveComparisonScenario.java:18)

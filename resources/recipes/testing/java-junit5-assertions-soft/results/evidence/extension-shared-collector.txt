@@ -1,0 +1,16 @@
+scenario: extension-shared-collector
+class: behavior.ExtensionSharedCollectorScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+[field injection] 
+expected: "field failure"
+ but was: "field"
+at ExtensionSharedCollectorScenario.field_and_parameter_injection_share_one_collector(ExtensionSharedCollectorScenario.java:17)
+-- failure 2 --
+[parameter injection] 
+expected: "parameter failure"
+ but was: "parameter"
+at ExtensionSharedCollectorScenario.field_and_parameter_injection_share_one_collector(ExtensionSharedCollectorScenario.java:18)

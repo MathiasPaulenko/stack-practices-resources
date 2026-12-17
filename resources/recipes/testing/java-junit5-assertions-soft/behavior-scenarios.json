@@ -1,0 +1,211 @@
+[
+  {
+    "id": "missing-assert-all",
+    "className": "MissingAssertAllScenario",
+    "label": "manual collector without assertAll()",
+    "mechanism": "new SoftAssertions()",
+    "proves": "failed checks are silently discarded when assertAll() is missing",
+    "expected": {"outcome": "pass", "tests": 1, "failures": 0, "errors": 0, "softFailures": 0, "failureType": "none"}
+  },
+  {
+    "id": "manual-assert-all",
+    "className": "ManualAssertAllScenario",
+    "label": "manual collector with assertAll()",
+    "mechanism": "new SoftAssertions()",
+    "proves": "all collected assertion failures are reported together",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[user id]", "[role]"]
+    }
+  },
+  {
+    "id": "assert-softly-failure",
+    "className": "AssertSoftlyFailureScenario",
+    "label": "assertSoftly lambda with soft failures",
+    "mechanism": "assertSoftly",
+    "proves": "the lambda entry point calls assertAll() without a manual finalizer",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[first lambda failure]", "[second lambda failure]"]
+    }
+  },
+  {
+    "id": "hard-assertion-inside-lambda",
+    "className": "HardAssertionInsideAssertSoftlyScenario",
+    "label": "hard assertion inside assertSoftly",
+    "mechanism": "assertSoftly + Assertions.assertThat",
+    "proves": "the hard failure aborts the lambda before collected soft failures can be reported",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 0,
+      "failureType": "org.opentest4j.AssertionFailedError",
+      "contains": ["[hard failure]"],
+      "notContains": ["[first soft failure]", "[never reached]"]
+    }
+  },
+  {
+    "id": "unproxied-custom-assertion",
+    "className": "UnproxiedCustomAssertionScenario",
+    "label": "static custom assertion in assertSoftly",
+    "mechanism": "custom AbstractAssert without proxy",
+    "proves": "a statically created custom assertion remains hard inside a soft block",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 0,
+      "failureType": "java.lang.AssertionError",
+      "contains": ["Expected role <admin> but was <user>"],
+      "notContains": ["[soft id failure]"]
+    }
+  },
+  {
+    "id": "proxied-custom-assertion",
+    "className": "ProxiedCustomAssertionScenario",
+    "label": "custom entry point using proxy()",
+    "mechanism": "custom SoftAssertions entry point",
+    "proves": "a proxied custom assertion shares the collector with standard assertions",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["Expected role <admin> but was <user>", "[standard overload]"]
+    }
+  },
+  {
+    "id": "mixed-collectors",
+    "className": "MixedCollectorsScenario",
+    "label": "two collectors finalized sequentially",
+    "mechanism": "two new SoftAssertions() instances",
+    "proves": "the first assertAll() throws, so the second collector is never reported",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 1,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[first collector]"],
+      "notContains": ["[second collector]"]
+    }
+  },
+  {
+    "id": "extension-shared-collector",
+    "className": "ExtensionSharedCollectorScenario",
+    "label": "field and parameter injection in one test",
+    "mechanism": "SoftAssertionsExtension",
+    "proves": "field-injected and parameter-injected assertions contribute to one report",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[field injection]", "[parameter injection]"]
+    }
+  },
+  {
+    "id": "parameterized-collector",
+    "className": "ParameterizedCollectorScenario",
+    "label": "parameterized invocation injection",
+    "mechanism": "SoftAssertionsExtension + @ParameterizedTest",
+    "proves": "each parameterized invocation gets an isolated collector after the indexed arguments",
+    "expected": {
+      "outcome": "failure", "tests": 2, "failures": 1, "errors": 0, "softFailures": 1,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[role for invocation]"],
+      "passedTestcases": 1
+    }
+  },
+  {
+    "id": "expected-exception-softly",
+    "className": "ExpectedExceptionSoftlyScenario",
+    "label": "expected exception assertion",
+    "mechanism": "softly.assertThatThrownBy",
+    "proves": "failures inside exception assertions can be collected with later soft checks",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[exception message]", "[assertion after exception]"]
+    }
+  },
+  {
+    "id": "multiple-exception-assertions",
+    "className": "MultipleExceptionAssertionsScenario",
+    "label": "several exception assertions in one collector",
+    "mechanism": "assertThatExceptionOfType",
+    "proves": "multiple missing-exception failures are collected together in AssertJ 3.27.7",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[first missing exception]", "[second missing exception]"]
+    }
+  },
+  {
+    "id": "unexpected-exception-inside-lambda",
+    "className": "UnexpectedExceptionInsideAssertSoftlyScenario",
+    "label": "unexpected exception inside assertSoftly",
+    "mechanism": "assertSoftly",
+    "proves": "an unexpected production exception escapes as a test error, not as a collected assertion failure",
+    "expected": {
+      "outcome": "error", "tests": 1, "failures": 0, "errors": 1, "softFailures": 0,
+      "failureType": "java.lang.IllegalStateException",
+      "contains": ["unexpected boom"],
+      "notContains": ["[soft failure before exception]"]
+    }
+  },
+  {
+    "id": "auto-closeable",
+    "className": "AutoCloseableScenario",
+    "label": "try-with-resources collector",
+    "mechanism": "AutoCloseableSoftAssertions",
+    "proves": "close() publishes the collected failures when the resource scope ends",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[first auto-closeable failure]", "[second auto-closeable failure]"]
+    }
+  },
+  {
+    "id": "hamcrest-condition",
+    "className": "HamcrestConditionScenario",
+    "label": "Hamcrest matcher as a condition",
+    "mechanism": "HamcrestCondition.matching",
+    "proves": "Hamcrest matchers join the soft collector when wrapped as conditions",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[hamcrest condition]", "[assertion after hamcrest]"]
+    }
+  },
+  {
+    "id": "hamcrest-overload-absent",
+    "className": "HamcrestOverloadAbsentScenario",
+    "label": "direct Hamcrest overload reflection probe",
+    "mechanism": "SoftAssertions method inventory",
+    "proves": "AssertJ 3.27.7 exposes no assertThat(actual, matcher) overload on SoftAssertions",
+    "expected": {"outcome": "pass", "tests": 1, "failures": 0, "errors": 0, "softFailures": 0, "failureType": "none"}
+  },
+  {
+    "id": "recursive-comparison",
+    "className": "RecursiveComparisonScenario",
+    "label": "recursive comparison through the proxy",
+    "mechanism": "usingRecursiveComparison()",
+    "proves": "field-by-field comparison failures remain inside the soft collector",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["[recursive user comparison]", "field/property 'role' differ", "[assertion after recursive comparison]"]
+    }
+  },
+  {
+    "id": "generated-entry-point",
+    "className": "GeneratedEntryPointScenario",
+    "label": "generated domain entry point",
+    "mechanism": "assertj-assertions-generator",
+    "proves": "generated typed assertions and inherited standard assertions share one collector",
+    "expected": {
+      "outcome": "failure", "tests": 1, "failures": 1, "errors": 0, "softFailures": 2,
+      "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
+      "contains": ["Expecting role of:", "[standard overload after generated assertion]"]
+    }
+  },
+  {
+    "id": "bdd-extension",
+    "className": "BddExtensionScenario",
+    "label": "BDD flavor injection",
+    "mechanism": "BDDSoftAssertions + SoftAssertionsExtension",
+    "proves": "the BDD entry point can be injected by the same extension",
+    "expected": {"outcome": "pass", "tests": 1, "failures": 0, "errors": 0, "softFailures": 0, "failureType": "none"}
+  }
+]

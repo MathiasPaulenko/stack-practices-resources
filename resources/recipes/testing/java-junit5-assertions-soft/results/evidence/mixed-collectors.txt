@@ -1,0 +1,11 @@
+scenario: mixed-collectors
+class: behavior.MixedCollectorsScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (1 failure)
+-- failure 1 --
+[first collector] 
+expected: "first failure"
+ but was: "first"
+at MixedCollectorsScenario.first_assertAll_hides_the_second_collectors_report(MixedCollectorsScenario.java:13)

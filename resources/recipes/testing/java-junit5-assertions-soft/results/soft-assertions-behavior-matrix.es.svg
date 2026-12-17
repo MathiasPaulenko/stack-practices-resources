@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="751" viewBox="0 0 760 751" role="img">
+<rect width="760" height="751" fill="#ffffff"/>
+<text x="28" y="42" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800" fill="#172033" text-anchor="start">Comportamiento real de AssertJ Soft Assertions</text>
+<text x="28" y="66" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82" text-anchor="start">18 escenarios ejecutados con JUnit 5.12.2, AssertJ 3.27.7 y Surefire 3.5.3</text>
+<text x="34" y="101" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="start">escenario</text>
+<text x="279" y="101" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="start">test</text>
+<text x="349" y="101" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="start">soft</text>
+<text x="411" y="101" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="start">primer fallo</text>
+<text x="543" y="101" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#5d6b82" text-anchor="start">trampa verificada</text>
+<line x1="28" y1="110" x2="732" y2="110" stroke="#d8e0ea"/>
+<text x="34" y="130" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">manual collector without assertAll()</text>
+<rect x="278" y="114" width="54" height="24" rx="12" fill="#dcfce7"/>
+<text x="305.0" y="130" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pasa</text>
+<text x="374.0" y="130" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#5d6b82" text-anchor="middle">0</text>
+<text x="410" y="130" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">ninguno</text>
+<text x="542" y="130" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">sin assertAll() → pasa en silencio</text>
+<line x1="28" y1="141" x2="732" y2="141" stroke="#d8e0ea"/>
+<text x="34" y="161" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">manual collector with assertAll()</text>
+<rect x="278" y="145" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="161" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="161" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="161" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="161" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">todos los fallos en un informe</text>
+<line x1="28" y1="172" x2="732" y2="172" stroke="#d8e0ea"/>
+<text x="34" y="192" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">assertSoftly lambda with soft failures</text>
+<rect x="278" y="176" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="192" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="192" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="192" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="192" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">la lambda cierra el collector</text>
+<line x1="28" y1="203" x2="732" y2="203" stroke="#d8e0ea"/>
+<text x="34" y="223" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">hard assertion inside assertSoftly</text>
+<rect x="278" y="207" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="223" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="223" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#5d6b82" text-anchor="middle">0</text>
+<text x="410" y="223" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">assertion hard</text>
+<text x="542" y="223" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">el fallo hard oculta el informe soft</text>
+<line x1="28" y1="234" x2="732" y2="234" stroke="#d8e0ea"/>
+<text x="34" y="254" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">static custom assertion in assertSoftly</text>
+<rect x="278" y="238" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="254" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="254" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#5d6b82" text-anchor="middle">0</text>
+<text x="410" y="254" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">custom hard</text>
+<text x="542" y="254" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">la custom estática sigue siendo hard</text>
+<line x1="28" y1="265" x2="732" y2="265" stroke="#d8e0ea"/>
+<text x="34" y="285" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">custom entry point using proxy()</text>
+<rect x="278" y="269" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="285" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="285" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="285" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="285" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">el proxy entra en el collector</text>
+<line x1="28" y1="296" x2="732" y2="296" stroke="#d8e0ea"/>
+<text x="34" y="316" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">two collectors finalized sequentially</text>
+<rect x="278" y="300" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="316" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="316" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">1</text>
+<text x="410" y="316" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="316" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">gana el primer assertAll()</text>
+<line x1="28" y1="327" x2="732" y2="327" stroke="#d8e0ea"/>
+<text x="34" y="347" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">field and parameter injection in one test</text>
+<rect x="278" y="331" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="347" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="347" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="347" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="347" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">ambas inyecciones comparten informe</text>
+<line x1="28" y1="358" x2="732" y2="358" stroke="#d8e0ea"/>
+<text x="34" y="378" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">parameterized invocation injection</text>
+<rect x="278" y="362" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="378" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="378" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">1</text>
+<text x="410" y="378" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="378" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">collector por invocación</text>
+<line x1="28" y1="389" x2="732" y2="389" stroke="#d8e0ea"/>
+<text x="34" y="409" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">expected exception assertion</text>
+<rect x="278" y="393" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="409" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="409" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="409" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="409" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">las excepciones esperadas se coleccio…</text>
+<line x1="28" y1="420" x2="732" y2="420" stroke="#d8e0ea"/>
+<text x="34" y="440" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">several exception assertions in one colle…</text>
+<rect x="278" y="424" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="440" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="440" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="440" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="440" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">la regresión corregida sigue verde</text>
+<line x1="28" y1="451" x2="732" y2="451" stroke="#d8e0ea"/>
+<text x="34" y="471" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">unexpected exception inside assertSoftly</text>
+<rect x="278" y="455" width="54" height="24" rx="12" fill="#fef3c7"/>
+<text x="305.0" y="471" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">error</text>
+<text x="374.0" y="471" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#5d6b82" text-anchor="middle">0</text>
+<text x="410" y="471" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">error producción</text>
+<text x="542" y="471" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">la excepción de producción escapa</text>
+<line x1="28" y1="482" x2="732" y2="482" stroke="#d8e0ea"/>
+<text x="34" y="502" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">try-with-resources collector</text>
+<rect x="278" y="486" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="502" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="502" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="502" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="502" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">close() finaliza</text>
+<line x1="28" y1="513" x2="732" y2="513" stroke="#d8e0ea"/>
+<text x="34" y="533" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">Hamcrest matcher as a condition</text>
+<rect x="278" y="517" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="533" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="533" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="533" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="533" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">el matcher entra como condición</text>
+<line x1="28" y1="544" x2="732" y2="544" stroke="#d8e0ea"/>
+<text x="34" y="564" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">direct Hamcrest overload reflection probe</text>
+<rect x="278" y="548" width="54" height="24" rx="12" fill="#dcfce7"/>
+<text x="305.0" y="564" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pasa</text>
+<text x="374.0" y="564" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#5d6b82" text-anchor="middle">0</text>
+<text x="410" y="564" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">ninguno</text>
+<text x="542" y="564" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">no existe overload directo</text>
+<line x1="28" y1="575" x2="732" y2="575" stroke="#d8e0ea"/>
+<text x="34" y="595" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">recursive comparison through the proxy</text>
+<rect x="278" y="579" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="595" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="595" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="595" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="595" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">el diff queda en el collector</text>
+<line x1="28" y1="606" x2="732" y2="606" stroke="#d8e0ea"/>
+<text x="34" y="626" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">generated domain entry point</text>
+<rect x="278" y="610" width="54" height="24" rx="12" fill="#fee2e2"/>
+<text x="305.0" y="626" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
+<text x="374.0" y="626" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">2</text>
+<text x="410" y="626" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">agregado soft</text>
+<text x="542" y="626" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">generadas + estándar comparten collec…</text>
+<line x1="28" y1="637" x2="732" y2="637" stroke="#d8e0ea"/>
+<text x="34" y="657" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#172033" text-anchor="start">BDD flavor injection</text>
+<rect x="278" y="641" width="54" height="24" rx="12" fill="#dcfce7"/>
+<text x="305.0" y="657" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pasa</text>
+<text x="374.0" y="657" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#5d6b82" text-anchor="middle">0</text>
+<text x="410" y="657" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#172033" text-anchor="start">ninguno</text>
+<text x="542" y="657" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#5d6b82" text-anchor="start">la inyección BDD pasa</text>
+<rect x="28" y="705" width="390" height="24" rx="12" fill="#dcfce7"/>
+<text x="223.0" y="721" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">18/18 escenarios coinciden con el comportamiento esperado</text>
+<text x="28" y="741" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="start">La ejecución Maven termina en 1 porque hay 14 fallos intencionados y 1 errores intencionados</text>
+</svg>

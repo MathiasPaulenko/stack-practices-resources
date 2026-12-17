@@ -1,0 +1,13 @@
+scenario: proxied-custom-assertion
+class: behavior.ProxiedCustomAssertionScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --Expected role <admin> but was <user>
+at ProxiedCustomAssertionScenario.proxied_custom_assertion_shares_the_soft_collector(ProxiedCustomAssertionScenario.java:12)
+-- failure 2 --
+[standard overload] 
+expected: 99L
+ but was: 1L
+at ProxiedCustomAssertionScenario.proxied_custom_assertion_shares_the_soft_collector(ProxiedCustomAssertionScenario.java:13)

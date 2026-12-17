@@ -1,38 +1,73 @@
-# AssertJ Soft Assertions in JUnit5
+# AssertJ Soft Assertions in JUnit5 — behavior harness
 
-Companion code for [StackPractices: AssertJ Soft Assertions in JUnit5](https://stackpractices.com/recipes/java-junit5-assertions-soft/).
+Companion project for the StackPractices recipe on AssertJ soft assertions in JUnit5. It has two layers:
+
+1. Green, copyable examples that show the recommended usage.
+2. An intentional behavior harness that verifies how AssertJ collectors behave in edge cases: missing `assertAll()`, hard/soft mixing, custom proxies, exceptions, Hamcrest, parameterized tests, recursive comparison, and generated assertions.
+
+The behavior harness is the evidence behind the matrices and outputs linked from the recipe.
 
 ## Requirements
 
-- Java 17+
-- Maven 3.9+
-- JUnit Jupiter 5.12.x
-- AssertJ Core 3.27.7
+- Java 17 or newer. The recorded matrix was produced with Java 21.
+- Python 3.10 or newer for the matrix runner and SVG generator.
+- No separate Maven install is required; use the included Maven Wrapper.
 
-## Files
-
-| File | Description |
-| ------ | ----------- |
-| `pom.xml` | Maven project with JUnit5 + AssertJ test dependencies, plus the `assertj-assertions-generator-maven-plugin` wired to `generate-test-sources` |
-| `src/main/java/domain/User.java` | Domain POJO that the assertion generator reads to emit `UserAssert`/`SoftAssertions` |
-| `src/test/java/UserSoftAssertionsTest.java` | 7 runnable soft-assertion examples: basic `SoftAssertions`, `assertSoftly` lambda, collections, `.as()` custom messages, recursive comparison, `@RegisterExtension` injection, and JUnit5 `assertAll` for comparison |
-| `src/test/java/GeneratedSoftAssertionsTest.java` | 2 tests using the plugin-generated `domain.SoftAssertions` entry point and typed `UserAssert` (`hasEmail()`, `hasRole()`, `isActive()`) |
-
-The generator plugin (v2.2.0) emits `javax.annotation.Generated`, which the JDK removed in Java 11 — the `javax.annotation-api` test dependency in `pom.xml` covers it.
-
-## Usage
-
-The folder is a ready-made Maven project — just run:
+## Green examples
 
 ```bash
-mvn test
+./mvnw test
 ```
 
-All tests pass out of the box — the service collaborators are stub records inside the test class so everything compiles standalone. To see the aggregated failure report, change an expected value (e.g., `isEqualTo(201)` → `isEqualTo(200)` in `should_validate_order_response`) and rerun: `assertAll()` throws a `SoftAssertionError` listing every failed check.
+On Windows, run `mvnw.cmd test` if the shell does not execute `./mvnw` directly.
 
-## What it demonstrates
+Expected result: 10 tests pass. The normal Surefire run includes only classes ending in `Test`:
 
-- Why soft assertions matter: one run reports all failures instead of stopping at the first.
-- The three entry points: `new SoftAssertions()`, `assertSoftly(lambda)`, and `SoftAssertionsExtension` via `@RegisterExtension`.
-- `.as()` descriptions so a 10-failure report stays readable.
-- `usingRecursiveComparison()` routed through the soft proxy for field-by-field object diffs.
+- `AssertSoftlyUserTest`: the short `assertSoftly` example copied into the recipe.
+- `UserSoftAssertionsTest`: broader examples for manual collectors, collections, `.as()` descriptions, recursive comparison, the extension, and JUnit `assertAll`.
+- `GeneratedSoftAssertionsTest`: passing examples that use the assertions generated from `domain.User`.
+
+The classes under `src/test/java/behavior/` end in `Scenario`, so Surefire does not pick them up in the normal build.
+
+## Behavior matrix
+
+Run the intentional scenarios with:
+
+```bash
+python run_behavior_matrix.py
+```
+
+Expected output:
+
+```text
+behavior matrix: 18/18 scenarios matched expected behavior; maven exit 1
+```
+
+Exit code 1 from Maven is expected here because most scenarios fail on purpose. The Python runner checks each Surefire XML report against `behavior-scenarios.json`; the runner itself exits 0 only when the observed behavior matches the specification.
+
+Useful outputs:
+
+- `results/behavior-matrix.json`: stable machine-readable matrix with versions, outcome, failure type, and evidence path for every scenario.
+- `results/evidence/*.txt`: distilled failure/error text extracted from Surefire XML.
+- `results/generated-files.txt`: the assertion-generator output tree.
+- `results/soft-assertions-behavior-matrix*.svg`: desktop/mobile visual matrices in English and Spanish.
+
+Regenerate the SVGs after changing the matrix with:
+
+```bash
+python generate_behavior_visuals.py
+```
+
+## Layout
+
+- `pom.xml`: pinned JUnit 5.12.2, AssertJ 3.27.7, Surefire 3.5.3, Hamcrest 2.2, and `assertj-assertions-generator-maven-plugin` 2.2.0.
+- `src/main/java/domain/User.java`: POJO read by the assertions generator.
+- `src/test/java/behavior/BehaviorFixtures.java`: shared user fixture, custom assertion, static factory, and proxied soft entry point.
+- `src/test/java/behavior/*Scenario.java`: one controlled collector behavior per class.
+- `run_behavior_matrix.py`: Maven execution, Surefire XML parser, expectation checker, and evidence writer.
+- `generate_behavior_visuals.py`: SVG matrix generator.
+
+## Notes
+
+- The assertions-generator plugin still emits `javax.annotation.Generated`; `javax.annotation-api` is present in test scope for Java 17+.
+- `target/` is build output. The reproducible evidence intended for readers lives in `results/`.

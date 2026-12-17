@@ -1,0 +1,17 @@
+scenario: hamcrest-condition
+class: behavior.HamcrestConditionScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+[hamcrest condition] 
+Expecting actual:
+  "stackpractices"
+to be a string containing "missing"
+at HamcrestConditionScenario.hamcrest_matchers_join_the_soft_collector_as_conditions(HamcrestConditionScenario.java:15)
+-- failure 2 --
+[assertion after hamcrest] 
+expected: "before"
+ but was: "after"
+at HamcrestConditionScenario.hamcrest_matchers_join_the_soft_collector_as_conditions(HamcrestConditionScenario.java:16)

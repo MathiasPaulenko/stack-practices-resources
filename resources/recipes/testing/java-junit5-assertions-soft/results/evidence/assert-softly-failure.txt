@@ -1,0 +1,16 @@
+scenario: assert-softly-failure
+class: behavior.AssertSoftlyFailureScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+[first lambda failure] 
+expected: "omega"
+ but was: "alpha"
+at AssertSoftlyFailureScenario.lambda$assertSoftly_reports_collected_failures_without_manual_assertAll$0(AssertSoftlyFailureScenario.java:12)
+-- failure 2 --
+[second lambda failure] 
+expected: "gamma"
+ but was: "beta"
+at AssertSoftlyFailureScenario.lambda$assertSoftly_reports_collected_failures_without_manual_assertAll$0(AssertSoftlyFailureScenario.java:13)

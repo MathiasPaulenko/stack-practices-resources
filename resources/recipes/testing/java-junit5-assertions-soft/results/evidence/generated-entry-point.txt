@@ -1,0 +1,19 @@
+scenario: generated-entry-point
+class: behavior.GeneratedEntryPointScenario
+tests=1 failures=1 errors=0 skipped=0
+org.assertj.core.error.AssertJMultipleFailuresError
+
+Multiple Failures (2 failures)
+-- failure 1 --
+Expecting role of:
+  <User[id=1, email=alice@example.com, role=user, active=true]>
+to be:
+  <admin>
+but was:
+  <user>
+at GeneratedEntryPointScenario.generated_soft_assertions_share_the_standard_collector(GeneratedEntryPointScenario.java:13)
+-- failure 2 --
+[standard overload after generated assertion] 
+expected: "wrong@example.com"
+ but was: "alice@example.com"
+at GeneratedEntryPointScenario.generated_soft_assertions_share_the_standard_collector(GeneratedEntryPointScenario.java:14)
