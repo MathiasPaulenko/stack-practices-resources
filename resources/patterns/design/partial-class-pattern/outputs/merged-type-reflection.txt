@@ -1,0 +1,9 @@
+typeof(Customer).FullName = Customer
+base type: System.Object
+types named 'Customer' in assembly: 1
+declared properties: Email, Id, Name
+declared methods: EmailFormat, GetDisplayName, IsValidEmail
+Id.DeclaringType: Customer
+IsValidEmail.DeclaringType: Customer
+same declaring type: True
+EmailFormat partial method implemented: True

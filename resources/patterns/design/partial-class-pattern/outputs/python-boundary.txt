@@ -1,0 +1,5 @@
+before patch import — Customer has is_valid_email: False
+before patch import — describe() raises AttributeError: 'Customer' object has no attribute 'is_valid_email'
+after patch import — Customer has is_valid_email: True
+after patch import — describe(): Alice <alice@example.com> (valid)
+one class object mutated at runtime, not two types merged: customer_base.Customer

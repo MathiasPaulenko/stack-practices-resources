@@ -1,4 +1,4 @@
-// Order.Serialization.cs
+// Order.Serialization.cs — JSON helpers for the same Order type
 using System;
 using System.Text.Json;
 

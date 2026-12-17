@@ -1,0 +1,14 @@
+== positive probe: inheritance approach ==
+customer.getClass(): Customer
+superclass: CustomerBase
+CustomerBase declares isValidEmail: false
+isValidEmail merged into the scaffolded type: false
+valid email via subclass: true
+
+== negative control: the scaffolded base calls a hand-written method ==
+InvalidProbe.java:6: error: cannot find symbol
+        System.out.println(base.isValidEmail());
+                               ^
+  symbol:   method isValidEmail()
+  location: variable base of type CustomerBase
+1 error

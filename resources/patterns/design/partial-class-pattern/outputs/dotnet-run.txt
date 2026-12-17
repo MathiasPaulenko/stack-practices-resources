@@ -1,0 +1,7 @@
+Email valid: True
+Alice <alice@example.com>
+Order valid: True
+After 10% discount: 36.0
+After SAVE10 coupon: 26.0
+JSON: {"Id":"01933f5e-7a9c-7f2e-8f3a-2c1d0b9e8a7f","CustomerEmail":"alice@example.com","Items":[{"Name":"Book","Price":20,"Quantity":2}],"Total":26.0,"CreatedAt":"2026-01-15T10:30:00Z"}
+Round-trip email: alice@example.com

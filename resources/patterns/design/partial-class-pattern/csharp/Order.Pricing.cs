@@ -1,4 +1,4 @@
-// Order.Pricing.cs
+// Order.Pricing.cs — discounts, coupons and tax for the same Order type
 public partial class Order
 {
     public void ApplyDiscount(decimal percentage)

@@ -1,0 +1,5 @@
+language,mechanism,single_type,compile_time_checked,generated_can_call_custom,custom_survives_regeneration,verified_by
+csharp,native partial class,yes,yes,yes — partial methods; unimplemented calls are removed,yes,outputs/merged-type-reflection.txt + outputs/regeneration-drill.txt
+java,inheritance from scaffolded base (generation gap),no — two types in a hierarchy,yes,no — compile error unless the scaffold declares abstract hooks,yes — the subclass file is separate,outputs/java-boundary.txt
+python,monkey-patch the scaffolded class,yes — the same object is mutated,no,yes but unguarded — AttributeError if the patch never runs,yes — the patch module is separate,outputs/python-boundary.txt
+javascript,prototype extension of the scaffolded class,yes — the same prototype is mutated,no,yes but unguarded — TypeError if the patch never runs,yes — the patch module is separate,outputs/js-boundary.txt

@@ -1,0 +1,19 @@
+baseline scaffold: Customer.generated.cs 06937f4a65fd… (345 bytes)
+
+scenario A — hand-written logic in Customer.custom.cs
+  regenerate: Customer.generated.cs restored to scaffold baseline: True
+  Customer.custom.cs sha256 before regen:  d6d92c8a65a95ca0…
+  Customer.custom.cs sha256 after regen:   d6d92c8a65a95ca0…
+  custom file survived byte for byte: True
+  dotnet build after regeneration: success
+
+scenario B — the same logic added INSIDE Customer.generated.cs (control)
+  LoyaltyTier present after hand edit: True
+  dotnet build with hand edit inside generated file: success
+  regenerate: LoyaltyTier still present: False
+  regenerate: file hash restored to scaffold baseline: True
+  hand-written lines inside the generated file: lost
+
+verdict: what survives regeneration is decided by WHERE the code lives,
+not by what it does — the merge into one type is what lets the split exist.
+

@@ -1,0 +1,5 @@
+before patch require — prototype has isValidEmail: false
+before patch require — describe() throws TypeError: this.isValidEmail is not a function
+after patch require — prototype has isValidEmail: true
+after patch require — describe(): Alice <alice@example.com> (valid)
+one prototype object mutated at runtime; nothing checked the shape at load time

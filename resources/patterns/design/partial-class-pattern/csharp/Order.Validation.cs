@@ -1,4 +1,4 @@
-// Order.Validation.cs
+// Order.Validation.cs — validation rules for the same Order type
 using System.Collections.Generic;
 
 public partial class Order

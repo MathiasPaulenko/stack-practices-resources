@@ -1,0 +1,8 @@
+generator: System.Text.RegularExpressions.Generator (ships with the .NET SDK)
+emitted file: RegexGenerator.g.cs — 233 lines, written under obj/GeneratedFiles during compilation
+the generator wrote a third fragment of partial class Customer that the developer never edits:
+
+    partial class Customer
+        private static partial global::System.Text.RegularExpressions.Regex EmailFormat() => global::System.Text.RegularExpressions.Generated.EmailFormat_0.Instance;
+
+the hand-written file only declares the signature; the implementation above is produced at build time
