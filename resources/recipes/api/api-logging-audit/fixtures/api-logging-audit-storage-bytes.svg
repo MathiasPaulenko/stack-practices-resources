@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5d6b82"/></marker></defs>
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="32" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="start">Measured audit-entry bytes</text>
+<text x="32" y="66" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6b82" text-anchor="start">Canonical event payload plus constant stored-line overhead</text>
+<rect x="32" y="82" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="50" y="92" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5d6b82" text-anchor="start">event payload</text>
+<rect x="165" y="82" width="11" height="11" rx="2" fill="#b45309"/>
+<text x="183" y="92" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5d6b82" text-anchor="start">stored-line overhead</text>
+<text x="32" y="136" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="750" fill="#172033" text-anchor="start">successful refund</text>
+<text x="32" y="155" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">refund_success</text>
+<rect x="210" y="128" width="545" height="24" rx="5" fill="#eef2f7"/>
+<rect x="210" y="128" width="435.30" height="24" fill="#2563eb"/>
+<rect x="645.30" y="128" width="109.70" height="24" fill="#b45309"/>
+<text x="700.1480086114101" y="144" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="767" y="144" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="600" fill="#172033" text-anchor="start">742 + 187 = 929 B</text>
+<text x="32" y="198" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="750" fill="#172033" text-anchor="start">failed refund</text>
+<text x="32" y="217" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">refund_failure</text>
+<rect x="210" y="190" width="545" height="24" rx="5" fill="#eef2f7"/>
+<rect x="210" y="190" width="407.14" height="24" fill="#2563eb"/>
+<rect x="617.14" y="190" width="109.70" height="24" fill="#b45309"/>
+<text x="671.9886975242197" y="206" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="767" y="206" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="600" fill="#172033" text-anchor="start">694 + 187 = 881 B</text>
+<text x="32" y="260" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="750" fill="#172033" text-anchor="start">denied refund</text>
+<text x="32" y="279" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">refund_denied</text>
+<rect x="210" y="252" width="545" height="24" rx="5" fill="#eef2f7"/>
+<rect x="210" y="252" width="305.06" height="24" fill="#2563eb"/>
+<rect x="515.06" y="252" width="109.70" height="24" fill="#b45309"/>
+<text x="569.9111948331539" y="268" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="767" y="268" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="600" fill="#172033" text-anchor="start">520 + 187 = 707 B</text>
+<text x="32" y="322" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="750" fill="#172033" text-anchor="start">successful export</text>
+<text x="32" y="341" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">export_success</text>
+<rect x="210" y="314" width="545" height="24" rx="5" fill="#eef2f7"/>
+<rect x="210" y="314" width="296.85" height="24" fill="#2563eb"/>
+<rect x="506.85" y="314" width="109.70" height="24" fill="#b45309"/>
+<text x="561.6980624327234" y="330" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="767" y="330" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="600" fill="#172033" text-anchor="start">506 + 187 = 693 B</text>
+<line x1="210" y1="362" x2="755" y2="362" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="210.0" y1="362" x2="210.0" y2="367" stroke="#d8e0ea" stroke-width="1"/>
+<text x="210.0" y="380" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">0</text>
+<line x1="356.6630785791173" y1="362" x2="356.6630785791173" y2="367" stroke="#d8e0ea" stroke-width="1"/>
+<text x="356.6630785791173" y="380" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">250</text>
+<line x1="503.32615715823465" y1="362" x2="503.32615715823465" y2="367" stroke="#d8e0ea" stroke-width="1"/>
+<text x="503.32615715823465" y="380" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">500</text>
+<line x1="649.989235737352" y1="362" x2="649.989235737352" y2="367" stroke="#d8e0ea" stroke-width="1"/>
+<text x="649.989235737352" y="380" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">750</text>
+<text x="755" y="380" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#5d6b82" text-anchor="end">929 B</text>
+<text x="32" y="399" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#172033" text-anchor="start">The stored-line envelope adds 187 bytes: 186 wrapper bytes plus the LF terminator.</text>
+<text x="32" y="418" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">Relative cost falls from 37.0% on the smallest event to 25.2% on the largest.</text>
+<text x="32" y="434" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">Source: volume-bytes.csv + storage-overhead.csv · fixture date 2026-12-17</text>
+</svg>

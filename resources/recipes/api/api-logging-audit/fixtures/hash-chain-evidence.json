@@ -1,0 +1,62 @@
+{
+  "evidence_date": "2026-12-17",
+  "source_files": [
+    "audit-events.python.jsonl",
+    "tamper-report.txt",
+    "volume-bytes.csv"
+  ],
+  "entries": [
+    {
+      "sequence": 1,
+      "scenario": "refund_success",
+      "action": "orders.refund",
+      "outcome": "success",
+      "timestamp": "2026-12-17T12:00:00.000Z",
+      "entry_hash": "40a3c68ff5dbf04fb42d47e94b0be8b32e57825a9d2bc1026ef56f218c600e57",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_bytes": 742,
+      "stored_entry_bytes": 929
+    },
+    {
+      "sequence": 2,
+      "scenario": "refund_failure",
+      "action": "orders.refund",
+      "outcome": "failure",
+      "timestamp": "2026-12-17T12:00:00.000Z",
+      "entry_hash": "9b6ad20ba14a25774e7018e4012899b83e4a2f47a2d58664391d88654c87d786",
+      "previous_hash": "40a3c68ff5dbf04fb42d47e94b0be8b32e57825a9d2bc1026ef56f218c600e57",
+      "event_bytes": 694,
+      "stored_entry_bytes": 881
+    },
+    {
+      "sequence": 3,
+      "scenario": "refund_denied",
+      "action": "orders.refund",
+      "outcome": "denied",
+      "timestamp": "2026-12-17T12:00:00.000Z",
+      "entry_hash": "e89959ca4b4875405404a5528f0ad1c5059112fae3c84e38bd69ae17dc8cb492",
+      "previous_hash": "9b6ad20ba14a25774e7018e4012899b83e4a2f47a2d58664391d88654c87d786",
+      "event_bytes": 520,
+      "stored_entry_bytes": 707
+    },
+    {
+      "sequence": 4,
+      "scenario": "export_success",
+      "action": "orders.export",
+      "outcome": "success",
+      "timestamp": "2026-12-17T12:00:00.000Z",
+      "entry_hash": "8f6cfecdbaccfc2af7b535c462a4199c1b4e89123dbe68d30822d6fbc5cd5670",
+      "previous_hash": "e89959ca4b4875405404a5528f0ad1c5059112fae3c84e38bd69ae17dc8cb492",
+      "event_bytes": 506,
+      "stored_entry_bytes": 693
+    }
+  ],
+  "tamper": {
+    "sequence": 1,
+    "field": "event.metadata.amount_cents",
+    "mutation": "increased by 1 cent after writing",
+    "recorded_entry_hash": "40a3c68ff5dbf04fb42d47e94b0be8b32e57825a9d2bc1026ef56f218c600e57",
+    "recomputed_entry_hash": "d322ff12949fb3ba39ed03d0ed1deb0b049762762f779235ad82571ea4d85676",
+    "result": "DETECTED at sequence 1"
+  }
+}

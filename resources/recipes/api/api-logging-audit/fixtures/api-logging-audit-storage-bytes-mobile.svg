@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="536" viewBox="0 0 360 536" role="img">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5d6b82"/></marker></defs>
+<rect width="360" height="536" fill="#ffffff"/>
+<text x="24" y="36" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#172033" text-anchor="start">Measured audit-entry bytes</text>
+<text x="24" y="58" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#5d6b82" text-anchor="start">Canonical payload plus stored-line overhead</text>
+<rect x="24" y="75" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="40" y="84" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#5d6b82" text-anchor="start">event payload</text>
+<rect x="165" y="75" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="181" y="84" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#5d6b82" text-anchor="start">stored-line overhead</text>
+<rect x="20" y="104" width="320" height="73" rx="9" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="123" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">successful refund</text>
+<text x="32" y="139" font-family="Consolas, Courier New, monospace" font-size="9.7" font-weight="500" fill="#5d6b82" text-anchor="start">refund_success</text>
+<rect x="32" y="150" width="225" height="14" rx="3" fill="#e4eaf2"/>
+<rect x="32" y="150" width="179.71" height="14" fill="#2563eb"/>
+<rect x="211.71" y="150" width="45.29" height="14" fill="#b45309"/>
+<text x="121.85468245425189" y="161" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">742</text>
+<text x="234.3546824542519" y="161" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="326" y="161" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#172033" text-anchor="end">929 B</text>
+<rect x="20" y="187" width="320" height="73" rx="9" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="206" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">failed refund</text>
+<text x="32" y="222" font-family="Consolas, Courier New, monospace" font-size="9.7" font-weight="500" fill="#5d6b82" text-anchor="start">refund_failure</text>
+<rect x="32" y="233" width="225" height="14" rx="3" fill="#e4eaf2"/>
+<rect x="32" y="233" width="168.08" height="14" fill="#2563eb"/>
+<rect x="200.08" y="233" width="45.29" height="14" fill="#b45309"/>
+<text x="116.04198062432724" y="244" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">694</text>
+<text x="222.7292787944026" y="244" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="326" y="244" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#172033" text-anchor="end">881 B</text>
+<rect x="20" y="270" width="320" height="73" rx="9" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="289" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">denied refund</text>
+<text x="32" y="305" font-family="Consolas, Courier New, monospace" font-size="9.7" font-weight="500" fill="#5d6b82" text-anchor="start">refund_denied</text>
+<rect x="32" y="316" width="225" height="14" rx="3" fill="#e4eaf2"/>
+<rect x="32" y="316" width="125.94" height="14" fill="#2563eb"/>
+<rect x="157.94" y="316" width="45.29" height="14" fill="#b45309"/>
+<text x="94.97093649085038" y="327" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">520</text>
+<text x="180.58719052744888" y="327" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="326" y="327" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#172033" text-anchor="end">707 B</text>
+<rect x="20" y="353" width="320" height="73" rx="9" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="372" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">successful export</text>
+<text x="32" y="388" font-family="Consolas, Courier New, monospace" font-size="9.7" font-weight="500" fill="#5d6b82" text-anchor="start">export_success</text>
+<rect x="32" y="399" width="225" height="14" rx="3" fill="#e4eaf2"/>
+<rect x="32" y="399" width="122.55" height="14" fill="#2563eb"/>
+<rect x="154.55" y="399" width="45.29" height="14" fill="#b45309"/>
+<text x="93.27556512378902" y="410" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">506</text>
+<text x="177.19644779332617" y="410" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="800" fill="#ffffff" text-anchor="middle">+187</text>
+<text x="326" y="410" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#172033" text-anchor="end">693 B</text>
+<text x="24" y="456" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#172033" text-anchor="start">187 B stored-line overhead: 186 B wrapper + LF.</text>
+<text x="24" y="474" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#5d6b82" text-anchor="start">Relative cost: 37.0% on the smallest event,</text>
+<text x="24" y="492" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#5d6b82" text-anchor="start">25.2% on the largest.</text>
+<text x="24" y="518" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="start">Sources: volume + overhead CSV · 2026-12-17</text>
+</svg>

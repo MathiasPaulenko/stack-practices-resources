@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5d6b82"/></marker></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="32" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="start">Hash chain evidence from the fixture</text>
+<text x="32" y="66" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6b82" text-anchor="start">Real entry hashes from the byte-identical JSONL run</text>
+<rect x="32" y="105" width="180" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="46" y="128" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#172033" text-anchor="start">sequence 1</text>
+<text x="46" y="148" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">orders.refund</text>
+<text x="46" y="166" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">success · 929 B stored</text>
+<text x="46" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#172033" text-anchor="start">entry 40a3c68ff5db…</text>
+<text x="46" y="207" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">prev 000000000000…</text>
+<rect x="257" y="105" width="180" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="271" y="128" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#172033" text-anchor="start">sequence 2</text>
+<text x="271" y="148" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">orders.refund</text>
+<text x="271" y="166" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">failure · 881 B stored</text>
+<text x="271" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#172033" text-anchor="start">entry 9b6ad20ba14a…</text>
+<text x="271" y="207" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">prev 40a3c68ff5db…</text>
+<rect x="482" y="105" width="180" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="496" y="128" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#172033" text-anchor="start">sequence 3</text>
+<text x="496" y="148" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">orders.refund</text>
+<text x="496" y="166" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">denied · 707 B stored</text>
+<text x="496" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#172033" text-anchor="start">entry e89959ca4b48…</text>
+<text x="496" y="207" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">prev 9b6ad20ba14a…</text>
+<rect x="707" y="105" width="180" height="122" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="721" y="128" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#172033" text-anchor="start">sequence 4</text>
+<text x="721" y="148" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">orders.export</text>
+<text x="721" y="166" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">success · 693 B stored</text>
+<text x="721" y="189" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#172033" text-anchor="start">entry 8f6cfecdbacc…</text>
+<text x="721" y="207" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">prev e89959ca4b48…</text>
+<line x1="217" y1="166" x2="250" y2="166" stroke="#5d6b82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="234.5" y="153" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="500" fill="#5d6b82" text-anchor="middle">previous_hash</text>
+<line x1="442" y1="166" x2="475" y2="166" stroke="#5d6b82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="667" y1="166" x2="700" y2="166" stroke="#5d6b82" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="32" y="270" width="856" height="100" rx="10" fill="#fbeeee" stroke="#efc3c3"/>
+<rect x="32" y="270" width="5" height="100" rx="2.5" fill="#b42323"/>
+<text x="52" y="295" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#b42323" text-anchor="start">Tamper drill — sequence 1</text>
+<text x="52" y="316" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#172033" text-anchor="start">metadata.amount_cents increased by 1 cent after writing</text>
+<text x="52" y="338" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="500" fill="#172033" text-anchor="start">recorded 40a3c68ff5db… ≠ recomputed d322ff12949f…</text>
+<text x="52" y="358" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#b42323" text-anchor="start">DETECTED at sequence 1</text>
+<text x="32" y="408" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5d6b82" text-anchor="start">Source: audit-events.python.jsonl + tamper-report.txt · fixture date 2026-12-17</text>
+</svg>

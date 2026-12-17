@@ -65,8 +65,9 @@ Los cuerpos de las peticiones incluyen a propósito una contraseña y un token d
 | `python/app.py`, `node/app.js`, `java/.../DemoController.java` | API de pedidos de juguete usada por el harness |
 | `scripts/run_harness.py` | Levanta las tres APIs, envía la matriz fija de peticiones y regenera fixtures |
 | `scripts/verify_audit_trail.py` | Valida schema, redacción, outcomes, correlación, bytes canónicos y hash chains |
+| `scripts/render_evidence_svgs.py` | Regenera los datasets derivados y los gráficos SVG localizados |
 | `scripts/query_audit_trail.py` | CLI pequeña para consultas por actor, denegaciones, recurso y correlación |
-| `fixtures/` | Eventos JSONL registrados, reporte de verificación, reporte de tampering y tamaños medidos |
+| `fixtures/` | Eventos JSONL registrados, reportes de verificación y tampering, tamaños medidos, datasets derivados y SVG de evidencia |
 
 ## Ejemplos de consulta
 
@@ -86,3 +87,7 @@ Como los tres fixtures son byte a byte idénticos, los mismos comandos funcionan
 ## Reproducir los números de tamaño
 
 `fixtures/volume-bytes.csv` se regenera con el harness. Los eventos canónicos medidos ocupan 506–742 bytes y las entradas JSONL almacenadas con hash chain ocupan 693–929 bytes, terminador de línea incluido en este fixture. Esos números corresponden a este schema y a esta forma de payload, no son una estimación universal de logging.
+
+## Gráficos de evidencia
+
+Ejecuta `python scripts/render_evidence_svgs.py` para regenerar los gráficos derivados de datos que usa la recipe. El script lee el fixture JSONL registrado, el reporte de tampering y las medidas de bytes; escribe `fixtures/hash-chain-evidence.json` y `fixtures/storage-overhead.csv`; después renderiza variantes SVG desktop y móvil en inglés y español. Solo usa la biblioteca estándar de Python, así que los gráficos se reproducen sin navegador ni herramienta de diseño.

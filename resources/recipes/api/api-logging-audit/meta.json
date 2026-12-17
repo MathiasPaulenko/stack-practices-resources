@@ -1,8 +1,8 @@
 {
   "title": "API Audit Events — Verified Multi-Stack Companion",
   "title_es": "Eventos de auditoría de API — Companion multi-stack verificado",
-  "description": "Runnable FastAPI, Express and Spring Boot implementations of one audit-event/1 contract, with recursive redaction, correlation propagation, hash-chained JSONL storage, schema validation, tamper detection, query examples and byte-identical cross-stack fixtures.",
-  "description_es": "Implementaciones ejecutables en FastAPI, Express y Spring Boot de un mismo contrato audit-event/1, con redacción recursiva, propagación de correlación, almacenamiento JSONL con hash chain, validación de schema, detección de tampering, ejemplos de consulta y fixtures byte a byte idénticos entre stacks.",
+  "description": "Runnable FastAPI, Express and Spring Boot implementations of one audit-event/1 contract, with recursive redaction, correlation propagation, hash-chained JSONL storage, schema validation, tamper detection, query examples, byte-identical cross-stack fixtures and data-derived evidence graphics.",
+  "description_es": "Implementaciones ejecutables en FastAPI, Express y Spring Boot de un mismo contrato audit-event/1, con redacción recursiva, propagación de correlación, almacenamiento JSONL con hash chain, validación de schema, detección de tampering, ejemplos de consulta y fixtures byte a byte idénticos entre stacks y gráficos de evidencia derivados de datos.",
   "type": "recipes",
   "topic": "api",
   "slug": "api-logging-audit",
@@ -40,6 +40,7 @@
     "java/src/main/java/com/stackpractices/audit/DemoController.java",
     "scripts/run_harness.py",
     "scripts/verify_audit_trail.py",
+    "scripts/render_evidence_svgs.py",
     "scripts/query_audit_trail.py",
     "fixtures/",
     "README.md",

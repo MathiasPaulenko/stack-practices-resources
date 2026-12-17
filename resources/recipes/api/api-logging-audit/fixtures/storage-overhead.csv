@@ -1,0 +1,5 @@
+scenario,event_bytes,stored_entry_bytes,wrapper_bytes,line_terminator_bytes,overhead_bytes,overhead_pct
+refund_success,742,929,186,1,187,25.202156
+refund_failure,694,881,186,1,187,26.945245
+refund_denied,520,707,186,1,187,35.961538
+export_success,506,693,186,1,187,36.956522
