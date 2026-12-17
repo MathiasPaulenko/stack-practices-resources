@@ -1,0 +1,56 @@
+{
+  "java": {
+    "export_success": {
+      "correlation_id": "corr-export-success-001",
+      "status_code": 200
+    },
+    "refund_denied": {
+      "correlation_id": "corr-refund-denied-001",
+      "status_code": 403
+    },
+    "refund_failure": {
+      "correlation_id": "corr-refund-failure-001",
+      "status_code": 422
+    },
+    "refund_success": {
+      "correlation_id": "corr-refund-success-001",
+      "status_code": 200
+    }
+  },
+  "node": {
+    "export_success": {
+      "correlation_id": "corr-export-success-001",
+      "status_code": 200
+    },
+    "refund_denied": {
+      "correlation_id": "corr-refund-denied-001",
+      "status_code": 403
+    },
+    "refund_failure": {
+      "correlation_id": "corr-refund-failure-001",
+      "status_code": 422
+    },
+    "refund_success": {
+      "correlation_id": "corr-refund-success-001",
+      "status_code": 200
+    }
+  },
+  "python": {
+    "export_success": {
+      "correlation_id": "corr-export-success-001",
+      "status_code": 200
+    },
+    "refund_denied": {
+      "correlation_id": "corr-refund-denied-001",
+      "status_code": 403
+    },
+    "refund_failure": {
+      "correlation_id": "corr-refund-failure-001",
+      "status_code": 422
+    },
+    "refund_success": {
+      "correlation_id": "corr-refund-success-001",
+      "status_code": 200
+    }
+  }
+}

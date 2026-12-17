@@ -1,0 +1,6 @@
+tamper-evidence verification
+mutation: event.metadata.amount_cents in sequence 1 was increased by 1 cent after writing
+result: DETECTED at sequence 1
+event_id: 00000000-0000-4000-8000-000000000001
+recorded_entry_hash: 40a3c68ff5dbf04fb42d47e94b0be8b32e57825a9d2bc1026ef56f218c600e57
+recomputed_entry_hash: d322ff12949fb3ba39ed03d0ed1deb0b049762762f779235ad82571ea4d85676

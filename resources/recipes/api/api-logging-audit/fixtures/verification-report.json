@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "detail": "python, node and java JSONL fixtures exist",
+      "name": "fixtures present",
+      "status": "PASS"
+    },
+    {
+      "detail": "{'python': 4, 'node': 4, 'java': 4}",
+      "name": "scenario count",
+      "status": "PASS"
+    },
+    {
+      "detail": "12/12 events conform to audit-event/1",
+      "name": "schema validation",
+      "status": "PASS"
+    },
+    {
+      "detail": "fixtures are byte-identical",
+      "name": "cross-stack bytes",
+      "status": "PASS"
+    },
+    {
+      "detail": "12/12 stored lines use canonical JSON encoding",
+      "name": "canonical storage encoding",
+      "status": "PASS"
+    },
+    {
+      "detail": "12/12 events preserve the documented test client IP",
+      "name": "proxy client IP propagation",
+      "status": "PASS"
+    },
+    {
+      "detail": "12 redacted values, no fixture contains the submitted secrets",
+      "name": "redaction",
+      "status": "PASS"
+    },
+    {
+      "detail": "success, failure, denied and sensitive export events match the scenario matrix",
+      "name": "action and outcome matrix",
+      "status": "PASS"
+    },
+    {
+      "detail": "embedded newlines round-trip as JSON escapes inside single JSONL lines",
+      "name": "log-injection encoding",
+      "status": "PASS"
+    },
+    {
+      "detail": "12/12 response headers and audit events preserve the submitted correlation IDs",
+      "name": "correlation propagation",
+      "status": "PASS"
+    },
+    {
+      "detail": "12/12 entries recompute and link correctly",
+      "name": "hash chain",
+      "status": "PASS"
+    }
+  ],
+  "failed": 0,
+  "metrics": {
+    "event_bytes_max": 742,
+    "event_bytes_min": 506,
+    "stored_entry_bytes_max": 929,
+    "stored_entry_bytes_min": 693
+  },
+  "passed": 11
+}

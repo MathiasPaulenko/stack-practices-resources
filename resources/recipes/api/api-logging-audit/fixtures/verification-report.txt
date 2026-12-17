@@ -1,0 +1,14 @@
+audit-trail verification report
+PASS fixtures present: python, node and java JSONL fixtures exist
+PASS scenario count: {'python': 4, 'node': 4, 'java': 4}
+PASS schema validation: 12/12 events conform to audit-event/1
+PASS cross-stack bytes: fixtures are byte-identical
+PASS canonical storage encoding: 12/12 stored lines use canonical JSON encoding
+PASS proxy client IP propagation: 12/12 events preserve the documented test client IP
+PASS redaction: 12 redacted values, no fixture contains the submitted secrets
+PASS action and outcome matrix: success, failure, denied and sensitive export events match the scenario matrix
+PASS log-injection encoding: embedded newlines round-trip as JSON escapes inside single JSONL lines
+PASS correlation propagation: 12/12 response headers and audit events preserve the submitted correlation IDs
+PASS hash chain: 12/12 entries recompute and link correctly
+size: events 506-742 bytes; stored entries 693-929 bytes
+summary: 11 passed, 0 failed

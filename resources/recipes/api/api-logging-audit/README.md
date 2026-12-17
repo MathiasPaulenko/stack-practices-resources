@@ -1,27 +1,88 @@
-# API Logging and Audit Trails — Middleware Examples
+# API Audit Events — Verified Companion
 
-Companion to the StackPractices recipe [Implement API Logging and Audit Trails](https://stackpractices.com/recipes/api-logging-audit/).
+Runnable evidence for the StackPractices recipe [API Audit Events: One Contract Across FastAPI, Express and Spring](https://stackpractices.com/recipes/api-logging-audit/).
 
-Three equivalent audit middlewares. Each one:
+The repository proves one narrow claim: the same `audit-event/1` contract can be emitted by FastAPI, Express and Spring Boot with the same fields, the same redaction behavior and byte-identical canonical JSONL output for a fixed request matrix.
 
-- Assigns or honors `X-Correlation-Id` and echoes it in the response.
-- Emits a structured JSON request entry per request, plus an audit record (actor, action, resource, outcome) for non-GET operations.
-- Keeps the audit write off the critical path (fast logger.info / async transport).
+## Quick start
+
+```bash
+python -m pip install -r python/requirements.txt
+
+cd node
+npm install
+cd ..
+
+cd java
+mvn package
+cd ..
+
+python scripts/run_harness.py
+```
+
+Expected summary from the checked-in run:
+
+```text
+audit-trail verification report
+PASS fixtures present: python, node and java JSONL fixtures exist
+PASS scenario count: {'python': 4, 'node': 4, 'java': 4}
+PASS schema validation: 12/12 events conform to audit-event/1
+PASS cross-stack bytes: fixtures are byte-identical
+PASS canonical storage encoding: 12/12 stored lines use canonical JSON encoding
+PASS proxy client IP propagation: 12/12 events preserve the documented test client IP
+PASS redaction: 12 redacted values, no fixture contains the submitted secrets
+PASS action and outcome matrix: success, failure, denied and sensitive export events match the scenario matrix
+PASS log-injection encoding: embedded newlines round-trip as JSON escapes inside single JSONL lines
+PASS correlation propagation: 12/12 response headers and audit events preserve the submitted correlation IDs
+PASS hash chain: 12/12 entries recompute and link correctly
+size: events 506-742 bytes; stored entries 693-929 bytes
+summary: 11 passed, 0 failed
+```
+
+The harness starts each demo API in `AUDIT_TEST_MODE=true`. In that mode the application wiring injects a fixed clock and deterministic IDs so the evidence is stable between runs. Production wiring uses the real clock and random UUIDs.
+
+## What the harness exercises
+
+Each stack receives the same four requests:
+
+| Scenario | Expected event |
+| --- | --- |
+| `POST /orders/42/refund`, valid actor, refund accepted | `orders.refund` / `success` with before and after state |
+| `POST /orders/42/refund`, valid actor, refund rejected | `orders.refund` / `failure` |
+| `POST /orders/42/refund`, anonymous caller | `orders.refund` / `denied` |
+| `GET /orders/42/export`, valid actor | `orders.export` / `success` |
+
+The request bodies intentionally contain a password and a JWT-shaped session token inside client metadata. They are test inputs for the redaction boundary; they never appear in the checked-in events. One metadata note also contains an embedded newline to prove that JSON serialization keeps a forged extra log line out of the JSONL stream.
 
 ## Files
 
-| File | Stack | Run |
-| --- | --- | --- |
-| `src/audit_middleware.py` | FastAPI + Uvicorn | `uvicorn src.audit_middleware:app` |
-| `src/audit-middleware.js` | Express + Winston | `node src/audit-middleware.js` (needs `express winston uuid`) |
-| `src/AuditFilter.java` | Spring Boot + SLF4J/Logback | drop into a Spring Boot app |
+| Path | Role |
+| --- | --- |
+| `schema/audit-event.schema.json` | JSON Schema for `audit-event/1` |
+| `python/audit_fastapi.py` | FastAPI middleware, emitter, redaction and hash-chained JSONL sink |
+| `node/audit-express.js` | Express implementation of the same contract |
+| `java/src/main/java/com/stackpractices/audit/AuditCore.java` | Spring implementation of the same contract |
+| `python/app.py`, `node/app.js`, `java/.../DemoController.java` | Toy order API used by the harness |
+| `scripts/run_harness.py` | Starts the three APIs, sends the fixed request matrix and refreshes fixtures |
+| `scripts/verify_audit_trail.py` | Validates schema, redaction, outcomes, correlation, canonical bytes and hash chains |
+| `scripts/query_audit_trail.py` | Small CLI for actor, denial, resource and correlation queries |
+| `fixtures/` | Checked-in JSONL events, verification report, tamper report and measured sizes |
 
-## Try it
+## Query examples
 
 ```bash
-curl -i http://127.0.0.1:3000/health   # or :8000 for FastAPI
-# Response includes: X-Correlation-Id: <uuid>
-# Log line: {"timestamp": "...", "correlation_id": "...", ...}
+python scripts/query_audit_trail.py fixtures/audit-events.python.jsonl --actor demo-user-42
+python scripts/query_audit_trail.py fixtures/audit-events.python.jsonl --denied
+python scripts/query_audit_trail.py fixtures/audit-events.python.jsonl --resource order:42
+python scripts/query_audit_trail.py fixtures/audit-events.python.jsonl --correlation corr-refund-success-001
 ```
 
-Audit entries (who did what, when, from where) belong in append-only storage — the logger sink is just the transport.
+Because the three fixture files are byte-identical, the same commands work against the `node` and `java` fixtures.
+
+## Storage boundary
+
+`JsonlAuditSink` is a deterministic local transport with a SHA-256 hash chain. It is useful for tests, local development and small tools. It is not a compliance archive by itself: a production audit trail still needs a separate sink, restricted writers, retention, access review and immutable or WORM-backed storage where the threat model requires it. The verifier in `fixtures/tamper-report.txt` shows what the hash chain does detect: a one-cent mutation in the first event changes the recomputed entry hash.
+
+## Reproducing the size numbers
+
+`fixtures/volume-bytes.csv` is regenerated by the harness. The measured canonical events are 506–742 bytes and the stored hash-chained JSONL entries are 693–929 bytes, line terminator included in this fixture. Those numbers are for this schema and payload shape, not a universal logging estimate.
