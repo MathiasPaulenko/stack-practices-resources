@@ -58,7 +58,7 @@
 <text x="359" y="564" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">1 soft</text>
 <rect x="22" y="578" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
 <text x="32" y="596" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">expected exception assertion</text>
-<text x="32" y="616" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">las excepciones esperadas se coleccionan</text>
+<text x="32" y="616" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">excepciones esperadas se agregan</text>
 <rect x="326" y="585" width="66" height="24" rx="12" fill="#fee2e2"/>
 <text x="359.0" y="601" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
 <text x="359" y="618" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
@@ -100,7 +100,7 @@
 <text x="359" y="942" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="956" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
 <text x="32" y="974" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">generated domain entry point</text>
-<text x="32" y="994" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">generadas + estándar comparten collector</text>
+<text x="32" y="994" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">generadas comparten el collector</text>
 <rect x="326" y="963" width="66" height="24" rx="12" fill="#fee2e2"/>
 <text x="359.0" y="979" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">falla</text>
 <text x="359" y="996" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
