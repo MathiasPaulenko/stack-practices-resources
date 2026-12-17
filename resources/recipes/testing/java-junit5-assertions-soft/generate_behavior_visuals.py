@@ -178,11 +178,16 @@ def desktop(lang: str, matrix: dict) -> str:
         f"{summary['matchedExpected']}/{summary['scenarios']} scenarios match expected behavior"
     )
     out += badge(28, summary_y, line, width=390)
-    note = (
-        f"La ejecución Maven termina en 1 porque hay {summary['failingScenarios']} fallos intencionados y {summary['errorScenarios']} errores intencionados"
-        if es else
-        f"Maven exits 1 because the harness expects {summary['failingScenarios']} failures and {summary['errorScenarios']} errors"
-    )
+    failures = summary["failingScenarios"]
+    errors = summary["errorScenarios"]
+    if es:
+        failure_word = "fallo intencionado" if failures == 1 else "fallos intencionados"
+        error_word = "error intencionado" if errors == 1 else "errores intencionados"
+        note = f"La ejecución Maven termina en 1 porque hay {failures} {failure_word} y {errors} {error_word}"
+    else:
+        failure_word = "failure" if failures == 1 else "failures"
+        error_word = "error" if errors == 1 else "errors"
+        note = f"Maven exits 1 because the harness expects {failures} {failure_word} and {errors} {error_word}"
     out += text(28, note_y, note, 11, 400, MUTED)
     out += "</svg>\n"
     return out
