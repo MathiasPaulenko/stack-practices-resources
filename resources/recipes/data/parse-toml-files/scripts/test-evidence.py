@@ -1,4 +1,5 @@
 """Regression checks for the generated TOML parsing evidence."""
+import datetime
 import json
 import re
 from pathlib import Path
@@ -26,6 +27,10 @@ runs = {item["name"]: item for item in manifest["runs"]}
 assert len(manifest["runs"]) == 52, len(manifest["runs"])
 assert all(item.get("exitCode") == 0 for item in manifest["runs"])
 assert "generatedAt" not in manifest
+
+measured = manifest["methodology"].get("measuredAt")
+assert measured, "methodology.measuredAt is missing"
+datetime.date.fromisoformat(measured)
 
 for prefix in ("python", "node", "java"):
     ownership = runs[f"{prefix}-parse-ownership-trap"]["ownership"]
@@ -71,6 +76,57 @@ assert runs["python-parse-proto"]["proto"]["status"] == "accepted"
 assert runs["node-parse-proto"]["proto"]["ownProperty"] is True
 assert runs["java-parse-proto"]["proto"]["status"] == "accepted"
 assert runs["python-tomlkit-parse-proto"]["proto"]["value"] == "polluted"
+
+# Cross-check runs.json against the raw transcripts. A hand edit in either
+# artifact must break this test.
+METADATA_KEYS = {"name", "exitCode", "command", "transcript", "kind"}
+for item in manifest["runs"]:
+    raw = (RESULTS / item["transcript"]).read_text(encoding="utf-8")
+    match = re.search(r"^RESULT_JSON=(.+)$", raw, re.MULTILINE)
+    if match:
+        payload = json.loads(match.group(1))
+        derived = {key: value for key, value in item.items() if key not in METADATA_KEYS}
+        assert derived == payload, f"{item['name']}: runs.json drifted from its transcript"
+    else:
+        assert item.get("output") == raw.strip(), f"{item['name']}: example transcript drifted"
+
+
+def transcript(name):
+    return (RESULTS / f"{name}.txt").read_text(encoding="utf-8")
+
+
+# The duplicate-key fixture quoted in the recipe is byte-locked: the page cites
+# error positions for exactly this content.
+fixture = (ROOT / "fixtures/duplicate-key.toml").read_text(encoding="utf-8")
+expected_fixture = "[database]\n" + 'host = "localhost"\n' + "port = 5432\n" + "port = 5433\n"
+assert fixture == expected_fixture
+assert "Cannot overwrite a value (at line 4, column 12)" in transcript("python-parse-duplicate-key")
+node_dup = transcript("node-parse-duplicate-key")
+assert "trying to redefine an already defined table or value" in node_dup
+assert '"line":4,"column":1' in node_dup
+assert "port previously defined at line 3, column 1 (line 4, column 1)" in transcript("java-parse-duplicate-key")
+
+# The smol-toml rejection transcript carries the range error that justifies
+# the "rejected" status derived in runs.json.
+node_bigint = transcript("node-parse-big-int")
+assert "integer value cannot be represented losslessly" in node_bigint
+assert runs["node-parse-big-int"]["integer"]["reason"] == "Invalid TOML document: integer value cannot be represented losslessly"
+
+# Ownership transcripts serialize the exact paths the derived fields claim.
+for prefix in ("python", "node", "java"):
+    raw = transcript(f"{prefix}-parse-ownership-trap")
+    assert "database.server.features" in raw, prefix
+    assert "servers.1" in raw, prefix
+
+# The Java multi-error transcript carries both messages behind errorCount 2.
+# Inside RESULT_JSON the messages are JSON-escaped, so pins compare in that form.
+java_multi = transcript("java-parse-multi-error")
+first_message = 'Unexpected end of line, expected " or a character (line 4, column 22)'
+assert json.dumps(first_message)[1:-1] in java_multi
+assert "port previously defined at line 2, column 1 (line 3, column 1)" in java_multi
+
+# The tomlkit round-trip transcript shows the preserved comment inline.
+assert "# development port" in transcript("python-roundtrip-tomlkit")
 
 matrix = json.loads((RESULTS / "matrix.json").read_text(encoding="utf-8"))
 assert matrix["javascript-smol-toml"]["bigint"] == "rejected"

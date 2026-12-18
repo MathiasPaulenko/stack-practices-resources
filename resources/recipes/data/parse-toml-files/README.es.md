@@ -45,6 +45,12 @@ python scripts/test-evidence.py
 
 La corrida medida del 2026-12-18 usó Python 3.15.2, tomli-w 1.2.0, tomlkit 0.15.2, Node.js 26.13.1, smol-toml 1.9.1, Java 21, Maven 3.9.11, tomlj 2.2.0 y Jackson dataformat TOML 2.22.4.
 
+## Fechado de evidencia y procedencia
+
+`results/runs.json` lleva `methodology.measuredAt`: la fecha de la medición original. `run_experiment.py` la escribe una sola vez y nunca la sobrescribe en re-corridas, así la re-verificación reproduce artefactos byte-idénticos y la fecha sigue significando "cuándo se midió esta evidencia por primera vez". Borrar `results/` y empezar de cero cuenta como una medición nueva y estampa una fecha nueva. `build_matrix.py` lee la fecha desde `runs.json`; ninguna fecha está hardcodeada en los renderers.
+
+La fixture de clave duplicada citada inline en la receta es `fixtures/duplicate-key.toml`, byte a byte. Los mensajes de error que la receta cita para ella salen verbatim de `results/python-parse-duplicate-key.txt`, `results/node-parse-duplicate-key.txt` y `results/java-parse-duplicate-key.txt`. `test-evidence.py` fija el contenido de la fixture, esos mensajes, y cruza cada fila de `runs.json` contra su transcripción cruda.
+
 ## Ejemplos quickstart
 
 Desde este directorio:

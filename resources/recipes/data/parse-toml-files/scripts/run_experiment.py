@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +25,22 @@ FIXTURES = [
     "fixtures/literal-strings.toml",
     "fixtures/inline-table-v1-1.toml",
 ]
-MEASURED_ON = "2026-12-18"
+
+
+def measured_at():
+    # Date of the original measurement, written once and carried over verbatim
+    # on re-runs so the evidence stays byte-stable. Deleting results/ starts a
+    # new measurement and stamps a new date.
+    path = RESULTS / "runs.json"
+    if path.exists():
+        try:
+            prior = json.loads(path.read_text(encoding="utf-8")).get("methodology", {})
+        except json.JSONDecodeError:
+            prior = {}
+        for key in ("measuredAt", "measuredOn"):
+            if prior.get(key):
+                return prior[key]
+    return date.today().isoformat()
 
 
 def slug(name):
@@ -171,7 +187,7 @@ def main():
 
     manifest = {
         "methodology": {
-            "measuredOn": MEASURED_ON,
+            "measuredAt": measured_at(),
             "corpus": "Shared TOML fixtures parsed by Python, JavaScript, and Java runners; outputs are raw transcripts, not edited excerpts.",
             "javaExecution": "Local Maven command resolved from MAVEN_CMD or PATH.",
         },
