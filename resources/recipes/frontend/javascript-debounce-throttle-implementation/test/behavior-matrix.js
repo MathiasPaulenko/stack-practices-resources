@@ -46,10 +46,14 @@ function runScenario(createWrapper, actions, endAt) {
     return invocations;
 }
 
+// 45 ms spacing keeps the stream free of timer/call ties: throttle trailing
+// invocations land on multiples of the 100 ms window and lcm(45, 100) = 900,
+// beyond the end of the stream. Depending on a tie would contradict the very
+// ordering noise the matrix warns against.
 function continuousInputCalls() {
     const actions = [];
     for (let index = 0; index <= 10; index += 1) {
-        actions.push({ type: 'call', at: index * 40, value: `x${index}` });
+        actions.push({ type: 'call', at: index * 45, value: `x${index}` });
     }
     return actions;
 }
@@ -115,8 +119,8 @@ const cases = [
     {
         id: 'debounce-continuous-stream',
         unit: 'debounce',
-        setup: 'wait 100 ms; one call every 40 ms from 0 through 400 ms',
-        expected: [{ value: 'x10', at: 500 }],
+        setup: 'wait 100 ms; one call every 45 ms from 0 through 450 ms',
+        expected: [{ value: 'x10', at: 550 }],
     },
     {
         id: 'debounce-preserves-receiver',
@@ -142,6 +146,19 @@ const cases = [
             { value: 'c', at: 100 },
             { value: 'd', at: 200 },
             { value: 'e', at: 300 },
+        ],
+    },
+    {
+        id: 'throttle-continuous-stream',
+        unit: 'throttle',
+        setup: 'wait 100 ms; both edges; one call every 45 ms from 0 through 450 ms',
+        expected: [
+            { value: 'x0', at: 0 },
+            { value: 'x2', at: 100 },
+            { value: 'x4', at: 200 },
+            { value: 'x6', at: 300 },
+            { value: 'x8', at: 400 },
+            { value: 'x10', at: 500 },
         ],
     },
     {
@@ -195,6 +212,14 @@ function executeCase(testCase) {
     if (testCase.id === 'debounce-continuous-stream') {
         return runScenario(
             (fn) => debounce(fn, 100),
+            continuousInputCalls(),
+            650,
+        );
+    }
+
+    if (testCase.id === 'throttle-continuous-stream') {
+        return runScenario(
+            (fn) => throttle(fn, 100),
             continuousInputCalls(),
             650,
         );

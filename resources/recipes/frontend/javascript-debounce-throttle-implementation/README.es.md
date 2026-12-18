@@ -13,6 +13,7 @@ Recurso companion para [StackPractices](https://stackpractices.com/es/recipes/ja
 - `src/use-debounce.js` — custom hook de React para debounce
 - `examples/search-autocomplete.js` — factory de autocomplete con debounce y protección contra respuestas viejas
 - `examples/autosave-usage.js` — ejemplo ejecutable de flush/cancel
+- `examples/race-visual.js` — demo de terminal pausada de la carrera de respuestas stale, usada para el clip grabado en la receta
 - `test/behavior-matrix.js` — matriz semántica determinista con mock timers de Node
 - `test/async-ordering.js` — simulación determinista de respuestas async fuera de orden
 - `test/browser-event-lab.py` — mediciones de conteo de eventos de input, tipo scroll y resize en Chromium, Firefox y WebKit con Playwright

@@ -61,11 +61,11 @@
     },
     {
       "id": "debounce-continuous-stream",
-      "setup": "wait 100 ms; one call every 40 ms from 0 through 400 ms",
+      "setup": "wait 100 ms; one call every 45 ms from 0 through 450 ms",
       "invocations": [
         {
           "value": "x10",
-          "at": 500
+          "at": 550
         }
       ]
     },
@@ -112,6 +112,36 @@
         {
           "value": "e",
           "at": 300
+        }
+      ]
+    },
+    {
+      "id": "throttle-continuous-stream",
+      "setup": "wait 100 ms; both edges; one call every 45 ms from 0 through 450 ms",
+      "invocations": [
+        {
+          "value": "x0",
+          "at": 0
+        },
+        {
+          "value": "x2",
+          "at": 100
+        },
+        {
+          "value": "x4",
+          "at": 200
+        },
+        {
+          "value": "x6",
+          "at": 300
+        },
+        {
+          "value": "x8",
+          "at": 400
+        },
+        {
+          "value": "x10",
+          "at": 500
         }
       ]
     },

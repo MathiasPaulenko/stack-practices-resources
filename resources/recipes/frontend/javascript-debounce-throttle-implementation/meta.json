@@ -13,8 +13,21 @@
     "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
     "https://lodash.com/docs#debounce"
   ],
-  "language": ["javascript", "python", "java"],
-  "tags": ["javascript", "python", "java", "debounce", "throttle", "performance", "rate-limiting", "events"],
+  "language": [
+    "javascript",
+    "python",
+    "java"
+  ],
+  "tags": [
+    "javascript",
+    "python",
+    "java",
+    "debounce",
+    "throttle",
+    "performance",
+    "rate-limiting",
+    "events"
+  ],
   "files": [
     "src/debounce.js",
     "src/throttle.js",
@@ -27,6 +40,7 @@
     "src/use-debounce.js",
     "examples/search-autocomplete.js",
     "examples/autosave-usage.js",
+    "examples/race-visual.js",
     "test/behavior-matrix.js",
     "test/async-ordering.js",
     "test/search-autocomplete-example.js",
