@@ -125,7 +125,7 @@ mobile_texts = {
 
 def svg(lang="en", mobile=False):
     es = lang == "es"
-    title = "El mismo TOML, cuatro comportamientos" if es else "Same TOML, four behaviors"
+    title = "Un TOML, cuatro comportamientos" if es else "Same TOML, four behaviors"
     subtitle = "Fixtures compartidos · medido el 2026-12-18" if es else "Shared fixtures · measured 2026-12-18"
     width, height = (360, 500) if mobile else (900, 360)
     left = 20 if mobile else 205
