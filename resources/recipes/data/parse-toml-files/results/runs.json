@@ -2,7 +2,7 @@
   "methodology": {
     "measuredOn": "2026-12-18",
     "corpus": "Shared TOML fixtures parsed by Python, JavaScript, and Java runners; outputs are raw transcripts, not edited excerpts.",
-    "javaExecution": "Local Maven command through MAVEN_CMD, or the documented Docker equivalent."
+    "javaExecution": "Local Maven command resolved from MAVEN_CMD or PATH."
   },
   "versions": {
     "python": "3.15.2",

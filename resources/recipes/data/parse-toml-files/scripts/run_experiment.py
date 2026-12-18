@@ -49,7 +49,10 @@ def maven_base():
     if maven:
         return shlex.split(maven)
     resolved = shutil.which("mvn")
-    return [Path(resolved).resolve().name if resolved else "mvn"]
+    if not resolved:
+        return ["mvn"]
+    name = Path(resolved).resolve().name
+    return ["mvn.cmd" if name.lower() == "mvn.cmd" else name]
 
 
 def maven_command(args):
@@ -138,7 +141,7 @@ def main():
         "methodology": {
             "measuredOn": MEASURED_ON,
             "corpus": "Shared TOML fixtures parsed by Python, JavaScript, and Java runners; outputs are raw transcripts, not edited excerpts.",
-            "javaExecution": "Local Maven command through MAVEN_CMD, or the documented Docker equivalent.",
+            "javaExecution": "Local Maven command resolved from MAVEN_CMD or PATH.",
         },
         "versions": versions(),
         "runs": runs,
