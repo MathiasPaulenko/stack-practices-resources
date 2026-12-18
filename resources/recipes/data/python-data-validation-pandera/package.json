@@ -1,5 +1,5 @@
 {
   "scripts": {
-    "test": "python -m pytest test_validation.py -v"
+    "test": "python -m pytest tests/ -v"
   }
 }

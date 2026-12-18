@@ -1,0 +1,397 @@
+{
+  "measured_at": "2026-12-18T15:30:07.751055+00:00",
+  "methodology": {
+    "description": "Median of 5 in-process timed repetitions after one warm-up, same generated valid data for every configuration. Data is valid on purpose: this measures happy-path cost, which is what the full-vs-sample decision pays on every batch.",
+    "sizes": [
+      10000,
+      100000,
+      1000000
+    ],
+    "repetitions_per_config": 5,
+    "data_shape": "order_id unique int, customer_id int, amount float, quantity int"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_count": 32,
+    "pandera": "0.37.1",
+    "pandas": "3.1.2",
+    "polars": "2.2.0"
+  },
+  "runs": [
+    {
+      "config": "pandas-builtin",
+      "rows": 10000,
+      "repetition": 1,
+      "wall_seconds": 0.001566
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 10000,
+      "repetition": 2,
+      "wall_seconds": 0.001348
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 10000,
+      "repetition": 3,
+      "wall_seconds": 0.001302
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 10000,
+      "repetition": 4,
+      "wall_seconds": 0.001239
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 10000,
+      "repetition": 5,
+      "wall_seconds": 0.001217
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 10000,
+      "repetition": 1,
+      "wall_seconds": 0.001312
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 10000,
+      "repetition": 2,
+      "wall_seconds": 0.001576
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 10000,
+      "repetition": 3,
+      "wall_seconds": 0.001848
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 10000,
+      "repetition": 4,
+      "wall_seconds": 0.001507
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 10000,
+      "repetition": 5,
+      "wall_seconds": 0.001388
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 10000,
+      "repetition": 1,
+      "wall_seconds": 0.003532
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 10000,
+      "repetition": 2,
+      "wall_seconds": 0.003848
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 10000,
+      "repetition": 3,
+      "wall_seconds": 0.004178
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 10000,
+      "repetition": 4,
+      "wall_seconds": 0.003673
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 10000,
+      "repetition": 5,
+      "wall_seconds": 0.003728
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 10000,
+      "repetition": 1,
+      "wall_seconds": 0.004522
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 10000,
+      "repetition": 2,
+      "wall_seconds": 0.004829
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 10000,
+      "repetition": 3,
+      "wall_seconds": 0.004822
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 10000,
+      "repetition": 4,
+      "wall_seconds": 0.004448
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 10000,
+      "repetition": 5,
+      "wall_seconds": 0.004184
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 100000,
+      "repetition": 1,
+      "wall_seconds": 0.002982
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 100000,
+      "repetition": 2,
+      "wall_seconds": 0.002981
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 100000,
+      "repetition": 3,
+      "wall_seconds": 0.00388
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 100000,
+      "repetition": 4,
+      "wall_seconds": 0.003119
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 100000,
+      "repetition": 5,
+      "wall_seconds": 0.00283
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 100000,
+      "repetition": 1,
+      "wall_seconds": 0.003322
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 100000,
+      "repetition": 2,
+      "wall_seconds": 0.003823
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 100000,
+      "repetition": 3,
+      "wall_seconds": 0.003361
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 100000,
+      "repetition": 4,
+      "wall_seconds": 0.003026
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 100000,
+      "repetition": 5,
+      "wall_seconds": 0.003474
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 100000,
+      "repetition": 1,
+      "wall_seconds": 0.027145
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 100000,
+      "repetition": 2,
+      "wall_seconds": 0.027013
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 100000,
+      "repetition": 3,
+      "wall_seconds": 0.027282
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 100000,
+      "repetition": 4,
+      "wall_seconds": 0.026275
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 100000,
+      "repetition": 5,
+      "wall_seconds": 0.026223
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 100000,
+      "repetition": 1,
+      "wall_seconds": 0.006915
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 100000,
+      "repetition": 2,
+      "wall_seconds": 0.006884
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 100000,
+      "repetition": 3,
+      "wall_seconds": 0.00721
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 100000,
+      "repetition": 4,
+      "wall_seconds": 0.007028
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 100000,
+      "repetition": 5,
+      "wall_seconds": 0.0057
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 1000000,
+      "repetition": 1,
+      "wall_seconds": 0.023796
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 1000000,
+      "repetition": 2,
+      "wall_seconds": 0.02296
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 1000000,
+      "repetition": 3,
+      "wall_seconds": 0.024189
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 1000000,
+      "repetition": 4,
+      "wall_seconds": 0.024067
+    },
+    {
+      "config": "pandas-builtin",
+      "rows": 1000000,
+      "repetition": 5,
+      "wall_seconds": 0.023237
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 1000000,
+      "repetition": 1,
+      "wall_seconds": 0.025864
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 1000000,
+      "repetition": 2,
+      "wall_seconds": 0.02567
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 1000000,
+      "repetition": 3,
+      "wall_seconds": 0.025486
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 1000000,
+      "repetition": 4,
+      "wall_seconds": 0.025472
+    },
+    {
+      "config": "pandas-custom-vectorized",
+      "rows": 1000000,
+      "repetition": 5,
+      "wall_seconds": 0.029922
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 1000000,
+      "repetition": 1,
+      "wall_seconds": 0.272599
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 1000000,
+      "repetition": 2,
+      "wall_seconds": 0.253898
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 1000000,
+      "repetition": 3,
+      "wall_seconds": 0.300143
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 1000000,
+      "repetition": 4,
+      "wall_seconds": 0.259658
+    },
+    {
+      "config": "pandas-custom-elementwise",
+      "rows": 1000000,
+      "repetition": 5,
+      "wall_seconds": 0.258928
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 1000000,
+      "repetition": 1,
+      "wall_seconds": 0.042142
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 1000000,
+      "repetition": 2,
+      "wall_seconds": 0.057377
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 1000000,
+      "repetition": 3,
+      "wall_seconds": 0.058401
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 1000000,
+      "repetition": 4,
+      "wall_seconds": 0.059539
+    },
+    {
+      "config": "polars-builtin",
+      "rows": 1000000,
+      "repetition": 5,
+      "wall_seconds": 0.054338
+    }
+  ],
+  "medians_seconds": {
+    "pandas-builtin@10000": 0.001302,
+    "pandas-builtin@100000": 0.002982,
+    "pandas-builtin@1000000": 0.023796,
+    "pandas-custom-vectorized@10000": 0.001507,
+    "pandas-custom-vectorized@100000": 0.003361,
+    "pandas-custom-vectorized@1000000": 0.02567,
+    "pandas-custom-elementwise@10000": 0.003728,
+    "pandas-custom-elementwise@100000": 0.027013,
+    "pandas-custom-elementwise@1000000": 0.259658,
+    "polars-builtin@10000": 0.004522,
+    "polars-builtin@100000": 0.006915,
+    "polars-builtin@1000000": 0.057377
+  }
+}

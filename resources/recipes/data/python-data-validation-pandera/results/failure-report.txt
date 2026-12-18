@@ -1,0 +1,20 @@
+rejected: 11 failure cases in one pass
+
+         column                                        check                                                          failure_case index
+8           NaN                             column_in_schema                                                        internal_notes  None
+0   customer_id                        coerce_dtype('int64')                                                                   NaN     5
+1        amount                      coerce_dtype('float64')                                                             $1,250.00     2
+2      order_id                             field_uniqueness                                                                  1007     6
+3      order_id                             field_uniqueness                                                                  1007     7
+4   customer_id                                 not_nullable                                                                   NaN     5
+5   customer_id                               dtype('int64')                                                                   NaN     5
+6        amount                             dtype('float64')                                                             $1,250.00     2
+7        status  isin(['pending', 'completed', 'cancelled'])                                                              refunded     3
+9        amount                  greater_than_or_equal_to(0)  TypeError("'>=' not supported between instances of 'str' and 'int'")  None
+10       amount                less_than_or_equal_to(100000)  TypeError("'<=' not supported between instances of 'str' and 'int'")  None
+
+how to read it:
+  schema drift:     1 (unexpected or missing columns)
+  coercion:         2 (root causes: fix these first)
+  restated noise:   5 (same uncoerced values failing again)
+  data violations:  3 (real rule breaks)

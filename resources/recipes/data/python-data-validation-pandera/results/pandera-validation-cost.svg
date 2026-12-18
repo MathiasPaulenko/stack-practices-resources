@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img">
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" fill="#1c2530" text-anchor="start" font-weight="600">Validation cost is about how you write checks, not the engine</text>
+<text x="24.0" y="56.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5c6b7a" text-anchor="start">Median wall time validating the same valid orders batch, 5 repetitions, log scale</text>
+<line x1="70" y1="410.0" x2="930" y2="410.0" stroke="#dbe3ea" stroke-width="1"/>
+<text x="62.0" y="414.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="end">1</text>
+<line x1="70" y1="303.3" x2="930" y2="303.3" stroke="#dbe3ea" stroke-width="1"/>
+<text x="62.0" y="307.3" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="end">10</text>
+<line x1="70" y1="196.7" x2="930" y2="196.7" stroke="#dbe3ea" stroke-width="1"/>
+<text x="62.0" y="200.7" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="end">100</text>
+<line x1="70" y1="90.0" x2="930" y2="90.0" stroke="#dbe3ea" stroke-width="1"/>
+<text x="62.0" y="94.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="end">1000</text>
+<text x="62.0" y="82.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="end">milliseconds</text>
+<line x1="70.0" y1="410" x2="70.0" y2="415" stroke="#5c6b7a" stroke-width="1"/>
+<text x="70.0" y="430.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#5c6b7a" text-anchor="middle">10K rows</text>
+<line x1="500.0" y1="410" x2="500.0" y2="415" stroke="#5c6b7a" stroke-width="1"/>
+<text x="500.0" y="430.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#5c6b7a" text-anchor="middle">100K rows</text>
+<line x1="930.0" y1="410" x2="930.0" y2="415" stroke="#5c6b7a" stroke-width="1"/>
+<text x="930.0" y="430.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#5c6b7a" text-anchor="middle">1M rows</text>
+<path d="M70.0,397.8 L500.0,359.4 L930.0,263.2" fill="none" stroke="#1e62b3" stroke-width="2.5"/>
+<circle cx="70.0" cy="397.8" r="4" fill="#1e62b3"/>
+<circle cx="500.0" cy="359.4" r="4" fill="#1e62b3"/>
+<circle cx="930.0" cy="263.2" r="4" fill="#1e62b3"/>
+<path d="M70.0,391.0 L500.0,353.8 L930.0,259.7" fill="none" stroke="#0e7a4f" stroke-width="2.5"/>
+<circle cx="70.0" cy="391.0" r="4" fill="#0e7a4f"/>
+<circle cx="500.0" cy="353.8" r="4" fill="#0e7a4f"/>
+<circle cx="930.0" cy="259.7" r="4" fill="#0e7a4f"/>
+<path d="M70.0,349.0 L500.0,257.3 L930.0,152.5" fill="none" stroke="#c43d3d" stroke-width="2.5" stroke-dasharray="6,4"/>
+<circle cx="70.0" cy="349.0" r="4" fill="#c43d3d"/>
+<circle cx="500.0" cy="257.3" r="4" fill="#c43d3d"/>
+<circle cx="930.0" cy="152.5" r="4" fill="#c43d3d"/>
+<path d="M70.0,340.1 L500.0,320.4 L930.0,222.4" fill="none" stroke="#6a4ca3" stroke-width="2.5"/>
+<circle cx="70.0" cy="340.1" r="4" fill="#6a4ca3"/>
+<circle cx="500.0" cy="320.4" r="4" fill="#6a4ca3"/>
+<circle cx="930.0" cy="222.4" r="4" fill="#6a4ca3"/>
+<line x1="940.0" y1="259.7" x2="940.0" y2="152.5" stroke="#5c6b7a" stroke-width="1.2"/>
+<text x="924.0" y="206.1" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="end">10x for the same rule</text>
+<line x1="70.0" y1="450" x2="96.0" y2="450" stroke="#1e62b3" stroke-width="2.5"/>
+<text x="102.0" y="454.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#1c2530" text-anchor="start">pandas built-in checks — 24 ms @ 1M</text>
+<line x1="500.0" y1="450" x2="526.0" y2="450" stroke="#0e7a4f" stroke-width="2.5"/>
+<text x="532.0" y="454.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#1c2530" text-anchor="start">pandas custom check, vectorized — 26 ms @ 1M</text>
+<line x1="70.0" y1="474" x2="96.0" y2="474" stroke="#c43d3d" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="102.0" y="478.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#1c2530" text-anchor="start">pandas custom check, element-wise — 260 ms @ 1M</text>
+<line x1="500.0" y1="474" x2="526.0" y2="474" stroke="#6a4ca3" stroke-width="2.5"/>
+<text x="532.0" y="478.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#1c2530" text-anchor="start">polars built-in checks — 57 ms @ 1M</text>
+<text x="24.0" y="504.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#5c6b7a" text-anchor="start">Source: results/benchmark-results.json · measured 2026-12-18 · pandera 0.37.1, pandas 3.1.2, polars 2.2.0, Python 3.12.10, Windows 11</text>
+</svg>
