@@ -280,11 +280,15 @@ function main() {
     const results = cases.map((testCase) => {
         const actual = executeCase(testCase);
         assert.deepEqual(actual, testCase.expected, testCase.id);
-        return {
+        const result = {
             id: testCase.id,
             setup: testCase.setup,
             invocations: actual,
         };
+        if (testCase.id.endsWith('continuous-stream')) {
+            result.stream = continuousInputCalls().map(({ at, value }) => ({ at, value }));
+        }
+        return result;
     });
 
     const report = {
