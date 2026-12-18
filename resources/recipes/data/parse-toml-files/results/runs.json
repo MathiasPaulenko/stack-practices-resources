@@ -544,6 +544,159 @@
       "kind": "parse-fixture"
     },
     {
+      "dotted": {
+        "replicaHostPath": "database.replica.host",
+        "tlsEnabledPath": "server.tls.enabled"
+      },
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/dotted-keys.toml",
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "name": "python-parse-dotted-keys",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/dotted-keys.toml",
+      "transcript": "python-parse-dotted-keys.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/dotted-keys.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "dotted": {
+        "replicaHostPath": "database.replica.host",
+        "tlsEnabledPath": "server.tls.enabled"
+      },
+      "name": "node-parse-dotted-keys",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/dotted-keys.toml",
+      "transcript": "node-parse-dotted-keys.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/dotted-keys.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "dotted": {
+        "replicaHostPath": "database.replica.host",
+        "tlsEnabledPath": "server.tls.enabled"
+      },
+      "name": "java-parse-dotted-keys",
+      "exitCode": 0,
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/dotted-keys.toml",
+      "transcript": "java-parse-dotted-keys.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/literal-strings.toml",
+      "literalStrings": {
+        "escapedPath": "C:\\ops\\config",
+        "literalPath": "C:\\ops\\config",
+        "multilineLines": 2
+      },
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "name": "python-parse-literal-strings",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/literal-strings.toml",
+      "transcript": "python-parse-literal-strings.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/literal-strings.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "literalStrings": {
+        "literalPath": "C:\\ops\\config",
+        "escapedPath": "C:\\ops\\config",
+        "multilineLines": 2
+      },
+      "name": "node-parse-literal-strings",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/literal-strings.toml",
+      "transcript": "node-parse-literal-strings.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/literal-strings.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "literalStrings": {
+        "literalPath": "C:\\ops\\config",
+        "escapedPath": "C:\\ops\\config",
+        "multilineLines": 2
+      },
+      "name": "java-parse-literal-strings",
+      "exitCode": 0,
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/literal-strings.toml",
+      "transcript": "java-parse-literal-strings.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/inline-table-v1-1.toml",
+      "inlineTable": {
+        "alpnCount": 2,
+        "status": "accepted",
+        "tlsEnabled": true
+      },
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "name": "python-parse-inline-table-v1-1",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/inline-table-v1-1.toml",
+      "transcript": "python-parse-inline-table-v1-1.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/inline-table-v1-1.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "inlineTable": {
+        "status": "accepted",
+        "tlsEnabled": true,
+        "alpnCount": 2
+      },
+      "name": "node-parse-inline-table-v1-1",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/inline-table-v1-1.toml",
+      "transcript": "node-parse-inline-table-v1-1.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/inline-table-v1-1.toml",
+      "tomljSyntax": "accepted",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Newline not permitted here\n at [Source: (File); line: 2, column: 8]",
+          "line": 2,
+          "column": 8
+        }
+      ],
+      "errorCount": 1,
+      "failureLayer": "jackson-databind",
+      "name": "java-parse-inline-table-v1-1",
+      "exitCode": 0,
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/inline-table-v1-1.toml",
+      "transcript": "java-parse-inline-table-v1-1.txt",
+      "kind": "parse-fixture"
+    },
+    {
       "errorCount": 0,
       "errors": [],
       "fixture": "fixtures/valid.toml",
@@ -665,6 +818,56 @@
       "exitCode": 0,
       "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/proto.toml",
       "transcript": "python-tomlkit-parse-proto.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "dotted": {
+        "replicaHostPath": "database.replica.host",
+        "tlsEnabledPath": "server.tls.enabled"
+      },
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/dotted-keys.toml",
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-dotted-keys",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/dotted-keys.toml",
+      "transcript": "python-tomlkit-parse-dotted-keys.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/literal-strings.toml",
+      "literalStrings": {
+        "escapedPath": "C:\\ops\\config",
+        "literalPath": "C:\\ops\\config",
+        "multilineLines": 2
+      },
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-literal-strings",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/literal-strings.toml",
+      "transcript": "python-tomlkit-parse-literal-strings.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/inline-table-v1-1.toml",
+      "inlineTable": {
+        "alpnCount": 2,
+        "status": "accepted",
+        "tlsEnabled": true
+      },
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-inline-table-v1-1",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/inline-table-v1-1.toml",
+      "transcript": "python-tomlkit-parse-inline-table-v1-1.txt",
       "kind": "parse-fixture"
     },
     {

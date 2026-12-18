@@ -11,6 +11,8 @@ No es un benchmark de velocidad. Mide comportamiento: dónde terminan las claves
 - `fixtures/commented.toml`: fixture de round-trip con comentarios y formato.
 - `fixtures/duplicate-key.toml`, `unterminated.toml` y `multi-error.toml`: sondas de fallos de parseo.
 - `fixtures/types.toml`, `big-int.toml` y `proto.toml`: sondas de tipos, rango de enteros y claves especiales.
+- `fixtures/dotted-keys.toml` y `literal-strings.toml`: sondas de sintaxis para dotted keys y strings literales/escapados.
+- `fixtures/inline-table-v1-1.toml`: sonda de inline table TOML 1.1 con saltos de línea y coma final.
 - `examples/`: ejemplos copiables de lectura/escritura usados verbatim en la receta.
 - `runners/`: sondas de comportamiento para Python y Node.js.
 - `java-src/TomlQuickstart.java`: ejemplo Java copiable usado verbatim en la receta.
@@ -62,3 +64,5 @@ Cada ejemplo lee `fixtures/valid.toml` o `fixtures/commented.toml` y escribe un 
 - Las sondas de clave duplicada/string sin cerrar fallan en todas partes, pero `tomlj` devuelve dos errores para `multi-error.toml` mientras `tomllib`, `tomlkit` y `smol-toml` se detienen en uno.
 - Python y Java preservan `9007199254740993` exactamente. `smol-toml` lo rechaza en vez de perder precisión de enteros.
 - Solo el round-trip de `tomlkit` conserva `# development port`. `tomli-w`, `smol-toml` y Jackson reescriben los datos sin comentarios.
+- Las dotted keys terminan en las mismas rutas anidadas en todos los runtimes, y los strings literales conservan las barras invertidas como dato.
+- Python, `tomlkit` y `smol-toml` aceptan la inline table multilínea de TOML 1.1. En el stack Java, `tomlj` acepta la pasada de sintaxis pero Jackson `TomlMapper` rechaza el salto de línea en la capa de data binding.

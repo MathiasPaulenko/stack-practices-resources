@@ -6,6 +6,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,9 @@ FIXTURES = [
     "fixtures/types.toml",
     "fixtures/big-int.toml",
     "fixtures/proto.toml",
+    "fixtures/dotted-keys.toml",
+    "fixtures/literal-strings.toml",
+    "fixtures/inline-table-v1-1.toml",
 ]
 MEASURED_ON = "2026-12-18"
 
@@ -70,21 +74,49 @@ def node_package_version(package):
     return lock.get("packages", {}).get(f"node_modules/{package}", {}).get("version", "unknown")
 
 
-def versions():
+def command_output(command):
     try:
-        node_version = subprocess.check_output(["node", "--version"], text=True).strip().lstrip("v")
+        return subprocess.check_output(command, stderr=subprocess.STDOUT, text=True, timeout=20)
     except Exception:
-        node_version = "unknown"
+        return ""
+
+
+def java_major_version():
+    match = re.search(r'version "([^"]+)"', command_output(["java", "-version"]))
+    if not match:
+        return "unknown"
+    parts = match.group(1).split(".")
+    return parts[1] if parts[0] == "1" and len(parts) > 1 else parts[0]
+
+
+def maven_version():
+    match = re.search(r"Apache Maven ([^\s]+)", command_output(maven_base() + ["--version"]))
+    return match.group(1) if match else "unknown"
+
+
+def pom_dependency_version(artifact_id):
+    namespace = {"m": "http://maven.apache.org/POM/4.0.0"}
+    root = ET.parse(ROOT / "pom.xml").getroot()
+    for dependency in root.findall(".//m:dependency", namespace):
+        artifact = dependency.find("m:artifactId", namespace)
+        version = dependency.find("m:version", namespace)
+        if artifact is not None and artifact.text == artifact_id and version is not None:
+            return version.text
+    return "unknown"
+
+
+def versions():
+    node_version = command_output(["node", "--version"]).strip().lstrip("v") or "unknown"
     return {
         "python": sys.version.split()[0],
         "tomliW": importlib.metadata.version("tomli-w"),
         "tomlkit": importlib.metadata.version("tomlkit"),
         "node": node_version,
         "smolToml": node_package_version("smol-toml"),
-        "java": "21",
-        "maven": "3.9.11",
-        "tomlj": "2.2.0",
-        "jacksonDataformatToml": "2.22.4",
+        "java": java_major_version(),
+        "maven": maven_version(),
+        "tomlj": pom_dependency_version("tomlj"),
+        "jacksonDataformatToml": pom_dependency_version("jackson-dataformat-toml"),
     }
 
 

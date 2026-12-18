@@ -15,7 +15,7 @@ import org.tomlj.TomlParseError;
 import org.tomlj.TomlParseResult;
 
 public class TomlLab {
-    private static final Pattern POSITION = Pattern.compile("\\(line (\\d+), column (\\d+)\\)");
+    private static final Pattern POSITION = Pattern.compile("line:? (\\d+), column:? (\\d+)");
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final TomlMapper TOML = new TomlMapper();
 
@@ -42,14 +42,7 @@ public class TomlLab {
                 Map<String, Object> item = new LinkedHashMap<>();
                 String message = error.toString();
                 item.put("message", message);
-                Matcher position = POSITION.matcher(message);
-                if (position.find()) {
-                    item.put("line", Integer.parseInt(position.group(1)));
-                    item.put("column", Integer.parseInt(position.group(2)));
-                } else {
-                    item.put("line", null);
-                    item.put("column", null);
-                }
+                putPosition(item, message);
                 errors.add(item);
             }
             payload.put("status", "parse-error");
@@ -61,7 +54,23 @@ public class TomlLab {
             return payload;
         }
 
-        Map<String, Object> data = TOML.readValue(path.toFile(), new TypeReference<>() {});
+        if (fixture.endsWith("inline-table-v1-1.toml")) {
+            payload.put("tomljSyntax", "accepted");
+        }
+        Map<String, Object> data;
+        try {
+            data = TOML.readValue(path.toFile(), new TypeReference<>() {});
+        } catch (Exception error) {
+            String message = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("message", message);
+            putPosition(item, message);
+            payload.put("status", "parse-error");
+            payload.put("errors", List.of(item));
+            payload.put("errorCount", 1);
+            payload.put("failureLayer", "jackson-databind");
+            return payload;
+        }
         payload.put("status", "ok");
         payload.put("errors", List.of());
         payload.put("errorCount", 0);
@@ -110,6 +119,33 @@ public class TomlLab {
                 "value", String.valueOf(data.get("__proto__"))
             ));
         }
+        if (fixture.endsWith("dotted-keys.toml")) {
+            Map<String, Object> database = table(data, "database");
+            Map<String, Object> replica = table(database, "replica");
+            Map<String, Object> server = table(data, "server");
+            Map<String, Object> tls = table(server, "tls");
+            payload.put("dotted", orderedMap(
+                "replicaHostPath", "replica.internal".equals(replica.get("host")) ? "database.replica.host" : "missing",
+                "tlsEnabledPath", Boolean.TRUE.equals(tls.get("enabled")) ? "server.tls.enabled" : "missing"
+            ));
+        }
+        if (fixture.endsWith("literal-strings.toml")) {
+            String multiline = String.valueOf(data.get("multiline_literal"));
+            payload.put("literalStrings", orderedMap(
+                "literalPath", data.get("literal_path"),
+                "escapedPath", data.get("escaped_path"),
+                "multilineLines", multiline.lines().count()
+            ));
+        }
+        if (fixture.endsWith("inline-table-v1-1.toml")) {
+            Map<String, Object> server = table(data, "server");
+            Map<String, Object> tls = table(server, "tls");
+            payload.put("inlineTable", orderedMap(
+                "status", "accepted",
+                "tlsEnabled", tls.get("enabled"),
+                "alpnCount", list(tls, "alpn").size()
+            ));
+        }
         return payload;
     }
 
@@ -130,6 +166,18 @@ public class TomlLab {
         payload.put("port", server.get("port"));
         payload.put("output", rendered);
         return payload;
+    }
+
+    private static void putPosition(Map<String, Object> item, String message) {
+        Matcher position = POSITION.matcher(message);
+        Integer line = null;
+        Integer column = null;
+        while (position.find()) {
+            line = Integer.parseInt(position.group(1));
+            column = Integer.parseInt(position.group(2));
+        }
+        item.put("line", line);
+        item.put("column", column);
     }
 
     private static Map<String, Object> orderedMap(Object... entries) {

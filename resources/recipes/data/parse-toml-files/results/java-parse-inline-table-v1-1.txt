@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"java-tomlj+jackson","fixture":"fixtures/inline-table-v1-1.toml","tomljSyntax":"accepted","status":"parse-error","errors":[{"message":"Newline not permitted here\n at [Source: (File); line: 2, column: 8]","line":2,"column":8}],"errorCount":1,"failureLayer":"jackson-databind"}

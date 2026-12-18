@@ -11,6 +11,8 @@ This is not a speed benchmark. It measures behavior: where table keys land, whic
 - `fixtures/commented.toml`: round-trip fixture with comments and formatting.
 - `fixtures/duplicate-key.toml`, `unterminated.toml`, and `multi-error.toml`: parse-failure probes.
 - `fixtures/types.toml`, `big-int.toml`, and `proto.toml`: type, integer-range, and special-key probes.
+- `fixtures/dotted-keys.toml` and `literal-strings.toml`: syntax probes for dotted keys and literal/escaped strings.
+- `fixtures/inline-table-v1-1.toml`: TOML 1.1 inline-table probe with newlines and a trailing comma.
 - `examples/`: copyable read/write examples used verbatim in the recipe.
 - `runners/`: behavior probes for Python and Node.js.
 - `java-src/TomlQuickstart.java`: copyable Java example used verbatim in the recipe.
@@ -62,3 +64,5 @@ Each example reads `fixtures/valid.toml` or `fixtures/commented.toml` and writes
 - The duplicate/unterminated probes all fail, but `tomlj` returns two errors for `multi-error.toml` while `tomllib`, `tomlkit`, and `smol-toml` stop at one.
 - Python and Java preserve `9007199254740993` exactly. `smol-toml` rejects it rather than losing integer precision.
 - Only the `tomlkit` round-trip keeps `# development port`. `tomli-w`, `smol-toml`, and Jackson rewrite the data without comments.
+- Dotted keys land at the same nested paths in every runtime, and literal strings round-trip backslashes as data.
+- Python, `tomlkit`, and `smol-toml` accept the TOML 1.1 multiline inline table. In the Java stack, `tomlj` accepts the syntax pass but Jackson `TomlMapper` rejects the newline at data-binding time.

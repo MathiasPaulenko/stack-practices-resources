@@ -68,6 +68,26 @@ function parseFixture(fixture) {
         value: Object.getOwnPropertyDescriptor(data, '__proto__')?.value ?? null,
       };
     }
+    if (fixture.endsWith('dotted-keys.toml')) {
+      payload.dotted = {
+        replicaHostPath: data.database?.replica?.host === 'replica.internal' ? 'database.replica.host' : 'missing',
+        tlsEnabledPath: data.server?.tls?.enabled === true ? 'server.tls.enabled' : 'missing',
+      };
+    }
+    if (fixture.endsWith('literal-strings.toml')) {
+      payload.literalStrings = {
+        literalPath: data.literal_path,
+        escapedPath: data.escaped_path,
+        multilineLines: String(data.multiline_literal).split('\n').length,
+      };
+    }
+    if (fixture.endsWith('inline-table-v1-1.toml')) {
+      payload.inlineTable = {
+        status: 'accepted',
+        tlsEnabled: data.server?.tls?.enabled,
+        alpnCount: data.server?.tls?.alpn?.length,
+      };
+    }
     return payload;
   } catch (error) {
     const payload = {

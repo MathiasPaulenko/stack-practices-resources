@@ -23,7 +23,7 @@ assert not missing, f"missing evidence files: {missing}"
 
 manifest = json.loads((RESULTS / "runs.json").read_text(encoding="utf-8"))
 runs = {item["name"]: item for item in manifest["runs"]}
-assert len(manifest["runs"]) == 40, len(manifest["runs"])
+assert len(manifest["runs"]) == 52, len(manifest["runs"])
 assert all(item.get("exitCode") == 0 for item in manifest["runs"])
 assert "generatedAt" not in manifest
 
@@ -43,6 +43,34 @@ assert runs["python-roundtrip-tomliw"]["commentsPreserved"] is False
 assert runs["python-roundtrip-tomlkit"]["commentsPreserved"] is True
 assert runs["node-roundtrip-smol-toml"]["commentsPreserved"] is False
 assert runs["java-roundtrip-jackson"]["commentsPreserved"] is False
+
+for prefix in ("python", "node", "java", "python-tomlkit"):
+    dotted = runs[f"{prefix}-parse-dotted-keys"]["dotted"]
+    assert dotted["replicaHostPath"] == "database.replica.host"
+    assert dotted["tlsEnabledPath"] == "server.tls.enabled"
+    literal_run = runs[f"{prefix}-parse-literal-strings"]
+    assert literal_run["status"] == "ok"
+    literal = literal_run["literalStrings"]
+    assert literal["literalPath"] == literal["escapedPath"] == r"C:\ops\config"
+    assert literal["multilineLines"] == 2
+
+for prefix in ("python", "node", "python-tomlkit"):
+    inline = runs[f"{prefix}-parse-inline-table-v1-1"]
+    assert inline["status"] == "ok"
+    assert inline["inlineTable"]["tlsEnabled"] is True
+    assert inline["inlineTable"]["alpnCount"] == 2
+
+java_inline = runs["java-parse-inline-table-v1-1"]
+assert java_inline["tomljSyntax"] == "accepted"
+assert java_inline["status"] == "parse-error"
+assert java_inline["failureLayer"] == "jackson-databind"
+assert java_inline["errors"][0]["line"] == 2
+assert java_inline["errors"][0]["column"] == 8
+
+assert runs["python-parse-proto"]["proto"]["status"] == "accepted"
+assert runs["node-parse-proto"]["proto"]["ownProperty"] is True
+assert runs["java-parse-proto"]["proto"]["status"] == "accepted"
+assert runs["python-tomlkit-parse-proto"]["status"] == "ok"
 
 matrix = json.loads((RESULTS / "matrix.json").read_text(encoding="utf-8"))
 assert matrix["javascript-smol-toml"]["bigint"] == "rejected"

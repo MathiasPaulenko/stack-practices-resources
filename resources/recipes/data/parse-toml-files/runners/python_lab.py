@@ -74,6 +74,20 @@ def parse_fixture(fixture):
         }
     if fixture.endswith("proto.toml"):
         payload["proto"] = {"status": "accepted", "value": data.get("__proto__")}
+    if fixture.endswith("dotted-keys.toml"):
+        payload["dotted"] = {
+            "replicaHostPath": "database.replica.host" if data["database"]["replica"]["host"] == "replica.internal" else "missing",
+            "tlsEnabledPath": "server.tls.enabled" if data["server"]["tls"]["enabled"] is True else "missing",
+        }
+    if fixture.endswith("literal-strings.toml"):
+        payload["literalStrings"] = {
+            "literalPath": data["literal_path"],
+            "escapedPath": data["escaped_path"],
+            "multilineLines": len(data["multiline_literal"].splitlines()),
+        }
+    if fixture.endswith("inline-table-v1-1.toml"):
+        tls = data["server"]["tls"]
+        payload["inlineTable"] = {"status": "accepted", "tlsEnabled": tls["enabled"], "alpnCount": len(tls["alpn"])}
     return payload
 
 
@@ -113,6 +127,20 @@ def parse_fixture_tomlkit(fixture):
             "value": int(data["big_int"]),
             "type": type(data["big_int"]).__name__,
         }
+    if fixture.endswith("dotted-keys.toml"):
+        payload["dotted"] = {
+            "replicaHostPath": "database.replica.host" if data["database"]["replica"]["host"] == "replica.internal" else "missing",
+            "tlsEnabledPath": "server.tls.enabled" if data["server"]["tls"]["enabled"] is True else "missing",
+        }
+    if fixture.endswith("literal-strings.toml"):
+        payload["literalStrings"] = {
+            "literalPath": str(data["literal_path"]),
+            "escapedPath": str(data["escaped_path"]),
+            "multilineLines": len(str(data["multiline_literal"]).splitlines()),
+        }
+    if fixture.endswith("inline-table-v1-1.toml"):
+        tls = data["server"]["tls"]
+        payload["inlineTable"] = {"status": "accepted", "tlsEnabled": bool(tls["enabled"]), "alpnCount": len(tls["alpn"])}
     return payload
 
 

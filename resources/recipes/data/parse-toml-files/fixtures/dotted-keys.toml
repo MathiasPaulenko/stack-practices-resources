@@ -1,0 +1,11 @@
+# Dotted keys create nested structure below the current table.
+title = "orders-api"
+
+[database]
+host = "db.internal"
+replica.host = "replica.internal"
+replica.port = 5433
+
+[server]
+host = "127.0.0.1"
+tls.enabled = true
