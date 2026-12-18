@@ -4,8 +4,8 @@
   "mechanisms": [
     {
       "id": "aws-kms-managed-material",
-      "applies_to": "AWS KMS customer-managed symmetric encryption keys with AWS-generated key material",
-      "rotation_model": "automatic or on-demand rotation of key material under the same key ID, ARN, aliases, policies, and permissions",
+      "applies_to": "AWS KMS customer-managed symmetric encryption keys",
+      "rotation_model": "automatic or on-demand rotation of key material under the same key ID, ARN, aliases, policies, and permissions; automatic rotation requires AWS-generated material, while on-demand rotation also supports symmetric keys with imported material",
       "data_migration": "not normally required; AWS KMS retains the material needed to decrypt existing ciphertexts",
       "manual_rotation_required_for": ["asymmetric KMS keys", "HMAC KMS keys", "keys in custom key stores"],
       "retirement_gate": "do not disable or schedule deletion until consumers, backups, and direct key references are understood",
