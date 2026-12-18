@@ -58,7 +58,7 @@ function continuousInputCalls() {
     return actions;
 }
 
-function runReceiverCase() {
+function runReceiverCase(debounceOptions) {
     startClock();
     const invocations = [];
     const target = {
@@ -67,7 +67,7 @@ function runReceiverCase() {
     };
     target.save = debounce(function save(value) {
         invocations.push({ value: `${this.label}:${value}`, at: Date.now() });
-    }, 100);
+    }, 100, debounceOptions);
 
     advanceTo(0);
     target.save('draft');
@@ -127,6 +127,12 @@ const cases = [
         unit: 'debounce',
         setup: 'method call on an object; trailing edge',
         expected: [{ value: 'editor:draft', at: 100 }],
+    },
+    {
+        id: 'debounce-preserves-receiver-leading',
+        unit: 'debounce',
+        setup: 'method call on an object; leading edge only',
+        expected: [{ value: 'editor:draft', at: 0 }],
     },
     {
         id: 'debounce-expiry-boundary',
@@ -206,7 +212,11 @@ const cases = [
 
 function executeCase(testCase) {
     if (testCase.id === 'debounce-preserves-receiver') {
-        return runReceiverCase();
+        return runReceiverCase({ leading: false, trailing: true });
+    }
+
+    if (testCase.id === 'debounce-preserves-receiver-leading') {
+        return runReceiverCase({ leading: true, trailing: false });
     }
 
     if (testCase.id === 'debounce-continuous-stream') {

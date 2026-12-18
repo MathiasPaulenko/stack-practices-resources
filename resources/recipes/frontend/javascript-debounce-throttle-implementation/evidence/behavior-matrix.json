@@ -126,6 +126,16 @@
       ]
     },
     {
+      "id": "debounce-preserves-receiver-leading",
+      "setup": "method call on an object; leading edge only",
+      "invocations": [
+        {
+          "value": "editor:draft",
+          "at": 0
+        }
+      ]
+    },
+    {
       "id": "debounce-expiry-boundary",
       "setup": "wait 100 ms; first call at 0 ms; second call exactly when the first timer expires",
       "invocations": [
