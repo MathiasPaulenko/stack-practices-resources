@@ -1,6 +1,6 @@
 # Debounce and Throttle — Event Burst Simulation
 
-Runnable companions for the recipe [Debounce and Throttle](https://stackpractices.com/recipes/debounce-throttle/).
+Runnable companions for the recipe [Debounce and Throttle Functions in JavaScript](https://stackpractices.com/recipes/javascript-debounce-throttle-implementation/).
 
 ## What it shows
 
@@ -22,4 +22,4 @@ No external dependencies.
 
 ## Related
 
-- Recipe: <https://stackpractices.com/recipes/debounce-throttle/>
+- Recipe: <https://stackpractices.com/recipes/javascript-debounce-throttle-implementation/>

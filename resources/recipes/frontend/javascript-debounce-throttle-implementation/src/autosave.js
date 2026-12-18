@@ -3,6 +3,7 @@ const { debounceCancelable } = require('./debounce-cancelable');
 
 class AutoSave {
     constructor(saveFn, delay = 2000) {
+        this.saveFn = saveFn;
         this.save = debounceCancelable(saveFn, delay);
     }
 
@@ -11,7 +12,12 @@ class AutoSave {
     }
 
     forceSave(data) {
-        this.save.flush(data);
+        this.save.cancel();
+        this.saveFn(data);
+    }
+
+    flush() {
+        return this.save.flush();
     }
 
     cancel() {

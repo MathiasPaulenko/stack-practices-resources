@@ -1,0 +1,31 @@
+{
+  "artifact": "src/latest-only-query.js",
+  "scenario": "two overlapping searches resolve in reverse order: 'ab' before the older 'a'",
+  "resolutionOrder": [
+    "ab",
+    "a"
+  ],
+  "unguarded": {
+    "rendered": [
+      "ab-result",
+      "a-result"
+    ],
+    "finalRender": "a-result"
+  },
+  "latestOnly": {
+    "states": [
+      {
+        "query": "a",
+        "state": "stale"
+      },
+      {
+        "query": "ab",
+        "state": "current"
+      }
+    ],
+    "rendered": [
+      "ab-result"
+    ],
+    "finalRender": "ab-result"
+  }
+}

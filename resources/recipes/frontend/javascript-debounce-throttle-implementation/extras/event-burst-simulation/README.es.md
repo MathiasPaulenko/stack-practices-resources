@@ -1,6 +1,6 @@
 # Debounce y Throttle — Simulación de Ráfagas de Eventos
 
-Ejemplos ejecutables de la receta [Debounce y Throttle](https://stackpractices.com/es/recipes/debounce-throttle/).
+Ejemplos ejecutables de la receta [Funciones Debounce y Throttle en JavaScript](https://stackpractices.com/es/recipes/javascript-debounce-throttle-implementation/).
 
 ## Qué muestra
 
@@ -22,4 +22,4 @@ Sin dependencias externas.
 
 ## Relacionado
 
-- Receta: <https://stackpractices.com/es/recipes/debounce-throttle/>
+- Receta: <https://stackpractices.com/es/recipes/javascript-debounce-throttle-implementation/>

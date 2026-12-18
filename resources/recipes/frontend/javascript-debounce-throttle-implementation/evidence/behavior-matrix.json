@@ -1,0 +1,189 @@
+{
+  "artifact": [
+    "src/debounce.js",
+    "src/throttle.js"
+  ],
+  "runner": "node:test mock timers; virtual time advances in 1 ms steps",
+  "cases": [
+    {
+      "id": "debounce-trailing-burst",
+      "setup": "wait 100 ms; trailing edge; calls at 0, 40 and 80 ms",
+      "invocations": [
+        {
+          "value": "c",
+          "at": 180
+        }
+      ]
+    },
+    {
+      "id": "debounce-leading-trailing-single",
+      "setup": "wait 100 ms; both edges; one call at 0 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "debounce-leading-trailing-burst",
+      "setup": "wait 100 ms; both edges; calls at 0, 40 and 80 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        },
+        {
+          "value": "c",
+          "at": 180
+        }
+      ]
+    },
+    {
+      "id": "debounce-cancel",
+      "setup": "wait 100 ms; call at 0 ms; cancel at 40 ms",
+      "invocations": []
+    },
+    {
+      "id": "debounce-flush",
+      "setup": "wait 100 ms; call at 0 ms; flush at 40 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 40
+        }
+      ]
+    },
+    {
+      "id": "debounce-flush-empty",
+      "setup": "wait 100 ms; flush with no pending call",
+      "invocations": []
+    },
+    {
+      "id": "debounce-continuous-stream",
+      "setup": "wait 100 ms; one call every 40 ms from 0 through 400 ms",
+      "invocations": [
+        {
+          "value": "x10",
+          "at": 500
+        }
+      ]
+    },
+    {
+      "id": "debounce-preserves-receiver",
+      "setup": "method call on an object; trailing edge",
+      "invocations": [
+        {
+          "value": "editor:draft",
+          "at": 100
+        }
+      ]
+    },
+    {
+      "id": "debounce-expiry-boundary",
+      "setup": "wait 100 ms; first call at 0 ms; second call exactly when the first timer expires",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 100
+        },
+        {
+          "value": "b",
+          "at": 200
+        }
+      ]
+    },
+    {
+      "id": "throttle-leading-trailing",
+      "setup": "wait 100 ms; both edges; calls at 0, 20, 40, 110 and 220 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        },
+        {
+          "value": "c",
+          "at": 100
+        },
+        {
+          "value": "d",
+          "at": 200
+        },
+        {
+          "value": "e",
+          "at": 300
+        }
+      ]
+    },
+    {
+      "id": "throttle-leading-only",
+      "setup": "wait 100 ms; leading edge only; calls at 0, 20, 110 and 220 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        },
+        {
+          "value": "d",
+          "at": 110
+        },
+        {
+          "value": "e",
+          "at": 220
+        }
+      ]
+    },
+    {
+      "id": "throttle-trailing-only",
+      "setup": "wait 100 ms; trailing edge only; calls at 0 and 20 ms",
+      "invocations": [
+        {
+          "value": "b",
+          "at": 100
+        }
+      ]
+    },
+    {
+      "id": "throttle-flush",
+      "setup": "wait 100 ms; calls at 0 and 20 ms; flush at 50 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        },
+        {
+          "value": "b",
+          "at": 50
+        }
+      ]
+    },
+    {
+      "id": "throttle-exact-boundary",
+      "setup": "wait 100 ms; calls exactly at 0, 100 and 200 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        },
+        {
+          "value": "b",
+          "at": 100
+        },
+        {
+          "value": "c",
+          "at": 200
+        }
+      ]
+    },
+    {
+      "id": "throttle-cancel",
+      "setup": "wait 100 ms; calls at 0 and 20 ms; cancel at 40 ms",
+      "invocations": [
+        {
+          "value": "a",
+          "at": 0
+        }
+      ]
+    }
+  ]
+}
