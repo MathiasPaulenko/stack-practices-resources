@@ -38,7 +38,7 @@ STRINGS = {
             "t=1260 — retirement gate: the old key can leave the JWKS (1200+60 skew)",
         ],
         "note": ["Conservative end-to-end budget: 300+900+60 = 1260s = 21min — valid only because", "the signer switch is bounded by the publish-ahead window."],
-        "source": "Source: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60 · generated 2026-12-18",
+        "source": "Source: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60",
         "seconds": "s",
     },
     "es": {
@@ -56,7 +56,7 @@ STRINGS = {
             "t=1260 — gate de retirada: la clave antigua puede salir del JWKS (1200+60 de skew)",
         ],
         "note": ["Presupuesto conservador extremo a extremo: 300+900+60 = 1260s = 21min — válido solo", "porque el cambio de firmante está acotado por la ventana de publicación previa."],
-        "source": "Fuente: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60 · generado 2026-12-18",
+        "source": "Fuente: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60",
         "seconds": "s",
     },
 }
@@ -238,9 +238,9 @@ def mobile(lang, cache_ttl, token_lifetime, skew):
     for j, line in enumerate(note_lines):
         parts.append(f'<text x="14" y="{ly + 6 + j * 12}" font-family="{FONT}" font-size="10" font-weight="650" fill="{AMBER}">{esc(line)}</text>')
     if lang == "en":
-        src_lines = ["Source: rotation_lab.py jwks-overlap --cache-ttl 300", "--token-lifetime 900 --clock-skew 60 · generated 2026-12-18"]
+        src_lines = ["Source: rotation_lab.py jwks-overlap --cache-ttl 300", "--token-lifetime 900 --clock-skew 60"]
     else:
-        src_lines = ["Fuente: rotation_lab.py jwks-overlap --cache-ttl 300", "--token-lifetime 900 --clock-skew 60 · generado 2026-12-18"]
+        src_lines = ["Fuente: rotation_lab.py jwks-overlap --cache-ttl 300", "--token-lifetime 900 --clock-skew 60"]
     for j, line in enumerate(src_lines):
         parts.append(f'<text x="14" y="{ly + 34 + j * 12}" font-family="{FONT}" font-size="9.5" fill="{FAINT}">{esc(line)}</text>')
     parts.append("</svg>")

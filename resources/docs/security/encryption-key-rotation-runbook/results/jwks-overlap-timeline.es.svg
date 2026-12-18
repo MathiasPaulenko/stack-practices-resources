@@ -50,5 +50,5 @@
 <text x="48" y="319" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#172033">t=1260 — gate de retirada: la clave antigua puede salir del JWKS (1200+60 de skew)</text>
 <text x="20" y="348" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="650" fill="#b54708">Presupuesto conservador extremo a extremo: 300+900+60 = 1260s = 21min — válido solo</text>
 <text x="20" y="363" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="650" fill="#b54708">porque el cambio de firmante está acotado por la ventana de publicación previa.</text>
-<text x="20" y="386" font-family="Inter,Arial,sans-serif" font-size="11" fill="#667085">Fuente: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60 · generado 2026-12-18</text>
+<text x="20" y="386" font-family="Inter,Arial,sans-serif" font-size="11" fill="#667085">Fuente: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60</text>
 </svg>

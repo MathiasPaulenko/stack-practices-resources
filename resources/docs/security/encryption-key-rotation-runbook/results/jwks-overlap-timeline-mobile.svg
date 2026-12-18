@@ -40,5 +40,5 @@
 <text x="14" y="602" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="#b54708">Budget: 300+900+60 = 1260s = 21min — valid only because</text>
 <text x="14" y="614" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="#b54708">the signer switch is bounded by the publish-ahead window.</text>
 <text x="14" y="630" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#667085">Source: rotation_lab.py jwks-overlap --cache-ttl 300</text>
-<text x="14" y="642" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#667085">--token-lifetime 900 --clock-skew 60 · generated 2026-12-18</text>
+<text x="14" y="642" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#667085">--token-lifetime 900 --clock-skew 60</text>
 </svg>

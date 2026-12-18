@@ -50,5 +50,5 @@
 <text x="48" y="319" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#172033">t=1260 — retirement gate: the old key can leave the JWKS (1200+60 skew)</text>
 <text x="20" y="348" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="650" fill="#b54708">Conservative end-to-end budget: 300+900+60 = 1260s = 21min — valid only because</text>
 <text x="20" y="363" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="650" fill="#b54708">the signer switch is bounded by the publish-ahead window.</text>
-<text x="20" y="386" font-family="Inter,Arial,sans-serif" font-size="11" fill="#667085">Source: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60 · generated 2026-12-18</text>
+<text x="20" y="386" font-family="Inter,Arial,sans-serif" font-size="11" fill="#667085">Source: rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60</text>
 </svg>
