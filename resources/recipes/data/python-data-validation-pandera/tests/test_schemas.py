@@ -109,3 +109,29 @@ def test_legacy_import_warns():
     result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert result.returncode != 0
     assert "FutureWarning" in result.stderr
+
+def test_polars_lazyframe_data_checks_silently_skip():
+    """Verified trap: validating a polars LazyFrame never runs data-level checks.
+
+    Structural violations (extra columns, dtypes) raise because pandera can
+    check them from metadata alone, but duplicates and range violations flow
+    through collect() untouched. Validate eager frames. If a future pandera
+    fixes this, the failure here is the signal to update the page.
+    """
+    import polars as pl
+    from pandera.polars import Check as PLCheck
+    from pandera.polars import Column as PLColumn
+    from pandera.polars import DataFrameSchema as PLDataFrameSchema
+
+    pl_schema = PLDataFrameSchema(
+        {"order_id": PLColumn(int, checks=PLCheck.gt(0), unique=True)},
+        strict=True,
+    )
+    bad = pl.DataFrame({"order_id": [1, 1, -5]})
+
+    with pytest.raises(Exception):
+        pl_schema.validate(bad)
+
+    collected = pl_schema.validate(bad.lazy()).collect()
+    assert collected["order_id"].to_list() == [1, 1, -5]
+
