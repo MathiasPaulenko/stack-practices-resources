@@ -1,69 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Same TOML, four behaviors">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="20" y="28" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#172033">Same TOML, four behaviors</text>
-<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">Shared fixtures · measured 2026-12-18</text>
-<text x="259.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">reads valid</text>
-<text x="259.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">config</text>
-<text x="367.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">writes</text>
-<text x="367.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">TOML</text>
-<text x="475.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">error line</text>
-<text x="475.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">+column</text>
-<text x="583.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">errors in</text>
-<text x="583.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">one pass</text>
-<text x="691.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">comments survive</text>
-<text x="691.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">edit</text>
-<text x="799.0" y="70" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">integer above</text>
-<text x="799.0" y="81" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">2^53</text>
-<text x="20" y="121" font-family="Inter,Arial" font-size="12" font-weight="650" fill="#24314a">Python · tomllib + tomli-w</text>
+<text x="20" y="50" font-family="Inter,Arial" font-size="13" fill="#5d6b82">Shared fixtures · measured 2026-12-18</text>
+<text x="259.0" y="66" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">reads valid</text>
+<text x="259.0" y="79" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">config</text>
+<text x="367.0" y="66" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">writes</text>
+<text x="367.0" y="79" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">TOML</text>
+<text x="475.0" y="66" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">error line</text>
+<text x="475.0" y="79" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">+column</text>
+<text x="583.0" y="66" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">errors in</text>
+<text x="583.0" y="79" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">one pass</text>
+<text x="691.0" y="66" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">comments survive</text>
+<text x="691.0" y="79" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">edit</text>
+<text x="799.0" y="66" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">integer above</text>
+<text x="799.0" y="79" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">2^53</text>
+<text x="20" y="121" font-family="Inter,Arial" font-size="13.5" font-weight="650" fill="#24314a">Python · tomllib + tomli-w</text>
 <rect x="208" y="94" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="259.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="259.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="316" y="94" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="367.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="367.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="424" y="94" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="475.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="475.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="532" y="94" width="102" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="583.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">1</text>
+<text x="583.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">1</text>
 <rect x="640" y="94" width="102" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="691.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="691.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">no</text>
 <rect x="748" y="94" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="799.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">exact</text>
-<text x="20" y="177" font-family="Inter,Arial" font-size="12" font-weight="650" fill="#24314a">Python · tomlkit</text>
+<text x="799.0" y="122" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">exact</text>
+<text x="20" y="177" font-family="Inter,Arial" font-size="13.5" font-weight="650" fill="#24314a">Python · tomlkit</text>
 <rect x="208" y="150" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="259.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="259.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="316" y="150" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="367.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="367.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="424" y="150" width="102" height="42" rx="7" fill="#b54708" opacity="0.92"/>
-<text x="475.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="10.5" font-weight="700" fill="#fff">partial</text>
+<text x="475.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="12.5" font-weight="700" fill="#fff">partial</text>
 <rect x="532" y="150" width="102" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="583.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">1</text>
+<text x="583.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">1</text>
 <rect x="640" y="150" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="691.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="691.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="748" y="150" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="799.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">exact</text>
-<text x="20" y="233" font-family="Inter,Arial" font-size="12" font-weight="650" fill="#24314a">JavaScript · smol-toml</text>
+<text x="799.0" y="178" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">exact</text>
+<text x="20" y="233" font-family="Inter,Arial" font-size="13.5" font-weight="650" fill="#24314a">JavaScript · smol-toml</text>
 <rect x="208" y="206" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="259.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="259.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="316" y="206" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="367.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="367.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="424" y="206" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="475.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="475.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="532" y="206" width="102" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="583.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">1</text>
+<text x="583.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">1</text>
 <rect x="640" y="206" width="102" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="691.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="691.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">no</text>
 <rect x="748" y="206" width="102" height="42" rx="7" fill="#b54708" opacity="0.92"/>
-<text x="799.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="10.5" font-weight="700" fill="#fff">rejects</text>
-<text x="20" y="289" font-family="Inter,Arial" font-size="12" font-weight="650" fill="#24314a">Java · tomlj + Jackson</text>
+<text x="799.0" y="234" text-anchor="middle" font-family="Inter,Arial" font-size="12.5" font-weight="700" fill="#fff">rejects</text>
+<text x="20" y="289" font-family="Inter,Arial" font-size="13.5" font-weight="650" fill="#24314a">Java · tomlj + Jackson</text>
 <rect x="208" y="262" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="259.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="259.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="316" y="262" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="367.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="367.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="424" y="262" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="475.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">yes</text>
+<text x="475.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">yes</text>
 <rect x="532" y="262" width="102" height="42" rx="7" fill="#175cd3" opacity="0.92"/>
-<text x="583.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">2</text>
+<text x="583.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">2</text>
 <rect x="640" y="262" width="102" height="42" rx="7" fill="#b42318" opacity="0.92"/>
-<text x="691.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">no</text>
+<text x="691.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">no</text>
 <rect x="748" y="262" width="102" height="42" rx="7" fill="#16803c" opacity="0.92"/>
-<text x="799.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="12" font-weight="700" fill="#fff">exact</text>
-<text x="20" y="342" font-family="Inter,Arial" font-size="11" fill="#667085">“rejects” beats silent precision loss; the tomlj+Jackson row uses Jackson for writing.</text></svg>
+<text x="799.0" y="290" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="700" fill="#fff">exact</text>
+<text x="20" y="342" font-family="Inter,Arial" font-size="12" fill="#667085">“rejects” beats silent precision loss; the tomlj+Jackson row uses Jackson for writing.</text></svg>

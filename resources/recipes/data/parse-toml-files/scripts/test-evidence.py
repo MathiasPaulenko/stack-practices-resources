@@ -52,8 +52,8 @@ assert matrix["java-tomlj-jackson"]["accumulate"] == "2"
 for name, width, height in [
     ("toml-runtime-matrix.svg", 900, 360),
     ("toml-runtime-matrix.es.svg", 900, 360),
-    ("toml-runtime-matrix-mobile.svg", 430, 505),
-    ("toml-runtime-matrix-mobile.es.svg", 430, 505),
+    ("toml-runtime-matrix-mobile.svg", 360, 500),
+    ("toml-runtime-matrix-mobile.es.svg", 360, 500),
 ]:
     text = (RESULTS / name).read_text(encoding="utf-8")
     assert f'width="{width}" height="{height}"' in text, name

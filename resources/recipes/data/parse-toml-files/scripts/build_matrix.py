@@ -127,17 +127,17 @@ def svg(lang="en", mobile=False):
     es = lang == "es"
     title = "El mismo TOML, cuatro comportamientos" if es else "Same TOML, four behaviors"
     subtitle = "Fixtures compartidos · medido el 2026-12-18" if es else "Shared fixtures · measured 2026-12-18"
-    width, height = (430, 505) if mobile else (900, 360)
+    width, height = (360, 500) if mobile else (900, 360)
     left = 20 if mobile else 205
     top = 98 if mobile else 94
-    cw = 64 if mobile else 108
+    cw = 54 if mobile else 108
     rh = 88 if mobile else 56
     rect_h = 46 if mobile else 42
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{title}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="20" y="28" font-family="Inter,Arial" font-size="20" font-weight="700" fill="#172033">{title}</text>',
-        f'<text x="20" y="50" font-family="Inter,Arial" font-size="12" fill="#5d6b82">{subtitle}</text>',
+        f'<text x="20" y="50" font-family="Inter,Arial" font-size="13" fill="#5d6b82">{subtitle}</text>',
     ]
     mobile_cols = {
         "read": ("read", "lee"),
@@ -151,19 +151,19 @@ def svg(lang="en", mobile=False):
         x = left + c * cw + cw / 2
         if mobile:
             label = mobile_cols[key][1 if es else 0]
-            parts.append(f'<text x="{x}" y="82" text-anchor="middle" font-family="Inter,Arial" font-size="9.5" fill="#44536a">{label}</text>')
+            parts.append(f'<text x="{x}" y="82" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">{label}</text>')
         else:
             label = eslabel if es else en
             for j, line in enumerate(label.split("\n")):
-                parts.append(f'<text x="{x}" y="{70+j*11}" text-anchor="middle" font-family="Inter,Arial" font-size="10" fill="#44536a">{line}</text>')
+                parts.append(f'<text x="{x}" y="{66+j*13}" text-anchor="middle" font-family="Inter,Arial" font-size="12" fill="#44536a">{line}</text>')
     for r, (key, enname, esname) in enumerate(ROWS):
         y = top + r * rh
         name = esname if es else enname
         if mobile:
-            parts.append(f'<text x="20" y="{y+13}" font-family="Inter,Arial" font-size="11.5" font-weight="650" fill="#24314a">{name}</text>')
+            parts.append(f'<text x="20" y="{y+13}" font-family="Inter,Arial" font-size="13" font-weight="650" fill="#24314a">{name}</text>')
             cell_y = y + 24
         else:
-            parts.append(f'<text x="20" y="{y+27}" font-family="Inter,Arial" font-size="12" font-weight="650" fill="#24314a">{name}</text>')
+            parts.append(f'<text x="20" y="{y+27}" font-family="Inter,Arial" font-size="13.5" font-weight="650" fill="#24314a">{name}</text>')
             cell_y = y
         for c, (col, _, _) in enumerate(COLS):
             val = data[key][col]
@@ -173,11 +173,21 @@ def svg(lang="en", mobile=False):
                 text = mobile_texts[val][1 if es else 0]
             else:
                 text = texts[val][1 if es else 0]
-            font_size = 10.5 if val in {"rejected", "partial"} else 12
+            font_size = 12.5 if val in {"rejected", "partial"} else 14
             parts.append(f'<rect x="{x+3}" y="{cell_y}" width="{cw-6}" height="{rect_h}" rx="7" fill="{fill}" opacity="0.92"/>')
             parts.append(f'<text x="{x+cw/2}" y="{cell_y+28}" text-anchor="middle" font-family="Inter,Arial" font-size="{font_size}" font-weight="700" fill="#fff">{text}</text>')
-    note = "“rechaza” es mejor que perder precisión en silencio; la fila tomlj+Jackson usa Jackson para escribir." if es else "“rejects” beats silent precision loss; the tomlj+Jackson row uses Jackson for writing."
-    parts.append(f'<text x="20" y="{height-18}" font-family="Inter,Arial" font-size="11" fill="#667085">{note}</text></svg>')
+    if mobile:
+        note_lines = (
+            ("“rechaza” es mejor que perder precisión en silencio;", "la fila tomlj+Jackson usa Jackson para escribir.")
+            if es
+            else ("“rejects” beats silent precision loss;", "the tomlj+Jackson row uses Jackson for writing.")
+        )
+        for index, line in enumerate(note_lines):
+            parts.append(f'<text x="20" y="{height-39+index*22}" font-family="Inter,Arial" font-size="12" fill="#667085">{line}</text>')
+        parts.append("</svg>")
+    else:
+        note = "“rechaza” es mejor que perder precisión en silencio; la fila tomlj+Jackson usa Jackson para escribir." if es else "“rejects” beats silent precision loss; the tomlj+Jackson row uses Jackson for writing."
+        parts.append(f'<text x="20" y="{height-18}" font-family="Inter,Arial" font-size="12" fill="#667085">{note}</text></svg>')
     return "\n".join(parts)
 
 
