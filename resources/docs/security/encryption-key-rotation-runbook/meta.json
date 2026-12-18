@@ -15,7 +15,16 @@
     "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
   ],
   "language": "bilingual",
-  "tags": ["security", "encryption", "key-rotation", "kms", "runbook", "jwks", "sqlite", "python"],
+  "tags": [
+    "security",
+    "encryption",
+    "key-rotation",
+    "kms",
+    "runbook",
+    "jwks",
+    "sqlite",
+    "python"
+  ],
   "files": [
     ".gitignore",
     "README.md",
@@ -25,6 +34,7 @@
     "example-filled.md",
     "example-filled.es.md",
     "generate_drill_output.py",
+    "generate_jwks_timeline.py",
     "jwks-dual-key.json",
     "migrate_keys.py",
     "migration-runbook.md",
@@ -34,6 +44,10 @@
     "rotation-mechanisms.json",
     "rotation_lab.py",
     "test_rotation_lab.py",
-    "verify_rotation.sh"
+    "verify_rotation.sh",
+    "results/jwks-overlap-timeline.svg",
+    "results/jwks-overlap-timeline.es.svg",
+    "results/jwks-overlap-timeline-mobile.svg",
+    "results/jwks-overlap-timeline-mobile.es.svg"
   ]
 }

@@ -15,11 +15,13 @@ The main artifact is a reproducible local drill. It models envelope encryption w
 | `rotation_lab.py` | Executable SQLite/envelope-encryption drill and JWKS overlap calculator |
 | `test_rotation_lab.py` | Pytest suite covering interruption, resume, verification, and retirement failure |
 | `generate_drill_output.py` | Regenerates `drill-output.txt` from a real run |
+| `generate_jwks_timeline.py` | Regenerates the JWKS overlap timeline SVGs (desktop/mobile, EN/ES) embedded in the article |
 | `drill-output.txt` | Stable captured output of the full drill |
 | `verify_rotation.sh` | Convenience verifier for a local drill database |
 | `migrate_keys.py` | Compatibility wrapper for batch rewrap migrations |
 | `rotation-mechanisms.json` | Provider/mechanism matrix with verification date and primary sources |
 | `jwks-dual-key.json` | Structurally valid synthetic JWKS with two RSA public keys |
+| `results/jwks-overlap-timeline*.svg` | Generated timeline figure embedded in the article (4 variants) |
 | `dual-key-config.yaml` | Drill parameters documented in YAML |
 | `requirements.txt` | Python dependencies |
 

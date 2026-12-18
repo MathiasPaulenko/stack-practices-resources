@@ -15,11 +15,13 @@ El artefacto principal es un drill local reproducible. Modela envelope encryptio
 | `rotation_lab.py` | Drill ejecutable de SQLite/envelope encryption y calculadora de solapamiento JWKS |
 | `test_rotation_lab.py` | Suite pytest para interrupción, reanudación, verificación y fallo de retirada |
 | `generate_drill_output.py` | Regenera `drill-output.txt` desde una ejecución real |
+| `generate_jwks_timeline.py` | Regenera los SVG de la línea temporal del solapamiento JWKS (desktop/móvil, EN/ES) incrustados en el artículo |
 | `drill-output.txt` | Salida estable capturada del drill completo |
 | `verify_rotation.sh` | Verificador auxiliar para una base de datos local del drill |
 | `migrate_keys.py` | Wrapper de compatibilidad para migraciones batch de rewrap |
 | `rotation-mechanisms.json` | Matriz de proveedores/mecanismos con fecha de verificación y fuentes primarias |
 | `jwks-dual-key.json` | JWKS sintético estructuralmente válido con dos claves públicas RSA |
+| `results/jwks-overlap-timeline*.svg` | Figura de línea temporal generada e incrustada en el artículo (4 variantes) |
 | `dual-key-config.yaml` | Parámetros del drill documentados en YAML |
 | `requirements.txt` | Dependencias Python |
 
