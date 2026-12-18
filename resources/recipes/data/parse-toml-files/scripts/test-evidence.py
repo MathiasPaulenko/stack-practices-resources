@@ -70,7 +70,7 @@ assert java_inline["errors"][0]["column"] == 8
 assert runs["python-parse-proto"]["proto"]["status"] == "accepted"
 assert runs["node-parse-proto"]["proto"]["ownProperty"] is True
 assert runs["java-parse-proto"]["proto"]["status"] == "accepted"
-assert runs["python-tomlkit-parse-proto"]["status"] == "ok"
+assert runs["python-tomlkit-parse-proto"]["proto"]["value"] == "polluted"
 
 matrix = json.loads((RESULTS / "matrix.json").read_text(encoding="utf-8"))
 assert matrix["javascript-smol-toml"]["bigint"] == "rejected"

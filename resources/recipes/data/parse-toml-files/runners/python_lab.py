@@ -127,6 +127,8 @@ def parse_fixture_tomlkit(fixture):
             "value": int(data["big_int"]),
             "type": type(data["big_int"]).__name__,
         }
+    if fixture.endswith("proto.toml"):
+        payload["proto"] = {"status": "accepted", "value": str(data["__proto__"])}
     if fixture.endswith("dotted-keys.toml"):
         payload["dotted"] = {
             "replicaHostPath": "database.replica.host" if data["database"]["replica"]["host"] == "replica.internal" else "missing",

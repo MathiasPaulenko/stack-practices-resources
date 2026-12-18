@@ -812,6 +812,10 @@
       "errorCount": 0,
       "errors": [],
       "fixture": "fixtures/proto.toml",
+      "proto": {
+        "status": "accepted",
+        "value": "polluted"
+      },
       "runtime": "python-tomlkit",
       "status": "ok",
       "name": "python-tomlkit-parse-proto",
