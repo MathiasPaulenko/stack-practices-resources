@@ -7,14 +7,14 @@
       "applies_to": "AWS KMS customer-managed symmetric encryption keys with AWS-generated key material",
       "rotation_model": "automatic or on-demand rotation of key material under the same key ID, ARN, aliases, policies, and permissions",
       "data_migration": "not normally required; AWS KMS retains the material needed to decrypt existing ciphertexts",
-      "manual_rotation_required_for": ["asymmetric KMS keys", "HMAC KMS keys", "imported key material", "keys in custom key stores"],
+      "manual_rotation_required_for": ["asymmetric KMS keys", "HMAC KMS keys", "keys in custom key stores"],
       "retirement_gate": "do not disable or schedule deletion until consumers, backups, and direct key references are understood",
       "source": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
     },
     {
       "id": "gcp-cloud-kms-versioned-key",
       "applies_to": "Google Cloud KMS symmetric ENCRYPT_DECRYPT keys",
-      "rotation_model": "automatic or manual creation of a new primary key version",
+      "rotation_model": "rotation adds a key version; the primary version controls new encryption",
       "data_migration": "existing ciphertexts are not automatically re-encrypted and existing versions are not automatically disabled or destroyed",
       "manual_rotation_required_for": ["asymmetric keys", "other non-ENCRYPT_DECRYPT purposes"],
       "retirement_gate": "destroying a key version makes ciphertexts encrypted under that version unrecoverable unless re-encrypted first",
@@ -44,7 +44,7 @@
       "rotation_model": "publish the new public key before signing with it, keep the old public key available during the overlap, then retire it",
       "data_migration": "no token migration; already-issued tokens expire naturally",
       "manual_rotation_required_for": ["asymmetric signing keys in cloud KMS", "self-managed RSA or ECDSA signing keys"],
-      "retirement_gate": "publish the new key for at least the real cache TTL before switching signers; retire the old key only after maximum token lifetime plus clock skew from its last possible signature, or use the conservative sum of all three values when timestamps are uncertain",
+      "retirement_gate": "publish the new key for at least the real cache TTL before switching signers; retire the old key only after maximum token lifetime plus clock skew from its last possible signature; use the conservative sum of all three values only as an end-to-end budget when the signer switch is bounded by the publish-ahead window",
       "source": "https://datatracker.ietf.org/doc/html/rfc7517"
     },
     {

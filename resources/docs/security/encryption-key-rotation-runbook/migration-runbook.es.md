@@ -94,8 +94,9 @@ Checklist de ejecución:
 - [ ] Revisa CloudTrail/logs del proveedor para el evento de rotación y errores de decrypt.
 - [ ] No ejecutes una migración de datos salvo que una política, crypto-erasure o cambio de formato lo exija de forma independiente.
 
-Rollback significa desactivar el cambio programado/bajo demanda cuando aplique e
-investigar los fallos de consumidores. No significa restaurar material de clave exportado.
+Rollback significa detener futuras rotaciones automáticas cuando aplique e investigar
+los fallos de consumidores. No significa revertir una rotación transparente ya
+completada ni restaurar material de clave exportado.
 
 ### 4B. Migración de rewrap para envelope encryption
 
@@ -150,8 +151,9 @@ ventana de retirada tras la última firma con la clave antigua >= lifetime máxi
 presupuesto total conservador = TTL de caché + lifetime del token + skew de reloj
 ```
 
-Usa el total conservador cuando no puedas demostrar por separado las marcas de tiempo
-de publicación y de cambio del firmante.
+Usa el total conservador solo cuando el procedimiento limite el cambio del firmante
+a la ventana de publicación previa. Si no, mantén la clave pública antigua hasta
+poder establecer la última firma posible con esa clave.
 
 | Campo | Valor |
 |-------|-------|

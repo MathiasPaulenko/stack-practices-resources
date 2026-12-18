@@ -94,8 +94,9 @@ Execution checklist:
 - [ ] Check CloudTrail/provider audit logs for the rotation event and failed decrypt calls.
 - [ ] Do not run a data migration unless policy, crypto-erasure, or a format change independently requires it.
 
-Rollback means disabling the scheduled/on-demand change where applicable and
-investigating consumer failures. It does not mean restoring exported key material.
+Rollback means stopping future automatic rotations where applicable and investigating
+consumer failures. It does not mean reversing a completed transparent rotation or
+restoring exported key material.
 
 ### 4B. Rewrap migration for envelope encryption
 
@@ -150,8 +151,9 @@ retirement window after the last old-key signature >= maximum token lifetime + a
 conservative total budget = cache TTL + token lifetime + clock skew
 ```
 
-Use the conservative total when you cannot prove the publish and signer-switch
-timestamps separately.
+Use the conservative total only when the procedure bounds the signer switch to the
+publish-ahead window. Otherwise keep the old public key until you can establish the
+last possible old-key signature.
 
 | Field | Value |
 |-------|-------|
