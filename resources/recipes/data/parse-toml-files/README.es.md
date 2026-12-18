@@ -65,4 +65,4 @@ Cada ejemplo lee `fixtures/valid.toml` o `fixtures/commented.toml` y escribe un 
 - Python y Java preservan `9007199254740993` exactamente. `smol-toml` lo rechaza en vez de perder precisión de enteros.
 - Solo el round-trip de `tomlkit` conserva `# development port`. `tomli-w`, `smol-toml` y Jackson reescriben los datos sin comentarios.
 - Las dotted keys terminan en las mismas rutas anidadas en todos los runtimes, y los strings literales conservan las barras invertidas como dato.
-- Python, `tomlkit` y `smol-toml` aceptan la inline table multilínea de TOML 1.1. En el stack Java, `tomlj` acepta la pasada de sintaxis pero Jackson `TomlMapper` rechaza el salto de línea en la capa de data binding.
+- `tomllib`, `tomlkit` y `smol-toml` aceptan la inline table multilínea de TOML 1.1. En el stack Java, `tomlj` acepta la pasada de sintaxis pero Jackson `TomlMapper` rechaza el salto de línea en la capa de data binding.
