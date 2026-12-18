@@ -2,53 +2,59 @@
 
 Companion files for the [Encryption Key Rotation Runbook](https://stackpractices.com/docs/encryption-key-rotation-runbook/) on StackPractices.com.
 
+The main artifact is a reproducible local drill. It models envelope encryption with per-record DEKs wrapped by versioned KEKs, interrupts a migration mid-batch, resumes it, blocks unsafe retirement, and shows what happens if someone force-retires the old key too early.
+
 ## What's included
 
-| File | Language | Description |
-|------|----------|-------------|
-| `dual-key-config.yaml` | YAML | Dual-key migration configuration (batch size, parallelism, rate limit) |
-| `migrate_keys.py` | Python | Batch re-encryption script: decrypt with old key, re-encrypt with new key |
-| `verify_rotation.sh` | Bash | Post-rotation verification: key states, encrypt/decrypt test |
-| `jwks-dual-key.json` | JSON | JWKS endpoint supporting dual JWT signing keys during rotation |
+| File | Description |
+|------|-------------|
+| `migration-runbook.md` | Blank English runbook template embedded in the article |
+| `migration-runbook.es.md` | Blank Spanish runbook template embedded in the Spanish article |
+| `example-filled.md` | English filled example using the real drill output |
+| `example-filled.es.md` | Spanish filled example using the same drill output |
+| `rotation_lab.py` | Executable SQLite/envelope-encryption drill and JWKS overlap calculator |
+| `test_rotation_lab.py` | Pytest suite covering interruption, resume, verification, and retirement failure |
+| `generate_drill_output.py` | Regenerates `drill-output.txt` from a real run |
+| `drill-output.txt` | Stable captured output of the full drill |
+| `verify_rotation.sh` | Convenience verifier for a local drill database |
+| `migrate_keys.py` | Compatibility wrapper for batch rewrap migrations |
+| `rotation-mechanisms.json` | Provider/mechanism matrix with verification date and primary sources |
+| `jwks-dual-key.json` | Structurally valid synthetic JWKS with two RSA public keys |
+| `dual-key-config.yaml` | Drill parameters documented in YAML |
+| `requirements.txt` | Python dependencies |
 
 ## Quick start
 
-### 1. Configure dual-key mode
-
-Edit `dual-key-config.yaml` with your KMS key ARNs:
-
-```yaml
-encryption:
-  mode: dual-key
-  current_key:
-    kms_key_id: "arn:aws:kms:us-east-1:123:key/YOUR-OLD-KEY"
-  new_key:
-    kms_key_id: "arn:aws:kms:us-east-1:123:key/YOUR-NEW-KEY"
+```bash
+pip install -r requirements.txt
+python -m pytest test_rotation_lab.py -q
+python generate_drill_output.py
+cat drill-output.txt
 ```
 
-### 2. Run data migration
+Run a small drill manually:
 
 ```bash
-pip install boto3
-python migrate_keys.py
+python rotation_lab.py init --db drill.db --keyring drill-keyring.json --records 100
+python rotation_lab.py rotate --db drill.db --keyring drill-keyring.json --batch-size 25
+python rotation_lab.py verify --db drill.db --keyring drill-keyring.json --sample 5
+./verify_rotation.sh drill.db drill-keyring.json 5
 ```
 
-### 3. Verify rotation
+Calculate a JWKS overlap window:
 
 ```bash
-chmod +x verify_rotation.sh
-./verify_rotation.sh
+python rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60
 ```
 
-## Prerequisites
+## Safety boundary
 
-- AWS credentials with KMS decrypt/encrypt permissions
-- Python 3.8+ with `boto3`
-- `aws-cli` for verification script
-- Database access configured in `migrate_keys.py`
+This is a laboratory, not a key manager. Keys are synthetic, the keyring exists only to make the failure modes reproducible, and `--force` on retirement is intentionally unsafe. Do not copy the keyring design into production.
 
 ## References
 
-- [AWS KMS key rotation docs](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html)
-- [NIST key management guidelines](https://csrc.nist.gov/projects/key-management)
-- [OWASP cryptographic storage cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
+- [AWS KMS key rotation](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html)
+- [Google Cloud KMS key rotation](https://docs.cloud.google.com/kms/docs/rotate-key)
+- [Azure Key Vault key rotation](https://learn.microsoft.com/en-us/azure/key-vault/keys/how-to-configure-key-rotation)
+- [HashiCorp Vault Transit API](https://developer.hashicorp.com/vault/api-docs/secret/transit)
+- [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)

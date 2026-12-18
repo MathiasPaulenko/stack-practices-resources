@@ -1,0 +1,60 @@
+{
+  "verified_at": "2026-12-18",
+  "purpose": "Provider and mechanism facts used by the encryption key rotation runbook. This is a compact editorial dataset, not a complete inventory of KMS features.",
+  "mechanisms": [
+    {
+      "id": "aws-kms-managed-material",
+      "applies_to": "AWS KMS customer-managed symmetric encryption keys with AWS-generated key material",
+      "rotation_model": "automatic or on-demand rotation of key material under the same key ID, ARN, aliases, policies, and permissions",
+      "data_migration": "not normally required; AWS KMS retains the material needed to decrypt existing ciphertexts",
+      "manual_rotation_required_for": ["asymmetric KMS keys", "HMAC KMS keys", "imported key material", "keys in custom key stores"],
+      "retirement_gate": "do not disable or schedule deletion until consumers, backups, and direct key references are understood",
+      "source": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+    },
+    {
+      "id": "gcp-cloud-kms-versioned-key",
+      "applies_to": "Google Cloud KMS symmetric ENCRYPT_DECRYPT keys",
+      "rotation_model": "automatic or manual creation of a new primary key version",
+      "data_migration": "existing ciphertexts are not automatically re-encrypted and existing versions are not automatically disabled or destroyed",
+      "manual_rotation_required_for": ["asymmetric keys", "other non-ENCRYPT_DECRYPT purposes"],
+      "retirement_gate": "destroying a key version makes ciphertexts encrypted under that version unrecoverable unless re-encrypted first",
+      "source": "https://docs.cloud.google.com/kms/docs/rotate-key"
+    },
+    {
+      "id": "azure-key-vault-versioned-key",
+      "applies_to": "Azure Key Vault keys with a rotation policy",
+      "rotation_model": "Key Vault creates a new version under the same key name at the configured frequency",
+      "data_migration": "service-dependent; Azure services using customer-managed keys can take from one hour to more than 24 hours to detect and apply a new version",
+      "manual_rotation_required_for": ["keys without a rotation policy", "scenarios requiring immediate rollover or consumer coordination"],
+      "retirement_gate": "confirm every consuming service has picked up the new version before disabling the old version",
+      "source": "https://learn.microsoft.com/en-us/azure/key-vault/keys/how-to-configure-key-rotation"
+    },
+    {
+      "id": "vault-transit-rewrap",
+      "applies_to": "HashiCorp Vault Transit keys that support encryption and decryption",
+      "rotation_model": "rotation creates a new key version; the rewrap endpoint upgrades ciphertexts without exposing plaintext to the caller",
+      "data_migration": "rewrap existing ciphertexts gradually or in batches; min_decryption_version controls how far back decryption is allowed",
+      "manual_rotation_required_for": ["all transit keys unless auto_rotate_period is configured"],
+      "retirement_gate": "do not advance min_decryption_version past versions still present in live data or recoverable backups",
+      "source": "https://developer.hashicorp.com/vault/api-docs/secret/transit"
+    },
+    {
+      "id": "jwks-signing-key",
+      "applies_to": "JWT signing keys published through a JWKS endpoint",
+      "rotation_model": "publish the new public key before signing with it, keep the old public key available during the overlap, then retire it",
+      "data_migration": "no token migration; already-issued tokens expire naturally",
+      "manual_rotation_required_for": ["asymmetric signing keys in cloud KMS", "self-managed RSA or ECDSA signing keys"],
+      "retirement_gate": "publish the new key for at least the real cache TTL before switching signers; retire the old key only after maximum token lifetime plus clock skew from its last possible signature, or use the conservative sum of all three values when timestamps are uncertain",
+      "source": "https://datatracker.ietf.org/doc/html/rfc7517"
+    },
+    {
+      "id": "application-envelope-key",
+      "applies_to": "application-managed envelope encryption where DEKs are wrapped by a versioned KEK",
+      "rotation_model": "rotate the KEK and rewrap DEKs when the format supports it; otherwise decrypt and re-encrypt payloads in batches",
+      "data_migration": "required until no ciphertext depends on the old key version",
+      "manual_rotation_required_for": ["application-managed keys", "legacy ciphertext formats without version metadata"],
+      "retirement_gate": "zero remaining rows or objects encrypted under the old version, including backups that must remain restorable",
+      "source": "local rotation_lab.py drill in this companion"
+    }
+  ]
+}

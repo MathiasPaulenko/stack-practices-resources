@@ -1,12 +1,21 @@
-encryption:
-  mode: dual-key
-  current_key:
-    kms_key_id: "arn:aws:kms:us-east-1:123:key/old-key-id"
-    status: "read-only"
-  new_key:
-    kms_key_id: "arn:aws:kms:us-east-1:123:key/new-key-id"
-    status: "read-write"
-  migration:
-    batch_size: 1000
-    parallelism: 4
-    rate_limit: 100  # records per second
+# Parameters used by the reproducible drill in drill-output.txt.
+# This file documents the scenario; generate_drill_output.py is the executable source of truth.
+scenario: sqlite-envelope-rewrap-drill
+mechanism: rewrap
+dataset:
+  rows: 1000
+  initial_key_version: key_v1
+rotation:
+  new_key_version: key_v2
+  batch_size: 250
+  interrupted_after_attempted_updates: 400
+  expected_committed_before_crash: 250
+  expected_rolled_back_updates: 150
+overlap:
+  old_version_status: decrypt_only
+  retirement_gate: count_old_version_equals_zero
+jwks_overlap_example:
+  cache_ttl_seconds: 300
+  token_lifetime_seconds: 900
+  clock_skew_seconds: 60
+  conservative_overlap_seconds: 1260

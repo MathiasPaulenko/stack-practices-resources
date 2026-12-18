@@ -1,0 +1,45 @@
+$ python rotation_lab.py init --db drill.db --keyring drill-keyring.json --records 1000
+initialized records=1000 active_version=key_v1
+
+$ python rotation_lab.py rotate --db drill.db --keyring drill-keyring.json --old-version key_v1 --new-version key_v2 --batch-size 250 --stop-after 400
+interrupted during batch; committed rows=250 rolled_back=150
+
+$ python rotation_lab.py status --db drill.db
+key_v1 750
+key_v2 250
+
+$ python rotation_lab.py retire --db drill.db --keyring drill-keyring.json --version key_v1
+BLOCKED key_v1 still protects 750 rows; retirement refused
+
+$ python rotation_lab.py rotate --db drill.db --keyring drill-keyring.json --old-version key_v1 --new-version key_v2 --batch-size 250
+committed rows=750 batches=3 remaining_key_v1=0
+
+$ python rotation_lab.py verify --db drill.db --keyring drill-keyring.json --sample 5
+PASS decrypted 5/5 sampled rows
+
+$ python rotation_lab.py retire --db drill.db --keyring drill-keyring.json --version key_v1
+retired key_v1; remaining ciphertexts=0
+
+# Forced early retirement drill — unsafe on purpose
+
+$ python rotation_lab.py init --db early.db --keyring early-keyring.json --records 10
+initialized records=10 active_version=key_v1
+
+$ python rotation_lab.py rotate --db early.db --keyring early-keyring.json --old-version key_v1 --new-version key_v2 --batch-size 4 --stop-after 6
+interrupted during batch; committed rows=4 rolled_back=2
+
+$ python rotation_lab.py status --db early.db
+key_v1 6
+key_v2 4
+
+$ python rotation_lab.py retire --db early.db --keyring early-keyring.json --version key_v1 --force
+retired key_v1; remaining ciphertexts=6
+
+$ python rotation_lab.py verify --db early.db --keyring early-keyring.json --sample 6
+FAIL decrypted 4/6 sampled rows
+
+# JWKS overlap calculation
+
+$ python rotation_lab.py jwks-overlap --cache-ttl 300 --token-lifetime 900 --clock-skew 60
+conservative_overlap_seconds=1260
+conservative_overlap_minutes=21
