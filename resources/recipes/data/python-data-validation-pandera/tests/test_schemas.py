@@ -79,7 +79,7 @@ def test_pipeline_output_has_tax_column():
 
 @pytest.mark.parametrize(
     "script",
-    ["validate_batch.py", "failure_report.py", "pipeline_gate.py", "polars_validation.py", "hypothesis_check.py"],
+    ["validate_batch.py", "failure_report.py", "pipeline_gate.py", "polars_validation.py", "polars_lazyframe_trap.py", "hypothesis_check.py"],
 )
 def test_example_script_runs(script):
     result = subprocess.run(

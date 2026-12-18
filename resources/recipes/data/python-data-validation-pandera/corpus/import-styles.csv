@@ -1,0 +1,15 @@
+source,url,type,import_style,outcome_on_pandera_0_37,evidence,accessed
+pandera official docs,https://pandera.readthedocs.io/en/latest/,official documentation,modern,correct,"import pandera.pandas as pa",2026-12-19
+pandera GitHub README,https://github.com/unionai-oss/pandera/,official documentation,modern,correct,"import pandera.pandas as pa",2026-12-19
+UBC DSCI chapter 39,https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html,book chapter,modern,correct,"import pandera.pandas as pa",2026-12-19
+UBC DSCI chapter 18 (older lecture),https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/135-data_validation-python-pandera.html,book chapter,legacy,warns (FutureWarning),"import pandera as pa",2026-12-19
+KDnuggets clean-and-validate tutorial,https://www.kdnuggets.com/clean-and-validate-your-data-using-pandera,tutorial,legacy,warns (FutureWarning),"import pandera as pa | from pandera import Column, Check, DataFrameSchema",2026-12-19
+pyOpenSci blog,https://www.pyopensci.org/blog/pandera-python-pandas-dataframe-validation.html,blog,legacy,warns (FutureWarning),"import pandera as pa",2026-12-19
+Towards Data Science (Furnieles Nov 2024),https://towardsdatascience.com/data-validation-with-pandera-in-python-f07b0f845040/,tutorial,legacy,warns (FutureWarning),"import pandera as pa",2026-12-19
+Towards Data Science data contracts,https://towardsdatascience.com/how-to-use-simple-data-contracts-in-python-for-data-scientists/,tutorial,legacy,breaks (pa.SchemaModel removed - AttributeError),"import pandera as pa | class LeadsContract(pa.SchemaModel)",2026-12-19
+Aisha Ellahi blog (Oct 2024),https://aellahi.github.io/blog/2024/data-validation/,blog,legacy,warns (FutureWarning),"import pandera as pa",2026-12-19
+ganymede demo notebook,https://eugo.io/docs/ganymede/demo_notebooks/data_processing/pandera/,demo notebook,modern,correct,"import pandera.pandas as pa",2026-12-19
+FriendlyUser blog (May 2026),https://friendlyuser.github.io/posts/tech/2026/pandera_dataframe_validation/,blog,modern,correct (explains the 0.24 migration explicitly),"import pandera.pandas as pa",2026-12-19
+alijabbary.com data contracts blog,https://alijabbary.com/blog/data-contracts-pandera-validation,blog,modern,correct,"import pandera.pandas as pa",2026-12-19
+Python Data Bench guide (2026),https://pythondatabench.com/article/data-validation-python-pandera-practical-guide,tutorial,modern,breaks (says bare pip install pandera covers pandas - it does not since 0.24),"pip install pandera | import pandera.pandas as pa",2026-12-19
+Statology practical introduction,https://www.statology.org/data-validation-in-python-with-pandera-a-practical-introduction/,tutorial,modern,correct (notes the pandera.pandas best practice explicitly),"import pandera.pandas as pa",2026-12-19

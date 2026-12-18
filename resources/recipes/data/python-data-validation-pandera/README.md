@@ -12,6 +12,7 @@ Everything the page shows is generated here: the fixtures, the failure report, t
   - `pipeline_gate.py` — input/output validation at pipeline boundaries plus a quarantine splitter
   - `polars_validation.py` — the same contract on a Polars frame
   - `hypothesis_check.py` — a real `Hypothesis` two-sample t-test
+  - `polars_lazyframe_trap.py` — demonstrates that validating a Polars LazyFrame silently skips data-level checks
 - `scripts/` — lab harness:
   - `make_fixtures.py` — regenerates the CSV fixtures
   - `run_benchmarks.py` — measures validation cost (the slow step, a couple of minutes)
@@ -19,6 +20,7 @@ Everything the page shows is generated here: the fixtures, the failure report, t
   - `run_all.py` — regenerates everything in order (`--no-benchmark` to skip the slow step)
 - `fixtures/` — `orders_valid.csv` (passes) and `orders_drifted.csv` (upstream drift on purpose)
 - `results/` — versioned evidence: example outputs, `benchmark-results.json`, chart SVGs
+- `corpus/` — `import-styles.csv`: point-in-time coding of 14 pandera tutorial/documentation pages (import style, outcome on pandera 0.37, verbatim evidence), backing the page's API-traps section
 - `tests/` — pytest suite exercising every example, the schema contract, and the API traps
 
 ## Running

@@ -38,6 +38,7 @@ def main() -> None:
     capture("failure_report.py", "failure-report.txt")
     capture("pipeline_gate.py", "pipeline-gate-output.txt")
     capture("polars_validation.py", "polars-output.txt")
+    capture("polars_lazyframe_trap.py", "polars-lazyframe-trap-output.txt")
     capture("hypothesis_check.py", "hypothesis-output.txt")
     if not no_benchmark:
         run("run_benchmarks.py")
