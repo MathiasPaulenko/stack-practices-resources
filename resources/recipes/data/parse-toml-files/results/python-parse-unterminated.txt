@@ -1,0 +1,1 @@
+RESULT_JSON={"errorCount": 1, "errors": [{"column": 22, "line": 1, "message": "Illegal character '\\n' (at line 1, column 22)"}], "fixture": "fixtures/unterminated.toml", "runtime": "python-tomllib", "status": "parse-error"}

@@ -1,0 +1,34 @@
+{
+  "python-tomllib-tomliw": {
+    "read": "yes",
+    "write": "yes",
+    "position": "yes",
+    "accumulate": "1",
+    "comments": "no",
+    "bigint": "exact"
+  },
+  "python-tomlkit": {
+    "read": "yes",
+    "write": "yes",
+    "position": "partial",
+    "accumulate": "1",
+    "comments": "yes",
+    "bigint": "exact"
+  },
+  "javascript-smol-toml": {
+    "read": "yes",
+    "write": "yes",
+    "position": "yes",
+    "accumulate": "1",
+    "comments": "no",
+    "bigint": "rejected"
+  },
+  "java-tomlj-jackson": {
+    "read": "yes",
+    "write": "yes",
+    "position": "yes",
+    "accumulate": "2",
+    "comments": "no",
+    "bigint": "exact"
+  }
+}

@@ -1,0 +1,11 @@
+# Application settings
+title = "Inventory"
+debug = false
+
+[server]
+host = "127.0.0.1"
+port = 8080  # development port
+
+[database]
+url = "sqlite:///inventory.db"
+pool = 5

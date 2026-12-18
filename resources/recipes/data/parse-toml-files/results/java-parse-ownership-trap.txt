@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"java-tomlj+jackson","fixture":"fixtures/ownership-trap.toml","status":"ok","errors":[],"errorCount":0,"ownership":{"featuresPath":"database.server.features","datesPath":"servers.1","rootKeys":["database","servers"],"serverKeys":["daily","expires","ip","name","port","started"]}}

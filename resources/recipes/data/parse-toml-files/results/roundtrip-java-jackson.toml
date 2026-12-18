@@ -1,0 +1,6 @@
+title = 'Inventory'
+debug = false
+server.host = '127.0.0.1'
+server.port = 9000
+database.url = 'sqlite:///inventory.db'
+database.pool = 5

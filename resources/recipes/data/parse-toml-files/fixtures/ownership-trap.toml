@@ -1,19 +1,13 @@
-# Example TOML configuration file for parse-toml-files recipe
-
-[app]
-name = "myapp"
-version = "2.1.0"
-debug = false
-
+# Looks harmless, but keys belong to the most recent table header.
 [database]
 host = "localhost"
 port = 5432
-pool_size = 10
 
 [database.server]
 host = "localhost"
 port = 5432
 
+# Intended as a root-level list. Actually part of database.server.
 features = ["auth", "logging", "metrics"]
 
 [[servers]]
@@ -22,16 +16,11 @@ ip = "10.0.0.1"
 port = 8080
 
 [[servers]]
-name = "web-2"
-ip = "10.0.0.2"
-port = 8080
-
-[[servers]]
 name = "db-1"
 ip = "10.0.0.10"
 port = 5432
 
-# Dates and times (ISO 8601)
+# Intended as root-level timestamps. Actually part of the db-1 server entry.
 started = 2026-08-13T07:30:00Z
 expires = 2026-08-13
 daily = 07:30:00

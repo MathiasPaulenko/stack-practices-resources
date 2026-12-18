@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"java-tomlj+jackson","fixture":"fixtures/unterminated.toml","status":"parse-error","errors":[{"message":"Unexpected end of line, expected \" or a character (line 1, column 22)","line":1,"column":22}],"errorCount":1}

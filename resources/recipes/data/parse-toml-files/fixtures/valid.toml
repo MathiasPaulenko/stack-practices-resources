@@ -1,0 +1,19 @@
+# Orders service configuration used by every runtime in the lab.
+title = "orders-api"
+version = "2.4.1"
+debug = false
+
+[database]
+host = "db.internal"
+port = 5432
+pool_size = 10
+
+[[servers]]
+name = "web-1"
+ip = "10.0.0.1"
+port = 8080
+
+[[servers]]
+name = "web-2"
+ip = "10.0.0.2"
+port = 8080

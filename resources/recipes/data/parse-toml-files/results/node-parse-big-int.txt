@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"javascript-smol-toml","fixture":"fixtures/big-int.toml","status":"parse-error","errors":[{"message":"Invalid TOML document: integer value cannot be represented losslessly","line":1,"column":11}],"errorCount":1,"integer":{"status":"rejected","reason":"Invalid TOML document: integer value cannot be represented losslessly"}}

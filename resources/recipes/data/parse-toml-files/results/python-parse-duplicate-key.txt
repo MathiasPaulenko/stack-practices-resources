@@ -1,0 +1,1 @@
+RESULT_JSON={"errorCount": 1, "errors": [{"column": 12, "line": 4, "message": "Cannot overwrite a value (at line 4, column 12)"}], "fixture": "fixtures/duplicate-key.toml", "runtime": "python-tomllib", "status": "parse-error"}

@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"javascript-smol-toml","fixture":"fixtures/duplicate-key.toml","status":"parse-error","errors":[{"message":"Invalid TOML document: trying to redefine an already defined table or value","line":4,"column":1}],"errorCount":1}

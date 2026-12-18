@@ -1,0 +1,1 @@
+RESULT_JSON={"errorCount": 1, "errors": [{"column": null, "line": null, "message": "Key \"port\" already exists."}], "fixture": "fixtures/duplicate-key.toml", "runtime": "python-tomlkit", "status": "parse-error"}

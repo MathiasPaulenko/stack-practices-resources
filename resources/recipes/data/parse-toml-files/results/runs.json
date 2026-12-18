@@ -1,0 +1,723 @@
+{
+  "methodology": {
+    "measuredOn": "2026-12-18",
+    "corpus": "Shared TOML fixtures parsed by Python, JavaScript, and Java runners; outputs are raw transcripts, not edited excerpts.",
+    "javaExecution": "Local Maven command through MAVEN_CMD, or the documented Docker equivalent."
+  },
+  "versions": {
+    "python": "3.15.2",
+    "tomliW": "1.2.0",
+    "tomlkit": "0.15.2",
+    "node": "26.13.1",
+    "smolToml": "1.9.1",
+    "java": "21",
+    "maven": "3.9.11",
+    "tomlj": "2.2.0",
+    "jacksonDataformatToml": "2.22.4"
+  },
+  "runs": [
+    {
+      "status": "ok",
+      "output": "title=orders-api\ndatabase=db.internal:5432\nservers=2\nwrote=results/generated-python.toml",
+      "name": "example-python-read-write",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe examples/python_read_write.py",
+      "transcript": "example-python-read-write.txt",
+      "kind": "copyable-example"
+    },
+    {
+      "status": "ok",
+      "output": "port=9000\ncomments_preserved=True\nwrote=results/edited-python-tomlkit.toml",
+      "name": "example-python-edit-comments",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe examples/python_edit_comments.py",
+      "transcript": "example-python-edit-comments.txt",
+      "kind": "copyable-example"
+    },
+    {
+      "status": "ok",
+      "output": "title=orders-api\ndatabase=db.internal:5432\nservers=2\nwrote=results/generated-node.toml",
+      "name": "example-node-read-write",
+      "exitCode": 0,
+      "command": "node examples/node_read_write.mjs",
+      "transcript": "example-node-read-write.txt",
+      "kind": "copyable-example"
+    },
+    {
+      "status": "ok",
+      "output": "title=orders-api\ndatabase=db.internal:5432\nservers=2\nwrote=results/generated-java.toml",
+      "name": "example-java-quickstart",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlQuickstart",
+      "transcript": "example-java-quickstart.txt",
+      "kind": "copyable-example"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/valid.toml",
+      "runtime": "python-tomllib",
+      "selected": {
+        "database": "db.internal:5432",
+        "servers": 2,
+        "title": "orders-api"
+      },
+      "status": "ok",
+      "name": "python-parse-valid",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/valid.toml",
+      "transcript": "python-parse-valid.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/valid.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "selected": {
+        "title": "orders-api",
+        "database": "db.internal:5432",
+        "servers": 2
+      },
+      "name": "node-parse-valid",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/valid.toml",
+      "transcript": "node-parse-valid.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/valid.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "selected": {
+        "title": "orders-api",
+        "servers": 2,
+        "database": "db.internal:5432"
+      },
+      "name": "java-parse-valid",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/valid.toml",
+      "transcript": "java-parse-valid.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/ownership-trap.toml",
+      "ownership": {
+        "datesPath": "servers.1",
+        "featuresPath": "database.server.features",
+        "rootKeys": [
+          "database",
+          "servers"
+        ],
+        "serverKeys": [
+          "daily",
+          "expires",
+          "ip",
+          "name",
+          "port",
+          "started"
+        ]
+      },
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "name": "python-parse-ownership-trap",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/ownership-trap.toml",
+      "transcript": "python-parse-ownership-trap.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/ownership-trap.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "ownership": {
+        "featuresPath": "database.server.features",
+        "datesPath": "servers.1",
+        "rootKeys": [
+          "database",
+          "servers"
+        ],
+        "serverKeys": [
+          "daily",
+          "expires",
+          "ip",
+          "name",
+          "port",
+          "started"
+        ]
+      },
+      "name": "node-parse-ownership-trap",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/ownership-trap.toml",
+      "transcript": "node-parse-ownership-trap.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/ownership-trap.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "ownership": {
+        "featuresPath": "database.server.features",
+        "datesPath": "servers.1",
+        "rootKeys": [
+          "database",
+          "servers"
+        ],
+        "serverKeys": [
+          "daily",
+          "expires",
+          "ip",
+          "name",
+          "port",
+          "started"
+        ]
+      },
+      "name": "java-parse-ownership-trap",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/ownership-trap.toml",
+      "transcript": "java-parse-ownership-trap.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 1,
+      "errors": [
+        {
+          "column": 12,
+          "line": 4,
+          "message": "Cannot overwrite a value (at line 4, column 12)"
+        }
+      ],
+      "fixture": "fixtures/duplicate-key.toml",
+      "runtime": "python-tomllib",
+      "status": "parse-error",
+      "name": "python-parse-duplicate-key",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/duplicate-key.toml",
+      "transcript": "python-parse-duplicate-key.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/duplicate-key.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Invalid TOML document: trying to redefine an already defined table or value",
+          "line": 4,
+          "column": 1
+        }
+      ],
+      "errorCount": 1,
+      "name": "node-parse-duplicate-key",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/duplicate-key.toml",
+      "transcript": "node-parse-duplicate-key.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/duplicate-key.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "port previously defined at line 3, column 1 (line 4, column 1)",
+          "line": 4,
+          "column": 1
+        }
+      ],
+      "errorCount": 1,
+      "name": "java-parse-duplicate-key",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/duplicate-key.toml",
+      "transcript": "java-parse-duplicate-key.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 1,
+      "errors": [
+        {
+          "column": 22,
+          "line": 1,
+          "message": "Illegal character '\\n' (at line 1, column 22)"
+        }
+      ],
+      "fixture": "fixtures/unterminated.toml",
+      "runtime": "python-tomllib",
+      "status": "parse-error",
+      "name": "python-parse-unterminated",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/unterminated.toml",
+      "transcript": "python-parse-unterminated.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/unterminated.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Invalid TOML document: control characters are not allowed in strings",
+          "line": 1,
+          "column": 22
+        }
+      ],
+      "errorCount": 1,
+      "name": "node-parse-unterminated",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/unterminated.toml",
+      "transcript": "node-parse-unterminated.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/unterminated.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Unexpected end of line, expected \" or a character (line 1, column 22)",
+          "line": 1,
+          "column": 22
+        }
+      ],
+      "errorCount": 1,
+      "name": "java-parse-unterminated",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/unterminated.toml",
+      "transcript": "java-parse-unterminated.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 1,
+      "errors": [
+        {
+          "column": 12,
+          "line": 3,
+          "message": "Cannot overwrite a value (at line 3, column 12)"
+        }
+      ],
+      "fixture": "fixtures/multi-error.toml",
+      "runtime": "python-tomllib",
+      "status": "parse-error",
+      "name": "python-parse-multi-error",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/multi-error.toml",
+      "transcript": "python-parse-multi-error.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/multi-error.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Invalid TOML document: trying to redefine an already defined table or value",
+          "line": 3,
+          "column": 1
+        }
+      ],
+      "errorCount": 1,
+      "name": "node-parse-multi-error",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/multi-error.toml",
+      "transcript": "node-parse-multi-error.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/multi-error.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Unexpected end of line, expected \" or a character (line 4, column 22)",
+          "line": 4,
+          "column": 22
+        },
+        {
+          "message": "port previously defined at line 2, column 1 (line 3, column 1)",
+          "line": 3,
+          "column": 1
+        }
+      ],
+      "errorCount": 2,
+      "name": "java-parse-multi-error",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/multi-error.toml",
+      "transcript": "java-parse-multi-error.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/types.toml",
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "types": {
+        "backup_at": "time",
+        "created": "datetime",
+        "float_integer": "float",
+        "ratio": "float",
+        "release_date": "date",
+        "small_int": "int"
+      },
+      "values": {
+        "backup_at": "02:30:00",
+        "created": "2026-12-18T09:30:00+00:00",
+        "float_integer": 3.0,
+        "ratio": 1.5,
+        "release_date": "2026-12-18",
+        "small_int": 42
+      },
+      "name": "python-parse-types",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/types.toml",
+      "transcript": "python-parse-types.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/types.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "types": {
+        "small_int": "number",
+        "ratio": "number",
+        "float_integer": "number",
+        "release_date": "TomlDate",
+        "backup_at": "TomlDate",
+        "created": "TomlDate"
+      },
+      "values": {
+        "small_int": 42,
+        "ratio": 1.5,
+        "float_integer": 3,
+        "release_date": "2026-12-18",
+        "backup_at": "02:30:00.000",
+        "created": "2026-12-18T09:30:00.000Z"
+      },
+      "name": "node-parse-types",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/types.toml",
+      "transcript": "node-parse-types.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/types.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "types": {
+        "small_int": "Integer",
+        "ratio": "BigDecimal",
+        "float_integer": "BigDecimal",
+        "release_date": "String",
+        "backup_at": "String",
+        "created": "String"
+      },
+      "values": {
+        "small_int": 42,
+        "ratio": 1.5,
+        "float_integer": 3.0,
+        "release_date": "2026-12-18",
+        "backup_at": "02:30:00",
+        "created": "2026-12-18T09:30:00Z"
+      },
+      "name": "java-parse-types",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/types.toml",
+      "transcript": "java-parse-types.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/big-int.toml",
+      "integer": {
+        "status": "exact",
+        "type": "int",
+        "value": 9007199254740993
+      },
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "name": "python-parse-big-int",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/big-int.toml",
+      "transcript": "python-parse-big-int.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/big-int.toml",
+      "status": "parse-error",
+      "errors": [
+        {
+          "message": "Invalid TOML document: integer value cannot be represented losslessly",
+          "line": 1,
+          "column": 11
+        }
+      ],
+      "errorCount": 1,
+      "integer": {
+        "status": "rejected",
+        "reason": "Invalid TOML document: integer value cannot be represented losslessly"
+      },
+      "name": "node-parse-big-int",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/big-int.toml",
+      "transcript": "node-parse-big-int.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/big-int.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "integer": {
+        "status": "exact",
+        "value": "9007199254740993",
+        "type": "Long"
+      },
+      "name": "java-parse-big-int",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/big-int.toml",
+      "transcript": "java-parse-big-int.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/proto.toml",
+      "proto": {
+        "status": "accepted",
+        "value": "polluted"
+      },
+      "runtime": "python-tomllib",
+      "status": "ok",
+      "name": "python-parse-proto",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse fixtures/proto.toml",
+      "transcript": "python-parse-proto.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "fixture": "fixtures/proto.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "proto": {
+        "status": "accepted",
+        "ownProperty": true,
+        "value": "polluted"
+      },
+      "name": "node-parse-proto",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs parse fixtures/proto.toml",
+      "transcript": "node-parse-proto.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "runtime": "java-tomlj+jackson",
+      "fixture": "fixtures/proto.toml",
+      "status": "ok",
+      "errors": [],
+      "errorCount": 0,
+      "proto": {
+        "status": "accepted",
+        "value": "polluted"
+      },
+      "name": "java-parse-proto",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/proto.toml",
+      "transcript": "java-parse-proto.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/valid.toml",
+      "runtime": "python-tomlkit",
+      "selected": {
+        "database": "db.internal:5432",
+        "servers": 2,
+        "title": "orders-api"
+      },
+      "status": "ok",
+      "name": "python-tomlkit-parse-valid",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/valid.toml",
+      "transcript": "python-tomlkit-parse-valid.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/ownership-trap.toml",
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-ownership-trap",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/ownership-trap.toml",
+      "transcript": "python-tomlkit-parse-ownership-trap.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 1,
+      "errors": [
+        {
+          "column": null,
+          "line": null,
+          "message": "Key \"port\" already exists."
+        }
+      ],
+      "fixture": "fixtures/duplicate-key.toml",
+      "runtime": "python-tomlkit",
+      "status": "parse-error",
+      "name": "python-tomlkit-parse-duplicate-key",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/duplicate-key.toml",
+      "transcript": "python-tomlkit-parse-duplicate-key.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 1,
+      "errors": [
+        {
+          "column": 21,
+          "line": 1,
+          "message": "Control characters (codes less than 0x1f and 0x7f) are not allowed in strings, use \\u000a instead at line 1 col 21"
+        }
+      ],
+      "fixture": "fixtures/unterminated.toml",
+      "runtime": "python-tomlkit",
+      "status": "parse-error",
+      "name": "python-tomlkit-parse-unterminated",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/unterminated.toml",
+      "transcript": "python-tomlkit-parse-unterminated.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 1,
+      "errors": [
+        {
+          "column": null,
+          "line": null,
+          "message": "Key \"port\" already exists."
+        }
+      ],
+      "fixture": "fixtures/multi-error.toml",
+      "runtime": "python-tomlkit",
+      "status": "parse-error",
+      "name": "python-tomlkit-parse-multi-error",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/multi-error.toml",
+      "transcript": "python-tomlkit-parse-multi-error.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/types.toml",
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-types",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/types.toml",
+      "transcript": "python-tomlkit-parse-types.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/big-int.toml",
+      "integer": {
+        "status": "exact",
+        "type": "Integer",
+        "value": 9007199254740993
+      },
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-big-int",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/big-int.toml",
+      "transcript": "python-tomlkit-parse-big-int.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "errorCount": 0,
+      "errors": [],
+      "fixture": "fixtures/proto.toml",
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-tomlkit-parse-proto",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py parse-tomlkit fixtures/proto.toml",
+      "transcript": "python-tomlkit-parse-proto.txt",
+      "kind": "parse-fixture"
+    },
+    {
+      "commentsPreserved": false,
+      "operation": "roundtrip",
+      "output": "title = \"Inventory\"\ndebug = false\n\n[server]\nhost = \"127.0.0.1\"\nport = 9000\n\n[database]\nurl = \"sqlite:///inventory.db\"\npool = 5\n",
+      "port": 9000,
+      "runtime": "python-tomllib+tomli-w",
+      "status": "ok",
+      "name": "python-roundtrip-tomliw",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py roundtrip-tomliw",
+      "transcript": "python-roundtrip-tomliw.txt",
+      "kind": "roundtrip"
+    },
+    {
+      "commentsPreserved": true,
+      "operation": "roundtrip",
+      "output": "# Application settings\ntitle = \"Inventory\"\ndebug = false\n\n[server]\nhost = \"127.0.0.1\"\nport = 9000  # development port\n\n[database]\nurl = \"sqlite:///inventory.db\"\npool = 5\n",
+      "port": 9000,
+      "runtime": "python-tomlkit",
+      "status": "ok",
+      "name": "python-roundtrip-tomlkit",
+      "exitCode": 0,
+      "command": "C:\\Python315\\python.exe runners/python_lab.py roundtrip-tomlkit",
+      "transcript": "python-roundtrip-tomlkit.txt",
+      "kind": "roundtrip"
+    },
+    {
+      "runtime": "javascript-smol-toml",
+      "operation": "roundtrip",
+      "status": "ok",
+      "commentsPreserved": false,
+      "port": 9000,
+      "output": "title = \"Inventory\"\ndebug = false\n\n[server]\nhost = \"127.0.0.1\"\nport = 9000\n\n[database]\nurl = \"sqlite:///inventory.db\"\npool = 5\n",
+      "name": "node-roundtrip-smol-toml",
+      "exitCode": 0,
+      "command": "node runners/node_lab.mjs roundtrip",
+      "transcript": "node-roundtrip-smol-toml.txt",
+      "kind": "roundtrip"
+    },
+    {
+      "runtime": "java-jackson-tomlmapper",
+      "operation": "roundtrip",
+      "status": "ok",
+      "commentsPreserved": false,
+      "port": 9000,
+      "output": "title = 'Inventory'\ndebug = false\nserver.host = '127.0.0.1'\nserver.port = 9000\ndatabase.url = 'sqlite:///inventory.db'\ndatabase.pool = 5\n",
+      "name": "java-roundtrip-jackson",
+      "exitCode": 0,
+      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=roundtrip",
+      "transcript": "java-roundtrip-jackson.txt",
+      "kind": "roundtrip"
+    }
+  ]
+}

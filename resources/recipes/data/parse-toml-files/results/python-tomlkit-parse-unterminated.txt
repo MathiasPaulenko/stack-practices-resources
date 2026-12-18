@@ -1,0 +1,1 @@
+RESULT_JSON={"errorCount": 1, "errors": [{"column": 21, "line": 1, "message": "Control characters (codes less than 0x1f and 0x7f) are not allowed in strings, use \\u000a instead at line 1 col 21"}], "fixture": "fixtures/unterminated.toml", "runtime": "python-tomlkit", "status": "parse-error"}

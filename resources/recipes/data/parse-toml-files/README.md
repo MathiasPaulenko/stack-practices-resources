@@ -1,36 +1,64 @@
-# Parse and Write TOML Files
+# Parse TOML Files — cross-runtime lab
 
-Companion resource for [Parse and Write TOML Files](https://stackpractices.com/recipes/parse-toml-files/).
+Reproducible companion for the StackPractices recipe on parsing and writing TOML. The same fixtures go through Python (`tomllib`, `tomli-w`, `tomlkit`), JavaScript (`smol-toml`), and Java (`tomlj` + Jackson `TomlMapper`). Raw transcripts and the generated matrix live in `results/`.
 
-## Files
+This is not a speed benchmark. It measures behavior: where table keys land, which parser reports line and column, how many errors come back in one pass, what happens to large integers, and whether comments survive a rewrite.
 
-| File | Description |
-|------|-------------|
-| `config.toml` | Example TOML configuration with nested tables, arrays of tables, and dates |
-| `parse_toml.py` | Python parser and writer using `tomllib` and `tomli-w` |
-| `parse_toml.js` | JavaScript parser and writer using `@iarna/toml` |
-| `parse_toml.java` | Java parser using `tomlj` |
-| `validate_toml.py` | TOML validation with Pydantic |
+## Layout
 
-## Usage
+- `fixtures/valid.toml`: shared valid service configuration.
+- `fixtures/ownership-trap.toml`: keys that look root-level but belong to the latest table or array entry.
+- `fixtures/commented.toml`: round-trip fixture with comments and formatting.
+- `fixtures/duplicate-key.toml`, `unterminated.toml`, and `multi-error.toml`: parse-failure probes.
+- `fixtures/types.toml`, `big-int.toml`, and `proto.toml`: type, integer-range, and special-key probes.
+- `examples/`: copyable read/write examples used verbatim in the recipe.
+- `runners/`: behavior probes for Python and Node.js.
+- `java-src/TomlQuickstart.java`: copyable Java example used verbatim in the recipe.
+- `java-src/TomlLab.java`: Java behavior probe.
+- `scripts/run_experiment.py`: runs the full matrix and writes `results/runs.json` plus one transcript per run.
+- `scripts/build_matrix.py`: regenerates `results/matrix.json` and the SVG matrices.
+- `scripts/test-evidence.py`: regression checks for the measured claims.
 
-### Python
+## Run it
 
-```bash
-python parse_toml.py
-python validate_toml.py
-```
-
-### JavaScript
-
-```bash
-npm install @iarna/toml
-node parse_toml.js
-```
-
-### Java
+Python dependencies:
 
 ```bash
-# Maven: org.tomlj:tomlj:1.1.0
-javac parse_toml.java && java parse_toml
+python -m pip install -r requirements.txt
 ```
+
+Node dependencies:
+
+```bash
+npm ci
+```
+
+Java requires JDK 21 and Maven 3.9+. If `mvn` is not on `PATH`, point `MAVEN_CMD` at the Maven executable before running the harness. On Windows that usually means `mvn.cmd`.
+
+```bash
+python scripts/run_experiment.py
+python scripts/build_matrix.py
+python scripts/test-evidence.py
+```
+
+The measured run on 2026-12-18 used Python 3.15.2, tomli-w 1.2.0, tomlkit 0.15.2, Node.js 26.13.1, smol-toml 1.9.1, Java 21, Maven 3.9.11, tomlj 2.2.0, and Jackson dataformat TOML 2.22.4.
+
+## Quickstart examples
+
+From this directory:
+
+```bash
+python examples/python_read_write.py
+python examples/python_edit_comments.py
+node examples/node_read_write.mjs
+mvn -q compile exec:java -Dexec.mainClass=TomlQuickstart
+```
+
+Each example reads `fixtures/valid.toml` or `fixtures/commented.toml` and writes a generated file under `results/`. The exact quickstart transcripts are stored as `results/example-*.txt`.
+
+## What the lab demonstrates
+
+- `fixtures/ownership-trap.toml` parses cleanly in all three runtimes, but `features` lands at `database.server.features` and the date/time values land inside `servers[1]`.
+- The duplicate/unterminated probes all fail, but `tomlj` returns two errors for `multi-error.toml` while `tomllib`, `tomlkit`, and `smol-toml` stop at one.
+- Python and Java preserve `9007199254740993` exactly. `smol-toml` rejects it rather than losing integer precision.
+- Only the `tomlkit` round-trip keeps `# development port`. `tomli-w`, `smol-toml`, and Jackson rewrite the data without comments.

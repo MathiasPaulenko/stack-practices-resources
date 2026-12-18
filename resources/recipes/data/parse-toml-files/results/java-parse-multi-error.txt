@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"java-tomlj+jackson","fixture":"fixtures/multi-error.toml","status":"parse-error","errors":[{"message":"Unexpected end of line, expected \" or a character (line 4, column 22)","line":4,"column":22},{"message":"port previously defined at line 2, column 1 (line 3, column 1)","line":3,"column":1}],"errorCount":2}

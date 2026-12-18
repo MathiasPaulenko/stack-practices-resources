@@ -1,0 +1,5 @@
+title = 'orders-api'
+debug = true
+database.host = 'db.internal'
+database.port = 5432
+database.pool_size = 10

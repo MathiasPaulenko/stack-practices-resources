@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"java-jackson-tomlmapper","operation":"roundtrip","status":"ok","commentsPreserved":false,"port":9000,"output":"title = 'Inventory'\ndebug = false\nserver.host = '127.0.0.1'\nserver.port = 9000\ndatabase.url = 'sqlite:///inventory.db'\ndatabase.pool = 5\n"}

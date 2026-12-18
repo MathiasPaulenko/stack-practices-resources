@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"java-tomlj+jackson","fixture":"fixtures/duplicate-key.toml","status":"parse-error","errors":[{"message":"port previously defined at line 3, column 1 (line 4, column 1)","line":4,"column":1}],"errorCount":1}

@@ -1,0 +1,1 @@
+RESULT_JSON={"runtime":"javascript-smol-toml","fixture":"fixtures/unterminated.toml","status":"parse-error","errors":[{"message":"Invalid TOML document: control characters are not allowed in strings","line":1,"column":22}],"errorCount":1}

@@ -1,0 +1,1 @@
+RESULT_JSON={"errorCount": 0, "errors": [], "fixture": "fixtures/ownership-trap.toml", "ownership": {"datesPath": "servers.1", "featuresPath": "database.server.features", "rootKeys": ["database", "servers"], "serverKeys": ["daily", "expires", "ip", "name", "port", "started"]}, "runtime": "python-tomllib", "status": "ok"}
