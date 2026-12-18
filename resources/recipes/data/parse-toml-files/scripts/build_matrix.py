@@ -144,7 +144,7 @@ def svg(lang="en", mobile=False):
         "write": ("write", "escribe"),
         "position": ("line/col", "lín/col"),
         "accumulate": ("errors", "errores"),
-        "comments": ("comments", "coment."),
+        "comments": ("comm.", "coment."),
         "bigint": ("int>2^53", "int>2^53"),
     }
     for c, (key, en, eslabel) in enumerate(COLS):
