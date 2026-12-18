@@ -1,0 +1,5 @@
+scenario: parameterized-wrong-order
+class: behavior.WrongOrderParameterScenario
+tests=1 failures=0 errors=1 skipped=0
+org.junit.jupiter.api.extension.ParameterResolutionException
+Discovered multiple competing ParameterResolvers for parameter [org.assertj.core.api.SoftAssertions arg0] in method [void behavior.WrongOrderParameterScenario.soft_assertions_before_indexed_arguments_are_not_resolved(org.assertj.core.api.SoftAssertions,java.lang.String,java.lang.String)]: org.assertj.core.api.junit.jupiter.SoftAssertionsExtension@3ed34ef5, org.junit.jupiter.params.ParameterizedTestParameterResolver@553bc36c

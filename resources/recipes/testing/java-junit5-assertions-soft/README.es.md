@@ -40,7 +40,7 @@ python run_behavior_matrix.py
 Salida esperada:
 
 ```text
-behavior matrix: 18/18 scenarios matched expected behavior; maven exit 1
+behavior matrix: 19/19 scenarios matched expected behavior; maven exit 1
 ```
 
 El código de salida 1 de Maven es esperado porque la mayoría de los escenarios falla a propósito. El runner de Python comprueba cada XML de Surefire contra `behavior-scenarios.json`; el propio runner solo sale con 0 cuando el comportamiento observado coincide con la especificación.
@@ -58,6 +58,34 @@ Regenera los SVG después de cambiar la matriz con:
 python generate_behavior_visuals.py
 ```
 
+## Matriz de versiones de AssertJ
+
+Ejecuta los mismos escenarios intencionales contra cinco versiones de AssertJ con:
+
+```bash
+python run_version_matrix.py
+```
+
+Resumen esperado:
+
+```text
+version matrix: 5 AssertJ versions x 19 scenarios
+```
+
+La matriz usa AssertJ 3.23.1, 3.24.0, 3.25.3, 3.26.3 y 3.27.7 manteniendo fijos JUnit, Surefire, Java y el código de test. En AssertJ 3.23.1 se espera una única diferencia: `multiple-exception-assertions` se detiene como un `AssertionError` estándar en vez de agregar los dos fallos por excepciones ausentes. Desde 3.24.0 las 19 filas coinciden con el comportamiento canónico de 3.27.7.
+
+Salidas útiles:
+
+- `results/version-matrix.json`: matriz completa de 95 celdas en formato máquina.
+- `results/version-evidence/assertj-*/multiple-exception-assertions.txt`: evidencia depurada del cambio histórico de comportamiento.
+- `results/soft-assertions-version-matrix*.svg`: visuales compactos desktop/mobile en inglés y español.
+
+Regenera esos SVG con:
+
+```bash
+python generate_version_visuals.py
+```
+
 ## Estructura
 
 - `pom.xml`: JUnit 5.12.2, AssertJ 3.27.7, Surefire 3.5.3, Hamcrest 2.2 y `assertj-assertions-generator-maven-plugin` 2.2.0 pineados.
@@ -65,7 +93,9 @@ python generate_behavior_visuals.py
 - `src/test/java/behavior/BehaviorFixtures.java`: fixture de usuario compartido, aserción personalizada, fábrica estática y punto de entrada soft proxificado.
 - `src/test/java/behavior/*Scenario.java`: un comportamiento controlado del recolector por clase.
 - `run_behavior_matrix.py`: ejecución de Maven, parser del XML de Surefire, comprobador de expectativas y escritor de evidencia.
+- `run_version_matrix.py`: ejecución Maven entre versiones y comprobador de la regresión histórica.
 - `generate_behavior_visuals.py`: generador de la matriz SVG.
+- `generate_version_visuals.py`: generador SVG compacto de la matriz de versiones.
 
 ## Notas
 

@@ -12,11 +12,11 @@
     "assertionsGenerator": "2.2.0"
   },
   "summary": {
-    "scenarios": 18,
-    "matchedExpected": 18,
+    "scenarios": 19,
+    "matchedExpected": 19,
     "passingScenarios": 3,
     "failingScenarios": 14,
-    "errorScenarios": 1
+    "errorScenarios": 2
   },
   "scenarios": [
     {
@@ -152,6 +152,21 @@
       "softFailures": 1,
       "failureType": "org.assertj.core.error.AssertJMultipleFailuresError",
       "evidenceFile": "results/evidence/parameterized-collector.txt",
+      "matchesExpected": true
+    },
+    {
+      "id": "parameterized-wrong-order",
+      "className": "WrongOrderParameterScenario",
+      "label": "soft parameter before indexed arguments",
+      "mechanism": "SoftAssertionsExtension + wrong parameter order",
+      "proves": "indexed parameterized arguments must come before the injected SoftAssertions parameter",
+      "outcome": "error",
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "softFailures": 0,
+      "failureType": "org.junit.jupiter.api.extension.ParameterResolutionException",
+      "evidenceFile": "results/evidence/parameterized-wrong-order.txt",
       "matchesExpected": true
     },
     {

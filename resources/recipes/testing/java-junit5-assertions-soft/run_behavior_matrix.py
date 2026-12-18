@@ -153,7 +153,7 @@ def main() -> int:
         stale.unlink()
 
     command = [maven_command(), "-q", "-Dtest=behavior.*Scenario", "test"]
-    completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    completed = subprocess.run(command, cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
     write_generated_tree()
 
     rows = []

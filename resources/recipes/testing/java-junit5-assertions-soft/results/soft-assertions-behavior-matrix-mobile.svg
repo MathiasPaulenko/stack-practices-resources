@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="1144" viewBox="0 0 430 1144" role="img">
-<rect width="430" height="1144" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="1198" viewBox="0 0 430 1198" role="img">
+<rect width="430" height="1198" fill="#ffffff"/>
 <text x="22" y="40" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#172033" text-anchor="start">Soft Assertions behavior</text>
-<text x="22" y="64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82" text-anchor="start">18 Surefire scenarios</text>
+<text x="22" y="64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#5d6b82" text-anchor="start">19 Surefire scenarios</text>
 <rect x="22" y="92" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
 <text x="32" y="110" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">manual collector without assertAll()</text>
 <text x="32" y="130" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">no assertAll() → silent pass</text>
@@ -57,59 +57,65 @@
 <text x="359.0" y="547" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
 <text x="359" y="564" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">1 soft</text>
 <rect x="22" y="578" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="596" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">expected exception assertion</text>
-<text x="32" y="616" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">exception checks collect</text>
-<rect x="326" y="585" width="66" height="24" rx="12" fill="#fee2e2"/>
-<text x="359.0" y="601" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
-<text x="359" y="618" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
+<text x="32" y="596" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">soft parameter before indexed arguments</text>
+<text x="32" y="616" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">indexed arguments go first</text>
+<rect x="326" y="585" width="66" height="24" rx="12" fill="#fef3c7"/>
+<text x="359.0" y="601" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">error</text>
+<text x="359" y="618" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
 <rect x="22" y="632" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="650" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">two exception assertions in one collector</text>
-<text x="32" y="670" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fixed regression stays fixed</text>
+<text x="32" y="650" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">expected exception assertion</text>
+<text x="32" y="670" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">exception checks collect</text>
 <rect x="326" y="639" width="66" height="24" rx="12" fill="#fee2e2"/>
 <text x="359.0" y="655" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
 <text x="359" y="672" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="686" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="704" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">unexpected exception inside assertSoftly</text>
-<text x="32" y="724" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">production exception escapes</text>
-<rect x="326" y="693" width="66" height="24" rx="12" fill="#fef3c7"/>
-<text x="359.0" y="709" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">error</text>
-<text x="359" y="726" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
+<text x="32" y="704" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">two exception assertions in one collector</text>
+<text x="32" y="724" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fixed regression stays fixed</text>
+<rect x="326" y="693" width="66" height="24" rx="12" fill="#fee2e2"/>
+<text x="359.0" y="709" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
+<text x="359" y="726" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="740" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="758" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">try-with-resources collector</text>
-<text x="32" y="778" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">close() finalizes</text>
-<rect x="326" y="747" width="66" height="24" rx="12" fill="#fee2e2"/>
-<text x="359.0" y="763" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
-<text x="359" y="780" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
+<text x="32" y="758" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">unexpected exception inside assertSoftly</text>
+<text x="32" y="778" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">production exception escapes</text>
+<rect x="326" y="747" width="66" height="24" rx="12" fill="#fef3c7"/>
+<text x="359.0" y="763" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">error</text>
+<text x="359" y="780" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
 <rect x="22" y="794" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="812" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">Hamcrest matcher as a condition</text>
-<text x="32" y="832" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">matcher joins as a condition</text>
+<text x="32" y="812" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">try-with-resources collector</text>
+<text x="32" y="832" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">close() finalizes</text>
 <rect x="326" y="801" width="66" height="24" rx="12" fill="#fee2e2"/>
 <text x="359.0" y="817" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
 <text x="359" y="834" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="848" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="866" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">direct Hamcrest overload reflection probe</text>
-<text x="32" y="886" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">no direct matcher overload</text>
-<rect x="326" y="855" width="66" height="24" rx="12" fill="#dcfce7"/>
-<text x="359.0" y="871" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pass</text>
-<text x="359" y="888" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
+<text x="32" y="866" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">Hamcrest matcher as a condition</text>
+<text x="32" y="886" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">matcher joins as a condition</text>
+<rect x="326" y="855" width="66" height="24" rx="12" fill="#fee2e2"/>
+<text x="359.0" y="871" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
+<text x="359" y="888" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="902" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="920" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">recursive comparison through the proxy</text>
-<text x="32" y="940" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">field diff stays in collector</text>
-<rect x="326" y="909" width="66" height="24" rx="12" fill="#fee2e2"/>
-<text x="359.0" y="925" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
-<text x="359" y="942" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
+<text x="32" y="920" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">direct Hamcrest overload reflection probe</text>
+<text x="32" y="940" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">no direct matcher overload</text>
+<rect x="326" y="909" width="66" height="24" rx="12" fill="#dcfce7"/>
+<text x="359.0" y="925" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pass</text>
+<text x="359" y="942" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
 <rect x="22" y="956" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="974" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">generated domain entry point</text>
-<text x="32" y="994" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">generated + standard share collector</text>
+<text x="32" y="974" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">recursive comparison through the proxy</text>
+<text x="32" y="994" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">field diff stays in collector</text>
 <rect x="326" y="963" width="66" height="24" rx="12" fill="#fee2e2"/>
 <text x="359.0" y="979" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
 <text x="359" y="996" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
 <rect x="22" y="1010" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
-<text x="32" y="1028" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">BDD flavor injection</text>
-<text x="32" y="1048" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">BDD injection passes</text>
-<rect x="326" y="1017" width="66" height="24" rx="12" fill="#dcfce7"/>
-<text x="359.0" y="1033" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pass</text>
-<text x="359" y="1050" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
-<rect x="22" y="1072" width="150" height="24" rx="12" fill="#dcfce7"/>
-<text x="97.0" y="1088" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">18/18 matched</text>
+<text x="32" y="1028" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">generated domain entry point</text>
+<text x="32" y="1048" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">generated + standard share collector</text>
+<rect x="326" y="1017" width="66" height="24" rx="12" fill="#fee2e2"/>
+<text x="359.0" y="1033" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">fail</text>
+<text x="359" y="1050" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">2 soft</text>
+<rect x="22" y="1064" width="386" height="48" rx="9" fill="#f8fafc" stroke="#d8e0ea"/>
+<text x="32" y="1082" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">BDD flavor injection</text>
+<text x="32" y="1102" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">BDD injection passes</text>
+<rect x="326" y="1071" width="66" height="24" rx="12" fill="#dcfce7"/>
+<text x="359.0" y="1087" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">pass</text>
+<text x="359" y="1104" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="800" fill="#5d6b82" text-anchor="middle">0 soft</text>
+<rect x="22" y="1126" width="150" height="24" rx="12" fill="#dcfce7"/>
+<text x="97.0" y="1142" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">19/19 matched</text>
 </svg>

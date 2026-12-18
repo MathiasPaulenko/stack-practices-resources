@@ -1,0 +1,7 @@
+assertjVersion: 3.23.1
+scenario: multiple-exception-assertions
+class: behavior.MultipleExceptionAssertionsScenario
+tests=1 failures=1 errors=0 skipped=0
+java.lang.AssertionError
+[first missing exception] 
+Expecting code to raise a throwable.

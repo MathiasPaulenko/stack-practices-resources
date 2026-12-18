@@ -1,8 +1,8 @@
 {
   "title": "AssertJ Soft Assertions in JUnit5",
   "title_es": "Soft Assertions de AssertJ en JUnit5",
-  "description": "Runnable JUnit5 companion with green soft-assertion examples and an 18-scenario behavior harness covering collectors, exceptions, Hamcrest, custom proxies, and generated assertions.",
-  "description_es": "Companion ejecutable de JUnit5 con ejemplos verdes de soft assertions y un harness de 18 escenarios sobre recolectores, excepciones, Hamcrest, proxies personalizados y aserciones generadas.",
+  "description": "Runnable JUnit5 companion with green soft-assertion examples, a 19-scenario collector behavior harness, and a measured AssertJ version matrix.",
+  "description_es": "Companion ejecutable de JUnit5 con ejemplos verdes de soft assertions, un harness de 19 escenarios de recolectores y una matriz medida de versiones de AssertJ.",
   "type": "recipes",
   "topic": "testing",
   "slug": "java-junit5-assertions-soft",
@@ -21,7 +21,8 @@
     "maven",
     "hamcrest",
     "assertions-generator",
-    "behavior-matrix"
+    "behavior-matrix",
+    "version-matrix"
   ],
   "files": [
     ".mvn/wrapper/maven-wrapper.properties",
@@ -79,6 +80,20 @@
     "src/test/java/behavior/ProxiedCustomAssertionScenario.java",
     "src/test/java/behavior/RecursiveComparisonScenario.java",
     "src/test/java/behavior/UnexpectedExceptionInsideAssertSoftlyScenario.java",
-    "src/test/java/behavior/UnproxiedCustomAssertionScenario.java"
+    "src/test/java/behavior/UnproxiedCustomAssertionScenario.java",
+    "generate_version_visuals.py",
+    "results/evidence/parameterized-wrong-order.txt",
+    "results/soft-assertions-version-matrix-mobile.es.svg",
+    "results/soft-assertions-version-matrix-mobile.svg",
+    "results/soft-assertions-version-matrix.es.svg",
+    "results/soft-assertions-version-matrix.svg",
+    "results/version-evidence/assertj-3.23.1/multiple-exception-assertions.txt",
+    "results/version-evidence/assertj-3.24.0/multiple-exception-assertions.txt",
+    "results/version-evidence/assertj-3.25.3/multiple-exception-assertions.txt",
+    "results/version-evidence/assertj-3.26.3/multiple-exception-assertions.txt",
+    "results/version-evidence/assertj-3.27.7/multiple-exception-assertions.txt",
+    "results/version-matrix.json",
+    "run_version_matrix.py",
+    "src/test/java/behavior/WrongOrderParameterScenario.java"
   ]
 }

@@ -108,6 +108,18 @@
     }
   },
   {
+    "id": "parameterized-wrong-order",
+    "className": "WrongOrderParameterScenario",
+    "label": "soft parameter before indexed arguments",
+    "mechanism": "SoftAssertionsExtension + wrong parameter order",
+    "proves": "indexed parameterized arguments must come before the injected SoftAssertions parameter",
+    "expected": {
+      "outcome": "error", "tests": 1, "failures": 0, "errors": 1, "softFailures": 0,
+      "failureType": "org.junit.jupiter.api.extension.ParameterResolutionException",
+      "contains": ["Discovered multiple competing ParameterResolvers"]
+    }
+  },
+  {
     "id": "expected-exception-softly",
     "className": "ExpectedExceptionSoftlyScenario",
     "label": "expected exception assertion",
