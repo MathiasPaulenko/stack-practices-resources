@@ -3,6 +3,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -43,9 +44,16 @@ def run(name, command, cwd=ROOT):
     return payload
 
 
+def maven_base():
+    maven = os.environ.get("MAVEN_CMD")
+    if maven:
+        return shlex.split(maven)
+    resolved = shutil.which("mvn")
+    return [Path(resolved).resolve().name if resolved else "mvn"]
+
+
 def maven_command(args):
-    maven = os.environ.get("MAVEN_CMD", "mvn")
-    return shlex.split(maven) + [
+    return maven_base() + [
         "-q",
         "compile",
         "exec:java",
@@ -91,7 +99,7 @@ def main():
         item["kind"] = "copyable-example"
         runs.append(item)
 
-    java_example = shlex.split(os.environ.get("MAVEN_CMD", "mvn")) + [
+    java_example = maven_base() + [
         "-q", "compile", "exec:java", "-Dexec.mainClass=TomlQuickstart"
     ]
     item = run("example-java-quickstart", java_example)

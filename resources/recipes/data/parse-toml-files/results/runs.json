@@ -48,7 +48,7 @@
       "output": "title=orders-api\ndatabase=db.internal:5432\nservers=2\nwrote=results/generated-java.toml",
       "name": "example-java-quickstart",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlQuickstart",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlQuickstart",
       "transcript": "example-java-quickstart.txt",
       "kind": "copyable-example"
     },
@@ -94,12 +94,12 @@
       "errorCount": 0,
       "selected": {
         "title": "orders-api",
-        "servers": 2,
-        "database": "db.internal:5432"
+        "database": "db.internal:5432",
+        "servers": 2
       },
       "name": "java-parse-valid",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/valid.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/valid.toml",
       "transcript": "java-parse-valid.txt",
       "kind": "parse-fixture"
     },
@@ -183,7 +183,7 @@
       },
       "name": "java-parse-ownership-trap",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/ownership-trap.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/ownership-trap.toml",
       "transcript": "java-parse-ownership-trap.txt",
       "kind": "parse-fixture"
     },
@@ -237,7 +237,7 @@
       "errorCount": 1,
       "name": "java-parse-duplicate-key",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/duplicate-key.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/duplicate-key.toml",
       "transcript": "java-parse-duplicate-key.txt",
       "kind": "parse-fixture"
     },
@@ -291,7 +291,7 @@
       "errorCount": 1,
       "name": "java-parse-unterminated",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/unterminated.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/unterminated.toml",
       "transcript": "java-parse-unterminated.txt",
       "kind": "parse-fixture"
     },
@@ -350,7 +350,7 @@
       "errorCount": 2,
       "name": "java-parse-multi-error",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/multi-error.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/multi-error.toml",
       "transcript": "java-parse-multi-error.txt",
       "kind": "parse-fixture"
     },
@@ -434,7 +434,7 @@
       },
       "name": "java-parse-types",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/types.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/types.toml",
       "transcript": "java-parse-types.txt",
       "kind": "parse-fixture"
     },
@@ -490,7 +490,7 @@
       },
       "name": "java-parse-big-int",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/big-int.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/big-int.toml",
       "transcript": "java-parse-big-int.txt",
       "kind": "parse-fixture"
     },
@@ -539,7 +539,7 @@
       },
       "name": "java-parse-proto",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/proto.toml",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=parse fixtures/proto.toml",
       "transcript": "java-parse-proto.txt",
       "kind": "parse-fixture"
     },
@@ -715,7 +715,7 @@
       "output": "title = 'Inventory'\ndebug = false\nserver.host = '127.0.0.1'\nserver.port = 9000\ndatabase.url = 'sqlite:///inventory.db'\ndatabase.pool = 5\n",
       "name": "java-roundtrip-jackson",
       "exitCode": 0,
-      "command": "C:/Users/mathi/AppData/Local/Temp/stackp-maven/apache-maven-3.9.11/bin/mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=roundtrip",
+      "command": "mvn.cmd -q compile exec:java -Dexec.mainClass=TomlLab -Dexec.args=roundtrip",
       "transcript": "java-roundtrip-jackson.txt",
       "kind": "roundtrip"
     }

@@ -56,7 +56,7 @@ public class TomlLab {
             payload.put("errors", errors);
             payload.put("errorCount", errors.size());
             if (fixture.endsWith("big-int.toml")) {
-                payload.put("integer", Map.of("status", "rejected", "reason", errors.get(0).get("message")));
+                payload.put("integer", orderedMap("status", "rejected", "reason", errors.get(0).get("message")));
             }
             return payload;
         }
@@ -69,7 +69,7 @@ public class TomlLab {
         if (fixture.endsWith("valid.toml")) {
             Map<String, Object> database = table(data, "database");
             List<?> servers = list(data, "servers");
-            payload.put("selected", Map.of(
+            payload.put("selected", orderedMap(
                 "title", data.get("title"),
                 "database", database.get("host") + ":" + database.get("port"),
                 "servers", servers.size()
@@ -98,14 +98,14 @@ public class TomlLab {
         }
         if (fixture.endsWith("big-int.toml")) {
             Object value = data.get("big_int");
-            payload.put("integer", Map.of(
+            payload.put("integer", orderedMap(
                 "status", "exact",
                 "value", String.valueOf(value),
                 "type", value.getClass().getSimpleName()
             ));
         }
         if (fixture.endsWith("proto.toml")) {
-            payload.put("proto", Map.of(
+            payload.put("proto", orderedMap(
                 "status", "accepted",
                 "value", String.valueOf(data.get("__proto__"))
             ));
@@ -130,6 +130,14 @@ public class TomlLab {
         payload.put("port", server.get("port"));
         payload.put("output", rendered);
         return payload;
+    }
+
+    private static Map<String, Object> orderedMap(Object... entries) {
+        Map<String, Object> map = new LinkedHashMap<>();
+        for (int index = 0; index < entries.length; index += 2) {
+            map.put((String) entries[index], entries[index + 1]);
+        }
+        return map;
     }
 
     private static Map<String, Object> base(String runtime, String fixture) {
