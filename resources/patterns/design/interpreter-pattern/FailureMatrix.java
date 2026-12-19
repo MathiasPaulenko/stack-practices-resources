@@ -64,6 +64,20 @@ public class FailureMatrix {
         }
     }
 
+    static class Subtract implements Expression {
+        private final Expression left;
+        private final Expression right;
+
+        Subtract(Expression left, Expression right) {
+            this.left = left;
+            this.right = right;
+        }
+
+        public double interpret(Map<String, Double> context) {
+            return left.interpret(context) - right.interpret(context);
+        }
+    }
+
     static class Multiply implements Expression {
         private final Expression left;
         private final Expression right;
@@ -120,6 +134,14 @@ public class FailureMatrix {
         } catch (UnknownVariableException error) {
             System.out.println("java missing-strict: " + error.getMessage());
         }
+
+        Expression checkout = new Subtract(new Variable("cart_total"), new Variable("discount_rate"));
+        Map<String, Double> missingDiscount = new HashMap<>();
+        missingDiscount.put("cart_total", 100.0);
+        Map<String, Double> correctDiscount = new HashMap<>(missingDiscount);
+        correctDiscount.put("discount_rate", 20.0);
+        System.out.println("java checkout-missing-discount: charged " + checkout.interpret(missingDiscount)
+            + ", correct " + checkout.interpret(correctDiscount));
 
         Expression wrongTree = new Multiply(
             new Add(new NumberLiteral(2), new NumberLiteral(3)),

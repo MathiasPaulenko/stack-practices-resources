@@ -9,6 +9,7 @@ Environment
 $ python failure_matrix.py
 python missing-default: 0
 python missing-strict: KeyError('discount_rate')
+python checkout-missing-discount: charged 100, correct 80
 python precedence-wrong-tree: 20
 python precedence-correct-tree: 14
 python type-mismatch: TypeError: unsupported operand type(s) for +: 'int' and 'str'
@@ -19,6 +20,7 @@ python recursion-first-failing-probe: depth 1000 (RecursionError)
 $ node failure-matrix.js
 javascript missing-default: 0
 javascript missing-strict: Unknown variable: discount_rate
+javascript checkout-missing-discount: charged 100, correct 80
 javascript precedence-wrong-tree: 20
 javascript precedence-correct-tree: 14
 javascript type-mismatch: "23" (string)
@@ -29,6 +31,7 @@ javascript recursion-first-failing-probe: depth 16000 (RangeError)
 $ javac FailureMatrix.java && java FailureMatrix
 java missing-default: 0.0
 java missing-strict: Unknown variable: discount_rate
+java checkout-missing-discount: charged 100.0, correct 80.0
 java precedence-wrong-tree: 20.0
 java precedence-correct-tree: 14.0
 java type-mismatch: compile-time rejection (see TypeMismatchBroken.java)

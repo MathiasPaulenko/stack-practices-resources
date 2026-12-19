@@ -46,6 +46,15 @@ class Add(Expression):
         return self.left.interpret(context) + self.right.interpret(context)
 
 
+class Subtract(Expression):
+    def __init__(self, left: Expression, right: Expression):
+        self.left = left
+        self.right = right
+
+    def interpret(self, context: dict):
+        return self.left.interpret(context) - self.right.interpret(context)
+
+
 class Multiply(Expression):
     def __init__(self, left: Expression, right: Expression):
         self.left = left
@@ -85,6 +94,11 @@ def main() -> None:
         StrictVariable("discount_rate").interpret(empty)
     except KeyError as error:
         print(f"python missing-strict: KeyError({error!s})")
+
+    checkout = Subtract(Variable("cart_total"), Variable("discount_rate"))
+    charged = checkout.interpret({"cart_total": 100})
+    correct = checkout.interpret({"cart_total": 100, "discount_rate": 20})
+    print(f"python checkout-missing-discount: charged {charged}, correct {correct}")
 
     wrong_tree = Multiply(Add(Number(2), Number(3)), Number(4))
     correct_tree = Add(Number(2), Multiply(Number(3), Number(4)))

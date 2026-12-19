@@ -55,6 +55,18 @@ class Add extends Expression {
   }
 }
 
+class Subtract extends Expression {
+  constructor(left, right) {
+    super();
+    this.left = left;
+    this.right = right;
+  }
+
+  interpret(context) {
+    return this.left.interpret(context) - this.right.interpret(context);
+  }
+}
+
 class Multiply extends Expression {
   constructor(left, right) {
     super();
@@ -103,6 +115,11 @@ try {
 } catch (error) {
   console.log(`javascript missing-strict: ${error.message}`);
 }
+
+const checkout = new Subtract(new Variable("cart_total"), new Variable("discount_rate"));
+const charged = checkout.interpret({ cart_total: 100 });
+const correct = checkout.interpret({ cart_total: 100, discount_rate: 20 });
+console.log(`javascript checkout-missing-discount: charged ${charged}, correct ${correct}`);
 
 const wrongTree = new Multiply(
   new Add(new NumberLiteral(2), new NumberLiteral(3)),
