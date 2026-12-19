@@ -35,14 +35,14 @@ ARCHETYPE_COLORS = {
 }
 
 LABEL_OFFSETS = {
-    "backstage/backstage": (10, 25, "start"),
-    "django/django": (10, -10, "start"),
+    "backstage/backstage": (0, 25, "middle"),
+    "django/django": (10, 18, "start"),
     "fastapi/fastapi": (-12, -12, "end"),
     "grafana/grafana": (10, 16, "start"),
     "hashicorp/terraform": (9, -8, "start"),
     "kubernetes/kubernetes": (9, 2, "start"),
-    "react/react": (8, -10, "start"),
-    "microsoft/vscode": (9, 15, "start"),
+    "react/react": (8, 19, "start"),
+    "microsoft/vscode": (9, -11, "start"),
 }
 
 LABELS = {
@@ -221,9 +221,9 @@ def render_coverage(rows: list[dict], lang: str, mobile: bool, measured_date: st
     width = 390 if mobile else 780
     height = 760 if mobile else 620
     left = 116 if mobile else 190
-    top = 132 if mobile else 112
+    top = 178 if mobile else 112
     cell_w = 39 if mobile else 82
-    cell_h = 48 if mobile else 34
+    cell_h = 43 if mobile else 34
     gap = 5 if mobile else 8
     columns = labels["columns"]
 
@@ -240,16 +240,18 @@ def render_coverage(rows: list[dict], lang: str, mobile: bool, measured_date: st
     for col, label in enumerate(columns):
         x = left + col * (cell_w + gap) + cell_w / 2
         if mobile:
-            words = label.split()
-            lines = wrap_text(label, 10)
-            for index, line in enumerate(lines[:2]):
-                parts.append(text(x, top - 34 + index * 12, line, 9.5, 650, MUTED, "middle"))
+            parts.append(
+                f'<text x="{x + 3:.1f}" y="{top - 10}" transform="rotate(-90 {x + 3:.1f} {top - 10})" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="650" fill="{MUTED}" text-anchor="start">{esc(label)}</text>'
+            )
         else:
             parts.append(text(x, top - 16, label, 11.5, 650, MUTED, "middle"))
 
     for row_index, row in enumerate(rows):
         y = top + row_index * (cell_h + gap)
-        parts.append(text(left - 12, y + cell_h / 2 + 4, row["repo"], 10.6 if mobile else 11.5, 650, INK, "end"))
+        repo_label = row["repo"]
+        if mobile:
+            repo_label = repo_label.split("/")[-1]
+        parts.append(text(left - 12, y + cell_h / 2 + 4, repo_label, 10.6 if mobile else 11.5, 650, INK, "end"))
         for col, field in enumerate(CONTROL_FIELDS):
             x = left + col * (cell_w + gap)
             present = row[field] == "1"
