@@ -10,6 +10,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+# cp1252 stdout on Windows pre-3.15 — child transcripts are unicode and get reprinted on failure
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 RESULTS = ROOT / "results"

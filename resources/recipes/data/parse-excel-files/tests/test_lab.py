@@ -139,7 +139,9 @@ def test_dataformatter_locale_divergence():
 # ---------- examples execute and demonstrate the divergences ----------
 
 def run_example(cmd, cwd):
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=120)
+    # examples write UTF-8 regardless of platform — decoding with the locale
+    # default (cp1252 on Windows) would make this test depend on the system codepage
+    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=120)
     assert proc.returncode == 0, proc.stderr[-500:]
     return proc.stdout
 

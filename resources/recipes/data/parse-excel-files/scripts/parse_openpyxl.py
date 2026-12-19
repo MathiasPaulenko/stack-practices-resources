@@ -10,6 +10,10 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+# cp1252 stdout on Windows pre-3.15 — reconfigure or the unicode probe rows crash print()
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
 PROBES = [
