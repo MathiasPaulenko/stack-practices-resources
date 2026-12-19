@@ -1,0 +1,488 @@
+{
+  "methodology": {
+    "fixture": "results/fixture.xlsx + results/fixture-1904.xlsx, generated deterministically by scripts/make_fixture.py",
+    "note": "each cell is the verbatim type/value the library returned for that coordinate, captured from the parser transcripts in results/extract-*.txt"
+  },
+  "probes": {
+    "plain_text": {
+      "openpyxl": {
+        "type": "str",
+        "value": "'hello'"
+      },
+      "openpyxl data_only": {
+        "type": "str",
+        "value": "'hello'"
+      },
+      "pandas": {
+        "type": "str",
+        "value": "'hello'"
+      },
+      "SheetJS": {
+        "type": "s",
+        "value": "\"hello\" w=\"hello\""
+      },
+      "SheetJS cellDates": {
+        "type": "s",
+        "value": "\"hello\" w=\"hello\""
+      },
+      "Apache POI": {
+        "type": "STRING",
+        "value": "\"hello\""
+      },
+      "POI DataFormatter": {
+        "type": "STRING",
+        "value": "\"hello\""
+      }
+    },
+    "unicode": {
+      "openpyxl": {
+        "type": "str",
+        "value": "'café ☕ こんにちは'"
+      },
+      "openpyxl data_only": {
+        "type": "str",
+        "value": "'café ☕ こんにちは'"
+      },
+      "pandas": {
+        "type": "str",
+        "value": "'café ☕ こんにちは'"
+      },
+      "SheetJS": {
+        "type": "s",
+        "value": "\"café ☕ こんにちは\" w=\"café ☕ こんにちは\""
+      },
+      "SheetJS cellDates": {
+        "type": "s",
+        "value": "\"café ☕ こんにちは\" w=\"café ☕ こんにちは\""
+      },
+      "Apache POI": {
+        "type": "STRING",
+        "value": "\"café ☕ こんにちは\""
+      },
+      "POI DataFormatter": {
+        "type": "STRING",
+        "value": "\"café ☕ こんにちは\""
+      }
+    },
+    "integer": {
+      "openpyxl": {
+        "type": "int",
+        "value": "42"
+      },
+      "openpyxl data_only": {
+        "type": "int",
+        "value": "42"
+      },
+      "pandas": {
+        "type": "int",
+        "value": "42"
+      },
+      "SheetJS": {
+        "type": "n",
+        "value": "42 w=\"42\""
+      },
+      "SheetJS cellDates": {
+        "type": "n",
+        "value": "42 w=\"42\""
+      },
+      "Apache POI": {
+        "type": "NUMERIC",
+        "value": "numeric 42.0"
+      },
+      "POI DataFormatter": {
+        "type": "NUMERIC",
+        "value": "\"42\""
+      }
+    },
+    "float": {
+      "openpyxl": {
+        "type": "float",
+        "value": "3.14"
+      },
+      "openpyxl data_only": {
+        "type": "float",
+        "value": "3.14"
+      },
+      "pandas": {
+        "type": "float",
+        "value": "3.14"
+      },
+      "SheetJS": {
+        "type": "n",
+        "value": "3.14 w=\"3.14\""
+      },
+      "SheetJS cellDates": {
+        "type": "n",
+        "value": "3.14 w=\"3.14\""
+      },
+      "Apache POI": {
+        "type": "NUMERIC",
+        "value": "numeric 3.14"
+      },
+      "POI DataFormatter": {
+        "type": "NUMERIC",
+        "value": "\"3,14\""
+      }
+    },
+    "date": {
+      "openpyxl": {
+        "type": "datetime",
+        "value": "2024-03-15 00:00:00"
+      },
+      "openpyxl data_only": {
+        "type": "datetime",
+        "value": "2024-03-15 00:00:00"
+      },
+      "pandas": {
+        "type": "datetime",
+        "value": "2024-03-15T00:00:00"
+      },
+      "SheetJS": {
+        "type": "n",
+        "value": "45366 w=\"2024-03-15\""
+      },
+      "SheetJS cellDates": {
+        "type": "d",
+        "value": "2024-03-15T00:00:00.000Z w=\"2024-03-15\""
+      },
+      "Apache POI": {
+        "type": "NUMERIC",
+        "value": "numeric 45366.0 date-formatted"
+      },
+      "POI DataFormatter": {
+        "type": "NUMERIC",
+        "value": "\"2024-03-15\""
+      }
+    },
+    "datetime": {
+      "openpyxl": {
+        "type": "datetime",
+        "value": "2024-03-15 14:30:00"
+      },
+      "openpyxl data_only": {
+        "type": "datetime",
+        "value": "2024-03-15 14:30:00"
+      },
+      "pandas": {
+        "type": "datetime",
+        "value": "2024-03-15T14:30:00"
+      },
+      "SheetJS": {
+        "type": "n",
+        "value": "45366.60416666666 w=\"2024-03-15 14:30:00\""
+      },
+      "SheetJS cellDates": {
+        "type": "d",
+        "value": "2024-03-15T14:29:59.999Z w=\"2024-03-15 14:30:00\""
+      },
+      "Apache POI": {
+        "type": "NUMERIC",
+        "value": "numeric 45366.60416666666 date-formatted"
+      },
+      "POI DataFormatter": {
+        "type": "NUMERIC",
+        "value": "\"2024-03-15 14:30:00\""
+      }
+    },
+    "leading_zero": {
+      "openpyxl": {
+        "type": "str",
+        "value": "'0042'"
+      },
+      "openpyxl data_only": {
+        "type": "str",
+        "value": "'0042'"
+      },
+      "pandas": {
+        "type": "str",
+        "value": "'0042'"
+      },
+      "SheetJS": {
+        "type": "s",
+        "value": "\"0042\" w=\"0042\""
+      },
+      "SheetJS cellDates": {
+        "type": "s",
+        "value": "\"0042\" w=\"0042\""
+      },
+      "Apache POI": {
+        "type": "STRING",
+        "value": "\"0042\""
+      },
+      "POI DataFormatter": {
+        "type": "STRING",
+        "value": "\"0042\""
+      }
+    },
+    "bool_true": {
+      "openpyxl": {
+        "type": "bool",
+        "value": "True"
+      },
+      "openpyxl data_only": {
+        "type": "bool",
+        "value": "True"
+      },
+      "pandas": {
+        "type": "bool",
+        "value": "True"
+      },
+      "SheetJS": {
+        "type": "b",
+        "value": "true w=\"TRUE\""
+      },
+      "SheetJS cellDates": {
+        "type": "b",
+        "value": "true w=\"TRUE\""
+      },
+      "Apache POI": {
+        "type": "BOOLEAN",
+        "value": "true"
+      },
+      "POI DataFormatter": {
+        "type": "BOOLEAN",
+        "value": "\"TRUE\""
+      }
+    },
+    "bool_false": {
+      "openpyxl": {
+        "type": "bool",
+        "value": "False"
+      },
+      "openpyxl data_only": {
+        "type": "bool",
+        "value": "False"
+      },
+      "pandas": {
+        "type": "bool",
+        "value": "False"
+      },
+      "SheetJS": {
+        "type": "b",
+        "value": "false w=\"FALSE\""
+      },
+      "SheetJS cellDates": {
+        "type": "b",
+        "value": "false w=\"FALSE\""
+      },
+      "Apache POI": {
+        "type": "BOOLEAN",
+        "value": "false"
+      },
+      "POI DataFormatter": {
+        "type": "BOOLEAN",
+        "value": "\"FALSE\""
+      }
+    },
+    "formula_cached": {
+      "openpyxl": {
+        "type": "str",
+        "value": "'=B4*2'"
+      },
+      "openpyxl data_only": {
+        "type": "int",
+        "value": "84"
+      },
+      "pandas": {
+        "type": "int",
+        "value": "84"
+      },
+      "SheetJS": {
+        "type": "n",
+        "value": "84 w=\"84\""
+      },
+      "SheetJS cellDates": {
+        "type": "n",
+        "value": "84 w=\"84\""
+      },
+      "Apache POI": {
+        "type": "FORMULA",
+        "value": "formula cached-numeric 84.0"
+      },
+      "POI DataFormatter": {
+        "type": "FORMULA",
+        "value": "\"B4*2\""
+      }
+    },
+    "formula_nocache": {
+      "openpyxl": {
+        "type": "str",
+        "value": "'=B4+1'"
+      },
+      "openpyxl data_only": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "pandas": {
+        "type": "NaN-float",
+        "value": "NaN"
+      },
+      "SheetJS": {
+        "type": "no-cell-object",
+        "value": "<absent>"
+      },
+      "SheetJS cellDates": {
+        "type": "no-cell-object",
+        "value": "<absent>"
+      },
+      "Apache POI": {
+        "type": "FORMULA",
+        "value": "formula cached-numeric 0.0"
+      },
+      "POI DataFormatter": {
+        "type": "FORMULA",
+        "value": "\"B4+1\""
+      }
+    },
+    "empty_cell": {
+      "openpyxl": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "openpyxl data_only": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "pandas": {
+        "type": "NaN-float",
+        "value": "NaN"
+      },
+      "SheetJS": {
+        "type": "no-cell-object",
+        "value": "<absent>"
+      },
+      "SheetJS cellDates": {
+        "type": "no-cell-object",
+        "value": "<absent>"
+      },
+      "Apache POI": {
+        "type": "null-cell",
+        "value": "<java null>"
+      },
+      "POI DataFormatter": {
+        "type": "null-cell",
+        "value": "<java null>"
+      }
+    },
+    "merged_value": {
+      "openpyxl": {
+        "type": "str",
+        "value": "'spanning'"
+      },
+      "openpyxl data_only": {
+        "type": "str",
+        "value": "'spanning'"
+      },
+      "pandas": {
+        "type": "str",
+        "value": "'spanning'"
+      },
+      "SheetJS": {
+        "type": "s",
+        "value": "\"spanning\" w=\"spanning\""
+      },
+      "SheetJS cellDates": {
+        "type": "s",
+        "value": "\"spanning\" w=\"spanning\""
+      },
+      "Apache POI": {
+        "type": "STRING",
+        "value": "\"spanning\""
+      },
+      "POI DataFormatter": {
+        "type": "STRING",
+        "value": "\"spanning\""
+      }
+    },
+    "merged_absorbed": {
+      "openpyxl": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "openpyxl data_only": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "pandas": {
+        "type": "missing",
+        "value": "<absent from frame>"
+      },
+      "SheetJS": {
+        "type": "no-cell-object",
+        "value": "<absent>"
+      },
+      "SheetJS cellDates": {
+        "type": "no-cell-object",
+        "value": "<absent>"
+      },
+      "Apache POI": {
+        "type": "null-cell",
+        "value": "<java null>"
+      },
+      "POI DataFormatter": {
+        "type": "null-cell",
+        "value": "<java null>"
+      }
+    },
+    "empty_string": {
+      "openpyxl": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "openpyxl data_only": {
+        "type": "NoneType",
+        "value": "None"
+      },
+      "pandas": {
+        "type": "NaN-float",
+        "value": "NaN"
+      },
+      "SheetJS": {
+        "type": "s",
+        "value": "\"\" w=\"\""
+      },
+      "SheetJS cellDates": {
+        "type": "s",
+        "value": "\"\" w=\"\""
+      },
+      "Apache POI": {
+        "type": "STRING",
+        "value": "\"\""
+      },
+      "POI DataFormatter": {
+        "type": "STRING",
+        "value": "\"\""
+      }
+    },
+    "date1904_epoch": {
+      "openpyxl": {
+        "type": "datetime",
+        "value": "2024-03-15 00:00:00"
+      },
+      "openpyxl data_only": {
+        "type": "datetime",
+        "value": "2024-03-15 00:00:00"
+      },
+      "pandas": {
+        "type": "datetime",
+        "value": "2024-03-15T00:00:00"
+      },
+      "SheetJS": {
+        "type": "n",
+        "value": "43904 w=\"2024-03-15\""
+      },
+      "SheetJS cellDates": {
+        "type": "d",
+        "value": "2024-03-15T00:00:00.000Z w=\"2024-03-15\""
+      },
+      "Apache POI": {
+        "type": "NUMERIC",
+        "value": "numeric 43904.0 date-formatted"
+      },
+      "POI DataFormatter": {
+        "type": "NUMERIC",
+        "value": "\"2024-03-15\""
+      }
+    }
+  }
+}

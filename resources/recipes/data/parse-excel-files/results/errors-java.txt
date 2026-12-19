@@ -1,0 +1,8 @@
+=== poi 5.5.1
+--- missing file
+java.io.FileNotFoundException: D:\Proyectos\codigo\stack-practices-resources\resources\recipes\data\parse-excel-files\results\nope.xlsx (El sistema no puede encontrar el archivo especificado)
+--- corrupt/renamed file
+org.apache.poi.openxml4j.exceptions.NotOfficeXmlFileException: No valid entries or contents found, this is not a valid OOXML (Office Open XML) file
+--- wrong sheet name
+wb.getSheet("Data") returns null — no exception, NPE downstream at first use
+java.lang.NullPointerException: Cannot invoke "org.apache.poi.ss.usermodel.Sheet.getRow(int)" because "sheet" is null

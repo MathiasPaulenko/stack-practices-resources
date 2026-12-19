@@ -1,0 +1,19 @@
+# poi dataformatter=false
+plain_text|B2|STRING|"hello"
+unicode|B3|STRING|"café ☕ こんにちは"
+integer|B4|NUMERIC|numeric 42.0
+float|B5|NUMERIC|numeric 3.14
+date|B6|NUMERIC|numeric 45366.0 date-formatted
+datetime|B7|NUMERIC|numeric 45366.60416666666 date-formatted
+leading_zero|B8|STRING|"0042"
+bool_true|B9|BOOLEAN|true
+bool_false|B10|BOOLEAN|false
+formula_cached|B11|FORMULA|formula cached-numeric 84.0
+formula_nocache|B12|FORMULA|formula cached-numeric 0.0
+empty_cell|B13|null-cell|<java null>
+merged_value|B14|STRING|"spanning"
+merged_absorbed|C14|null-cell|<java null>
+empty_string|B15|STRING|""
+# fixture-1904.xlsx
+date1904_epoch|B2|NUMERIC|numeric 43904.0 date-formatted
+integer|B3|NUMERIC|numeric 42.0

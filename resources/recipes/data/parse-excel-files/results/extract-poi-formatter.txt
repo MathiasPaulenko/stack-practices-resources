@@ -1,0 +1,19 @@
+# poi dataformatter=true
+plain_text|B2|STRING|"hello"
+unicode|B3|STRING|"café ☕ こんにちは"
+integer|B4|NUMERIC|"42"
+float|B5|NUMERIC|"3,14"
+date|B6|NUMERIC|"2024-03-15"
+datetime|B7|NUMERIC|"2024-03-15 14:30:00"
+leading_zero|B8|STRING|"0042"
+bool_true|B9|BOOLEAN|"TRUE"
+bool_false|B10|BOOLEAN|"FALSE"
+formula_cached|B11|FORMULA|"B4*2"
+formula_nocache|B12|FORMULA|"B4+1"
+empty_cell|B13|null-cell|<java null>
+merged_value|B14|STRING|"spanning"
+merged_absorbed|C14|null-cell|<java null>
+empty_string|B15|STRING|""
+# fixture-1904.xlsx
+date1904_epoch|B2|NUMERIC|"2024-03-15"
+integer|B3|NUMERIC|"42"

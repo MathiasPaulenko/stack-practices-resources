@@ -1,0 +1,9 @@
+=== node v26.13.1 | xlsx 0.20.3
+--- readFile without set_fs: see errors-esm-trap.mjs output (separate process)
+--- missing file
+Error: ENOENT: no such file or directory, open 'D:\Proyectos\codigo\stack-practices-resources\resources\recipes\data\parse-excel-files\results\nope.xlsx'
+corrupt file: no error thrown
+sheet names the parser invented: ["Sheet1"]
+first cell of that sheet: {"w":"this is not a zip file","t":"s","v":"this is not a zip file"}
+--- wb.Sheets["Data"] on renamed/missing sheet
+result: undefined (undefined — no exception, downstream code blows up later)

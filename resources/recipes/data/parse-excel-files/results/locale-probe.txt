@@ -1,0 +1,5 @@
+system locale: es_ES
+new DataFormatter():        3,14
+new DataFormatter(ROOT):    3.14
+new DataFormatter(US):      3.14
+getNumericCellValue():      3.14

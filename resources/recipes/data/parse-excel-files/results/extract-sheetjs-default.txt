@@ -1,0 +1,19 @@
+# sheetjs version=0.20.3 cellDates=false
+plain_text|B2|s|"hello" w="hello"
+unicode|B3|s|"café ☕ こんにちは" w="café ☕ こんにちは"
+integer|B4|n|42 w="42"
+float|B5|n|3.14 w="3.14"
+date|B6|n|45366 w="2024-03-15"
+datetime|B7|n|45366.60416666666 w="2024-03-15 14:30:00"
+leading_zero|B8|s|"0042" w="0042"
+bool_true|B9|b|true w="TRUE"
+bool_false|B10|b|false w="FALSE"
+formula_cached|B11|n|84 w="84"
+formula_nocache|B12|no-cell-object|<absent>
+empty_cell|B13|no-cell-object|<absent>
+merged_value|B14|s|"spanning" w="spanning"
+merged_absorbed|C14|no-cell-object|<absent>
+empty_string|B15|s|"" w=""
+# fixture-1904.xlsx
+date1904_epoch|B2|n|43904 w="2024-03-15"
+integer|B3|n|42 w="42"

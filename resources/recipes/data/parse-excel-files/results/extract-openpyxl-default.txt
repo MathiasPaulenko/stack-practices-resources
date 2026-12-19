@@ -1,0 +1,19 @@
+# openpyxl mode=default
+plain_text|B2|str|'hello'
+unicode|B3|str|'café ☕ こんにちは'
+integer|B4|int|42
+float|B5|float|3.14
+date|B6|datetime|2024-03-15 00:00:00
+datetime|B7|datetime|2024-03-15 14:30:00
+leading_zero|B8|str|'0042'
+bool_true|B9|bool|True
+bool_false|B10|bool|False
+formula_cached|B11|str|'=B4*2'
+formula_nocache|B12|str|'=B4+1'
+empty_cell|B13|NoneType|None
+merged_value|B14|str|'spanning'
+merged_absorbed|C14|NoneType|None
+empty_string|B15|NoneType|None
+# fixture-1904.xlsx
+date1904_epoch|B2|datetime|2024-03-15 00:00:00
+integer|B3|int|42

@@ -1,0 +1,17 @@
+D:\Proyectos\codigo\stack-practices-resources\resources\recipes\data\parse-excel-files\scripts\errors_lab.py:57: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  return pd.read_excel(RESULTS / "fixture.xlsx", engine="xlrd")
+
+=== python 3.15.2 | pandas 3.1.2
+=== openpyxl 3.1.5
+--- pandas read_excel without engine (calamine installed)
+Pandas4Warning: The default engine for reading 'xlsx' files will change from 'openpyxl' to 'calamine' in a future version. Pass engine='openpyxl' (or set the 'io.excel.xlsx.reader' option) to keep the current engine and silence this warning.
+--- openpyxl wrong sheet name
+builtins.KeyError: 'Worksheet Data does not exist.'
+--- openpyxl missing file
+builtins.FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\recipes\\data\\parse-excel-files\\results\\nope.xlsx'
+--- openpyxl corrupt/renamed file
+zipfile.BadZipFile: File is not a zip file
+--- xlrd 2.0.2 opening .xlsx
+xlrd.biffh.XLRDError: Excel xlsx file; not supported
+--- pandas engine='xlrd' on .xlsx
+xlrd.biffh.XLRDError: Excel xlsx file; not supported

@@ -1,0 +1,19 @@
+# pandas engine=openpyxl pandas=3.1.2
+plain_text|r2c1|str|'hello'
+unicode|r3c1|str|'café ☕ こんにちは'
+integer|r4c1|int|42
+float|r5c1|float|3.14
+date|r6c1|datetime|2024-03-15T00:00:00
+datetime|r7c1|datetime|2024-03-15T14:30:00
+leading_zero|r8c1|str|'0042'
+bool_true|r9c1|bool|True
+bool_false|r10c1|bool|False
+formula_cached|r11c1|int|84
+formula_nocache|r12c1|NaN-float|NaN
+empty_cell|r13c1|NaN-float|NaN
+merged_value|r14c1|str|'spanning'
+merged_absorbed|r14c2|missing|<absent from frame>
+empty_string|r15c1|NaN-float|NaN
+# fixture-1904.xlsx
+date1904_epoch|r2c1|datetime|2024-03-15T00:00:00
+integer|r3c1|int|42
