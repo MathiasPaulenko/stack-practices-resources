@@ -25,6 +25,7 @@ COLORS = {
 LANG_COLORS = {"python": COLORS["blue"], "nodejs": COLORS["green"], "java": COLORS["orange"]}
 LANG_LABELS = {"python": "Python", "nodejs": "Node.js", "java": "Java"}
 PROFILE_COLORS = {"owasp-minimum": COLORS["blue"], "rfc-low-memory": COLORS["purple"]}
+TRACE_COLORS = {1: COLORS["blue"], 2: COLORS["green"], 4: COLORS["orange"], 8: COLORS["purple"]}
 
 TEXT = {
     "en": {
@@ -34,6 +35,13 @@ TEXT = {
         "memory_title": "Argon2id memory multiplies under concurrent verification",
         "memory_subtitle": "Concurrent verifiers started together in fresh Python processes. RSS delta is measured every 5 ms; wall time excludes process startup.",
         "memory_source": "Source: argon2-cffi 25.1.0 concurrency harness, median of 3 fresh-process trials, measured {date}. Machine: 32 logical cores.",
+        "trace_title": "Argon2id memory is transient, but the peak still multiplies",
+        "trace_subtitle": "Representative trial closest to the median peak RSS. Elapsed zero is the verifier release barrier; the tail shows 40 ms after hashing.",
+        "trace_source": "Source: companion memory-trace harness, 3 fresh-process trials per cell, 1 ms target sampling, measured {date}.",
+        "trace_owasp_panel": "OWASP floor: 19 MiB per verification",
+        "trace_rfc_panel": "RFC 9106 profile: 64 MiB per verification",
+        "trace_time": "elapsed time (ms)",
+        "trace_legend": "concurrent verifications",
         "memory_panel": "peak RSS delta (MiB)",
         "wall_panel": "wall time (ms)",
         "concurrency": "concurrent verifications",
@@ -55,6 +63,13 @@ TEXT = {
         "memory_title": "La memoria de Argon2id se multiplica con verificaciones concurrentes",
         "memory_subtitle": "Verificadores concurrentes iniciados a la vez en procesos Python nuevos. El delta de RSS se mide cada 5 ms; el tiempo de pared excluye el arranque del proceso.",
         "memory_source": "Fuente: harness de concurrencia con argon2-cffi 25.1.0, mediana de 3 pruebas en procesos nuevos, medido el {date}. Máquina: 32 núcleos lógicos.",
+        "trace_title": "La memoria de Argon2id es transitoria, pero el pico sigue multiplicándose",
+        "trace_subtitle": "Prueba representativa más cercana a la mediana del pico de RSS. El cero es la barrera de salida de los verificadores; la cola muestra 40 ms después del hash.",
+        "trace_source": "Fuente: harness de traza de memoria del companion, 3 pruebas en procesos nuevos por celda, muestreo objetivo de 1 ms, medido el {date}.",
+        "trace_owasp_panel": "Piso OWASP: 19 MiB por verificación",
+        "trace_rfc_panel": "Perfil RFC 9106: 64 MiB por verificación",
+        "trace_time": "tiempo transcurrido (ms)",
+        "trace_legend": "verificaciones concurrentes",
         "memory_panel": "pico de RSS (MiB)",
         "wall_panel": "tiempo de pared (ms)",
         "concurrency": "verificaciones concurrentes",
@@ -312,11 +327,90 @@ def concurrency_chart(lang: str, mobile: bool) -> str:
     return svg_document(width, height, parts)
 
 
+def memory_trace_chart(lang: str, mobile: bool) -> str:
+    data = load_json("argon2-memory-trace.json")
+    measured_at = data["methodology"]["measuredAt"]
+    rows = {(row["profile"], row["concurrency"]): row for row in data["results"]}
+    concurrencies = [1, 2, 4, 8]
+    width, height = (400, 1000) if mobile else (1200, 620)
+    parts: list[str] = []
+    header_bottom = add_header(parts, TEXT[lang]["trace_title"], TEXT[lang]["trace_subtitle"], width)
+
+    def draw_profile_panel(profile: str, title: str, x0: float, top: float, panel_w: float, panel_h: float) -> None:
+        bottom = top + panel_h
+        profile_rows = [rows[(profile, concurrency)] for concurrency in concurrencies]
+        max_elapsed = max(point["elapsedMs"] for row in profile_rows for point in row["memoryTrace"])
+        max_memory = max(row["peakRssDeltaMiBMedian"] for row in profile_rows)
+        x_max = math.ceil((max_elapsed + 4) / 20) * 20
+        y_max = math.ceil((max_memory * 1.08) / 25) * 25
+        parts.append(text(x0, top - 22, title, 14, weight=700))
+
+        def x_scale(value: float) -> float:
+            return x0 + panel_w * value / x_max
+
+        def y_scale(value: float) -> float:
+            return bottom - panel_h * value / y_max
+
+        for index in range(6):
+            value = y_max * index / 5
+            y = y_scale(value)
+            parts.append(line(x0, y, x0 + panel_w, y, COLORS["grid"]))
+            parts.append(text(x0 - 8, y + 4, f"{value:.0f}", 10, color=COLORS["muted"], anchor="end"))
+        for index in range(5):
+            value = x_max * index / 4
+            x = x_scale(value)
+            parts.append(line(x, top, x, bottom, COLORS["panel"]))
+            parts.append(text(x, bottom + 20, f"{value:.0f}", 10, color=COLORS["muted"], anchor="middle"))
+        parts.append(text(x0 + panel_w / 2, bottom + 43, TEXT[lang]["trace_time"], 11, color=COLORS["muted"], anchor="middle"))
+        parts.append(text(x0 - 48, top - 8, TEXT[lang]["mib"], 10, color=COLORS["muted"]))
+
+        for concurrency in concurrencies:
+            row = rows[(profile, concurrency)]
+            points = [
+                (x_scale(point["elapsedMs"]), y_scale(max(0, point["rssDeltaMiB"])))
+                for point in row["memoryTrace"]
+            ]
+            parts.append(polyline(points, TRACE_COLORS[concurrency], 2.5))
+
+    if mobile:
+        panel_w, panel_h = 288, 245
+        x0 = 72
+        first_top = int(header_bottom + 60)
+        second_top = first_top + 355
+        draw_profile_panel("owasp-minimum", TEXT[lang]["trace_owasp_panel"], x0, first_top, panel_w, panel_h)
+        draw_profile_panel("rfc-low-memory", TEXT[lang]["trace_rfc_panel"], x0, second_top, panel_w, panel_h)
+        x_axis_bottom = second_top + panel_h + 43
+        legend_y = x_axis_bottom + 34
+        height = max(height, legend_y + 112)
+    else:
+        panel_w, panel_h = 455, 300
+        top = int(max(165, header_bottom + 60))
+        draw_profile_panel("owasp-minimum", TEXT[lang]["trace_owasp_panel"], 100, top, panel_w, panel_h)
+        draw_profile_panel("rfc-low-memory", TEXT[lang]["trace_rfc_panel"], 690, top, panel_w, panel_h)
+        legend_y = height - 82
+
+    parts.append(text(42, legend_y - 20, TEXT[lang]["trace_legend"], 11, color=COLORS["muted"], weight=700))
+    for index, concurrency in enumerate(concurrencies):
+        if mobile:
+            legend_x = 42 + (index % 2) * 150
+            item_y = legend_y + (index // 2) * 22
+        else:
+            legend_x = 42 + index * 110
+            item_y = legend_y
+        color = TRACE_COLORS[concurrency]
+        parts.append(line(legend_x, item_y - 4, legend_x + 28, item_y - 4, color, 3))
+        parts.append(text(legend_x + 36, item_y, str(concurrency), 11.5))
+
+    add_source(parts, TEXT[lang]["trace_source"].format(date=measured_at), width, height)
+    return svg_document(width, height, parts)
+
+
 def main() -> None:
     for lang in ("en", "es"):
         for mobile in (False, True):
             write_chart("password-hashing-cost-scaling", lang, mobile, cost_chart(lang, mobile))
             write_chart("password-hashing-argon2-concurrency", lang, mobile, concurrency_chart(lang, mobile))
+            write_chart("password-hashing-argon2-memory-trace", lang, mobile, memory_trace_chart(lang, mobile))
     print(f"wrote charts in {CHART_DIR}")
 
 

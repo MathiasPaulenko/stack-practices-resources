@@ -29,6 +29,7 @@ Los artefactos medidos en `outputs/` se produjeron con Python 3.15.2, Node.js 26
 | `benchmark_passwords.py` / `benchmark_passwords.js` / `BenchmarkPasswords.java` | harness de benchmark por runtime |
 | `run_benchmarks.py` | ejecuta la matriz completa 3×3×3 y escribe el dataset fijado |
 | `measure_argon2_concurrency.py` | mide memoria y latencia de Argon2id con verificación concurrente |
+| `measure_argon2_memory_trace.py` | captura trazas de RSS con asignación, meseta y liberación en el tiempo |
 | `edge_cases.py` / `edge_cases.js` / `EdgeCases.java` | pruebas del límite de 72 bytes de bcrypt, hashes malformados y comportamiento Unicode |
 | `migration_demo.py` / `migration_demo.js` / `MigrationDemo.java` | demos de migración verify-then-rehash |
 | `run_evidence.py` | regenera transcripts de verificación, casos límite, migración y ejemplos |
@@ -113,10 +114,11 @@ La implementación Java usa el código bcrypt y Argon2 de Bouncy Castle, escrito
 
 ```bash
 python measure_argon2_concurrency.py
+python measure_argon2_memory_trace.py
 python make_charts.py
 ```
 
-El script de concurrencia inicia verificadores simultáneos en procesos Python nuevos, muestrea el pico de RSS cada 5 ms y escribe `outputs/argon2-concurrency.json`. El script de gráficos lee los JSON de benchmark fijados y escribe SVG de escritorio, móvil, inglés y español en `outputs/charts/`.
+El script de concurrencia inicia verificadores simultáneos en procesos Python nuevos, muestrea el pico de RSS cada 5 ms y escribe `outputs/argon2-concurrency.json`. El script de traza repite las mismas celdas con un muestreo objetivo de 1 ms y una cola de 40 ms tras completar, selecciona la prueba más cercana a la mediana del pico en cada celda y escribe `outputs/argon2-memory-trace.json`. El script de gráficos lee los JSON de benchmark fijados y escribe SVG de escritorio, móvil, inglés y español en `outputs/charts/`.
 
 ## Demos de migración
 

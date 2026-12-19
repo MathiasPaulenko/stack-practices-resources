@@ -249,3 +249,34 @@ def test_copyable_quickstarts_verify_correct_and_wrong_passwords():
         assert "pbkdf2: correct=" in output
         assert "wrong=False" in output or "wrong=false" in output
 
+
+def test_memory_trace_cell_collects_peak_and_time_series():
+    from measure_argon2_memory_trace import collect_trace_cell
+
+    profile = {"name": "smoke", "memoryCostKiB": 1024, "timeCost": 1, "parallelism": 1}
+    cell = collect_trace_cell(profile, concurrency=1, trials=1, sample_interval_ms=1, tail_ms=4)
+
+    assert cell["profile"] == "smoke"
+    assert cell["concurrency"] == 1
+    assert cell["trials"] == 1
+    assert len(cell["rawSamples"]) == 1
+    assert cell["peakRssDeltaMiBMedian"] > 0
+    trace = cell["memoryTrace"]
+    assert len(trace) >= 3
+    assert all(set(point) == {"elapsedMs", "rssDeltaMiB"} for point in trace)
+    assert [point["elapsedMs"] for point in trace] == sorted(point["elapsedMs"] for point in trace)
+    assert trace[-1]["elapsedMs"] >= cell["wallMsMedian"]
+    assert max(point["rssDeltaMiB"] for point in trace) <= cell["rawSamples"][0]["peakRssDeltaMiB"] + 0.5
+    assert 0.5 <= cell["medianSampleIntervalMs"] <= 3
+
+
+def test_memory_trace_chart_renders_real_time_series():
+    from make_charts import memory_trace_chart
+
+    svg = memory_trace_chart("en", mobile=False)
+    data = json.loads((ROOT / "outputs" / "argon2-memory-trace.json").read_text(encoding="utf-8"))
+
+    assert "Argon2id memory is transient" in svg
+    assert data["methodology"]["measuredAt"] in svg
+    assert "concurrent verifications" in svg
+    assert svg.count("<polyline") >= 8

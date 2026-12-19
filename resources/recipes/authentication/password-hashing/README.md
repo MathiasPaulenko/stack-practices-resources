@@ -29,6 +29,7 @@ The measured artifacts in `outputs/` were produced with Python 3.15.2, Node.js 2
 | `benchmark_passwords.py` / `benchmark_passwords.js` / `BenchmarkPasswords.java` | Per-runtime benchmark harness |
 | `run_benchmarks.py` | Runs the full 3×3×3 matrix and writes the pinned dataset |
 | `measure_argon2_concurrency.py` | Measures Argon2id memory and latency under concurrent verification |
+| `measure_argon2_memory_trace.py` | Captures time-resolved RSS allocation, plateau, and release traces |
 | `edge_cases.py` / `edge_cases.js` / `EdgeCases.java` | bcrypt 72-byte, malformed-hash, and Unicode behavior probes |
 | `migration_demo.py` / `migration_demo.js` / `MigrationDemo.java` | verify-then-rehash migration demonstrations |
 | `run_evidence.py` | Regenerates verification, edge-case, migration and example transcripts |
@@ -113,10 +114,11 @@ The Java implementation uses Bouncy Castle's pure Java bcrypt and Argon2 code. P
 
 ```bash
 python measure_argon2_concurrency.py
+python measure_argon2_memory_trace.py
 python make_charts.py
 ```
 
-The concurrency script starts simultaneous verifiers in fresh Python processes, samples peak RSS every 5 ms and writes `outputs/argon2-concurrency.json`. The chart script reads the pinned benchmark JSON files and writes desktop, mobile, English and Spanish SVGs to `outputs/charts/`.
+The concurrency script starts simultaneous verifiers in fresh Python processes, samples peak RSS every 5 ms and writes `outputs/argon2-concurrency.json`. The trace script reruns the same cells with a 1 ms target sampler and a 40 ms post-completion tail, selects the trial closest to the median peak for each cell, and writes `outputs/argon2-memory-trace.json`. The chart script reads the pinned benchmark JSON files and writes desktop, mobile, English and Spanish SVGs to `outputs/charts/`.
 
 ## Migration demos
 

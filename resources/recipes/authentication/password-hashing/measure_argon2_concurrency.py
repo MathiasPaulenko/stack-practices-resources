@@ -17,13 +17,22 @@ OUTPUT = ROOT / "outputs" / "argon2-concurrency.json"
 PASSWORD = "supersecret-benchmark-input"
 
 
-def worker_once(memory_cost: int, time_cost: int, parallelism: int, concurrency: int) -> dict:
+def worker_once(
+    memory_cost: int,
+    time_cost: int,
+    parallelism: int,
+    concurrency: int,
+    sample_interval_s: float = 0.005,
+    collect_trace: bool = False,
+    tail_s: float = 0.0,
+) -> dict:
     # Load the native code path without allocating the large measured memory payload.
     PasswordHasher(time_cost=1, memory_cost=1024, parallelism=1, hash_len=32, salt_len=16).hash(PASSWORD)
     process = psutil.Process(os.getpid())
     baseline = process.memory_info().rss
     peak = baseline
     stop = False
+    memory_samples: list[tuple[int, int]] = []
 
     def hash_once() -> float:
         start = time.perf_counter_ns()
@@ -39,8 +48,12 @@ def worker_once(memory_cost: int, time_cost: int, parallelism: int, concurrency:
     def sample_memory() -> None:
         nonlocal peak
         while not stop:
-            peak = max(peak, process.memory_info().rss)
-            time.sleep(0.005)
+            now = time.perf_counter_ns()
+            rss = process.memory_info().rss
+            if collect_trace:
+                memory_samples.append((now, rss))
+            peak = max(peak, rss)
+            time.sleep(sample_interval_s)
 
     sampler = threading.Thread(target=sample_memory)
     sampler.start()
@@ -61,17 +74,40 @@ def worker_once(memory_cost: int, time_cost: int, parallelism: int, concurrency:
     for thread in threads:
         thread.join()
     wall_ms = (time.perf_counter_ns() - start) / 1_000_000
+    if tail_s:
+        time.sleep(tail_s)
     stop = True
     sampler.join()
-    return {
+    final_rss = process.memory_info().rss
+    if collect_trace:
+        memory_samples.append((time.perf_counter_ns(), final_rss))
+    result = {
         "wallMs": round(wall_ms, 3),
         "perVerificationMedianMs": round(statistics.median(latencies), 3),
         "peakRssDeltaMiB": round((peak - baseline) / 1024 / 1024, 3),
     }
+    if collect_trace:
+        result["finalRssDeltaMiB"] = round((final_rss - baseline) / 1024 / 1024, 3)
+        result["memoryTrace"] = [
+            {
+                "elapsedMs": round(max(0, (timestamp - start) / 1_000_000), 3),
+                "rssDeltaMiB": round((rss - baseline) / 1024 / 1024, 3),
+            }
+            for timestamp, rss in memory_samples
+        ]
+    return result
 
 
 def run_worker(args: argparse.Namespace) -> None:
-    result = worker_once(args.memory, args.time_cost, args.parallelism, args.concurrency)
+    result = worker_once(
+        args.memory,
+        args.time_cost,
+        args.parallelism,
+        args.concurrency,
+        sample_interval_s=args.sample_interval_ms / 1000,
+        collect_trace=args.trace,
+        tail_s=args.tail_ms / 1000,
+    )
     print(json.dumps(result, sort_keys=True))
 
 
@@ -144,6 +180,9 @@ def main() -> None:
     parser.add_argument("--time-cost", type=int)
     parser.add_argument("--parallelism", type=int)
     parser.add_argument("--concurrency", type=int)
+    parser.add_argument("--trace", action="store_true")
+    parser.add_argument("--tail-ms", type=float, default=0)
+    parser.add_argument("--sample-interval-ms", type=float, default=5)
     args = parser.parse_args()
     if args.worker:
         run_worker(args)
