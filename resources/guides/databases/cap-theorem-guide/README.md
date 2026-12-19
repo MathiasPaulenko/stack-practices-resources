@@ -10,14 +10,15 @@ The center of this companion is not a product comparison. It is a per-operation 
 |---|---|
 | `contracts/consistency-contract.blank.yml` | Blank per-operation contract to copy before choosing CP, AP, or a database knob. |
 | `contracts/*.example.yml` | Filled contracts for payment ledger, inventory reservation, notification feed, session cart, and feature flags. |
-| `labs/etcd/` | Three-node etcd 3.5.16 partition drill and Compose file. |
+| `labs/etcd/` | Three-node etcd 3.5.16 partition drill, read-latency probe, and Compose file. |
 | `labs/cassandra/` | Three-node Cassandra 5.0.3 RF=3 partition drill, schema, and Compose file. |
 | `examples/postgresql-consistency.core.conf` | Byte-verbatim PostgreSQL core copied inline in the guide. |
 | `examples/postgresql.conf` | Annotated synchronous replication example for a primary that prefers blocked commits over unconfirmed replication. |
 | `examples/mongo_consistency.core.js` | Byte-verbatim MongoDB core copied inline in the guide. |
 | `examples/mongo_consistency.js` | Annotated MongoDB example with write concern, linearizable read concern, and secondary reads correctly separated. |
-| `results/` | Captured transcripts, event CSVs, bilingual timeline SVGs, knob matrix, and incident notes. |
+| `results/` | Captured transcripts, event CSVs, latency measurements, bilingual SVG charts, knob matrix, and incident notes. |
 | `scripts/render_partition_timeline.py` | Renders desktop and mobile SVG timelines from the measured event CSVs. |
+| `scripts/render_etcd_read_latency.py` | Renders desktop and mobile SVG distribution charts from the measured etcd read-latency summary. |
 | `tests/` | Parser, contract, Compose topology, and renderer regression tests. |
 
 ## Requirements
@@ -44,6 +45,21 @@ results/etcd-partition-events.csv
 ```
 
 Use `--keep-running` if you want to inspect the cluster afterwards.
+
+## Measure etcd read latency
+
+```bash
+python labs/etcd/probe_etcd_read_latency.py
+```
+
+The probe resets only the `cap-etcd-lab` Compose project, writes one key, identifies the leader, and runs paired alternating linearizable/serializable reads against all three members through the etcd HTTP JSON gateway. The client runs in a short-lived `python:3.12-slim` container inside `cap_etcdnet` and reuses one keep-alive connection per member, so process startup and `docker exec` overhead do not drown the measurement. It writes:
+
+```text
+results/etcd-read-latency-YYYYMMDD.csv
+results/etcd-read-latency-YYYYMMDD.json
+```
+
+The default is 500 measured samples per mode and member after 30 warmup pairs. Treat the numbers as local Docker evidence about coordination cost, not as a production benchmark.
 
 ## Run the Cassandra partition drill
 
@@ -77,13 +93,28 @@ results/cap-partition-timeline-mobile.es.svg
 
 The SVGs are data visualizations, not conceptual diagrams. If the drills change, regenerate them instead of editing the SVG by hand.
 
+## Regenerate the latency chart
+
+```bash
+python scripts/render_etcd_read_latency.py
+```
+
+This reads the newest `results/etcd-read-latency-*.json` and writes four SVGs:
+
+```text
+results/cap-etcd-read-latency.svg
+results/cap-etcd-read-latency.es.svg
+results/cap-etcd-read-latency-mobile.svg
+results/cap-etcd-read-latency-mobile.es.svg
+```
+
 ## Run the tests
 
 ```bash
 python -m pytest tests/
 ```
 
-The tests cover the parsers, the cqlsh error detection, the Cassandra bootstrap ordering, the contract evidence references, the byte-verbatim example cores, and the bilingual renderer. They do not start Docker; the drill scripts are the integration harness.
+The tests cover the parsers, the cqlsh error detection, the Cassandra bootstrap ordering, the contract evidence references, the byte-verbatim example cores, the latency statistics, and the bilingual renderers. They do not start Docker; the drill and probe scripts are the integration harnesses.
 
 ## Caveats
 

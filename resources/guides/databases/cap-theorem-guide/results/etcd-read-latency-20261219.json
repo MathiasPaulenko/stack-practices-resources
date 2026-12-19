@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "measured_at": "2026-12-19T08:20:25.646Z",
+    "datestamp": "20261219",
+    "etcd_image": "gcr.io/etcd-development/etcd:v3.5.16",
+    "client_image": "python:3.12-slim",
+    "key": "cap-lab/latency-key",
+    "samples_per_mode_per_member": 500,
+    "warmup_pairs_per_member": 30,
+    "targets": [
+      "cap-etcd1",
+      "cap-etcd2",
+      "cap-etcd3"
+    ],
+    "roles": {
+      "cap-etcd2": "follower",
+      "cap-etcd1": "follower",
+      "cap-etcd3": "leader"
+    },
+    "leader": "cap-etcd3",
+    "method": "paired alternating linearizable/serializable reads over the etcd HTTP JSON gateway, one keep-alive connection per member, inside the cap_etcdnet Docker network",
+    "scope": "local Docker Desktop evidence about coordination cost, not a production benchmark"
+  },
+  "stats": [
+    {
+      "member": "cap-etcd1",
+      "role": "follower",
+      "mode": "linearizable",
+      "count": 500,
+      "mean_ms": 1.0605,
+      "min_ms": 0.8644,
+      "p05_ms": 0.9398,
+      "p25_ms": 0.9934,
+      "p50_ms": 1.0404,
+      "p75_ms": 1.0957,
+      "p90_ms": 1.1848,
+      "p95_ms": 1.257,
+      "p99_ms": 1.3491,
+      "max_ms": 2.2036,
+      "value_mismatches": 0
+    },
+    {
+      "member": "cap-etcd1",
+      "role": "follower",
+      "mode": "serializable",
+      "count": 500,
+      "mean_ms": 0.4418,
+      "min_ms": 0.3071,
+      "p05_ms": 0.3481,
+      "p25_ms": 0.374,
+      "p50_ms": 0.4252,
+      "p75_ms": 0.4839,
+      "p90_ms": 0.5519,
+      "p95_ms": 0.5877,
+      "p99_ms": 0.6994,
+      "max_ms": 0.8456,
+      "value_mismatches": 0
+    },
+    {
+      "member": "cap-etcd2",
+      "role": "follower",
+      "mode": "linearizable",
+      "count": 500,
+      "mean_ms": 1.0424,
+      "min_ms": 0.8322,
+      "p05_ms": 0.9119,
+      "p25_ms": 0.9754,
+      "p50_ms": 1.0259,
+      "p75_ms": 1.0865,
+      "p90_ms": 1.1632,
+      "p95_ms": 1.2184,
+      "p99_ms": 1.3317,
+      "max_ms": 1.9647,
+      "value_mismatches": 0
+    },
+    {
+      "member": "cap-etcd2",
+      "role": "follower",
+      "mode": "serializable",
+      "count": 500,
+      "mean_ms": 0.4381,
+      "min_ms": 0.3178,
+      "p05_ms": 0.349,
+      "p25_ms": 0.3753,
+      "p50_ms": 0.4257,
+      "p75_ms": 0.4804,
+      "p90_ms": 0.5197,
+      "p95_ms": 0.5655,
+      "p99_ms": 0.6621,
+      "max_ms": 1.327,
+      "value_mismatches": 0
+    },
+    {
+      "member": "cap-etcd3",
+      "role": "leader",
+      "mode": "linearizable",
+      "count": 500,
+      "mean_ms": 0.7592,
+      "min_ms": 0.5894,
+      "p05_ms": 0.6457,
+      "p25_ms": 0.6995,
+      "p50_ms": 0.7433,
+      "p75_ms": 0.8004,
+      "p90_ms": 0.8621,
+      "p95_ms": 0.9241,
+      "p99_ms": 1.0256,
+      "max_ms": 1.6572,
+      "value_mismatches": 0
+    },
+    {
+      "member": "cap-etcd3",
+      "role": "leader",
+      "mode": "serializable",
+      "count": 500,
+      "mean_ms": 0.4375,
+      "min_ms": 0.3056,
+      "p05_ms": 0.351,
+      "p25_ms": 0.3709,
+      "p50_ms": 0.4193,
+      "p75_ms": 0.4867,
+      "p90_ms": 0.5434,
+      "p95_ms": 0.5846,
+      "p99_ms": 0.6715,
+      "max_ms": 0.813,
+      "value_mismatches": 0
+    }
+  ],
+  "insights": {
+    "by_member": [
+      {
+        "member": "cap-etcd1",
+        "role": "follower",
+        "median_delta_ms": 0.6152,
+        "median_ratio": 2.447
+      },
+      {
+        "member": "cap-etcd2",
+        "role": "follower",
+        "median_delta_ms": 0.6002,
+        "median_ratio": 2.41
+      },
+      {
+        "member": "cap-etcd3",
+        "role": "leader",
+        "median_delta_ms": 0.324,
+        "median_ratio": 1.773
+      }
+    ],
+    "follower_median_delta_ms": 0.6077,
+    "follower_median_ratio": 2.429
+  }
+}

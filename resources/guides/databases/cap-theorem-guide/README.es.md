@@ -10,14 +10,15 @@ El centro de este companion no es una comparación de productos. Es un contrato 
 |---|---|
 | `contracts/consistency-contract.blank.yml` | Contrato en blanco por operación para copiar antes de elegir CP, AP o un knob de base de datos. |
 | `contracts/*.example.yml` | Contratos rellenados para ledger de pagos, reserva de inventario, feed de notificaciones, carrito de sesión y feature flags. |
-| `labs/etcd/` | Drill de partición con etcd 3.5.16 en tres nodos y su Compose. |
+| `labs/etcd/` | Drill de partición con etcd 3.5.16 en tres nodos, probe de latencia de lectura y Compose. |
 | `labs/cassandra/` | Drill de partición con Cassandra 5.0.3 RF=3 en tres nodos, schema y Compose. |
 | `examples/postgresql-consistency.core.conf` | Núcleo PostgreSQL copiado byte-verbatim inline en la guía. |
 | `examples/postgresql.conf` | Ejemplo anotado de replicación síncrona para un primary que prefiere bloquear commits antes que confirmar sin réplica. |
 | `examples/mongo_consistency.core.js` | Núcleo MongoDB copiado byte-verbatim inline en la guía. |
 | `examples/mongo_consistency.js` | Ejemplo MongoDB anotado con write concern, read concern linearizable y lecturas en secundarios correctamente separados. |
-| `results/` | Transcripts capturados, CSV de eventos, SVG bilingües del timeline, matriz de knobs y notas de incidentes. |
-| `scripts/render_partition_timeline.py` | Renderiza los SVG desktop y mobile a partir de los CSV medidos. |
+| `results/` | Transcripts capturados, CSV de eventos, mediciones de latencia, SVG bilingües, matriz de knobs y notas de incidentes. |
+| `scripts/render_partition_timeline.py` | Renderiza los SVG desktop y mobile del timeline a partir de los CSV medidos. |
+| `scripts/render_etcd_read_latency.py` | Renderiza los SVG desktop y mobile de distribución a partir del resumen medido de latencia etcd. |
 | `tests/` | Tests de parsers, contratos, topología Compose y renderer. |
 
 ## Requisitos
@@ -44,6 +45,21 @@ results/etcd-partition-events.csv
 ```
 
 Usa `--keep-running` si quieres inspeccionar el clúster después.
+
+## Medir la latencia de lectura de etcd
+
+```bash
+python labs/etcd/probe_etcd_read_latency.py
+```
+
+El probe resetea solo el proyecto Compose `cap-etcd-lab`, escribe una key, identifica al líder y ejecuta lecturas linearizable/serializable alternadas por pares contra los tres miembros a través del gateway HTTP JSON de etcd. El cliente corre en un contenedor `python:3.12-slim` de vida corta dentro de `cap_etcdnet` y reutiliza una conexión keep-alive por miembro, así el arranque de procesos y el overhead de `docker exec` no tapan la medición. Escribe:
+
+```text
+results/etcd-read-latency-YYYYMMDD.csv
+results/etcd-read-latency-YYYYMMDD.json
+```
+
+Por defecto toma 500 muestras medidas por modo y miembro tras 30 pares de calentamiento. Trata las cifras como evidencia Docker local sobre el coste de coordinación, no como un benchmark de producción.
 
 ## Ejecutar el drill de partición con Cassandra
 
@@ -77,13 +93,28 @@ results/cap-partition-timeline-mobile.es.svg
 
 Los SVG son visualizaciones de datos, no diagramas conceptuales. Si cambian los drills, regenéralos en lugar de editar el SVG a mano.
 
+## Regenerar el gráfico de latencia
+
+```bash
+python scripts/render_etcd_read_latency.py
+```
+
+Lee el `results/etcd-read-latency-*.json` más reciente y escribe cuatro SVG:
+
+```text
+results/cap-etcd-read-latency.svg
+results/cap-etcd-read-latency.es.svg
+results/cap-etcd-read-latency-mobile.svg
+results/cap-etcd-read-latency-mobile.es.svg
+```
+
 ## Ejecutar los tests
 
 ```bash
 python -m pytest tests/
 ```
 
-Los tests cubren parsers, detección de errores de cqlsh, orden de bootstrap de Cassandra, referencias de evidencia de los contratos, núcleos de ejemplos byte-verbatim y renderer bilingüe. No arrancan Docker; los scripts de drill son el harness de integración.
+Los tests cubren parsers, detección de errores de cqlsh, orden de bootstrap de Cassandra, referencias de evidencia de los contratos, núcleos de ejemplos byte-verbatim, estadística de latencia y renderers bilingües. No arrancan Docker; los scripts de drill y probe son los harnesses de integración.
 
 ## Caveats
 

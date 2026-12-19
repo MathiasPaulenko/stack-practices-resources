@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="573" viewBox="0 0 390 573" role="img" aria-labelledby="title desc">
+<title id="title">The healthy-network cost of a linearizable etcd read</title>
+<desc id="desc">Paired reads against the same three-node lab: the stronger read costs more before any partition happens</desc>
+<rect width="390" height="573" fill="#ffffff"/>
+<text x="18.0" y="28.0" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="760" fill="#172033" text-anchor="start">The healthy-network cost of a linearizable</text>
+<text x="18.0" y="46.0" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="760" fill="#172033" text-anchor="start">etcd read</text>
+<text x="18.0" y="66.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#5d6b82" text-anchor="start">Paired reads against the same three-node lab: the stronger read</text>
+<text x="18.0" y="80.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#5d6b82" text-anchor="start">costs more before any partition happens</text>
+<text x="18.0" y="103.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="760" fill="#d97706" text-anchor="start">Median follower overhead: +0.61 ms (2.4×)</text>
+<line x1="18" y1="127" x2="40" y2="127" stroke="#d97706" stroke-width="4"/>
+<text x="46.0" y="131.0" font-family="Inter, Arial, sans-serif" font-size="10.4" font-weight="650" fill="#172033" text-anchor="start">linearizable</text>
+<line x1="123" y1="127" x2="145" y2="127" stroke="#0f766e" stroke-width="4"/>
+<text x="151.0" y="131.0" font-family="Inter, Arial, sans-serif" font-size="10.4" font-weight="650" fill="#172033" text-anchor="start">serializable</text>
+<rect x="18" y="142" width="354" height="319" rx="12" fill="#f7f9fc" stroke="#d8e0ea"/>
+<line x1="112.0" y1="162" x2="112.0" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="145.1" y1="162" x2="145.1" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="178.3" y1="162" x2="178.3" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="211.4" y1="162" x2="211.4" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="244.6" y1="162" x2="244.6" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="277.7" y1="162" x2="277.7" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="310.9" y1="162" x2="310.9" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="344.0" y1="162" x2="344.0" y2="431" stroke="#d8e0ea" stroke-width="1"/>
+<text x="30.0" y="173.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="720" fill="#172033" text-anchor="start">cap-etcd1 · follower</text>
+<text x="103.0" y="195.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#d97706" text-anchor="end">linearizable</text>
+<line x1="267.7" y1="191.0" x2="320.3" y2="191.0" stroke="#d97706" stroke-width="2.2" opacity="0.72"/>
+<rect x="276.6" y="183.0" width="17.0" height="16" rx="4" fill="#d97706" opacity="0.82"/>
+<line x1="284.4" y1="182.0" x2="284.4" y2="200.0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="287.7" cy="191.0" r="3" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<line x1="335.6" y1="184.0" x2="335.6" y2="198.0" stroke="#d97706" stroke-width="2"/>
+<text x="340.6" y="194.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="650" fill="#5d6b82" text-anchor="start">1.04</text>
+<text x="103.0" y="226.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#0f766e" text-anchor="end">serializable</text>
+<line x1="169.7" y1="222.0" x2="209.4" y2="222.0" stroke="#0f766e" stroke-width="2.2" opacity="0.72"/>
+<rect x="174.0" y="214.0" width="18.2" height="16" rx="4" fill="#0f766e" opacity="0.82"/>
+<line x1="182.5" y1="213.0" x2="182.5" y2="231.0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="185.2" cy="222.0" r="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<line x1="227.9" y1="215.0" x2="227.9" y2="229.0" stroke="#0f766e" stroke-width="2"/>
+<text x="232.9" y="225.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="650" fill="#5d6b82" text-anchor="start">0.43</text>
+<text x="30.0" y="274.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="720" fill="#172033" text-anchor="start">cap-etcd2 · follower</text>
+<text x="103.0" y="296.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#d97706" text-anchor="end">linearizable</text>
+<line x1="263.1" y1="292.0" x2="313.9" y2="292.0" stroke="#d97706" stroke-width="2.2" opacity="0.72"/>
+<rect x="273.6" y="284.0" width="18.4" height="16" rx="4" fill="#d97706" opacity="0.82"/>
+<line x1="282.0" y1="283.0" x2="282.0" y2="301.0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="284.7" cy="292.0" r="3" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<line x1="332.7" y1="285.0" x2="332.7" y2="299.0" stroke="#d97706" stroke-width="2"/>
+<text x="337.7" y="295.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="650" fill="#5d6b82" text-anchor="start">1.03</text>
+<text x="103.0" y="327.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#0f766e" text-anchor="end">serializable</text>
+<line x1="169.8" y1="323.0" x2="205.7" y2="323.0" stroke="#0f766e" stroke-width="2.2" opacity="0.72"/>
+<rect x="174.2" y="315.0" width="17.4" height="16" rx="4" fill="#0f766e" opacity="0.82"/>
+<line x1="182.5" y1="314.0" x2="182.5" y2="332.0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="184.6" cy="323.0" r="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<line x1="221.7" y1="316.0" x2="221.7" y2="330.0" stroke="#0f766e" stroke-width="2"/>
+<text x="226.7" y="326.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="650" fill="#5d6b82" text-anchor="start">0.43</text>
+<text x="30.0" y="375.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="720" fill="#172033" text-anchor="start">cap-etcd3 · leader</text>
+<text x="103.0" y="397.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#d97706" text-anchor="end">linearizable</text>
+<line x1="219.0" y1="393.0" x2="265.1" y2="393.0" stroke="#d97706" stroke-width="2.2" opacity="0.72"/>
+<rect x="227.9" y="385.0" width="16.7" height="16" rx="4" fill="#d97706" opacity="0.82"/>
+<line x1="235.2" y1="384.0" x2="235.2" y2="402.0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="237.8" cy="393.0" r="3" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<line x1="282.0" y1="386.0" x2="282.0" y2="400.0" stroke="#d97706" stroke-width="2"/>
+<text x="287.0" y="396.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="650" fill="#5d6b82" text-anchor="start">0.74</text>
+<text x="103.0" y="428.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#0f766e" text-anchor="end">serializable</text>
+<line x1="170.2" y1="424.0" x2="208.9" y2="424.0" stroke="#0f766e" stroke-width="2.2" opacity="0.72"/>
+<rect x="173.5" y="416.0" width="19.2" height="16" rx="4" fill="#0f766e" opacity="0.82"/>
+<line x1="181.5" y1="415.0" x2="181.5" y2="433.0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="184.5" cy="424.0" r="3" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+<line x1="223.3" y1="417.0" x2="223.3" y2="431.0" stroke="#0f766e" stroke-width="2"/>
+<text x="228.3" y="427.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="650" fill="#5d6b82" text-anchor="start">0.42</text>
+<line x1="112" y1="443" x2="344" y2="443" stroke="#5d6b82" stroke-width="1.2"/>
+<line x1="112.0" y1="439" x2="112.0" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="112.0" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">0</text>
+<line x1="145.1" y1="439" x2="145.1" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="145.1" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">0.2</text>
+<line x1="178.3" y1="439" x2="178.3" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="178.3" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">0.4</text>
+<line x1="211.4" y1="439" x2="211.4" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="211.4" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">0.6</text>
+<line x1="244.6" y1="439" x2="244.6" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="244.6" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">0.8</text>
+<line x1="277.7" y1="439" x2="277.7" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="277.7" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">1</text>
+<line x1="310.9" y1="439" x2="310.9" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="310.9" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">1.2</text>
+<line x1="344.0" y1="439" x2="344.0" y2="447" stroke="#5d6b82" stroke-width="1"/>
+<text x="344.0" y="459.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">1.4</text>
+<text x="228.0" y="474.0" font-family="Inter, Arial, sans-serif" font-size="9.7" font-weight="500" fill="#5d6b82" text-anchor="middle">milliseconds per read · lower is cheaper</text>
+<text x="18.0" y="491.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">Paired alternating reads, 500 per mode per member after 30 warmup</text>
+<text x="18.0" y="505.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">pairs. One keep-alive HTTP connection per member inside</text>
+<text x="18.0" y="519.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">cap_etcdnet. Local Docker evidence, not a production benchmark.</text>
+<text x="18.0" y="533.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">Measured 2026-12-19 · etcd 3.5.16 · raw CSV/JSON in the companion</text>
+<text x="18.0" y="547.0" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">repository</text>
+</svg>
