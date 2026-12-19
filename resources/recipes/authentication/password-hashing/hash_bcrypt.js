@@ -1,15 +1,31 @@
 const bcrypt = require('bcrypt');
 
-const password = 'supersecret';
+const COST = 12;
 
-async function main() {
-  const start = Date.now();
-  const hash = await bcrypt.hash(password, 12);
-  const hashMs = Date.now() - start;
-  console.log(`bcrypt hash: ${hash}`);
-  console.log(`hash time: ${hashMs} ms`);
-  const ok = await bcrypt.compare(password, hash);
-  console.log(`verify: ${ok}`);
+async function hashPassword(password) {
+  return bcrypt.hash(password, COST);
 }
 
-main().catch(console.error);
+async function verifyPassword(password, storedHash) {
+  try {
+    return await bcrypt.compare(password, storedHash);
+  } catch {
+    return false;
+  }
+}
+
+async function main() {
+  const stored = await hashPassword('supersecret');
+  console.log(`stored format: ${stored.slice(0, 7)}... cost=${stored.split('$')[2]} salt+hash embedded`);
+  console.log(`verify correct: ${await verifyPassword('supersecret', stored)}`);
+  console.log(`verify wrong: ${await verifyPassword('wrong-password', stored)}`);
+}
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { hashPassword, verifyPassword };

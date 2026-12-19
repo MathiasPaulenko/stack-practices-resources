@@ -1,0 +1,39 @@
+[python bcrypt]
+stored format: $2b$12$... cost=12 salt+hash embedded
+verify correct: True
+verify wrong: False
+[python argon2id]
+stored format: m=65536,t=3,p=4 hash_len=32 salt_len=16
+verify correct: True
+verify wrong: False
+needs rehash: False
+[python pbkdf2]
+stored format: pbkdf2_sha256$600000$<128-bit-salt>$<256-bit-key>
+verify correct: True
+verify wrong: False
+[nodejs bcrypt]
+stored format: $2b$12$... cost=12 salt+hash embedded
+verify correct: true
+verify wrong: false
+[nodejs argon2id]
+stored format: m=65536,t=3,p=4 hashLength=32 saltLength=16
+verify correct: true
+verify wrong: false
+needs rehash: false
+[nodejs pbkdf2]
+stored format: pbkdf2_sha256$600000$<128-bit-salt>$<256-bit-key>
+verify correct: true
+verify wrong: false
+[java bcrypt]
+stored format: $2y$12$... cost=12 salt+hash embedded
+verify correct: true
+verify wrong: false
+[java argon2id]
+stored format: m=65536,t=3,p=4 hashLength=32 saltLength=16
+verify correct: true
+verify wrong: false
+needs rehash: false
+[java pbkdf2]
+stored format: pbkdf2_sha256$600000$<128-bit-salt>$<256-bit-key>
+verify correct: true
+verify wrong: false

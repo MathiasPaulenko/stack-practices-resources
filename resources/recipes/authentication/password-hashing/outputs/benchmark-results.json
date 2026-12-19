@@ -1,0 +1,667 @@
+{
+  "methodology": {
+    "experimentVersion": 2,
+    "libraries": {
+      "java": "Bouncy Castle bcprov-jdk18on 1.87, javax.crypto PBKDF2",
+      "nodejs": "bcrypt 6.0.0, argon2 0.45.2, node:crypto PBKDF2",
+      "python": "bcrypt 5.0.0, argon2-cffi 25.1.0, hashlib PBKDF2"
+    },
+    "machine": {
+      "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "logicalCores": 32,
+      "machine": "AMD64",
+      "os": "Windows 11"
+    },
+    "measuredAt": "2026-12-19",
+    "password": "supersecret-benchmark-input (fixed test input)",
+    "runs": 7,
+    "runtimes": {
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+      "nodejs": "v26.13.1",
+      "python": "3.15.2"
+    },
+    "timing": "in-process wall time per hash; process startup excluded",
+    "warmup": 2
+  },
+  "results": [
+    {
+      "algorithm": "bcrypt",
+      "language": "python",
+      "max_ms": 39.964,
+      "median_ms": 39.854,
+      "min_ms": 39.786,
+      "p95_ms": 39.964,
+      "parameters": {
+        "cost": 10
+      },
+      "profile": "cost10",
+      "runs": 7,
+      "samples_ms": [
+        39.964,
+        39.86,
+        39.786,
+        39.834,
+        39.854,
+        39.847,
+        39.948
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "python",
+      "max_ms": 161.951,
+      "median_ms": 159.441,
+      "min_ms": 158.746,
+      "p95_ms": 161.951,
+      "parameters": {
+        "cost": 12
+      },
+      "profile": "cost12",
+      "runs": 7,
+      "samples_ms": [
+        160.744,
+        161.951,
+        159.808,
+        159.441,
+        159.065,
+        158.746,
+        158.844
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "python",
+      "max_ms": 638.828,
+      "median_ms": 632.865,
+      "min_ms": 632.414,
+      "p95_ms": 638.828,
+      "parameters": {
+        "cost": 14
+      },
+      "profile": "cost14",
+      "runs": 7,
+      "samples_ms": [
+        632.993,
+        633.436,
+        632.519,
+        632.414,
+        632.865,
+        632.807,
+        638.828
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "python",
+      "max_ms": 16.32,
+      "median_ms": 16.109,
+      "min_ms": 15.991,
+      "p95_ms": 16.32,
+      "parameters": {
+        "memory_cost": 19456,
+        "parallelism": 1,
+        "time_cost": 2
+      },
+      "profile": "owasp-minimum",
+      "runs": 7,
+      "samples_ms": [
+        16.301,
+        15.991,
+        16.011,
+        16.254,
+        16.32,
+        16.109,
+        16.091
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "python",
+      "max_ms": 32.569,
+      "median_ms": 31.932,
+      "min_ms": 31.492,
+      "p95_ms": 32.569,
+      "parameters": {
+        "memory_cost": 65536,
+        "parallelism": 4,
+        "time_cost": 3
+      },
+      "profile": "rfc-low-memory",
+      "runs": 7,
+      "samples_ms": [
+        31.492,
+        32.451,
+        31.89,
+        32.1,
+        32.569,
+        31.865,
+        31.932
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "python",
+      "max_ms": 100.362,
+      "median_ms": 94.313,
+      "min_ms": 88.659,
+      "p95_ms": 100.362,
+      "parameters": {
+        "memory_cost": 65536,
+        "parallelism": 1,
+        "time_cost": 3
+      },
+      "profile": "single-lane-64mib",
+      "runs": 7,
+      "samples_ms": [
+        88.659,
+        100.362,
+        89.247,
+        94.313,
+        97.338,
+        98.873,
+        90.928
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "python",
+      "max_ms": 32.253,
+      "median_ms": 30.961,
+      "min_ms": 30.918,
+      "p95_ms": 32.253,
+      "parameters": {
+        "iterations": 210000
+      },
+      "profile": "210k",
+      "runs": 7,
+      "samples_ms": [
+        30.961,
+        32.253,
+        30.959,
+        30.918,
+        31.018,
+        31.42,
+        30.918
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "python",
+      "max_ms": 90.12,
+      "median_ms": 87.299,
+      "min_ms": 71.623,
+      "p95_ms": 90.12,
+      "parameters": {
+        "iterations": 600000
+      },
+      "profile": "owasp-fips",
+      "runs": 7,
+      "samples_ms": [
+        87.299,
+        81.876,
+        71.623,
+        82.397,
+        90.12,
+        89.129,
+        88.146
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "python",
+      "max_ms": 148.662,
+      "median_ms": 146.994,
+      "min_ms": 143.949,
+      "p95_ms": 148.662,
+      "parameters": {
+        "iterations": 1000000
+      },
+      "profile": "1m",
+      "runs": 7,
+      "samples_ms": [
+        147.426,
+        146.166,
+        147.38,
+        143.949,
+        146.994,
+        146.668,
+        148.662
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "nodejs",
+      "max_ms": 43.017,
+      "median_ms": 40.144,
+      "min_ms": 40.02,
+      "p95_ms": 43.017,
+      "parameters": {
+        "cost": 10
+      },
+      "profile": "cost10",
+      "runs": 7,
+      "samples_ms": [
+        40.087,
+        40.144,
+        40.02,
+        40.099,
+        40.284,
+        43.017,
+        40.341
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "nodejs",
+      "max_ms": 165.974,
+      "median_ms": 160.455,
+      "min_ms": 160.265,
+      "p95_ms": 165.974,
+      "parameters": {
+        "cost": 12
+      },
+      "profile": "cost12",
+      "runs": 7,
+      "samples_ms": [
+        165.974,
+        163.183,
+        160.555,
+        160.341,
+        160.455,
+        160.331,
+        160.265
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "nodejs",
+      "max_ms": 639.573,
+      "median_ms": 638.059,
+      "min_ms": 636.887,
+      "p95_ms": 639.573,
+      "parameters": {
+        "cost": 14
+      },
+      "profile": "cost14",
+      "runs": 7,
+      "samples_ms": [
+        639.573,
+        638.609,
+        638.926,
+        637.301,
+        636.887,
+        638.059,
+        637.957
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "nodejs",
+      "max_ms": 18.217,
+      "median_ms": 17.903,
+      "min_ms": 16.863,
+      "p95_ms": 18.217,
+      "parameters": {
+        "memoryCost": 19456,
+        "parallelism": 1,
+        "timeCost": 2
+      },
+      "profile": "owasp-minimum",
+      "runs": 7,
+      "samples_ms": [
+        17.04,
+        18.217,
+        18.018,
+        16.863,
+        17.073,
+        17.903,
+        18.169
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "nodejs",
+      "max_ms": 33.328,
+      "median_ms": 32.531,
+      "min_ms": 32.289,
+      "p95_ms": 33.328,
+      "parameters": {
+        "memoryCost": 65536,
+        "parallelism": 4,
+        "timeCost": 3
+      },
+      "profile": "rfc-low-memory",
+      "runs": 7,
+      "samples_ms": [
+        33.328,
+        32.896,
+        32.531,
+        33.273,
+        32.457,
+        32.289,
+        32.524
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "nodejs",
+      "max_ms": 105.478,
+      "median_ms": 92.359,
+      "min_ms": 86.615,
+      "p95_ms": 105.478,
+      "parameters": {
+        "memoryCost": 65536,
+        "parallelism": 1,
+        "timeCost": 3
+      },
+      "profile": "single-lane-64mib",
+      "runs": 7,
+      "samples_ms": [
+        91.312,
+        105.478,
+        86.615,
+        92.359,
+        92.492,
+        96.645,
+        91.852
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "nodejs",
+      "max_ms": 28.002,
+      "median_ms": 27.701,
+      "min_ms": 25.092,
+      "p95_ms": 28.002,
+      "parameters": {
+        "iterations": 210000
+      },
+      "profile": "210k",
+      "runs": 7,
+      "samples_ms": [
+        27.901,
+        27.9,
+        26.566,
+        27.701,
+        28.002,
+        27.686,
+        25.092
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "nodejs",
+      "max_ms": 80.408,
+      "median_ms": 79.332,
+      "min_ms": 77.436,
+      "p95_ms": 80.408,
+      "parameters": {
+        "iterations": 600000
+      },
+      "profile": "owasp-fips",
+      "runs": 7,
+      "samples_ms": [
+        77.436,
+        78.542,
+        79.688,
+        79.332,
+        79.858,
+        80.408,
+        77.964
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "nodejs",
+      "max_ms": 135.461,
+      "median_ms": 133.975,
+      "min_ms": 131.276,
+      "p95_ms": 135.461,
+      "parameters": {
+        "iterations": 1000000
+      },
+      "profile": "1m",
+      "runs": 7,
+      "samples_ms": [
+        131.276,
+        135.461,
+        134.822,
+        132.945,
+        133.201,
+        133.975,
+        134.951
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "java",
+      "max_ms": 40.157,
+      "median_ms": 40.07,
+      "min_ms": 40.024,
+      "p95_ms": 40.157,
+      "parameters": {
+        "cost": 10
+      },
+      "profile": "cost10",
+      "runs": 7,
+      "samples_ms": [
+        40.157,
+        40.082,
+        40.152,
+        40.07,
+        40.024,
+        40.028,
+        40.039
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "java",
+      "max_ms": 162.991,
+      "median_ms": 159.601,
+      "min_ms": 158.722,
+      "p95_ms": 162.991,
+      "parameters": {
+        "cost": 12
+      },
+      "profile": "cost12",
+      "runs": 7,
+      "samples_ms": [
+        159.055,
+        158.722,
+        158.92,
+        160.594,
+        162.991,
+        159.601,
+        160.136
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "bcrypt",
+      "language": "java",
+      "max_ms": 633.092,
+      "median_ms": 631.548,
+      "min_ms": 630.086,
+      "p95_ms": 633.092,
+      "parameters": {
+        "cost": 14
+      },
+      "profile": "cost14",
+      "runs": 7,
+      "samples_ms": [
+        633.092,
+        631.945,
+        630.086,
+        631.409,
+        631.548,
+        631.393,
+        632.388
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "java",
+      "max_ms": 27.286,
+      "median_ms": 22.767,
+      "min_ms": 20.371,
+      "p95_ms": 27.286,
+      "parameters": {
+        "memoryCost": 19456,
+        "parallelism": 1,
+        "timeCost": 2
+      },
+      "profile": "owasp-minimum",
+      "runs": 7,
+      "samples_ms": [
+        23.401,
+        27.286,
+        22.584,
+        20.83,
+        20.371,
+        22.767,
+        23.73
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "java",
+      "max_ms": 150.529,
+      "median_ms": 128.333,
+      "min_ms": 120.57,
+      "p95_ms": 150.529,
+      "parameters": {
+        "memoryCost": 65536,
+        "parallelism": 4,
+        "timeCost": 3
+      },
+      "profile": "rfc-low-memory",
+      "runs": 7,
+      "samples_ms": [
+        127.883,
+        128.333,
+        131.838,
+        136.937,
+        150.529,
+        125.61,
+        120.57
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "argon2id",
+      "language": "java",
+      "max_ms": 146.821,
+      "median_ms": 123.502,
+      "min_ms": 119.127,
+      "p95_ms": 146.821,
+      "parameters": {
+        "memoryCost": 65536,
+        "parallelism": 1,
+        "timeCost": 3
+      },
+      "profile": "single-lane-64mib",
+      "runs": 7,
+      "samples_ms": [
+        123.502,
+        123.211,
+        124.129,
+        123.103,
+        146.821,
+        124.096,
+        119.127
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "java",
+      "max_ms": 38.354,
+      "median_ms": 35.938,
+      "min_ms": 35.499,
+      "p95_ms": 38.354,
+      "parameters": {
+        "iterations": 210000
+      },
+      "profile": "210k",
+      "runs": 7,
+      "samples_ms": [
+        38.354,
+        35.768,
+        35.705,
+        36.014,
+        35.938,
+        35.499,
+        37.972
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "java",
+      "max_ms": 112.251,
+      "median_ms": 101.063,
+      "min_ms": 97.926,
+      "p95_ms": 112.251,
+      "parameters": {
+        "iterations": 600000
+      },
+      "profile": "owasp-fips",
+      "runs": 7,
+      "samples_ms": [
+        112.251,
+        105.534,
+        98.924,
+        98.772,
+        97.926,
+        101.22,
+        101.063
+      ],
+      "warmup": 2
+    },
+    {
+      "algorithm": "pbkdf2",
+      "language": "java",
+      "max_ms": 170.524,
+      "median_ms": 169.014,
+      "min_ms": 165.955,
+      "p95_ms": 170.524,
+      "parameters": {
+        "iterations": 1000000
+      },
+      "profile": "1m",
+      "runs": 7,
+      "samples_ms": [
+        165.955,
+        169.014,
+        169.919,
+        169.069,
+        170.524,
+        167.566,
+        168.135
+      ],
+      "warmup": 2
+    }
+  ]
+}

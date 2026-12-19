@@ -1,0 +1,3 @@
+python: legacy_verified=true migrated_format=$argon2id$v=19$m=65536,t=3,p=4$<salt>$<hash> wrong_password_rejected=true missing_user_dummy_verify=true
+nodejs: legacy_verified=true migrated_format=$argon2id$v=19$m=65536,t=3,p=4$<salt>$<hash> wrong_password_rejected=true missing_user_dummy_verify=true
+java: legacy_verified=true migrated_format=$argon2id$v=19$m=65536,t=3,p=4$<salt>$<hash> wrong_password_rejected=true missing_user_dummy_verify=true

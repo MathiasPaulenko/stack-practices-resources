@@ -1,0 +1,235 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-19",
+    "memory": "peak process RSS delta sampled every 5 ms; allocator noise included",
+    "runtime": "Python 3.15.2, argon2-cffi 25.1.0",
+    "timing": "fresh Python process per trial; verifier threads released together after a small-memory warmup; process startup excluded from wallMs",
+    "trialsPerCell": 3
+  },
+  "results": [
+    {
+      "concurrency": 1,
+      "memoryCostKiB": 19456,
+      "parallelism": 1,
+      "peakRssDeltaMiBMedian": 19.09,
+      "perVerificationMedianMs": 14.87,
+      "profile": "owasp-minimum",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 19.09,
+          "perVerificationMedianMs": 15.196,
+          "wallMs": 15.329
+        },
+        {
+          "peakRssDeltaMiB": 19.094,
+          "perVerificationMedianMs": 14.87,
+          "wallMs": 15.0
+        },
+        {
+          "peakRssDeltaMiB": 19.09,
+          "perVerificationMedianMs": 14.853,
+          "wallMs": 14.969
+        }
+      ],
+      "theoreticalPayloadMiB": 19.0,
+      "timeCost": 2,
+      "wallMsMedian": 15.0
+    },
+    {
+      "concurrency": 2,
+      "memoryCostKiB": 19456,
+      "parallelism": 1,
+      "peakRssDeltaMiBMedian": 38.117,
+      "perVerificationMedianMs": 16.129,
+      "profile": "owasp-minimum",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 38.125,
+          "perVerificationMedianMs": 16.004,
+          "wallMs": 16.347
+        },
+        {
+          "peakRssDeltaMiB": 38.117,
+          "perVerificationMedianMs": 16.307,
+          "wallMs": 16.601
+        },
+        {
+          "peakRssDeltaMiB": 38.113,
+          "perVerificationMedianMs": 16.129,
+          "wallMs": 16.334
+        }
+      ],
+      "theoreticalPayloadMiB": 38.0,
+      "timeCost": 2,
+      "wallMsMedian": 16.347
+    },
+    {
+      "concurrency": 4,
+      "memoryCostKiB": 19456,
+      "parallelism": 1,
+      "peakRssDeltaMiBMedian": 76.188,
+      "perVerificationMedianMs": 18.012,
+      "profile": "owasp-minimum",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 76.191,
+          "perVerificationMedianMs": 18.455,
+          "wallMs": 18.835
+        },
+        {
+          "peakRssDeltaMiB": 76.188,
+          "perVerificationMedianMs": 17.994,
+          "wallMs": 18.167
+        },
+        {
+          "peakRssDeltaMiB": 76.184,
+          "perVerificationMedianMs": 18.012,
+          "wallMs": 18.323
+        }
+      ],
+      "theoreticalPayloadMiB": 76.0,
+      "timeCost": 2,
+      "wallMsMedian": 18.323
+    },
+    {
+      "concurrency": 8,
+      "memoryCostKiB": 19456,
+      "parallelism": 1,
+      "peakRssDeltaMiBMedian": 152.312,
+      "perVerificationMedianMs": 21.611,
+      "profile": "owasp-minimum",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 152.316,
+          "perVerificationMedianMs": 21.479,
+          "wallMs": 24.233
+        },
+        {
+          "peakRssDeltaMiB": 152.312,
+          "perVerificationMedianMs": 21.611,
+          "wallMs": 22.687
+        },
+        {
+          "peakRssDeltaMiB": 147.312,
+          "perVerificationMedianMs": 22.316,
+          "wallMs": 23.077
+        }
+      ],
+      "theoreticalPayloadMiB": 152.0,
+      "timeCost": 2,
+      "wallMsMedian": 23.077
+    },
+    {
+      "concurrency": 1,
+      "memoryCostKiB": 65536,
+      "parallelism": 4,
+      "peakRssDeltaMiBMedian": 64.164,
+      "perVerificationMedianMs": 27.445,
+      "profile": "rfc-low-memory",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 64.164,
+          "perVerificationMedianMs": 26.789,
+          "wallMs": 26.887
+        },
+        {
+          "peakRssDeltaMiB": 64.156,
+          "perVerificationMedianMs": 27.445,
+          "wallMs": 27.527
+        },
+        {
+          "peakRssDeltaMiB": 64.168,
+          "perVerificationMedianMs": 28.024,
+          "wallMs": 28.118
+        }
+      ],
+      "theoreticalPayloadMiB": 64.0,
+      "timeCost": 3,
+      "wallMsMedian": 27.527
+    },
+    {
+      "concurrency": 2,
+      "memoryCostKiB": 65536,
+      "parallelism": 4,
+      "peakRssDeltaMiBMedian": 128.273,
+      "perVerificationMedianMs": 35.784,
+      "profile": "rfc-low-memory",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 128.277,
+          "perVerificationMedianMs": 33.877,
+          "wallMs": 34.259
+        },
+        {
+          "peakRssDeltaMiB": 128.273,
+          "perVerificationMedianMs": 43.506,
+          "wallMs": 43.952
+        },
+        {
+          "peakRssDeltaMiB": 128.266,
+          "perVerificationMedianMs": 35.784,
+          "wallMs": 36.066
+        }
+      ],
+      "theoreticalPayloadMiB": 128.0,
+      "timeCost": 3,
+      "wallMsMedian": 36.066
+    },
+    {
+      "concurrency": 4,
+      "memoryCostKiB": 65536,
+      "parallelism": 4,
+      "peakRssDeltaMiBMedian": 256.496,
+      "perVerificationMedianMs": 54.968,
+      "profile": "rfc-low-memory",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 256.512,
+          "perVerificationMedianMs": 53.735,
+          "wallMs": 53.989
+        },
+        {
+          "peakRssDeltaMiB": 256.488,
+          "perVerificationMedianMs": 54.968,
+          "wallMs": 55.257
+        },
+        {
+          "peakRssDeltaMiB": 256.496,
+          "perVerificationMedianMs": 56.219,
+          "wallMs": 56.507
+        }
+      ],
+      "theoreticalPayloadMiB": 256.0,
+      "timeCost": 3,
+      "wallMsMedian": 55.257
+    },
+    {
+      "concurrency": 8,
+      "memoryCostKiB": 65536,
+      "parallelism": 4,
+      "peakRssDeltaMiBMedian": 513.082,
+      "perVerificationMedianMs": 108.803,
+      "profile": "rfc-low-memory",
+      "rawSamples": [
+        {
+          "peakRssDeltaMiB": 513.082,
+          "perVerificationMedianMs": 107.493,
+          "wallMs": 108.123
+        },
+        {
+          "peakRssDeltaMiB": 512.988,
+          "perVerificationMedianMs": 109.437,
+          "wallMs": 110.064
+        },
+        {
+          "peakRssDeltaMiB": 513.258,
+          "perVerificationMedianMs": 108.803,
+          "wallMs": 109.581
+        }
+      ],
+      "theoreticalPayloadMiB": 512.0,
+      "timeCost": 3,
+      "wallMsMedian": 109.581
+    }
+  ]
+}

@@ -1,21 +1,25 @@
 import bcrypt
-import time
+
+COST = 12
 
 
-def hash_password(password: bytes) -> bytes:
-    salt = bcrypt.gensalt(rounds=12)
-    return bcrypt.hashpw(password, salt)
+def hash_password(password: str) -> str:
+    password_bytes = password.encode("utf-8")
+    salt = bcrypt.gensalt(rounds=COST)
+    return bcrypt.hashpw(password_bytes, salt).decode("ascii")
 
 
-def verify_password(password: bytes, hashed: bytes) -> bool:
-    return bcrypt.checkpw(password, hashed)
+def verify_password(password: str, stored_hash: str) -> bool:
+    try:
+        return bcrypt.checkpw(
+            password.encode("utf-8"), stored_hash.encode("ascii")
+        )
+    except ValueError:
+        return False
 
 
 if __name__ == "__main__":
-    password = b"supersecret"
-    start = time.perf_counter()
-    hashed = hash_password(password)
-    elapsed_ms = (time.perf_counter() - start) * 1000
-    print(f"bcrypt hash: {hashed.decode()}")
-    print(f"hash time: {elapsed_ms:.2f} ms")
-    print(f"verify: {verify_password(password, hashed)}")
+    stored = hash_password("supersecret")
+    print(f"stored format: {stored[:7]}... cost={stored.split('$')[2]} salt+hash embedded")
+    print(f"verify correct: {verify_password('supersecret', stored)}")
+    print(f"verify wrong: {verify_password('wrong-password', stored)}")

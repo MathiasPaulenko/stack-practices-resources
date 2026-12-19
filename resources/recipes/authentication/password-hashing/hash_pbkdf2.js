@@ -1,27 +1,48 @@
-const crypto = require('crypto');
+const crypto = require('node:crypto');
+const { promisify } = require('node:util');
 
+const pbkdf2 = promisify(crypto.pbkdf2);
 const ITERATIONS = 600_000;
-const KEYLEN = 32;
+const KEY_LENGTH = 32;
 const DIGEST = 'sha256';
 
-function hashPassword(password) {
+async function hashPassword(password) {
   const salt = crypto.randomBytes(16);
-  const key = crypto.pbkdf2Sync(password, salt, ITERATIONS, KEYLEN, DIGEST);
+  const key = await pbkdf2(password, salt, ITERATIONS, KEY_LENGTH, DIGEST);
   return `pbkdf2_sha256$${ITERATIONS}$${salt.toString('hex')}$${key.toString('hex')}`;
 }
 
-function verifyPassword(stored, password) {
-  const [_, iters, saltHex, hashHex] = stored.split('$');
-  const salt = Buffer.from(saltHex, 'hex');
-  const expected = Buffer.from(hashHex, 'hex');
-  const derived = crypto.pbkdf2Sync(password, salt, parseInt(iters, 10), expected.length, DIGEST);
-  return crypto.timingSafeEqual(derived, expected);
+async function verifyPassword(password, storedHash) {
+  try {
+    const [scheme, iterations, saltHex, keyHex] = storedHash.split('$');
+    if (scheme !== 'pbkdf2_sha256') return false;
+    const salt = Buffer.from(saltHex, 'hex');
+    const expected = Buffer.from(keyHex, 'hex');
+    const derived = await pbkdf2(
+      password,
+      salt,
+      Number.parseInt(iterations, 10),
+      expected.length,
+      DIGEST,
+    );
+    return derived.length === expected.length && crypto.timingSafeEqual(derived, expected);
+  } catch {
+    return false;
+  }
 }
 
-const password = 'supersecret';
-const start = Date.now();
-const stored = hashPassword(password);
-const hashMs = Date.now() - start;
-console.log(`PBKDF2 stored: ${stored}`);
-console.log(`hash time: ${hashMs} ms`);
-console.log(`verify: ${verifyPassword(stored, password)}`);
+async function main() {
+  const stored = await hashPassword('supersecret');
+  console.log(`stored format: pbkdf2_sha256$${ITERATIONS}$<128-bit-salt>$<256-bit-key>`);
+  console.log(`verify correct: ${await verifyPassword('supersecret', stored)}`);
+  console.log(`verify wrong: ${await verifyPassword('wrong-password', stored)}`);
+}
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { hashPassword, verifyPassword };

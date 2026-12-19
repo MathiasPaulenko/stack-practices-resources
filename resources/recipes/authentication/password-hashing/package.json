@@ -6,10 +6,17 @@
   "scripts": {
     "bcrypt": "node hash_bcrypt.js",
     "argon2": "node hash_argon2.js",
-    "pbkdf2": "node hash_pbkdf2.js"
+    "pbkdf2": "node hash_pbkdf2.js",
+    "verify": "node verify_vectors.js",
+    "migration": "node migration_demo.js --output ./migration-node.json",
+    "benchmark": "node benchmark_passwords.js"
   },
   "dependencies": {
-    "bcrypt": "^5.1.1",
-    "argon2": "^0.40.1"
+    "bcrypt": "6.0.0",
+    "argon2": "0.45.2"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true,
+    "argon2@0.45.2": true
   }
 }
