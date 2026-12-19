@@ -15,6 +15,7 @@ Implementaciones ejecutables y experimentos de fallo que acompañan a [Patrón I
 | `FailureMatrix.java` | Java | La misma matriz de fallos con un contexto tipado `Map<String, Double>` |
 | `TypeMismatchBroken.java` | Java | Archivo intencionadamente inválido usado para capturar el rechazo de tipos de javac en compilación |
 | `verify.py` | Python | Ejecuta todos los ejemplos, verifica las salidas estables y regenera `outputs/failure-matrix.txt` |
+| `generate_pipeline_map.py` | Python | Genera los SVG localizados desktop/mobile del pipeline usados por el artículo |
 | `outputs/failure-matrix.txt` | Evidencia | Salidas registradas de la matriz de fallos en el entorno documentado |
 
 ## Ejecutarlo todo
@@ -32,6 +33,12 @@ python interpreter_pattern.py        # 8
 node interpreter-pattern.js          # 8
 javac InterpreterPattern.java && java InterpreterPattern   # 8.0
 npx tsx config-dsl.ts                # líneas OK/OK/Alice/OK
+```
+
+Para regenerar el diagrama del artículo, pasa explícitamente el directorio de assets web:
+
+```bash
+python generate_pipeline_map.py /path/to/stack-practices-web/public/assets/images
 ```
 
 Las filas de recursión informan la primera sonda fallida dentro de una escalera fija de profundidades (100, 500, 1000, ... 32000 nodos `Add` anidados), no un límite de stack portable. Demuestran el comportamiento de fallo en el entorno registrado; los umbrales exactos varían con la versión del runtime, la configuración del stack y el estado del proceso.

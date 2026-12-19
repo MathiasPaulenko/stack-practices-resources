@@ -15,6 +15,7 @@ Runnable implementations and failure-mode experiments accompanying [Interpreter 
 | `FailureMatrix.java` | Java | The same failure matrix with typed `Map<String, Double>` context |
 | `TypeMismatchBroken.java` | Java | Intentionally invalid file used to capture javac's compile-time type rejection |
 | `verify.py` | Python | Runs every example, verifies the stable outputs and regenerates `outputs/failure-matrix.txt` |
+| `generate_pipeline_map.py` | Python | Generates the localized desktop/mobile pipeline SVGs used by the article |
 | `outputs/failure-matrix.txt` | Evidence | Recorded outputs for the failure matrix in the documented environment |
 
 ## Run everything
@@ -32,6 +33,12 @@ python interpreter_pattern.py        # 8
 node interpreter-pattern.js          # 8
 javac InterpreterPattern.java && java InterpreterPattern   # 8.0
 npx tsx config-dsl.ts                # OK/OK/Alice/OK lines
+```
+
+To regenerate the article diagram, pass the web asset directory explicitly:
+
+```bash
+python generate_pipeline_map.py /path/to/stack-practices-web/public/assets/images
 ```
 
 The recursion rows report the first failing probe in a fixed depth ladder (100, 500, 1000, ... 32000 nested `Add` nodes), not a portable stack-limit constant. They demonstrate failure behavior in the recorded runtime environment; exact thresholds vary with runtime version, stack settings and process state.
