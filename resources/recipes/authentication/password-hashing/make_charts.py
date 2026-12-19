@@ -153,7 +153,7 @@ def cost_chart(lang: str, mobile: bool) -> str:
         "argon2id": ["owasp-minimum", "rfc-low-memory", "single-lane-64mib"],
         "pbkdf2": ["210k", "owasp-fips", "1m"],
     }
-    width, height = (640, 1060) if mobile else (1200, 620)
+    width, height = (400, 1060) if mobile else (1200, 620)
     parts: list[str] = []
     header_bottom = add_header(parts, TEXT[lang]["cost_title"], TEXT[lang]["cost_subtitle"], width)
     min_log, max_log = math.log10(10), math.log10(1000)
@@ -191,12 +191,15 @@ def cost_chart(lang: str, mobile: bool) -> str:
                 parts.append(circle(x, y, 4.5, LANG_COLORS[language]))
 
     if mobile:
-        panel_w, panel_h = 500, 190
-        x0 = 105
+        panel_w, panel_h = 285, 190
+        x0 = 74
         top = int(header_bottom + 58)
         for index, algorithm in enumerate(("bcrypt", "argon2id", "pbkdf2")):
             draw_panel(algorithm, x0, top + index * 255, panel_w, panel_h, True)
-        legend_y = height - 96
+        last_panel_bottom = top + 2 * 255 + panel_h
+        x_axis_bottom = last_panel_bottom + 31
+        legend_y = x_axis_bottom + 42
+        height = max(height, legend_y + 96)
     else:
         panel_w, panel_h = 310, 295
         top = int(max(165, header_bottom + 58))
@@ -210,7 +213,7 @@ def cost_chart(lang: str, mobile: bool) -> str:
         parts.append(line(legend_x, legend_y - 4, legend_x + 28, legend_y - 4, LANG_COLORS[language], 3))
         parts.append(circle(legend_x + 14, legend_y - 4, 4, LANG_COLORS[language]))
         parts.append(text(legend_x + 36, legend_y, LANG_LABELS[language], 12))
-        legend_x += 135 if mobile else 155
+        legend_x += 112 if mobile else 155
     add_source(parts, TEXT[lang]["cost_source"].format(date=measured_at, runs=data["methodology"]["runs"], warmup=data["methodology"]["warmup"]), width, height)
     return svg_document(width, height, parts)
 
@@ -220,7 +223,7 @@ def concurrency_chart(lang: str, mobile: bool) -> str:
     measured_at = data["methodology"]["measuredAt"]
     rows = {(row["profile"], row["concurrency"]): row for row in data["results"]}
     concurrencies = [1, 2, 4, 8]
-    width, height = (640, 960) if mobile else (1200, 620)
+    width, height = (400, 960) if mobile else (1200, 620)
     parts: list[str] = []
     header_bottom = add_header(parts, TEXT[lang]["memory_title"], TEXT[lang]["memory_subtitle"], width)
 
@@ -270,18 +273,21 @@ def concurrency_chart(lang: str, mobile: bool) -> str:
             parts.append(text(x_positions[-1] + 9, points[-1][1] + 4, f"{final_value:.0f}", 11, color=color, weight=700))
 
     if mobile:
-        panel_w, panel_h = 470, 230
-        x0 = 105
+        panel_w, panel_h = 285, 230
+        x0 = 74
         top = int(header_bottom + 62)
+        second_panel_top = top + 345
         draw_panel(TEXT[lang]["memory_panel"], "peakRssDeltaMiBMedian", 550, x0, top, panel_w, panel_h, True)
-        draw_panel(TEXT[lang]["wall_panel"], "wallMsMedian", 120, x0, top + 345, panel_w, panel_h, False)
-        legend_y = height - 112
+        draw_panel(TEXT[lang]["wall_panel"], "wallMsMedian", 120, x0, second_panel_top, panel_w, panel_h, False)
+        x_axis_bottom = second_panel_top + panel_h + 45
+        legend_y = x_axis_bottom + 30
+        height = max(height, legend_y + 112)
     else:
         panel_w, panel_h = 455, 300
         top = int(max(165, header_bottom + 62))
         draw_panel(TEXT[lang]["memory_panel"], "peakRssDeltaMiBMedian", 550, 100, top, panel_w, panel_h, True)
         draw_panel(TEXT[lang]["wall_panel"], "wallMsMedian", 120, 690, top, panel_w, panel_h, False)
-        legend_y = height - 88
+        legend_y = height - 76
 
     legend_entries = [
         ("owasp-minimum", TEXT[lang]["owasp"], PROFILE_COLORS["owasp-minimum"], None),
@@ -290,11 +296,14 @@ def concurrency_chart(lang: str, mobile: bool) -> str:
     ]
     for index, (_, label, color, dash) in enumerate(legend_entries):
         if mobile:
-            legend_x = 42
+            legend_x = 34
             item_y = legend_y + index * 20
-        else:
+        elif index < 2:
             legend_x = 42 + index * 390
             item_y = legend_y
+        else:
+            legend_x = 42
+            item_y = legend_y + 27
         parts.append(line(legend_x, item_y - 4, legend_x + 28, item_y - 4, color, 3 if dash is None else 2, dash))
         if dash is None:
             parts.append(circle(legend_x + 14, item_y - 4, 4, color))
