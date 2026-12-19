@@ -126,12 +126,54 @@ def main() -> None:
         ["8"],
     )
 
+    expect_output(
+        "python verbatim missing-variable default",
+        require_success([
+            sys.executable,
+            "-c",
+            "import interpreter_pattern; print(interpreter_pattern.Variable('missing').interpret({}))",
+        ]),
+        ["0"],
+    )
+    javascript_probe = (
+        "const fs=require('fs');"
+        "const vm=require('vm');"
+        "const logs=[];"
+        "const sandbox={console:{log:(value)=>logs.push(String(value))}};"
+        "vm.runInNewContext(fs.readFileSync('interpreter-pattern.js','utf8'),sandbox);"
+        "vm.runInNewContext('console.log(new Variable(\"missing\").interpret({}))',sandbox);"
+        "console.log(logs[logs.length-1]);"
+    )
+    expect_output(
+        "javascript verbatim missing-variable default",
+        require_success(["node", "-e", javascript_probe]),
+        ["0"],
+    )
+
     with tempfile.TemporaryDirectory() as temp_dir:
         require_success(["javac", "-d", temp_dir, "InterpreterPattern.java"])
         expect_output(
             "java arithmetic example",
             require_success(["java", "-cp", temp_dir, "InterpreterPattern"]),
             ["8.0"],
+        )
+        probe_source = Path(temp_dir) / "MissingVariableProbe.java"
+        probe_source.write_text(
+            """import java.util.Map;
+
+public class MissingVariableProbe {
+    public static void main(String[] args) {
+        System.out.println(new InterpreterPattern.Variable(\"missing\").interpret(Map.of()));
+    }
+}
+""",
+            encoding="utf-8",
+        )
+        require_success(["javac", "-cp", temp_dir, "-d", temp_dir, str(probe_source)])
+        expect_output(
+            "java verbatim missing-variable default",
+            require_success(["java", "-cp", temp_dir, "MissingVariableProbe"]),
+            ["0.0"],
         )
 
     expect_output(
