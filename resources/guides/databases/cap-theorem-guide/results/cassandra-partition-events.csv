@@ -1,0 +1,14 @@
+experiment,event,elapsed_s,actor,operation,consistency,result,value,notes,measured_at
+cassandra,partition-start,0.23,network,disconnect,n/a,success,,cap-cassandra3 isolated from cap_cassandranet,2026-12-19T06:31:03.460Z
+cassandra,majority-one-write,19.53,cap-cassandra1,write,ONE,success,majority-write,accepted with one local acknowledgment even though cap-cassandra3 cannot be reached,2026-12-19T06:31:22.750Z
+cassandra,minority-one-write,21.07,cap-cassandra3,write,ONE,success,minority-write,also accepted: availability on both sides creates divergence,2026-12-19T06:31:24.296Z
+cassandra,majority-one-read,21.40,cap-cassandra1,read,ONE,success,majority-write,the majority side sees its own acknowledged write,2026-12-19T06:31:24.622Z
+cassandra,minority-one-read,21.74,cap-cassandra3,read,ONE,success,minority-write,the isolated side sees a different acknowledged write,2026-12-19T06:31:24.966Z
+cassandra,minority-quorum-write,22.06,cap-cassandra3,write,QUORUM,unavailable,,"QUORUM needs two of three replicas, so the isolated side cannot confirm it; the probe uses a separate key because a timed-out write can still land on a replica",2026-12-19T06:31:25.287Z
+cassandra,majority-quorum-read,22.38,cap-cassandra1,read,QUORUM,success,majority-write,the two-node side can intersect replicas and serve quorum reads,2026-12-19T06:31:25.607Z
+cassandra,partition-heal,22.49,network,connect,n/a,success,,cap-cassandra3 reconnected,2026-12-19T06:31:25.715Z
+cassandra,post-heal-majority-read,25.83,cap-cassandra1,read,ONE,success,majority-write,reconnecting the network does not by itself decide which write survives,2026-12-19T06:31:29.058Z
+cassandra,post-heal-minority-read,26.17,cap-cassandra3,read,ONE,success,minority-write,the two sides can still disagree until anti-entropy or repair reconciles replicas,2026-12-19T06:31:29.391Z
+cassandra,nodetool-repair,27.96,cap-cassandra1,repair,anti-entropy,success,,anti-entropy repair exchanges the divergent replicas; Cassandra then applies last-write-wins by timestamp,2026-12-19T06:31:31.184Z
+cassandra,final-cap-cassandra1-read,28.30,cap-cassandra1,read,ONE,success,minority-write,after repair both sides should resolve to the write with the later timestamp,2026-12-19T06:31:31.527Z
+cassandra,final-cap-cassandra3-read,28.65,cap-cassandra3,read,ONE,success,minority-write,after repair both sides should resolve to the write with the later timestamp,2026-12-19T06:31:31.875Z

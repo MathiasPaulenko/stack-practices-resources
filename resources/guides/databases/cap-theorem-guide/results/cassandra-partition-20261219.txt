@@ -1,0 +1,132 @@
+CAP theorem evidence transcript: Cassandra partition
+measuredAt: 2026-12-19T06:27:32.422Z
+image: cassandra:5.0.3
+schema: SimpleStrategy RF=3 on three local Docker nodes
+scope: local Docker evidence, not a production benchmark
+note: explicit write timestamps make the last-write-wins outcome inspectable; they are harness controls, not an application recommendation
+
+cluster reset: docker compose down -v --remove-orphans (lab containers only)
+cluster ready: 3 nodes UN in nodetool status
+
+schema applied and partition_register truncated
+Consistency level set to ONE.
+
+[0.23s] $ docker network disconnect cap_cassandranet cap-cassandra3
+exit=0
+(no output)
+partition detected on cap-cassandra3: 2 peers marked DN
+
+[19.53s] CONSISTENCY ONE; write majority-write through cap-cassandra1
+exit=0 status=success
+Consistency level set to ONE.
+note: accepted with one local acknowledgment even though cap-cassandra3 cannot be reached
+
+[21.07s] CONSISTENCY ONE; write minority-write through cap-cassandra3
+exit=0 status=success
+Consistency level set to ONE.
+note: also accepted: availability on both sides creates divergence
+
+[21.40s] CONSISTENCY ONE; read through cap-cassandra1
+exit=0 status=success
+Consistency level set to ONE.
+
+ value
+----------------
+ majority-write
+
+(1 rows)
+note: the majority side sees its own acknowledged write
+
+[21.74s] CONSISTENCY ONE; read through cap-cassandra3
+exit=0 status=success
+Consistency level set to ONE.
+
+ value
+----------------
+ minority-write
+
+(1 rows)
+note: the isolated side sees a different acknowledged write
+
+[22.06s] CONSISTENCY QUORUM; write through cap-cassandra3
+exit=2 status=unavailable
+Consistency level set to QUORUM.
+<stdin>:3:NoHostAvailable: ('Unable to complete the operation against any hosts', {<Host: 127.0.0.1:9042 dc1>: Unavailable('Error from server: code=1000 [Unavailable exception] message="Cannot achieve consistency level QUORUM" info={\'consistency\': \'QUORUM\', \'required_replicas\': 2, \'alive_replicas\': 1}')})
+note: QUORUM needs two of three replicas, so the isolated side cannot confirm it; the probe uses a separate key because a timed-out write can still land on a replica
+
+[22.38s] CONSISTENCY QUORUM; read through cap-cassandra1
+exit=0 status=success
+Consistency level set to QUORUM.
+
+ value
+----------------
+ majority-write
+
+(1 rows)
+note: the two-node side can intersect replicas and serve quorum reads
+
+[22.49s] $ docker network connect cap_cassandranet cap-cassandra3
+exit=0
+(no output)
+
+[25.83s] post-heal CONSISTENCY ONE read through cap-cassandra1
+exit=0 status=success
+Consistency level set to ONE.
+
+ value
+----------------
+ majority-write
+
+(1 rows)
+note: reconnecting the network does not by itself decide which write survives
+
+[26.17s] post-heal CONSISTENCY ONE read through cap-cassandra3
+exit=0 status=success
+Consistency level set to ONE.
+
+ value
+----------------
+ minority-write
+
+(1 rows)
+note: the two sides can still disagree until anti-entropy or repair reconciles replicas
+
+[27.96s] $ docker exec cap-cassandra1 nodetool repair caplab
+exit=0 status=success
+[2026-12-19 06:31:30,084] Starting repair command #1 (d357fb60-fb75-11f1-989c-9309b2d9c8dd), repairing keyspace caplab with repair options (parallelism: parallel, primary range: false, incremental: true, job threads: 1, ColumnFamilies: [], dataCenters: [], hosts: [], previewKind: NONE, # of ranges: 48, pull repair: false, force repair: false, optimise streams: false, ignore unreplicated keyspaces: false, repairPaxos: true, paxosOnly: false)
+[2026-12-19 06:31:30,673] Repair session d37f0b60-fb75-11f1-989c-9309b2d9c8dd for range [(-3569767812511666305,-3301631744133307477], (4545112929429489346,4998632513867322082], (-5570591968142705674,-5202248776515930356], (2982202780739868004,3286692338285836313], (-6510659592344249412,-5986229627714345554], (-8273972501205496497,-7971266600835052063], (-5202248776515930356,-4920655039830350774], (-2323486291617193402,-1958893132645043518], (-811569424289366810,-544851990793606273], (6016483918609749097,6509321928279613846], (5609453919202552743,6016483918609749097], (-7971266600835052063,-7478023835422784911], (-2936783989038532181,-2703168053176568650], (1642487020133544274,2155356324001754734], (-3961588769122011738,-3569767812511666305], (-1958893132645043518,-1668867406501164284], (-7478023835422784911,-6922142800505860974], (551189909441332015,912918009321622582], (-9140221524014066444,-8721543841103376885], (-4358911621470724529,-3961588769122011738], (3646711482917126078,3927131897527289269], (8341237657234696529,8645827425158573072], (6509321928279613846,6834155851222099892], (-6922142800505860974,-6510659592344249412], (1164997438283601205,1642487020133544274], (7429458220182499142,7909911732447679431], (4308842989219367314,4545112929429489346], (5371195388889718854,5609453919202552743], (912918009321622582,1164997438283601205], (-1668867406501164284,-1242580905220034894], (-1242580905220034894,-811569424289366810], (7909911732447679431,8341237657234696529], (-544851990793606273,-144638675368425975], (2155356324001754734,2486863667624706031], (-4920655039830350774,-4358911621470724529], (-144638675368425975,107620921354642988], (-8721543841103376885,-8273972501205496497], (-3301631744133307477,-2936783989038532181], (-2703168053176568650,-2323486291617193402], (4998632513867322082,5371195388889718854], (9055533121632357522,-9140221524014066444], (2486863667624706031,2982202780739868004], (107620921354642988,551189909441332015], (8645827425158573072,9055533121632357522], (3286692338285836313,3646711482917126078], (3927131897527289269,4308842989219367314], (6834155851222099892,7429458220182499142], (-5986229627714345554,-5570591968142705674]] finished (progress: 57%)
+[2026-12-19 06:31:30,834] Repair completed successfully
+[2026-12-19 06:31:30,834] Repair command #1 finished in 0 seconds
+[2026-12-19 06:31:30,838] condition satisfied queried for parent session status and discovered repair completed.
+[2026-12-19 06:31:30,838] Repair completed successfully
+note: anti-entropy repair exchanges the divergent replicas; Cassandra then applies last-write-wins by timestamp
+
+[28.30s] post-repair CONSISTENCY ONE read through cap-cassandra1
+exit=0 status=success
+Consistency level set to ONE.
+
+ value
+----------------
+ minority-write
+
+(1 rows)
+note: after repair both sides should resolve to the write with the later timestamp
+
+[28.65s] post-repair CONSISTENCY ONE read through cap-cassandra3
+exit=0 status=success
+Consistency level set to ONE.
+
+ value
+----------------
+ minority-write
+
+(1 rows)
+note: after repair both sides should resolve to the write with the later timestamp
+
+expectations:
+- both ONE writes were accepted: PASS
+- partition reads diverged: PASS
+- minority QUORUM write failed: PASS
+- majority QUORUM read succeeded: PASS
+- repair converged replicas: PASS
+overall: PASS

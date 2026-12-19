@@ -1,0 +1,36 @@
+contract_version: 1
+
+operation:
+  name: notification-feed-append
+  owner_service: notifications
+  invariant: Notifications may arrive late or temporarily diverge, but the service stays writeable.
+
+reads:
+  staleness_tolerance: 5m
+  read_your_writes: session-only
+  target: nearest-replica
+
+writes:
+  loss_tolerance: bounded-window
+  rejection_tolerance: unacceptable
+
+conflicts:
+  concurrent_writes_expected: true
+  mergeable: true
+  resolution: last-write-wins for mutable flags; append-only events where possible
+
+partition:
+  behavior: accept-and-reconcile
+  user_impact: A user can miss a notification briefly or see divergent read state until replicas reconcile.
+
+minimum_guarantee: eventual convergence with explicit repair and monitoring
+
+implementation:
+  system: cassandra
+  setting: RF=3; ONE for low-criticality reads/writes; QUORUM only for operations whose invariant needs replica intersection
+
+verification:
+  drill: labs/cassandra/run_cassandra_partition.py
+  evidence: results/cassandra-partition-20261219.txt
+  status: lab-verified # mechanism behavior only; the service-level invariant still needs an operation drill
+  last_verified: "2026-12-19"

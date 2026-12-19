@@ -1,0 +1,9 @@
+experiment,event,elapsed_s,actor,operation,consistency,result,value,notes,measured_at
+etcd,baseline-write,0.12,cap-etcd1,write,linearizable,success,baseline-v1,written before the partition,2026-12-19T06:15:51.861Z
+etcd,partition-start,0.36,network,disconnect,n/a,success,,cap-etcd3 isolated from cap_etcdnet,2026-12-19T06:15:52.102Z
+etcd,majority-write,1.49,cap-etcd1,write,linearizable,success,majority-v2,the two-node majority still has quorum,2026-12-19T06:15:53.226Z
+etcd,minority-linearizable-read,3.60,cap-etcd3,read,linearizable,timeout,,a linearizable read cannot be served without quorum,2026-12-19T06:15:55.341Z
+etcd,minority-serializable-read,3.71,cap-etcd3,read,serializable,success,baseline-v1,the local member answers with pre-partition state,2026-12-19T06:15:55.453Z
+etcd,minority-write,5.83,cap-etcd3,write,linearizable,timeout,,"writes require consensus, so the minority rejects work instead of diverging",2026-12-19T06:15:57.565Z
+etcd,partition-heal,5.94,network,connect,n/a,success,,cap-etcd3 reconnected,2026-12-19T06:15:57.674Z
+etcd,healed-serializable-read,8.51,cap-etcd3,read,serializable,success,majority-v2,Raft catches the minority member up after the heal,2026-12-19T06:16:00.251Z

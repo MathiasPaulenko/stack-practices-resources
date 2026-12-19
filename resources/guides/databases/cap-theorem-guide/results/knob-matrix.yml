@@ -1,0 +1,61 @@
+methodology:
+  checkedAt: "2026-12-19"
+  statusLegend:
+    lab-verified: behavior was exercised in this companion repository on the checked date
+    docs-verified: guarantee and setting were checked against primary vendor documentation, but not exercised in this lab
+  caveat: Local Docker evidence is not a cloud or production benchmark.
+
+systems:
+  - system: postgresql
+    knob: synchronous_commit + synchronous_standby_names
+    stronger_setting: synchronous_commit = on or remote_apply with at least one synchronous standby
+    weaker_setting: asynchronous streaming replication or synchronous_commit = off/local for selected transactions
+    partition_behavior: a primary configured to wait for a synchronous standby can block commits when that confirmation cannot arrive
+    guarantee_limit: on waits for standby WAL flush, not standby replay; remote_apply is the setting that waits until the change is visible to standby reads
+    verification: docs-verified
+    source: https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION
+
+  - system: mongodb
+    knob: writeConcern + readConcern + readPreference
+    stronger_setting: w majority writes plus linearizable read concern on the primary for a uniquely identified document, with maxTimeMS
+    weaker_setting: local read concern and secondaryPreferred reads
+    partition_behavior: majority-acknowledged writes and linearizable reads can wait or fail when a majority is unavailable; secondary reads can keep serving stale data
+    guarantee_limit: linearizable read concern is primary-only and its documented guarantee applies to a single uniquely identified document
+    verification: docs-verified
+    source: https://www.mongodb.com/docs/manual/reference/read-concern-linearizable/
+
+  - system: cassandra
+    knob: per-operation consistency level
+    stronger_setting: QUORUM or LOCAL_QUORUM reads and writes when replica intersection is enough; SERIAL or LOCAL_SERIAL only for lightweight transactions
+    weaker_setting: ONE or LOCAL_ONE
+    partition_behavior: ONE can remain writeable on both sides of a partition; QUORUM cannot be confirmed by a side that cannot reach enough replicas
+    guarantee_limit: R+W>N creates replica intersection for ordinary reads and writes; it is not linearizability under concurrent writes. Cassandra documents linearizable consistency through lightweight transactions using Paxos
+    verification: lab-verified
+    source: https://cassandra.apache.org/doc/stable/cassandra/architecture/guarantees.html
+
+  - system: etcd
+    knob: linearizable versus serializable reads
+    stronger_setting: default linearizable reads and quorum writes
+    weaker_setting: serializable reads through etcdctl --consistency=s or the serializable RangeRequest flag
+    partition_behavior: without quorum, writes and linearizable reads fail; a member can still answer serializable reads from local state
+    guarantee_limit: serializable reads are member-local and may be stale; they are not a cheaper strong read
+    verification: lab-verified
+    source: https://etcd.io/docs/v3.5/learning/api_guarantees/
+
+  - system: azure-cosmos-db
+    knob: account/request consistency level
+    stronger_setting: strong or bounded staleness where supported by the account topology
+    weaker_setting: session, consistent prefix, or eventual
+    partition_behavior: weaker levels preserve availability and lower latency; stronger levels increase coordination cost and can reduce availability during failures
+    guarantee_limit: exact multi-region behavior depends on account replication configuration; do not infer it from the level name alone
+    verification: docs-verified
+    source: https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels
+
+  - system: dynamodb
+    knob: ConsistentRead on reads; global-table replication mode is a separate design decision
+    stronger_setting: strongly consistent read in the same Region
+    weaker_setting: eventually consistent read
+    partition_behavior: strong reads cost more capacity and can fail where eventual reads would continue serving older data
+    guarantee_limit: DynamoDB global tables are multi-Region and eventually consistent; a same-Region strong read does not make a global table globally linearizable
+    verification: docs-verified
+    source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html

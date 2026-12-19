@@ -1,0 +1,36 @@
+contract_version: 1
+
+operation:
+  name: payment-ledger-debit
+  owner_service: payments
+  invariant: A confirmed debit is never lost, duplicated, or visible as a different balance.
+
+reads:
+  staleness_tolerance: 0s
+  read_your_writes: required
+  target: primary
+
+writes:
+  loss_tolerance: none
+  rejection_tolerance: reject-and-retry
+
+conflicts:
+  concurrent_writes_expected: true
+  mergeable: false
+  resolution: reject-and-retry
+
+partition:
+  behavior: reject-write
+  user_impact: The payment attempt fails visibly and the user can retry; no money movement is acknowledged twice.
+
+minimum_guarantee: serializable transaction on the ledger, with read-your-writes for the payer
+
+implementation:
+  system: postgresql
+  setting: primary transaction; synchronous replication for durability; no balance reads from asynchronous replicas
+
+verification:
+  drill: database failover and replication-lag game day owned by the payments team
+  evidence: ""
+  status: docs-verified
+  last_verified: null

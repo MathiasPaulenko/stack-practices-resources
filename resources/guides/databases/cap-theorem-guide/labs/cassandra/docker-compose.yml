@@ -1,0 +1,58 @@
+name: cap-cassandra-lab
+
+x-cassandra-environment: &cassandra-environment
+  CASSANDRA_CLUSTER_NAME: cap-partition-lab
+  CASSANDRA_SEEDS: cap-cassandra1
+  CASSANDRA_DC: dc1
+  CASSANDRA_RACK: rack1
+  CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+  MAX_HEAP_SIZE: 512M
+  HEAP_NEWSIZE: 128M
+
+services:
+  cassandra1:
+    image: cassandra:5.0.3
+    container_name: cap-cassandra1
+    networks: [cassandranet]
+    environment: *cassandra-environment
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local;' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+  cassandra2:
+    image: cassandra:5.0.3
+    container_name: cap-cassandra2
+    networks: [cassandranet]
+    environment: *cassandra-environment
+    depends_on:
+      cassandra1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local;' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+  cassandra3:
+    image: cassandra:5.0.3
+    container_name: cap-cassandra3
+    networks: [cassandranet]
+    environment: *cassandra-environment
+    depends_on:
+      cassandra2:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local;' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+networks:
+  cassandranet:
+    name: cap_cassandranet
+    driver: bridge

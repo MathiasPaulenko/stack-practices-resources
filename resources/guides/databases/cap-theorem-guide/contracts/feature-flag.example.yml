@@ -1,0 +1,36 @@
+contract_version: 1
+
+operation:
+  name: feature-flag-publish
+  owner_service: platform
+  invariant: A rollback or rollout flag must not split into two durable truths across the control plane.
+
+reads:
+  staleness_tolerance: 5s
+  read_your_writes: required-for-operators
+  target: quorum-linearizable
+
+writes:
+  loss_tolerance: none
+  rejection_tolerance: reject-and-retry
+
+conflicts:
+  concurrent_writes_expected: false
+  mergeable: false
+  resolution: reject-and-retry
+
+partition:
+  behavior: reject-write
+  user_impact: Operators cannot change the flag while the control plane is partitioned; running services keep their last valid configuration.
+
+minimum_guarantee: linearizable write visibility for control-plane changes
+
+implementation:
+  system: etcd
+  setting: linearizable operator reads and quorum writes; serializable reads only for non-critical dashboard fanout
+
+verification:
+  drill: labs/etcd/run_etcd_partition.py
+  evidence: results/etcd-partition-20261219.txt
+  status: lab-verified # mechanism behavior only; the service-level invariant still needs an operation drill
+  last_verified: "2026-12-19"

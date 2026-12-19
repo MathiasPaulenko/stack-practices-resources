@@ -1,0 +1,38 @@
+# Consistency contract for one operation.
+# Fill this before choosing CP, AP, or a database-specific consistency knob.
+contract_version: 1
+
+operation:
+  name: ""
+  owner_service: ""
+  invariant: ""
+
+reads:
+  staleness_tolerance: ""       # examples: 0s, 5s, 5m, unknown
+  read_your_writes: ""          # required / session-only / not-required
+  target: ""                    # primary / quorum / nearest-replica / cache
+
+writes:
+  loss_tolerance: ""            # none / single-write / bounded-window / best-effort
+  rejection_tolerance: ""       # reject-and-retry / queue / degrade / unacceptable
+
+conflicts:
+  concurrent_writes_expected: null
+  mergeable: null               # true only when a real merge rule exists
+  resolution: ""                # reject-and-retry / crdt / last-write-wins / manual
+
+partition:
+  behavior: ""                  # reject-write / accept-and-reconcile / serve-stale
+  user_impact: ""
+
+minimum_guarantee: ""           # linearizable / serializable transaction / read-your-writes / bounded-staleness / eventual
+
+implementation:
+  system: ""
+  setting: ""
+
+verification:
+  drill: ""                     # script or game-day procedure that exercises the choice
+  evidence: ""                  # transcript, metrics file, incident review, or empty if docs-only
+  status: unverified            # unverified / docs-verified / lab-verified / production-verified
+  last_verified: null

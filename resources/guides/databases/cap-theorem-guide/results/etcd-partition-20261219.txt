@@ -1,0 +1,57 @@
+CAP theorem evidence transcript: etcd partition
+measuredAt: 2026-12-19T06:15:40.393Z
+image: gcr.io/etcd-development/etcd:v3.5.16
+scope: local Docker evidence, not a production benchmark
+
+cluster reset: docker compose down -v --remove-orphans (lab containers only)
+cluster ready: 3 healthy endpoints
+
+[0.12s] $ docker exec cap-etcd1 etcdctl put cap-lab/register baseline-v1
+exit=0 status=success
+OK
+note: written before the partition
+
+[0.36s] $ docker network disconnect cap_etcdnet cap-etcd3
+exit=0
+(no output)
+
+[1.49s] $ docker exec cap-etcd1 etcdctl put cap-lab/register majority-v2
+exit=0 status=success
+OK
+note: the two-node majority still has quorum
+
+[3.60s] $ docker exec cap-etcd3 etcdctl --command-timeout=2s get cap-lab/register
+exit=1 status=timeout
+{"level":"warn","ts":"2026-12-19T06:15:55.319734Z","logger":"etcd-client","caller":"v3@v3.5.16/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc00062c1e0/127.0.0.1:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded"}
+Error: context deadline exceeded
+note: a linearizable read cannot be served without quorum
+
+[3.71s] $ docker exec cap-etcd3 etcdctl --command-timeout=2s get cap-lab/register --consistency=s
+exit=0 status=success
+cap-lab/register
+baseline-v1
+note: the local member answers with pre-partition state
+
+[5.83s] $ docker exec cap-etcd3 etcdctl --command-timeout=2s put cap-lab/isolated-write nope
+exit=1 status=timeout
+{"level":"warn","ts":"2026-12-19T06:15:57.541749Z","logger":"etcd-client","caller":"v3@v3.5.16/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc00033e000/127.0.0.1:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded"}
+Error: context deadline exceeded
+note: writes require consensus, so the minority rejects work instead of diverging
+
+[5.94s] $ docker network connect cap_etcdnet cap-etcd3
+exit=0
+(no output)
+
+[8.51s] $ docker exec cap-etcd3 etcdctl get cap-lab/register --consistency=s
+exit=0 status=success
+cap-lab/register
+majority-v2
+note: Raft catches the minority member up after the heal
+
+expectations:
+- majority write succeeded: PASS
+- minority linearizable read failed: PASS
+- minority serializable read was stale: PASS
+- minority write failed: PASS
+- healed read converged: PASS
+overall: PASS

@@ -1,0 +1,36 @@
+contract_version: 1
+
+operation:
+  name: session-cart-update
+  owner_service: storefront
+  invariant: A shopper should not lose the cart they just edited; brief cross-device divergence is acceptable.
+
+reads:
+  staleness_tolerance: 30s
+  read_your_writes: session-only
+  target: nearest-replica-or-cache
+
+writes:
+  loss_tolerance: single-write
+  rejection_tolerance: queue
+
+conflicts:
+  concurrent_writes_expected: true
+  mergeable: true
+  resolution: merge item sets and quantities; manual recovery only for payment-adjacent corruption
+
+partition:
+  behavior: accept-and-reconcile
+  user_impact: The cart stays editable; a rare merge can resurrect or drop an item and must be correctable.
+
+minimum_guarantee: read-your-writes within the session, eventual convergence across replicas
+
+implementation:
+  system: redis-or-session-store
+  setting: session affinity or client-side session token; asynchronous replication accepted
+
+verification:
+  drill: failover test with the owning session-store deployment
+  evidence: ""
+  status: docs-verified
+  last_verified: null

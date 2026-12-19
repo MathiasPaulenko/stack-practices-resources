@@ -1,0 +1,36 @@
+contract_version: 1
+
+operation:
+  name: inventory-reserve
+  owner_service: checkout
+  invariant: One unit of stock can be reserved only once.
+
+reads:
+  staleness_tolerance: 0s
+  read_your_writes: required
+  target: quorum-linearizable
+
+writes:
+  loss_tolerance: none
+  rejection_tolerance: reject-and-retry
+
+conflicts:
+  concurrent_writes_expected: true
+  mergeable: false
+  resolution: compare-and-set-or-reject
+
+partition:
+  behavior: reject-write
+  user_impact: Checkout pauses or asks the customer to retry; the store does not oversell during the partition.
+
+minimum_guarantee: linearizable compare-and-set
+
+implementation:
+  system: etcd
+  setting: linearizable reads and quorum writes through Raft
+
+verification:
+  drill: labs/etcd/run_etcd_partition.py
+  evidence: results/etcd-partition-20261219.txt
+  status: lab-verified # mechanism behavior only; the service-level invariant still needs an operation drill
+  last_verified: "2026-12-19"

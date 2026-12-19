@@ -4,10 +4,12 @@
 // readPreference = which node serves the read.
 
 // CP-leaning: linearizable read of a majority-committed write.
-// During a partition that costs availability: if no majority is
-// reachable, the write waits and eventually fails with wtimeout.
+// Linearizable reads run on the primary and the guarantee applies to a
+// uniquely identified single document. During a partition the matching
+// write can wait and eventually fail with wtimeout if no majority is reachable.
 db.accounts.find({ _id: accountId })
-  .readConcern('linearizable');
+  .readConcern('linearizable')
+  .maxTimeMS(5000);
 
 db.accounts.updateOne(
   { _id: accountId },
@@ -20,7 +22,7 @@ db.accounts.updateOne(
 // stays up and may serve data a few seconds old.
 db.events.find({ userId: userId })
   .readConcern('local')
-  .readPreference('secondaryPreferred');
+  .readPref('secondaryPreferred');
 
 // Session reads: cheap read-your-writes for the current session.
 const session = db.getMongo().startSession({ causalConsistency: true });
