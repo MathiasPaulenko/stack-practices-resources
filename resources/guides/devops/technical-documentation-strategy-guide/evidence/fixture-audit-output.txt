@@ -1,0 +1,19 @@
+Docs drift audit: scratch/fixture-repo
+As of: 2025-10-01T00:00:00Z
+Window: last 120 days; stale threshold: 180 days
+
+Code/docs co-change
+  commits analyzed: 4
+  code commits: 3
+  code+docs commits: 2 (66.7%)
+  code+non-release docs commits: 1 (33.3%)
+
+Documentation inventory
+  files: 3
+  release-note files excluded: 1
+  owned: 2 (66.7%)
+  stale: 1 (33.3%)
+
+Needs attention
+  README.md - stale 264d
+  docs/guide.md - 61d, unowned

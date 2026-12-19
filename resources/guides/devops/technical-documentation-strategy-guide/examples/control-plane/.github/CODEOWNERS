@@ -1,0 +1,10 @@
+# Replace the placeholder team handles before requiring these reviews.
+# Later rules win when several patterns match the same file.
+
+/README.md @service-team
+/docs/ @service-team
+/docs/runbook.md @oncall
+/docs/adr/ @service-tech-lead
+/api/ @api-owners
+/tools/docs/ @service-team
+/.github/workflows/docs-control.yml @service-team

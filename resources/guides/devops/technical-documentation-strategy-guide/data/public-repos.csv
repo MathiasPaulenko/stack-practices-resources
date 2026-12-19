@@ -1,0 +1,9 @@
+repo,archetype,selection_reason
+backstage/backstage,in-tree platform monorepo,"Large platform project whose documentation and service-catalog tooling live close to the code"
+django/django,in-tree framework documentation,"Mature framework with narrative documentation maintained inside the main repository"
+fastapi/fastapi,in-tree multilingual documentation,"Framework with extensive multilingual documentation inside the main repository"
+grafana/grafana,in-tree product monorepo,"Large product monorepo with user documentation sources in the same tree"
+hashicorp/terraform,limited in-tree documentation,"Large codebase whose user documentation is mostly outside the main repository"
+kubernetes/kubernetes,split documentation,"Large codebase with project documentation split across external repositories"
+react/react,split documentation,"Large framework codebase whose primary user documentation is maintained in a separate site repository"
+microsoft/vscode,split documentation,"Large product codebase whose user documentation is maintained outside the source repository"

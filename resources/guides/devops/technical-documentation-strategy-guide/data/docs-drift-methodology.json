@@ -1,0 +1,84 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-19T03:47:48Z",
+    "prWindowStart": "2026-09-20",
+    "prWindowDays": 90,
+    "prsPerRepoTarget": 35,
+    "candidateLimitPerRepo": 60,
+    "candidateSort": "created descending; creation time is immutable, unlike update time",
+    "docsPerRepoAgeSample": 30,
+    "source": "GitHub REST API, repository default branches",
+    "documentationFileRule": "README/runbook files plus Markdown, MDX, RST, and TXT files under docs/ or documentation/; hidden, vendor, fixture, changelog, contribution meta-files, and requirements/constraints manifests excluded",
+    "releaseNoteRule": "documentation paths named release-notes or located under a releases/release-notes directory are counted separately in PR co-change and excluded from ownership, age, and staleness inventory because version notes are mostly append-only historical records",
+    "codePrRule": "merged pull requests containing at least one source file with a programming-language extension; dependency-only and lockfile-only PRs are outside the denominator",
+    "ownershipRule": "last matching CODEOWNERS rule, or an OWNERS file in the file's directory or an ancestor",
+    "caveats": [
+      "PR co-change is a proxy, not proof that the correct document was updated; the non-release rate is closer to narrative/reference maintenance but still does not verify semantic accuracy.",
+      "Release-note detection is path-based; project-specific note layouts can be missed, and narrative files under release-like paths can be misclassified.",
+      "The age sample is deterministic but not a census; it excludes detected release notes but can still mix conceptual and operational documents with different freshness expectations.",
+      "In multilingual documentation repositories, translated copies count as separate files, so inventory size and age sampling can overweight translation activity.",
+      "The eight repositories were selected manually to contrast shapes and are not a representative sample of open source.",
+      "Low in-repo documentation counts can mean split documentation repositories, not absent documentation.",
+      "Docs CI detection is lexical and can miss custom workflows or produce false positives.",
+      "A rerun with the same timestamp preserves window and age arithmetic, but inspects the default branches as they exist then; committed CSVs are the frozen snapshot."
+    ]
+  },
+  "collectionDebug": [
+    {
+      "repo": "backstage/backstage",
+      "total_merged_prs_in_window": 1032,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 20,
+      "workflow_files_inspected": 40
+    },
+    {
+      "repo": "django/django",
+      "total_merged_prs_in_window": 189,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 35,
+      "workflow_files_inspected": 22
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "total_merged_prs_in_window": 321,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 15,
+      "workflow_files_inspected": 18
+    },
+    {
+      "repo": "grafana/grafana",
+      "total_merged_prs_in_window": 5104,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 35,
+      "workflow_files_inspected": 40
+    },
+    {
+      "repo": "hashicorp/terraform",
+      "total_merged_prs_in_window": 232,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 35,
+      "workflow_files_inspected": 11
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "total_merged_prs_in_window": 1337,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 35,
+      "workflow_files_inspected": 0
+    },
+    {
+      "repo": "react/react",
+      "total_merged_prs_in_window": 180,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 35,
+      "workflow_files_inspected": 26
+    },
+    {
+      "repo": "microsoft/vscode",
+      "total_merged_prs_in_window": 7077,
+      "candidate_prs_returned": 60,
+      "meaningful_code_prs_seen": 35,
+      "workflow_files_inspected": 19
+    }
+  ]
+}

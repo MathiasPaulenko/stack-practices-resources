@@ -1,0 +1,68 @@
+name: docs-control
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-control-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  drift-guard:
+    name: Documentation drift guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Require documentation or an explicit bypass
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'docs-not-needed') }}
+        run: python tools/docs/docs_pr_guard.py --repo . --base origin/${{ github.base_ref }}
+
+      - name: Measure repository documentation drift
+        run: |
+          python tools/docs/docs_drift_audit.py --repo . --since-days 90 --stale-days 180 --format text | tee docs-drift-report.txt
+          cat docs-drift-report.txt >> "$GITHUB_STEP_SUMMARY"
+
+  markdown-quality:
+    name: Markdown quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Markdown structure
+        run: npx --yes markdownlint-cli2@0.24.2 "**/*.md"
+
+      - name: Check Markdown links
+        shell: bash
+        run: |
+          failures=0
+          while IFS= read -r -d '' file; do
+            npx --yes markdown-link-check@3.15.0 --quiet "$file" || failures=1
+          done < <(find . -path './node_modules' -prune -o -type f -name '*.md' -print0)
+          exit "$failures"
+
+      - name: Install Vale
+        if: hashFiles('.vale.ini') != ''
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz -o /tmp/vale.tar.gz
+          mkdir -p /tmp/vale-bin
+          tar -xzf /tmp/vale.tar.gz -C /tmp/vale-bin
+          echo "/tmp/vale-bin" >> "$GITHUB_PATH"
+
+      - name: Run prose lint when the repository configures Vale
+        if: hashFiles('.vale.ini') != ''
+        shell: bash
+        run: |
+          vale sync
+          git ls-files -z '*.md' | xargs -0 -r vale
