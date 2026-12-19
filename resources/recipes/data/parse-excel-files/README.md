@@ -34,6 +34,7 @@ scripts/build_matrix.py         merges extraction transcripts into extraction-ma
 scripts/bench_op.py             one python benchmark operation per process
 scripts/bench.mjs               one javascript benchmark operation per process
 scripts/benchmark.py            subprocess matrix with external RSS sampling
+scripts/benchmark_series.py     (t, RSS) time-series capture behind the shapes chart
 scripts/javaenv.py              java launcher (mvn once for classpath, then plain java)
 scripts/run_extract_all.py      regenerate all extraction/error/quickstart evidence
 tests/test_lab.py               behavioral tests asserting the page's claims

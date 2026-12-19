@@ -190,3 +190,15 @@ def test_streaming_uses_less_memory_than_full():
         assert data["openpyxl-readonly"]["peakRssMBMax"] < data["openpyxl-normal"]["peakRssMBMax"]
     if "exceljs-stream" in data and "sheetjs-full" in data:
         assert data["exceljs-stream"]["peakRssMBMax"] < data["sheetjs-full"]["peakRssMBMax"]
+
+def test_rss_series_evidence_covers_all_ops():
+    path = RESULTS / "benchmark-rss-series.json"
+    if not path.exists():
+        pytest.skip("series not captured yet — run scripts/benchmark_series.py")
+    data = json.loads(path.read_text(encoding="utf-8"))["results"]
+    for op in ("openpyxl-normal", "openpyxl-readonly", "sheetjs-full", "exceljs-stream", "poi-full", "poi-sax"):
+        assert op in data, op
+        assert len(data[op]["series"]) > 50, op
+    # the page's core visual claim: read_only peaks far below normal mode
+    assert data["openpyxl-readonly"]["peakRssMB"] < data["openpyxl-normal"]["peakRssMB"] / 3
+

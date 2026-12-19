@@ -34,6 +34,7 @@ scripts/build_matrix.py         fusiona transcripciones de extracción en extrac
 scripts/bench_op.py             una operación de benchmark python por proceso
 scripts/bench.mjs               una operación de benchmark javascript por proceso
 scripts/benchmark.py            matriz de subprocesos con muestreo externo de RSS
+scripts/benchmark_series.py     captura de series (t, RSS) detrás del gráfico de formas
 scripts/javaenv.py              lanzador java (mvn una vez para el classpath, luego java plano)
 scripts/run_extract_all.py      regenera toda la evidencia de extracción/errores/quickstart
 tests/test_lab.py               tests comportamentales que verifican las afirmaciones de la página
