@@ -1,0 +1,44 @@
+Interpreter pattern failure-matrix evidence
+
+Environment
+- python: Python 3.15.2
+- node: v26.13.1
+- javac: javac 21.0.13.1
+- tsx: tsx v4.23.16
+
+$ python failure_matrix.py
+python missing-default: 0
+python missing-strict: KeyError('discount_rate')
+python precedence-wrong-tree: 20
+python precedence-correct-tree: 14
+python type-mismatch: TypeError: unsupported operand type(s) for +: 'int' and 'str'
+python constructor-key-own-only: 0
+python constructor-key-explicit: 7
+python recursion-first-failing-probe: depth 1000 (RecursionError)
+
+$ node failure-matrix.js
+javascript missing-default: 0
+javascript missing-strict: Unknown variable: discount_rate
+javascript precedence-wrong-tree: 20
+javascript precedence-correct-tree: 14
+javascript type-mismatch: "23" (string)
+javascript constructor-key-unguarded: function
+javascript constructor-key-guarded: Unknown variable: constructor
+javascript recursion-first-failing-probe: depth 16000 (RangeError)
+
+$ javac FailureMatrix.java && java FailureMatrix
+java missing-default: 0.0
+java missing-strict: Unknown variable: discount_rate
+java precedence-wrong-tree: 20.0
+java precedence-correct-tree: 14.0
+java type-mismatch: compile-time rejection (see TypeMismatchBroken.java)
+java constructor-key-own-only: 0.0
+java constructor-key-explicit: 7.0
+java recursion-first-failing-probe: depth 16000 (StackOverflowError)
+
+$ javac TypeMismatchBroken.java
+TypeMismatchBroken.java:11: error: incompatible types: String cannot be converted to Double
+        context.put("s", "3");
+                         ^
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+1 error

@@ -1,8 +1,8 @@
 {
-  "title": "Interpreter Pattern",
-  "title_es": "Patrón Interpreter",
-  "description": "Runnable interpreter pattern implementations in four languages: an arithmetic expression AST in Python, JavaScript and Java, plus a TypeScript config DSL with a hand-rolled parser, accompanying the Interpreter Pattern resource.",
-  "description_es": "Implementaciones ejecutables del patrón interpreter en cuatro lenguajes: un AST de expresiones aritméticas en Python, JavaScript y Java, más un DSL de configuración en TypeScript con parser artesanal, que acompañan al recurso del Patrón Interpreter.",
+  "title": "Interpreter Pattern — Companion Code",
+  "title_es": "Patrón Interpreter — Código complementario",
+  "description": "Runnable interpreter pattern implementations in Python, JavaScript, Java and TypeScript, plus a cross-language failure matrix covering missing variables, precedence, type coercion, context leakage and recursion failure probes.",
+  "description_es": "Implementaciones ejecutables del patrón interpreter en Python, JavaScript, Java y TypeScript, más una matriz de fallos cross-language sobre variables ausentes, precedencia, coerción de tipos, fugas de contexto y sondas de recursión.",
   "type": "patterns",
   "topic": "design",
   "slug": "interpreter-pattern",
@@ -18,6 +18,7 @@
     "behavioral",
     "ast",
     "dsl",
+    "failure-modes",
     "python",
     "javascript",
     "java",
@@ -28,6 +29,12 @@
     "interpreter-pattern.js",
     "InterpreterPattern.java",
     "config-dsl.ts",
+    "failure_matrix.py",
+    "failure-matrix.js",
+    "FailureMatrix.java",
+    "TypeMismatchBroken.java",
+    "verify.py",
+    "outputs/failure-matrix.txt",
     "README.md",
     "README.es.md"
   ]
