@@ -1,7 +1,8 @@
-import os
 import subprocess
 import sys
 from pathlib import Path
+
+from maven_utils import maven_binary
 
 import bcrypt
 
@@ -59,11 +60,7 @@ def node_edge_cases() -> dict[str, str]:
 
 
 def java_edge_cases() -> dict[str, str]:
-    mvn = os.environ.get("MAVEN_CMD", "mvn")
-    if "/" in mvn or "\\" in mvn:
-        mvn = str(Path(mvn).resolve())
-    if os.name == "nt" and not mvn.lower().endswith(".cmd") and Path(mvn + ".cmd").exists():
-        mvn += ".cmd"
+    mvn = maven_binary()
     result = subprocess.run(
         [mvn, "-q", "exec:java", "-Dexec.mainClass=EdgeCases"],
         cwd=ROOT,

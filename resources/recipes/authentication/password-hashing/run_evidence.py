@@ -1,10 +1,11 @@
 import json
-import os
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from maven_utils import maven_binary
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -16,11 +17,7 @@ def run(command: list[str]) -> str:
 
 
 def java_command(main_class: str, args: str = "") -> list[str]:
-    mvn = os.environ.get("MAVEN_CMD", "mvn")
-    if "/" in mvn or "\\" in mvn:
-        mvn = str(Path(mvn).resolve())
-    if os.name == "nt" and not mvn.lower().endswith(".cmd") and Path(mvn + ".cmd").exists():
-        mvn += ".cmd"
+    mvn = maven_binary()
     command = [mvn, "-q", "exec:java", f"-Dexec.mainClass={main_class}"]
     if args:
         command.append(f"-Dexec.args={args}")

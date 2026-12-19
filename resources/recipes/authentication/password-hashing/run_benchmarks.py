@@ -8,6 +8,8 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+from maven_utils import maven_binary
+
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "outputs"
 RESULTS_JSON = OUTPUT_DIR / "benchmark-results.json"
@@ -78,11 +80,7 @@ def run_one(language: str, algorithm: str, profile: str, output: Path) -> dict:
     elif language == "nodejs":
         command = ["node", str(ROOT / "benchmark_passwords.js"), *args]
     elif language == "java":
-        mvn = os.environ.get("MAVEN_CMD", "mvn")
-        if "/" in mvn or "\\" in mvn:
-            mvn = str(Path(mvn).resolve())
-        if os.name == "nt" and not mvn.lower().endswith(".cmd") and Path(mvn + ".cmd").exists():
-            mvn += ".cmd"
+        mvn = maven_binary()
         command = [
             mvn,
             "-q",

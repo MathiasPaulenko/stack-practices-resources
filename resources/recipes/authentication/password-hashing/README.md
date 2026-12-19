@@ -22,6 +22,8 @@ The measured artifacts in `outputs/` were produced with Python 3.15.2, Node.js 2
 | `hash_argon2.py` / `hash_argon2.js` / `HashArgon2.java` | Argon2id hash and verify examples |
 | `hash_pbkdf2.py` / `hash_pbkdf2.js` / `HashPBKDF2.java` | PBKDF2-HMAC-SHA-256 examples |
 | `examples/quickstart.py` / `examples/quickstart.js` / `examples/Quickstart.java` | Copyable quickstart implementations for each language |
+| `QuickstartContract.java` | Java quickstart contract checks for salt freshness, verification, and malformed inputs |
+| `maven_utils.py` | Maven executable resolution for Python harnesses on Windows |
 | `verify_vectors.py` / `verify_vectors.js` / `VerifyVectors.java` | Cross-language fixture and RFC 6070 vector checks |
 | `vectors.properties` | Shared verification fixtures |
 | `benchmark_passwords.py` / `benchmark_passwords.js` / `BenchmarkPasswords.java` | Per-runtime benchmark harness |

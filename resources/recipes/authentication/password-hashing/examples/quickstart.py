@@ -4,7 +4,7 @@ import secrets
 
 import bcrypt
 from argon2 import PasswordHasher
-from argon2.exceptions import VerificationError, VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
 argon2_hasher = PasswordHasher(
     time_cost=3,
@@ -33,7 +33,7 @@ def argon2_hash(password: str) -> str:
 def argon2_verify(password: str, stored_hash: str) -> bool:
     try:
         return argon2_hasher.verify(stored_hash, password)
-    except (VerifyMismatchError, VerificationError):
+    except (InvalidHashError, VerifyMismatchError, VerificationError):
         return False
 
 

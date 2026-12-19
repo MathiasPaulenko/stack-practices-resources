@@ -1,9 +1,13 @@
+import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-import hashlib
+import pytest
+
+from maven_utils import maven_binary
 
 ROOT = Path(__file__).resolve().parent
 
@@ -55,29 +59,176 @@ def test_benchmark_cli_emits_stable_json_schema(tmp_path):
     assert row["p95_ms"] >= row["median_ms"]
 
 
-def test_migration_demo_upgrades_legacy_md5_only_after_successful_verify(tmp_path):
-    out = tmp_path / "migration.json"
-    subprocess.run(
-        [sys.executable, str(ROOT / "migration_demo.py"), "--output", str(out)],
-        check=True,
-    )
-    result = json.loads(out.read_text(encoding="utf-8"))
+def assert_migration_result(result: dict) -> None:
     assert result["legacy_verified"] is True
     assert result["migrated_format"].startswith("$argon2id$")
     assert result["wrong_password_rejected"] is True
     assert result["missing_user_dummy_verify"] is True
 
 
-def test_edge_cases_reproduce_bcrypt_72_byte_collision():
+def test_migration_demos_upgrade_legacy_md5_only_after_successful_verify(tmp_path):
+    implementations = [
+        ("python", [sys.executable, str(ROOT / "migration_demo.py"), "--output", str(tmp_path / "python.json")], tmp_path / "python.json"),
+        ("nodejs", ["node", str(ROOT / "migration_demo.js"), "--output", str(tmp_path / "node.json")], tmp_path / "node.json"),
+        (
+            "java",
+            maven_command(
+                "-q",
+                "compile",
+                "exec:java",
+                "-Dexec.mainClass=MigrationDemo",
+                f"-Dexec.args=--output {tmp_path / 'java.json'}",
+            ),
+            tmp_path / "java.json",
+        ),
+    ]
+    for _language, command, output in implementations:
+        subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+        assert_migration_result(json.loads(output.read_text(encoding="utf-8")))
+
+
+def test_vector_suite_passes_in_all_three_runtimes():
+    expected = [
+        "pbkdf2_rfc6070_c1=pass",
+        "pbkdf2_rfc6070_c2=pass",
+        "pbkdf2_sha256_vector=pass",
+        "bcrypt_fixture_verify=pass",
+        "argon2id_fixture_verify=pass",
+    ]
+    implementations = [
+        [sys.executable, str(ROOT / "verify_vectors.py")],
+        ["node", str(ROOT / "verify_vectors.js")],
+        maven_command("-q", "compile", "exec:java", "-Dexec.mainClass=VerifyVectors"),
+    ]
+    outputs = []
+    for command in implementations:
+        result = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+        lines = result.stdout.strip().splitlines()
+        assert lines[:5] == expected
+        assert all("fail" not in line for line in lines)
+        outputs.append(lines)
+    assert "bouncycastle_default_builder_type=argon2i" in outputs[2]
+
+
+def test_edge_cases_reproduce_language_specific_boundaries():
     result = subprocess.run(
         [sys.executable, str(ROOT / "edge_cases.py")],
         check=True,
         capture_output=True,
         text=True,
     )
-    assert "bcrypt_72_byte_collision=true" in result.stdout
-    assert "distinct_passwords=true" in result.stdout
-    assert "malformed_hash_rejected=true" in result.stdout
+    rows = quickstart_contract_rows(result.stdout)
+    assert rows["python_bcrypt_long_input_accepted"] == "false"
+    assert rows["python_bcrypt_exactly_72_bytes_accepted"] == "true"
+    assert rows["python_bcrypt_72_byte_collision"] == "not-reproducible-input-rejected"
+    assert rows["python_malformed_hash_rejected"] == "true"
+    assert rows["python_unicode_roundtrip"] == "true"
+    assert rows["python_unicode_nfc_nfd_distinct"] == "true"
+    for language in ("nodejs", "java"):
+        assert rows[f"{language}_bcrypt_long_input_accepted"] == "true"
+        assert rows[f"{language}_bcrypt_72_byte_collision"] == "true"
+        assert rows[f"{language}_malformed_hash_rejected"] == "true"
+        assert rows[f"{language}_unicode_roundtrip"] == "true"
+        assert rows[f"{language}_unicode_nfc_nfd_distinct"] == "true"
+    assert rows["distinct_passwords"] == "true"
+    assert rows["bcrypt_72_byte_collision"] == "true"
+
+
+def test_reader_requirements_include_pytest():
+    requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+    assert any(line.startswith("pytest==") for line in requirements)
+
+
+def maven_command(*args: str) -> list[str]:
+    return [maven_binary(), *args]
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows PATHEXT resolution")
+def test_maven_resolution_uses_path_on_windows(monkeypatch, tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "mvn.cmd").write_text("", encoding="utf-8")
+    monkeypatch.setenv("PATH", str(bin_dir))
+    monkeypatch.delenv("MAVEN_CMD", raising=False)
+    assert Path(maven_binary()).name.lower() == "mvn.cmd"
+
+
+def quickstart_contract_rows(output: str) -> dict[str, str]:
+    rows = {}
+    for line in output.splitlines():
+        if "=" in line:
+            key, value = line.strip().split("=", 1)
+            rows[key] = value
+    return rows
+
+
+def assert_quickstart_contract(rows: dict[str, str], prefix: str) -> None:
+    assert rows[f"{prefix}_fresh"] == "true"
+    assert rows[f"{prefix}_correct"] == "true"
+    assert rows[f"{prefix}_wrong"] == "true"
+    assert rows[f"{prefix}_malformed"] == "true"
+
+
+def test_copyable_quickstarts_fresh_salts_correct_wrong_and_malformed():
+    sys.path.insert(0, str(ROOT / "examples"))
+    import quickstart
+
+    python_rows = {}
+    for prefix, hash_function, verify_function in (
+        ("bcrypt", quickstart.bcrypt_hash, quickstart.bcrypt_verify),
+        ("argon2", quickstart.argon2_hash, quickstart.argon2_verify),
+        ("pbkdf2", quickstart.pbkdf2_hash, quickstart.pbkdf2_verify),
+    ):
+        first = hash_function("supersecret")
+        second = hash_function("supersecret")
+        python_rows[f"{prefix}_fresh"] = str(first != second).lower()
+        python_rows[f"{prefix}_correct"] = str(verify_function("supersecret", first)).lower()
+        python_rows[f"{prefix}_wrong"] = str(not verify_function("wrong-password", first)).lower()
+        python_rows[f"{prefix}_malformed"] = str(not verify_function("supersecret", "not-a-hash")).lower()
+    for prefix in ("bcrypt", "argon2", "pbkdf2"):
+        assert_quickstart_contract(python_rows, prefix)
+
+    node_script = r"""
+const q = require('./examples/quickstart.js');
+(async () => {
+  for (const [prefix, hashFunction, verifyFunction] of [
+    ['bcrypt', q.bcryptHash, q.bcryptVerify],
+    ['argon2', q.argon2Hash, q.argon2Verify],
+    ['pbkdf2', q.pbkdf2Hash, q.pbkdf2Verify],
+  ]) {
+    const first = await hashFunction('supersecret');
+    const second = await hashFunction('supersecret');
+    console.log(`${prefix}_fresh=${first !== second}`);
+    console.log(`${prefix}_correct=${await verifyFunction('supersecret', first)}`);
+    console.log(`${prefix}_wrong=${!(await verifyFunction('wrong-password', first))}`);
+    console.log(`${prefix}_malformed=${!(await verifyFunction('supersecret', 'not-a-hash'))}`);
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
+"""
+    node_result = subprocess.run(
+        ["node", "-e", node_script],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    node_rows = quickstart_contract_rows(node_result.stdout)
+    for prefix in ("bcrypt", "argon2", "pbkdf2"):
+        assert_quickstart_contract(node_rows, prefix)
+
+    java_result = subprocess.run(
+        maven_command("-q", "compile", "exec:java", "-Dexec.mainClass=QuickstartContract"),
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    java_rows = quickstart_contract_rows(java_result.stdout)
+    for prefix in ("bcrypt", "argon2", "pbkdf2"):
+        assert_quickstart_contract(java_rows, prefix)
 
 def test_copyable_quickstarts_verify_correct_and_wrong_passwords():
     python_result = subprocess.run(
