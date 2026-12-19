@@ -115,11 +115,20 @@ public class FailureMatrix {
         }
     }
 
-    private static int firstFailingProbe() {
-        int[] probeDepths = {100, 500, 1_000, 2_000, 4_000, 8_000, 16_000, 32_000};
-        for (int depth : probeDepths) {
-            if (!succeedsAtDepth(depth)) {
-                return depth;
+    private static final int[] PROBE_DEPTHS = {100, 500, 1_000, 2_000, 4_000, 8_000, 16_000, 32_000};
+
+    private static boolean[] recursionLadder() {
+        boolean[] ladder = new boolean[PROBE_DEPTHS.length];
+        for (int index = 0; index < PROBE_DEPTHS.length; index++) {
+            ladder[index] = succeedsAtDepth(PROBE_DEPTHS[index]);
+        }
+        return ladder;
+    }
+
+    private static int firstFailingProbe(boolean[] ladder) {
+        for (int index = 0; index < PROBE_DEPTHS.length; index++) {
+            if (!ladder[index]) {
+                return PROBE_DEPTHS[index];
             }
         }
         throw new IllegalStateException("no recursion failure found in probe depths");
@@ -159,6 +168,15 @@ public class FailureMatrix {
         Map<String, Double> explicitConstructor = new HashMap<>();
         explicitConstructor.put("constructor", 7.0);
         System.out.println("java constructor-key-explicit: " + new Variable("constructor").interpret(explicitConstructor));
-        System.out.println("java recursion-first-failing-probe: depth " + firstFailingProbe() + " (StackOverflowError)");
+        boolean[] ladder = recursionLadder();
+        StringBuilder renderedLadder = new StringBuilder();
+        for (int index = 0; index < PROBE_DEPTHS.length; index++) {
+            if (index > 0) {
+                renderedLadder.append(",");
+            }
+            renderedLadder.append(PROBE_DEPTHS[index]).append("=").append(ladder[index] ? "ok" : "fail");
+        }
+        System.out.println("java recursion-depth-ladder: " + renderedLadder);
+        System.out.println("java recursion-first-failing-probe: depth " + firstFailingProbe(ladder) + " (StackOverflowError)");
     }
 }

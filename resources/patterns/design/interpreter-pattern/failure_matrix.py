@@ -79,9 +79,16 @@ def succeeds_at_depth(depth: int) -> bool:
         return False
 
 
-def first_failing_probe() -> int:
-    for depth in (100, 500, 1_000, 2_000, 4_000, 8_000, 16_000, 32_000):
-        if not succeeds_at_depth(depth):
+PROBE_DEPTHS = (100, 500, 1_000, 2_000, 4_000, 8_000, 16_000, 32_000)
+
+
+def recursion_ladder() -> list[tuple[int, bool]]:
+    return [(depth, succeeds_at_depth(depth)) for depth in PROBE_DEPTHS]
+
+
+def first_failing_probe(ladder: list[tuple[int, bool]]) -> int:
+    for depth, succeeded in ladder:
+        if not succeeded:
             return depth
     raise RuntimeError("no recursion failure found in probe depths")
 
@@ -112,7 +119,10 @@ def main() -> None:
 
     print(f"python constructor-key-own-only: {Variable('constructor').interpret({})}")
     print(f"python constructor-key-explicit: {Variable('constructor').interpret({'constructor': 7})}")
-    print(f"python recursion-first-failing-probe: depth {first_failing_probe()} (RecursionError)")
+    ladder = recursion_ladder()
+    rendered_ladder = ",".join(f"{depth}={'ok' if succeeded else 'fail'}" for depth, succeeded in ladder)
+    print(f"python recursion-depth-ladder: {rendered_ladder}")
+    print(f"python recursion-first-failing-probe: depth {first_failing_probe(ladder)} (RecursionError)")
 
 
 if __name__ == "__main__":

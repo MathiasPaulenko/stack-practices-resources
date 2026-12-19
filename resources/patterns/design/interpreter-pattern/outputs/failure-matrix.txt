@@ -15,6 +15,7 @@ python precedence-correct-tree: 14
 python type-mismatch: TypeError: unsupported operand type(s) for +: 'int' and 'str'
 python constructor-key-own-only: 0
 python constructor-key-explicit: 7
+python recursion-depth-ladder: 100=ok,500=ok,1000=fail,2000=fail,4000=fail,8000=fail,16000=fail,32000=fail
 python recursion-first-failing-probe: depth 1000 (RecursionError)
 
 $ node failure-matrix.js
@@ -26,6 +27,7 @@ javascript precedence-correct-tree: 14
 javascript type-mismatch: "23" (string)
 javascript constructor-key-unguarded: function
 javascript constructor-key-guarded: Unknown variable: constructor
+javascript recursion-depth-ladder: 100=ok,500=ok,1000=ok,2000=ok,4000=ok,8000=ok,16000=fail,32000=fail
 javascript recursion-first-failing-probe: depth 16000 (RangeError)
 
 $ javac FailureMatrix.java && java FailureMatrix
@@ -37,6 +39,7 @@ java precedence-correct-tree: 14.0
 java type-mismatch: compile-time rejection (see TypeMismatchBroken.java)
 java constructor-key-own-only: 0.0
 java constructor-key-explicit: 7.0
+java recursion-depth-ladder: 100=ok,500=ok,1000=ok,2000=ok,4000=ok,8000=ok,16000=fail,32000=fail
 java recursion-first-failing-probe: depth 16000 (StackOverflowError)
 
 $ javac TypeMismatchBroken.java

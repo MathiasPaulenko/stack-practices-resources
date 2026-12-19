@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "methodology": {
+    "measuredAt": "2026-12-19",
+    "probe": "left-leaning tree of nested Add nodes; every depth is evaluated independently",
+    "depths": [
+      100,
+      500,
+      1000,
+      2000,
+      4000,
+      8000,
+      16000,
+      32000
+    ],
+    "interpretation": "robustness probe, not a portable stack limit or speed comparison"
+  },
+  "environment": {
+    "python": "Python 3.15.2",
+    "node": "v26.13.1",
+    "javac": "javac 21.0.13.1"
+  },
+  "runtimes": [
+    {
+      "id": "python",
+      "label": "Python",
+      "errorType": "RecursionError",
+      "firstFailure": 1000,
+      "depths": [
+        {
+          "depth": 100,
+          "outcome": "success"
+        },
+        {
+          "depth": 500,
+          "outcome": "success"
+        },
+        {
+          "depth": 1000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 2000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 4000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 8000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 16000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 32000,
+          "outcome": "failure"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "errorType": "RangeError",
+      "firstFailure": 16000,
+      "depths": [
+        {
+          "depth": 100,
+          "outcome": "success"
+        },
+        {
+          "depth": 500,
+          "outcome": "success"
+        },
+        {
+          "depth": 1000,
+          "outcome": "success"
+        },
+        {
+          "depth": 2000,
+          "outcome": "success"
+        },
+        {
+          "depth": 4000,
+          "outcome": "success"
+        },
+        {
+          "depth": 8000,
+          "outcome": "success"
+        },
+        {
+          "depth": 16000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 32000,
+          "outcome": "failure"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "errorType": "StackOverflowError",
+      "firstFailure": 16000,
+      "depths": [
+        {
+          "depth": 100,
+          "outcome": "success"
+        },
+        {
+          "depth": 500,
+          "outcome": "success"
+        },
+        {
+          "depth": 1000,
+          "outcome": "success"
+        },
+        {
+          "depth": 2000,
+          "outcome": "success"
+        },
+        {
+          "depth": 4000,
+          "outcome": "success"
+        },
+        {
+          "depth": 8000,
+          "outcome": "success"
+        },
+        {
+          "depth": 16000,
+          "outcome": "failure"
+        },
+        {
+          "depth": 32000,
+          "outcome": "failure"
+        }
+      ]
+    }
+  ]
+}

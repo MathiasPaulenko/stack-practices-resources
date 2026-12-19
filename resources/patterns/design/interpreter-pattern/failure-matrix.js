@@ -99,9 +99,15 @@ function succeedsAtDepth(depth) {
   }
 }
 
-function firstFailingProbe() {
-  for (const depth of [100, 500, 1000, 2000, 4000, 8000, 16000, 32000]) {
-    if (!succeedsAtDepth(depth)) {
+const PROBE_DEPTHS = [100, 500, 1000, 2000, 4000, 8000, 16000, 32000];
+
+function recursionLadder() {
+  return PROBE_DEPTHS.map((depth) => [depth, succeedsAtDepth(depth)]);
+}
+
+function firstFailingProbe(ladder) {
+  for (const [depth, succeeded] of ladder) {
+    if (!succeeded) {
       return depth;
     }
   }
@@ -142,4 +148,7 @@ try {
 } catch (error) {
   console.log(`javascript constructor-key-guarded: ${error.message}`);
 }
-console.log(`javascript recursion-first-failing-probe: depth ${firstFailingProbe()} (RangeError)`);
+const ladder = recursionLadder();
+const renderedLadder = ladder.map(([depth, succeeded]) => `${depth}=${succeeded ? "ok" : "fail"}`).join(",");
+console.log(`javascript recursion-depth-ladder: ${renderedLadder}`);
+console.log(`javascript recursion-first-failing-probe: depth ${firstFailingProbe(ladder)} (RangeError)`);

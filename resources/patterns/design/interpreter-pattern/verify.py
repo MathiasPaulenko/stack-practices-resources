@@ -4,14 +4,18 @@ Run: python verify.py
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "outputs"
 OUTPUT_FILE = OUTPUT_DIR / "failure-matrix.txt"
+LADDER_FILE = OUTPUT_DIR / "recursion-depth-ladder.json"
+PROBE_DEPTHS = [100, 500, 1000, 2000, 4000, 8000, 16000, 32000]
 
 
 def run(command: list[str] | str, *, shell: bool = False, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
@@ -48,6 +52,64 @@ def first_line(command: list[str]) -> str:
     result = run(command)
     text = (result.stdout or result.stderr).strip()
     return text.splitlines()[0] if text else "unavailable"
+
+
+def parse_depth_ladder(lines: list[str], language: str) -> list[dict[str, int | str]]:
+    prefix = f"{language} recursion-depth-ladder: "
+    matches = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+    if len(matches) != 1:
+        raise RuntimeError(f"{language} recursion ladder missing or duplicated")
+
+    entries = []
+    for item in matches[0].split(","):
+        depth_text, outcome = item.split("=", 1)
+        entries.append({
+            "depth": int(depth_text),
+            "outcome": "success" if outcome == "ok" else "failure",
+        })
+    if [entry["depth"] for entry in entries] != PROBE_DEPTHS:
+        raise RuntimeError(f"{language} recursion ladder depths changed unexpectedly")
+    return entries
+
+
+def parse_first_failure(lines: list[str], language: str) -> tuple[int, str]:
+    prefix = f"{language} recursion-first-failing-probe: depth "
+    matches = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+    if len(matches) != 1:
+        raise RuntimeError(f"{language} first-failure line missing or duplicated")
+    depth_text, error_text = matches[0].split(" (", 1)
+    return int(depth_text), error_text.removesuffix(")")
+
+
+def ladder_runtime(lines: list[str], language: str, label: str) -> dict[str, object]:
+    depths = parse_depth_ladder(lines, language)
+    first_failure, error_type = parse_first_failure(lines, language)
+    observed_first_failure = next((entry["depth"] for entry in depths if entry["outcome"] == "failure"), None)
+    if observed_first_failure != first_failure:
+        raise RuntimeError(f"{language} ladder and first-failure lines disagree")
+    return {
+        "id": language,
+        "label": label,
+        "errorType": error_type,
+        "firstFailure": first_failure,
+        "depths": depths,
+    }
+
+
+def without_measurement_date(payload: dict[str, object]) -> dict[str, object]:
+    comparable = json.loads(json.dumps(payload))
+    comparable.get("methodology", {}).pop("measuredAt", None)
+    return comparable
+
+
+def write_ladder_json(payload: dict[str, object]) -> None:
+    measured_at = date.today().isoformat()
+    if LADDER_FILE.exists():
+        existing = json.loads(LADDER_FILE.read_text(encoding="utf-8"))
+        if without_measurement_date(existing) == without_measurement_date(payload):
+            measured_at = existing.get("methodology", {}).get("measuredAt", measured_at)
+    payload["methodology"]["measuredAt"] = measured_at
+    LADDER_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -103,12 +165,35 @@ def main() -> None:
 
     npx_tsx_version = run("npx tsx --version", shell=True)
     tsx_version = (npx_tsx_version.stdout or npx_tsx_version.stderr).strip().splitlines()
+    versions = {
+        "python": first_line([sys.executable, "--version"]),
+        "node": first_line(["node", "--version"]),
+        "javac": first_line(["javac", "-version"]),
+    }
     environment = [
-        f"python: {first_line([sys.executable, '--version'])}",
-        f"node: {first_line(['node', '--version'])}",
-        f"javac: {first_line(['javac', '-version'])}",
+        f"python: {versions['python']}",
+        f"node: {versions['node']}",
+        f"javac: {versions['javac']}",
         f"tsx: {tsx_version[0] if tsx_version else 'resolved by npx'}",
     ]
+
+    ladder_payload = {
+        "schemaVersion": 1,
+        "methodology": {
+            "measuredAt": "",
+            "probe": "left-leaning tree of nested Add nodes; every depth is evaluated independently",
+            "depths": PROBE_DEPTHS,
+            "interpretation": "robustness probe, not a portable stack limit or speed comparison",
+        },
+        "environment": versions,
+        "runtimes": [
+            ladder_runtime(output_lines(python_matrix), "python", "Python"),
+            ladder_runtime(output_lines(node_matrix), "javascript", "JavaScript"),
+            ladder_runtime(output_lines(java_matrix), "java", "Java"),
+        ],
+    }
+    write_ladder_json(ladder_payload)
+    print("ok recursion depth dataset")
 
     sections = [
         "Interpreter pattern failure-matrix evidence",
