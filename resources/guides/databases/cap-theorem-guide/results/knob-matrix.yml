@@ -55,7 +55,7 @@ systems:
     knob: ConsistentRead on reads; global-table replication mode is a separate design decision
     stronger_setting: strongly consistent read in the same Region
     weaker_setting: eventually consistent read
-    partition_behavior: strong reads cost more capacity and can fail where eventual reads would continue serving older data
-    guarantee_limit: DynamoDB global tables are multi-Region and eventually consistent; a same-Region strong read does not make a global table globally linearizable
+    partition_behavior: strong reads cost more capacity and are unsupported on global secondary indexes; eventually consistent reads can answer older data
+    guarantee_limit: default global-table replication is multi-Region eventual consistency; cross-Region strong reads require the separate multi-Region strong consistency mode
     verification: docs-verified
     source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html

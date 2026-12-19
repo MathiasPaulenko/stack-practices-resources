@@ -53,7 +53,7 @@ def test_filled_examples_cover_contrasting_operations() -> None:
 
 
 def test_lab_verified_examples_point_to_existing_evidence_files() -> None:
-    for name in ["inventory-reserve.example.yml", "notification-feed.example.yml"]:
+    for name in ["feature-flag.example.yml", "inventory-reserve.example.yml", "notification-feed.example.yml"]:
         verification = load_contract(name)["verification"]
         evidence = verification["evidence"]
         assert evidence, f"{name} has no evidence reference"

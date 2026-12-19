@@ -19,7 +19,7 @@ partition detected on cap-cassandra3: 2 peers marked DN
 [19.53s] CONSISTENCY ONE; write majority-write through cap-cassandra1
 exit=0 status=success
 Consistency level set to ONE.
-note: accepted with one local acknowledgment even though cap-cassandra3 cannot be reached
+note: accepted at consistency level ONE even though cap-cassandra3 cannot be reached
 
 [21.07s] CONSISTENCY ONE; write minority-write through cap-cassandra3
 exit=0 status=success
@@ -89,7 +89,7 @@ Consistency level set to ONE.
  minority-write
 
 (1 rows)
-note: the two sides can still disagree until anti-entropy or repair reconciles replicas
+note: consistency level ONE does not pin the answering replica; divergence can persist until anti-entropy or repair reconciles replicas
 
 [27.96s] $ docker exec cap-cassandra1 nodetool repair caplab
 exit=0 status=success

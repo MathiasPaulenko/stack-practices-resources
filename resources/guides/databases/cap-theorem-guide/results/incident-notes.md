@@ -26,7 +26,7 @@ Source: [Replication Lag from 10.2.0-RC2-ee Deploy](https://gitlab.com/gitlab-co
 
 Source: [Kagi status postmortem](https://status.kagi.com/cmlzp50lx0hjxe6gj2n4d0130)
 
-- Trigger: maintenance on a slow PostgreSQL table was followed by read replicas falling out of sync.
+- Trigger: manual cleanup of a PostgreSQL table was followed by read replicas falling out of sync.
 - Mechanism: writes were acknowledged by the main database but missing from read replicas, so users saw Assistant threads as disappeared. The replicas recovered without manual intervention.
 - Contract lesson: read-your-writes is a user-facing guarantee. If the product needs it, the contract must either pin the session to the writer or carry enough replication-position information to route the next read safely.
 - Contract fields exercised: `reads.read_your_writes`, `reads.target`, `writes.rejection_tolerance`, user-visible degradation.

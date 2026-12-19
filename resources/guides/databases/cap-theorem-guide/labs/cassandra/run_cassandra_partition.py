@@ -257,7 +257,7 @@ def main() -> int:
         "CONSISTENCY ONE; write majority-write through cap-cassandra1",
         majority_write,
         "majority-write",
-        "accepted with one local acknowledgment even though cap-cassandra3 cannot be reached",
+        "accepted at consistency level ONE even though cap-cassandra3 cannot be reached",
     )
 
     time.sleep(1.2)
@@ -361,7 +361,7 @@ def main() -> int:
         "post-heal CONSISTENCY ONE read through cap-cassandra3",
         post_heal_minority,
         post_heal_minority_value,
-        "the two sides can still disagree until anti-entropy or repair reconciles replicas",
+        "consistency level ONE does not pin the answering replica; divergence can persist until anti-entropy or repair reconciles replicas",
     )
 
     repair = run_command(["docker", "exec", "cap-cassandra1", "nodetool", "repair", "caplab"], timeout=420)

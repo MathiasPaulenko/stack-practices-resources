@@ -6,12 +6,12 @@ operation:
   invariant: A shopper should not lose the cart they just edited; brief cross-device divergence is acceptable.
 
 reads:
-  staleness_tolerance: 30s
+  staleness_tolerance: 0s within the active session; 30s across devices
   read_your_writes: session-only
   target: nearest-replica-or-cache
 
 writes:
-  loss_tolerance: single-write
+  loss_tolerance: none within the active session; single-write outside it
   rejection_tolerance: queue
 
 conflicts:
@@ -32,5 +32,5 @@ implementation:
 verification:
   drill: failover test with the owning session-store deployment
   evidence: ""
-  status: docs-verified
+  status: unverified
   last_verified: null

@@ -6,7 +6,7 @@ operation:
   invariant: A rollback or rollout flag must not split into two durable truths across the control plane.
 
 reads:
-  staleness_tolerance: 5s
+  staleness_tolerance: 0s for operator reads; 5s for dashboard fanout
   read_your_writes: required-for-operators
   target: quorum-linearizable
 
