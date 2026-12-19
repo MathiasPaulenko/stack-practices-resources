@@ -52,6 +52,12 @@ LABELS = {
         "x_axis": "code PRs touching non-release docs (%)",
         "y_axis": "docs sample unchanged 180+ days (%)",
         "cochange_note": "Eight public repos, one snapshot. Release-note-only touches are excluded; many code changes legitimately need no docs update.",
+        "inflation_title": "Raw co-change overstates coupling",
+        "inflation_subtitle": "Merged code PRs touching any documentation versus touching only non-release documentation, per repository",
+        "inflation_note": "The hollow dot counts every documentation touch; the solid dot excludes release-note-only touches. Where they coincide, nothing was inflated.",
+        "raw": "raw co-change",
+        "nonrelease": "non-release co-change",
+        "inflation_x_axis": "share of merged code PRs (%)",
         "coverage_title": "The control surface is uneven",
         "coverage_subtitle": "Mechanically detected documentation controls in the same eight default branches",
         "coverage_note": "Presence is detected from paths and workflow text. Absence can mean an external system, not no control.",
@@ -69,6 +75,12 @@ LABELS = {
         "x_axis": "PRs de código que tocan docs fuera de release notes (%)",
         "y_axis": "muestra de docs sin cambios en 180+ días (%)",
         "cochange_note": "Ocho repos públicos, una instantánea. Se excluyen toques solo de release notes; muchos cambios de código no requieren docs.",
+        "inflation_title": "El co-cambio crudo infla el acoplamiento",
+        "inflation_subtitle": "PRs de código mergeados que tocan cualquier documentación frente a solo documentación fuera de release notes, por repositorio",
+        "inflation_note": "El punto hueco cuenta cada toque de documentación; el sólido excluye los toques solo de release notes. Donde coinciden, no hubo inflación.",
+        "raw": "co-cambio crudo",
+        "nonrelease": "co-cambio fuera de release notes",
+        "inflation_x_axis": "porcentaje de PRs de código mergeados (%)",
         "coverage_title": "La superficie de control es desigual",
         "coverage_subtitle": "Controles documentales detectados mecánicamente en las mismas ocho ramas por defecto",
         "coverage_note": "La presencia se detecta por rutas y texto de workflows. La ausencia puede significar un sistema externo, no inexistencia.",
@@ -216,6 +228,81 @@ def render_cochange(rows: list[dict], lang: str, mobile: bool, measured_date: st
     return "\n".join(parts) + "\n"
 
 
+
+
+def render_inflation(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str:
+    labels = LABELS[lang]
+    width = 390 if mobile else 780
+    left = 82 if mobile else 178
+    right = 26 if mobile else 40
+    top = 128 if mobile else 116
+    spacing = 45 if mobile else 34
+    plot_w = width - left - right
+    max_x = 100.0
+    plot_bottom = top + len(rows) * spacing
+    note_lines = wrap_text(labels["inflation_note"], 41 if mobile else 92)
+    footer_lines = wrap_text(labels["footer"].format(date=measured_date), 46 if mobile else 96)
+    legend_y = plot_bottom + (68 if mobile else 64)
+    note_y = legend_y + (46 if mobile else 26)
+    footer_start = note_y + len(note_lines) * 15 + 12
+    height = footer_start + len(footer_lines) * 14 + 8
+
+    def sx(value: float) -> float:
+        return left + (value / max_x) * plot_w
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{esc(labels["inflation_title"])}</title>',
+        f'<desc id="desc">{esc(labels["inflation_subtitle"])}</desc>',
+        f'<rect width="{width}" height="{height}" rx="16" fill="#ffffff"/>',
+        text(24, 38, labels["inflation_title"], 16.5 if mobile else 20, 780),
+    ]
+    for index, line in enumerate(wrap_text(labels["inflation_subtitle"], 44 if mobile else 88)):
+        parts.append(text(24, 60 + index * 16, line, 12.5, 450, MUTED))
+
+    for tick in range(0, 101, 20):
+        x = sx(tick)
+        parts.append(f'<line x1="{x:.1f}" y1="{top - 8}" x2="{x:.1f}" y2="{plot_bottom}" stroke="{GRID}" stroke-width="1"/>')
+        parts.append(text(x, plot_bottom + 20, tick, 11.5, 500, MUTED, "middle"))
+    parts.append(f'<line x1="{left}" y1="{plot_bottom}" x2="{left + plot_w}" y2="{plot_bottom}" stroke="{INK}" stroke-width="1.2"/>')
+    parts.append(text(left + plot_w / 2, plot_bottom + (44 if mobile else 42), labels["inflation_x_axis"], 11.8 if mobile else 12, 650, INK, "middle"))
+
+    ordered = sorted(rows, key=lambda row: (-float(row["cochange_rate"]), -float(row["nonrelease_cochange_rate"]), row["repo"]))
+    for index, row in enumerate(ordered):
+        repo = row["repo"]
+        raw = float(row["cochange_rate"])
+        nonrel = float(row["nonrelease_cochange_rate"])
+        y = top + index * spacing + spacing / 2
+        repo_label = repo.split("/")[-1] if mobile else repo
+        parts.append(text(left - 12, y + 4, repo_label, 10.6 if mobile else 11.5, 650, INK, "end"))
+        x_raw = sx(raw)
+        x_nonrel = sx(nonrel)
+        color = ARCHETYPE_COLORS[row["archetype"]]
+        if raw != nonrel:
+            parts.append(f'<line x1="{x_nonrel:.1f}" y1="{y:.1f}" x2="{x_raw:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="3" stroke-opacity="0.35" stroke-linecap="round"/>')
+            parts.append(f'<circle cx="{x_raw:.1f}" cy="{y:.1f}" r="7" fill="#ffffff" stroke="{MUTED}" stroke-width="2"/>')
+            mid = (x_raw + x_nonrel) / 2
+            pair = f"{fmt_number(raw, lang)} → {fmt_number(nonrel, lang)}"
+            parts.append(text(mid, y - 11, pair, 10 if mobile else 10.5, 650, color, "middle"))
+        else:
+            parts.append(text(x_nonrel + 12, y + 4, fmt_number(nonrel, lang), 10 if mobile else 10.5, 550, MUTED))
+        parts.append(f'<circle cx="{x_nonrel:.1f}" cy="{y:.1f}" r="7" fill="{color}" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>')
+
+    parts.append(f'<circle cx="{left}" cy="{legend_y}" r="6" fill="#ffffff" stroke="{MUTED}" stroke-width="2"/>')
+    parts.append(text(left + 11, legend_y + 4, labels["raw"], 10.5 if mobile else 11, 550, MUTED))
+    solid_x = left if mobile else left + 150
+    solid_y = legend_y + 20 if mobile else legend_y
+    parts.append(f'<circle cx="{solid_x}" cy="{solid_y}" r="6" fill="{IN_TREE}" fill-opacity="0.9"/>')
+    parts.append(text(solid_x + 11, solid_y + 4, labels["nonrelease"], 10.5 if mobile else 11, 550, MUTED))
+
+    for index, line in enumerate(note_lines):
+        parts.append(text(24, note_y + index * 15, line, 11.2 if mobile else 11.3, 500, MUTED))
+    for index, line in enumerate(footer_lines):
+        parts.append(text(width / 2, footer_start + index * 14, line, 10.5 if mobile else 10.8, 450, MUTED, "middle"))
+    parts.append("</svg>")
+    return chr(10).join(parts) + chr(10)
+
+
 def render_coverage(rows: list[dict], lang: str, mobile: bool, measured_date: str) -> str:
     labels = LABELS[lang]
     width = 390 if mobile else 780
@@ -296,9 +383,11 @@ def main() -> int:
         suffix = ".es" if lang == "es" else ""
         (args.output_dir / f"docs-drift-cochange{suffix}.svg").write_text(render_cochange(rows, lang, False, measured_date), encoding="utf-8", newline="\n")
         (args.output_dir / f"docs-drift-cochange-mobile{suffix}.svg").write_text(render_cochange(rows, lang, True, measured_date), encoding="utf-8", newline="\n")
+        (args.output_dir / f"docs-drift-inflation{suffix}.svg").write_text(render_inflation(rows, lang, False, measured_date), encoding="utf-8", newline=chr(10))
+        (args.output_dir / f"docs-drift-inflation-mobile{suffix}.svg").write_text(render_inflation(rows, lang, True, measured_date), encoding="utf-8", newline=chr(10))
         (args.output_dir / f"docs-control-coverage{suffix}.svg").write_text(render_coverage(rows, lang, False, measured_date), encoding="utf-8", newline="\n")
         (args.output_dir / f"docs-control-coverage-mobile{suffix}.svg").write_text(render_coverage(rows, lang, True, measured_date), encoding="utf-8", newline="\n")
-    print("rendered 8 SVG files")
+    print("rendered 12 SVG files")
     return 0
 
 

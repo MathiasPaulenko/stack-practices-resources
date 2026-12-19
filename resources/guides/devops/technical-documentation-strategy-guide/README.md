@@ -101,6 +101,16 @@ Copy those paths into a service repository, replace the placeholder team handles
 
 Do not make every lane blocking on day one. Measure the baseline first, then enforce the lanes whose false-positive rate the team can operate.
 
+### Live execution evidence
+
+The control plane was executed in [docs-control-plane-demo](https://github.com/MathiasPaulenko/docs-control-plane-demo), a public demo service repository whose control files are byte-identical copies of the example. Its pull request history demonstrates the three designed states:
+
+- [PR #1](https://github.com/MathiasPaulenko/docs-control-plane-demo/pull/1) changed source without documentation — the guard failed (`evidence/ci-guard-failure-pr1.txt` is the exact job output);
+- [PR #2](https://github.com/MathiasPaulenko/docs-control-plane-demo/pull/2) failed the same way, then the `docs-not-needed` label re-triggered the workflow and the guard step was skipped while the drift measurement still ran;
+- [PR #3](https://github.com/MathiasPaulenko/docs-control-plane-demo/pull/3) changed source and runbook together — the guard passed and the measurement step wrote `evidence/ci-drift-report-pr3.txt` to the job summary.
+
+GitHub expires run logs after 90 days. `evidence/ci-run-metadata.json` maps every captured output to its run id and URL, and the full-page captures of the two key job views are versioned next to the text excerpts.
+
 ## Public dataset
 
 The measured snapshot is from 2026-12-19. For each repository the collector inspected the default branch through the GitHub REST API, sampled up to 35 meaningful merged code PRs from a 60-candidate window sorted by immutable creation time within the previous 90 days, and sampled up to 30 maintained documentation files evenly across the sorted in-repo inventory after excluding detected release notes.

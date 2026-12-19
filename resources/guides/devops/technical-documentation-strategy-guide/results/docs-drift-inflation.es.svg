@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="542" viewBox="0 0 780 542" role="img" aria-labelledby="title desc">
+<title id="title">El co-cambio crudo infla el acoplamiento</title>
+<desc id="desc">PRs de código mergeados que tocan cualquier documentación frente a solo documentación fuera de release notes, por repositorio</desc>
+<rect width="780" height="542" rx="16" fill="#ffffff"/>
+<text x="24.0" y="38.0" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="780" fill="#172033" text-anchor="start">El co-cambio crudo infla el acoplamiento</text>
+<text x="24.0" y="60.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="450" fill="#5d6b82" text-anchor="start">PRs de código mergeados que tocan cualquier documentación frente a solo documentación</text>
+<text x="24.0" y="76.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="450" fill="#5d6b82" text-anchor="start">fuera de release notes, por repositorio</text>
+<line x1="178.0" y1="108" x2="178.0" y2="388" stroke="#d8e0ea" stroke-width="1"/>
+<text x="178.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d6b82" text-anchor="middle">0</text>
+<line x1="290.4" y1="108" x2="290.4" y2="388" stroke="#d8e0ea" stroke-width="1"/>
+<text x="290.4" y="408.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d6b82" text-anchor="middle">20</text>
+<line x1="402.8" y1="108" x2="402.8" y2="388" stroke="#d8e0ea" stroke-width="1"/>
+<text x="402.8" y="408.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d6b82" text-anchor="middle">40</text>
+<line x1="515.2" y1="108" x2="515.2" y2="388" stroke="#d8e0ea" stroke-width="1"/>
+<text x="515.2" y="408.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d6b82" text-anchor="middle">60</text>
+<line x1="627.6" y1="108" x2="627.6" y2="388" stroke="#d8e0ea" stroke-width="1"/>
+<text x="627.6" y="408.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d6b82" text-anchor="middle">80</text>
+<line x1="740.0" y1="108" x2="740.0" y2="388" stroke="#d8e0ea" stroke-width="1"/>
+<text x="740.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#5d6b82" text-anchor="middle">100</text>
+<line x1="178" y1="388" x2="740" y2="388" stroke="#172033" stroke-width="1.2"/>
+<text x="459.0" y="430.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#172033" text-anchor="middle">porcentaje de PRs de código mergeados (%)</text>
+<text x="166.0" y="137.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">fastapi/fastapi</text>
+<line x1="328.1" y1="133.0" x2="627.6" y2="133.0" stroke="#2563eb" stroke-width="3" stroke-opacity="0.35" stroke-linecap="round"/>
+<circle cx="627.6" cy="133.0" r="7" fill="#ffffff" stroke="#5d6b82" stroke-width="2"/>
+<text x="477.8" y="122.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#2563eb" text-anchor="middle">80 → 26,7</text>
+<circle cx="328.1" cy="133.0" r="7" fill="#2563eb" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">django/django</text>
+<line x1="210.0" y1="167.0" x2="370.8" y2="167.0" stroke="#2563eb" stroke-width="3" stroke-opacity="0.35" stroke-linecap="round"/>
+<circle cx="370.8" cy="167.0" r="7" fill="#ffffff" stroke="#5d6b82" stroke-width="2"/>
+<text x="290.4" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#2563eb" text-anchor="middle">34,3 → 5,7</text>
+<circle cx="210.0" cy="167.0" r="7" fill="#2563eb" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="205.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">backstage/backstage</text>
+<text x="358.6" y="205.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="550" fill="#5d6b82" text-anchor="start">30</text>
+<circle cx="346.6" cy="201.0" r="7" fill="#2563eb" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="239.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">grafana/grafana</text>
+<text x="206.3" y="239.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="550" fill="#5d6b82" text-anchor="start">2,9</text>
+<circle cx="194.3" cy="235.0" r="7" fill="#2563eb" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="273.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">react/react</text>
+<text x="206.3" y="273.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="550" fill="#5d6b82" text-anchor="start">2,9</text>
+<circle cx="194.3" cy="269.0" r="7" fill="#7c3aed" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="307.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">hashicorp/terraform</text>
+<text x="190.0" y="307.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="550" fill="#5d6b82" text-anchor="start">0</text>
+<circle cx="178.0" cy="303.0" r="7" fill="#d97706" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="341.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">kubernetes/kubernetes</text>
+<text x="190.0" y="341.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="550" fill="#5d6b82" text-anchor="start">0</text>
+<circle cx="178.0" cy="337.0" r="7" fill="#7c3aed" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<text x="166.0" y="375.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="end">microsoft/vscode</text>
+<text x="190.0" y="375.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="550" fill="#5d6b82" text-anchor="start">0</text>
+<circle cx="178.0" cy="371.0" r="7" fill="#7c3aed" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/>
+<circle cx="178" cy="452" r="6" fill="#ffffff" stroke="#5d6b82" stroke-width="2"/>
+<text x="189.0" y="456.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="550" fill="#5d6b82" text-anchor="start">co-cambio crudo</text>
+<circle cx="328" cy="452" r="6" fill="#2563eb" fill-opacity="0.9"/>
+<text x="339.0" y="456.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="550" fill="#5d6b82" text-anchor="start">co-cambio fuera de release notes</text>
+<text x="24.0" y="478.0" font-family="Inter, Arial, sans-serif" font-size="11.3" font-weight="500" fill="#5d6b82" text-anchor="start">El punto hueco cuenta cada toque de documentación; el sólido excluye los toques solo de</text>
+<text x="24.0" y="493.0" font-family="Inter, Arial, sans-serif" font-size="11.3" font-weight="500" fill="#5d6b82" text-anchor="start">release notes. Donde coinciden, no hubo inflación.</text>
+<text x="390.0" y="520.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="450" fill="#5d6b82" text-anchor="middle">Medido el 2026-12-19 · GitHub REST API · método y CSVs en el repositorio companion</text>
+</svg>

@@ -1,0 +1,51 @@
+{
+  "captured_at": "2026-12-19",
+  "repository": "https://github.com/MathiasPaulenko/docs-control-plane-demo",
+  "runs": [
+    {
+      "id": 50445627732,
+      "pr": 1,
+      "branch": "demo/retry-logic",
+      "conclusion": "failure",
+      "url": "https://github.com/MathiasPaulenko/docs-control-plane-demo/actions/runs/50445627732",
+      "evidence": "ci-guard-failure-pr1.txt"
+    },
+    {
+      "id": 50445649632,
+      "pr": 2,
+      "branch": "demo/internal-refactor",
+      "conclusion": "failure",
+      "note": "first run before the bypass label",
+      "url": "https://github.com/MathiasPaulenko/docs-control-plane-demo/actions/runs/50445649632"
+    },
+    {
+      "id": 50445958604,
+      "pr": 2,
+      "branch": "demo/internal-refactor",
+      "conclusion": "success",
+      "note": "re-run triggered by the labeled event after applying docs-not-needed; the guard step is skipped",
+      "url": "https://github.com/MathiasPaulenko/docs-control-plane-demo/actions/runs/50445958604"
+    },
+    {
+      "id": 50445675181,
+      "pr": 3,
+      "branch": "demo/timeout-config",
+      "conclusion": "success",
+      "url": "https://github.com/MathiasPaulenko/docs-control-plane-demo/actions/runs/50445675181",
+      "evidence": "ci-drift-report-pr3.txt"
+    }
+  ],
+  "captures": {
+    "full_page_sources": [
+      "ci-run-50445627732-guard-failure-fullpage.png",
+      "ci-run-50445958604-guard-bypassed-fullpage.png"
+    ],
+    "site_derivatives": {
+      "ci-guard-failure.png": "ffmpeg crop=1100:632:0:168 from the failure full-page capture",
+      "ci-guard-bypass.png": "ffmpeg crop=1100:632:0:168 from the bypass full-page capture",
+      "ci-guard-failure-mobile.png": "ffmpeg crop=700:428:315:190 from ci-guard-failure.png",
+      "ci-guard-bypass-mobile.png": "ffmpeg crop=700:428:315:190 from ci-guard-bypass.png"
+    },
+    "note": "Captures taken 2026-12-19 from the public job pages in a single session. GitHub expires run logs after 90 days; these files are the permanent record."
+  }
+}

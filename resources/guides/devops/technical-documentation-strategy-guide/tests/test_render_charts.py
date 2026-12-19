@@ -24,6 +24,10 @@ def test_renderer_produces_bilingual_desktop_and_mobile_svgs(tmp_path: Path) -> 
         "docs-control-coverage.es.svg",
         "docs-control-coverage-mobile.svg",
         "docs-control-coverage-mobile.es.svg",
+        "docs-drift-inflation.svg",
+        "docs-drift-inflation.es.svg",
+        "docs-drift-inflation-mobile.svg",
+        "docs-drift-inflation-mobile.es.svg",
     }
     assert {path.name for path in output.glob("*.svg")} == expected
     chart = (output / "docs-drift-cochange.svg").read_text(encoding="utf-8")
@@ -97,3 +101,26 @@ def test_mobile_heatmap_labels_stay_inside_canvas(tmp_path: Path) -> None:
     for match in re.finditer(r'<text x="[\d.]+" y="([\d.]+)" transform="rotate\(-90 [^"]+\)"[^>]*>([^<]+)</text>', chart):
         top_extent = float(match.group(1)) - len(match.group(2)) * 9.5 * 0.58
         assert top_extent >= 96, f"header {match.group(2)} collides with subtitle zone (top extent {top_extent:.0f}px)"
+
+def test_inflation_chart_labels_and_legend_stay_inside_canvas(tmp_path: Path) -> None:
+    import re
+
+    output = tmp_path / "results"
+    subprocess.run([sys.executable, str(SCRIPT), "--output-dir", str(output)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+    for name in ["docs-drift-inflation.svg", "docs-drift-inflation-mobile.svg", "docs-drift-inflation.es.svg", "docs-drift-inflation-mobile.es.svg"]:
+        chart = (output / name).read_text(encoding="utf-8")
+        width = int(re.search(r'width="(\d+)"', chart).group(1))
+        height = int(re.search(r'height="(\d+)"', chart).group(1))
+        for match in re.finditer(r'<text x="(-?[\d.]+)" y="(-?[\d.]+)"[^>]*>([^<]+)</text>', chart):
+            x, y, value = float(match.group(1)), float(match.group(2)), match.group(3)
+            anchor_match = re.search(r'text-anchor="(\w+)"', match.group(0))
+            anchor = anchor_match.group(1) if anchor_match else "start"
+            size_match = re.search(r'font-size="([\d.]+)"', match.group(0))
+            size = float(size_match.group(1)) if size_match else 12.0
+            text_w = len(value) * size * 0.52
+            x0 = x - text_w / 2 if anchor == "middle" else (x - text_w if anchor == "end" else x)
+            assert x0 >= 0 and x0 + text_w <= width, f"{name}: text {value!r} escapes canvas x[{x0:.0f},{x0 + text_w:.0f}] of {width}"
+            assert 0 <= y <= height, f"{name}: text {value!r} escapes canvas vertically at y={y:.0f} of {height}"
+        connectors = re.findall(r'<line x1="[\d.]+" y1="[\d.]+" x2="[\d.]+" y2="[\d.]+" stroke="#[0-9a-f]+" stroke-width="3"', chart)
+        assert len(connectors) == 2, f"{name}: expected exactly 2 inflation connectors (fastapi, django), got {len(connectors)}"

@@ -1,0 +1,9 @@
+##[group]Run python tools/docs/docs_pr_guard.py --repo . --base origin/main
+source files: 1
+documentation files: 0
+non-release documentation files: 0
+documentation guard failed
+source files changed without documentation:
+  src/payments.py
+update a relevant document in this pull request, or apply the docs-not-needed bypass your team has agreed to use
+##[error]Process completed with exit code 1.

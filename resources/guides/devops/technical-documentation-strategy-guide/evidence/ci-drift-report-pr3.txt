@@ -1,0 +1,12 @@
+Docs drift audit: .
+Window: last 90 days; stale threshold: 180 days
+Code/docs co-change
+  commits analyzed: 3
+  code commits: 3
+  code+docs commits: 3 (100.0%)
+  code+non-release docs commits: 3 (100.0%)
+Documentation inventory
+  files: 3
+  release-note files excluded: 0
+  owned: 3 (100.0%)
+  stale: 0 (0.0%)

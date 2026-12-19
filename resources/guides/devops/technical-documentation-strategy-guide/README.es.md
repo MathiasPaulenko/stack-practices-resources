@@ -101,6 +101,16 @@ Copia esas rutas en un repositorio de servicio, reemplaza los handles de equipo 
 
 No conviertas todos los lanes en bloqueantes el primer día. Mide primero el baseline y luego endurece los que tengan una tasa de falsos positivos operable por el equipo.
 
+### Evidencia de ejecución real
+
+El control plane se ejecutó en [docs-control-plane-demo](https://github.com/MathiasPaulenko/docs-control-plane-demo), un repositorio demo público de servicio cuyos archivos de control son copias byte-idénticas del ejemplo. Su historial de pull requests demuestra los tres estados diseñados:
+
+- [La PR #1](https://github.com/MathiasPaulenko/docs-control-plane-demo/pull/1) cambió fuente sin documentación — el guard falló (`evidence/ci-guard-failure-pr1.txt` es la salida exacta del job);
+- [La PR #2](https://github.com/MathiasPaulenko/docs-control-plane-demo/pull/2) falló igual, y luego la etiqueta `docs-not-needed` relanzó el workflow: el paso del guard se omitió mientras la medición de deriva sí se ejecutó;
+- [La PR #3](https://github.com/MathiasPaulenko/docs-control-plane-demo/pull/3) cambió fuente y runbook juntos — el guard pasó y el paso de medición escribió `evidence/ci-drift-report-pr3.txt` en el resumen del job.
+
+GitHub borra los logs de ejecución a los 90 días. `evidence/ci-run-metadata.json` mapea cada salida capturada a su id y URL de corrida, y las capturas de página completa de las dos vistas de job clave están versionadas junto a los excerpts de texto.
+
 ## Dataset público
 
 La instantánea medida es de 2026-12-19. Para cada repositorio, el collector inspeccionó la rama por defecto mediante la GitHub REST API, muestreó hasta 35 PRs de código mergeados significativos dentro de una ventana de 60 candidatos ordenada por tiempo de creación inmutable en los 90 días anteriores y muestreó hasta 30 archivos documentales mantenidos distribuidos uniformemente en el inventario ordenado dentro del repo después de excluir release notes detectadas.
