@@ -1,5 +1,7 @@
 """Regression tests for the etcd read-latency probe artifacts and renderer."""
 
+import csv
+import json
 from pathlib import Path
 import importlib.util
 import subprocess
@@ -18,6 +20,29 @@ def load_module(path: Path, name: str):
     assert spec.loader is not None
     spec.loader.exec_module(module)
     return module
+
+
+def test_summary_json_is_consistent_with_raw_latency_csv() -> None:
+    """Recompute raw-derived evidence exactly; metadata is run provenance, not sample data."""
+    probe = load_module(PROBE, "probe_etcd_read_latency")
+    rows = []
+    with CSV.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            row["latency_ms"] = float(row["latency_ms"])
+            row["value_matches"] = row["value_matches"] == "True"
+            rows.append(row)
+
+    payload = json.loads(SUMMARY.read_text(encoding="utf-8"))
+    derived_stats = probe.summarize(rows)
+    derived_groups = {(row["member"], row["role"], row["mode"], row["count"]) for row in derived_stats}
+    summarized_groups = {(row["member"], row["role"], row["mode"], row["count"]) for row in payload["stats"]}
+    assert derived_groups == summarized_groups
+    assert len(rows) == sum(int(row["count"]) for row in derived_stats)
+    assert derived_stats == payload["stats"]
+
+    derived_insights = probe.latency_insights(derived_stats)
+    for key in ["by_member", "follower_median_delta_ms", "follower_median_ratio"]:
+        assert payload["insights"][key] == derived_insights[key]
 
 
 def test_percentile_interpolates_without_reordering_the_source() -> None:
