@@ -16,6 +16,7 @@ CARD = "#f8fafc"
 TEXTS = {
     "en": {
         "title": "How the recursion ladder fails",
+        "mobile_title": "Recursion failure ladder",
         "subtitle": "Each marker is an independent evaluation of a left-leaning Add tree at that depth.",
         "success": "evaluation completed",
         "failure": "runtime failure",
@@ -28,6 +29,7 @@ TEXTS = {
     },
     "es": {
         "title": "Cómo falla la escalera de recursión",
+        "mobile_title": "Escalera de fallos",
         "subtitle": "Cada marca es una evaluación independiente de un árbol Add inclinado a la izquierda en esa profundidad.",
         "success": "evaluación completada",
         "failure": "fallo del runtime",
@@ -52,6 +54,21 @@ def format_depth(depth):
     if depth >= 1000:
         return f"{depth // 1000}k"
     return str(depth)
+
+
+def wrap_words(value, max_chars):
+    lines = []
+    current = ""
+    for word in value.split():
+        candidate = f"{current} {word}".strip()
+        if current and len(candidate) > max_chars:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+    if current:
+        lines.append(current)
+    return lines
 
 
 def x_positions(depths, left, right):
@@ -127,53 +144,49 @@ def desktop(data, labels):
 
 
 def mobile(data, labels):
-    width, height = 420, 640
+    width, height = 320, 594
     depths = data["methodology"]["depths"]
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
-        text(24, 38, labels["title"], 19, INK, 700, "start"),
+        text(16, 32, labels["mobile_title"], 17, INK, 700, "start"),
     ]
 
-    subtitle_words = labels["subtitle"].split()
-    split_at = len(subtitle_words) // 2
-    out.append(text(24, 62, " ".join(subtitle_words[:split_at]), 11, MUTED, 400, "start"))
-    out.append(text(24, 78, " ".join(subtitle_words[split_at:]), 11, MUTED, 400, "start"))
-    out.append(marker(30, 101, "success", 5))
-    out.append(text(41, 105, labels["success"], 10, MUTED, 400, "start"))
-    out.append(marker(210, 101, "failure", 5))
-    out.append(text(221, 105, labels["failure"], 10, MUTED, 400, "start"))
+    for line_index, line in enumerate(wrap_words(labels["subtitle"], 43)):
+        out.append(text(16, 52 + line_index * 14, line, 10, MUTED, 400, "start"))
+    out.append(marker(22, 101, "success", 5))
+    out.append(text(33, 105, labels["success"], 9.5, MUTED, 400, "start"))
+    out.append(marker(170, 101, "failure", 5))
+    out.append(text(181, 105, labels["failure"], 9.5, MUTED, 400, "start"))
 
     for index, runtime in enumerate(data["runtimes"]):
-        y = 126 + index * 136
-        left, right = 60, 370
+        y = 126 + index * 130
+        left, right = 38, 288
         positions = x_positions(depths, left, right)
-        line_y = y + 72
+        line_y = y + 68
         version_key = "node" if runtime["id"] == "javascript" else "javac" if runtime["id"] == "java" else "python"
-        out.append(f'<rect x="20" y="{y}" width="380" height="116" rx="12" fill="{CARD}" stroke="{LINE}"/>')
-        out.append(text(38, y + 24, runtime["label"], 13, INK, 700, "start"))
-        out.append(text(382, y + 24, data["environment"][version_key], 9, MUTED, 400, "end", MONO))
-        out.append(text(38, y + 43, f"{labels['first_failure']}: {runtime['firstFailure']} · {runtime['errorType']}", 10, FAILURE, 500, "start"))
+        out.append(f'<rect x="14" y="{y}" width="292" height="112" rx="10" fill="{CARD}" stroke="{LINE}"/>')
+        out.append(text(30, y + 22, runtime["label"], 12.5, INK, 700, "start"))
+        out.append(text(290, y + 22, data["environment"][version_key], 8.5, MUTED, 400, "end", MONO))
+        out.append(text(30, y + 41, f"{labels['first_failure']}: {runtime['firstFailure']} · {runtime['errorType']}", 9.5, FAILURE, 500, "start"))
         out.append(f'<line x1="{left}" y1="{line_y}" x2="{right}" y2="{line_y}" stroke="{LINE}" stroke-width="2"/>')
         for entry in runtime["depths"]:
             x = positions[entry["depth"]]
-            out.append(marker(x, line_y, entry["outcome"], 5))
+            out.append(marker(x, line_y, entry["outcome"], 4.5))
             if entry["depth"] == runtime["firstFailure"]:
-                out.append(f'<circle cx="{x:.1f}" cy="{line_y}" r="9" fill="none" stroke="{FAILURE}" stroke-width="1.8"/>')
+                out.append(f'<circle cx="{x:.1f}" cy="{line_y}" r="8" fill="none" stroke="{FAILURE}" stroke-width="1.8"/>')
         for depth, x in positions.items():
-            out.append(text(x, y + 99, format_depth(depth), 8.5, MUTED, 400, family=MONO))
+            out.append(text(x, y + 94, format_depth(depth), 8.2, MUTED, 400, family=MONO))
 
-    environment = data["environment"]
     measured_at = data["methodology"]["measuredAt"]
     mobile_footer = [
-        f"{labels['recorded']} {measured_at} · {environment['python']}",
-        f"Node.js {environment['node']} · {environment['javac']}",
+        f"{labels['recorded']} {measured_at}",
         labels["mobile_caveat"],
         f"{labels['dataset']}: outputs/recursion-depth-ladder.json",
     ]
-    out.append(text(210, 540, labels["axis"], 10, MUTED, 500))
+    out.append(text(160, 518, labels["axis"], 9.5, MUTED, 500))
     for line_index, line in enumerate(mobile_footer):
-        out.append(text(210, 566 + line_index * 17, line, 9, MUTED, 400))
+        out.append(text(160, 540 + line_index * 17, line, 9.2, MUTED, 400))
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
