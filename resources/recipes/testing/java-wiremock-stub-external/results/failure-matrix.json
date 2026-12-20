@@ -1,0 +1,70 @@
+{
+  "methodology": {
+    "wiremockVersion": "3.13.2",
+    "junitVersion": "5.12.2",
+    "javaVersion": "21.0.13.1",
+    "source": "src/test/java/example/WireMockBehaviorTest.java"
+  },
+  "scenarios": [
+    {
+      "scenario": "overlapping-stubs-same-priority",
+      "stimulus": "two identical GET stubs; the newer one registered last",
+      "observed": "{\"source\":\"newest\"}",
+      "assertion": "the newest matching stub wins"
+    },
+    {
+      "scenario": "explicit-priority",
+      "stimulus": "specific stub at priority 5; broad stub at priority 1",
+      "observed": "{\"source\":\"priority-1\"}",
+      "assertion": "priority 1 wins over registration order"
+    },
+    {
+      "scenario": "path-and-query-matching",
+      "stimulus": "GET /fx/quote?target=EUR&base=USD with Accept: application/json",
+      "observed": "{\"rate\":0.92}",
+      "assertion": "path-only matching ignores query order; declared query parameters still matter"
+    },
+    {
+      "scenario": "http-500",
+      "stimulus": "POST /payments returns 500 with a JSON error body",
+      "observed": "status=500, body={\"error\":\"gateway unavailable\"}",
+      "assertion": "the client exposes status and body instead of hiding the failure"
+    },
+    {
+      "scenario": "http-429-retry-after",
+      "stimulus": "POST /payments returns 429 with Retry-After: 60",
+      "observed": "status=429, retryAfterSeconds=60",
+      "assertion": "the client preserves the back-off signal"
+    },
+    {
+      "scenario": "fixed-delay-client-timeout",
+      "stimulus": "stub delays /payments by 1200 ms; client request timeout is 250 ms",
+      "observed": "HttpTimeoutException after 257 ms",
+      "assertion": "the client gives up before the delayed response arrives"
+    },
+    {
+      "scenario": "connection-reset",
+      "stimulus": "WireMock aborts the TCP connection before a response",
+      "observed": "IOException",
+      "assertion": "network faults do not become HTTP status exceptions"
+    },
+    {
+      "scenario": "stateful-retry",
+      "stimulus": "scenario answers 503 once, then 201",
+      "observed": "final status=201; requests=2",
+      "assertion": "one retry can be tested without a real flaky gateway"
+    },
+    {
+      "scenario": "response-templating",
+      "stimulus": "one templated GET /payments/{paymentId} stub, two different IDs",
+      "observed": "{\"id\":\"pay_42\",\"status\":\"authorized\"} | {\"id\":\"pay_77\",\"status\":\"authorized\"}",
+      "assertion": "one stub covers dynamic IDs"
+    },
+    {
+      "scenario": "unmatched-near-miss",
+      "stimulus": "stub expects Authorization: Bearer expected-token; request sends Bearer wrong-token",
+      "observed": "status=404, nearMissBytes=1161",
+      "assertion": "WireMock returns 404 plus a diff-like near-miss report"
+    }
+  ]
+}

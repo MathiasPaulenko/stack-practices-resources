@@ -1,0 +1,3 @@
+first POST /payments -> 503 {"error":"try again"}
+second POST /payments -> 201 {"id":"pay_retry","status":"authorized"}
+verification -> exactly(2) POST /payments
