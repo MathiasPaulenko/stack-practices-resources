@@ -67,6 +67,12 @@
       "assertion": "canned bodies can live outside Java strings"
     },
     {
+      "scenario": "malformed-json",
+      "stimulus": "POST /payments returns 201 with truncated JSON",
+      "observed": "status=201, PaymentGatewayException: malformed JSON",
+      "assertion": "a corrupt success body is not treated as a valid payment"
+    },
+    {
       "scenario": "unmatched-near-miss",
       "stimulus": "stub expects Authorization: Bearer expected-token; request sends Bearer wrong-token",
       "observed": "status=404, nearMissBytes=1161",

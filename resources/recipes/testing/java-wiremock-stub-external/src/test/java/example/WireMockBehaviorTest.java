@@ -176,7 +176,8 @@ class WireMockBehaviorTest {
         PaymentResponse response = client().createPaymentWithRetry("order-retry", 1299);
 
         assertEquals(201, response.status());
-        assertTrue(response.body().contains("pay_retry"));
+        assertEquals("pay_retry", response.paymentId());
+        assertEquals("authorized", response.paymentStatus());
         wireMock.verify(exactly(2), postRequestedFor(urlEqualTo("/payments")));
         List<ServeEvent> events = wireMock.getAllServeEvents();
         assertEquals(2, events.size());
@@ -228,6 +229,20 @@ class WireMockBehaviorTest {
 
     @Test
     @Order(11)
+    void malformedJsonDoesNotBecomeASuccessfulPayment() {
+        wireMock.stubFor(post(urlEqualTo("/payments"))
+            .willReturn(json(201, "{\"id\":\"pay_broken\",\"status\":")));
+
+        PaymentGatewayException exception = assertThrows(PaymentGatewayException.class,
+            () -> client().createPayment("order-malformed", 1299));
+
+        assertEquals(201, exception.status());
+        assertTrue(exception.getMessage().contains("malformed JSON"));
+        record("malformed-json", "POST /payments returns 201 with truncated JSON", "status=201, PaymentGatewayException: malformed JSON", "a corrupt success body is not treated as a valid payment");
+    }
+
+    @Test
+    @Order(12)
     void unmatchedRequestReturnsWireMocksNearMissReport() throws Exception {
         wireMock.stubFor(post(urlEqualTo("/payments"))
             .withHeader("Authorization", equalTo("Bearer expected-token"))
@@ -248,7 +263,7 @@ class WireMockBehaviorTest {
     }
 
     @Test
-    @Order(12)
+    @Order(13)
     void extensionResetsStubsBeforeEachTest() throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(baseUrl() + "/payments"))

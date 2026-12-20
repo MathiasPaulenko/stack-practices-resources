@@ -6,7 +6,7 @@ The project has three layers:
 
 1. `QuickstartWireMockTest`: the complete programmatic-extension JUnit 5 test copied verbatim into the recipe.
 2. `DeclarativeWireMockTest`: a minimal `@WireMockTest(httpPort = 0)` test that verifies injection of `WireMockRuntimeInfo`.
-3. `WireMockBehaviorTest`: a twelve-scenario behavior harness that verifies overlapping stubs, explicit priority, path/query matching, HTTP 500 and 429 handling, client timeouts, connection resets, stateful retry, response templating, body-file fixtures, extension reset, and the unmatched-request near-miss report.
+3. `WireMockBehaviorTest`: a thirteen-scenario behavior harness that verifies overlapping stubs, explicit priority, path/query matching, HTTP 500 and 429 handling, client timeouts, connection resets, malformed success JSON, stateful retry, response templating, body-file fixtures, extension reset, and the unmatched-request near-miss report.
 
 ## Requirements
 
@@ -31,15 +31,15 @@ python run_evidence.py
 Recorded summary:
 
 ```text
-Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
 example.DeclarativeWireMockTest: tests=1, failures=0, errors=0, skipped=0
 example.QuickstartWireMockTest: tests=1, failures=0, errors=0, skipped=0
-example.WireMockBehaviorTest: tests=12, failures=0, errors=0, skipped=0
+example.WireMockBehaviorTest: tests=13, failures=0, errors=0, skipped=0
 ```
 
 ## Evidence outputs
 
-- `results/failure-matrix.json`: machine-readable matrix with the stimulus, observed behavior, and assertion for the twelve WireMock scenarios.
+- `results/failure-matrix.json`: machine-readable matrix with the stimulus, observed behavior, and assertion for the thirteen WireMock scenarios.
 - `results/evidence/mvn-test.txt`: distilled test-run summary.
 - `results/evidence/near-miss.txt`: exact unmatched-request report returned by WireMock when the `Authorization` header does not match.
 - `results/evidence/stateful-sequence.txt`: verified 503 → 201 retry sequence.
@@ -49,8 +49,8 @@ The evidence files contain no generated-at timestamp. `failure-matrix.json` reco
 
 ## Layout
 
-- `pom.xml`: WireMock 3.13.3, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
-- `src/main/java/example/PaymentClient.java`: small HTTP client used to exercise status, timeout, retry, and network-fault behavior.
+- `pom.xml`: WireMock 3.13.3, Jackson Databind 2.23.1, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
+- `src/main/java/example/PaymentClient.java`: small HTTP client used to exercise status, JSON parsing, timeout, retry, and network-fault behavior.
 - `src/test/java/example/QuickstartWireMockTest.java`: copyable quickstart shown in the recipe.
 - `src/test/java/example/DeclarativeWireMockTest.java`: declarative `@WireMockTest` variant with `WireMockRuntimeInfo` injection.
 - `src/test/java/example/WireMockBehaviorTest.java`: behavior harness and evidence writer.

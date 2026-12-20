@@ -1,5 +1,9 @@
 package example;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -9,6 +13,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 public class PaymentClient {
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     private final HttpClient httpClient;
     private final String baseUrl;
     private final Duration requestTimeout;
@@ -58,7 +64,22 @@ public class PaymentClient {
         if (status < 200 || status >= 300) {
             throw new PaymentGatewayException("Unexpected payment gateway status " + status, status, body);
         }
-        return new PaymentResponse(status, body);
+        try {
+            JsonNode json = OBJECT_MAPPER.readTree(body);
+            String paymentId = requiredText(json, "id", status, body);
+            String paymentStatus = requiredText(json, "status", status, body);
+            return new PaymentResponse(status, body, paymentId, paymentStatus);
+        } catch (JsonProcessingException exception) {
+            throw new PaymentGatewayException("Payment gateway returned malformed JSON", status, body, exception);
+        }
+    }
+
+    private static String requiredText(JsonNode json, String field, int status, String body) throws PaymentGatewayException {
+        String value = json.path(field).asText();
+        if (value.isBlank()) {
+            throw new PaymentGatewayException("Payment gateway response misses " + field, status, body);
+        }
+        return value;
     }
 
     private static long retryAfterSeconds(HttpResponse<String> response) {

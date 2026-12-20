@@ -7,7 +7,11 @@ public class PaymentGatewayException extends IOException {
     private final String responseBody;
 
     public PaymentGatewayException(String message, int status, String responseBody) {
-        super(message);
+        this(message, status, responseBody, null);
+    }
+
+    public PaymentGatewayException(String message, int status, String responseBody, Throwable cause) {
+        super(message, cause);
         this.status = status;
         this.responseBody = responseBody;
     }
