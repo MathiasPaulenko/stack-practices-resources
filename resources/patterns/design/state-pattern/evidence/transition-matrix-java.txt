@@ -1,0 +1,13 @@
+state,event,result,effect
+pending,pay,paid,Processing payment...
+pending,ship,error:ship not allowed in pending,-
+pending,cancel,cancelled,Order cancelled
+paid,pay,error:pay not allowed in paid,-
+paid,ship,shipped,Shipping order...
+paid,cancel,cancelled,Issuing refund...
+shipped,pay,error:pay not allowed in shipped,-
+shipped,ship,error:ship not allowed in shipped,-
+shipped,cancel,error:cancel not allowed in shipped,-
+cancelled,pay,error:pay not allowed in cancelled,-
+cancelled,ship,error:ship not allowed in cancelled,-
+cancelled,cancel,error:cancel not allowed in cancelled,-

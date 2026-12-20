@@ -1,125 +1,90 @@
-"""State Pattern — runnable Python example.
+"""Runnable State pattern example for an order lifecycle."""
 
-An order lifecycle (pending -> paid -> shipped, or -> cancelled) where each
-state is a class that owns its behavior and its outbound transitions.
-"""
-from abc import ABC, abstractmethod
-
-
-class OrderState(ABC):
-    @abstractmethod
-    def pay(self, order):
-        pass
-
-    @abstractmethod
-    def ship(self, order):
-        pass
-
-    @abstractmethod
-    def cancel(self, order):
-        pass
-
-
-class PendingState(OrderState):
-    def pay(self, order):
-        print("Processing payment...")
-        order.transition_to(PaidState())
-
-    def ship(self, order):
-        print("Cannot ship: payment pending")
-
-    def cancel(self, order):
-        print("Order cancelled")
-        order.transition_to(CancelledState())
-
-
-class PaidState(OrderState):
-    def pay(self, order):
-        print("Already paid")
-
-    def ship(self, order):
-        print("Shipping order...")
-        order.transition_to(ShippedState())
-
-    def cancel(self, order):
-        print("Issuing refund...")
-        order.transition_to(CancelledState())
-
-
-class ShippedState(OrderState):
-    def pay(self, order):
-        print("Already paid")
-
-    def ship(self, order):
-        print("Already shipped")
-
-    def cancel(self, order):
-        print("Cannot cancel: already shipped")
-
-
-class CancelledState(OrderState):
-    def pay(self, order):
-        print("Cannot pay: order cancelled")
-
-    def ship(self, order):
-        print("Cannot ship: order cancelled")
-
-    def cancel(self, order):
-        print("Already cancelled")
-
-
-class Order:
-    def __init__(self):
-        self._state = PendingState()
-
-    def transition_to(self, state):
-        self._state = state
-
-    def pay(self):
-        self._state.pay(self)
-
-    def ship(self):
-        self._state.ship(self)
-
-    def cancel(self):
-        self._state.cancel(self)
-
-
-# ---- Table-driven variant (for many states with thin per-state logic) ----
-
-TRANSITIONS = {
-    ("pending", "pay"): "paid",
-    ("paid", "ship"): "shipped",
-    ("pending", "cancel"): "cancelled",
-    ("paid", "cancel"): "cancelled",
-}
+from abc import ABC
 
 
 class InvalidTransition(Exception):
-    pass
+    """Raised when an event is not legal in the current state."""
 
 
-class TableDrivenOrder:
-    def __init__(self):
-        self.state = "pending"
+class OrderState(ABC):
+    name = "unknown"
 
-    def handle(self, event):
-        next_state = TRANSITIONS.get((self.state, event))
-        if next_state is None:
-            raise InvalidTransition(f"{event} not allowed in {self.state}")
-        self.state = next_state
+    def pay(self, order: "Order") -> None:
+        self._reject("pay")
+
+    def ship(self, order: "Order") -> None:
+        self._reject("ship")
+
+    def cancel(self, order: "Order") -> None:
+        self._reject("cancel")
+
+    def _reject(self, event: str) -> None:
+        raise InvalidTransition(f"{event} not allowed in {self.name}")
 
 
-if __name__ == "__main__":
+class PendingState(OrderState):
+    name = "pending"
+
+    def pay(self, order: "Order") -> None:
+        print("Processing payment...")
+        order._transition_to(PaidState())
+
+    def cancel(self, order: "Order") -> None:
+        print("Order cancelled")
+        order._transition_to(CancelledState())
+
+
+class PaidState(OrderState):
+    name = "paid"
+
+    def ship(self, order: "Order") -> None:
+        print("Shipping order...")
+        order._transition_to(ShippedState())
+
+    def cancel(self, order: "Order") -> None:
+        print("Issuing refund...")
+        order._transition_to(CancelledState())
+
+
+class ShippedState(OrderState):
+    name = "shipped"
+
+
+class CancelledState(OrderState):
+    name = "cancelled"
+
+
+class Order:
+    def __init__(self) -> None:
+        self._state: OrderState = PendingState()
+
+    @property
+    def state_name(self) -> str:
+        return self._state.name
+
+    def _transition_to(self, state: OrderState) -> None:
+        self._state = state
+
+    def pay(self) -> None:
+        self._state.pay(self)
+
+    def ship(self) -> None:
+        self._state.ship(self)
+
+    def cancel(self) -> None:
+        self._state.cancel(self)
+
+
+def run_demo() -> None:
     order = Order()
     order.pay()
     order.ship()
-    order.cancel()  # Cannot cancel: already shipped
-
-    table_order = TableDrivenOrder()
-    table_order.handle("pay")
-    table_order.handle("ship")
     try:
-        table_order.handle("cancel")
+        order.cancel()
     except InvalidTransition as exc:
         print("Rejected:", exc)
+
+
+if __name__ == "__main__":
+    run_demo()
