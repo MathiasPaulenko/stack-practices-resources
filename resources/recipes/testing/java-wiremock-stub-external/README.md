@@ -20,7 +20,7 @@ The project has three layers:
 ./mvnw test
 ```
 
-On Windows, run `mvnw.cmd test` if the shell does not execute `./mvnw` directly.
+On Windows, run `.\mvnw.cmd test` if the shell does not execute `./mvnw` directly.
 
 Regenerate the distilled evidence with:
 

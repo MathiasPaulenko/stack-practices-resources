@@ -20,7 +20,7 @@ El proyecto tiene tres capas:
 ./mvnw test
 ```
 
-En Windows, ejecuta `mvnw.cmd test` si la shell no ejecuta `./mvnw` directamente.
+En Windows, ejecuta `.\mvnw.cmd test` si la shell no ejecuta `./mvnw` directamente.
 
 Regenera la evidencia destilada con:
 
