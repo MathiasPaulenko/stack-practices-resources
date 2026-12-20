@@ -1,8 +1,8 @@
 {
   "title": "Saga Pattern — Companion Files",
   "title_es": "Patrón Saga — Archivos complementarios",
-  "description": "Runnable orchestrated saga implementations: the same travel-booking saga from the article in Python, JavaScript, and Java, each showing compensating transactions rolling back completed steps in reverse order.",
-  "description_es": "Implementaciones ejecutables de saga orquestada: la misma saga de reserva de viaje del artículo en Python, JavaScript y Java, cada una mostrando transacciones compensatorias revirtiendo los pasos completados en orden inverso.",
+  "description": "Runnable orchestrated saga implementations in Python, JavaScript, and Java, plus tested extras for event-driven choreography and persistent saga state with crash recovery in sqlite/PostgreSQL.",
+  "description_es": "Implementaciones ejecutables de saga orquestada en Python, JavaScript y Java, más extras probados para coreografía dirigida por eventos y estado persistente de saga con recuperación tras caída en sqlite/PostgreSQL.",
   "type": "patterns",
   "topic": "design",
   "slug": "saga-pattern",
@@ -19,12 +19,21 @@
     "microservices",
     "python",
     "java",
-    "javascript"
+    "javascript",
+    "orchestration",
+    "choreography",
+    "postgresql",
+    "sqlite"
   ],
   "files": [
     "saga_orchestrator.py",
     "sagaOrchestrator.mjs",
     "SagaOrchestrator.java",
+    "extras/choreography/saga_choreography.mjs",
+    "extras/choreography/saga_choreography.test.mjs",
+    "extras/persistent-orchestrator/persistent_saga.py",
+    "extras/persistent-orchestrator/test_persistent_saga.py",
+    "extras/persistent-orchestrator/postgres-schema.sql",
     "README.md",
     "README.es.md"
   ]
