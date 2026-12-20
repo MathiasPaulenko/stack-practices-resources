@@ -1,6 +1,7 @@
 demos: same text across Python, JavaScript, Java
 table-driven demos: same behavior as class implementations
 matrix: 12/12 rows identical across Python, JavaScript, Java (4 accepted, 8 rejected unchanged)
+table matrix: 12/12 rows identical to class implementations in Python, JavaScript, Java
 tests: Python unittest, node:test, and Java assertions passed
 evidence: generated outputs match evidence/*.txt
 charts: localized desktop/mobile SVGs regenerated from matrix evidence

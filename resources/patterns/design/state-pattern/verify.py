@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import csv
+import difflib
 import io
 import subprocess
 import sys
@@ -35,6 +36,23 @@ def expect_identical(label, outputs):
         raise AssertionError(f"{label} differs between languages")
 
 
+def expect_same_matrix(language, class_matrix, table_matrix):
+    if table_matrix == class_matrix:
+        return
+    diff = "\n".join(
+        difflib.unified_diff(
+            class_matrix.splitlines(),
+            table_matrix.splitlines(),
+            fromfile=f"{language} class matrix",
+            tofile=f"{language} table-driven matrix",
+            lineterm="",
+        )
+    )
+    raise AssertionError(
+        f"table-driven transition matrix diverges from class implementation for {language}:\n{diff}"
+    )
+
+
 def main():
     demos = {
         "python": normalize(run([sys.executable, "python/state_pattern.py"]).stdout),
@@ -48,6 +66,10 @@ def main():
         "python": normalize(run([sys.executable, "python/transition_matrix.py"]).stdout),
         "javascript": normalize(run(["node", "javascript/transition_matrix.js"]).stdout),
     }
+    table_matrices = {
+        "python": normalize(run([sys.executable, "python/transition_matrix.py", "table"]).stdout),
+        "javascript": normalize(run(["node", "javascript/transition_matrix.js", "table"]).stdout),
+    }
 
     with tempfile.TemporaryDirectory() as classes:
         sources = [str(path) for path in sorted((ROOT / "java").glob("*.java"))]
@@ -55,6 +77,7 @@ def main():
         demos["java"] = normalize(run(["java", "-cp", classes, "StatePatternDemo"]).stdout)
         table_demos["java"] = normalize(run(["java", "-cp", classes, "TableDrivenDemo"]).stdout)
         matrices["java"] = normalize(run(["java", "-cp", classes, "TransitionMatrix"]).stdout)
+        table_matrices["java"] = normalize(run(["java", "-cp", classes, "TransitionMatrix", "table"]).stdout)
         run(["java", "-cp", classes, "StatePatternTest"])
 
     expect_identical("demo output", demos)
@@ -62,6 +85,9 @@ def main():
     if table_demos != demos:
         raise AssertionError("table-driven demos differ from class implementations")
     expect_identical("transition matrix", matrices)
+    for language in LANGUAGES:
+        expect_same_matrix(language, matrices[language], table_matrices[language])
+    expect_identical("table-driven transition matrix", table_matrices)
 
     matrix_lines = matrices["python"].strip().splitlines()
     if len(matrix_lines) != 13:
@@ -125,6 +151,7 @@ def main():
     print("demos: same text across Python, JavaScript, Java")
     print("table-driven demos: same behavior as class implementations")
     print("matrix: 12/12 rows identical across Python, JavaScript, Java (4 accepted, 8 rejected unchanged)")
+    print("table matrix: 12/12 rows identical to class implementations in Python, JavaScript, Java")
     print("tests: Python unittest, node:test, and Java assertions passed")
     print("evidence: generated outputs match evidence/*.txt")
     print("charts: localized desktop/mobile SVGs regenerated from matrix evidence")

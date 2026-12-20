@@ -12,7 +12,19 @@ public class TableDrivenDemo {
     );
 
     static class TableOrder {
-        private String stateName = "pending";
+        private String stateName;
+
+        TableOrder() {
+            this("pending");
+        }
+
+        TableOrder(String stateName) {
+            this.stateName = stateName;
+        }
+
+        String stateName() {
+            return stateName;
+        }
 
         void fire(String event) {
             Transition transition = TRANSITIONS.get(stateName + ":" + event);

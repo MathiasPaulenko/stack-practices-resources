@@ -13,8 +13,8 @@ class InvalidTransition(Exception):
 
 
 class TableOrder:
-    def __init__(self) -> None:
-        self.state_name = "pending"
+    def __init__(self, state_name: str = "pending") -> None:
+        self.state_name = state_name
 
     def fire(self, event: str) -> None:
         key = (self.state_name, event)

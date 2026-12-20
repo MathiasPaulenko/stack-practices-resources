@@ -1,8 +1,8 @@
 {
   "title": "State Pattern — Code Examples",
   "title_es": "Patrón State — Ejemplos de Código",
-  "description": "Runnable State Pattern examples in Python, JavaScript, and Java: state-owned transitions, table-driven variants, invalid-transition tests, and a verified 12-row transition matrix with measured state_after evidence.",
-  "description_es": "Ejemplos ejecutables del Patrón State en Python, JavaScript y Java: transiciones controladas por estado, variantes dirigidas por tabla, tests de transiciones inválidas y una matriz verificada de 12 filas con evidencia medida de state_after.",
+  "description": "Runnable State Pattern examples in Python, JavaScript, and Java: state-owned transitions, table-driven variants checked against the same rules, invalid-transition tests, and a verified 12-row transition matrix with measured state_after evidence.",
+  "description_es": "Ejemplos ejecutables del Patrón State en Python, JavaScript y Java: transiciones controladas por estado, variantes dirigidas por tabla verificadas contra las mismas reglas, tests de transiciones inválidas y una matriz verificada de 12 filas con evidencia medida de state_after.",
   "type": "patterns",
   "topic": "design",
   "slug": "state-pattern",

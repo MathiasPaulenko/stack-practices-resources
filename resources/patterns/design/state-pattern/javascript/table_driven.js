@@ -15,8 +15,8 @@ class InvalidTransition extends Error {
 }
 
 class TableOrder {
-  constructor() {
-    this.stateName = "pending";
+  constructor(stateName = "pending") {
+    this.stateName = stateName;
   }
 
   fire(event) {
