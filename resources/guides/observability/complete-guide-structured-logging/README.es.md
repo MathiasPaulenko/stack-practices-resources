@@ -16,6 +16,11 @@ Companion de [Logging Estructurado: JSON, IDs de Correlación y Agregación](htt
 | `logback.xml` | Config de `LogstashEncoder` — salida JSON con custom fields de service/env |
 | `docker-compose-elk.yml` + `logstash.conf` | Stack Elasticsearch + Logstash + Kibana que parsea JSON desde Filebeat |
 | `docker-compose-loki.yml` + `promtail-config.yml` | Loki + Grafana + Promtail con pipeline JSON — labels limitadas a baja cardinalidad |
+| `extras/python-stdlib-async-redaction/` | Formatter JSON de stdlib sin dependencias, processor de redacción de structlog que también limpia patrones de tarjeta en strings, logging no bloqueante con queue y cobertura pytest |
+| `extras/nodejs-pino-sampling/logging_pino.js` | Sampling por endpoint en pino con exclusión de health checks |
+| `extras/go-correlation-middleware/correlation_middleware.go` | Snippet de middleware Go para propagar `X-Request-ID` |
+| `extras/fluent-bit-loki/fluent-bit.conf` | Pipeline mínimo de Fluent Bit tail-a-Loki para logs JSON |
+| `extras/production-logging-libraries/` | Variantes ejecutables de logging en producción fuera del stack principal de la guía: rotación/retención/async con Loguru, rotación por tamaño con Winston y logging parametrizado con MDC en SLF4J |
 
 ## Correr el ejemplo Python
 
@@ -25,6 +30,13 @@ python logging_config.py
 ```
 
 Emite dos líneas JSON mostrando los campos `service`/`env` inyectados y el `request_id`/`user_id` vinculado.
+
+Corré los tests de implementación migrados:
+
+```bash
+cd extras/python-stdlib-async-redaction
+pytest test_structured_logging.py
+```
 
 ## Levantar un stack de agregación
 

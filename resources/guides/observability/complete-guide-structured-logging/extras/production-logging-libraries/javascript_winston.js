@@ -25,7 +25,7 @@ logger.warn('Rate limit at 90%', { apiKey: apiKey.slice(0, 4) });
 try {
   throw new Error('database timeout');
 } catch (error) {
-  logger.error('Database connection failed', { error });
+  logger.error('Database connection failed', { error: error.message, stack: error.stack });
 }
 
 // Child logger carries request context on every line
