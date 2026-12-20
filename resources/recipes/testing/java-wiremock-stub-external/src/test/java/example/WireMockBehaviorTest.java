@@ -224,6 +224,21 @@ class WireMockBehaviorTest {
         record("unmatched-near-miss", "stub expects Authorization: Bearer expected-token; request sends Bearer wrong-token", "status=" + response.statusCode() + ", nearMissBytes=" + response.body().getBytes(StandardCharsets.UTF_8).length, "WireMock returns 404 plus a diff-like near-miss report");
     }
 
+    @Test
+    @Order(11)
+    void extensionResetsStubsBeforeEachTest() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(baseUrl() + "/payments"))
+            .header("Content-Type", "application/json")
+            .header("Authorization", "Bearer expected-token")
+            .POST(HttpRequest.BodyPublishers.ofString("{\"orderId\":\"order-reset-check\",\"amountCents\":1299}"))
+            .build();
+        HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+
+        assertEquals(404, response.statusCode());
+        record("extension-reset", "repeat the exact request that matched a stub in the previous test", "status=" + response.statusCode(), "the programmatic JUnit extension clears stubs before each test");
+    }
+
     @AfterAll
     static void writeEvidence() throws IOException {
         Path evidenceDir = Paths.get("results", "evidence");

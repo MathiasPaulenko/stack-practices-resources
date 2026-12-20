@@ -39,7 +39,7 @@
     {
       "scenario": "fixed-delay-client-timeout",
       "stimulus": "stub delays /payments by 1200 ms; client request timeout is 250 ms",
-      "observed": "HttpTimeoutException after 257 ms",
+      "observed": "HttpTimeoutException after 255 ms",
       "assertion": "the client gives up before the delayed response arrives"
     },
     {
@@ -65,6 +65,12 @@
       "stimulus": "stub expects Authorization: Bearer expected-token; request sends Bearer wrong-token",
       "observed": "status=404, nearMissBytes=1161",
       "assertion": "WireMock returns 404 plus a diff-like near-miss report"
+    },
+    {
+      "scenario": "extension-reset",
+      "stimulus": "repeat the exact request that matched a stub in the previous test",
+      "observed": "status=404",
+      "assertion": "the programmatic JUnit extension clears stubs before each test"
     }
   ]
 }

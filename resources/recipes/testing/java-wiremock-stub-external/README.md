@@ -5,7 +5,7 @@ Companion project for the StackPractices recipe on stubbing external HTTP APIs w
 The project has two layers:
 
 1. `QuickstartWireMockTest`: the complete JUnit 5 test copied verbatim into the recipe.
-2. `WireMockBehaviorTest`: a ten-scenario behavior harness that verifies overlapping stubs, explicit priority, path/query matching, HTTP 500 and 429 handling, client timeouts, connection resets, stateful retry, response templating, and the unmatched-request near-miss report.
+2. `WireMockBehaviorTest`: an eleven-scenario behavior harness that verifies overlapping stubs, explicit priority, path/query matching, HTTP 500 and 429 handling, client timeouts, connection resets, stateful retry, response templating, extension reset, and the unmatched-request near-miss report.
 
 ## Requirements
 
@@ -30,14 +30,14 @@ python run_evidence.py
 Recorded summary:
 
 ```text
-Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 example.QuickstartWireMockTest: tests=1, failures=0, errors=0, skipped=0
-example.WireMockBehaviorTest: tests=10, failures=0, errors=0, skipped=0
+example.WireMockBehaviorTest: tests=11, failures=0, errors=0, skipped=0
 ```
 
 ## Evidence outputs
 
-- `results/failure-matrix.json`: machine-readable matrix with the stimulus, observed behavior, and assertion for the ten WireMock scenarios.
+- `results/failure-matrix.json`: machine-readable matrix with the stimulus, observed behavior, and assertion for the eleven WireMock scenarios.
 - `results/evidence/mvn-test.txt`: distilled test-run summary.
 - `results/evidence/near-miss.txt`: exact unmatched-request report returned by WireMock when the `Authorization` header does not match.
 - `results/evidence/stateful-sequence.txt`: verified 503 → 201 retry sequence.
