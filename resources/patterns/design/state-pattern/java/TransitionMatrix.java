@@ -11,7 +11,7 @@ public class TransitionMatrix {
         };
         String[] events = {"pay", "ship", "cancel"};
 
-        System.out.println("state,event,result,effect");
+        System.out.println("state,event,result,state_after,effect");
         for (OrderState state : states) {
             for (String event : events) {
                 Order order = orderIn(state);
@@ -31,7 +31,7 @@ public class TransitionMatrix {
                 if (effect.isEmpty()) {
                     effect = "-";
                 }
-                System.out.println(state.name + "," + event + "," + result + "," + effect);
+                System.out.println(state.name + "," + event + "," + result + "," + order.stateName() + "," + effect);
             }
         }
     }

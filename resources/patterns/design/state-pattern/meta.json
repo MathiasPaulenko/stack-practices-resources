@@ -1,8 +1,8 @@
 {
   "title": "State Pattern — Code Examples",
   "title_es": "Patrón State — Ejemplos de Código",
-  "description": "Runnable State Pattern examples in Python, JavaScript, and Java: state-owned transitions, table-driven variants, invalid-transition tests, and a verified 12-row transition matrix.",
-  "description_es": "Ejemplos ejecutables del Patrón State en Python, JavaScript y Java: transiciones controladas por estado, variantes dirigidas por tabla, tests de transiciones inválidas y una matriz verificada de 12 filas.",
+  "description": "Runnable State Pattern examples in Python, JavaScript, and Java: state-owned transitions, table-driven variants, invalid-transition tests, and a verified 12-row transition matrix with measured state_after evidence.",
+  "description_es": "Ejemplos ejecutables del Patrón State en Python, JavaScript y Java: transiciones controladas por estado, variantes dirigidas por tabla, tests de transiciones inválidas y una matriz verificada de 12 filas con evidencia medida de state_after.",
   "type": "patterns",
   "topic": "design",
   "slug": "state-pattern",
@@ -11,9 +11,19 @@
     "es": "https://stackpractices.com/es/patterns/state-pattern/"
   },
   "language": "bilingual",
-  "tags": ["state", "design-pattern", "behavioral", "finite-state-machine", "transition-matrix", "python", "javascript", "java"],
+  "tags": [
+    "state",
+    "design-pattern",
+    "behavioral",
+    "finite-state-machine",
+    "transition-matrix",
+    "python",
+    "javascript",
+    "java"
+  ],
   "files": [
     "verify.py",
+    "make_matrix_chart.py",
     "python/state_pattern.py",
     "python/table_driven.py",
     "python/transition_matrix.py",
@@ -35,6 +45,10 @@
     "evidence/transition-matrix-python.txt",
     "evidence/transition-matrix-javascript.txt",
     "evidence/transition-matrix-java.txt",
+    "evidence/charts/state-pattern-transition-matrix.svg",
+    "evidence/charts/state-pattern-transition-matrix.es.svg",
+    "evidence/charts/state-pattern-transition-matrix-mobile.svg",
+    "evidence/charts/state-pattern-transition-matrix-mobile.es.svg",
     "evidence/verify.txt",
     "README.md",
     "README.es.md"

@@ -28,7 +28,7 @@ def order_in(state_class):
 
 
 def main() -> None:
-    print("state,event,result,effect")
+    print("state,event,result,state_after,effect")
     for state_name, state_class in STATES:
         for event in EVENTS:
             order = order_in(state_class)
@@ -39,8 +39,9 @@ def main() -> None:
                 result = order.state_name
             except InvalidTransition as exc:
                 result = f"error:{exc}"
+            state_after = order.state_name
             effect = output.getvalue().strip().replace("\n", " / ") or "-"
-            print(f"{state_name},{event},{result},{effect}")
+            print(f"{state_name},{event},{result},{state_after},{effect}")
 
 
 if __name__ == "__main__":

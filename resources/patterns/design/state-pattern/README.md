@@ -9,7 +9,8 @@ This companion turns the order lifecycle into a verifiable artifact instead of a
 - GoF state-class implementations in Python, JavaScript, and Java
 - table-driven implementations of the same lifecycle in the three languages
 - a strict `InvalidTransition` policy for illegal events
-- matrix harnesses covering all 12 state/event pairs
+- matrix harnesses covering all 12 state/event pairs and measuring `state_after` plus captured side effects
+- localized desktop/mobile SVG charts generated from the matrix evidence
 - small stdlib-only test suites for terminal states and invalid transitions
 - versioned evidence outputs under `evidence/`
 
@@ -18,7 +19,8 @@ The lifecycle is `pending -> paid -> shipped`, with `cancelled` reachable from `
 ## Structure
 
 ```text
-verify.py                         # runs demos, tests, matrix harnesses, and evidence checks
+verify.py                         # runs demos, tests, matrix harnesses, evidence checks, and chart generation
+make_matrix_chart.py              # renders localized desktop/mobile SVGs from the matrix evidence
 python/
 ├── state_pattern.py              # GoF implementation with state-owned transitions
 ├── table_driven.py               # table-driven implementation of the same lifecycle
@@ -37,6 +39,7 @@ java/
 evidence/
 ├── demo-*.txt                    # demo output for both implementation styles
 ├── transition-matrix-*.txt       # generated 12-row matrix reports
+├── charts/                       # localized desktop/mobile SVGs generated from the matrix
 └── verify.txt                    # verification summary
 ```
 
@@ -57,9 +60,10 @@ Expected output:
 ```text
 demos: same text across Python, JavaScript, Java
 table-driven demos: same behavior as class implementations
-matrix: 12/12 rows identical across Python, JavaScript, Java
+matrix: 12/12 rows identical across Python, JavaScript, Java (4 accepted, 8 rejected unchanged)
 tests: Python unittest, node:test, and Java assertions passed
 evidence: generated outputs match evidence/*.txt
+charts: localized desktop/mobile SVGs regenerated from matrix evidence
 ```
 
 The verifier compiles the Java sources into a temporary directory, runs all demos and harnesses, compares the three language outputs, and checks them against the versioned files in `evidence/`.
@@ -106,7 +110,9 @@ node javascript/transition_matrix.js
 cd java && javac StatePatternDemo.java TransitionMatrix.java && java TransitionMatrix
 ```
 
-Each command prints the same 12 rows plus a header. The generated reports are stored as `evidence/transition-matrix-python.txt`, `evidence/transition-matrix-javascript.txt`, and `evidence/transition-matrix-java.txt`.
+Each command prints the same 12 rows plus a header. Every row records the event result, the measured `state_after`, and any captured side effect. The generated reports are stored as `evidence/transition-matrix-python.txt`, `evidence/transition-matrix-javascript.txt`, and `evidence/transition-matrix-java.txt`.
+
+`python make_matrix_chart.py` turns that verified matrix into localized desktop and mobile SVGs under `evidence/charts/`. The SVGs are deterministic visual evidence, not hand-edited diagrams.
 
 ## Related
 

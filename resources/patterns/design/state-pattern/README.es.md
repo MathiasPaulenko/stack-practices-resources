@@ -9,7 +9,8 @@ Este companion convierte el ciclo de vida del pedido en un artefacto verificable
 - Implementaciones GoF con clases de estado en Python, JavaScript y Java
 - Implementaciones dirigidas por tabla del mismo ciclo de vida en los tres lenguajes
 - Política estricta de `InvalidTransition` para eventos ilegales
-- Harnesses de matriz que cubren los 12 pares estado/evento
+- Harnesses de matriz que cubren los 12 pares estado/evento y miden `state_after` junto a los efectos capturados
+- Gráficos SVG localizados para escritorio/móvil generados desde la evidencia de la matriz
 - Suites pequeñas de tests, solo con stdlib, para estados terminales y transiciones inválidas
 - Salidas de evidencia versionadas en `evidence/`
 
@@ -18,7 +19,8 @@ El ciclo de vida es `pending -> paid -> shipped`, con `cancelled` alcanzable des
 ## Estructura
 
 ```text
-verify.py                         # ejecuta demos, tests, harnesses de matriz y comprobaciones de evidencia
+verify.py                         # ejecuta demos, tests, harnesses de matriz, comprobaciones de evidencia y generación de gráficos
+make_matrix_chart.py              # renderiza SVG localizados de escritorio/móvil desde la evidencia de la matriz
 python/
 ├── state_pattern.py              # implementación GoF con transiciones controladas por estado
 ├── table_driven.py               # implementación dirigida por tabla del mismo ciclo de vida
@@ -37,6 +39,7 @@ java/
 evidence/
 ├── demo-*.txt                    # salida de demo de ambos estilos de implementación
 ├── transition-matrix-*.txt       # informes generados de 12 filas
+├── charts/                       # SVG localizados de escritorio/móvil generados desde la matriz
 └── verify.txt                    # resumen de verificación
 ```
 
@@ -57,9 +60,10 @@ Salida esperada:
 ```text
 demos: same text across Python, JavaScript, Java
 table-driven demos: same behavior as class implementations
-matrix: 12/12 rows identical across Python, JavaScript, Java
+matrix: 12/12 rows identical across Python, JavaScript, Java (4 accepted, 8 rejected unchanged)
 tests: Python unittest, node:test, and Java assertions passed
 evidence: generated outputs match evidence/*.txt
+charts: localized desktop/mobile SVGs regenerated from matrix evidence
 ```
 
 El verificador compila las fuentes Java en un directorio temporal, ejecuta todas las demos y harnesses, compara las salidas de los tres lenguajes y las comprueba contra los archivos versionados en `evidence/`.
@@ -106,7 +110,9 @@ node javascript/transition_matrix.js
 cd java && javac StatePatternDemo.java TransitionMatrix.java && java TransitionMatrix
 ```
 
-Cada comando imprime las mismas 12 filas más la cabecera. Los informes generados están guardados como `evidence/transition-matrix-python.txt`, `evidence/transition-matrix-javascript.txt` y `evidence/transition-matrix-java.txt`.
+Cada comando imprime las mismas 12 filas más la cabecera. Cada fila registra el resultado del evento, el `state_after` medido y cualquier efecto capturado. Los informes generados están guardados como `evidence/transition-matrix-python.txt`, `evidence/transition-matrix-javascript.txt` y `evidence/transition-matrix-java.txt`.
+
+`python make_matrix_chart.py` convierte esa matriz verificada en SVG localizados de escritorio y móvil dentro de `evidence/charts/`. Son evidencia visual determinista, no diagramas editados a mano.
 
 ## Relacionado
 

@@ -21,32 +21,25 @@ function orderIn(StateClass) {
   return order;
 }
 
-function captureEffect(action) {
-  const originalLog = console.log;
-  const lines = [];
-  console.log = (line) => lines.push(line);
-  try {
-    action();
-  } finally {
-    console.log = originalLog;
-  }
-  return lines.join(" / ");
-}
-
-console.log("state,event,result,effect");
+console.log("state,event,result,state_after,effect");
 for (const [stateName, StateClass] of STATES) {
   for (const event of EVENTS) {
     const order = orderIn(StateClass);
+    const originalLog = console.log;
+    const lines = [];
     let result;
-    let effect;
+    console.log = (line) => lines.push(line);
     try {
-      effect = captureEffect(() => order[event]());
+      order[event]();
       result = order.stateName;
     } catch (error) {
       if (!(error instanceof InvalidTransition)) throw error;
       result = `error:${error.message}`;
-      effect = effect || "";
+    } finally {
+      console.log = originalLog;
     }
-    console.log(`${stateName},${event},${result},${effect || "-"}`);
+    const stateAfter = order.stateName;
+    const effect = lines.join(" / ") || "-";
+    console.log(`${stateName},${event},${result},${stateAfter},${effect}`);
   }
 }

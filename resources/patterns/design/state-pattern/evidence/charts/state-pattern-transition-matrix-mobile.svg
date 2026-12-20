@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1011" viewBox="0 0 390 1011" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="28.0" y="38.0" font-size="22" fill="#172033" font-weight="700" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Verified transition matrix</text>
+<text x="28.0" y="69.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Every state/event pair was executed in Python,</text>
+<text x="28.0" y="87.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">JavaScript, and Java. Four transitions are</text>
+<text x="28.0" y="105.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">accepted; eight invalid events keep their original</text>
+<text x="28.0" y="123.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">state and capture no side effect.</text>
+<text x="24.0" y="163.0" font-size="15" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">pending</text>
+<rect x="22.0" y="183.0" width="346.0" height="48.0" fill="#ecfdf5" rx="8" stroke="#059669" stroke-width="1.5"/>
+<text x="36.0" y="204.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">pay</text>
+<text x="90.0" y="203.0" font-size="14" fill="#059669" font-weight="700" text-anchor="start" font-family="Consolas, monospace">→ paid</text>
+<text x="90.0" y="221.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=paid · process payment</text>
+<rect x="22.0" y="239.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="260.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">ship</text>
+<text x="90.0" y="259.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="277.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=pending · no effect</text>
+<rect x="22.0" y="295.0" width="346.0" height="48.0" fill="#ecfdf5" rx="8" stroke="#059669" stroke-width="1.5"/>
+<text x="36.0" y="316.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">cancel</text>
+<text x="90.0" y="315.0" font-size="14" fill="#059669" font-weight="700" text-anchor="start" font-family="Consolas, monospace">→ cancelled</text>
+<text x="90.0" y="333.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=cancelled · cancel order</text>
+<text x="24.0" y="357.0" font-size="15" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">paid</text>
+<rect x="22.0" y="377.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="398.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">pay</text>
+<text x="90.0" y="397.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="415.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=paid · no effect</text>
+<rect x="22.0" y="433.0" width="346.0" height="48.0" fill="#ecfdf5" rx="8" stroke="#059669" stroke-width="1.5"/>
+<text x="36.0" y="454.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">ship</text>
+<text x="90.0" y="453.0" font-size="14" fill="#059669" font-weight="700" text-anchor="start" font-family="Consolas, monospace">→ shipped</text>
+<text x="90.0" y="471.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=shipped · ship order</text>
+<rect x="22.0" y="489.0" width="346.0" height="48.0" fill="#ecfdf5" rx="8" stroke="#059669" stroke-width="1.5"/>
+<text x="36.0" y="510.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">cancel</text>
+<text x="90.0" y="509.0" font-size="14" fill="#059669" font-weight="700" text-anchor="start" font-family="Consolas, monospace">→ cancelled</text>
+<text x="90.0" y="527.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=cancelled · issue refund</text>
+<text x="24.0" y="551.0" font-size="15" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">shipped · terminal</text>
+<rect x="22.0" y="571.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="592.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">pay</text>
+<text x="90.0" y="591.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="609.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=shipped · no effect</text>
+<rect x="22.0" y="627.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="648.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">ship</text>
+<text x="90.0" y="647.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="665.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=shipped · no effect</text>
+<rect x="22.0" y="683.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="704.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">cancel</text>
+<text x="90.0" y="703.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="721.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=shipped · no effect</text>
+<text x="24.0" y="745.0" font-size="15" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">cancelled · terminal</text>
+<rect x="22.0" y="765.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="786.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">pay</text>
+<text x="90.0" y="785.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="803.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=cancelled · no effect</text>
+<rect x="22.0" y="821.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="842.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">ship</text>
+<text x="90.0" y="841.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="859.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=cancelled · no effect</text>
+<rect x="22.0" y="877.0" width="346.0" height="48.0" fill="#fff7f7" rx="8" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36.0" y="898.0" font-size="12.5" fill="#172033" font-weight="700" text-anchor="start" font-family="Consolas, monospace">cancel</text>
+<text x="90.0" y="897.0" font-size="14" fill="#dc2626" font-weight="700" text-anchor="start" font-family="Consolas, monospace">× rejected</text>
+<text x="90.0" y="915.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Consolas, monospace">state_after=cancelled · no effect</text>
+<text x="28.0" y="965.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">Source: evidence/transition-matrix-python.txt. The</text>
+<text x="28.0" y="979.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">JavaScript and Java reports are byte-identical after</text>
+<text x="28.0" y="993.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif">line-ending normalization.</text>
+</svg>

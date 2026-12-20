@@ -1,6 +1,8 @@
 """Run the State pattern demos, tests, and transition-matrix harnesses."""
 
 from pathlib import Path
+import csv
+import io
 import subprocess
 import sys
 import tempfile
@@ -64,6 +66,24 @@ def main():
     matrix_lines = matrices["python"].strip().splitlines()
     if len(matrix_lines) != 13:
         raise AssertionError(f"Expected 12 matrix rows plus header, got {len(matrix_lines) - 1}")
+    rows = list(csv.DictReader(io.StringIO(matrices["python"])))
+    accepted = 0
+    rejected = 0
+    for row in rows:
+        if row["result"].startswith("error:"):
+            rejected += 1
+            if row["state_after"] != row["state"]:
+                raise AssertionError(f"Rejected transition moved state: {row}")
+            if row["effect"] != "-":
+                raise AssertionError(f"Rejected transition captured an effect: {row}")
+        else:
+            accepted += 1
+            if row["state_after"] != row["result"]:
+                raise AssertionError(f"Accepted transition landed somewhere else: {row}")
+            if row["effect"] == "-":
+                raise AssertionError(f"Accepted transition captured no effect: {row}")
+    if (accepted, rejected) != (4, 8):
+        raise AssertionError(f"Expected 4 accepted and 8 rejected transitions, got {accepted}/{rejected}")
 
     run([sys.executable, "-m", "unittest", "discover", "-s", "python", "-p", "test_*.py"])
     run(["node", "--test", "javascript/test_state_pattern.js"])
@@ -79,11 +99,35 @@ def main():
         if normalize(expected_table) != table_demos[language]:
             raise AssertionError(f"table-driven evidence drifted for {language}")
 
+    run([sys.executable, "make_matrix_chart.py"])
+    chart_dir = ROOT / "evidence" / "charts"
+    expected_charts = {
+        "state-pattern-transition-matrix.svg": (960, 650),
+        "state-pattern-transition-matrix.es.svg": (960, 650),
+        "state-pattern-transition-matrix-mobile.svg": (390, None),
+        "state-pattern-transition-matrix-mobile.es.svg": (390, None),
+    }
+    for name, (width, height) in expected_charts.items():
+        path = chart_dir / name
+        if not path.exists():
+            raise AssertionError(f"missing generated chart: {name}")
+        chart = path.read_text(encoding="utf-8")
+        if f'width="{width}"' not in chart:
+            raise AssertionError(f"unexpected chart width in {name}")
+        if height is not None and f'height="{height}"' not in chart:
+            raise AssertionError(f"unexpected chart height in {name}")
+        for entity in ("&rarr;", "&middot;", "&nbsp;"):
+            if entity in chart:
+                raise AssertionError(f"named HTML entity {entity} breaks SVG XML in {name}")
+        if chart.count("state_after") < 12:
+            raise AssertionError(f"chart does not render the measured state_after evidence: {name}")
+
     print("demos: same text across Python, JavaScript, Java")
     print("table-driven demos: same behavior as class implementations")
-    print("matrix: 12/12 rows identical across Python, JavaScript, Java")
+    print("matrix: 12/12 rows identical across Python, JavaScript, Java (4 accepted, 8 rejected unchanged)")
     print("tests: Python unittest, node:test, and Java assertions passed")
     print("evidence: generated outputs match evidence/*.txt")
+    print("charts: localized desktop/mobile SVGs regenerated from matrix evidence")
 
 
 if __name__ == "__main__":
