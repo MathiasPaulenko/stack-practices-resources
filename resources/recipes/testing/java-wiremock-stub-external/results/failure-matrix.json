@@ -61,6 +61,12 @@
       "assertion": "one stub covers dynamic IDs"
     },
     {
+      "scenario": "body-file-fixture",
+      "stimulus": "GET /payments/pay_fixture served with withBodyFile",
+      "observed": "status=200, body equals src/test/resources/__files/payment-created.json",
+      "assertion": "canned bodies can live outside Java strings"
+    },
+    {
       "scenario": "unmatched-near-miss",
       "stimulus": "stub expects Authorization: Bearer expected-token; request sends Bearer wrong-token",
       "observed": "status=404, nearMissBytes=1161",

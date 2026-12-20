@@ -212,6 +212,22 @@ class WireMockBehaviorTest {
 
     @Test
     @Order(10)
+    void bodyFileServesFixtureFromTestResources() throws Exception {
+        wireMock.stubFor(get(urlEqualTo("/payments/pay_fixture"))
+            .willReturn(aResponse()
+                .withStatus(200)
+                .withHeader("Content-Type", "application/json")
+                .withBodyFile("payment-created.json")));
+
+        String body = getBody("/payments/pay_fixture");
+        String fixture = Files.readString(Paths.get("src/test/resources/__files/payment-created.json"));
+
+        assertEquals(fixture, body);
+        record("body-file-fixture", "GET /payments/pay_fixture served with withBodyFile", "status=200, body equals src/test/resources/__files/payment-created.json", "canned bodies can live outside Java strings");
+    }
+
+    @Test
+    @Order(11)
     void unmatchedRequestReturnsWireMocksNearMissReport() throws Exception {
         wireMock.stubFor(post(urlEqualTo("/payments"))
             .withHeader("Authorization", equalTo("Bearer expected-token"))
@@ -232,7 +248,7 @@ class WireMockBehaviorTest {
     }
 
     @Test
-    @Order(11)
+    @Order(12)
     void extensionResetsStubsBeforeEachTest() throws Exception {
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(baseUrl() + "/payments"))

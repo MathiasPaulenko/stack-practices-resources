@@ -2,10 +2,11 @@
 
 Companion project for the StackPractices recipe on stubbing external HTTP APIs with WireMock in Java.
 
-The project has two layers:
+The project has three layers:
 
-1. `QuickstartWireMockTest`: the complete JUnit 5 test copied verbatim into the recipe.
-2. `WireMockBehaviorTest`: an eleven-scenario behavior harness that verifies overlapping stubs, explicit priority, path/query matching, HTTP 500 and 429 handling, client timeouts, connection resets, stateful retry, response templating, extension reset, and the unmatched-request near-miss report.
+1. `QuickstartWireMockTest`: the complete programmatic-extension JUnit 5 test copied verbatim into the recipe.
+2. `DeclarativeWireMockTest`: a minimal `@WireMockTest(httpPort = 0)` test that verifies injection of `WireMockRuntimeInfo`.
+3. `WireMockBehaviorTest`: a twelve-scenario behavior harness that verifies overlapping stubs, explicit priority, path/query matching, HTTP 500 and 429 handling, client timeouts, connection resets, stateful retry, response templating, body-file fixtures, extension reset, and the unmatched-request near-miss report.
 
 ## Requirements
 
@@ -30,27 +31,30 @@ python run_evidence.py
 Recorded summary:
 
 ```text
-Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+example.DeclarativeWireMockTest: tests=1, failures=0, errors=0, skipped=0
 example.QuickstartWireMockTest: tests=1, failures=0, errors=0, skipped=0
-example.WireMockBehaviorTest: tests=11, failures=0, errors=0, skipped=0
+example.WireMockBehaviorTest: tests=12, failures=0, errors=0, skipped=0
 ```
 
 ## Evidence outputs
 
-- `results/failure-matrix.json`: machine-readable matrix with the stimulus, observed behavior, and assertion for the eleven WireMock scenarios.
+- `results/failure-matrix.json`: machine-readable matrix with the stimulus, observed behavior, and assertion for the twelve WireMock scenarios.
 - `results/evidence/mvn-test.txt`: distilled test-run summary.
 - `results/evidence/near-miss.txt`: exact unmatched-request report returned by WireMock when the `Authorization` header does not match.
 - `results/evidence/stateful-sequence.txt`: verified 503 → 201 retry sequence.
 - `results/evidence/templating-proof.txt`: two real templated responses for different payment IDs.
 
-The evidence files contain no generated-at timestamp. `failure-matrix.json` records the Java runtime used by the harness; the elapsed time in the timeout row is a measurement and can vary slightly between runs.
+The evidence files contain no generated-at timestamp. `failure-matrix.json` records the Java runtime used by the harness; the timeout row records the stable ordering rather than a noisy millisecond measurement.
 
 ## Layout
 
 - `pom.xml`: WireMock 3.13.3, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
 - `src/main/java/example/PaymentClient.java`: small HTTP client used to exercise status, timeout, retry, and network-fault behavior.
 - `src/test/java/example/QuickstartWireMockTest.java`: copyable quickstart shown in the recipe.
+- `src/test/java/example/DeclarativeWireMockTest.java`: declarative `@WireMockTest` variant with `WireMockRuntimeInfo` injection.
 - `src/test/java/example/WireMockBehaviorTest.java`: behavior harness and evidence writer.
+- `src/test/resources/__files/payment-created.json`: response fixture served through `withBodyFile`.
 - `run_evidence.py`: test runner plus evidence validation/distillation.
 
 `target/` is build output. Reader-facing evidence lives in `results/`.
