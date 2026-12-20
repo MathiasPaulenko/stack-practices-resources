@@ -39,7 +39,7 @@
     {
       "scenario": "fixed-delay-client-timeout",
       "stimulus": "stub delays /payments by 1200 ms; client request timeout is 250 ms",
-      "observed": "HttpTimeoutException after 253 ms",
+      "observed": "HttpTimeoutException before the delayed response",
       "assertion": "the client gives up before the delayed response arrives"
     },
     {

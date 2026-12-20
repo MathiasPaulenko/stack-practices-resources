@@ -144,7 +144,7 @@ class WireMockBehaviorTest {
         long elapsedMillis = (System.nanoTime() - started) / 1_000_000;
 
         assertTrue(elapsedMillis < 1000, "client timeout should fire before the 1200 ms delayed response");
-        record("fixed-delay-client-timeout", "stub delays /payments by 1200 ms; client request timeout is 250 ms", exception.getClass().getSimpleName() + " after " + elapsedMillis + " ms", "the client gives up before the delayed response arrives");
+        record("fixed-delay-client-timeout", "stub delays /payments by 1200 ms; client request timeout is 250 ms", exception.getClass().getSimpleName() + " before the delayed response", "the client gives up before the delayed response arrives");
     }
 
     @Test
