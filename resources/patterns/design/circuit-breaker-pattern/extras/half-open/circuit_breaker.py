@@ -1,6 +1,6 @@
 """Three-state circuit breaker — runnable companion code.
 
-Companion to https://stackpractices.com/patterns/circuit-breaker-half-open-pattern/
+Companion extra for https://stackpractices.com/patterns/circuit-breaker-pattern/
 
 Implements closed / open / half-open transitions with thread-safe state
 checks and a unittest suite that exercises every transition.

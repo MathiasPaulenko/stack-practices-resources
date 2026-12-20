@@ -1,8 +1,8 @@
 {
   "title": "Circuit Breaker Pattern — Companion Files",
   "title_es": "Patrón Circuit Breaker — Archivos complementarios",
-  "description": "Runnable circuit breaker implementations: a Python class with exception classification and fallback, a Java thread-safe version with AtomicInteger, and an async JavaScript breaker with a failure predicate and fallback hook.",
-  "description_es": "Implementaciones ejecutables de circuit breaker: una clase Python con clasificación de excepciones y fallback, una versión Java thread-safe con AtomicInteger, y un breaker asíncrono en JavaScript con predicado de fallo y hook de fallback.",
+  "description": "Runnable circuit breaker implementations: a Python class with exception classification and fallback, a Java thread-safe version with AtomicInteger, an async JavaScript breaker with a failure predicate and fallback hook, plus a tested half-open recovery-policy variant.",
+  "description_es": "Implementaciones ejecutables de circuit breaker: una clase Python con clasificación de excepciones y fallback, una versión Java thread-safe con AtomicInteger, un breaker asíncrono en JavaScript con predicado de fallo y hook de fallback, más una variante probada de política de recuperación half-open.",
   "type": "patterns",
   "topic": "design",
   "slug": "circuit-breaker-pattern",
@@ -25,6 +25,7 @@
     "circuit_breaker.py",
     "circuitBreaker.mjs",
     "CircuitBreaker.java",
+    "extras/half-open/circuit_breaker.py",
     "README.md",
     "README.es.md"
   ]

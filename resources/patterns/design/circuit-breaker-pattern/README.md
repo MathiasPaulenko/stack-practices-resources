@@ -7,6 +7,10 @@ hook (serve a cached/default value while the circuit is open).
 
 Source article: <https://stackpractices.com/patterns/circuit-breaker-pattern/>
 
+`extras/half-open/circuit_breaker.py` adds a stricter half-open policy: a trial
+budget, consecutive successes before closing, lazy open-to-half-open transitions,
+and tests for every state transition.
+
 ## Files
 
 | File | Language | Notes |
@@ -14,6 +18,7 @@ Source article: <https://stackpractices.com/patterns/circuit-breaker-pattern/>
 | `circuit_breaker.py` | Python 3.8+ | `expected_exceptions` tuple classifies failures; `CircuitBreakerOpen` is raised (or the fallback runs) when open |
 | `circuitBreaker.mjs` | Node.js 18+ | `isFailure` predicate decides which errors count; `call(fn, fallback)` |
 | `CircuitBreaker.java` | Java 11+ | `AtomicInteger` counter + `volatile` state for concurrent callers; `Open` runtime exception |
+| `extras/half-open/circuit_breaker.py` | Python 3.10+ | thread-safe half-open implementation with trial budget, success threshold, and a 7-test unittest suite |
 
 ## Run
 

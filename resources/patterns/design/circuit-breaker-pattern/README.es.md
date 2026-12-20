@@ -8,6 +8,10 @@ está abierto).
 
 Artículo origen: <https://stackpractices.com/es/patterns/circuit-breaker-pattern/>
 
+`extras/half-open/circuit_breaker.py` añade una política half-open más estricta:
+presupuesto de pruebas, éxitos consecutivos antes de cerrar, transición perezosa
+de open a half-open y tests para cada transición de estado.
+
 ## Archivos
 
 | Archivo | Lenguaje | Notas |
@@ -15,6 +19,7 @@ Artículo origen: <https://stackpractices.com/es/patterns/circuit-breaker-patter
 | `circuit_breaker.py` | Python 3.8+ | la tupla `expected_exceptions` clasifica los fallos; `CircuitBreakerOpen` se lanza (o corre el fallback) cuando está abierto |
 | `circuitBreaker.mjs` | Node.js 18+ | el predicado `isFailure` decide qué errores cuentan; `call(fn, fallback)` |
 | `CircuitBreaker.java` | Java 11+ | contador `AtomicInteger` + estado `volatile` para llamantes concurrentes; excepción runtime `Open` |
+| `extras/half-open/circuit_breaker.py` | Python 3.10+ | implementación half-open thread-safe con presupuesto de pruebas, umbral de éxitos y una suite unittest de 7 tests |
 
 ## Ejecutar
 
