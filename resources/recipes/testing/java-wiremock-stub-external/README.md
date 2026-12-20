@@ -47,7 +47,7 @@ The evidence files contain no generated-at timestamp. `failure-matrix.json` reco
 
 ## Layout
 
-- `pom.xml`: WireMock 3.13.2, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
+- `pom.xml`: WireMock 3.13.3, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
 - `src/main/java/example/PaymentClient.java`: small HTTP client used to exercise status, timeout, retry, and network-fault behavior.
 - `src/test/java/example/QuickstartWireMockTest.java`: copyable quickstart shown in the recipe.
 - `src/test/java/example/WireMockBehaviorTest.java`: behavior harness and evidence writer.

@@ -256,12 +256,17 @@ class WireMockBehaviorTest {
         Files.write(evidenceDir.resolve("templating-proof.txt"), (String.join(System.lineSeparator(), TEMPLATING_RESPONSES) + System.lineSeparator()).getBytes(StandardCharsets.UTF_8));
     }
 
+    private static String implementationVersion(Class<?> type) {
+        String version = type.getPackage().getImplementationVersion();
+        return version == null ? "unknown" : version;
+    }
+
     private static String matrixJson() {
         StringBuilder json = new StringBuilder();
         json.append("{\n");
         json.append("  \"methodology\": {\n");
-        json.append("    \"wiremockVersion\": \"3.13.2\",\n");
-        json.append("    \"junitVersion\": \"5.12.2\",\n");
+        json.append("    \"wiremockVersion\": \"").append(escapeJson(implementationVersion(WireMockExtension.class))).append("\",\n");
+        json.append("    \"junitVersion\": \"").append(escapeJson(implementationVersion(Test.class))).append("\",\n");
         json.append("    \"javaVersion\": \"").append(escapeJson(System.getProperty("java.version"))).append("\",\n");
         json.append("    \"source\": \"src/test/java/example/WireMockBehaviorTest.java\"\n");
         json.append("  },\n");

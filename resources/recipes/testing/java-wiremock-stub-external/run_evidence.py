@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -18,6 +19,23 @@ EVIDENCE = RESULTS / "evidence"
 def maven_command() -> tuple[list[str], str]:
     executable = "mvnw.cmd" if os.name == "nt" else "./mvnw"
     return [str(ROOT / executable), "test"], f"{executable} test"
+
+
+def pom_versions() -> dict[str, str]:
+    namespace = {"m": "http://maven.apache.org/POM/4.0.0"}
+    pom = ET.parse(ROOT / "pom.xml").getroot()
+    versions: dict[str, str] = {}
+    for dependency in pom.findall(".//m:dependencies/m:dependency", namespace):
+        artifact = dependency.findtext("m:artifactId", namespaces=namespace)
+        version = dependency.findtext("m:version", namespaces=namespace)
+        if artifact and version:
+            versions[artifact] = version
+    for plugin in pom.findall(".//m:build/m:plugins/m:plugin", namespace):
+        artifact = plugin.findtext("m:artifactId", namespaces=namespace)
+        version = plugin.findtext("m:version", namespaces=namespace)
+        if artifact and version:
+            versions[artifact] = version
+    return versions
 
 
 def surefire_totals() -> tuple[int, int, int, int, list[str]]:
@@ -50,11 +68,12 @@ def main() -> int:
         matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
         java_version = matrix["methodology"]["javaVersion"]
 
+    versions = pom_versions()
     transcript = [
         "Command: " + display_command,
-        "WireMock: 3.13.2",
-        "JUnit Jupiter: 5.12.2",
-        "Maven Surefire: 3.5.3",
+        "WireMock: " + versions["wiremock"],
+        "JUnit Jupiter: " + versions["junit-jupiter"],
+        "Maven Surefire: " + versions["maven-surefire-plugin"],
         f"Java: {java_version}",
         f"Tests run: {tests}, Failures: {failures}, Errors: {errors}, Skipped: {skipped}",
         *report_lines,

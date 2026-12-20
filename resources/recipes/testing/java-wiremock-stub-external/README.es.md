@@ -47,7 +47,7 @@ Los archivos de evidencia no incluyen timestamp de generación. `failure-matrix.
 
 ## Estructura
 
-- `pom.xml`: WireMock 3.13.2, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
+- `pom.xml`: WireMock 3.13.3, JUnit Jupiter 5.12.2, Surefire 3.5.3, Java release 11.
 - `src/main/java/example/PaymentClient.java`: cliente HTTP pequeño usado para ejercitar estados, timeout, retry y fallos de red.
 - `src/test/java/example/QuickstartWireMockTest.java`: quickstart copiable mostrado en la receta.
 - `src/test/java/example/WireMockBehaviorTest.java`: harness de comportamiento y escritor de evidencia.
