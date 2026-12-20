@@ -44,8 +44,10 @@ example.WireMockBehaviorTest: tests=13, failures=0, errors=0, skipped=0
 - `results/evidence/near-miss.txt`: exact unmatched-request report returned by WireMock when the `Authorization` header does not match.
 - `results/evidence/stateful-sequence.txt`: verified 503 → 201 retry sequence.
 - `results/evidence/templating-proof.txt`: two real templated responses for different payment IDs.
+- `results/timeout-margin.csv` and `results/timeout-margin-summary.json`: measured elapsed times of 25 client timeouts against a 1200 ms delayed stub, recorded by `TimeoutMarginProbe`.
+- `results/wiremock-timeout-margin*.svg`: localized desktop/mobile visualization of the timeout margin dataset, rendered by `scripts/render_timeout_margin_svg.py`.
 
-The evidence files contain no generated-at timestamp. `failure-matrix.json` records the Java runtime used by the harness; the timeout row records the stable ordering rather than a noisy millisecond measurement.
+`failure-matrix.json` records the Java runtime used by the harness; the timeout test row records the stable ordering rather than a noisy millisecond measurement. The milliseconds are measured separately by the probe, which is a measurement harness, not a test assertion.
 
 ## Layout
 
@@ -54,6 +56,7 @@ The evidence files contain no generated-at timestamp. `failure-matrix.json` reco
 - `src/test/java/example/QuickstartWireMockTest.java`: copyable quickstart shown in the recipe.
 - `src/test/java/example/DeclarativeWireMockTest.java`: declarative `@WireMockTest` variant with `WireMockRuntimeInfo` injection.
 - `src/test/java/example/WireMockBehaviorTest.java`: behavior harness and evidence writer.
+- `src/test/java/example/TimeoutMarginProbe.java`: standalone measurement probe (not a test; does not affect the green count) executed by `run_evidence.py` after the suite.
 - `src/test/resources/__files/payment-created.json`: response fixture served through `withBodyFile`.
 - `run_evidence.py`: test runner plus evidence validation/distillation.
 

@@ -44,8 +44,10 @@ example.WireMockBehaviorTest: tests=13, failures=0, errors=0, skipped=0
 - `results/evidence/near-miss.txt`: informe exacto que devuelve WireMock cuando el header `Authorization` no coincide.
 - `results/evidence/stateful-sequence.txt`: secuencia verificada de retry 503 → 201.
 - `results/evidence/templating-proof.txt`: dos respuestas reales generadas por templating para IDs de pago distintos.
+- `results/timeout-margin.csv` y `results/timeout-margin-summary.json`: tiempos medidos de 25 timeouts de cliente contra un stub demorado 1200 ms, registrados por `TimeoutMarginProbe`.
+- `results/wiremock-timeout-margin*.svg`: visualización localizada desktop/móvil del dataset de margen de timeout, renderizada por `scripts/render_timeout_margin_svg.py`.
 
-Los archivos de evidencia no incluyen timestamp de generación. `failure-matrix.json` registra el runtime de Java usado por el harness; la fila de timeout registra el orden estable en vez de una medición ruidosa en milisegundos.
+`failure-matrix.json` registra el runtime de Java usado por el harness; la fila de timeout del test registra el orden estable en vez de una medición ruidosa en milisegundos. Los milisegundos se miden aparte con la sonda, que es un harness de medición, no una aserción de test.
 
 ## Estructura
 
@@ -54,6 +56,7 @@ Los archivos de evidencia no incluyen timestamp de generación. `failure-matrix.
 - `src/test/java/example/QuickstartWireMockTest.java`: quickstart copiable mostrado en la receta.
 - `src/test/java/example/DeclarativeWireMockTest.java`: variante declarativa con `@WireMockTest` e inyección de `WireMockRuntimeInfo`.
 - `src/test/java/example/WireMockBehaviorTest.java`: harness de comportamiento y escritor de evidencia.
+- `src/test/java/example/TimeoutMarginProbe.java`: sonda de medición independiente (no es un test; no altera el conteo en verde) ejecutada por `run_evidence.py` tras la suite.
 - `src/test/resources/__files/payment-created.json`: fixture de respuesta servido mediante `withBodyFile`.
 - `run_evidence.py`: runner de tests y validación/destilación de evidencia.
 

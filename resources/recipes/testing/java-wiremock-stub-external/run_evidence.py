@@ -57,6 +57,27 @@ def surefire_totals() -> tuple[int, int, int, int, list[str]]:
     return tests, failures, errors, skipped, lines
 
 
+def run_timeout_margin_probe() -> int:
+    classpath_file = ROOT / "target" / "classpath.txt"
+    maven = "mvnw.cmd" if os.name == "nt" else "./mvnw"
+    build_cp = subprocess.run(
+        [str(ROOT / maven), "-q", "dependency:build-classpath",
+         "-Dmdep.outputFile=target/classpath.txt", "-Dmdep.includeScope=test"],
+        cwd=ROOT, text=True, capture_output=True)
+    if build_cp.returncode != 0 or not classpath_file.exists():
+        sys.stderr.write(build_cp.stderr)
+        return 1
+    separator = ";" if os.name == "nt" else ":"
+    classpath = separator.join(["target/classes", "target/test-classes", classpath_file.read_text(encoding="utf-8").strip()])
+    probe = subprocess.run(
+        ["java", "-cp", classpath, "example.TimeoutMarginProbe", "results"],
+        cwd=ROOT, text=True, capture_output=True)
+    sys.stdout.write(probe.stdout)
+    if probe.returncode != 0:
+        sys.stderr.write(probe.stderr)
+    return probe.returncode
+
+
 def main() -> int:
     command, display_command = maven_command()
     completed = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
@@ -87,8 +108,26 @@ def main() -> int:
         sys.stderr.write(completed.stderr)
         return completed.returncode
 
+    probe_code = run_timeout_margin_probe()
+    if probe_code != 0:
+        return probe_code
+
+    render = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "render_timeout_margin_svg.py")],
+        cwd=ROOT, text=True, capture_output=True)
+    if render.returncode != 0:
+        sys.stdout.write(render.stdout)
+        sys.stderr.write(render.stderr)
+        return render.returncode
+
     required = [
         RESULTS / "failure-matrix.json",
+        RESULTS / "timeout-margin.csv",
+        RESULTS / "timeout-margin-summary.json",
+        RESULTS / "wiremock-timeout-margin.svg",
+        RESULTS / "wiremock-timeout-margin-mobile.svg",
+        RESULTS / "wiremock-timeout-margin.es.svg",
+        RESULTS / "wiremock-timeout-margin-mobile.es.svg",
         EVIDENCE / "near-miss.txt",
         EVIDENCE / "stateful-sequence.txt",
         EVIDENCE / "templating-proof.txt",

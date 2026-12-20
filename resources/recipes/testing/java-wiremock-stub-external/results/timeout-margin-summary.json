@@ -1,0 +1,16 @@
+{
+  "measuredAt": "2026-12-20",
+  "clientTimeoutMs": 250,
+  "serverDelayMs": 1200,
+  "warmupRuns": 3,
+  "measuredRuns": 25,
+  "timeouts": 25,
+  "unexpectedOutcomes": 0,
+  "minMs": 249.6,
+  "maxMs": 265.1,
+  "meanMs": 263.2,
+  "medianMs": 263.8,
+  "p95Ms": 264.7,
+  "allTimeoutsBeforeDelayedResponse": true,
+  "javaVersion": "21.0.13.1"
+}
