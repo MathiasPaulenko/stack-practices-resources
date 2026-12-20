@@ -1,6 +1,6 @@
 /**
  * CacheManager — tag-based, versioned and write-through invalidation.
- * Companion to the Cache Invalidation Pattern resource on StackPractices.
+ * Companion to the Complete Guide to Cache Invalidation on StackPractices.
  *
  * Requires a `redis` (node-redis v4+) client and a `db` object with an
  * `update(product)` method — wire it to your own data layer.
@@ -78,11 +78,9 @@ export class PubSubInvalidator {
     this.subscriber.subscribe('cache:invalidate', (message) => {
       const data = JSON.parse(message);
       if (data.key) {
-        this.publisher.del(data.key);
+        void this.publisher.del(data.key);
       } else if (data.pattern) {
-        this.publisher.keys(data.pattern).then((keys) => {
-          if (keys.length > 0) this.publisher.del(keys);
-        });
+        void this.deleteByPattern(data.pattern);
       }
     });
   }
@@ -93,11 +91,20 @@ export class PubSubInvalidator {
   }
 
   async invalidatePattern(pattern: string): Promise<void> {
-    const keys = await this.publisher.keys(pattern);
-    if (keys.length > 0) await this.publisher.del(keys);
+    await this.deleteByPattern(pattern);
     await this.publisher.publish(
       'cache:invalidate',
       JSON.stringify({ pattern }),
     );
+  }
+
+  // SCAN avoids blocking Redis the way KEYS does on large keyspaces.
+  // node-redis v4 yields keys one at a time; v5 yields SCAN pages.
+  private async deleteByPattern(pattern: string): Promise<void> {
+    const pages = this.publisher.scanIterator({ MATCH: pattern, COUNT: 100 }) as AsyncIterable<string | string[]>;
+    for await (const page of pages) {
+      const keys = Array.isArray(page) ? page : [page];
+      if (keys.length > 0) await this.publisher.del(keys);
+    }
   }
 }
