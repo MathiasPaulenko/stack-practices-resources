@@ -1,11 +1,10 @@
-# test_etl_pipeline.py — pytest suite for the ETL pipeline on SQLite.
-# Run: pytest test_etl_pipeline.py -v
+# test_staging_pipeline.py — pytest suite for the database-staging ETL pipeline on SQLite.
+# Run: pytest test_staging_pipeline.py -v
 import pandas as pd
 import pytest
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 
-from etl_pipeline import ETLPipeline
-from incremental_etl import IncrementalETL
+from staging_etl_pipeline import ETLPipeline
 
 COLS = ["id", "email", "first_name", "last_name", "status", "created_at", "updated_at"]
 
@@ -56,41 +55,13 @@ def test_extract_writes_run_id_staging_table(engines):
 
 def test_rerun_is_idempotent(engines):
     source, staging, warehouse = engines
-    p = ETLPipeline(source, staging, warehouse)
-    p.run("customers", "customers")
-    p.run("customers", "customers")
+    ETLPipeline(source, staging, warehouse).run("customers", "customers")
+    ETLPipeline(source, staging, warehouse).run("customers", "customers")
 
     count = pd.read_sql("SELECT COUNT(*) AS n FROM customers", warehouse)["n"][0]
     assert count == 4
 
 
-def test_incremental_extracts_only_new_rows(engines, tmp_path):
-    source, _, _ = engines
-    inc = IncrementalETL(tmp_path / "watermarks.json")
-
-    first = inc.extract_incremental(source, "customers")
-    assert len(first) == 5
-
-    # Nothing changed: second run returns empty
-    second = inc.extract_incremental(source, "customers")
-    assert second.empty
-
-    # New row arrives after the watermark
-    with source.begin() as conn:
-        conn.execute(text(
-            "INSERT INTO customers VALUES "
-            "(5, 'eve@example.com', 'Eve', 'Lee', 'active', '2026-01-05', '2026-07-10')"
-        ))
-    third = inc.extract_incremental(source, "customers")
-    assert len(third) == 1
-    assert third.iloc[0]["email"] == "eve@example.com"
-    assert inc.get_watermark("customers") == "2026-07-10"
-
-
-def test_watermark_persists_across_instances(engines, tmp_path):
-    source, _, _ = engines
-    wfile = tmp_path / "watermarks.json"
-    IncrementalETL(wfile).extract_incremental(source, "customers")
-
-    fresh = IncrementalETL(wfile)
-    assert fresh.get_watermark("customers") == "2026-07-04"
+def test_default_run_ids_are_unique():
+    engine = create_engine("sqlite:///:memory:")
+    assert ETLPipeline(engine, engine, engine).run_id != ETLPipeline(engine, engine, engine).run_id

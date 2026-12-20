@@ -1,5 +1,5 @@
-# etl_dag.py — Airflow DAG orchestrating the ETLPipeline stages.
-# Requires: apache-airflow, apache-airflow-providers-postgres, etl_pipeline.py
+# staging_etl_dag.py — Airflow DAG orchestrating the database-staging ETLPipeline stages.
+# Requires: apache-airflow, apache-airflow-providers-postgres, staging_etl_pipeline.py
 # on the Airflow PYTHONPATH. Uses Airflow connections: source_db, staging_db,
 # warehouse_db. Hand-off between tasks happens through the staging table —
 # only the staging table name travels via XCom, never row payloads.
@@ -30,7 +30,7 @@ dag = DAG(
 
 
 def _pipeline(context):
-    from etl_pipeline import ETLPipeline
+    from staging_etl_pipeline import ETLPipeline
     # Airflow run ids contain ':' and '+' — strip them for table-safe names
     safe_run_id = re.sub(r'\W', '', context['run_id'])[:12]
     source = PostgresHook(postgres_conn_id='source_db').get_sqlalchemy_engine()

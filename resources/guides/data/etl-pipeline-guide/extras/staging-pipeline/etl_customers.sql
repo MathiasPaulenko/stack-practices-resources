@@ -1,5 +1,5 @@
 -- etl_customers.sql — SQL ETL with staging tables (PostgreSQL 15+, for MERGE)
--- Reference implementation for https://stackpractices.com/patterns/etl-extract-transform-load-pattern/
+-- Reference implementation for https://stackpractices.com/guides/etl-pipeline-guide/
 
 -- Stage 1: Extract — copy raw data to staging
 CREATE TABLE stg_customers AS

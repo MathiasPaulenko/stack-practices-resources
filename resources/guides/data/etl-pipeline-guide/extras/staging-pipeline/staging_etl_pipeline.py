@@ -1,11 +1,11 @@
-# etl_pipeline.py — ETL pipeline with extract, transform, load stages.
-# Runnable companion for https://stackpractices.com/patterns/etl-extract-transform-load-pattern/
-# Works with any SQLAlchemy engine; tests and demo.py use SQLite.
+# staging_etl_pipeline.py — ETL pipeline with database staging handoffs.
+# Runnable companion for https://stackpractices.com/guides/etl-pipeline-guide/
+# Works with any SQLAlchemy engine; tests and staging_demo.py use SQLite.
 import pandas as pd
 from datetime import datetime
 from sqlalchemy import text, bindparam
 import logging
-import hashlib
+import uuid
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -16,7 +16,7 @@ class ETLPipeline:
         self.source = source_conn
         self.staging = staging_conn
         self.warehouse = warehouse_conn
-        self.run_id = run_id or hashlib.md5(str(datetime.now()).encode()).hexdigest()[:8]
+        self.run_id = run_id or uuid.uuid4().hex[:8]
 
     def run(self, source_table, target_table, since=None):
         logger.info(f"ETL run {self.run_id} started for {source_table} -> {target_table}")
@@ -87,14 +87,14 @@ class ETLPipeline:
         # Upsert: delete the ids we're about to write, then insert.
         # The expanding IN bind is portable (SQLite, Postgres, MySQL);
         # the article shows the Postgres-specific `id = ANY(:ids)` variant.
-        if not df.empty:
-            stmt = text(
-                f"DELETE FROM {target_table} WHERE id IN :ids"
-            ).bindparams(bindparam("ids", expanding=True))
-            with self.warehouse.begin() as conn:
+        with self.warehouse.begin() as conn:
+            if not df.empty:
+                stmt = text(
+                    f"DELETE FROM {target_table} WHERE id IN :ids"
+                ).bindparams(bindparam("ids", expanding=True))
                 conn.execute(stmt, {"ids": df["id"].tolist()})
 
-        df.to_sql(target_table, self.warehouse, index=False, if_exists="append")
+            df.to_sql(target_table, conn, index=False, if_exists="append")
         logger.info(f"Loaded {len(df)} rows to {target_table}")
 
     def staging_table_name(self, table):
