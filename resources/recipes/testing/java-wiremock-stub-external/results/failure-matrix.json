@@ -39,7 +39,7 @@
     {
       "scenario": "fixed-delay-client-timeout",
       "stimulus": "stub delays /payments by 1200 ms; client request timeout is 250 ms",
-      "observed": "HttpTimeoutException after 255 ms",
+      "observed": "HttpTimeoutException after 253 ms",
       "assertion": "the client gives up before the delayed response arrives"
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "scenario": "extension-reset",
-      "stimulus": "repeat the exact request that matched a stub in the previous test",
+      "stimulus": "send the request that would have matched the stub left by the previous test",
       "observed": "status=404",
       "assertion": "the programmatic JUnit extension clears stubs before each test"
     }

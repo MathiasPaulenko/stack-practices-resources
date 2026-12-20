@@ -2,6 +2,7 @@ package example;
 
 import com.github.tomakehurst.wiremock.http.Fault;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
+import com.github.tomakehurst.wiremock.stubbing.ServeEvent;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -177,8 +178,14 @@ class WireMockBehaviorTest {
         assertEquals(201, response.status());
         assertTrue(response.body().contains("pay_retry"));
         wireMock.verify(exactly(2), postRequestedFor(urlEqualTo("/payments")));
-        STATEFUL_EVENTS.add("first POST /payments -> 503 {\"error\":\"try again\"}");
-        STATEFUL_EVENTS.add("second POST /payments -> 201 {\"id\":\"pay_retry\",\"status\":\"authorized\"}");
+        List<ServeEvent> events = wireMock.getAllServeEvents();
+        assertEquals(2, events.size());
+        for (int index = events.size() - 1; index >= 0; index--) {
+            ServeEvent event = events.get(index);
+            int attempt = events.size() - index;
+            STATEFUL_EVENTS.add("attempt " + attempt + " " + event.getRequest().getMethod().getName() + " " + event.getRequest().getUrl()
+                + " -> " + event.getResponse().getStatus() + " " + event.getResponse().getBodyAsString());
+        }
         STATEFUL_EVENTS.add("verification -> exactly(2) POST /payments");
         record("stateful-retry", "scenario answers 503 once, then 201", "final status=" + response.status() + "; requests=2", "one retry can be tested without a real flaky gateway");
     }
@@ -236,7 +243,7 @@ class WireMockBehaviorTest {
         HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
 
         assertEquals(404, response.statusCode());
-        record("extension-reset", "repeat the exact request that matched a stub in the previous test", "status=" + response.statusCode(), "the programmatic JUnit extension clears stubs before each test");
+        record("extension-reset", "send the request that would have matched the stub left by the previous test", "status=" + response.statusCode(), "the programmatic JUnit extension clears stubs before each test");
     }
 
     @AfterAll
