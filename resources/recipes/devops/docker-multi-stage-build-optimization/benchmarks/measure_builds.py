@@ -432,7 +432,6 @@ def measure(languages: list[str], variants: list[str], clean: bool, clean_cache_
         try:
             previous = json.loads(previous_path.read_text(encoding="utf-8"))
             previous_methodology = previous["methodology"]
-            measured_at = previous_methodology["measuredAt"]
             previous_rows = previous["rows"]
         except (KeyError, json.JSONDecodeError):
             pass
