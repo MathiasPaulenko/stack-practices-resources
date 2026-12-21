@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-21",
+  "environment": {
+    "dockerServer": "29.10.1",
+    "buildx": "v0.39.0",
+    "hostOs": "windows",
+    "hostArch": "amd64",
+    "baseImageDigests": {
+      "eclipse-temurin:21-jre-alpine": "sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70",
+      "golang:1.22-alpine": "sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052",
+      "golang:1.22-bookworm": "sha256:3d699e4d15d0f8f13c9195c0632a16702b8cbdece2955af1c23b37ae5d55a253",
+      "gradle:8.7-jdk21": "sha256:afba668dbed80665ed2cee8b16010c51e9639be3424c3f897637701bdd89371b",
+      "gradle:8.7-jdk21-alpine": "sha256:d6ea1c746d8365fae41c70d5812c28c8fca88c905b69d5f9da57ad4cc0218ab1",
+      "node:20-alpine": "sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293",
+      "node:20-bookworm": "sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5",
+      "python:3.12": "sha256:6a5147c10864953ec4f0bfb231392018cf6eef451f6226a1355f8009864d4a31",
+      "python:3.12-slim": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14"
+    }
+  },
+  "rebuildSecondsThisCapture": {
+    "go-naive-source-rebuild": 9.1,
+    "go-ordered-source-rebuild": 6.86,
+    "java-naive-source-rebuild": 123.83,
+    "java-ordered-source-rebuild": 13.15,
+    "node-naive-source-rebuild": 15.9,
+    "node-ordered-source-rebuild": 2.35,
+    "python-naive-source-rebuild": 21.02,
+    "python-ordered-source-rebuild": 2.27
+  },
+  "note": "Structural capture of source-edit rebuilds, independent of the timed matrix run. Wall-clock times here describe this capture only; the benchmark timings live in build-matrix.json. The cold-build logs contain the full transferring-context lines behind the contextBytes column: variants without .dockerignore transfer the whole fixture including the noise files, variants with .dockerignore transfer only a few kilobytes. The rebuild logs show the cache mechanism (CACHED dependency steps) and the incremental context re-transfer of a warm rebuild. Each capture writes a unique benchmark-run-salt.txt into the context so cache entries from previous captures or matrix runs cannot turn these rebuilds into no-ops."
+}

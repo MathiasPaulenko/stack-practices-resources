@@ -42,6 +42,8 @@ The script:
 
 Every context receives deterministic synthetic repository noise: a 12 MiB fake `.git` pack and 1 MiB of coverage output. That is deliberate. It makes the cost of a missing `.dockerignore` visible without committing binary junk to the repository.
 
+Each run also writes a unique `benchmark-run-salt.txt` into the context. Without it, the deterministic fixture produces byte-identical contexts across runs and BuildKit's content-addressed cache silently turns a second run's rebuilds into no-ops — the timings would measure cache reuse, not work. The salt is a few bytes; it does not change image sizes and it never reaches the final images.
+
 Useful subsets while iterating:
 
 ```bash
@@ -51,13 +53,22 @@ python benchmarks/measure_builds.py --languages node --variants baseline cachemo
 
 `--clean` recreates the dedicated builder completely. You normally do not need it; `--clean-cache-mounts` removes only cache-mount records inside the dedicated builder before a measurement run.
 
-## Render the chart
+## Render the charts
 
 ```bash
 python benchmarks/render_size_chart.py
+python benchmarks/render_rebuild_chart.py
 ```
 
-This reads `benchmarks/results/build-matrix.json` and regenerates the English and Spanish SVGs in desktop and mobile sizes. The measurement date shown in the SVG footer comes from the dataset, not from the renderer's current date.
+Both read `benchmarks/results/build-matrix.json` and regenerate the English and Spanish SVGs in desktop and mobile sizes: `build-size-context*.svg` for image size and build context, `build-rebuild-times*.svg` for the rebuild timings. The measurement date shown in the SVG footer comes from the dataset, not from the renderer's current date.
+
+## Capture the rebuild logs
+
+```bash
+python benchmarks/capture_rebuild_logs.py
+```
+
+This reruns the naive and dependency-first builds for each runtime and writes two logs per variant to `benchmarks/results/rebuild-excerpts/`: the cold build, whose `transferring context` lines are the provenance of the contextBytes column, and the source-edit rebuild, which shows whether the dependency step comes back as `CACHED` or runs again. The script aborts if an ordered excerpt does not show a cached dependency step or a naive excerpt does, so the excerpts cannot silently stop discriminating. It does not modify `build-matrix.json`.
 
 ## Reproduce the failure receipts
 

@@ -1,0 +1,92 @@
+#0 building with "stackp-msopt-bench" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile.ordered
+#1 transferring dockerfile: 522B done
+#1 DONE 0.1s
+
+#2 [auth] library/gradle:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/gradle:8.7-jdk21-alpine
+#5 DONE 3.9s
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#4 DONE 4.9s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 160B done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [builder 1/6] FROM docker.io/library/gradle:8.7-jdk21-alpine@sha256:d6ea1c746d8365fae41c70d5812c28c8fca88c905b69d5f9da57ad4cc0218ab1
+#8 resolve docker.io/library/gradle:8.7-jdk21-alpine@sha256:d6ea1c746d8365fae41c70d5812c28c8fca88c905b69d5f9da57ad4cc0218ab1 0.0s done
+#8 DONE 0.1s
+
+#9 [builder 2/6] WORKDIR /home/gradle/project
+#9 CACHED
+
+#10 [runtime 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#10 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#10 DONE 0.1s
+
+#11 [runtime 2/4] WORKDIR /app
+#11 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 2.19kB done
+#7 DONE 0.1s
+
+#12 [builder 3/6] COPY build.gradle settings.gradle ./
+#12 DONE 0.1s
+
+#13 [builder 4/6] RUN gradle resolveRuntimeDependencies --no-daemon
+#13 0.684 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+#13 1.284 Daemon will be stopped at the end of the build 
+#13 86.39 > Task :resolveRuntimeDependencies
+#13 113.2 
+#13 113.2 BUILD SUCCESSFUL in 1m 52s
+#13 113.2 1 actionable task: 1 executed
+#13 DONE 113.6s
+
+#14 [builder 5/6] COPY . .
+#14 DONE 0.1s
+
+#15 [builder 6/6] RUN gradle bootJar --no-daemon
+#15 0.550 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+#15 1.250 Daemon will be stopped at the end of the build 
+#15 6.451 > Task :compileJava
+#15 6.451 > Task :processResources NO-SOURCE
+#15 6.451 > Task :classes
+#15 6.451 > Task :resolveMainClassName
+#15 6.991 > Task :bootJar
+#15 6.991 
+#15 6.991 BUILD SUCCESSFUL in 6s
+#15 6.992 3 actionable tasks: 3 executed
+#15 DONE 7.4s
+
+#16 [runtime 3/4] COPY --from=builder /home/gradle/project/build/libs/*.jar app.jar
+#16 DONE 0.1s
+
+#17 [runtime 4/4] RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+#17 DONE 0.2s
+
+#18 exporting to oci image format
+#18 exporting layers
+#18 exporting layers 0.4s done
+#18 exporting manifest sha256:0740dd2537caac6cc8f24181eed2b4fce4bc4d6082892751c708bd68cf7e485f 0.0s done
+#18 exporting config sha256:11b9def0c37c762ad6d1f980f0dddb449f65a84a572ddd90c9e66c1f30c79541 0.0s done
+#18 sending tarball
+#18 sending tarball 1.0s done
+#18 DONE 1.5s
+
+#19 importing to docker
+#19 DONE 0.0s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree

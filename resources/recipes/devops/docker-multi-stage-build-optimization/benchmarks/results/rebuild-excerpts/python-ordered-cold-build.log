@@ -1,0 +1,75 @@
+#0 building with "stackp-msopt-bench" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile.ordered
+#1 transferring dockerfile: 386B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 160B done
+#3 DONE 0.1s
+
+#4 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#4 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 585B done
+#5 DONE 0.1s
+
+#6 [builder 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [builder 3/4] COPY requirements.txt .
+#7 DONE 0.1s
+
+#8 [builder 4/4] RUN pip install --no-cache-dir --target=/opt/deps -r requirements.txt
+#8 2.315 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#8 4.984   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#8 5.646 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 6.019   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 6.406 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 6.704   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 7.768 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 8.080   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 8.373 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 8.707   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 10.31 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 10.66   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 11.04 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#8 11.40   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#8 11.70 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#8 12.86 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 13.21 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 13.75 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 14.07 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 14.74 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 15.47 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#8 16.10 Installing collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, Flask
+#8 16.40 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+#8 16.40 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 18.52 
+#8 18.52 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 18.52 [notice] To update, run: pip install --upgrade pip
+#8 DONE 18.6s
+
+#9 [runtime 3/4] COPY --from=builder /opt/deps /opt/deps
+#9 DONE 0.1s
+
+#10 [runtime 4/4] COPY . .
+#10 DONE 0.1s
+
+#11 exporting to oci image format
+#11 exporting layers
+#11 exporting layers 0.3s done
+#11 exporting manifest sha256:e0371b915f96bb745ffbdb18db8cd0689cd6f4f708c39d8155f7d88675f81f06 0.0s done
+#11 exporting config sha256:809839e643004bdd816a25abe285d5489c15be42644f00c0f3c1e1c4812c502b 0.0s done
+#11 sending tarball
+#11 sending tarball 0.7s done
+#11 DONE 1.0s
+
+#12 importing to docker
+#12 DONE 0.0s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree

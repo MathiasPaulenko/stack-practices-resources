@@ -141,6 +141,17 @@ def write_context_noise(context: Path, language: str, variant: str) -> None:
         path.write_bytes(rng.randbytes(size))
 
 
+def write_run_salt(context: Path) -> None:
+    """Write a unique-per-run file so cache entries never carry over between runs.
+
+    The fixture is otherwise deterministic: identical noise and mutation content produce
+    byte-identical contexts, and BuildKit's content-addressed cache would silently turn a
+    second run's rebuilds into no-ops.
+    """
+    token = f"{time.time()}-{random.SystemRandom().getrandbits(64):016x}"
+    (context / "benchmark-run-salt.txt").write_text(f"{token}" + chr(10), encoding="utf-8")
+
+
 def mutate_source(language: str, context: Path) -> None:
     path = context / LANGUAGES[language]["source_file"]
     with path.open("a", encoding="utf-8") as fh:
@@ -392,6 +403,7 @@ def measure(languages: list[str], variants: list[str], clean: bool, clean_cache_
                     include_dockerignore=variant in {"ordered", "cachemount"},
                 )
                 write_context_noise(context, language, variant)
+                write_run_salt(context)
 
                 cold_seconds, cold_log, context_bytes = build_image(
                     context, dockerfile, tag, no_cache=True

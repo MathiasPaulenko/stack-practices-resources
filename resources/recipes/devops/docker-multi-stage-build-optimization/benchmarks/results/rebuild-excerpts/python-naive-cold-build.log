@@ -1,0 +1,78 @@
+#0 building with "stackp-msopt-bench" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile.naive
+#1 transferring dockerfile: 353B done
+#1 DONE 0.1s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 3.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#5 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 13.64MB 0.1s done
+#6 DONE 0.1s
+
+#7 [builder 2/4] WORKDIR /app
+#7 CACHED
+
+#8 [builder 3/4] COPY . .
+#8 DONE 0.1s
+
+#9 [builder 4/4] RUN pip install --no-cache-dir --target=/opt/deps -r requirements.txt
+#9 2.817 Collecting Flask==3.1.3 (from -r requirements.txt (line 1))
+#9 4.689   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#9 4.985 Collecting blinker>=1.9.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#9 5.270   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 5.852 Collecting click>=8.1.3 (from Flask==3.1.3->-r requirements.txt (line 1))
+#9 6.130   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 6.735 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#9 7.012   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 7.634 Collecting jinja2>=3.1.2 (from Flask==3.1.3->-r requirements.txt (line 1))
+#9 7.921   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 8.913 Collecting markupsafe>=2.1.1 (from Flask==3.1.3->-r requirements.txt (line 1))
+#9 9.224   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 9.548 Collecting werkzeug>=3.1.0 (from Flask==3.1.3->-r requirements.txt (line 1))
+#9 9.837   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 10.13 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#9 11.04 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 11.96 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 12.56 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 14.02 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 14.47 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 15.03 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#9 15.46 Installing collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, Flask
+#9 15.75 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+#9 15.75 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 17.15 
+#9 17.15 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#9 17.15 [notice] To update, run: pip install --upgrade pip
+#9 DONE 17.3s
+
+#10 [runtime 3/4] COPY --from=builder /opt/deps /opt/deps
+#10 DONE 0.1s
+
+#11 [runtime 4/4] COPY app.py .
+#11 DONE 0.1s
+
+#12 exporting to oci image format
+#12 exporting layers
+#12 exporting layers 0.3s done
+#12 exporting manifest sha256:731dfbd1a9942324bdb46b1b4de1996672d217f08b185f03356da9601c22ec12 0.0s done
+#12 exporting config sha256:3795b8ac365b60e4f8cdff8ac011520f0d946fc5d8ac8d75d1d0ba51d20a3f52 0.0s done
+#12 sending tarball
+#12 sending tarball 0.7s done
+#12 DONE 1.1s
+
+#13 importing to docker
+#13 DONE 0.0s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree

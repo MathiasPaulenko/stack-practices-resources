@@ -1,0 +1,100 @@
+#0 building with "stackp-msopt-bench" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile.naive
+#1 transferring dockerfile: 342B done
+#1 DONE 0.1s
+
+#2 [auth] library/node:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 2.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 0.0s done
+#6 DONE 0.0s
+
+#7 [builder 2/4] WORKDIR /app
+#7 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 13.68MB 0.1s done
+#5 DONE 0.2s
+
+#8 [builder 3/4] COPY . .
+#8 DONE 0.1s
+
+#9 [production 3/5] COPY package*.json ./
+#9 DONE 0.1s
+
+#10 [production 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#10 8.860 
+#10 8.860 added 69 packages, and audited 70 packages in 9s
+#10 8.860 
+#10 8.860 16 packages are looking for funding
+#10 8.860   run `npm fund` for details
+#10 8.870 
+#10 8.870 4 vulnerabilities (1 moderate, 3 high)
+#10 8.870 
+#10 8.870 To address all issues, run:
+#10 8.870   npm audit fix --force
+#10 8.870 
+#10 8.870 Run `npm audit` for details.
+#10 8.870 npm notice
+#10 8.870 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#10 8.870 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#10 8.870 npm notice To update run: npm install -g npm@12.2.3
+#10 8.870 npm notice
+#10 8.959 npm warn using --force Recommended protections disabled.
+#10 DONE 9.2s
+
+#11 [builder 4/4] RUN npm ci && npm run build
+#11 13.99 
+#11 13.99 added 71 packages, and audited 72 packages in 14s
+#11 13.99 
+#11 13.99 16 packages are looking for funding
+#11 13.99   run `npm fund` for details
+#11 14.00 
+#11 14.00 4 vulnerabilities (1 moderate, 3 high)
+#11 14.00 
+#11 14.00 To address all issues, run:
+#11 14.00   npm audit fix --force
+#11 14.00 
+#11 14.00 Run `npm audit` for details.
+#11 14.00 npm notice
+#11 14.00 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#11 14.00 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 14.00 npm notice To update run: npm install -g npm@12.2.3
+#11 14.00 npm notice
+#11 14.10 
+#11 14.10 > multi-stage-node-demo@1.0.0 build
+#11 14.10 > esbuild index.js --bundle --platform=node --target=node20 --outfile=dist/index.js
+#11 14.10 
+#11 14.12 
+#11 14.12   dist/index.js  1.1mb ⚠️
+#11 14.12 
+#11 14.12 ⚡ Done in 17ms
+#11 DONE 14.1s
+
+#12 [production 5/5] COPY --from=builder /app/dist ./dist
+#12 DONE 0.1s
+
+#13 exporting to oci image format
+#13 exporting layers
+#13 exporting layers 0.4s done
+#13 exporting manifest sha256:73e62a065fe405f558c02a00c7617d2440747112a5a19ae9f67f49e3eaddece5 0.0s done
+#13 exporting config sha256:173c8341fc334bed15d883261193e6f86602374deae61b9517dc57772c5913f5 0.0s done
+#13 sending tarball
+#13 sending tarball 0.9s done
+#13 DONE 1.3s
+
+#14 importing to docker
+#14 DONE 0.0s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree

@@ -42,6 +42,8 @@ El script:
 
 Cada contexto recibe ruido sintético determinista de repositorio: un pack `.git` falso de 12 MiB y 1 MiB de cobertura. Es deliberado. Hace visible el coste de no tener `.dockerignore` sin commitear basura binaria al repositorio.
 
+Cada corrida escribe además un `benchmark-run-salt.txt` único en el contexto. Sin él, el fixture determinista produce contextos byte-idénticos entre corridas y la caché content-addressed de BuildKit convierte los rebuilds de una segunda corrida en no-ops — los tiempos medirían reuso de caché, no trabajo. La sal son unos pocos bytes; no cambia los tamaños de imagen y nunca llega a las imágenes finales.
+
 Subconjuntos útiles mientras iteras:
 
 ```bash
@@ -51,13 +53,22 @@ python benchmarks/measure_builds.py --languages node --variants baseline cachemo
 
 `--clean` recrea el builder dedicado por completo. Normalmente no hace falta; `--clean-cache-mounts` solo elimina los registros de cache mounts dentro del builder dedicado antes de medir.
 
-## Regenerar el gráfico
+## Regenerar los gráficos
 
 ```bash
 python benchmarks/render_size_chart.py
+python benchmarks/render_rebuild_chart.py
 ```
 
-Lee `benchmarks/results/build-matrix.json` y regenera los SVG en inglés y español, en tamaño desktop y móvil. La fecha de medición del pie del SVG sale del dataset, no de la fecha actual del renderer.
+Ambos leen `benchmarks/results/build-matrix.json` y regeneran los SVG en inglés y español, en tamaño desktop y móvil: `build-size-context*.svg` para tamaño de imagen y contexto, `build-rebuild-times*.svg` para los tiempos de rebuild. La fecha de medición del pie del SVG sale del dataset, no de la fecha actual del renderer.
+
+## Capturar los logs de rebuild
+
+```bash
+python benchmarks/capture_rebuild_logs.py
+```
+
+Reejecuta los builds naive y dependency-first de cada runtime y escribe dos logs por variante en `benchmarks/results/rebuild-excerpts/`: el build en frío, cuyas líneas `transferring context` son la procedencia de la columna contextBytes, y el rebuild tras editar código, que muestra si el paso de dependencias vuelve como `CACHED` o se reejecuta. El script aborta si un excerpt ordered no muestra el paso cacheado o uno naive sí lo muestra, para que los excerpts no puedan dejar de discriminar en silencio. No modifica `build-matrix.json`.
 
 ## Reproducir los comprobantes de fallos
 
