@@ -1,0 +1,5 @@
+$ python table_scraper.py "https://www.scrapethissite.com/pages/forms/?page_num=1" --max-pages 3 --delay 1 --parser lxml --required team_name --min-rows 75 -o demo-output.csv
+page: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=1
+page: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=2
+page: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=3
+wrote 75 rows to demo-output.csv

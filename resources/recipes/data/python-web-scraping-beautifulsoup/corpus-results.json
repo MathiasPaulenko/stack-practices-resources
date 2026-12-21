@@ -1,0 +1,2063 @@
+{
+  "methodology": {
+    "capturedAt": "2026-12-21",
+    "captureScript": "capture_fixtures.py",
+    "runner": "run_corpus.py",
+    "note": "Real pages are frozen as raw bytes. Minimized fixtures preserve only the failure-causing table structure. Correctness is judged by row count, output width, normalized headers, and sentinel cell values.",
+    "measuredAt": "2026-12-21",
+    "python": "3.15.2",
+    "beautifulsoup4": "4.15.0",
+    "lxml": "6.1.3",
+    "html5lib": "1.1",
+    "pandas": "3.1.2",
+    "methods": {
+      "naive_loop": "Loop over tr/td",
+      "zip_headers": "dict(zip(headers, cells))",
+      "pandas_read_html": "pandas.read_html",
+      "robust_html_parser": "table_scraper + html.parser",
+      "robust_lxml": "table_scraper + lxml",
+      "robust_html5lib": "table_scraper + html5lib"
+    }
+  },
+  "summary": {
+    "naive_loop": {
+      "pass": 4,
+      "partial": 7,
+      "fail": 3,
+      "meanScore": 2.07
+    },
+    "zip_headers": {
+      "pass": 5,
+      "partial": 6,
+      "fail": 3,
+      "meanScore": 1.93
+    },
+    "pandas_read_html": {
+      "pass": 5,
+      "partial": 7,
+      "fail": 2,
+      "meanScore": 2.64
+    },
+    "robust_html_parser": {
+      "pass": 13,
+      "partial": 1,
+      "fail": 0,
+      "meanScore": 3.86
+    },
+    "robust_lxml": {
+      "pass": 14,
+      "partial": 0,
+      "fail": 0,
+      "meanScore": 4.0
+    },
+    "robust_html5lib": {
+      "pass": 14,
+      "partial": 0,
+      "fail": 0,
+      "meanScore": 4.0
+    }
+  },
+  "fixtures": [
+    {
+      "id": "scrapethissite-forms-page1",
+      "label": "Paginated stats table",
+      "kind": "real",
+      "failureModes": [
+        "rows outside tbody",
+        "empty trailing cells",
+        "pagination"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 25,
+            "columns": 9,
+            "headers": [
+              "team_name",
+              "year",
+              "wins",
+              "losses",
+              "ot_losses",
+              "win_percent",
+              "goals_for_gf",
+              "goals_against_ga",
+              "plus_minus"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 25,
+            "columns": 9,
+            "headers": [
+              "team_name",
+              "year",
+              "wins",
+              "losses",
+              "ot_losses",
+              "win_percent",
+              "goals_for_gf",
+              "goals_against_ga",
+              "plus_minus"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 25,
+            "columns": 9,
+            "headers": [
+              "team_name",
+              "year",
+              "wins",
+              "losses",
+              "ot_losses",
+              "win_percent",
+              "goals_for_gf",
+              "goals_against_ga",
+              "plus_minus"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 25,
+            "columns": 9,
+            "headers": [
+              "team_name",
+              "year",
+              "wins",
+              "losses",
+              "ot_losses",
+              "win_percent",
+              "goals_for_gf",
+              "goals_against_ga",
+              "plus_minus"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 25,
+            "columns": 9,
+            "headers": [
+              "team_name",
+              "year",
+              "wins",
+              "losses",
+              "ot_losses",
+              "win_percent",
+              "goals_for_gf",
+              "goals_against_ga",
+              "plus_minus"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 25,
+            "columns": 9,
+            "headers": [
+              "team_name",
+              "year",
+              "wins",
+              "losses",
+              "ot_losses",
+              "win_percent",
+              "goals_for_gf",
+              "goals_against_ga",
+              "plus_minus"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "w3c-production-grid",
+      "label": "Two-row grouped headers",
+      "kind": "real",
+      "failureModes": [
+        "multi-row headers",
+        "colspan"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 3,
+            "columns": 4,
+            "headers": [
+              "column_1",
+              "mars",
+              "venus"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 3,
+            "columns": 3,
+            "headers": [
+              "column_1",
+              "mars",
+              "venus"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,headers,sentinels",
+          "actual": {
+            "rows": 4,
+            "columns": 5,
+            "headers": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 5,
+            "headers": [
+              "column_1",
+              "mars_produced",
+              "mars_sold",
+              "venus_produced",
+              "venus_sold"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 5,
+            "headers": [
+              "column_1",
+              "mars_produced",
+              "mars_sold",
+              "venus_produced",
+              "venus_sold"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 5,
+            "headers": [
+              "column_1",
+              "mars_produced",
+              "mars_sold",
+              "venus_produced",
+              "venus_sold"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "w3c-poster-rowspan",
+      "label": "Rowspan-dense catalog",
+      "kind": "real",
+      "failureModes": [
+        "rowspan",
+        "duplicate logical values"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": true,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "columns,headers,sentinels",
+          "actual": {
+            "rows": 5,
+            "columns": 3,
+            "headers": [
+              "poster_name",
+              "color",
+              "sizes_available"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": true,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "columns,headers,sentinels",
+          "actual": {
+            "rows": 5,
+            "columns": 3,
+            "headers": [
+              "poster_name",
+              "color",
+              "sizes_available"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 3,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": false,
+            "sentinels": true
+          },
+          "failure": "headers",
+          "actual": {
+            "rows": 5,
+            "columns": 5,
+            "headers": [
+              "poster_name",
+              "color",
+              "sizes_available",
+              "sizes_available_1",
+              "sizes_available_2"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 5,
+            "columns": 5,
+            "headers": [
+              "poster_name",
+              "color",
+              "sizes_available",
+              "sizes_available_2",
+              "sizes_available_3"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 5,
+            "columns": 5,
+            "headers": [
+              "poster_name",
+              "color",
+              "sizes_available",
+              "sizes_available_2",
+              "sizes_available_3"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 5,
+            "columns": 5,
+            "headers": [
+              "poster_name",
+              "color",
+              "sizes_available",
+              "sizes_available_2",
+              "sizes_available_3"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "w3c-multi-level-accommodation",
+      "label": "Sectioned multi-level table",
+      "kind": "real",
+      "failureModes": [
+        "multi-row headers",
+        "full-width section rows",
+        "blank header cell"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 8,
+            "columns": 4,
+            "headers": [
+              "column_1",
+              "studio",
+              "apt",
+              "chalet",
+              "villa"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 8,
+            "columns": 5,
+            "headers": [
+              "column_1",
+              "studio",
+              "apt",
+              "chalet",
+              "villa"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 8,
+            "columns": 5,
+            "headers": [
+              "unnamed_0",
+              "studio",
+              "apt",
+              "chalet",
+              "villa"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 6,
+            "columns": 6,
+            "headers": [
+              "table_section",
+              "column_1",
+              "studio",
+              "apt",
+              "chalet",
+              "villa"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 6,
+            "columns": 6,
+            "headers": [
+              "table_section",
+              "column_1",
+              "studio",
+              "apt",
+              "chalet",
+              "villa"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 6,
+            "columns": 6,
+            "headers": [
+              "table_section",
+              "column_1",
+              "studio",
+              "apt",
+              "chalet",
+              "villa"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "wikipedia-prime-ministers",
+      "label": "Large sticky-header table",
+      "kind": "real",
+      "failureModes": [
+        "rowspan",
+        "multi-row headers",
+        "reference markers",
+        "hidden formatting characters"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,headers,sentinels",
+          "actual": {
+            "rows": 125,
+            "columns": 11,
+            "headers": [
+              "portrait",
+              "prime_minister_office_lifespan",
+              "term_of_office",
+              "mandate_a",
+              "ministerial_offices_held_as_prime_minister",
+              "party_b",
+              "government",
+              "monarch_reign"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 125,
+            "columns": 8,
+            "headers": [
+              "portrait",
+              "prime_minister_office_lifespan",
+              "term_of_office",
+              "mandate_a",
+              "ministerial_offices_held_as_prime_minister",
+              "party_b",
+              "government",
+              "monarch_reign"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 2,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": false,
+            "sentinels": true
+          },
+          "failure": "rows,headers",
+          "actual": {
+            "rows": 126,
+            "columns": 11,
+            "headers": [
+              "portrait",
+              "portrait_portrait_1",
+              "prime_ministeroffice_lifespan",
+              "term_of_office_start",
+              "term_of_office_end",
+              "term_of_office_duration",
+              "mandate_a",
+              "ministerial_offices_held_as_prime_minister",
+              "party_b",
+              "government",
+              "monarchreign"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 124,
+            "columns": 11,
+            "headers": [
+              "portrait",
+              "portrait_2",
+              "prime_minister_office_lifespan",
+              "term_of_office_start",
+              "term_of_office_end",
+              "term_of_office_duration",
+              "mandate_a",
+              "ministerial_offices_held_as_prime_minister",
+              "party_b",
+              "government",
+              "monarch_reign"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 124,
+            "columns": 11,
+            "headers": [
+              "portrait",
+              "portrait_2",
+              "prime_minister_office_lifespan",
+              "term_of_office_start",
+              "term_of_office_end",
+              "term_of_office_duration",
+              "mandate_a",
+              "ministerial_offices_held_as_prime_minister",
+              "party_b",
+              "government",
+              "monarch_reign"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 124,
+            "columns": 11,
+            "headers": [
+              "portrait",
+              "portrait_2",
+              "prime_minister_office_lifespan",
+              "term_of_office_start",
+              "term_of_office_end",
+              "term_of_office_duration",
+              "mandate_a",
+              "ministerial_offices_held_as_prime_minister",
+              "party_b",
+              "government",
+              "monarch_reign"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "iana-service-ports",
+      "label": "Clean registry control",
+      "kind": "real",
+      "failureModes": [
+        "clean control",
+        "wide table",
+        "empty optional fields"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 100,
+            "columns": 12,
+            "headers": [
+              "service_name",
+              "port_number",
+              "transport_protocol",
+              "description",
+              "assignee",
+              "contact",
+              "registration_date",
+              "modification_date",
+              "reference",
+              "service_code",
+              "unauthorized_use_reported",
+              "assignment_notes"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 100,
+            "columns": 12,
+            "headers": [
+              "service_name",
+              "port_number",
+              "transport_protocol",
+              "description",
+              "assignee",
+              "contact",
+              "registration_date",
+              "modification_date",
+              "reference",
+              "service_code",
+              "unauthorized_use_reported",
+              "assignment_notes"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 100,
+            "columns": 12,
+            "headers": [
+              "service_name",
+              "port_number",
+              "transport_protocol",
+              "description",
+              "assignee",
+              "contact",
+              "registration_date",
+              "modification_date",
+              "reference",
+              "service_code",
+              "unauthorized_use_reported",
+              "assignment_notes"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 100,
+            "columns": 12,
+            "headers": [
+              "service_name",
+              "port_number",
+              "transport_protocol",
+              "description",
+              "assignee",
+              "contact",
+              "registration_date",
+              "modification_date",
+              "reference",
+              "service_code",
+              "unauthorized_use_reported",
+              "assignment_notes"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 100,
+            "columns": 12,
+            "headers": [
+              "service_name",
+              "port_number",
+              "transport_protocol",
+              "description",
+              "assignee",
+              "contact",
+              "registration_date",
+              "modification_date",
+              "reference",
+              "service_code",
+              "unauthorized_use_reported",
+              "assignment_notes"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 100,
+            "columns": 12,
+            "headers": [
+              "service_name",
+              "port_number",
+              "transport_protocol",
+              "description",
+              "assignee",
+              "contact",
+              "registration_date",
+              "modification_date",
+              "reference",
+              "service_code",
+              "unauthorized_use_reported",
+              "assignment_notes"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mdn-table-properties",
+      "label": "Headerless property table",
+      "kind": "real",
+      "failureModes": [
+        "no column header row",
+        "row labels in th cells"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,columns,headers,sentinels",
+          "actual": {
+            "rows": 6,
+            "columns": 1,
+            "headers": [
+              "content_categories",
+              "flow_content"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "rows,headers,sentinels",
+          "actual": {
+            "rows": 6,
+            "columns": 2,
+            "headers": [
+              "content_categories",
+              "flow_content"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 3,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": false,
+            "sentinels": true
+          },
+          "failure": "headers",
+          "actual": {
+            "rows": 7,
+            "columns": 2,
+            "headers": [
+              "0",
+              "1"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 7,
+            "columns": 2,
+            "headers": [
+              "column_1",
+              "column_2"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 7,
+            "columns": 2,
+            "headers": [
+              "column_1",
+              "column_2"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 7,
+            "columns": 2,
+            "headers": [
+              "column_1",
+              "column_2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-unclosed-row",
+      "label": "Unclosed cells and rows",
+      "kind": "minimized",
+      "failureModes": [
+        "malformed HTML",
+        "parser-dependent tree repair"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": true,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "columns,headers,sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 6,
+            "headers": [
+              "team",
+              "wins",
+              "losses_boston_44_24_buffalo_31_30",
+              "boston",
+              "44",
+              "24_buffalo_31_30",
+              "buffalo",
+              "31",
+              "30"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": true,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "columns,headers,sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 9,
+            "headers": [
+              "team",
+              "wins",
+              "losses_boston_44_24_buffalo_31_30",
+              "boston",
+              "44",
+              "24_buffalo_31_30",
+              "buffalo",
+              "31",
+              "30"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "partial",
+          "score": 2,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "headers,sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses_boston_44_24_buffalo_31_30"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-missing-cells",
+      "label": "Missing trailing cells",
+      "kind": "minimized",
+      "failureModes": [
+        "ragged rows",
+        "empty trailing values"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 3,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": false
+          },
+          "failure": "sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "wins",
+              "losses",
+              "ot_losses"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "wins",
+              "losses",
+              "ot_losses"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 3,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": false
+          },
+          "failure": "sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "wins",
+              "losses",
+              "ot_losses"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "wins",
+              "losses",
+              "ot_losses"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "wins",
+              "losses",
+              "ot_losses"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "wins",
+              "losses",
+              "ot_losses"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-duplicate-headers",
+      "label": "Duplicate header names",
+      "kind": "minimized",
+      "failureModes": [
+        "duplicate headers",
+        "column overwrite"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 3,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": false,
+            "sentinels": true
+          },
+          "failure": "headers",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "date",
+              "value",
+              "value"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": true,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "columns,headers,sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "date",
+              "value"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 3,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": false,
+            "sentinels": true
+          },
+          "failure": "headers",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "date",
+              "value",
+              "value_1"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "date",
+              "value",
+              "value_2"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "date",
+              "value",
+              "value_2"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "date",
+              "value",
+              "value_2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-repeated-header-rows",
+      "label": "Repeated header rows",
+      "kind": "minimized",
+      "failureModes": [
+        "header rows repeated inside data"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 2,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": true,
+            "sentinels": false
+          },
+          "failure": "rows,sentinels",
+          "actual": {
+            "rows": 5,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "partial",
+          "score": 2,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": true,
+            "sentinels": false
+          },
+          "failure": "rows,sentinels",
+          "actual": {
+            "rows": 5,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "partial",
+          "score": 2,
+          "checks": {
+            "rows": false,
+            "columns": true,
+            "headers": true,
+            "sentinels": false
+          },
+          "failure": "rows,sentinels",
+          "actual": {
+            "rows": 5,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 4,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 4,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 4,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-nested-layout",
+      "label": "Data table inside layout table",
+      "kind": "minimized",
+      "failureModes": [
+        "nested tables",
+        "layout table noise"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "wins",
+              "losses"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-invalid-spans",
+      "label": "Invalid colspan and rowspan zero",
+      "kind": "minimized",
+      "failureModes": [
+        "invalid colspan",
+        "rowspan zero continuation"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "partial",
+          "score": 2,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "headers,sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "results",
+              "notes"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "partial",
+          "score": 1,
+          "checks": {
+            "rows": true,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "columns,headers,sentinels",
+          "actual": {
+            "rows": 2,
+            "columns": 3,
+            "headers": [
+              "team",
+              "results",
+              "notes"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "fail",
+          "score": 0,
+          "checks": {
+            "rows": false,
+            "columns": false,
+            "headers": false,
+            "sentinels": false
+          },
+          "failure": "error",
+          "error": "ValueError: invalid literal for int() with base 10: 'bad'"
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "results",
+              "notes",
+              "column_4"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "results",
+              "notes",
+              "column_4"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 4,
+            "headers": [
+              "team",
+              "results",
+              "notes",
+              "column_4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "minimized-latin1-no-charset",
+      "label": "Latin-1 bytes without charset",
+      "kind": "minimized",
+      "failureModes": [
+        "encoding detection",
+        "non-ASCII text"
+      ],
+      "results": {
+        "naive_loop": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "equipo",
+              "ciudad"
+            ]
+          }
+        },
+        "zip_headers": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "equipo",
+              "ciudad"
+            ]
+          }
+        },
+        "pandas_read_html": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "equipo",
+              "ciudad"
+            ]
+          }
+        },
+        "robust_html_parser": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "equipo",
+              "ciudad"
+            ]
+          }
+        },
+        "robust_lxml": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "equipo",
+              "ciudad"
+            ]
+          }
+        },
+        "robust_html5lib": {
+          "status": "pass",
+          "score": 4,
+          "checks": {
+            "rows": true,
+            "columns": true,
+            "headers": true,
+            "sentinels": true
+          },
+          "failure": "none",
+          "actual": {
+            "rows": 2,
+            "columns": 2,
+            "headers": [
+              "equipo",
+              "ciudad"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

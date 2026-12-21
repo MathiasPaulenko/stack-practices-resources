@@ -1,0 +1,252 @@
+{
+  "methodology": {
+    "capturedAt": "2026-12-21",
+    "captureScript": "capture_fixtures.py",
+    "runner": "run_corpus.py",
+    "note": "Real pages are frozen as raw bytes. Minimized fixtures preserve only the failure-causing table structure. Correctness is judged by row count, output width, normalized headers, and sentinel cell values."
+  },
+  "fixtures": [
+    {
+      "id": "scrapethissite-forms-page1",
+      "label": "Paginated stats table",
+      "file": "scrapethissite-forms-page1.html",
+      "kind": "real",
+      "tableIndex": 0,
+      "failureModes": ["rows outside tbody", "empty trailing cells", "pagination"],
+      "expected": {
+        "rows": 25,
+        "columns": 9,
+        "headers": ["team_name", "year", "wins", "losses", "ot_losses", "win_percent", "goals_for_gf", "goals_against_ga", "plus_minus"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Boston Bruins"},
+          {"row": 0, "column": 4, "value": ""},
+          {"row": 2, "column": 8, "value": "81"},
+          {"row": 24, "column": 0, "value": "Chicago Blackhawks"}
+        ]
+      }
+    },
+    {
+      "id": "w3c-production-grid",
+      "label": "Two-row grouped headers",
+      "file": "w3c-irregular.html",
+      "kind": "real",
+      "tableIndex": 0,
+      "failureModes": ["multi-row headers", "colspan"],
+      "expected": {
+        "rows": 2,
+        "columns": 5,
+        "headers": ["column_1", "mars_produced", "mars_sold", "venus_produced", "venus_sold"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Teddy Bears"},
+          {"row": 0, "column": 1, "value": "50,000"},
+          {"row": 1, "column": 4, "value": "9,000"}
+        ]
+      }
+    },
+    {
+      "id": "w3c-poster-rowspan",
+      "label": "Rowspan-dense catalog",
+      "file": "w3c-irregular.html",
+      "kind": "real",
+      "tableIndex": 1,
+      "failureModes": ["rowspan", "duplicate logical values"],
+      "expected": {
+        "rows": 5,
+        "columns": 5,
+        "headers": ["poster_name", "color", "sizes_available", "sizes_available_2", "sizes_available_3"],
+        "sentinels": [
+          {"row": 1, "column": 0, "value": "Zodiac"},
+          {"row": 1, "column": 2, "value": "A1"},
+          {"row": 4, "column": 0, "value": "Angels"}
+        ]
+      }
+    },
+    {
+      "id": "w3c-multi-level-accommodation",
+      "label": "Sectioned multi-level table",
+      "file": "w3c-multi-level.html",
+      "kind": "real",
+      "tableIndex": 1,
+      "failureModes": ["multi-row headers", "full-width section rows", "blank header cell"],
+      "expected": {
+        "rows": 6,
+        "columns": 6,
+        "headers": ["table_section", "column_1", "studio", "apt", "chalet", "villa"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Paris"},
+          {"row": 0, "column": 1, "value": "1 bedroom"},
+          {"row": 3, "column": 0, "value": "Rome"},
+          {"row": 3, "column": 2, "value": "13"}
+        ]
+      }
+    },
+    {
+      "id": "wikipedia-prime-ministers",
+      "label": "Large sticky-header table",
+      "file": "wikipedia-prime-ministers.html",
+      "kind": "real",
+      "tableIndex": 0,
+      "failureModes": ["rowspan", "multi-row headers", "reference markers", "hidden formatting characters"],
+      "expected": {
+        "rows": 124,
+        "columns": 11,
+        "headers": ["portrait", "portrait_2", "prime_minister_office_lifespan", "term_of_office_start", "term_of_office_end", "term_of_office_duration", "mandate_a", "ministerial_offices_held_as_prime_minister", "party_b", "government", "monarch_reign"],
+        "sentinels": [
+          {"row": 0, "column": 3, "value": "3 April 1721"},
+          {"row": 0, "column": 6, "value": "1722"},
+          {"row": 1, "column": 6, "value": "1727"},
+          {"row": 4, "column": 3, "value": "16 February 1742"}
+        ]
+      }
+    },
+    {
+      "id": "iana-service-ports",
+      "label": "Clean registry control",
+      "file": "iana-service-ports.html",
+      "kind": "real",
+      "tableIndex": 0,
+      "failureModes": ["clean control", "wide table", "empty optional fields"],
+      "expected": {
+        "rows": 100,
+        "columns": 12,
+        "headers": ["service_name", "port_number", "transport_protocol", "description", "assignee", "contact", "registration_date", "modification_date", "reference", "service_code", "unauthorized_use_reported", "assignment_notes"],
+        "sentinels": [
+          {"row": 0, "column": 1, "value": "0"},
+          {"row": 2, "column": 0, "value": "tcpmux"},
+          {"row": 99, "column": 0, "value": "mpm-snd"}
+        ]
+      }
+    },
+    {
+      "id": "mdn-table-properties",
+      "label": "Headerless property table",
+      "file": "mdn-table-element.html",
+      "kind": "real",
+      "tableIndex": 0,
+      "failureModes": ["no column header row", "row labels in th cells"],
+      "expected": {
+        "rows": 7,
+        "columns": 2,
+        "headers": ["column_1", "column_2"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Content categories"},
+          {"row": 2, "column": 0, "value": "Tag omission"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-unclosed-row",
+      "label": "Unclosed cells and rows",
+      "file": "minimized-unclosed-row.html",
+      "kind": "minimized",
+      "failureModes": ["malformed HTML", "parser-dependent tree repair"],
+      "expected": {
+        "rows": 2,
+        "columns": 3,
+        "headers": ["team", "wins", "losses"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Boston"},
+          {"row": 0, "column": 2, "value": "24"},
+          {"row": 1, "column": 0, "value": "Buffalo"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-missing-cells",
+      "label": "Missing trailing cells",
+      "file": "minimized-missing-cells.html",
+      "kind": "minimized",
+      "failureModes": ["ragged rows", "empty trailing values"],
+      "expected": {
+        "rows": 2,
+        "columns": 4,
+        "headers": ["team", "wins", "losses", "ot_losses"],
+        "sentinels": [
+          {"row": 0, "column": 3, "value": ""},
+          {"row": 1, "column": 3, "value": "8"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-duplicate-headers",
+      "label": "Duplicate header names",
+      "file": "minimized-duplicate-headers.html",
+      "kind": "minimized",
+      "failureModes": ["duplicate headers", "column overwrite"],
+      "expected": {
+        "rows": 2,
+        "columns": 3,
+        "headers": ["date", "value", "value_2"],
+        "sentinels": [
+          {"row": 0, "column": 1, "value": "10"},
+          {"row": 0, "column": 2, "value": "20"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-repeated-header-rows",
+      "label": "Repeated header rows",
+      "file": "minimized-repeated-header-rows.html",
+      "kind": "minimized",
+      "failureModes": ["header rows repeated inside data"],
+      "expected": {
+        "rows": 4,
+        "columns": 3,
+        "headers": ["team", "wins", "losses"],
+        "sentinels": [
+          {"row": 2, "column": 0, "value": "Edmonton"},
+          {"row": 3, "column": 0, "value": "Calgary"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-nested-layout",
+      "label": "Data table inside layout table",
+      "file": "minimized-nested-layout.html",
+      "kind": "minimized",
+      "failureModes": ["nested tables", "layout table noise"],
+      "expected": {
+        "rows": 2,
+        "columns": 3,
+        "headers": ["team", "wins", "losses"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Boston"},
+          {"row": 1, "column": 0, "value": "Buffalo"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-invalid-spans",
+      "label": "Invalid colspan and rowspan zero",
+      "file": "minimized-invalid-spans.html",
+      "kind": "minimized",
+      "failureModes": ["invalid colspan", "rowspan zero continuation"],
+      "expected": {
+        "rows": 2,
+        "columns": 4,
+        "headers": ["team", "results", "notes", "column_4"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Boston"},
+          {"row": 1, "column": 0, "value": "Boston"},
+          {"row": 1, "column": 1, "value": "L"}
+        ]
+      }
+    },
+    {
+      "id": "minimized-latin1-no-charset",
+      "label": "Latin-1 bytes without charset",
+      "file": "minimized-latin1-no-charset.html",
+      "kind": "minimized",
+      "failureModes": ["encoding detection", "non-ASCII text"],
+      "expected": {
+        "rows": 2,
+        "columns": 2,
+        "headers": ["equipo", "ciudad"],
+        "sentinels": [
+          {"row": 0, "column": 0, "value": "Atlético"},
+          {"row": 0, "column": 1, "value": "Málaga"}
+        ]
+      }
+    }
+  ]
+}
