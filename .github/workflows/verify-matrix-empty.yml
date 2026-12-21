@@ -1,0 +1,40 @@
+name: Verify matrix — empty dynamic matrix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.matrix.outputs.versions }}
+      count: ${{ steps.matrix.outputs.count }}
+    steps:
+      - id: matrix
+        run: |
+          echo 'versions=[]' >> "$GITHUB_OUTPUT"
+          echo 'count=0' >> "$GITHUB_OUTPUT"
+
+  unguarded:
+    name: unguarded empty matrix
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        postgres-version: ${{ fromJSON(needs.prepare.outputs.versions) }}
+    steps:
+      - run: echo "This step should never run"
+
+  guarded:
+    name: guarded empty matrix
+    needs: prepare
+    if: needs.prepare.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        postgres-version: ${{ fromJSON(needs.prepare.outputs.versions) }}
+    steps:
+      - run: echo "This job is intentionally skipped when the matrix is empty"

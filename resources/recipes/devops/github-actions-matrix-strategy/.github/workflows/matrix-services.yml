@@ -1,6 +1,9 @@
-name: Matrix — services
+name: Matrix — PostgreSQL and MySQL services
 
 on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -9,29 +12,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        database: [postgres, mysql]
         include:
           - database: postgres
             db-image: postgres:16
             db-port: 5432
-            db-env: |
-              POSTGRES_USER: test
-              POSTGRES_PASSWORD: test
-              POSTGRES_DB: testdb
-            health-cmd: pg_isready -U test
+            db-user: test
+            db-password: test
+            health-cmd: pg_isready -U test -d testdb
           - database: mysql
             db-image: mysql:8
             db-port: 3306
-            db-env: |
-              MYSQL_USER: test
-              MYSQL_PASSWORD: test
-              MYSQL_DATABASE: testdb
-              MYSQL_ROOT_PASSWORD: root
-            health-cmd: mysqladmin ping -h 127.0.0.1
+            db-user: root
+            db-password: root
+            health-cmd: mysqladmin ping -h 127.0.0.1 -uroot -proot
     services:
       db:
         image: ${{ matrix.db-image }}
-        env: ${{ matrix.db-env }}
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: testdb
+          MYSQL_USER: test
+          MYSQL_PASSWORD: test
+          MYSQL_DATABASE: testdb
+          MYSQL_ROOT_PASSWORD: root
         ports:
           - ${{ matrix.db-port }}:${{ matrix.db-port }}
         options: >-
@@ -46,7 +50,11 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Test database connection
+        run: npm test
         env:
           DB_TYPE: ${{ matrix.database }}
+          DB_HOST: 127.0.0.1
           DB_PORT: ${{ matrix.db-port }}
+          DB_USER: ${{ matrix.db-user }}
+          DB_PASSWORD: ${{ matrix.db-password }}

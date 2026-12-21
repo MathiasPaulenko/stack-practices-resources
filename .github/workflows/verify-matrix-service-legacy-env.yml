@@ -1,0 +1,40 @@
+name: Verify matrix services — legacy string env
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: legacy/${{ matrix.database }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [postgres, mysql]
+        include:
+          - database: postgres
+            db-image: postgres:16
+            db-port: 5432
+            db-env: |
+              POSTGRES_USER: test
+              POSTGRES_PASSWORD: test
+              POSTGRES_DB: testdb
+          - database: mysql
+            db-image: mysql:8
+            db-port: 3306
+            db-env: |
+              MYSQL_USER: test
+              MYSQL_PASSWORD: test
+              MYSQL_DATABASE: testdb
+              MYSQL_ROOT_PASSWORD: root
+    services:
+      db:
+        image: ${{ matrix.db-image }}
+        env: ${{ matrix.db-env }}
+        ports:
+          - ${{ matrix.db-port }}:${{ matrix.db-port }}
+    steps:
+      - run: echo "If this step runs, the service definition was accepted"
