@@ -1,0 +1,67 @@
+name: Verify matrix services — random host ports
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - database: postgres
+            db-image: postgres:16
+            db-port: 5432
+            db-user: test
+            db-password: test
+            health-cmd: pg_isready -U test -d testdb
+          - database: mysql
+            db-image: mysql:8
+            db-port: 3306
+            db-user: root
+            db-password: root
+            health-cmd: mysqladmin ping -h 127.0.0.1 -uroot -proot
+    services:
+      db:
+        image: ${{ matrix.db-image }}
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: testdb
+          MYSQL_USER: test
+          MYSQL_PASSWORD: test
+          MYSQL_DATABASE: testdb
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - ${{ matrix.db-port }}
+        options: >-
+          --health-cmd "${{ matrix.health-cmd }}"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - run: echo "random host port=$RANDOM_DB_PORT"
+        env:
+          RANDOM_DB_PORT: ${{ job.services.db.ports[matrix.db-port] }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: resources/recipes/devops/github-actions-matrix-strategy/package-lock.json
+      - run: npm ci
+        working-directory: resources/recipes/devops/github-actions-matrix-strategy
+      - name: Test database connection through random host port
+        run: npm test
+        working-directory: resources/recipes/devops/github-actions-matrix-strategy
+        env:
+          DB_TYPE: ${{ matrix.database }}
+          DB_HOST: 127.0.0.1
+          DB_PORT: ${{ job.services.db.ports[matrix.db-port] }}
+          DB_USER: ${{ matrix.db-user }}
+          DB_PASSWORD: ${{ matrix.db-password }}
