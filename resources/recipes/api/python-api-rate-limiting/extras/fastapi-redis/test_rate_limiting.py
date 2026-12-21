@@ -9,7 +9,7 @@ except ImportError:
     HAS_FAKEREDIS = False
 
 from sliding_window import SlidingWindowRateLimiter
-from token_bucket import TokenBucketRateLimiter
+from redis_token_bucket import TokenBucketRateLimiter
 from fixed_window import FixedWindowRateLimiter
 
 pytestmark = pytest.mark.skipif(not HAS_FAKEREDIS, reason="fakeredis not installed")

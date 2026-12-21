@@ -1,6 +1,9 @@
 """FastAPI middleware for rate limiting with per-endpoint decorator support."""
+from functools import wraps
 from typing import Callable
-from fastapi import FastAPI, Request, HTTPException
+
+import redis as redis_lib
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -52,12 +55,19 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         return response
 
 
-def rate_limit(max_requests: int, window_seconds: int, key_func=None):
+def rate_limit(
+    max_requests: int,
+    window_seconds: int,
+    *,
+    rate_limiter: SlidingWindowRateLimiter,
+    key_func=None,
+):
     """Decorator for per-endpoint rate limiting.
 
     Args:
         max_requests: Maximum requests in the window.
         window_seconds: Window size in seconds.
+        rate_limiter: Shared limiter instance used by the endpoint.
         key_func: Function to extract the rate limit key from the request.
     """
     def decorator(func):
@@ -70,10 +80,14 @@ def rate_limit(max_requests: int, window_seconds: int, key_func=None):
                         request = arg
                         break
 
+            if request is None:
+                raise RuntimeError("rate_limit endpoints must receive a FastAPI Request")
+
             if key_func:
                 key = key_func(request)
             else:
-                key = f"rate_limit:{request.url.path}:{request.client.host}"
+                client_ip = request.client.host if request.client else "unknown"
+                key = f"rate_limit:{request.url.path}:{client_ip}"
 
             allowed, info = rate_limiter.is_allowed(
                 key, max_requests, window_seconds
@@ -92,6 +106,7 @@ def rate_limit(max_requests: int, window_seconds: int, key_func=None):
                         "Retry-After": str(window_seconds),
                         "X-RateLimit-Limit": str(info["limit"]),
                         "X-RateLimit-Remaining": str(info["remaining"]),
+                        "X-RateLimit-Reset": str(info["reset_at"]),
                     },
                 )
 
@@ -100,12 +115,8 @@ def rate_limit(max_requests: int, window_seconds: int, key_func=None):
     return decorator
 
 
-from functools import wraps
-
-if __name__ == "__main__":
-    import redis as redis_lib
-
-    redis_client = redis_lib.Redis(host="localhost", port=6379, db=0, decode_responses=True)
+def create_app(redis_client) -> FastAPI:
+    """Create the example app against an existing Redis client."""
     rate_limiter = SlidingWindowRateLimiter(redis_client)
 
     app = FastAPI()
@@ -117,14 +128,17 @@ if __name__ == "__main__":
     )
 
     @app.post("/auth/login")
-    @rate_limit(max_requests=5, window_seconds=60)
+    @rate_limit(max_requests=5, window_seconds=60, rate_limiter=rate_limiter)
     async def login(request: Request):
         return {"message": "Login endpoint with strict rate limit"}
 
     @app.get("/search")
-    @rate_limit(max_requests=100, window_seconds=60)
+    @rate_limit(max_requests=100, window_seconds=60, rate_limiter=rate_limiter)
     async def search(request: Request):
         return {"message": "Search endpoint with standard rate limit"}
 
-    print("FastAPI app configured with rate limiting middleware.")
-    print("Run with: uvicorn middleware:app --reload")
+    return app
+
+
+redis_client = redis_lib.Redis(host="localhost", port=6379, db=0, decode_responses=True)
+app = create_app(redis_client)

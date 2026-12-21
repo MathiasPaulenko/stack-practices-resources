@@ -1,8 +1,8 @@
 {
   "title": "Python API Rate Limiting with Token Bucket",
   "title_es": "Rate Limiting de API en Python con Token Bucket",
-  "description": "Runnable companion for the Python rate limiting recipe: in-memory TokenBucket, Flask per-IP limiter with Retry-After header, and pytest coverage for burst, refill, and rejection.",
-  "description_es": "Companion ejecutable de la receta de rate limiting en Python: TokenBucket en memoria, limitador por IP en Flask con header Retry-After y cobertura pytest para ráfagas, recarga y rechazos.",
+  "description": "Runnable companion for the Python rate limiting recipe: in-memory TokenBucket, Flask per-IP limiter with Retry-After header, pytest coverage, and Redis-backed FastAPI extras.",
+  "description_es": "Companion ejecutable de la receta de rate limiting en Python: TokenBucket en memoria, limitador por IP en Flask con header Retry-After, cobertura pytest y extras de FastAPI con Redis.",
   "type": "recipes",
   "topic": "api",
   "slug": "python-api-rate-limiting",
@@ -12,11 +12,18 @@
     "https://datatracker.ietf.org/doc/html/rfc6585#section-4"
   ],
   "language": "bilingual",
-  "tags": ["rate-limiting", "token-bucket", "python", "flask", "fastapi", "api", "middleware", "pytest"],
+  "tags": ["rate-limiting", "token-bucket", "sliding-window", "fixed-window", "redis", "python", "flask", "fastapi", "api", "middleware", "pytest"],
   "files": [
     "token_bucket.py",
     "flask_app.py",
     "test_token_bucket.py",
+    "extras/fastapi-redis/sliding_window.py",
+    "extras/fastapi-redis/redis_token_bucket.py",
+    "extras/fastapi-redis/fixed_window.py",
+    "extras/fastapi-redis/middleware.py",
+    "extras/fastapi-redis/test_rate_limiting.py",
+    "extras/fastapi-redis/README.md",
+    "extras/fastapi-redis/README.es.md",
     "README.md",
     "README.es.md"
   ]
