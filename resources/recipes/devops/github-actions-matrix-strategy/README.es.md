@@ -17,6 +17,9 @@ Los workflows de `.github/workflows/` son los ejemplos copiables. GitHub solo ej
 | `package.json` / `package-lock.json` | Harness Node reproducible usado por los workflows |
 | `evidence/matrix-service-runs.json` | IDs de runs, conclusiones y extractos de logs de la verificación |
 | `evidence/render-run-map.py` | Generador sin dependencias de los mapas SVG EN/ES |
+| `evidence/matrix-service-step-timing.json` | Duraciones por paso de los jobs verificados, obtenidas de la API de GitHub Actions |
+| `evidence/fetch-step-timing.py` | Fetcher reproducible que reconstruye el JSON de timings desde la API |
+| `evidence/render-step-timing.py` | Generador sin dependencias de los gráficos SVG de timings EN/ES |
 
 ## Runs verificados
 

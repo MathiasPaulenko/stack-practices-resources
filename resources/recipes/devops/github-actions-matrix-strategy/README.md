@@ -17,6 +17,9 @@ The workflow files under `.github/workflows/` are the copy-paste examples. GitHu
 | `package.json` / `package-lock.json` | Reproducible Node harness used by the workflows |
 | `evidence/matrix-service-runs.json` | Run IDs, conclusions and log excerpts for the verification runs |
 | `evidence/render-run-map.py` | Dependency-free generator for the EN/ES SVG run maps |
+| `evidence/matrix-service-step-timing.json` | Per-step durations of the verified test jobs, fetched from the GitHub Actions API |
+| `evidence/fetch-step-timing.py` | Reproducible fetcher that rebuilds the step-timing JSON from the API |
+| `evidence/render-step-timing.py` | Dependency-free generator for the EN/ES step-timing SVG charts |
 
 ## Verified runs
 

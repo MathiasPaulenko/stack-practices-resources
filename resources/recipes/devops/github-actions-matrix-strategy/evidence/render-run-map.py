@@ -30,6 +30,10 @@ LABELS = {
                 "PostgreSQL 15, 16 and 17 healthy",
                 "The version axis came from JSON",
             ],
+            "random-host-ports-service-matrix": [
+                "Both engines connected through assigned host port 32768",
+                "job.services.db.ports[matrix.db-port] resolved the random port",
+            ],
             "legacy-string-env-matrix": [
                 "Template validation failed before either job ran",
                 "A multiline string is not a service env mapping",
@@ -61,6 +65,10 @@ LABELS = {
                 "PostgreSQL 15, 16 y 17 healthy",
                 "El eje de versiones vino de JSON",
             ],
+            "random-host-ports-service-matrix": [
+                "Ambos motores conectaron por el puerto asignado 32768",
+                "job.services.db.ports[matrix.db-port] resolvió el puerto aleatorio",
+            ],
             "legacy-string-env-matrix": [
                 "La validación del template falló antes de ejecutar jobs",
                 "Un string multilínea no es un mapping env de servicio",
@@ -78,6 +86,7 @@ SCENARIO_NAMES = {
         "union-env-service-matrix": "Union env",
         "object-service-matrix": "Object entries",
         "dynamic-postgres-version-matrix": "Dynamic versions",
+        "random-host-ports-service-matrix": "Random host ports",
         "legacy-string-env-matrix": "Legacy string env",
         "empty-dynamic-matrix": "Empty matrix",
     },
@@ -85,6 +94,7 @@ SCENARIO_NAMES = {
         "union-env-service-matrix": "env unido",
         "object-service-matrix": "objetos",
         "dynamic-postgres-version-matrix": "versiones dinámicas",
+        "random-host-ports-service-matrix": "puertos aleatorios",
         "legacy-string-env-matrix": "env legado",
         "empty-dynamic-matrix": "matrix vacía",
     },

@@ -1,0 +1,568 @@
+{
+  "methodology": {
+    "fetchedAt": "2026-12-21",
+    "source": "https://api.github.com/repos/MathiasPaulenko/stack-practices-resources/actions/jobs/<id>",
+    "note": "Per-step durations of the successful verification test jobs, fetched from the GitHub Actions API. Step durations use second resolution as returned by the API."
+  },
+  "jobs": [
+    {
+      "scenario": "union-env-service-matrix",
+      "runId": 50734975695,
+      "jobId": 156557152092,
+      "name": "Test (postgres)",
+      "startedAt": "2026-12-21T05:24:37Z",
+      "completedAt": "2026-12-21T05:25:02Z",
+      "durationSeconds": 25,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 16.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 3.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "union-env-service-matrix",
+      "runId": 50734975695,
+      "jobId": 156557152413,
+      "name": "Test (mysql)",
+      "startedAt": "2026-12-21T05:24:37Z",
+      "completedAt": "2026-12-21T05:25:14Z",
+      "durationSeconds": 37,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 29.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 2.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "object-service-matrix",
+      "runId": 50734983218,
+      "jobId": 156557179202,
+      "name": "Test (postgres)",
+      "startedAt": "2026-12-21T05:24:41Z",
+      "completedAt": "2026-12-21T05:25:05Z",
+      "durationSeconds": 24,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 17.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 2.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "object-service-matrix",
+      "runId": 50734983218,
+      "jobId": 156557178833,
+      "name": "Test (mysql)",
+      "startedAt": "2026-12-21T05:24:43Z",
+      "completedAt": "2026-12-21T05:25:23Z",
+      "durationSeconds": 40,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 32.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 2.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 2.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "dynamic-postgres-version-matrix",
+      "runId": 50734991003,
+      "jobId": 156557282044,
+      "name": "Test (PostgreSQL 15)",
+      "startedAt": "2026-12-21T05:24:57Z",
+      "completedAt": "2026-12-21T05:25:23Z",
+      "durationSeconds": 26,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 17.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 3.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "dynamic-postgres-version-matrix",
+      "runId": 50734991003,
+      "jobId": 156557282058,
+      "name": "Test (PostgreSQL 16)",
+      "startedAt": "2026-12-21T05:24:57Z",
+      "completedAt": "2026-12-21T05:25:23Z",
+      "durationSeconds": 26,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 18.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 2.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "dynamic-postgres-version-matrix",
+      "runId": 50734991003,
+      "jobId": 156557282119,
+      "name": "Test (PostgreSQL 17)",
+      "startedAt": "2026-12-21T05:24:57Z",
+      "completedAt": "2026-12-21T05:25:27Z",
+      "durationSeconds": 30,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 17.0
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 2.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 4.0
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Test database connection",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "random-host-ports-service-matrix",
+      "runId": 50741003454,
+      "jobId": 156575946558,
+      "name": "Test (postgres)",
+      "startedAt": "2026-12-21T06:12:03Z",
+      "completedAt": "2026-12-21T06:12:30Z",
+      "durationSeconds": 27,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 17.0
+        },
+        {
+          "number": 3,
+          "name": "Run echo \"random host port=$RANDOM_DB_PORT\"",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 3.0
+        },
+        {
+          "number": 5,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Run npm ci",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 7,
+          "name": "Test database connection through random host port",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 14,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    },
+    {
+      "scenario": "random-host-ports-service-matrix",
+      "runId": 50741003454,
+      "jobId": 156575947004,
+      "name": "Test (mysql)",
+      "startedAt": "2026-12-21T06:12:03Z",
+      "completedAt": "2026-12-21T06:12:38Z",
+      "durationSeconds": 35,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "durationSeconds": 25.0
+        },
+        {
+          "number": 3,
+          "name": "Run echo \"random host port=$RANDOM_DB_PORT\"",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Run actions/checkout@v4",
+          "durationSeconds": 3.0
+        },
+        {
+          "number": 5,
+          "name": "Run actions/setup-node@v4",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Run npm ci",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 7,
+          "name": "Test database connection through random host port",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/setup-node@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/checkout@v4",
+          "durationSeconds": 0.0
+        },
+        {
+          "number": 14,
+          "name": "Stop containers",
+          "durationSeconds": 1.0
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "durationSeconds": 0.0
+        }
+      ]
+    }
+  ]
+}

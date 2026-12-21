@@ -8,6 +8,7 @@
       ".github/workflows/verify-matrix-service-union.yml",
       ".github/workflows/verify-matrix-service-object.yml",
       ".github/workflows/verify-matrix-service-dynamic.yml",
+      ".github/workflows/verify-matrix-service-random-ports.yml",
       ".github/workflows/verify-matrix-service-legacy-env.yml",
       ".github/workflows/verify-matrix-empty.yml"
     ]
@@ -108,6 +109,40 @@
             "postgres ready: PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
           ],
           "durationSeconds": 30
+        }
+      ]
+    },
+    {
+      "scenario": "random-host-ports-service-matrix",
+      "runId": 50741003454,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50741003454",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 156575946558,
+          "name": "Test (postgres)",
+          "conclusion": "success",
+          "evidence": [
+            "docker create ... -p 5432 --health-cmd \"pg_isready -U test -d testdb\" ... postgres:16",
+            "5432/tcp -> 0.0.0.0:32768",
+            "random host port=32768",
+            "db service is healthy.",
+            "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+          ],
+          "durationSeconds": 27
+        },
+        {
+          "id": 156575947004,
+          "name": "Test (mysql)",
+          "conclusion": "success",
+          "evidence": [
+            "docker create ... -p 3306 --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" ... mysql:8",
+            "3306/tcp -> 0.0.0.0:32768",
+            "random host port=32768",
+            "db service is healthy.",
+            "mysql ready: 8.4.13"
+          ],
+          "durationSeconds": 35
         }
       ]
     },
