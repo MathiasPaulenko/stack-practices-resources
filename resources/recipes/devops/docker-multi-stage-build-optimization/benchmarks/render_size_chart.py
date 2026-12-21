@@ -67,14 +67,16 @@ def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def fmt_mb(value: float) -> str:
+def fmt_mb(value: float, lang: str) -> str:
     if 0 < value < 0.01:
-        return "<0.01"
-    if value >= 100:
-        return f"{value:.0f}"
-    if value >= 10:
-        return f"{value:.1f}".rstrip("0").rstrip(".")
-    return f"{value:.2f}".rstrip("0").rstrip(".")
+        formatted = "<0.01"
+    elif value >= 100:
+        formatted = f"{value:.0f}"
+    elif value >= 10:
+        formatted = f"{value:.1f}".rstrip("0").rstrip(".")
+    else:
+        formatted = f"{value:.2f}".rstrip("0").rstrip(".")
+    return formatted.replace(".", ",") if lang == "es" else formatted
 
 
 def log_x(value: float, minimum: float, maximum: float, x0: float, width: float) -> float:
@@ -97,6 +99,7 @@ def bar_panel(
     ticks: list[float],
     minimum: float,
     maximum: float,
+    lang: str,
 ) -> str:
     label_width = 74 if width < 500 else 86
     plot_x = x + label_width
@@ -110,7 +113,7 @@ def bar_panel(
     for tick in ticks:
         tx = log_x(tick, minimum, maximum, plot_x, plot_width)
         out.append(f'<line x1="{tx:.1f}" y1="{axis_y}" x2="{tx:.1f}" y2="{axis_y + row_gap * len(rows)}" stroke="{COLORS["grid"]}" stroke-width="1"/>')
-        out.append(f'<text x="{tx:.1f}" y="{axis_y + row_gap * len(rows) + 18}" class="tick" text-anchor="middle">{esc(fmt_mb(tick))}</text>')
+        out.append(f'<text x="{tx:.1f}" y="{axis_y + row_gap * len(rows) + 18}" class="tick" text-anchor="middle">{esc(fmt_mb(tick, lang))}</text>')
 
     for idx, row in enumerate(rows):
         row_y = axis_y + idx * row_gap + 12
@@ -121,7 +124,7 @@ def bar_panel(
             x_end = log_x(value, minimum, maximum, plot_x, plot_width)
             out.append(f'<rect x="{plot_x}" y="{bar_y}" width="{max(2, x_end - plot_x):.1f}" height="12" rx="3" fill="{COLORS[key]}"/>')
             label_x = min(x_end + 7, x + width - 48)
-            out.append(f'<text x="{label_x:.1f}" y="{bar_y + 10}" class="value">{esc(fmt_mb(value))}</text>')
+            out.append(f'<text x="{label_x:.1f}" y="{bar_y + 10}" class="value">{esc(fmt_mb(value, lang))}</text>')
     legend_y = y + panel_height + 30
     out.append(f'<rect x="{plot_x}" y="{legend_y - 10}" width="12" height="12" rx="2" fill="{COLORS[first_key]}"/>')
     out.append(f'<text x="{plot_x + 17}" y="{legend_y}" class="legend">{esc(first_label)}</text>')
@@ -158,13 +161,13 @@ def render(lang: str, mobile: bool, data: dict) -> str:
     if mobile:
         width, height = 430, 880
         panel_width = 382
-        image_panel = bar_panel(24, 100, panel_width, 64, t["image_panel"], image_rows, "baseline", "optimized", t["baseline"], t["optimized"], [1, 10, 100, 1000], 1, 2000)
-        context_panel = bar_panel(24, 480, panel_width, 64, t["context_panel"], context_rows, "unmanaged", "managed", t["unmanaged"], t["managed"], [0.01, 0.1, 1, 10, 100], 0.01, 100)
+        image_panel = bar_panel(24, 100, panel_width, 64, t["image_panel"], image_rows, "baseline", "optimized", t["baseline"], t["optimized"], [1, 10, 100, 1000], 1, 2000, lang)
+        context_panel = bar_panel(24, 480, panel_width, 64, t["context_panel"], context_rows, "unmanaged", "managed", t["unmanaged"], t["managed"], [0.01, 0.1, 1, 10, 100], 0.01, 100, lang)
     else:
         width, height = 1120, 610
         panel_width = 500
-        image_panel = bar_panel(48, 104, panel_width, 82, t["image_panel"], image_rows, "baseline", "optimized", t["baseline"], t["optimized"], [1, 10, 100, 1000], 1, 2000)
-        context_panel = bar_panel(596, 104, panel_width, 82, t["context_panel"], context_rows, "unmanaged", "managed", t["unmanaged"], t["managed"], [0.01, 0.1, 1, 10, 100], 0.01, 100)
+        image_panel = bar_panel(48, 104, panel_width, 82, t["image_panel"], image_rows, "baseline", "optimized", t["baseline"], t["optimized"], [1, 10, 100, 1000], 1, 2000, lang)
+        context_panel = bar_panel(596, 104, panel_width, 82, t["context_panel"], context_rows, "unmanaged", "managed", t["unmanaged"], t["managed"], [0.01, 0.1, 1, 10, 100], 0.01, 100, lang)
 
     methodology = data["methodology"]
     if mobile:
