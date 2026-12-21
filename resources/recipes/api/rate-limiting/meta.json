@@ -1,8 +1,8 @@
 {
   "title": "Rate Limiting",
   "title_es": "Limitación de Tasa (Rate Limiting)",
-  "description": "Runnable rate limiter implementations: token bucket (Python), fixed window with per-endpoint budgets (JavaScript + Redis), and sliding window log (Java).",
-  "description_es": "Implementaciones ejecutables de rate limiting: token bucket (Python), fixed window con presupuestos por endpoint (JavaScript + Redis) y sliding window log (Java).",
+  "description": "Runnable rate limiter implementations: token bucket (Python), fixed window with per-endpoint budgets (JavaScript + Redis), sliding window log (Java), sliding window counter, and per-key/tiered/queued extras with pytest coverage.",
+  "description_es": "Implementaciones ejecutables de rate limiting: token bucket (Python), fixed window con presupuestos por endpoint (JavaScript + Redis), sliding window log (Java), contador de sliding window y extras por clave/tiers/cola con cobertura pytest.",
   "type": "recipes",
   "topic": "api",
   "slug": "rate-limiting",
@@ -31,6 +31,12 @@
     "fixed_window_redis.js",
     "SlidingWindow.java",
     "sliding_window_counter.py",
+    "extras/per-key-variants/per_key_token_bucket.py",
+    "extras/per-key-variants/tiered_rate_limiter.py",
+    "extras/per-key-variants/queued_rate_limiter.py",
+    "extras/per-key-variants/test_variants.py",
+    "extras/per-key-variants/README.md",
+    "extras/per-key-variants/README.es.md",
     "README.md",
     "README.es.md"
   ]

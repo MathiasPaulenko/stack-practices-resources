@@ -10,6 +10,7 @@ Companion code for the [Rate Limiting recipe](https://stackpractices.com/recipes
 | `fixed_window_redis.js` | JavaScript | Fixed window + per-endpoint budgets | Redis, multi-instance |
 | `SlidingWindow.java` | Java | Sliding window log (no boundary bursts) | In-memory, single process |
 | `sliding_window_counter.py` | Python | Sliding window counter (weighted overlap) | In-memory, O(1) per key |
+| `extras/per-key-variants/` | Python | Per-key manager, tiered limits, queued drain + tests | In-memory, single process |
 
 ## Quick start
 
@@ -24,6 +25,10 @@ javac SlidingWindow.java && java SlidingWindow  # true
 - **Fixed window** (the JS one): start here — two Redis commands, correct enough for most APIs. The boundary lets through up to 2× at the window edge; at minute-scale windows that's rarely a problem.
 - **Token bucket** (the Python one): when clients legitimately burst — sync clients, dashboards fanning out calls.
 - **Sliding window** (the Java one): when the boundary burst actually costs money; costs a timestamp per request.
+
+## Extras
+
+`extras/per-key-variants/` goes beyond the single-bucket versions: a `RateLimiter` that manages one bucket per API key with per-key configuration, free/pro/enterprise tiered limits, and a queue-and-drain variant for batch work — with a pytest suite (`python -m pytest extras/per-key-variants/test_variants.py -v`).
 
 ## Production notes
 

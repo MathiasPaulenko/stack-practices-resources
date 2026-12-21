@@ -10,6 +10,7 @@ Código complementario de la [receta de Rate Limiting](https://stackpractices.co
 | `fixed_window_redis.js` | JavaScript | Fixed window + presupuestos por endpoint | Redis, multi-instancia |
 | `SlidingWindow.java` | Java | Sliding window log (sin ráfagas de borde) | En memoria, un proceso |
 | `sliding_window_counter.py` | Python | Contador de sliding window (solape ponderado) | En memoria, O(1) por clave |
+| `extras/per-key-variants/` | Python | Gestor por clave, límites por tier, drenado con cola + tests | En memoria, un proceso |
 
 ## Inicio rápido
 
@@ -24,6 +25,10 @@ javac SlidingWindow.java && java SlidingWindow  # true
 - **Fixed window** (el JS): empieza aquí — dos comandos de Redis, suficientemente correcto para la mayoría de APIs. El borde deja pasar hasta 2× al filo de la ventana; en ventanas de minutos raramente importa.
 - **Token bucket** (el Python): cuando los clientes hacen ráfagas legítimas — sync clients, dashboards que abren muchas llamadas.
 - **Sliding window** (el Java): cuando la ráfaga de borde realmente cuesta dinero; cuesta un timestamp por petición.
+
+## Extras
+
+`extras/per-key-variants/` va más allá de los buckets simples: un `RateLimiter` que gestiona un bucket por API key con configuración por clave, límites por tier free/pro/enterprise y una variante de cola y drenado para trabajo batch — con suite pytest (`python -m pytest extras/per-key-variants/test_variants.py -v`).
 
 ## Notas de producción
 
