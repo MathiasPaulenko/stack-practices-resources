@@ -1,10 +1,11 @@
-const http = require('node:http');
+const express = require('express');
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('ok\n');
+const app = express();
+
+app.get('/', (req, res) => {
+  res.type('text/plain').send('ok\n');
 });
 
-server.listen(3000, () => {
+app.listen(3000, () => {
   console.log('listening on :3000');
 });

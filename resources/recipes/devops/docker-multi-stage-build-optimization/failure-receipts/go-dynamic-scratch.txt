@@ -1,0 +1,11 @@
+A dynamically linked Go binary cannot start on scratch
+measurement date: 2026-12-21
+
+command:
+docker run --rm <image-built-from fixture>
+
+observed output:
+exec /server: no such file or directory
+
+correction:
+Build with CGO_ENABLED=0 for a static binary, copy the required loader/libraries, or use a minimal glibc/musl base instead of scratch.

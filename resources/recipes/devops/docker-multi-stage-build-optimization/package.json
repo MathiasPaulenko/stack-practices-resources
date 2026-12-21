@@ -1,13 +1,17 @@
 {
-  "name": "multi-stage-demo",
+  "name": "multi-stage-node-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Minimal Node app for the multi-stage build recipes",
+  "description": "Minimal Node app for measured Docker multi-stage builds",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "build": "node -e \"console.log('nothing to build')\"",
-    "lint": "node -e \"console.log('lint placeholder')\"",
-    "test:unit": "node -e \"console.log('unit tests placeholder')\""
+    "build": "esbuild index.js --bundle --platform=node --target=node20 --outfile=dist/index.js",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

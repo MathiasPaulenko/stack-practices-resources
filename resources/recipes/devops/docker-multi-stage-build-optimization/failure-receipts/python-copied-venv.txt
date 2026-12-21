@@ -1,0 +1,13 @@
+A copied Python venv points at the builder interpreter path
+measurement date: 2026-12-21
+
+command:
+docker run --rm <image-built-from fixture>
+
+observed output:
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/opt/venv/bin/python": stat /opt/venv/bin/python: no such file or directory
+
+Run 'docker run --help' for more information
+
+correction:
+Install packages with pip --target and copy that directory, or use a runtime that contains the same interpreter path.

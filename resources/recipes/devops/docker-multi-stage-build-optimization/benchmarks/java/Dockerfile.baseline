@@ -1,0 +1,10 @@
+FROM gradle:8.7-jdk21
+
+WORKDIR /home/gradle/project
+
+COPY . .
+RUN gradle bootJar --no-daemon && cp build/libs/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "/home/gradle/project/app.jar"]

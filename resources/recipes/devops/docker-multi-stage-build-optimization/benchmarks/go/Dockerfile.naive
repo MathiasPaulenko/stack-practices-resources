@@ -1,0 +1,18 @@
+FROM golang:1.22-alpine AS builder
+
+WORKDIR /build
+
+COPY . .
+RUN go mod download
+RUN CGO_ENABLED=0 GOOS=linux go build -buildvcs=false -ldflags="-s -w" -o server .
+
+FROM scratch AS runtime
+
+COPY --from=builder /build/server /server
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+
+USER 65532:65532
+
+EXPOSE 8080
+
+ENTRYPOINT ["/server"]

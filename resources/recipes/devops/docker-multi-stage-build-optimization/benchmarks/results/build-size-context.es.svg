@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">Lo que realmente ahorra el Dockerfile optimizado</title>
+<desc id="desc">Servicios de ejemplo medidos; imágenes base precalentadas, una corrida por configuración</desc>
+<style>
+  text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+  .title { font-size: 26px; font-weight: 700; }
+  .subtitle { font-size: 14px; fill: #667085; }
+  .panel-title { font-size: 15px; font-weight: 700; }
+  .lang { font-size: 13px; font-weight: 700; }
+  .tick, .value, .legend, .foot { font-size: 11px; fill: #667085; }
+  .value { fill: #172033; font-weight: 600; }
+</style>
+<rect width="1120" height="610" fill="#ffffff"/>
+<text x="48" y="42" class="title">Lo que realmente ahorra el Dockerfile optimizado</text>
+<text x="48" y="68" class="subtitle">Servicios de ejemplo medidos; imágenes base precalentadas, una corrida por configuración</text>
+<text x="48" y="104" class="panel-title">Tamaño de imagen final (MB decimales, escala log)</text>
+<rect x="48" y="116" width="500" height="370" rx="12" fill="#f8fafc"/>
+<line x1="134.0" y1="134" x2="134.0" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="134.0" y="480" class="tick" text-anchor="middle">1</text>
+<line x1="241.8" y1="134" x2="241.8" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="241.8" y="480" class="tick" text-anchor="middle">10</text>
+<line x1="349.7" y1="134" x2="349.7" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="349.7" y="480" class="tick" text-anchor="middle">100</text>
+<line x1="457.5" y1="134" x2="457.5" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="457.5" y="480" class="tick" text-anchor="middle">1000</text>
+<text x="48" y="167" class="lang">node</text>
+<rect x="134" y="146" width="346.3" height="12" rx="3" fill="#64748b"/>
+<text x="487.3" y="156" class="value">1625</text>
+<rect x="134" y="164" width="248.1" height="12" rx="3" fill="#0f766e"/>
+<text x="389.1" y="174" class="value">200</text>
+<text x="48" y="249" class="lang">python</text>
+<rect x="134" y="228" width="347.0" height="12" rx="3" fill="#64748b"/>
+<text x="488.0" y="238" class="value">1652</text>
+<rect x="134" y="246" width="244.4" height="12" rx="3" fill="#0f766e"/>
+<text x="385.4" y="256" class="value">185</text>
+<text x="48" y="331" class="lang">go</text>
+<rect x="134" y="310" width="337.0" height="12" rx="3" fill="#64748b"/>
+<text x="478.0" y="320" class="value">1334</text>
+<rect x="134" y="328" width="94.8" height="12" rx="3" fill="#0f766e"/>
+<text x="235.8" y="338" class="value">7.57</text>
+<text x="48" y="413" class="lang">java</text>
+<rect x="134" y="392" width="339.3" height="12" rx="3" fill="#64748b"/>
+<text x="480.3" y="402" class="value">1400</text>
+<rect x="134" y="410" width="272.3" height="12" rx="3" fill="#0f766e"/>
+<text x="413.3" y="420" class="value">335</text>
+<rect x="134" y="494" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="151" y="504" class="legend">baseline single-stage</text>
+<rect x="134" y="512" width="12" height="12" rx="2" fill="#0f766e"/>
+<text x="151" y="522" class="legend">multi-stage ordenado + cache mounts</text>
+<text x="596" y="104" class="panel-title">Contexto enviado a Docker (MB decimales, escala log)</text>
+<rect x="596" y="116" width="500" height="370" rx="12" fill="#f8fafc"/>
+<line x1="682.0" y1="134" x2="682.0" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="682.0" y="480" class="tick" text-anchor="middle">0.01</text>
+<line x1="771.0" y1="134" x2="771.0" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="771.0" y="480" class="tick" text-anchor="middle">0.1</text>
+<line x1="860.0" y1="134" x2="860.0" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="860.0" y="480" class="tick" text-anchor="middle">1</text>
+<line x1="949.0" y1="134" x2="949.0" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="949.0" y="480" class="tick" text-anchor="middle">10</text>
+<line x1="1038.0" y1="134" x2="1038.0" y2="462" stroke="#d9e2ec" stroke-width="1"/>
+<text x="1038.0" y="480" class="tick" text-anchor="middle">100</text>
+<text x="596" y="167" class="lang">node</text>
+<rect x="682" y="146" width="279.1" height="12" rx="3" fill="#b45309"/>
+<text x="968.1" y="156" class="value">13.7</text>
+<rect x="682" y="164" width="58.2" height="12" rx="3" fill="#2563eb"/>
+<text x="747.2" y="174" class="value">0.05</text>
+<text x="596" y="249" class="lang">python</text>
+<rect x="682" y="228" width="279.0" height="12" rx="3" fill="#b45309"/>
+<text x="968.0" y="238" class="value">13.6</text>
+<rect x="682" y="246" width="2.0" height="12" rx="3" fill="#2563eb"/>
+<text x="689.0" y="256" class="value">&lt;0.01</text>
+<text x="596" y="331" class="lang">go</text>
+<rect x="682" y="310" width="279.0" height="12" rx="3" fill="#b45309"/>
+<text x="968.0" y="320" class="value">13.6</text>
+<rect x="682" y="328" width="2.0" height="12" rx="3" fill="#2563eb"/>
+<text x="689.0" y="338" class="value">&lt;0.01</text>
+<text x="596" y="413" class="lang">java</text>
+<rect x="682" y="392" width="279.0" height="12" rx="3" fill="#b45309"/>
+<text x="968.0" y="402" class="value">13.6</text>
+<rect x="682" y="410" width="2.0" height="12" rx="3" fill="#2563eb"/>
+<text x="689.0" y="420" class="value">&lt;0.01</text>
+<rect x="682" y="494" width="12" height="12" rx="2" fill="#b45309"/>
+<text x="699" y="504" class="legend">sin .dockerignore</text>
+<rect x="682" y="512" width="12" height="12" rx="2" fill="#2563eb"/>
+<text x="699" y="522" class="legend">con .dockerignore</text>
+<text x="48" y="576" class="foot">Fuente: benchmarks/results/build-matrix.json · medido el 2026-12-21 · Docker 29.10.1 · buildx v0.39.0</text>
+</svg>

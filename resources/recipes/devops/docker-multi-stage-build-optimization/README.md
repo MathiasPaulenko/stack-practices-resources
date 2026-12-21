@@ -1,32 +1,75 @@
 # Docker Multi-Stage Build Optimization — Companion Files
 
-Runnable Dockerfiles for the recipe on
+Runnable Dockerfiles and benchmark scripts for the recipe on
 [stackpractices.com](https://stackpractices.com/recipes/docker-multi-stage-build-optimization/).
 
-## Files
+## What is here
 
-- `Dockerfile.node` — Node.js two-stage build, production deps only in the final stage
-- `Dockerfile.python` — `pip --target=/opt/deps` onto `distroless/python3` (no broken venv symlinks)
-- `Dockerfile.go` — static Go binary on `scratch` (~15MB total)
-- `Dockerfile.java` — Gradle → `eclipse-temurin:21-jre-alpine` with a real created user
-- `Dockerfile.rust` — Rust → `debian:bookworm-slim`
-- `Dockerfile.test-stages` — deps/test/build/production pipeline; `docker build --target test .` runs CI only
-- `Dockerfile.multiarch` — `$BUILDPLATFORM`/`$TARGETPLATFORM` for `buildx` amd64+arm64
-- `Dockerfile.cache-mounts` — BuildKit `--mount=type=cache` for npm/pip/Go modules
-- `server.go`, `index.js`, `app.py` — demo apps for each runtime
-- `verify-size.sh` — builds the Go image and prints sizes + layer breakdown
-- `.dockerignore` — keep `node_modules`/`.git` out of the build context
+- `Dockerfile.node` — Node.js dependency-first build with esbuild, production-only `node_modules`, non-root runtime, and npm cache mounts.
+- `Dockerfile.python` — Python dependencies installed with `pip --target`, copied into a slim runtime without venv symlink breakage.
+- `Dockerfile.go-optimized` — static Go binary on `scratch`, including CA certificates, numeric non-root UID, and `-buildvcs=false`. The suffix avoids the `Dockerfile.go` trap: inside the build context, Go would treat that filename as source.
+- `Dockerfile.java` — Gradle dependency resolution before source copy, Spring Boot jar, and a small Temurin JRE runtime with a created user.
+- `benchmarks/` — baseline, naive, ordered, and cache-mount variants plus the measurement script and versioned results.
+- `failure-receipts/` — captured outputs for the runtime/build failures discussed in the recipe.
+- `verify-size.sh` — quick Go smoke comparison; the full matrix is produced by the Python benchmark script.
+- `extras/` — tangential examples (test stages, multi-architecture, Rust, and a standalone cache-mount illustration) that are not part of the measured matrix.
 
-## Quick start
+The page shows the four root Dockerfiles byte-for-byte. The benchmark script uses those same files for the `cachemount` rows rather than copies rewritten for the article.
 
-```bash
-docker build -f Dockerfile.go -t msdemo:scratch .
-docker run -p 8080:8080 msdemo:scratch
-curl localhost:8080
-```
-
-Run only the test stage (CI, nothing published):
+## Run one optimized image
 
 ```bash
-docker build -f Dockerfile.test-stages --target test .
+docker build -f Dockerfile.go-optimized -t msopt:go-optimized .
+docker run --rm -p 8080:8080 msopt:go-optimized
 ```
+
+Then request `/` on the mapped port. Equivalent files exist for Node (`3000`), Python (`8000`), and Java (`8080`), but each one needs its own project files from this directory.
+
+## Reproduce the matrix
+
+```bash
+python benchmarks/measure_builds.py --clean-cache-mounts
+```
+
+The script:
+
+1. Uses a dedicated `docker-container` buildx builder named `stackp-msopt-bench`; it does not prune your normal Docker builder cache.
+2. Prewarms the base images so cold timings measure project work rather than first-time image pulls.
+3. Builds four variants per runtime: single-stage baseline, badly ordered multi-stage, dependency-first multi-stage with `.dockerignore`, and the root cache-mount Dockerfile.
+4. Measures image bytes, compressed build-context transfer, cold build time, rebuild after a source-only edit, and rebuild after a dependency-manifest edit.
+5. Runs every image and checks that the demo service returns `ok`.
+6. Writes `benchmarks/results/build-matrix.json`, `build-matrix.csv`, and `image-inventory.txt`.
+
+Every context receives deterministic synthetic repository noise: a 12 MiB fake `.git` pack and 1 MiB of coverage output. That is deliberate. It makes the cost of a missing `.dockerignore` visible without committing binary junk to the repository.
+
+Useful subsets while iterating:
+
+```bash
+python benchmarks/measure_builds.py --languages go --clean-cache-mounts
+python benchmarks/measure_builds.py --languages node --variants baseline cachemount
+```
+
+`--clean` recreates the dedicated builder completely. You normally do not need it; `--clean-cache-mounts` removes only cache-mount records inside the dedicated builder before a measurement run.
+
+## Render the chart
+
+```bash
+python benchmarks/render_size_chart.py
+```
+
+This reads `benchmarks/results/build-matrix.json` and regenerates the English and Spanish SVGs in desktop and mobile sizes. The measurement date shown in the SVG footer comes from the dataset, not from the renderer's current date.
+
+## Reproduce the failure receipts
+
+```bash
+python benchmarks/reproduce_failures.py
+```
+
+This builds small fixtures and captures the exact failure output for:
+
+- `USER temurin` on `eclipse-temurin:21-jre-alpine`, where that account does not exist.
+- Copying a Python venv into distroless, where the venv interpreter symlink points back to the builder image.
+- Running a dynamically linked Go binary on `scratch`.
+- Letting Go stamp VCS data after copying corrupted `.git` metadata into the builder, without `-buildvcs=false`.
+
+The generated text files are written to `failure-receipts/`.

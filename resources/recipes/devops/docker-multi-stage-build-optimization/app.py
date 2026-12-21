@@ -1,16 +1,14 @@
-"""Minimal HTTP app for the Python multi-stage Dockerfile."""
-from http.server import BaseHTTPRequestHandler, HTTPServer
+"""Minimal Flask app for the measured Python multi-stage Dockerfile."""
+
+from flask import Flask
+
+app = Flask(__name__)
 
 
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        body = b"ok\n"
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+@app.get("/")
+def index() -> str:
+    return "ok\n"
 
 
 if __name__ == "__main__":
-    HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+    app.run(host="0.0.0.0", port=8000)

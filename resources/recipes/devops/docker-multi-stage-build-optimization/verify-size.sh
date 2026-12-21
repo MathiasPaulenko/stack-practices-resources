@@ -1,14 +1,25 @@
 #!/usr/bin/env bash
-# Builds the Go images single- and multi-stage, then compares sizes.
+# Quick smoke check: build the Go single-stage baseline and the optimized
+# multi-stage image, then print their sizes and layer breakdown.
 set -euo pipefail
 
-echo "==> Building multi-stage Go image (scratch runtime)"
-docker build -f Dockerfile.go -t msdemo:scratch .
+cd "$(dirname "$0")"
+context="$(mktemp -d -p . msopt-verify.XXXXXX)"
+trap 'rm -rf "$context"' EXIT
+cp go.mod go.sum server.go "$context/"
+cp Dockerfile.go-optimized "$context/"
+cp benchmarks/go/Dockerfile.baseline "$context/"
+
+echo "==> Building single-stage Go baseline"
+docker build -f "$context/Dockerfile.baseline" -t msopt:go-baseline "$context"
+
+echo "==> Building optimized multi-stage Go image"
+docker build -f "$context/Dockerfile.go-optimized" -t msopt:go-optimized "$context"
 
 echo "==> Sizes"
-docker images --format "{{.Repository}}:{{.Tag}}\t{{.Size}}" | grep msdemo
+docker images --format "{{.Repository}}:{{.Tag}}\t{{.Size}}" | grep '^msopt:go-'
 
-echo "==> Layer breakdown"
-docker history msdemo:scratch --no-trunc --format "{{.Size}}\t{{.CreatedBy}}"
+echo "==> Optimized layer breakdown"
+docker history msopt:go-optimized --no-trunc --format "{{.Size}}\t{{.CreatedBy}}"
 
-echo "==> Try: dive msdemo:scratch for an interactive per-layer view"
+echo "==> Full matrix: python benchmarks/measure_builds.py --clean-cache-mounts"
