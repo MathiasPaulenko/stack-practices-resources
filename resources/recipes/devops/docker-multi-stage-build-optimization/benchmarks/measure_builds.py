@@ -112,6 +112,7 @@ def ensure_builder(clean: bool) -> None:
                 "docker-container",
             ]
         )
+    run(["docker", "buildx", "inspect", "--bootstrap", BUILDER_NAME])
 
 
 def copy_project(language: str, destination: Path, include_dockerignore: bool) -> None:
