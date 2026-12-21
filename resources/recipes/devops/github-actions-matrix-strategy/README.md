@@ -20,7 +20,7 @@ The workflow files under `.github/workflows/` are the copy-paste examples. GitHu
 
 ## Verified runs
 
-Measured on 2026-12-21 from commit `df5836f1aa0c62ce062cd7e9c87126563113b337`.
+Runs 50734975695 through 50735005867 were measured on 2026-12-21 from commit `df5836f1aa0c62ce062cd7e9c87126563113b337`. The random-port verification ran the same day from commit `5a38336a28639926ffcbe9675053202f95c36db2`.
 
 | Scenario | Run | Result | What it proved |
 |---|---|---|---|
@@ -29,9 +29,10 @@ Measured on 2026-12-21 from commit `df5836f1aa0c62ce062cd7e9c87126563113b337`.
 | Dynamic PostgreSQL versions | [50734991003](https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50734991003) | success | PostgreSQL 15, 16 and 17 expanded from JSON and all three connection tests passed. |
 | Legacy string `env` | [50734998414](https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50734998414) | failure | `env: ${{ matrix.db-env }}` with a multiline string fails template validation: GitHub reports the string as an unexpected value. |
 | Empty dynamic matrix | [50735005867](https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50735005867) | failure | An unguarded empty axis fails evaluation with `Matrix vector 'postgres-version' does not contain any values`; the guarded job was skipped. |
+| Random host ports | [50741003454](https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50741003454) | success | `job.services.db.ports[matrix.db-port]` resolved the assigned host port for PostgreSQL and MySQL, and both connection tests passed. |
 
 ## Usage
 
 Copy `.github/`, `package.json`, `package-lock.json` and `test-services.js` into a Node.js repository, then push. If your test suite is not Node-based, keep the service definitions and replace the `npm ci`/`npm test` steps with your own client or integration-test command.
 
-The examples use fixed host ports because each matrix job gets its own GitHub-hosted runner. On shared self-hosted runners, random host ports are safer; the trade-off is that heterogeneous matrices make dynamic port lookup awkward because `job.services.db.ports[...]` cannot index the port with a nested matrix expression.
+The examples use fixed host ports because each matrix job gets its own GitHub-hosted runner. On shared self-hosted runners, random host ports are safer. Publish only the container port (`- ${{ matrix.db-port }}`) and read the assigned host port with `job.services.db.ports[matrix.db-port]`; the random-port run above verifies that heterogeneous lookup.
