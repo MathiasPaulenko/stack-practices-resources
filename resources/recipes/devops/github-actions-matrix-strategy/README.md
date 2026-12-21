@@ -16,6 +16,7 @@ The workflow files under `.github/workflows/` are the copy-paste examples. GitHu
 | `test-services.js` | Minimal connection test for PostgreSQL and MySQL |
 | `package.json` / `package-lock.json` | Reproducible Node harness used by the workflows |
 | `evidence/matrix-service-runs.json` | Run IDs, conclusions and log excerpts for the verification runs |
+| `evidence/render-run-map.py` | Dependency-free generator for the EN/ES SVG run maps |
 
 ## Verified runs
 
