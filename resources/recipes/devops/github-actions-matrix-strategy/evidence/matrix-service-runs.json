@@ -1,0 +1,151 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-21",
+    "sourceCommit": "df5836f1aa0c62ce062cd7e9c87126563113b337",
+    "runner": "GitHub-hosted ubuntu-26.04",
+    "trigger": "workflow_dispatch",
+    "workflows": [
+      ".github/workflows/verify-matrix-service-union.yml",
+      ".github/workflows/verify-matrix-service-object.yml",
+      ".github/workflows/verify-matrix-service-dynamic.yml",
+      ".github/workflows/verify-matrix-service-legacy-env.yml",
+      ".github/workflows/verify-matrix-empty.yml"
+    ]
+  },
+  "runs": [
+    {
+      "scenario": "union-env-service-matrix",
+      "runId": 50734975695,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50734975695",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 156557152092,
+          "name": "Test (postgres)",
+          "conclusion": "success",
+          "evidence": [
+            "docker create ... -p 5432:5432 --health-cmd \"pg_isready -U test -d testdb\" ... -e \"POSTGRES_USER=test\" ... -e \"MYSQL_ROOT_PASSWORD=root\" ... postgres:16",
+            "db service is healthy.",
+            "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+          ]
+        },
+        {
+          "id": 156557152413,
+          "name": "Test (mysql)",
+          "conclusion": "success",
+          "evidence": [
+            "docker create ... -p 3306:3306 --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" ... -e \"POSTGRES_USER=test\" ... -e \"MYSQL_ROOT_PASSWORD=root\" ... mysql:8",
+            "db service is healthy.",
+            "mysql ready: 8.4.13"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "object-service-matrix",
+      "runId": 50734983218,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50734983218",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 156557179202,
+          "name": "Test (postgres)",
+          "conclusion": "success",
+          "evidence": [
+            "docker create ... -p 5432:5432 --health-cmd \"pg_isready -U test -d testdb\" ... -e \"POSTGRES_USER=test\" -e \"POSTGRES_PASSWORD=test\" -e \"POSTGRES_DB=testdb\" ... postgres:16",
+            "db service is healthy.",
+            "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+          ]
+        },
+        {
+          "id": 156557178833,
+          "name": "Test (mysql)",
+          "conclusion": "success",
+          "evidence": [
+            "docker create ... -p 3306:3306 --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" ... -e \"MYSQL_USER=test\" -e \"MYSQL_PASSWORD=test\" -e \"MYSQL_DATABASE=testdb\" -e \"MYSQL_ROOT_PASSWORD=root\" ... mysql:8",
+            "db service is healthy.",
+            "mysql ready: 8.4.13"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "dynamic-postgres-version-matrix",
+      "runId": 50734991003,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50734991003",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 156557282044,
+          "name": "Test (PostgreSQL 15)",
+          "conclusion": "success",
+          "evidence": [
+            "db service is healthy.",
+            "postgres ready: PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+          ]
+        },
+        {
+          "id": 156557282058,
+          "name": "Test (PostgreSQL 16)",
+          "conclusion": "success",
+          "evidence": [
+            "db service is healthy.",
+            "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+          ]
+        },
+        {
+          "id": 156557282119,
+          "name": "Test (PostgreSQL 17)",
+          "conclusion": "success",
+          "evidence": [
+            "db service is healthy.",
+            "postgres ready: PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "legacy-string-env-matrix",
+      "runId": 50734998414,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50734998414",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 156557223088,
+          "name": "legacy/mysql",
+          "conclusion": "failure",
+          "evidence": [
+            "The template is not valid. .github/workflows/verify-matrix-service-legacy-env.yml (Line: 36, Col: 14): Unexpected value 'MYSQL_USER: test\nMYSQL_PASSWORD: test\nMYSQL_DATABASE: testdb\nMYSQL_ROOT_PASSWORD: root\n'"
+          ]
+        },
+        {
+          "id": 156557223422,
+          "name": "legacy/postgres",
+          "conclusion": "failure",
+          "evidence": [
+            "The template is not valid. .github/workflows/verify-matrix-service-legacy-env.yml (Line: 36, Col: 14): Unexpected value 'POSTGRES_USER: test\nPOSTGRES_PASSWORD: test\nPOSTGRES_DB: testdb\n'"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "empty-dynamic-matrix",
+      "runId": 50735005867,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/50735005867",
+      "conclusion": "failure",
+      "annotation": "Error when evaluating 'strategy' for job 'unguarded'. .github/workflows/verify-matrix-empty.yml (Line: 27, Col: 27): Matrix vector 'postgres-version' does not contain any values",
+      "jobs": [
+        {
+          "id": 156557250431,
+          "name": "prepare",
+          "conclusion": "success"
+        },
+        {
+          "id": 156557304622,
+          "name": "guarded empty matrix",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "title": "GitHub Actions Matrix Strategy — Runnable Workflows",
-  "title_es": "Matrix de GitHub Actions — Workflows ejecutables",
-  "description": "Three ready-to-run GitHub Actions workflows: a static OS x Node matrix with exclude/include and per-cell cache keys, a services matrix (PostgreSQL/MySQL), and a dynamic matrix driven by supported-versions.json with an empty-matrix guard.",
-  "description_es": "Tres workflows de GitHub Actions listos para usar: una matrix estática de SO × Node con exclude/include y claves de caché por celda, una matrix de servicios (PostgreSQL/MySQL) y una matrix dinámica dirigida por supported-versions.json con guarda anti-matrix-vacía.",
+  "title": "GitHub Actions Matrix with Service Containers",
+  "title_es": "Matrix de GitHub Actions con contenedores de servicio",
+  "description": "Verified GitHub Actions workflows for PostgreSQL/MySQL service-container matrices: documented union env mapping, object-valued service entries, dynamic PostgreSQL versions, connection harness, and run evidence.",
+  "description_es": "Workflows verificados de GitHub Actions para matrices de contenedores de servicio PostgreSQL/MySQL: mapping env unido documentado, entradas de servicio como objetos, versiones dinámicas de PostgreSQL, harness de conexión y evidencia de runs.",
   "type": "recipes",
   "topic": "devops",
   "slug": "github-actions-matrix-strategy",
@@ -15,16 +15,22 @@
     "github-actions",
     "ci-cd",
     "matrix",
+    "service-containers",
+    "postgresql",
+    "mysql",
     "testing",
     "workflow",
-    "yaml",
-    "monorepo"
+    "yaml"
   ],
   "files": [
-    ".github/workflows/matrix-static.yml",
     ".github/workflows/matrix-services.yml",
-    ".github/workflows/matrix-dynamic.yml",
-    ".github/supported-versions.json",
+    ".github/workflows/matrix-services-object.yml",
+    ".github/workflows/matrix-postgres-versions-dynamic.yml",
+    ".github/supported-postgres-versions.json",
+    "package.json",
+    "package-lock.json",
+    "test-services.js",
+    "evidence/matrix-service-runs.json",
     "README.md",
     "README.es.md"
   ]
