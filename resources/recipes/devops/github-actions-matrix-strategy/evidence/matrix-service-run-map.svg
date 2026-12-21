@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="410" viewBox="0 0 980 410" role="img" aria-labelledby="title desc">
+<title id="title">Verified GitHub Actions run map</title>
+<desc id="desc">Measured 2026-12-21</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Verified GitHub Actions run map</text>
+<text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">Measured: 2026-12-21 · ubuntu-26.04 · workflow_dispatch</text>
+<rect x="32" y="92" width="916" height="44" rx="8" fill="#e8f5ec"/>
+<text x="48" y="111" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#172033">Union env</text>
+<text x="48" y="128" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 50734975695</text>
+<rect x="238" y="101" width="74" height="24" rx="12" fill="#188038"/>
+<text x="275" y="118" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="330" y="110" font-family="Arial, sans-serif" font-size="13" fill="#172033">PostgreSQL 16 healthy; MySQL 8 healthy</text>
+<text x="330" y="128" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Both images received the union env mapping</text>
+<rect x="32" y="146" width="916" height="44" rx="8" fill="#e8f5ec"/>
+<text x="48" y="165" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#172033">Object entries</text>
+<text x="48" y="182" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 50734983218</text>
+<rect x="238" y="155" width="74" height="24" rx="12" fill="#188038"/>
+<text x="275" y="172" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="330" y="164" font-family="Arial, sans-serif" font-size="13" fill="#172033">PostgreSQL 16 healthy; MySQL 8 healthy</text>
+<text x="330" y="182" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Each image received only its own env mapping</text>
+<rect x="32" y="200" width="916" height="44" rx="8" fill="#e8f5ec"/>
+<text x="48" y="219" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#172033">Dynamic versions</text>
+<text x="48" y="236" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 50734991003</text>
+<rect x="238" y="209" width="74" height="24" rx="12" fill="#188038"/>
+<text x="275" y="226" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="330" y="218" font-family="Arial, sans-serif" font-size="13" fill="#172033">PostgreSQL 15, 16 and 17 healthy</text>
+<text x="330" y="236" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">The version axis came from JSON</text>
+<rect x="32" y="254" width="916" height="44" rx="8" fill="#fdeceb"/>
+<text x="48" y="273" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#172033">Legacy string env</text>
+<text x="48" y="290" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 50734998414</text>
+<rect x="238" y="263" width="74" height="24" rx="12" fill="#c5221f"/>
+<text x="275" y="280" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="330" y="272" font-family="Arial, sans-serif" font-size="13" fill="#172033">Template validation failed before either job ran</text>
+<text x="330" y="290" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">A multiline string is not a service env mapping</text>
+<rect x="32" y="308" width="916" height="44" rx="8" fill="#fdeceb"/>
+<text x="48" y="327" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#172033">Empty matrix</text>
+<text x="48" y="344" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 50735005867</text>
+<rect x="238" y="317" width="74" height="24" rx="12" fill="#c5221f"/>
+<text x="275" y="334" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="330" y="326" font-family="Arial, sans-serif" font-size="13" fill="#172033">Guarded job skipped; unguarded job failed evaluation</text>
+<text x="330" y="344" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Matrix vector &#x27;postgres-version&#x27; does not contain any values</text>
+<text x="32" y="390" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Source: matrix-service-runs.json in this repository</text>
+</svg>
