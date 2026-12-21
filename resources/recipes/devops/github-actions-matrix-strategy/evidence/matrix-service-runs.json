@@ -27,7 +27,8 @@
             "docker create ... -p 5432:5432 --health-cmd \"pg_isready -U test -d testdb\" ... -e \"POSTGRES_USER=test\" ... -e \"MYSQL_ROOT_PASSWORD=root\" ... postgres:16",
             "db service is healthy.",
             "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
-          ]
+          ],
+          "durationSeconds": 25
         },
         {
           "id": 156557152413,
@@ -37,7 +38,8 @@
             "docker create ... -p 3306:3306 --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" ... -e \"POSTGRES_USER=test\" ... -e \"MYSQL_ROOT_PASSWORD=root\" ... mysql:8",
             "db service is healthy.",
             "mysql ready: 8.4.13"
-          ]
+          ],
+          "durationSeconds": 37
         }
       ]
     },
@@ -55,7 +57,8 @@
             "docker create ... -p 5432:5432 --health-cmd \"pg_isready -U test -d testdb\" ... -e \"POSTGRES_USER=test\" -e \"POSTGRES_PASSWORD=test\" -e \"POSTGRES_DB=testdb\" ... postgres:16",
             "db service is healthy.",
             "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
-          ]
+          ],
+          "durationSeconds": 24
         },
         {
           "id": 156557178833,
@@ -65,7 +68,8 @@
             "docker create ... -p 3306:3306 --health-cmd \"mysqladmin ping -h 127.0.0.1 -uroot -proot\" ... -e \"MYSQL_USER=test\" -e \"MYSQL_PASSWORD=test\" -e \"MYSQL_DATABASE=testdb\" -e \"MYSQL_ROOT_PASSWORD=root\" ... mysql:8",
             "db service is healthy.",
             "mysql ready: 8.4.13"
-          ]
+          ],
+          "durationSeconds": 40
         }
       ]
     },
@@ -82,7 +86,8 @@
           "evidence": [
             "db service is healthy.",
             "postgres ready: PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
-          ]
+          ],
+          "durationSeconds": 26
         },
         {
           "id": 156557282058,
@@ -91,7 +96,8 @@
           "evidence": [
             "db service is healthy.",
             "postgres ready: PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
-          ]
+          ],
+          "durationSeconds": 26
         },
         {
           "id": 156557282119,
@@ -100,7 +106,8 @@
           "evidence": [
             "db service is healthy.",
             "postgres ready: PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
-          ]
+          ],
+          "durationSeconds": 30
         }
       ]
     },
