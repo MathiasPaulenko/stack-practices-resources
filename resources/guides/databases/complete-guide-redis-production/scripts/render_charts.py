@@ -121,6 +121,7 @@ def render_failover(data, lang="en", mobile=False):
             else f"Redis 8.2.0 · medido {data['methodology']['measuredAt']} · Docker local, 1 primary + 2 réplicas"
         )
         rejected_label = "rechazadas en total"
+        mean_label = "media"
     else:
         title = "Client-visible failover tracks down-after, plus promotion"
         display_title = "Failover tracks down-after" if mobile else title
@@ -130,6 +131,7 @@ def render_failover(data, lang="en", mobile=False):
             else f"Redis 8.2.0 · measured {data['methodology']['measuredAt']} · local Docker, 1 primary + 2 replicas"
         )
         rejected_label = "rejected across the runs"
+        mean_label = "mean"
     parts = [text(20, 34, display_title, size=18 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
     parts.extend(axis(max_seconds, left, right, top, bottom, nice_ticks(max_seconds), lambda v: f"{v:g}s"))
     for index, group in enumerate(groups):
@@ -138,7 +140,7 @@ def render_failover(data, lang="en", mobile=False):
         parts.append(text(20, label_y, f"down-after {group['downAfterMs']/1000:g}s", size=11 if mobile else 12, fill=INK, weight=600))
         bar_end = x_scale(group["mean"] / 1000, max_seconds, left, right)
         parts.append(rect(left, y, bar_end - left, 22, BLUE))
-        parts.append(text(min(bar_end + 8, right - 55), y + 16, f"mean {group['mean']/1000:.2f}s", size=10 if mobile else 11, fill=INK, weight=700))
+        parts.append(text(min(bar_end + 8, right - 55), y + 16, f"{mean_label} {group['mean']/1000:.2f}s", size=10 if mobile else 11, fill=INK, weight=700))
         for offset, value in enumerate(group["values"]):
             x = x_scale(value / 1000, max_seconds, left, right)
             parts.append(circle(x, y + 31 + offset * 7, 3, ORANGE))
