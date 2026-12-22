@@ -332,6 +332,7 @@
         "lossPct": 100.0,
         "lost": 100,
         "mode": "none",
+        "rawLog": "results/raw/persistence-none-run1.jsonl",
         "run": 1,
         "survived": 0,
         "writes": 100
@@ -341,6 +342,7 @@
         "lossPct": 100.0,
         "lost": 100,
         "mode": "none",
+        "rawLog": "results/raw/persistence-none-run2.jsonl",
         "run": 2,
         "survived": 0,
         "writes": 100
@@ -350,6 +352,7 @@
         "lossPct": 100.0,
         "lost": 100,
         "mode": "none",
+        "rawLog": "results/raw/persistence-none-run3.jsonl",
         "run": 3,
         "survived": 0,
         "writes": 100
@@ -359,6 +362,7 @@
         "lossPct": 50.0,
         "lost": 50,
         "mode": "rdb",
+        "rawLog": "results/raw/persistence-rdb-run1.jsonl",
         "run": 1,
         "survived": 50,
         "writes": 100
@@ -368,6 +372,7 @@
         "lossPct": 50.0,
         "lost": 50,
         "mode": "rdb",
+        "rawLog": "results/raw/persistence-rdb-run2.jsonl",
         "run": 2,
         "survived": 50,
         "writes": 100
@@ -377,6 +382,7 @@
         "lossPct": 50.0,
         "lost": 50,
         "mode": "rdb",
+        "rawLog": "results/raw/persistence-rdb-run3.jsonl",
         "run": 3,
         "survived": 50,
         "writes": 100
@@ -386,6 +392,7 @@
         "lossPct": 0.0,
         "lost": 0,
         "mode": "aof",
+        "rawLog": "results/raw/persistence-aof-run1.jsonl",
         "run": 1,
         "survived": 100,
         "writes": 100
@@ -395,6 +402,7 @@
         "lossPct": 0.0,
         "lost": 0,
         "mode": "aof",
+        "rawLog": "results/raw/persistence-aof-run2.jsonl",
         "run": 2,
         "survived": 100,
         "writes": 100
@@ -404,6 +412,7 @@
         "lossPct": 0.0,
         "lost": 0,
         "mode": "aof",
+        "rawLog": "results/raw/persistence-aof-run3.jsonl",
         "run": 3,
         "survived": 100,
         "writes": 100
@@ -413,6 +422,7 @@
         "lossPct": 0.0,
         "lost": 0,
         "mode": "rdb-aof",
+        "rawLog": "results/raw/persistence-rdb-aof-run1.jsonl",
         "run": 1,
         "survived": 100,
         "writes": 100
@@ -422,6 +432,7 @@
         "lossPct": 0.0,
         "lost": 0,
         "mode": "rdb-aof",
+        "rawLog": "results/raw/persistence-rdb-aof-run2.jsonl",
         "run": 2,
         "survived": 100,
         "writes": 100
@@ -431,6 +442,7 @@
         "lossPct": 0.0,
         "lost": 0,
         "mode": "rdb-aof",
+        "rawLog": "results/raw/persistence-rdb-aof-run3.jsonl",
         "run": 3,
         "survived": 100,
         "writes": 100

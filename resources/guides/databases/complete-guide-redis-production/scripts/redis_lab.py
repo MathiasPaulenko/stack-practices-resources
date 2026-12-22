@@ -139,15 +139,22 @@ def round_or_none(value, digits=3):
 # Persistence drill
 
 
+def write_jsonl(path, records):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        for record in records:
+            handle.write(json.dumps(record, sort_keys=True) + "\n")
+
+
 def count_survivors(client, prefix, count):
-    surviving = 0
+    records = []
     missing = []
     for index in range(count):
-        if client.get(f"{prefix}:{index}") is not None:
-            surviving += 1
-        else:
+        survived = client.get(f"{prefix}:{index}") is not None
+        records.append({"writeIndex": index, "survived": survived})
+        if not survived:
             missing.append(index)
-    return surviving, missing
+    return sum(1 for record in records if record["survived"]), missing, records
 
 
 def persistence_drill(repetitions=3, writes=100, interval=0.02):
@@ -177,7 +184,20 @@ def persistence_drill(repetitions=3, writes=100, interval=0.02):
                 docker("kill", name)
                 docker("start", name)
                 client = wait_for_redis(port)
-                surviving, missing = count_survivors(client, prefix, writes)
+                surviving, missing, survival_records = count_survivors(client, prefix, writes)
+                raw_path = RAW / f"persistence-{mode}-run{repetition}.jsonl"
+                write_jsonl(
+                    raw_path,
+                    [
+                        {
+                            **record,
+                            "mode": mode,
+                            "run": repetition,
+                            "snapshotIndex": snapshot_at if mode in {"rdb", "rdb-aof"} else None,
+                        }
+                        for record in survival_records
+                    ],
+                )
                 row = {
                     "mode": mode,
                     "run": repetition,
@@ -186,6 +206,7 @@ def persistence_drill(repetitions=3, writes=100, interval=0.02):
                     "lost": writes - surviving,
                     "lossPct": round((writes - surviving) / writes * 100, 1),
                     "firstMissing": missing[0] if missing else None,
+                    "rawLog": _display_path(raw_path),
                 }
                 rows.append(row)
                 transcript.append(
@@ -688,7 +709,7 @@ def write_summary_csvs(data):
         write_csv(
             RESULTS / "persistence-crash-summary.csv",
             experiments["persistence"],
-            ["mode", "run", "writes", "survived", "lost", "lossPct", "firstMissing"],
+            ["mode", "run", "writes", "survived", "lost", "lossPct", "firstMissing", "rawLog"],
         )
     if "failover" in experiments:
         write_csv(

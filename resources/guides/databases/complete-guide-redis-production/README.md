@@ -33,8 +33,8 @@ The AOF result needs the same caveat given in the guide: this drill kills the Re
 | `sentinel.conf` | Sentinel template for a three-process quorum deployment |
 | `monitor.sh` | Health snapshot: memory, pressure, replication, slow commands, `LATENCY DOCTOR`, and `MEMORY DOCTOR` |
 | `backup.sh` | Replica-side BGSAVE/copy/archive pattern with checksum; uses `aws s3 cp` only for the optional S3 archive step |
-| `tests/test_lab.py` | Regression tests for RESP encoding, failover analysis, object shapes, cluster parsing, and SVG rendering |
-| `results/` | Checked-in JSON/CSV datasets, raw failover logs, drill transcripts, capacity example, and SVG charts |
+| `tests/test_lab.py` | Regression tests for RESP encoding, failover analysis, raw-evidence consistency, object shapes, cluster parsing, and SVG rendering |
+| `results/` | Checked-in JSON/CSV datasets, raw failover and write-survival logs, drill transcripts, capacity example, and SVG charts, including the client failover timeline and persistence survival matrix |
 
 ## Run
 

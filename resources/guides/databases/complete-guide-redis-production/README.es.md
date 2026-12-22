@@ -33,8 +33,8 @@ El resultado de AOF necesita el mismo caveat de la guía: este drill mata el pro
 | `sentinel.conf` | Plantilla Sentinel para un despliegue de quorum con tres procesos |
 | `monitor.sh` | Snapshot de salud: memoria, presión, replicación, comandos lentos, `LATENCY DOCTOR` y `MEMORY DOCTOR` |
 | `backup.sh` | Patrón de BGSAVE/copia/archivo desde réplica con checksum; usa `aws s3 cp` solo en el paso opcional de archivo en S3 |
-| `tests/test_lab.py` | Tests de regresión para encoding RESP, análisis de failover, formas de objeto, parsing de Cluster y render SVG |
-| `results/` | Datasets JSON/CSV versionados, logs crudos de failover, transcripts de drills, ejemplo de capacidad y gráficos SVG |
+| `tests/test_lab.py` | Tests de regresión para encoding RESP, análisis de failover, consistencia de evidencia cruda, formas de objeto, parsing de Cluster y render SVG |
+| `results/` | Datasets JSON/CSV versionados, logs crudos de failover y supervivencia por escritura, transcripts de drills, ejemplo de capacidad y gráficos SVG, incluidos la línea temporal de failover del cliente y la matriz de supervivencia de persistencia |
 
 ## Ejecutar
 
