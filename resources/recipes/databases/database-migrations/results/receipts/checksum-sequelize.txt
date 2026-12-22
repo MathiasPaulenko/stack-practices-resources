@@ -1,0 +1,38 @@
+checksum/drift probe — sequelize
+generated_at_utc: 2026-12-22T14:40:24.429372+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: initial apply
+$ docker compose run --rm sequelize-runner sequelize-cli db:migrate --env production
+exit_code: 0
+
+Sequelize CLI [Node: 20.20.2, CLI: 6.6.2, ORM: 6.37.5]
+
+Loaded configuration file "config/config.json".
+Using environment "production".
+== 202506130001-create-users: migrating =======
+== 202506130001-create-users: migrated (0.016s)
+
+== 202506130002-add-user-status: migrating =======
+== 202506130002-add-user-status: migrated (0.011s)
+
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-sequelize-runner-run-5160106c7c1f Creating 
+ Container database-migrations-sequelize-runner-run-5160106c7c1f Created
+
+--- step 2: validate after editing applied migration
+$ docker compose run --rm sequelize-runner sequelize-cli db:migrate --env production
+exit_code: 0
+
+Sequelize CLI [Node: 20.20.2, CLI: 6.6.2, ORM: 6.37.5]
+
+Loaded configuration file "config/config.json".
+Using environment "production".
+No migrations were executed, database schema was already up to date.
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-sequelize-runner-run-dcf4e7e9937c Creating 
+ Container database-migrations-sequelize-runner-run-dcf4e7e9937c Created

@@ -1,0 +1,73 @@
+concurrent migration runners — flyway
+generated_at_utc: 2026-12-22T14:54:34.871972+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: concurrent first deploy
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql migrate
+exit_code: {'A': 0, 'B': 0}
+activity snapshots:
+t=2.013s
+4029|idle in transaction|Client|ClientRead|{}|SELECT COUNT(*) FROM pg_namespace WHERE nspname=$1
+4030|idle in transaction|Client|ClientRead|{}|SELECT pg_try_advisory_xact_lock(77433833903597)
+4038|active|Timeout|PgSleep|{}|SELECT pg_sleep(4)
+
+t=4.093s
+4029|idle in transaction|Client|ClientRead|{}|SELECT COUNT(*) FROM pg_namespace WHERE nspname=$1
+4030|idle in transaction|Client|ClientRead|{}|SELECT pg_try_advisory_xact_lock(77433833903597)
+4038|active|Timeout|PgSleep|{}|SELECT pg_sleep(4)
+
+t=6.078s
+4030|idle in transaction|Client|ClientRead|{}|SELECT pg_try_advisory_xact_lock(77433833903597)
+
+runner A output:
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-ab0258982271 Creating 
+ Container database-migrations-flyway-run-ab0258982271 Created 
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 3 migrations (execution time 00:00.039s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - create users"
+Migrating schema "public" to version "2 - add user status"
+Migrating schema "public" to version "3 - slow probe"
++----------+
+| pg_sleep |
++----------+
+|          |
++----------+
+
+Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:04.025s)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+A more recent version of Flyway is available. Find out more about Flyway 13.15.0 at https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+runner B output:
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-234167a7aea9 Creating 
+ Container database-migrations-flyway-run-234167a7aea9 Created 
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 3 migrations (execution time 00:00.027s)
+Current version of schema "public": 3
+Schema "public" is up to date. No migration necessary.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+A more recent version of Flyway is available. Find out more about Flyway 13.15.0 at https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+database_state:
+slow_probe_tables=1

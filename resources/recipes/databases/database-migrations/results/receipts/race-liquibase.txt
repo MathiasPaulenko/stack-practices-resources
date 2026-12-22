@@ -1,0 +1,184 @@
+concurrent migration runners — liquibase
+generated_at_utc: 2026-12-22T14:55:52.918615+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: initialized database
+$ docker compose run --rm liquibase --url=jdbc:postgresql://postgres:5432/labdb --username=lab --password=lab --changeLogFile=db.changelog.xml update
+exit_code: {'A': 0, 'B': 0}
+activity snapshots:
+t=2.012s
+
+
+t=4.084s
+4185|active|Timeout|PgSleep|{}|SELECT pg_sleep(4)
+4186|idle in transaction|Client|ClientRead|{}|SET LOCAL SEARCH_PATH TO public, "$user","public"
+
+t=6.05s
+4185|active|Timeout|PgSleep|{}|SELECT pg_sleep(4)
+4186|idle in transaction|Client|ClientRead|{}|SET LOCAL SEARCH_PATH TO public, "$user","public"
+
+t=8.03s
+4186|idle in transaction|Client|ClientRead|{}|SET LOCAL SEARCH_PATH TO public, "$user","public"
+
+t=10.011s
+4186|idle in transaction|Client|ClientRead|{}|SET LOCAL SEARCH_PATH TO public, "$user","public"
+
+t=12.091s
+4186|idle in transaction|Client|ClientRead|{}|SET LOCAL SEARCH_PATH TO public, "$user","public"
+
+runner A output:
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-73e02a1b975b Creating 
+ Container database-migrations-liquibase-run-73e02a1b975b Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:54:47 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+Running Changeset: db.changelog.xml::3::stackpractices
+
+UPDATE SUMMARY
+Run:                          1
+Previously run:               2
+Filtered out:                 0
+-------------------------------
+Total change sets:            3
+
+Liquibase: Update has been successful. Rows affected: 0
+Liquibase command 'update' was executed successfully.
+
+
+runner B output:
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-f18dc5cd854c Creating 
+ Container database-migrations-liquibase-run-f18dc5cd854c Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:54:47 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+Waiting for changelog lock....
+
+UPDATE SUMMARY
+Run:                          0
+Previously run:               3
+Filtered out:                 0
+-------------------------------
+Total change sets:            3
+
+Liquibase: Update has been successful. Rows affected: 1
+Liquibase command 'update' was executed successfully.
+database_state:
+slow_probe_tables=1
+
+--- step 2: five synchronized cold-bootstrap trials (sleep_s=0)
+$ docker compose run --rm --entrypoint sh --volume D:/Proyectos/codigo/stack-practices-resources/resources/recipes/databases/database-migrations/.work/sync:/sync liquibase -c while [ ! -f /sync/go ]; do sleep 0.02; done; exec liquibase --url=jdbc:postgresql://postgres:5432/labdb --username=lab --password=lab --changeLogFile=db.changelog.xml update
+exit_code: {'B': 1, 'A': 0}
+trial summary:
+trial,exit_a,exit_b,bootstrap_collision,duration_s
+1,0,0,False,6.343
+2,0,0,False,16.69
+3,0,1,True,5.768
+4,1,0,True,5.663
+5,0,0,False,15.77
+
+representative runner A output:
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-95569c63a4ed Creating 
+ Container database-migrations-liquibase-run-95569c63a4ed Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:55:27 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+Running Changeset: db.changelog.xml::1::stackpractices
+Running Changeset: db.changelog.xml::2::stackpractices
+Running Changeset: db.changelog.xml::3::stackpractices
+
+UPDATE SUMMARY
+Run:                          3
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:            3
+
+Liquibase: Update has been successful. Rows affected: 4
+Liquibase command 'update' was executed successfully.
+
+
+representative runner B output:
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-d48ed702fa1b Creating 
+ Container database-migrations-liquibase-run-d48ed702fa1b Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:55:27 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+ERROR: Exception Details
+ERROR: Exception Primary Class:  PSQLException
+ERROR: Exception Primary Reason:  ERROR: type "databasechangelog" already exists
+ERROR: Exception Primary Source:  PostgreSQL 16.6
+
+Unexpected error running Liquibase: An error occurred while attempting to create the database changelog table.  Please make sure that you have both read and write permissions for the 'public.databasechangelog' table.
+  - Caused by: ERROR: type "databasechangelog" already exists [Failed SQL: (0) CREATE TABLE public.databasechangelog (ID VARCHAR(255) NOT NULL, AUTHOR VARCHAR(255) NOT NULL, FILENAME VARCHAR(255) NOT NULL, DATEEXECUTED TIMESTAMP WITHOUT TIME ZONE NOT NULL, ORDEREXECUTED INTEGER NOT NULL, EXECTYPE VARCHAR(10) NOT NULL, MD5SUM VARCHAR(35), DESCRIPTION VARCHAR(255), COMMENTS VARCHAR(255), TAG VARCHAR(255), LIQUIBASE VARCHAR(20), CONTEXTS VARCHAR(255), LABELS VARCHAR(255), DEPLOYMENT_ID VARCHAR(10))]
+
+For more information, please use the --log-level flag
+database_state:
+slow_probe_tables=1

@@ -1,0 +1,28 @@
+CREATE INDEX CONCURRENTLY — sequelize
+generated_at_utc: 2026-12-22T14:40:59.947470+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: default transaction behavior
+$ docker compose run --rm sequelize-runner sequelize-cli db:migrate --env production
+exit_code: 0
+
+Sequelize CLI [Node: 20.20.2, CLI: 6.6.2, ORM: 6.37.5]
+
+Loaded configuration file "config/config.json".
+Using environment "production".
+== 202506130001-create-users: migrating =======
+== 202506130001-create-users: migrated (0.016s)
+
+== 202506130002-add-user-status: migrating =======
+== 202506130002-add-user-status: migrated (0.011s)
+
+== 202506130003-concurrent-index: migrating =======
+== 202506130003-concurrent-index: migrated (0.008s)
+
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-sequelize-runner-run-5d34b1a69a5c Creating 
+ Container database-migrations-sequelize-runner-run-5d34b1a69a5c Created
+database_state:
+index_count=1

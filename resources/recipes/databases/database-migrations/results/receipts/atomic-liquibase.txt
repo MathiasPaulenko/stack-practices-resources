@@ -1,0 +1,53 @@
+failed migration atomicity — liquibase
+generated_at_utc: 2026-12-22T14:40:32.627276+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: run migration whose second statement fails
+$ docker compose run --rm liquibase --url=jdbc:postgresql://postgres:5432/labdb --username=lab --password=lab --changeLogFile=db.changelog.xml update
+exit_code: 1
+
+UPDATE SUMMARY
+Run:                          2
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:            3
+
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-b9afe537cdd5 Creating 
+ Container database-migrations-liquibase-run-b9afe537cdd5 Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:40:29 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+Running Changeset: db.changelog.xml::1::stackpractices
+Running Changeset: db.changelog.xml::2::stackpractices
+Running Changeset: db.changelog.xml::3::stackpractices
+ERROR: Exception Details
+ERROR: Exception Primary Class:  PSQLException
+ERROR: Exception Primary Reason:  ERROR: relation "no_such_table" does not exist
+  Position: 13
+ERROR: Exception Primary Source:  PostgreSQL 16.6
+
+Unexpected error running Liquibase: Migration failed for changeset db.changelog.xml::3::stackpractices:
+     Reason: liquibase.exception.DatabaseException: ERROR: relation "no_such_table" does not exist
+  Position: 13 [Failed SQL: (0) INSERT INTO no_such_table VALUES (1)]
+
+For more information, please use the --log-level flag
+database_state:
+atomic_probe_tables=0

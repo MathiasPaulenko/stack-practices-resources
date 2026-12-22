@@ -1,0 +1,139 @@
+CREATE INDEX CONCURRENTLY — flyway
+generated_at_utc: 2026-12-22T14:40:47.622706+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: pg_stat_activity while CREATE INDEX CONCURRENTLY is blocked
+exit_code: 0
+367|idle in transaction|Client|ClientRead|{}|SELECT COUNT(*) FROM pg_namespace WHERE nspname=$1
+368|active|Lock|virtualxid|{367}|CREATE INDEX CONCURRENTLY idx_users_email_concurrent ON users(email)
+
+--- step 2: kill blocked runner after five seconds
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql migrate
+exit_code: 137
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-7101fb22898d Creating 
+ Container database-migrations-flyway-run-7101fb22898d Created 
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 3 migrations (execution time 00:00.025s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - create users"
+Migrating schema "public" to version "2 - add user status"
+Migrating schema "public" to version "3 - concurrent index" [non-transactional]
+database_state:
+index_total=1
+index_valid=1
+index_ready=1
+history_rows=0
+
+--- step 3: retry with transactional.lock=false but no cleanup
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql -postgresql.transactional.lock=false migrate
+exit_code: 1
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Successfully validated 3 migrations (execution time 00:00.029s)
+Current version of schema "public": 2
+Migrating schema "public" to version "3 - concurrent index" [non-transactional]
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-93c1aa6e189c Creating 
+ Container database-migrations-flyway-run-93c1aa6e189c Created 
+ERROR: Migration of schema "public" to version "3 - concurrent index" [non-transactional] failed! Please restore backups and roll back database and code!
+ERROR: Failed to execute script V3__concurrent_index.sql
+-------------------------------------------------
+SQL State  : 42P07
+Error Code : 0
+Message    : ERROR: relation "idx_users_email_concurrent" already exists
+Location   : /flyway/sql/V3__concurrent_index.sql (/flyway/sql/V3__concurrent_index.sql)
+Line       : 1
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+Caused by: Failed to execute script V3__concurrent_index.sql
+-------------------------------------------------
+SQL State  : 42P07
+Error Code : 0
+Message    : ERROR: relation "idx_users_email_concurrent" already exists
+Location   : /flyway/sql/V3__concurrent_index.sql (/flyway/sql/V3__concurrent_index.sql)
+Line       : 1
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "idx_users_email_concurrent" already exists
+Run with -X to see debug output.
+database_state:
+index_total=1
+index_valid=1
+index_ready=1
+history_rows=1
+
+--- step 4: drop the orphaned index
+$ docker compose exec -T postgres psql -U lab -d labdb -At -c DROP INDEX CONCURRENTLY IF EXISTS idx_users_email_concurrent;
+exit_code: 0
+DROP INDEX
+
+--- step 5: retry after dropping the orphan but before repair
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql -postgresql.transactional.lock=false migrate
+exit_code: 1
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-05e5c6434015 Creating 
+ Container database-migrations-flyway-run-05e5c6434015 Created 
+ERROR: Validate failed: Migrations have failed validation
+Detected failed migration to version 3 (concurrent index).
+Please remove any half-completed changes then run repair to fix the schema history.
+Need more flexibility with validation rules? Learn more: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=flyway-blog/older-posts/customize-validation-rules-with-ignoremigrationpatterns
+Run with -X to see debug output.
+
+--- step 6: flyway repair removes the failed history row
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql repair
+exit_code: 0
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Successfully repaired schema history table "public"."flyway_schema_history" (execution time 00:00.031s).
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-8fc65a08b8b8 Creating 
+ Container database-migrations-flyway-run-8fc65a08b8b8 Created
+
+--- step 7: rerun with transactional.lock=false after drop and repair
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql -postgresql.transactional.lock=false migrate
+exit_code: 0
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Successfully validated 3 migrations (execution time 00:00.027s)
+Current version of schema "public": 2
+Migrating schema "public" to version "3 - concurrent index" [non-transactional]
+Successfully applied 1 migration to schema "public", now at version v3 (execution time 00:00.008s)
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-74bea917223c Creating 
+ Container database-migrations-flyway-run-74bea917223c Created
+database_state:
+index_total=1
+index_valid=1
+index_ready=1
+history_rows=1

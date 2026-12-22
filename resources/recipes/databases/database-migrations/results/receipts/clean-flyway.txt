@@ -1,0 +1,27 @@
+clean migration apply — flyway
+generated_at_utc: 2026-12-22T14:40:00.235759+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: apply canonical migrations
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql migrate
+exit_code: 0
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 2 migrations (execution time 00:00.021s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - create users"
+Migrating schema "public" to version "2 - add user status"
+Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.015s)
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-bfdf8bc88f70 Creating 
+ Container database-migrations-flyway-run-bfdf8bc88f70 Created
+database_state:
+2
+1

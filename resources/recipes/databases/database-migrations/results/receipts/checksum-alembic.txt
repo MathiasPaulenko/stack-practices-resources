@@ -1,0 +1,27 @@
+checksum/drift probe — alembic
+generated_at_utc: 2026-12-22T14:40:14.264238+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: initial apply
+$ docker compose run --rm alembic-runner alembic upgrade head
+exit_code: 0
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-alembic-runner-run-fa12e04192a3 Creating 
+ Container database-migrations-alembic-runner-run-fa12e04192a3 Created 
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20250613_01, create users table
+INFO  [alembic.runtime.migration] Running upgrade 20250613_01 -> 20250613_02, add user status
+
+--- step 2: validate after editing applied migration
+$ docker compose run --rm alembic-runner alembic upgrade head
+exit_code: 0
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-alembic-runner-run-a876bfa12da9 Creating 
+ Container database-migrations-alembic-runner-run-a876bfa12da9 Created 
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.

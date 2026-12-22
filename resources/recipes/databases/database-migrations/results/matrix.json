@@ -1,0 +1,266 @@
+[
+  {
+    "scenario": "clean apply",
+    "tool": "flyway",
+    "signal": "pass",
+    "detail": "canonical two-step migration creates users and status",
+    "receipt": "results/receipts/clean-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "clean apply",
+    "tool": "alembic",
+    "signal": "pass",
+    "detail": "canonical two-step migration creates users and status",
+    "receipt": "results/receipts/clean-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "clean apply",
+    "tool": "liquibase",
+    "signal": "pass",
+    "detail": "canonical two-step migration creates users and status",
+    "receipt": "results/receipts/clean-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "clean apply",
+    "tool": "sequelize",
+    "signal": "pass",
+    "detail": "canonical two-step migration creates users and status",
+    "receipt": "results/receipts/clean-sequelize.txt",
+    "verified": true
+  },
+  {
+    "scenario": "checksum drift",
+    "tool": "flyway",
+    "signal": "detected",
+    "detail": "editing an applied migration is rejected by checksum validation",
+    "receipt": "results/receipts/checksum-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "checksum drift",
+    "tool": "alembic",
+    "signal": "not detected",
+    "detail": "history stores migration identity only; edited content is silently ignored",
+    "receipt": "results/receipts/checksum-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "checksum drift",
+    "tool": "liquibase",
+    "signal": "detected",
+    "detail": "editing an applied migration is rejected by checksum validation",
+    "receipt": "results/receipts/checksum-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "checksum drift",
+    "tool": "sequelize",
+    "signal": "not detected",
+    "detail": "history stores migration identity only; edited content is silently ignored",
+    "receipt": "results/receipts/checksum-sequelize.txt",
+    "verified": true
+  },
+  {
+    "scenario": "failed migration atomicity",
+    "tool": "flyway",
+    "signal": "atomic",
+    "detail": "failed migration rolls back the probe table on PostgreSQL",
+    "receipt": "results/receipts/atomic-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "failed migration atomicity",
+    "tool": "alembic",
+    "signal": "atomic",
+    "detail": "failed migration rolls back the probe table on PostgreSQL",
+    "receipt": "results/receipts/atomic-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "failed migration atomicity",
+    "tool": "liquibase",
+    "signal": "atomic",
+    "detail": "failed migration rolls back the probe table on PostgreSQL",
+    "receipt": "results/receipts/atomic-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "failed migration atomicity",
+    "tool": "sequelize",
+    "signal": "partial",
+    "detail": "failed migration leaves the already-created table behind; no automatic transaction",
+    "receipt": "results/receipts/atomic-sequelize.txt",
+    "verified": true
+  },
+  {
+    "scenario": "CREATE INDEX CONCURRENTLY",
+    "tool": "flyway",
+    "signal": "self-blocks by default",
+    "detail": "default transactional lock deadlocks CONCURRENTLY forever; recovery needs drop orphan + repair + rerun with transactional.lock=false",
+    "receipt": "results/receipts/concurrent-index-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "CREATE INDEX CONCURRENTLY",
+    "tool": "alembic",
+    "signal": "blocked by default",
+    "detail": "default transaction rejects CONCURRENTLY; explicit autocommit/runInTransaction=false succeeds",
+    "receipt": "results/receipts/concurrent-index-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "CREATE INDEX CONCURRENTLY",
+    "tool": "liquibase",
+    "signal": "blocked by default",
+    "detail": "default transaction rejects CONCURRENTLY; explicit autocommit/runInTransaction=false succeeds",
+    "receipt": "results/receipts/concurrent-index-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "CREATE INDEX CONCURRENTLY",
+    "tool": "sequelize",
+    "signal": "runs",
+    "detail": "no automatic transaction wraps the migration, so CONCURRENTLY succeeds",
+    "receipt": "results/receipts/concurrent-index-sequelize.txt",
+    "verified": true
+  },
+  {
+    "scenario": "adopt existing schema",
+    "tool": "flyway",
+    "signal": "baseline command",
+    "detail": "baselineOnMigrate adopts the existing schema; only newer migrations run and data is preserved",
+    "receipt": "results/receipts/adopt-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "adopt existing schema",
+    "tool": "alembic",
+    "signal": "stamp command",
+    "detail": "alembic stamp adopts the existing schema; upgrade applies only later revisions and data is preserved",
+    "receipt": "results/receipts/adopt-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "adopt existing schema",
+    "tool": "liquibase",
+    "signal": "mark-next-changeset-ran",
+    "detail": "mark-next-changeset-ran adopts one changeset at a time; the rest apply normally and data is preserved",
+    "receipt": "results/receipts/adopt-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "adopt existing schema",
+    "tool": "sequelize",
+    "signal": "manual history seed",
+    "detail": "no baseline command; inserting migration names into SequelizeMeta works but is manual surgery",
+    "receipt": "results/receipts/adopt-sequelize.txt",
+    "verified": true
+  },
+  {
+    "scenario": "native rollback",
+    "tool": "flyway",
+    "signal": "unsupported in OSS",
+    "detail": "undo requires Redgate edition; normal rollback is a new forward migration or restore",
+    "receipt": "results/receipts/rollback-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "native rollback",
+    "tool": "alembic",
+    "signal": "supported",
+    "detail": "downgrade executes the revision down() functions",
+    "receipt": "results/receipts/rollback-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "native rollback",
+    "tool": "liquibase",
+    "signal": "conditional",
+    "detail": "rollback works to a real tag when every change has a generated or explicit inverse",
+    "receipt": "results/receipts/rollback-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "native rollback",
+    "tool": "sequelize",
+    "signal": "supported",
+    "detail": "db:migrate:undo executes the migration down() export",
+    "receipt": "results/receipts/rollback-sequelize.txt",
+    "verified": true
+  },
+  {
+    "scenario": "rollback point semantics",
+    "tool": "liquibase",
+    "signal": "label is not tag",
+    "detail": "rollback v2.0 fails with Could not find tag unless the tag command/databaseTag row exists",
+    "receipt": "results/receipts/liquibase-label-not-tag.txt",
+    "verified": true
+  },
+  {
+    "scenario": "autogenerate rename",
+    "tool": "alembic",
+    "signal": "drop + add",
+    "detail": "autogenerate emits add_column(email_address) and drop_column(email), not a rename operation",
+    "receipt": "results/receipts/alembic-autogenerate-rename.txt",
+    "verified": true
+  },
+  {
+    "scenario": "autogenerate rename",
+    "tool": "flyway",
+    "signal": "n/a",
+    "detail": "no equivalent model-diff autogenerate in this lab",
+    "receipt": "results/receipts/alembic-autogenerate-rename.txt",
+    "verified": false
+  },
+  {
+    "scenario": "autogenerate rename",
+    "tool": "liquibase",
+    "signal": "n/a",
+    "detail": "no equivalent model-diff autogenerate in this lab",
+    "receipt": "results/receipts/alembic-autogenerate-rename.txt",
+    "verified": false
+  },
+  {
+    "scenario": "autogenerate rename",
+    "tool": "sequelize",
+    "signal": "n/a",
+    "detail": "no equivalent model-diff autogenerate in this lab",
+    "receipt": "results/receipts/alembic-autogenerate-rename.txt",
+    "verified": false
+  },
+  {
+    "scenario": "concurrent deploy race",
+    "tool": "flyway",
+    "signal": "waits then no-op",
+    "detail": "second runner waits on Flyway advisory transaction lock, then finds schema current",
+    "receipt": "results/receipts/race-flyway.txt",
+    "verified": true
+  },
+  {
+    "scenario": "concurrent deploy race",
+    "tool": "alembic",
+    "signal": "cold-init race failure",
+    "detail": "both runners initialize alembic_version; loser fails with duplicate object/key",
+    "receipt": "results/receipts/race-alembic.txt",
+    "verified": true
+  },
+  {
+    "scenario": "concurrent deploy race",
+    "tool": "liquibase",
+    "signal": "conditional",
+    "detail": "2/5 synchronized cold starts collided creating databasechangelog; initialized runner waits/no-ops",
+    "receipt": "results/receipts/race-liquibase.txt",
+    "verified": true
+  },
+  {
+    "scenario": "concurrent deploy race",
+    "tool": "sequelize",
+    "signal": "no lock; duplicate history",
+    "detail": "no migration lock: cold bootstrap collides creating SequelizeMeta; initialized runners both execute the body and the loser fails writing history",
+    "receipt": "results/receipts/race-sequelize.txt",
+    "verified": true
+  }
+]

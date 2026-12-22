@@ -1,0 +1,34 @@
+scenario,tool,signal,detail,receipt,verified
+clean apply,flyway,pass,canonical two-step migration creates users and status,results/receipts/clean-flyway.txt,True
+clean apply,alembic,pass,canonical two-step migration creates users and status,results/receipts/clean-alembic.txt,True
+clean apply,liquibase,pass,canonical two-step migration creates users and status,results/receipts/clean-liquibase.txt,True
+clean apply,sequelize,pass,canonical two-step migration creates users and status,results/receipts/clean-sequelize.txt,True
+checksum drift,flyway,detected,editing an applied migration is rejected by checksum validation,results/receipts/checksum-flyway.txt,True
+checksum drift,alembic,not detected,history stores migration identity only; edited content is silently ignored,results/receipts/checksum-alembic.txt,True
+checksum drift,liquibase,detected,editing an applied migration is rejected by checksum validation,results/receipts/checksum-liquibase.txt,True
+checksum drift,sequelize,not detected,history stores migration identity only; edited content is silently ignored,results/receipts/checksum-sequelize.txt,True
+failed migration atomicity,flyway,atomic,failed migration rolls back the probe table on PostgreSQL,results/receipts/atomic-flyway.txt,True
+failed migration atomicity,alembic,atomic,failed migration rolls back the probe table on PostgreSQL,results/receipts/atomic-alembic.txt,True
+failed migration atomicity,liquibase,atomic,failed migration rolls back the probe table on PostgreSQL,results/receipts/atomic-liquibase.txt,True
+failed migration atomicity,sequelize,partial,failed migration leaves the already-created table behind; no automatic transaction,results/receipts/atomic-sequelize.txt,True
+CREATE INDEX CONCURRENTLY,flyway,self-blocks by default,default transactional lock deadlocks CONCURRENTLY forever; recovery needs drop orphan + repair + rerun with transactional.lock=false,results/receipts/concurrent-index-flyway.txt,True
+CREATE INDEX CONCURRENTLY,alembic,blocked by default,default transaction rejects CONCURRENTLY; explicit autocommit/runInTransaction=false succeeds,results/receipts/concurrent-index-alembic.txt,True
+CREATE INDEX CONCURRENTLY,liquibase,blocked by default,default transaction rejects CONCURRENTLY; explicit autocommit/runInTransaction=false succeeds,results/receipts/concurrent-index-liquibase.txt,True
+CREATE INDEX CONCURRENTLY,sequelize,runs,"no automatic transaction wraps the migration, so CONCURRENTLY succeeds",results/receipts/concurrent-index-sequelize.txt,True
+adopt existing schema,flyway,baseline command,baselineOnMigrate adopts the existing schema; only newer migrations run and data is preserved,results/receipts/adopt-flyway.txt,True
+adopt existing schema,alembic,stamp command,alembic stamp adopts the existing schema; upgrade applies only later revisions and data is preserved,results/receipts/adopt-alembic.txt,True
+adopt existing schema,liquibase,mark-next-changeset-ran,mark-next-changeset-ran adopts one changeset at a time; the rest apply normally and data is preserved,results/receipts/adopt-liquibase.txt,True
+adopt existing schema,sequelize,manual history seed,no baseline command; inserting migration names into SequelizeMeta works but is manual surgery,results/receipts/adopt-sequelize.txt,True
+native rollback,flyway,unsupported in OSS,undo requires Redgate edition; normal rollback is a new forward migration or restore,results/receipts/rollback-flyway.txt,True
+native rollback,alembic,supported,downgrade executes the revision down() functions,results/receipts/rollback-alembic.txt,True
+native rollback,liquibase,conditional,rollback works to a real tag when every change has a generated or explicit inverse,results/receipts/rollback-liquibase.txt,True
+native rollback,sequelize,supported,db:migrate:undo executes the migration down() export,results/receipts/rollback-sequelize.txt,True
+rollback point semantics,liquibase,label is not tag,rollback v2.0 fails with Could not find tag unless the tag command/databaseTag row exists,results/receipts/liquibase-label-not-tag.txt,True
+autogenerate rename,alembic,drop + add,"autogenerate emits add_column(email_address) and drop_column(email), not a rename operation",results/receipts/alembic-autogenerate-rename.txt,True
+autogenerate rename,flyway,n/a,no equivalent model-diff autogenerate in this lab,results/receipts/alembic-autogenerate-rename.txt,False
+autogenerate rename,liquibase,n/a,no equivalent model-diff autogenerate in this lab,results/receipts/alembic-autogenerate-rename.txt,False
+autogenerate rename,sequelize,n/a,no equivalent model-diff autogenerate in this lab,results/receipts/alembic-autogenerate-rename.txt,False
+concurrent deploy race,flyway,waits then no-op,"second runner waits on Flyway advisory transaction lock, then finds schema current",results/receipts/race-flyway.txt,True
+concurrent deploy race,alembic,cold-init race failure,both runners initialize alembic_version; loser fails with duplicate object/key,results/receipts/race-alembic.txt,True
+concurrent deploy race,liquibase,conditional,2/5 synchronized cold starts collided creating databasechangelog; initialized runner waits/no-ops,results/receipts/race-liquibase.txt,True
+concurrent deploy race,sequelize,no lock; duplicate history,no migration lock: cold bootstrap collides creating SequelizeMeta; initialized runners both execute the body and the loser fails writing history,results/receipts/race-sequelize.txt,True

@@ -1,0 +1,19 @@
+clean migration apply — alembic
+generated_at_utc: 2026-12-22T14:40:01.741951+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: apply canonical migrations
+$ docker compose run --rm alembic-runner alembic upgrade head
+exit_code: 0
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-alembic-runner-run-7f7e66c60aec Creating 
+ Container database-migrations-alembic-runner-run-7f7e66c60aec Created 
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20250613_01, create users table
+INFO  [alembic.runtime.migration] Running upgrade 20250613_01 -> 20250613_02, add user status
+database_state:
+2
+1

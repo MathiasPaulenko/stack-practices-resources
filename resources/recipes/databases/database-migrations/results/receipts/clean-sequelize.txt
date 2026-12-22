@@ -1,0 +1,26 @@
+clean migration apply — sequelize
+generated_at_utc: 2026-12-22T14:40:08.063710+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: apply canonical migrations
+$ docker compose run --rm sequelize-runner sequelize-cli db:migrate --env production
+exit_code: 0
+
+Sequelize CLI [Node: 20.20.2, CLI: 6.6.2, ORM: 6.37.5]
+
+Loaded configuration file "config/config.json".
+Using environment "production".
+== 202506130001-create-users: migrating =======
+== 202506130001-create-users: migrated (0.020s)
+
+== 202506130002-add-user-status: migrating =======
+== 202506130002-add-user-status: migrated (0.016s)
+
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-sequelize-runner-run-01465322d976 Creating 
+ Container database-migrations-sequelize-runner-run-01465322d976 Created
+database_state:
+2
+1

@@ -1,0 +1,11 @@
+{
+  "production": {
+    "username": "lab",
+    "password": "lab",
+    "database": "labdb",
+    "host": "postgres",
+    "port": 5432,
+    "dialect": "postgres",
+    "logging": false
+  }
+}

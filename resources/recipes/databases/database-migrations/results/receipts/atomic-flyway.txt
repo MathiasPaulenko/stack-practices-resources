@@ -1,0 +1,50 @@
+failed migration atomicity — flyway
+generated_at_utc: 2026-12-22T14:40:26.962335+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: run migration whose second statement fails
+$ docker compose run --rm flyway -url=jdbc:postgresql://postgres:5432/labdb -user=lab -password=lab -locations=filesystem:/flyway/sql migrate
+exit_code: 1
+Flyway OSS Edition 13.14.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_14.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:postgresql:******** (PostgreSQL 16.6)
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 3 migrations (execution time 00:00.022s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - create users"
+Migrating schema "public" to version "2 - add user status"
+Migrating schema "public" to version "3 - atomic probe"
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-flyway-run-b506409e2249 Creating 
+ Container database-migrations-flyway-run-b506409e2249 Created 
+ERROR: Migration of schema "public" to version "3 - atomic probe" failed! Changes successfully rolled back.
+ERROR: Failed to execute script V3__atomic_probe.sql
+---------------------------------------------
+SQL State  : 42P01
+Error Code : 0
+Message    : ERROR: relation "no_such_table" does not exist
+  Position: 13
+Location   : /flyway/sql/V3__atomic_probe.sql (/flyway/sql/V3__atomic_probe.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+Caused by: Failed to execute script V3__atomic_probe.sql
+---------------------------------------------
+SQL State  : 42P01
+Error Code : 0
+Message    : ERROR: relation "no_such_table" does not exist
+  Position: 13
+Location   : /flyway/sql/V3__atomic_probe.sql (/flyway/sql/V3__atomic_probe.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "no_such_table" does not exist
+  Position: 13
+Run with -X to see debug output.
+database_state:
+atomic_probe_tables=0

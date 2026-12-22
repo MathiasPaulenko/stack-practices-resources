@@ -1,0 +1,36 @@
+tool,mode,t,event
+flyway,cold,0.003,runner A started
+flyway,cold,0.106,runner B started
+flyway,cold,2.188,database activity snapshot captured (3 rows)
+flyway,cold,4.272,database activity snapshot captured (3 rows)
+flyway,cold,6.247,database activity snapshot captured (1 rows)
+flyway,cold,6.448,runner A exited 0
+flyway,cold,7.251,runner B exited 0
+alembic,cold,0.003,runner A started
+alembic,cold,0.106,runner B started
+alembic,cold,2.178,database activity snapshot captured (5 rows)
+alembic,cold,4.259,database activity snapshot captured (5 rows)
+alembic,cold,5.663,runner A exited 0
+alembic,cold,5.764,runner B exited 1
+liquibase,warm,0.003,runner A started
+liquibase,warm,0.106,runner B started
+liquibase,warm,2.179,database activity snapshot captured (0 rows)
+liquibase,warm,4.244,database activity snapshot captured (2 rows)
+liquibase,warm,6.225,database activity snapshot captured (2 rows)
+liquibase,warm,7.729,runner A exited 0
+liquibase,warm,8.206,database activity snapshot captured (1 rows)
+liquibase,warm,10.186,database activity snapshot captured (1 rows)
+liquibase,warm,12.257,database activity snapshot captured (1 rows)
+liquibase,warm,13.962,runner B exited 0
+sequelize,cold,0.003,runner A started
+sequelize,cold,0.106,runner B started
+sequelize,cold,2.186,database activity snapshot captured (2 rows)
+sequelize,cold,4.261,database activity snapshot captured (2 rows)
+sequelize,cold,5.364,runner A exited 0
+sequelize,cold,5.464,runner B exited 1
+sequelize,warm,0.002,runner A started
+sequelize,warm,0.105,runner B started
+sequelize,warm,2.174,database activity snapshot captured (2 rows)
+sequelize,warm,4.241,database activity snapshot captured (2 rows)
+sequelize,warm,5.244,runner A exited 0
+sequelize,warm,5.445,runner B exited 1

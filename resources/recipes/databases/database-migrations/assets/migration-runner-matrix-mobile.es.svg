@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="1476" viewBox="0 0 430 1476" role="img" aria-labelledby="title desc">
+<title id="title">Matriz medida de runners de migración, versión móvil</title>
+<desc id="desc">Disposición en tarjetas de comportamientos medidos en PostgreSQL 16.6.</desc>
+<rect width="430" height="1476" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#0f172a">Runners de migración medidos</text>
+<text x="18" y="54" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Medido en PostgreSQL 16.6 · generado desde matrix.json</text>
+<rect x="12" y="76" width="406" height="328" rx="14" fill="#f8fafc" stroke="#dbe4ef"/>
+<text x="26" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" fill="#0f172a">Flyway 13.14</text>
+<text x="26" y="139" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Aplicación limpia</text>
+<rect x="210" y="123" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="140" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">correcto</text>
+<text x="26" y="173" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Deriva de checksum</text>
+<rect x="210" y="157" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="174" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">detectado</text>
+<text x="26" y="207" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Atomicidad en fallo</text>
+<rect x="210" y="191" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="208" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">atómica</text>
+<text x="26" y="241" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Índice concurrente</text>
+<rect x="210" y="225" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="242" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">bloqueo por defecto</text>
+<text x="26" y="275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Adoptar BD existente</text>
+<rect x="210" y="259" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="276" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">baseline</text>
+<text x="26" y="309" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rollback nativo</text>
+<rect x="210" y="293" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="310" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">no en OSS</text>
+<text x="26" y="343" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Carrera de despliegue</text>
+<rect x="210" y="327" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="344" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">espera, no-op</text>
+<text x="26" y="377" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rename autogenerado</text>
+<rect x="210" y="361" width="180" height="24" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="300" y="378" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#64748b">n/a</text>
+<rect x="12" y="422" width="406" height="328" rx="14" fill="#f8fafc" stroke="#dbe4ef"/>
+<text x="26" y="450" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" fill="#0f172a">Alembic 1.14</text>
+<text x="26" y="485" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Aplicación limpia</text>
+<rect x="210" y="469" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="486" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">correcto</text>
+<text x="26" y="519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Deriva de checksum</text>
+<rect x="210" y="503" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="520" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">no detectado</text>
+<text x="26" y="553" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Atomicidad en fallo</text>
+<rect x="210" y="537" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="554" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">atómica</text>
+<text x="26" y="587" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Índice concurrente</text>
+<rect x="210" y="571" width="180" height="24" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="300" y="588" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#92400e">bloqueado por defecto</text>
+<text x="26" y="621" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Adoptar BD existente</text>
+<rect x="210" y="605" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="622" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">stamp</text>
+<text x="26" y="655" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rollback nativo</text>
+<rect x="210" y="639" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="656" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">soportado</text>
+<text x="26" y="689" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Carrera de despliegue</text>
+<rect x="210" y="673" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="690" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">falla en frío</text>
+<text x="26" y="723" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rename autogenerado</text>
+<rect x="210" y="707" width="180" height="24" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="300" y="724" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#92400e">drop + add</text>
+<rect x="12" y="768" width="406" height="328" rx="14" fill="#f8fafc" stroke="#dbe4ef"/>
+<text x="26" y="796" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" fill="#0f172a">Liquibase 5.0.5</text>
+<text x="26" y="831" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Aplicación limpia</text>
+<rect x="210" y="815" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="832" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">correcto</text>
+<text x="26" y="865" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Deriva de checksum</text>
+<rect x="210" y="849" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="866" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">detectado</text>
+<text x="26" y="899" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Atomicidad en fallo</text>
+<rect x="210" y="883" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="900" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">atómica</text>
+<text x="26" y="933" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Índice concurrente</text>
+<rect x="210" y="917" width="180" height="24" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="300" y="934" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#92400e">bloqueado por defecto</text>
+<text x="26" y="967" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Adoptar BD existente</text>
+<rect x="210" y="951" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="968" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">mark-next</text>
+<text x="26" y="1001" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rollback nativo</text>
+<rect x="210" y="985" width="180" height="24" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="300" y="1002" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#92400e">condicional</text>
+<text x="26" y="1035" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Carrera de despliegue</text>
+<rect x="210" y="1019" width="180" height="24" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="300" y="1036" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#92400e">condicional</text>
+<text x="26" y="1069" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rename autogenerado</text>
+<rect x="210" y="1053" width="180" height="24" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="300" y="1070" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#64748b">n/a</text>
+<rect x="12" y="1114" width="406" height="328" rx="14" fill="#f8fafc" stroke="#dbe4ef"/>
+<text x="26" y="1142" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" fill="#0f172a">Sequelize 6.37</text>
+<text x="26" y="1177" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Aplicación limpia</text>
+<rect x="210" y="1161" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="1178" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">correcto</text>
+<text x="26" y="1211" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Deriva de checksum</text>
+<rect x="210" y="1195" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="1212" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">no detectado</text>
+<text x="26" y="1245" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Atomicidad en fallo</text>
+<rect x="210" y="1229" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="1246" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">parcial</text>
+<text x="26" y="1279" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Índice concurrente</text>
+<rect x="210" y="1263" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="1280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">funciona</text>
+<text x="26" y="1313" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Adoptar BD existente</text>
+<rect x="210" y="1297" width="180" height="24" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="300" y="1314" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#92400e">semilla manual</text>
+<text x="26" y="1347" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rollback nativo</text>
+<rect x="210" y="1331" width="180" height="24" rx="7" fill="#dcfce7" stroke="#86efac"/>
+<text x="300" y="1348" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#166534">soportado</text>
+<text x="26" y="1381" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Carrera de despliegue</text>
+<rect x="210" y="1365" width="180" height="24" rx="7" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="300" y="1382" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#991b1b">sin lock</text>
+<text x="26" y="1415" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#64748b">Rename autogenerado</text>
+<rect x="210" y="1399" width="180" height="24" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="300" y="1416" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#64748b">n/a</text>
+</svg>

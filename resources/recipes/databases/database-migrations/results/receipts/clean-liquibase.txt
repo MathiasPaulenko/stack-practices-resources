@@ -1,0 +1,44 @@
+clean migration apply — liquibase
+generated_at_utc: 2026-12-22T14:40:06.543576+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+--- step 1: apply canonical migrations
+$ docker compose run --rm liquibase --url=jdbc:postgresql://postgres:5432/labdb --username=lab --password=lab --changeLogFile=db.changelog.xml update
+exit_code: 0
+
+UPDATE SUMMARY
+Run:                          2
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:            2
+
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-b9398597752c Creating 
+ Container database-migrations-liquibase-run-b9398597752c Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:40:02 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+Running Changeset: db.changelog.xml::1::stackpractices
+Running Changeset: db.changelog.xml::2::stackpractices
+Liquibase: Update has been successful. Rows affected: 4
+Liquibase command 'update' was executed successfully.
+database_state:
+2
+1

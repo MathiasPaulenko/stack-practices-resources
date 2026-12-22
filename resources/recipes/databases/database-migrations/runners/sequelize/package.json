@@ -1,0 +1,10 @@
+{
+  "name": "database-migrations-sequelize-runner",
+  "private": true,
+  "dependencies": {
+    "pg": "8.13.1",
+    "pg-hstore": "2.3.4",
+    "sequelize": "6.37.5",
+    "sequelize-cli": "6.6.2"
+  }
+}

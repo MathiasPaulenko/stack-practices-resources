@@ -1,0 +1,78 @@
+Liquibase rollback: a label is not a tag
+generated_at_utc: 2026-12-22T14:41:49.578552+00:00
+database: PostgreSQL 16.6 in Docker Compose
+
+notes:
+- The canonical changelog in this lab does not create a database tag. Labels filter execution; they do not name rollback points.
+
+--- step 1: apply changelog
+$ docker compose run --rm liquibase --url=jdbc:postgresql://postgres:5432/labdb --username=lab --password=lab --changeLogFile=db.changelog.xml update
+exit_code: 0
+
+UPDATE SUMMARY
+Run:                          2
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:            2
+
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-3edac9a7f7dd Creating 
+ Container database-migrations-liquibase-run-3edac9a7f7dd Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:41:43 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+Running Changeset: db.changelog.xml::1::stackpractices
+Running Changeset: db.changelog.xml::2::stackpractices
+Liquibase: Update has been successful. Rows affected: 4
+Liquibase command 'update' was executed successfully.
+
+--- step 2: rollback to a tag that was never created
+$ docker compose run --rm liquibase --url=jdbc:postgresql://postgres:5432/labdb --username=lab --password=lab --changeLogFile=db.changelog.xml rollback v2.0
+exit_code: 1
+ Container database-migrations-postgres-1 Running 
+ Container database-migrations-postgres-1 Waiting 
+ Container database-migrations-postgres-1 Healthy 
+ Container database-migrations-liquibase-run-7346d43d22ac Creating 
+ Container database-migrations-liquibase-run-7346d43d22ac Created 
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Taking Liquibase to production?               ##
+##  liquibase.com/liquibase-secure                ## 
+##                                                ##
+####################################################
+Starting Liquibase at 14:41:47 using Java 21.0.13.1 (version 5.0.5 #1021 built at 2026-12-08 15:30:29 UTC)
+Liquibase Version: 5.0.5
+
+ERROR: Exception Details
+ERROR: Exception Primary Class:  RollbackFailedException
+ERROR: Exception Primary Reason:  Could not find tag 'v2.0' in the database
+ERROR: Exception Primary Source:  5.0.5
+
+Unexpected error running Liquibase: Could not find tag 'v2.0' in the database
+
+For more information, please use the --log-level flag
