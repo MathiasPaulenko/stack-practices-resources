@@ -65,5 +65,6 @@ app.conf.beat_schedule = {
     },
 }
 
-# Automatically discover tasks in the current module/package
-app.autodiscover_tasks(['tasks'])
+# Eager task registration: lazy autodiscovery cannot resolve flat modules
+# when the worker boots through the celery console script outside a package.
+import tasks  # noqa: F401  (circular-safe: `app` is already defined here)

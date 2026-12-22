@@ -34,8 +34,10 @@ python simulate_prefetch_benchmark.py
 ### 4. Arrancar Worker y Beat en producción
 
 ```bash
-# Arrancar worker con scheduling equitativo y concurrencia=4
-celery -A celery_app worker --loglevel=info --concurrency=4 -O fair
+# Arrancar worker con scheduling equitativo y concurrencia=4.
+# La lista -Q es obligatoria: las tareas se enrutan a colas con nombre
+# y un worker solo consume las colas que se le asignan explícitamente.
+celery -A celery_app worker --loglevel=info --concurrency=4 -O fair -Q celery,notifications,reports,bulk
 
 # Arrancar planificador Beat (ejecutar en exactamente UN solo nodo)
 celery -A celery_app beat --loglevel=info

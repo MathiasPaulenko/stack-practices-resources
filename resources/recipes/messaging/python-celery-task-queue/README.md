@@ -34,8 +34,10 @@ python simulate_prefetch_benchmark.py
 ### 4. Start Worker and Beat in production
 
 ```bash
-# Start worker with fair scheduling and concurrency=4
-celery -A celery_app worker --loglevel=info --concurrency=4 -O fair
+# Start worker with fair scheduling and concurrency=4.
+# The -Q list is required: tasks are routed to named queues and a worker
+# only consumes the queues it is explicitly assigned.
+celery -A celery_app worker --loglevel=info --concurrency=4 -O fair -Q celery,notifications,reports,bulk
 
 # Start Beat scheduler (run on exactly ONE node)
 celery -A celery_app beat --loglevel=info

@@ -4,8 +4,10 @@ test_workflow.py — Verifies Celery app configuration, task retry settings,
 sequential chains, parallel chords, and ignore_result behavior.
 Can run in eager mode without a live Redis instance.
 """
+import os
+import subprocess
+import sys
 import unittest
-from celery import chain, chord, group
 
 from celery_app import app
 import tasks
@@ -51,6 +53,25 @@ class TestCeleryProductionHarness(unittest.TestCase):
         res = tasks.run_sequential_chain(report_id='chain-001')
         val = res.get()
         self.assertEqual(val['status'], 'sent')
+
+    def test_tasks_registered_on_app_import(self):
+        # Importing celery_app alone must register every task eagerly; lazy
+        # autodiscovery leaves them unregistered outside packaged projects.
+        expected = [
+            'tasks.send_email', 'tasks.process_audit_log', 'tasks.generate_report',
+            'tasks.send_report_email', 'tasks.summarize_reports',
+        ]
+        code = (
+            "import celery_app; "
+            f"missing = [t for t in {expected!r} if t not in celery_app.app.tasks]; "
+            "assert not missing, f'unregistered: {missing}'"
+        )
+        proc = subprocess.run(
+            [sys.executable, '-c', code],
+            capture_output=True,
+            cwd=os.path.dirname(os.path.abspath(__file__)),
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr.decode()[:300])
 
     def test_parallel_chord_aggregation(self):
         requests = [
