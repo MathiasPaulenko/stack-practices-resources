@@ -1,0 +1,9 @@
+client,phase,acksPerSecond,p50LatencyMs,p99LatencyMs,maxLatencyMs,failedDeliveries
+baseline,baselineAlone,95.67,21.08,31.71,42.4,0
+baseline,noisyUnthrottled,95.42,21.03,31.63,31.76,0
+baseline,noisyThrottled,94.36,21.07,63.74,84.6,0
+baseline,recovery,68.94,31.9,67.35,96.23,0
+noisy,baselineAlone,0.0,,,,0
+noisy,noisyUnthrottled,665.49,9.08,19.64,31.46,0
+noisy,noisyThrottled,524.84,9.12,791.19,1140.6,0
+noisy,recovery,144.78,4784.9,5752.48,5906.05,0

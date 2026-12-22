@@ -1,0 +1,160 @@
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import capacity_plan
+import kafka_lab
+import render_charts
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_jsonl(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def measurements():
+    return json.loads((ROOT / "results" / "kafka-production-measurements.json").read_text(encoding="utf-8"))
+
+
+def test_topic_describe_parser_extracts_leader_replicas_and_isr():
+    output = (
+        "Topic: orders\tPartition: 0\tLeader: 2\tReplicas: 2,1,3\tIsr: 2,1\n"
+        "Topic: orders\tPartition: 1\tLeader: -1\tReplicas: 3,1\tIsr: 3\n"
+    )
+
+    rows = kafka_lab.parse_topic_describe(output)
+
+    assert rows[0] == {"leader": 2, "replicas": [2, 1, 3], "isr": [2, 1]}
+    assert rows[1]["leader"] == -1
+    assert rows[1]["isr"] == [3]
+
+
+def test_failover_analysis_separates_baseline_inflight_and_impact_writes():
+    events = [
+        {"type": "delivery", "seq": 1, "partition": 0, "enqueuedMs": 10, "elapsedMs": 40, "latencyMs": 30, "outcome": "ok"},
+        {"type": "delivery", "seq": 2, "partition": 0, "enqueuedMs": 90, "elapsedMs": 150, "latencyMs": 60, "outcome": "ok"},
+        {"type": "delivery", "seq": 3, "partition": 0, "enqueuedMs": 110, "elapsedMs": 400, "latencyMs": 290, "outcome": "ok"},
+        {"type": "delivery", "seq": 4, "partition": 1, "enqueuedMs": 110, "elapsedMs": 135, "latencyMs": 25, "outcome": "ok"},
+    ]
+
+    row = kafka_lab.analyze_failover_events(events, kill_ms=100, affected_partitions={0})
+
+    assert row["writesBeforeKill"] == 1
+    assert row["inflightAtKill"] == 1
+    assert row["writesAfterKill"] == 2
+    assert row["writesInImpactWindow"] == 3
+    assert row["firstAckOnAffectedPartitionMs"] == 50
+    assert row["failuresAfterKill"] == 0
+
+
+def test_assignment_state_tracks_eager_replacement_and_incremental_mutation():
+    events = [
+        {"type": "assign", "epoch": 1, "partitions": [{"partition": 0}, {"partition": 1}]},
+        {"type": "revoke", "epoch": 2, "partitions": [{"partition": 1}]},
+        {"type": "assign", "epoch": 3, "partitions": []},
+    ]
+
+    assert kafka_lab.assignment_state(events, "consumer") == {0}
+    assert kafka_lab.assignment_state(events, "classic") == set()
+
+
+def test_capacity_calculation_writes_stable_results():
+    result = capacity_plan.calculate(capacity_plan.DEFAULTS)
+
+    assert result["compressedWriteMiBPerSec"] == 6.01
+    assert result["perBrokerGiB"] == 2421.89
+    assert result["retainedWithHeadroomGiB"] > result["retainedWithOverheadGiB"]
+
+
+def test_checked_in_durability_result_matches_raw_logs():
+    data = measurements()
+    rows = {row["scenario"]: row for row in data["experiments"]["durabilityAcks"]["runs"]}
+
+    assert rows["acks1"]["silentlyLostAcked"] == 20
+    assert rows["acksall-minisr2"]["silentlyLostAcked"] == 0
+    assert rows["acksall-minisr2"]["ambiguousLost"] == 20
+
+    for row in rows.values():
+        records = read_jsonl(ROOT / row["rawLog"])
+        critical = [record for record in records if record["type"] == "criticalDelivery"]
+        consumed_critical = [
+            record["payload"]["seq"]
+            for record in records
+            if record["type"] == "consumed" and str(record["payload"].get("kind", "")).endswith("critical")
+        ]
+        assert sum(1 for record in critical if record["outcome"] == "ok") == row["criticalAcked"]
+        assert len(consumed_critical) == row["criticalSurvived"]
+
+
+def test_checked_in_rebalance_result_shows_incremental_revocation_difference():
+    data = measurements()
+    rows = {row["protocol"]: row for row in data["experiments"]["rebalance"]["runs"]}
+
+    assert rows["classic"]["meanRevokedPartitionFraction"] == 1.0
+    assert rows["consumer"]["meanRevokedPartitionFraction"] < 0.5
+    assert rows["classic"]["meanSameOwnerPartitionGapMs"] > rows["consumer"]["meanSameOwnerPartitionGapMs"]
+
+
+def test_render_failover_writes_accessible_svg(tmp_path, monkeypatch):
+    monkeypatch.setattr(render_charts, "RESULTS", tmp_path)
+    monkeypatch.setattr(render_charts, "ROOT", tmp_path)
+    raw_dir = tmp_path / "results" / "raw"
+    raw_dir.mkdir(parents=True)
+    events = [
+        {"type": "delivery", "seq": 1, "partition": 0, "enqueuedMs": 10, "elapsedMs": 40, "latencyMs": 30, "outcome": "ok"},
+        {"type": "delivery", "seq": 2, "partition": 0, "enqueuedMs": 90, "elapsedMs": 350, "latencyMs": 260, "outcome": "ok"},
+        {"type": "delivery", "seq": 3, "partition": 1, "enqueuedMs": 100, "elapsedMs": 130, "latencyMs": 30, "outcome": "ok"},
+    ]
+    (raw_dir / "broker-failover-run1.jsonl").write_text(
+        "".join(json.dumps(event) + "\n" for event in events),
+        encoding="utf-8",
+    )
+    data = {
+        "methodology": {"measuredAt": "2026-12-23"},
+        "experiments": {
+            "brokerFailover": {
+                "runs": [
+                    {
+                        "killMs": 100,
+                        "affectedPartitions": [0],
+                        "rawLog": "results/raw/broker-failover-run1.jsonl",
+                    }
+                ]
+            }
+        },
+    }
+
+    render_charts.render_failover(data, "en", mobile=False)
+    output = tmp_path / "kafka-broker-failover.svg"
+
+    assert output.exists()
+    content = output.read_text(encoding="utf-8")
+    assert content.startswith("<svg")
+    assert "aria-label" in content
+    assert "broker kill" in content
+
+
+def test_render_rebalance_writes_accessible_svg(tmp_path, monkeypatch):
+    monkeypatch.setattr(render_charts, "RESULTS", tmp_path)
+    data = {
+        "methodology": {"measuredAt": "2026-12-23"},
+        "experiments": {
+            "rebalance": {
+                "runs": [
+                    {"protocol": "classic", "meanRevokedPartitionFraction": 1.0, "meanSameOwnerPartitionGapMs": 271.08},
+                    {"protocol": "consumer", "meanRevokedPartitionFraction": 0.33, "meanSameOwnerPartitionGapMs": 130.98},
+                ]
+            }
+        },
+    }
+
+    render_charts.render_rebalance(data, "es", mobile=True)
+    output = tmp_path / "kafka-rebalance-pause-mobile.es.svg"
+
+    assert output.exists()
+    content = output.read_text(encoding="utf-8")
+    assert "particiones revocadas" in content
+    assert "100%" in content

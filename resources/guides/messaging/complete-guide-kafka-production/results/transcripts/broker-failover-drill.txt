@@ -1,0 +1,18 @@
+# Broker failover drill
+apache/kafka:4.4.0; producer acks=all, enable.idempotence=true, delivery timeout 20000ms
+One broker is killed during a continuous write probe; affected partitions are those it led before the kill.
+
+run 1: killed broker 1; affected_partitions=0,3,7,10
+  ack on affected partitions after 11301.92ms; max per-partition window 11936.76ms
+  latency p99 before/after kill: 557.97ms / 11639.97ms; max after 12122.25ms
+  failed deliveries after kill=0; backpressure events=0; first replacement leader≈n/a
+
+run 2: killed broker 3; affected_partitions=0,4,6,10
+  ack on affected partitions after 9730.31ms; max per-partition window 10770.05ms
+  latency p99 before/after kill: 579.74ms / 10410.05ms; max after 11123.52ms
+  failed deliveries after kill=0; backpressure events=0; first replacement leader≈13351.37ms
+
+run 3: killed broker 1; affected_partitions=0,4,7,9
+  ack on affected partitions after 8659.75ms; max per-partition window 9396.73ms
+  latency p99 before/after kill: 1068.11ms / 9101.4ms; max after 9738.78ms
+  failed deliveries after kill=0; backpressure events=0; first replacement leader≈13099.72ms

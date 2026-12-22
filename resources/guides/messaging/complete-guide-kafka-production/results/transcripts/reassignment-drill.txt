@@ -1,0 +1,6 @@
+# Partition reassignment drill
+apache/kafka:4.4.0; RF=2 test topic so replicas have somewhere to move; continuous producer runs during reassignment
+The first pass uses no throttle; the second pass uses a 10 MB/s follower throttle when the broker accepts it.
+
+unthrottled: duration 2883.67ms; p99 before/during 41.45ms/1323.65ms; failures=0; completed=True
+throttled: duration 6710.77ms; p99 before/during 41.26ms/471.23ms; failures=0; completed=True

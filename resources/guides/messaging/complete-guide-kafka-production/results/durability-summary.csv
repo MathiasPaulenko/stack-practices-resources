@@ -1,0 +1,3 @@
+scenario,acks,minIsr,leader,follower,replacementLeader,controlAcked,criticalAcked,criticalFailed,criticalSurvived,silentlyLostAcked,ambiguousLost,firstCriticalError,rawLog
+acks1,1,2,2,3,3,5,20,0,0,20,0,,results/raw/durability-acks1.jsonl
+acksall-minisr2,all,2,2,3,3,5,0,20,0,0,20,"KafkaError{code=_MSG_TIMED_OUT,val=-192,str=""Local: Message timed out""}",results/raw/durability-acksall-minisr2.jsonl

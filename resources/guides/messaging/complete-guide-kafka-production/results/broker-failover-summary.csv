@@ -1,0 +1,4 @@
+run,victimBroker,killMs,killCommandMs,firstLeaderRecoveryMs,firstIsrShrinkMs,maxDegradedPartitions,recoveredFullIsr,rawLog,writesBeforeKill,inflightAtKill,writesAfterKill,writesInImpactWindow,failuresAfterKill,backpressureEventsAfterKill,affectedPartitions,firstAckOnAffectedPartitionMs,maxPartitionAckWindowMs,p50LatencyBeforeMs,p99LatencyBeforeMs,maxLatencyBeforeMs,p50LatencyAfterMs,p99LatencyAfterMs,maxLatencyAfterMs,deliveryEvents
+1,1,3468.89,467.35,,,0,True,results/raw/broker-failover-run1.jsonl,120,17,782,799,0,0,"[0, 3, 7, 10]",11301.92,11936.76,25.62,557.97,583.48,1680.4,11639.97,12122.25,919
+2,3,3535.1,534.32,13351.37,13351.37,12,True,results/raw/broker-failover-run2.jsonl,121,18,735,753,0,0,"[0, 4, 6, 10]",9730.31,10770.05,25.62,579.74,584.82,1218.35,10410.05,11123.52,874
+3,1,3700.2,699.85,13099.72,13099.72,12,True,results/raw/broker-failover-run3.jsonl,120,26,729,755,0,0,"[0, 4, 7, 9]",8659.75,9396.73,25.64,1068.11,1144.45,51.18,9101.4,9738.78,875

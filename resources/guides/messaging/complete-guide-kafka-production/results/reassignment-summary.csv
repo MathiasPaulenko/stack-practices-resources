@@ -1,0 +1,3 @@
+mode,requestedThrottleBytesPerSec,preloadedBytes,durationMs,completedWithin45s,p50LatencyBeforeMs,p99LatencyBeforeMs,p50LatencyDuringMs,p99LatencyDuringMs,maxLatencyDuringMs,failedDeliveriesDuring,rawLog
+unthrottled,0,100990976,2883.67,True,20.61,41.45,20.64,1323.65,1392.68,0,results/raw/reassignment-unthrottled.jsonl
+throttled,10000000,101105664,6710.77,True,20.6,41.26,20.61,471.23,1021.15,0,results/raw/reassignment-throttled.jsonl

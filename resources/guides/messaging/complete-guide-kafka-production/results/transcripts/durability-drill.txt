@@ -1,0 +1,9 @@
+# Durability acknowledgement drill
+apache/kafka:4.4.0; one RF=2 partition; the follower is paused only long enough to prevent replication without leaving the ISR
+The producer writes five control records before the pause, then twenty critical records while replication is impossible.
+
+acks1: critical acked=20 failed=0 survived=0; silently lost acked=20; ambiguous lost=0
+  first error: none
+
+acksall-minisr2: critical acked=0 failed=20 survived=0; silently lost acked=0; ambiguous lost=20
+  first error: KafkaError{code=_MSG_TIMED_OUT,val=-192,str="Local: Message timed out"}

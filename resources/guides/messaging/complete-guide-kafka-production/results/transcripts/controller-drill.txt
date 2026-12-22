@@ -1,0 +1,7 @@
+# Controller failover drill
+apache/kafka:4.4.0; the write topic is manually restricted to the two brokers that do not host the active controller
+That separation makes control-plane recovery visible without confusing it with partition leadership loss.
+
+killed active controller 1; replacement reported as 3
+admin topic create accepted=True after 17256.47ms
+unaffected data-plane writes after kill=1151; failures=0; p99=25.92ms

@@ -1,24 +1,50 @@
-"""Consumer tuning config from the guide — fetch sizing, manual commit."""
-from kafka import KafkaConsumer
+#!/usr/bin/env python3
+"""Manual-commit consumer smoke test for the companion lab."""
+
 import json
+import os
+import time
+import uuid
 
-consumer = KafkaConsumer(
-    "orders",
-    bootstrap_servers=["localhost:9092","localhost:9094","localhost:9096"],
-    group_id="order-processor",
-    auto_offset_reset="earliest",
-    enable_auto_commit=False,
-    fetch_min_bytes=1024,
-    fetch_max_wait_ms=500,
-    max_poll_records=500,
-    max_poll_interval_ms=300000,
-    key_deserializer=lambda k: k.decode("utf-8") if k else None,
-    value_deserializer=lambda v: json.loads(v.decode("utf-8")),
-)
+from confluent_kafka import Consumer, KafkaException
 
-for message in consumer:
+BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "localhost:29092,localhost:29093,localhost:29094")
+TOPIC = os.environ.get("KAFKA_TOPIC", "orders")
+GROUP = os.environ.get("KAFKA_GROUP", f"order-processor-smoke-{uuid.uuid4().hex[:8]}")
+
+
+def main():
+    consumer = Consumer(
+        {
+            "bootstrap.servers": BOOTSTRAP,
+            "group.id": GROUP,
+            "auto.offset.reset": "earliest",
+            "enable.auto.commit": False,
+            "fetch.min.bytes": 1024,
+            "fetch.wait.max.ms": 500,
+            "max.poll.interval.ms": 300000,
+            "client.id": "companion-consumer-tuning",
+        }
+    )
+    consumer.subscribe([TOPIC])
+    processed = 0
     try:
-        print("processing", message.value)
-        consumer.commit()
-    except Exception as e:
-        print("failed:", e)
+        deadline = time.monotonic() + 10
+        while processed < 10 and time.monotonic() < deadline:
+            msg = consumer.poll(1)
+            if msg is None:
+                continue
+            if msg.error():
+                raise KafkaException(msg.error())
+            payload = json.loads(msg.value().decode("utf-8"))
+            print(f"processing order={payload['order_id']} partition={msg.partition()} offset={msg.offset()}")
+            consumer.commit(message=msg, asynchronous=False)
+            processed += 1
+    finally:
+        consumer.close()
+    print(f"consumer smoke test passed: {processed} messages processed and committed")
+    return 0 if processed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,22 @@
+{
+  "compressedWriteMiBPerSec": 6.01,
+  "inputs": {
+    "averageEventBytes": 900,
+    "brokerCount": 6,
+    "compressedToRawRatio": 0.35,
+    "eventsPerSecond": 20000,
+    "operationalHeadroomPct": 30,
+    "readFanOut": 3,
+    "replicationFactor": 3,
+    "retentionSeconds": 604800,
+    "segmentAndIndexOverheadPct": 5
+  },
+  "networkReadMiBPerSec": 18.02,
+  "networkWriteMiBPerSec": 18.02,
+  "perBrokerGiB": 2421.89,
+  "rawWriteMiBPerSec": 17.17,
+  "retainedReplicatedGiB": 10645.69,
+  "retainedWithHeadroomGiB": 14531.36,
+  "retainedWithOverheadGiB": 11177.97,
+  "totalNetworkMiBPerSec": 36.05
+}

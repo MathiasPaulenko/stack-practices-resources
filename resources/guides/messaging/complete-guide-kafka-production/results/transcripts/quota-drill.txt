@@ -1,0 +1,8 @@
+# Quota noisy-neighbor drill
+apache/kafka:4.4.0; baseline producer writes 1 KiB records while a noisy producer writes 16 KiB records as fast as the probe loop allows
+The quota applied to the noisy client id is producer_byte_rate=2097152.
+
+baselineAlone: baseline 95.67 ack/s p99=31.71ms; noisy 0.0 ack/s p99=n/a
+noisyUnthrottled: baseline 95.42 ack/s p99=31.63ms; noisy 665.49 ack/s p99=19.64ms
+noisyThrottled: baseline 94.36 ack/s p99=63.74ms; noisy 524.84 ack/s p99=791.19ms
+recovery: baseline 68.94 ack/s p99=67.35ms; noisy 144.78 ack/s p99=5752.48ms

@@ -1,0 +1,693 @@
+{
+  "experiments": {
+    "brokerFailover": {
+      "runs": [
+        {
+          "affectedPartitions": [
+            0,
+            3,
+            7,
+            10
+          ],
+          "backpressureEventsAfterKill": 0,
+          "deliveryEvents": 919,
+          "failuresAfterKill": 0,
+          "firstAckOnAffectedPartitionMs": 11301.92,
+          "firstIsrShrinkMs": null,
+          "firstLeaderRecoveryMs": null,
+          "inflightAtKill": 17,
+          "killCommandMs": 467.35,
+          "killMs": 3468.89,
+          "maxDegradedPartitions": 0,
+          "maxLatencyAfterMs": 12122.25,
+          "maxLatencyBeforeMs": 583.48,
+          "maxPartitionAckWindowMs": 11936.76,
+          "p50LatencyAfterMs": 1680.4,
+          "p50LatencyBeforeMs": 25.62,
+          "p99LatencyAfterMs": 11639.97,
+          "p99LatencyBeforeMs": 557.97,
+          "rawLog": "results/raw/broker-failover-run1.jsonl",
+          "recoveredFullIsr": true,
+          "run": 1,
+          "victimBroker": 1,
+          "writesAfterKill": 782,
+          "writesBeforeKill": 120,
+          "writesInImpactWindow": 799
+        },
+        {
+          "affectedPartitions": [
+            0,
+            4,
+            6,
+            10
+          ],
+          "backpressureEventsAfterKill": 0,
+          "deliveryEvents": 874,
+          "failuresAfterKill": 0,
+          "firstAckOnAffectedPartitionMs": 9730.31,
+          "firstIsrShrinkMs": 13351.37,
+          "firstLeaderRecoveryMs": 13351.37,
+          "inflightAtKill": 18,
+          "killCommandMs": 534.32,
+          "killMs": 3535.1,
+          "maxDegradedPartitions": 12,
+          "maxLatencyAfterMs": 11123.52,
+          "maxLatencyBeforeMs": 584.82,
+          "maxPartitionAckWindowMs": 10770.05,
+          "p50LatencyAfterMs": 1218.35,
+          "p50LatencyBeforeMs": 25.62,
+          "p99LatencyAfterMs": 10410.05,
+          "p99LatencyBeforeMs": 579.74,
+          "rawLog": "results/raw/broker-failover-run2.jsonl",
+          "recoveredFullIsr": true,
+          "run": 2,
+          "victimBroker": 3,
+          "writesAfterKill": 735,
+          "writesBeforeKill": 121,
+          "writesInImpactWindow": 753
+        },
+        {
+          "affectedPartitions": [
+            0,
+            4,
+            7,
+            9
+          ],
+          "backpressureEventsAfterKill": 0,
+          "deliveryEvents": 875,
+          "failuresAfterKill": 0,
+          "firstAckOnAffectedPartitionMs": 8659.75,
+          "firstIsrShrinkMs": 13099.72,
+          "firstLeaderRecoveryMs": 13099.72,
+          "inflightAtKill": 26,
+          "killCommandMs": 699.85,
+          "killMs": 3700.2,
+          "maxDegradedPartitions": 12,
+          "maxLatencyAfterMs": 9738.78,
+          "maxLatencyBeforeMs": 1144.45,
+          "maxPartitionAckWindowMs": 9396.73,
+          "p50LatencyAfterMs": 51.18,
+          "p50LatencyBeforeMs": 25.64,
+          "p99LatencyAfterMs": 9101.4,
+          "p99LatencyBeforeMs": 1068.11,
+          "rawLog": "results/raw/broker-failover-run3.jsonl",
+          "recoveredFullIsr": true,
+          "run": 3,
+          "victimBroker": 1,
+          "writesAfterKill": 729,
+          "writesBeforeKill": 120,
+          "writesInImpactWindow": 755
+        }
+      ]
+    },
+    "capacityWorkedExample": {
+      "compressedWriteMiBPerSec": 6.01,
+      "inputs": {
+        "averageEventBytes": 900,
+        "brokerCount": 6,
+        "compressedToRawRatio": 0.35,
+        "eventsPerSecond": 20000,
+        "operationalHeadroomPct": 30,
+        "readFanOut": 3,
+        "replicationFactor": 3,
+        "retentionSeconds": 604800,
+        "segmentAndIndexOverheadPct": 5
+      },
+      "networkReadMiBPerSec": 18.02,
+      "networkWriteMiBPerSec": 18.02,
+      "perBrokerGiB": 2421.89,
+      "rawWriteMiBPerSec": 17.17,
+      "retainedReplicatedGiB": 10645.69,
+      "retainedWithHeadroomGiB": 14531.36,
+      "retainedWithOverheadGiB": 11177.97,
+      "totalNetworkMiBPerSec": 36.05
+    },
+    "controllerFailover": {
+      "runs": [
+        {
+          "adminCreateAccepted": true,
+          "adminCreateMs": 17256.47,
+          "adminCreateOutput": "Created topic controller-admin-probe-1797959804.",
+          "failedWritesAfterKill": 0,
+          "maxWriteLatencyAfterMs": 126.39,
+          "newController": 3,
+          "p99WriteLatencyAfterMs": 25.92,
+          "rawLog": "results/raw/controller-failover.jsonl",
+          "victimController": 1,
+          "writesAfterKill": 1151,
+          "writesBeforeKill": 117
+        }
+      ]
+    },
+    "durabilityAcks": {
+      "runs": [
+        {
+          "acks": "1",
+          "ambiguousLost": 0,
+          "controlAcked": 5,
+          "criticalAcked": 20,
+          "criticalFailed": 0,
+          "criticalSurvived": 0,
+          "firstCriticalError": null,
+          "follower": 3,
+          "leader": 2,
+          "minIsr": 2,
+          "rawLog": "results/raw/durability-acks1.jsonl",
+          "replacementLeader": 3,
+          "scenario": "acks1",
+          "silentlyLostAcked": 20
+        },
+        {
+          "acks": "all",
+          "ambiguousLost": 20,
+          "controlAcked": 5,
+          "criticalAcked": 0,
+          "criticalFailed": 20,
+          "criticalSurvived": 0,
+          "firstCriticalError": "KafkaError{code=_MSG_TIMED_OUT,val=-192,str=\"Local: Message timed out\"}",
+          "follower": 3,
+          "leader": 2,
+          "minIsr": 2,
+          "rawLog": "results/raw/durability-acksall-minisr2.jsonl",
+          "replacementLeader": 3,
+          "scenario": "acksall-minisr2",
+          "silentlyLostAcked": 0
+        }
+      ]
+    },
+    "quotaNoisyNeighbor": {
+      "quotaCommandAccepted": true,
+      "quotaCommandOutput": "Completed updating config for client probe-quota-noisy.",
+      "rawLog": "results/raw/quota-noisy-neighbor.jsonl",
+      "requestedProducerByteRate": 2097152,
+      "rows": [
+        {
+          "acksPerSecond": 95.67,
+          "client": "baseline",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 42.4,
+          "p50LatencyMs": 21.08,
+          "p99LatencyMs": 31.71,
+          "phase": "baselineAlone"
+        },
+        {
+          "acksPerSecond": 95.42,
+          "client": "baseline",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 31.76,
+          "p50LatencyMs": 21.03,
+          "p99LatencyMs": 31.63,
+          "phase": "noisyUnthrottled"
+        },
+        {
+          "acksPerSecond": 94.36,
+          "client": "baseline",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 84.6,
+          "p50LatencyMs": 21.07,
+          "p99LatencyMs": 63.74,
+          "phase": "noisyThrottled"
+        },
+        {
+          "acksPerSecond": 68.94,
+          "client": "baseline",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 96.23,
+          "p50LatencyMs": 31.9,
+          "p99LatencyMs": 67.35,
+          "phase": "recovery"
+        },
+        {
+          "acksPerSecond": 0.0,
+          "client": "noisy",
+          "failedDeliveries": 0,
+          "maxLatencyMs": null,
+          "p50LatencyMs": null,
+          "p99LatencyMs": null,
+          "phase": "baselineAlone"
+        },
+        {
+          "acksPerSecond": 665.49,
+          "client": "noisy",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 31.46,
+          "p50LatencyMs": 9.08,
+          "p99LatencyMs": 19.64,
+          "phase": "noisyUnthrottled"
+        },
+        {
+          "acksPerSecond": 524.84,
+          "client": "noisy",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 1140.6,
+          "p50LatencyMs": 9.12,
+          "p99LatencyMs": 791.19,
+          "phase": "noisyThrottled"
+        },
+        {
+          "acksPerSecond": 144.78,
+          "client": "noisy",
+          "failedDeliveries": 0,
+          "maxLatencyMs": 5906.05,
+          "p50LatencyMs": 4784.9,
+          "p99LatencyMs": 5752.48,
+          "phase": "recovery"
+        }
+      ]
+    },
+    "reassignment": {
+      "runs": [
+        {
+          "completedWithin45s": true,
+          "durationMs": 2883.67,
+          "failedDeliveriesDuring": 0,
+          "maxLatencyDuringMs": 1392.68,
+          "mode": "unthrottled",
+          "p50LatencyBeforeMs": 20.61,
+          "p50LatencyDuringMs": 20.64,
+          "p99LatencyBeforeMs": 41.45,
+          "p99LatencyDuringMs": 1323.65,
+          "preloadedBytes": 100990976,
+          "rawLog": "results/raw/reassignment-unthrottled.jsonl",
+          "requestedThrottleBytesPerSec": 0
+        },
+        {
+          "completedWithin45s": true,
+          "durationMs": 6710.77,
+          "failedDeliveriesDuring": 0,
+          "maxLatencyDuringMs": 1021.15,
+          "mode": "throttled",
+          "p50LatencyBeforeMs": 20.6,
+          "p50LatencyDuringMs": 20.61,
+          "p99LatencyBeforeMs": 41.26,
+          "p99LatencyDuringMs": 471.23,
+          "preloadedBytes": 101105664,
+          "rawLog": "results/raw/reassignment-throttled.jsonl",
+          "requestedThrottleBytesPerSec": 10000000
+        }
+      ]
+    },
+    "rebalance": {
+      "runs": [
+        {
+          "maxCallbackWindowMs": 112.43,
+          "maxSameOwnerPartitionGapMs": 520.25,
+          "maxSameOwnerPartitionGapRatio": 1.75,
+          "meanCallbackWindowMs": 31.41,
+          "meanJoinToFirstRevokeMs": 1627.16,
+          "meanRevokedPartitionFraction": 1.0,
+          "meanSameOwnerPartitionGapMs": 271.08,
+          "protocol": "classic",
+          "roundCount": 2,
+          "rounds": [
+            {
+              "initialConsumeCounts": [
+                27,
+                27
+              ],
+              "joinEpoch": 1797958423.879,
+              "maxCallbackWindowMs": 4.58,
+              "maxRetainedPartitionGapMs": null,
+              "maxRetainedPartitionGapRatio": null,
+              "maxSameOwnerPartitionGapMs": 519.84,
+              "maxSameOwnerPartitionGapRatio": 1.72,
+              "meanCallbackWindowMs": 4.55,
+              "meanJoinToFirstRevokeMs": 1589.49,
+              "meanRetainedPartitionGapMs": null,
+              "meanRevokedPartitionFraction": 1.0,
+              "meanSameOwnerPartitionGapMs": 251.68,
+              "members": [
+                {
+                  "callbackWindowMs": 4.58,
+                  "consumeEvents": 1023,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 1589.43,
+                  "maxSameOwnerPartitionGapMs": 519.84,
+                  "member": 1,
+                  "retainedPartitions": 0,
+                  "revokedPartitionFraction": 1.0,
+                  "revokedPartitions": 6,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 264.48,
+                      "crossingGapMs": 185.0,
+                      "gapRatio": 0.7,
+                      "partition": 0
+                    },
+                    {
+                      "baselineGapMs": 278.15,
+                      "crossingGapMs": 311.92,
+                      "gapRatio": 1.12,
+                      "partition": 1
+                    },
+                    {
+                      "baselineGapMs": 301.62,
+                      "crossingGapMs": 519.84,
+                      "gapRatio": 1.72,
+                      "partition": 2
+                    },
+                    {
+                      "baselineGapMs": 308.94,
+                      "crossingGapMs": 186.19,
+                      "gapRatio": 0.6,
+                      "partition": 3
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                },
+                {
+                  "callbackWindowMs": 4.51,
+                  "consumeEvents": 1058,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 1589.55,
+                  "maxSameOwnerPartitionGapMs": 169.87,
+                  "member": 2,
+                  "retainedPartitions": 0,
+                  "revokedPartitionFraction": 1.0,
+                  "revokedPartitions": 6,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 344.25,
+                      "crossingGapMs": 169.87,
+                      "gapRatio": 0.49,
+                      "partition": 6
+                    },
+                    {
+                      "baselineGapMs": 250.88,
+                      "crossingGapMs": 137.27,
+                      "gapRatio": 0.55,
+                      "partition": 7
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 2
+                }
+              ],
+              "protocol": "classic",
+              "round": 1
+            },
+            {
+              "initialConsumeCounts": [
+                26,
+                27
+              ],
+              "joinEpoch": 1797958449.185,
+              "maxCallbackWindowMs": 112.43,
+              "maxRetainedPartitionGapMs": null,
+              "maxRetainedPartitionGapRatio": null,
+              "maxSameOwnerPartitionGapMs": 520.25,
+              "maxSameOwnerPartitionGapRatio": 1.75,
+              "meanCallbackWindowMs": 58.28,
+              "meanJoinToFirstRevokeMs": 1664.84,
+              "meanRetainedPartitionGapMs": null,
+              "meanRevokedPartitionFraction": 1.0,
+              "meanSameOwnerPartitionGapMs": 290.48,
+              "members": [
+                {
+                  "callbackWindowMs": 4.14,
+                  "consumeEvents": 1028,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 1718.98,
+                  "maxSameOwnerPartitionGapMs": 520.25,
+                  "member": 1,
+                  "retainedPartitions": 0,
+                  "revokedPartitionFraction": 1.0,
+                  "revokedPartitions": 6,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 274.23,
+                      "crossingGapMs": 310.78,
+                      "gapRatio": 1.13,
+                      "partition": 0
+                    },
+                    {
+                      "baselineGapMs": 278.0,
+                      "crossingGapMs": 145.6,
+                      "gapRatio": 0.52,
+                      "partition": 1
+                    },
+                    {
+                      "baselineGapMs": 298.01,
+                      "crossingGapMs": 520.25,
+                      "gapRatio": 1.75,
+                      "partition": 2
+                    },
+                    {
+                      "baselineGapMs": 317.93,
+                      "crossingGapMs": 217.72,
+                      "gapRatio": 0.68,
+                      "partition": 3
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                },
+                {
+                  "callbackWindowMs": 112.43,
+                  "consumeEvents": 1049,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 1610.7,
+                  "maxSameOwnerPartitionGapMs": 293.98,
+                  "member": 2,
+                  "retainedPartitions": 0,
+                  "revokedPartitionFraction": 1.0,
+                  "revokedPartitions": 6,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 355.57,
+                      "crossingGapMs": 293.98,
+                      "gapRatio": 0.83,
+                      "partition": 6
+                    },
+                    {
+                      "baselineGapMs": 248.7,
+                      "crossingGapMs": 254.55,
+                      "gapRatio": 1.02,
+                      "partition": 7
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 2
+                }
+              ],
+              "protocol": "classic",
+              "round": 2
+            }
+          ]
+        },
+        {
+          "maxCallbackWindowMs": 0.11,
+          "maxSameOwnerPartitionGapMs": 303.66,
+          "maxSameOwnerPartitionGapRatio": 1.14,
+          "meanCallbackWindowMs": 0.1,
+          "meanJoinToFirstRevokeMs": 620.84,
+          "meanRevokedPartitionFraction": 0.33,
+          "meanSameOwnerPartitionGapMs": 130.98,
+          "protocol": "consumer",
+          "roundCount": 2,
+          "rounds": [
+            {
+              "initialConsumeCounts": [
+                27,
+                1430
+              ],
+              "joinEpoch": 1797958478.56,
+              "maxCallbackWindowMs": 0.09,
+              "maxRetainedPartitionGapMs": 303.66,
+              "maxRetainedPartitionGapRatio": 1.14,
+              "maxSameOwnerPartitionGapMs": 303.66,
+              "maxSameOwnerPartitionGapRatio": 1.14,
+              "meanCallbackWindowMs": 0.09,
+              "meanJoinToFirstRevokeMs": 617.53,
+              "meanRetainedPartitionGapMs": 128.94,
+              "meanRevokedPartitionFraction": 0.33,
+              "meanSameOwnerPartitionGapMs": 128.94,
+              "members": [
+                {
+                  "callbackWindowMs": 0.08,
+                  "consumeEvents": 1044,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 609.82,
+                  "maxSameOwnerPartitionGapMs": 138.53,
+                  "member": 1,
+                  "retainedPartitions": 4,
+                  "revokedPartitionFraction": 0.33,
+                  "revokedPartitions": 2,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 247.65,
+                      "crossingGapMs": 69.21,
+                      "gapRatio": 0.28,
+                      "partition": 6
+                    },
+                    {
+                      "baselineGapMs": 271.69,
+                      "crossingGapMs": 138.53,
+                      "gapRatio": 0.51,
+                      "partition": 7
+                    },
+                    {
+                      "baselineGapMs": 268.12,
+                      "crossingGapMs": 62.16,
+                      "gapRatio": 0.23,
+                      "partition": 8
+                    },
+                    {
+                      "baselineGapMs": 215.55,
+                      "crossingGapMs": 32.82,
+                      "gapRatio": 0.15,
+                      "partition": 9
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                },
+                {
+                  "callbackWindowMs": 0.09,
+                  "consumeEvents": 2394,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 625.25,
+                  "maxSameOwnerPartitionGapMs": 303.66,
+                  "member": 2,
+                  "retainedPartitions": 4,
+                  "revokedPartitionFraction": 0.33,
+                  "revokedPartitions": 2,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 245.02,
+                      "crossingGapMs": 103.28,
+                      "gapRatio": 0.42,
+                      "partition": 0
+                    },
+                    {
+                      "baselineGapMs": 275.5,
+                      "crossingGapMs": 102.9,
+                      "gapRatio": 0.37,
+                      "partition": 1
+                    },
+                    {
+                      "baselineGapMs": 515.54,
+                      "crossingGapMs": 218.93,
+                      "gapRatio": 0.42,
+                      "partition": 2
+                    },
+                    {
+                      "baselineGapMs": 267.26,
+                      "crossingGapMs": 303.66,
+                      "gapRatio": 1.14,
+                      "partition": 3
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                }
+              ],
+              "protocol": "consumer",
+              "round": 1
+            },
+            {
+              "initialConsumeCounts": [
+                1428,
+                29
+              ],
+              "joinEpoch": 1797958507.957,
+              "maxCallbackWindowMs": 0.11,
+              "maxRetainedPartitionGapMs": 294.66,
+              "maxRetainedPartitionGapRatio": 1.12,
+              "maxSameOwnerPartitionGapMs": 294.66,
+              "maxSameOwnerPartitionGapRatio": 1.12,
+              "meanCallbackWindowMs": 0.1,
+              "meanJoinToFirstRevokeMs": 624.15,
+              "meanRetainedPartitionGapMs": 133.02,
+              "meanRevokedPartitionFraction": 0.33,
+              "meanSameOwnerPartitionGapMs": 133.02,
+              "members": [
+                {
+                  "callbackWindowMs": 0.11,
+                  "consumeEvents": 2391,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 639.82,
+                  "maxSameOwnerPartitionGapMs": 294.66,
+                  "member": 1,
+                  "retainedPartitions": 4,
+                  "revokedPartitionFraction": 0.33,
+                  "revokedPartitions": 2,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 247.04,
+                      "crossingGapMs": 95.99,
+                      "gapRatio": 0.39,
+                      "partition": 0
+                    },
+                    {
+                      "baselineGapMs": 278.87,
+                      "crossingGapMs": 93.16,
+                      "gapRatio": 0.33,
+                      "partition": 1
+                    },
+                    {
+                      "baselineGapMs": 512.12,
+                      "crossingGapMs": 171.24,
+                      "gapRatio": 0.33,
+                      "partition": 2
+                    },
+                    {
+                      "baselineGapMs": 264.09,
+                      "crossingGapMs": 294.66,
+                      "gapRatio": 1.12,
+                      "partition": 3
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                },
+                {
+                  "callbackWindowMs": 0.09,
+                  "consumeEvents": 1042,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 608.48,
+                  "maxSameOwnerPartitionGapMs": 159.61,
+                  "member": 2,
+                  "retainedPartitions": 4,
+                  "revokedPartitionFraction": 0.33,
+                  "revokedPartitions": 2,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 249.53,
+                      "crossingGapMs": 55.34,
+                      "gapRatio": 0.22,
+                      "partition": 6
+                    },
+                    {
+                      "baselineGapMs": 269.63,
+                      "crossingGapMs": 136.5,
+                      "gapRatio": 0.51,
+                      "partition": 7
+                    },
+                    {
+                      "baselineGapMs": 262.24,
+                      "crossingGapMs": 159.61,
+                      "gapRatio": 0.61,
+                      "partition": 8
+                    },
+                    {
+                      "baselineGapMs": 218.63,
+                      "crossingGapMs": 57.68,
+                      "gapRatio": 0.26,
+                      "partition": 9
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                }
+              ],
+              "protocol": "consumer",
+              "round": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "methodology": {
+    "client": "confluent-kafka-python 2.12.2",
+    "dockerServerVersion": "29.10.1",
+    "environment": "Docker Desktop on Windows; values are reproducible shapes and orders of magnitude, not production SLOs",
+    "kafkaImage": "apache/kafka:4.4.0",
+    "measuredAt": "2026-12-23",
+    "topology": "3 combined broker/controller KRaft nodes, RF=3 topics unless the drill says otherwise"
+  }
+}

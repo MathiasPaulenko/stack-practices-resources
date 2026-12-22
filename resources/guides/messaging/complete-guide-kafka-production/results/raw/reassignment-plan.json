@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "partitions": [
+    {
+      "topic": "production-reassign-events",
+      "partition": 0,
+      "replicas": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 1,
+      "replicas": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 2,
+      "replicas": [
+        1,
+        2
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 3,
+      "replicas": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 4,
+      "replicas": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 5,
+      "replicas": [
+        1,
+        2
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 6,
+      "replicas": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 7,
+      "replicas": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 8,
+      "replicas": [
+        1,
+        2
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 9,
+      "replicas": [
+        2,
+        3
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 10,
+      "replicas": [
+        3,
+        1
+      ]
+    },
+    {
+      "topic": "production-reassign-events",
+      "partition": 11,
+      "replicas": [
+        1,
+        2
+      ]
+    }
+  ]
+}

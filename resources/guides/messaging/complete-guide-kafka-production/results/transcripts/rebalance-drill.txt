@@ -1,0 +1,10 @@
+# Consumer rebalance drill
+Reanalyzed from checked-in raw member logs with same-owner partition continuity metrics.
+
+classic round 1: revoked fraction 1.0; same-owner gap mean/max 251.68ms/519.84ms
+
+classic round 2: revoked fraction 1.0; same-owner gap mean/max 290.48ms/520.25ms
+
+consumer round 1: revoked fraction 0.33; same-owner gap mean/max 128.94ms/303.66ms
+
+consumer round 2: revoked fraction 0.33; same-owner gap mean/max 133.02ms/294.66ms
