@@ -166,7 +166,7 @@ def render_failover(data, lang="en", mobile=False):
 def render_memory(data, lang="en", mobile=False):
     rows = data["experiments"]["memorySerialization"]
     width = 430 if mobile else 920
-    height = 510 if mobile else 470
+    height = 510 if mobile else 500
     left = 126 if mobile else 170
     right = width - 30
     top = 106
