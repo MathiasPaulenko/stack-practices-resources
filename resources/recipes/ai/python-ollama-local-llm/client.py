@@ -162,3 +162,16 @@ async def run_bounded_inference(
             options={"num_ctx": 4096, "temperature": 0.2},
         )
         return response.message.content
+
+
+if __name__ == "__main__":
+    client = get_ollama_client()
+    metrics = stream_chat_to_stdout(
+        client=client,
+        model="llama3.2:3b",
+        prompt="Explain the difference between TCP and UDP in two bullet points.",
+        system_prompt="You are a systems engineer. Be concise.",
+        keep_alive="10m",
+    )
+    print(f"\n[Metrics] {metrics['eval_count']} tokens at {metrics['tokens_per_second']} tok/s (TTFT: {metrics['time_to_first_token_sec']}s)")
+
