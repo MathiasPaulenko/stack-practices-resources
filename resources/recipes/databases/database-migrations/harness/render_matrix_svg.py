@@ -16,7 +16,7 @@ TOOL_LABELS = {
     "flyway": "Flyway 13.14",
     "alembic": "Alembic 1.14",
     "liquibase": "Liquibase 5.0.5",
-    "sequelize": "Sequelize 6.37",
+    "sequelize": "Sequelize CLI 6.6.2",
 }
 SCENARIO_KEYS = [
     "clean apply",
