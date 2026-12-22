@@ -8,7 +8,12 @@ Archivos ejecutables de producción que acompañan a la receta
 | `celery_app.py` | App Celery de producción: Redis broker DB 0, backend DB 1, `visibility_timeout=43200`, `worker_prefetch_multiplier=1`, `acks_late=True`, anotaciones de reintentos y programación Beat. |
 | `tasks.py` | Tareas de producción: `send_email` con backoff exponencial y jitter, `process_audit_log` con `ignore_result=True`, `generate_report`, `send_report_email` (destino de chain) y `summarize_reports` (callback de chord). |
 | `test_workflow.py` | Suite de pruebas unitarias en modo eager: valida banderas de configuración, ejecución de tareas, cadenas secuenciales y chords paralelos. |
-| `simulate_prefetch_benchmark.py` | Benchmark de simulación que verifica el impacto de latencia entre `worker_prefetch_multiplier=4` y `worker_prefetch_multiplier=1`. |
+| `bench_tasks.py` | App Celery mínima para el laboratorio de medición: las tareas registran sus propias ventanas de ejecución y el nodo worker dentro del cuerpo de la tarea. |
+| `measure_prefetch_real.py` | Medición real del acaparamiento por prefetch: ejecuta el lote contra workers Celery en vivo con Redis y escribe `prefetch-real-results.json`. Dos experimentos — control de instancia única (sin inanición dentro de un worker) y scale-out con instancia congestionada (el peligro real). |
+| `measure_result_memory.py` | Medición real de memoria del result backend: 2.000 tareas con resultados vs `ignore_result=True`, escribiendo `result-memory-results.json`. |
+| `prefetch-real-results.json` | Dataset versionado de la medición de prefetch (mediana de 3 corridas por escenario, Celery 5.7.0, Redis 8.12). |
+| `result-memory-results.json` | Dataset versionado de la medición de memoria (336 bytes por clave de resultado, crecimiento cero con `ignore_result`). |
+| `render_prefetch_svgs.py` | Regenera los SVG de timeline del acaparamiento (desktop/móvil, EN/ES) estrictamente desde el dataset — cero literales de medición hardcodeados. |
 
 ## Inicio Rápido
 
@@ -25,11 +30,26 @@ docker run -d --name redis-celery -p 6379:6379 redis:alpine
 python test_workflow.py
 ```
 
-### 3. Ejecutar el benchmark de inanición por prefetch
+### 3. Reproducir la medición de acaparamiento (laboratorio Docker)
 
 ```bash
-python simulate_prefetch_benchmark.py
+docker network create celery-bench-net
+docker run -d --name bench-redis --network celery-bench-net redis:alpine
+docker run -d --name bench-lab --network celery-bench-net -v "%cd%:/lab" python:3.13-alpine sleep infinity
+docker exec bench-lab pip install 'celery[redis]'
+docker exec -e REDIS_HOST=bench-redis bench-lab python /lab/measure_prefetch_real.py
+docker exec -e REDIS_HOST=bench-redis bench-lab python /lab/measure_result_memory.py
 ```
+
+Los scripts de medición escriben `prefetch-real-results.json` y
+`result-memory-results.json`; `python render_prefetch_svgs.py` reconstruye
+los SVG de timeline desde el dataset.
+
+Nota: el retirado `simulate_prefetch_benchmark.py` fue eliminado después de
+que la medición real falseara su modelo — dentro de una instancia los mensajes
+prefetcheados no quedan fijados a procesos hijo, así que la inanición que
+simulaba no existe en Celery 5.x. El acaparamiento es entre instancias y solo
+la medición en vivo lo captura.
 
 ### 4. Arrancar Worker y Beat en producción
 

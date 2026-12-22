@@ -1,0 +1,2592 @@
+{
+  "metadata": {
+    "date": "2026-12-22",
+    "celery_version": "5.7.0",
+    "redis_version": "8.12.2",
+    "runs_per_scenario": 3,
+    "concurrency_per_instance": 4,
+    "scale_out_delay_sec": 0.5,
+    "workload": "single_instance: 4 long (2.0s) + 16 short (0.05s) interleaved L,S,S,S x4 then S,S,S,S; scale_out: 4 long (8.0s) clog instance A first, then 16 short (0.05s) burst before instance B joins",
+    "measurement": "execution windows recorded inside task bodies; wait = started_at - enqueued_at; drain = last finished_at - first enqueued_at"
+  },
+  "experiments": {
+    "single_instance": {
+      "prefetch_4": {
+        "runs": [
+          {
+            "run": 1,
+            "drain": 2.346,
+            "short_p50_wait": 0.239,
+            "short_max_wait": 2.157,
+            "tasks_per_node": {
+              "singleA": 20
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938505.4693382,
+                "started_at": 1797938505.4917436,
+                "finished_at": 1797938507.4918568,
+                "worker_pid": 207,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.022405385971069336
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938505.4896584,
+                "started_at": 1797938505.4929914,
+                "finished_at": 1797938505.5431192,
+                "worker_pid": 205,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0033330917358398438
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938505.4907537,
+                "started_at": 1797938505.4940784,
+                "finished_at": 1797938505.544175,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.003324747085571289
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938505.4914434,
+                "started_at": 1797938505.4951675,
+                "finished_at": 1797938505.5452826,
+                "worker_pid": 204,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0037240982055664062
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938505.4920328,
+                "started_at": 1797938505.550422,
+                "finished_at": 1797938507.550536,
+                "worker_pid": 205,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05838918685913086
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938505.492646,
+                "started_at": 1797938505.5504549,
+                "finished_at": 1797938505.6005614,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.057808876037597656
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938505.49328,
+                "started_at": 1797938505.553449,
+                "finished_at": 1797938505.6035426,
+                "worker_pid": 204,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06016898155212402
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938505.493893,
+                "started_at": 1797938505.6032946,
+                "finished_at": 1797938505.6534207,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.10940170288085938
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938505.4944477,
+                "started_at": 1797938505.6056175,
+                "finished_at": 1797938507.6057334,
+                "worker_pid": 204,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11116981506347656
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938505.4950564,
+                "started_at": 1797938505.6565156,
+                "finished_at": 1797938505.7066,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.16145920753479004
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938505.4957135,
+                "started_at": 1797938505.709134,
+                "finished_at": 1797938505.7592342,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.21342062950134277
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938505.4963245,
+                "started_at": 1797938505.7617972,
+                "finished_at": 1797938505.811899,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.2654726505279541
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938505.496858,
+                "started_at": 1797938505.814719,
+                "finished_at": 1797938507.8148446,
+                "worker_pid": 206,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.31786108016967773
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938505.497446,
+                "started_at": 1797938507.4985876,
+                "finished_at": 1797938507.5486972,
+                "worker_pid": 207,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0011415481567383
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938505.4980123,
+                "started_at": 1797938507.5516925,
+                "finished_at": 1797938507.6018085,
+                "worker_pid": 207,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.053680181503296
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938505.498571,
+                "started_at": 1797938507.5527983,
+                "finished_at": 1797938507.602889,
+                "worker_pid": 205,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.054227352142334
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938505.4992833,
+                "started_at": 1797938507.6048238,
+                "finished_at": 1797938507.654921,
+                "worker_pid": 207,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1055405139923096
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938505.499872,
+                "started_at": 1797938507.6048498,
+                "finished_at": 1797938507.654944,
+                "worker_pid": 205,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.10497784614563
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938505.5004914,
+                "started_at": 1797938507.6078436,
+                "finished_at": 1797938507.6579378,
+                "worker_pid": 204,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1073522567749023
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938505.5011456,
+                "started_at": 1797938507.6578538,
+                "finished_at": 1797938507.7079365,
+                "worker_pid": 207,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.156708240509033
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "drain": 2.327,
+            "short_p50_wait": 0.24,
+            "short_max_wait": 2.158,
+            "tasks_per_node": {
+              "singleA": 20
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938511.4145677,
+                "started_at": 1797938511.418866,
+                "finished_at": 1797938513.4189832,
+                "worker_pid": 214,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.004298210144042969
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938511.4158065,
+                "started_at": 1797938511.4188633,
+                "finished_at": 1797938511.4689884,
+                "worker_pid": 212,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.003056764602661133
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938511.4165585,
+                "started_at": 1797938511.4201703,
+                "finished_at": 1797938511.470269,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0036118030548095703
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938511.4172204,
+                "started_at": 1797938511.4220843,
+                "finished_at": 1797938511.4722085,
+                "worker_pid": 211,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0048639774322509766
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938511.4178486,
+                "started_at": 1797938511.476128,
+                "finished_at": 1797938513.476255,
+                "worker_pid": 212,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05827951431274414
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938511.4184508,
+                "started_at": 1797938511.4761546,
+                "finished_at": 1797938511.5262768,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05770373344421387
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938511.4190555,
+                "started_at": 1797938511.48005,
+                "finished_at": 1797938511.5301485,
+                "worker_pid": 211,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.060994625091552734
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938511.4197187,
+                "started_at": 1797938511.530132,
+                "finished_at": 1797938511.5802357,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.1104133129119873
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938511.4203224,
+                "started_at": 1797938511.5322402,
+                "finished_at": 1797938513.5323336,
+                "worker_pid": 211,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11191773414611816
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938511.4210012,
+                "started_at": 1797938511.5830061,
+                "finished_at": 1797938511.6331046,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.16200494766235352
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938511.421569,
+                "started_at": 1797938511.6359024,
+                "finished_at": 1797938511.686016,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.21433329582214355
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938511.422159,
+                "started_at": 1797938511.688808,
+                "finished_at": 1797938511.7389033,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.2666490077972412
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938511.4227388,
+                "started_at": 1797938511.7417498,
+                "finished_at": 1797938513.7418594,
+                "worker_pid": 213,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.31901097297668457
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938511.423382,
+                "started_at": 1797938513.4263759,
+                "finished_at": 1797938513.4764745,
+                "worker_pid": 214,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0029938220977783
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938511.4239452,
+                "started_at": 1797938513.4792957,
+                "finished_at": 1797938513.529409,
+                "worker_pid": 214,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0553505420684814
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938511.4245253,
+                "started_at": 1797938513.479551,
+                "finished_at": 1797938513.5296488,
+                "worker_pid": 212,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.055025815963745
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938511.4251425,
+                "started_at": 1797938513.5324602,
+                "finished_at": 1797938513.5825863,
+                "worker_pid": 214,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1073176860809326
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938511.425727,
+                "started_at": 1797938513.5324724,
+                "finished_at": 1797938513.5825803,
+                "worker_pid": 212,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.106745481491089
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938511.4263198,
+                "started_at": 1797938513.534396,
+                "finished_at": 1797938513.5844944,
+                "worker_pid": 211,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1080760955810547
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938511.4269102,
+                "started_at": 1797938513.5853133,
+                "finished_at": 1797938513.6354423,
+                "worker_pid": 214,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.158403158187866
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "drain": 2.328,
+            "short_p50_wait": 0.241,
+            "short_max_wait": 2.156,
+            "tasks_per_node": {
+              "singleA": 20
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938517.3935502,
+                "started_at": 1797938517.3975616,
+                "finished_at": 1797938519.3976734,
+                "worker_pid": 221,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.004011392593383789
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938517.3946898,
+                "started_at": 1797938517.397586,
+                "finished_at": 1797938517.4476964,
+                "worker_pid": 219,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0028963088989257812
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938517.3953788,
+                "started_at": 1797938517.3988912,
+                "finished_at": 1797938517.4489822,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0035123825073242188
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938517.3959925,
+                "started_at": 1797938517.4007592,
+                "finished_at": 1797938517.4508498,
+                "worker_pid": 218,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.004766702651977539
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938517.3966088,
+                "started_at": 1797938517.4554791,
+                "finished_at": 1797938519.455574,
+                "worker_pid": 219,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05887031555175781
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938517.3972573,
+                "started_at": 1797938517.4568691,
+                "finished_at": 1797938517.5069654,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05961179733276367
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938517.3978667,
+                "started_at": 1797938517.4581885,
+                "finished_at": 1797938517.5082755,
+                "worker_pid": 218,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.060321807861328125
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938517.3987,
+                "started_at": 1797938517.510324,
+                "finished_at": 1797938517.5604239,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11162400245666504
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938517.3995366,
+                "started_at": 1797938517.5109503,
+                "finished_at": 1797938519.5110471,
+                "worker_pid": 218,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11141371726989746
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938517.400119,
+                "started_at": 1797938517.5629768,
+                "finished_at": 1797938517.6130652,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.1628577709197998
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938517.400741,
+                "started_at": 1797938517.6158772,
+                "finished_at": 1797938517.6659787,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.21513605117797852
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938517.4013505,
+                "started_at": 1797938517.668876,
+                "finished_at": 1797938517.7189922,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.26752543449401855
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938517.4019704,
+                "started_at": 1797938517.7214653,
+                "finished_at": 1797938519.721589,
+                "worker_pid": 220,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.31949496269226074
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938517.40261,
+                "started_at": 1797938519.404322,
+                "finished_at": 1797938519.4544563,
+                "worker_pid": 221,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.001711845397949
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938517.4032896,
+                "started_at": 1797938519.4572015,
+                "finished_at": 1797938519.507302,
+                "worker_pid": 221,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0539119243621826
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938517.4039109,
+                "started_at": 1797938519.4578373,
+                "finished_at": 1797938519.5079567,
+                "worker_pid": 219,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.053926467895508
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938517.4045444,
+                "started_at": 1797938519.510098,
+                "finished_at": 1797938519.5602055,
+                "worker_pid": 221,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.10555362701416
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938517.4050934,
+                "started_at": 1797938519.510135,
+                "finished_at": 1797938519.5602465,
+                "worker_pid": 219,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.10504150390625
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938517.4057229,
+                "started_at": 1797938519.5129478,
+                "finished_at": 1797938519.5630426,
+                "worker_pid": 218,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.107224941253662
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938517.4063203,
+                "started_at": 1797938519.5624712,
+                "finished_at": 1797938519.6125736,
+                "worker_pid": 221,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1561508178710938
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "drain_median": 2.328,
+          "short_p50_wait_median": 0.24,
+          "short_max_wait_median": 2.157
+        }
+      },
+      "prefetch_1_fair": {
+        "runs": [
+          {
+            "run": 1,
+            "drain": 2.336,
+            "short_p50_wait": 0.247,
+            "short_max_wait": 2.162,
+            "tasks_per_node": {
+              "singleA": 20
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938523.3697166,
+                "started_at": 1797938523.3743277,
+                "finished_at": 1797938525.3744352,
+                "worker_pid": 228,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.004611015319824219
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938523.3709323,
+                "started_at": 1797938523.3744118,
+                "finished_at": 1797938523.424514,
+                "worker_pid": 226,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.003479480743408203
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938523.3717196,
+                "started_at": 1797938523.3759062,
+                "finished_at": 1797938523.4260015,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0041866302490234375
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938523.3725512,
+                "started_at": 1797938523.3769772,
+                "finished_at": 1797938523.4270756,
+                "worker_pid": 225,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.004426002502441406
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938523.3732538,
+                "started_at": 1797938523.4330897,
+                "finished_at": 1797938525.4332097,
+                "worker_pid": 226,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05983591079711914
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938523.3739338,
+                "started_at": 1797938523.4349153,
+                "finished_at": 1797938523.4850507,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06098151206970215
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938523.374522,
+                "started_at": 1797938523.4360633,
+                "finished_at": 1797938523.486168,
+                "worker_pid": 225,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06154131889343262
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938523.3752205,
+                "started_at": 1797938523.4889996,
+                "finished_at": 1797938523.5391235,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11377906799316406
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938523.3758988,
+                "started_at": 1797938523.4905007,
+                "finished_at": 1797938525.4905915,
+                "worker_pid": 225,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11460185050964355
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938523.3766813,
+                "started_at": 1797938523.542816,
+                "finished_at": 1797938523.5929403,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.16613459587097168
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938523.3773618,
+                "started_at": 1797938523.5974212,
+                "finished_at": 1797938523.6475134,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.22005939483642578
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938523.3780625,
+                "started_at": 1797938523.6518075,
+                "finished_at": 1797938523.7019093,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.273745059967041
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938523.378711,
+                "started_at": 1797938523.7056592,
+                "finished_at": 1797938525.705767,
+                "worker_pid": 227,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.3269481658935547
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938523.3794582,
+                "started_at": 1797938525.38258,
+                "finished_at": 1797938525.4327047,
+                "worker_pid": 228,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.003121852874756
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938523.3801658,
+                "started_at": 1797938525.436882,
+                "finished_at": 1797938525.4869785,
+                "worker_pid": 228,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.056716203689575
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938523.380846,
+                "started_at": 1797938525.4379244,
+                "finished_at": 1797938525.488016,
+                "worker_pid": 226,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0570783615112305
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938523.3816116,
+                "started_at": 1797938525.4910464,
+                "finished_at": 1797938525.5411725,
+                "worker_pid": 228,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1094348430633545
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938523.3822784,
+                "started_at": 1797938525.4921772,
+                "finished_at": 1797938525.5422869,
+                "worker_pid": 226,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.109898805618286
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938523.38295,
+                "started_at": 1797938525.493884,
+                "finished_at": 1797938525.5439744,
+                "worker_pid": 225,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.110934019088745
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938523.383634,
+                "started_at": 1797938525.5455062,
+                "finished_at": 1797938525.5956345,
+                "worker_pid": 228,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.161872148513794
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "drain": 2.335,
+            "short_p50_wait": 0.246,
+            "short_max_wait": 2.162,
+            "tasks_per_node": {
+              "singleA": 20
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938529.3500476,
+                "started_at": 1797938529.3544528,
+                "finished_at": 1797938531.3545713,
+                "worker_pid": 235,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.00440526008605957
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938529.3513136,
+                "started_at": 1797938529.3544893,
+                "finished_at": 1797938529.4046159,
+                "worker_pid": 233,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0031757354736328125
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938529.352047,
+                "started_at": 1797938529.3559175,
+                "finished_at": 1797938529.4060245,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0038704872131347656
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938529.3527553,
+                "started_at": 1797938529.3570683,
+                "finished_at": 1797938529.40717,
+                "worker_pid": 232,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.004312992095947266
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938529.353511,
+                "started_at": 1797938529.4147723,
+                "finished_at": 1797938531.4148898,
+                "worker_pid": 233,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06126117706298828
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938529.3542223,
+                "started_at": 1797938529.4148037,
+                "finished_at": 1797938529.464918,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06058144569396973
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938529.354883,
+                "started_at": 1797938529.4163494,
+                "finished_at": 1797938529.4664695,
+                "worker_pid": 232,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06146645545959473
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938529.355663,
+                "started_at": 1797938529.469126,
+                "finished_at": 1797938529.5192351,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11346292495727539
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938529.356279,
+                "started_at": 1797938529.4708831,
+                "finished_at": 1797938531.4710066,
+                "worker_pid": 232,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11460423469543457
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938529.3570046,
+                "started_at": 1797938529.523485,
+                "finished_at": 1797938529.573596,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.16648030281066895
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938529.3577502,
+                "started_at": 1797938529.5773926,
+                "finished_at": 1797938529.627492,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.21964240074157715
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938529.358403,
+                "started_at": 1797938529.6311758,
+                "finished_at": 1797938529.6812704,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.27277278900146484
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938529.3590522,
+                "started_at": 1797938529.6849756,
+                "finished_at": 1797938531.6851196,
+                "worker_pid": 234,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.32592344284057617
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938529.3597932,
+                "started_at": 1797938531.362759,
+                "finished_at": 1797938531.4128692,
+                "worker_pid": 235,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0029659271240234
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938529.360437,
+                "started_at": 1797938531.4173775,
+                "finished_at": 1797938531.4674716,
+                "worker_pid": 235,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0569405555725098
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938529.361071,
+                "started_at": 1797938531.4189467,
+                "finished_at": 1797938531.4690433,
+                "worker_pid": 233,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.057875633239746
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938529.3617816,
+                "started_at": 1797938531.4714265,
+                "finished_at": 1797938531.521532,
+                "worker_pid": 235,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.109644889831543
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938529.3624778,
+                "started_at": 1797938531.4731047,
+                "finished_at": 1797938531.5232081,
+                "worker_pid": 233,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1106269359588623
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938529.36315,
+                "started_at": 1797938531.4746184,
+                "finished_at": 1797938531.5247421,
+                "worker_pid": 232,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.111468553543091
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938529.3638346,
+                "started_at": 1797938531.5254467,
+                "finished_at": 1797938531.5755641,
+                "worker_pid": 235,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.161612033843994
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "drain": 2.334,
+            "short_p50_wait": 0.246,
+            "short_max_wait": 2.163,
+            "tasks_per_node": {
+              "singleA": 20
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938535.3270266,
+                "started_at": 1797938535.3312285,
+                "finished_at": 1797938537.3313456,
+                "worker_pid": 242,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0042018890380859375
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938535.3282752,
+                "started_at": 1797938535.3312607,
+                "finished_at": 1797938535.381374,
+                "worker_pid": 240,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0029854774475097656
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938535.3288646,
+                "started_at": 1797938535.3325858,
+                "finished_at": 1797938535.382675,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.0037212371826171875
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938535.3296602,
+                "started_at": 1797938535.3335984,
+                "finished_at": 1797938535.3836899,
+                "worker_pid": 239,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.003938198089599609
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938535.330575,
+                "started_at": 1797938535.3903623,
+                "finished_at": 1797938537.3904665,
+                "worker_pid": 240,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.05978727340698242
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938535.3312573,
+                "started_at": 1797938535.3914857,
+                "finished_at": 1797938535.4415865,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06022834777832031
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938535.3318121,
+                "started_at": 1797938535.3926113,
+                "finished_at": 1797938535.4427066,
+                "worker_pid": 239,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.06079912185668945
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938535.3323994,
+                "started_at": 1797938535.445319,
+                "finished_at": 1797938535.4954293,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11291956901550293
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938535.3329544,
+                "started_at": 1797938535.446768,
+                "finished_at": 1797938537.4468656,
+                "worker_pid": 239,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.11381363868713379
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938535.333598,
+                "started_at": 1797938535.4991944,
+                "finished_at": 1797938535.549283,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.16559648513793945
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938535.3341963,
+                "started_at": 1797938535.5531833,
+                "finished_at": 1797938535.6032772,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.21898698806762695
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938535.3347843,
+                "started_at": 1797938535.6069791,
+                "finished_at": 1797938535.6570754,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.27219486236572266
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938535.3354623,
+                "started_at": 1797938535.660949,
+                "finished_at": 1797938537.6610734,
+                "worker_pid": 241,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 0.3254866600036621
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938535.3360727,
+                "started_at": 1797938537.339575,
+                "finished_at": 1797938537.3896968,
+                "worker_pid": 242,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.003502368927002
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938535.336672,
+                "started_at": 1797938537.3943942,
+                "finished_at": 1797938537.4445193,
+                "worker_pid": 242,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.0577220916748047
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938535.3372679,
+                "started_at": 1797938537.395855,
+                "finished_at": 1797938537.445954,
+                "worker_pid": 240,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.058587074279785
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938535.3378525,
+                "started_at": 1797938537.448385,
+                "finished_at": 1797938537.4984918,
+                "worker_pid": 242,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.110532522201538
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938535.3384414,
+                "started_at": 1797938537.4503279,
+                "finished_at": 1797938537.5004191,
+                "worker_pid": 240,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.111886501312256
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938535.3390148,
+                "started_at": 1797938537.4516256,
+                "finished_at": 1797938537.5017157,
+                "worker_pid": 239,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.1126108169555664
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938535.3396697,
+                "started_at": 1797938537.5027366,
+                "finished_at": 1797938537.5528588,
+                "worker_pid": 242,
+                "worker_node": "singleA@7a7729a18071",
+                "wait": 2.163066864013672
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "drain_median": 2.335,
+          "short_p50_wait_median": 0.246,
+          "short_max_wait_median": 2.162
+        }
+      }
+    },
+    "scale_out": {
+      "prefetch_4": {
+        "runs": [
+          {
+            "run": 1,
+            "drain": 8.169,
+            "short_p50_wait": 7.733,
+            "short_max_wait": 7.809,
+            "tasks_per_node": {
+              "scaleA": 16,
+              "scaleB": 4
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938541.3075676,
+                "started_at": 1797938541.310853,
+                "finished_at": 1797938549.3109753,
+                "worker_pid": 254,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0032854080200195312
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938541.3086615,
+                "started_at": 1797938541.3122184,
+                "finished_at": 1797938549.3123302,
+                "worker_pid": 250,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.003556966781616211
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938541.3097308,
+                "started_at": 1797938541.313356,
+                "finished_at": 1797938549.3134658,
+                "worker_pid": 252,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.003625154495239258
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938541.3104482,
+                "started_at": 1797938541.3144217,
+                "finished_at": 1797938549.3145444,
+                "worker_pid": 248,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.003973484039306641
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938541.6112092,
+                "started_at": 1797938549.3192205,
+                "finished_at": 1797938549.3693411,
+                "worker_pid": 254,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.7080113887786865
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938541.6125503,
+                "started_at": 1797938549.3192432,
+                "finished_at": 1797938549.3693411,
+                "worker_pid": 250,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.706692934036255
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938541.6131494,
+                "started_at": 1797938549.3202052,
+                "finished_at": 1797938549.3702984,
+                "worker_pid": 252,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.7070558071136475
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938541.6137464,
+                "started_at": 1797938549.3202422,
+                "finished_at": 1797938549.3703406,
+                "worker_pid": 248,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.706495761871338
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938541.6143532,
+                "started_at": 1797938549.372469,
+                "finished_at": 1797938549.4225786,
+                "worker_pid": 254,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.758115768432617
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938541.6150193,
+                "started_at": 1797938549.3725302,
+                "finished_at": 1797938549.4226367,
+                "worker_pid": 250,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.7575109004974365
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938541.6156945,
+                "started_at": 1797938549.3736243,
+                "finished_at": 1797938549.4237504,
+                "worker_pid": 252,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.757929801940918
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938541.6162815,
+                "started_at": 1797938549.3736577,
+                "finished_at": 1797938549.4237826,
+                "worker_pid": 248,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.757376194000244
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938541.6168656,
+                "started_at": 1797938549.4254055,
+                "finished_at": 1797938549.4755125,
+                "worker_pid": 254,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808539867401123
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938541.617424,
+                "started_at": 1797938549.4254603,
+                "finished_at": 1797938549.4755876,
+                "worker_pid": 250,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.8080363273620605
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938541.6180158,
+                "started_at": 1797938549.4263277,
+                "finished_at": 1797938549.4764528,
+                "worker_pid": 252,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808311939239502
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938541.6185987,
+                "started_at": 1797938549.426374,
+                "finished_at": 1797938549.476465,
+                "worker_pid": 248,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.807775259017944
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938541.619201,
+                "started_at": 1797938542.2334278,
+                "finished_at": 1797938542.2835546,
+                "worker_pid": 255,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6142268180847168
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938541.6198046,
+                "started_at": 1797938542.235005,
+                "finished_at": 1797938542.285112,
+                "worker_pid": 251,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6152002811431885
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938541.620413,
+                "started_at": 1797938542.2362027,
+                "finished_at": 1797938542.2863271,
+                "worker_pid": 253,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6157896518707275
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938541.6210625,
+                "started_at": 1797938542.2374716,
+                "finished_at": 1797938542.287574,
+                "worker_pid": 249,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6164090633392334
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "drain": 8.169,
+            "short_p50_wait": 7.733,
+            "short_max_wait": 7.809,
+            "tasks_per_node": {
+              "scaleA": 16,
+              "scaleB": 4
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938555.2851884,
+                "started_at": 1797938555.2892346,
+                "finished_at": 1797938563.2893438,
+                "worker_pid": 268,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004046201705932617
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938555.2863445,
+                "started_at": 1797938555.289231,
+                "finished_at": 1797938563.2893546,
+                "worker_pid": 264,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.002886533737182617
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938555.2869875,
+                "started_at": 1797938555.2913353,
+                "finished_at": 1797938563.2914371,
+                "worker_pid": 266,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004347801208496094
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938555.2876315,
+                "started_at": 1797938555.2913344,
+                "finished_at": 1797938563.2914503,
+                "worker_pid": 262,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.003702878952026367
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938555.5883737,
+                "started_at": 1797938563.297037,
+                "finished_at": 1797938563.3472364,
+                "worker_pid": 268,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.70866322517395
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938555.5898457,
+                "started_at": 1797938563.297062,
+                "finished_at": 1797938563.3472269,
+                "worker_pid": 264,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.707216262817383
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938555.590467,
+                "started_at": 1797938563.2982595,
+                "finished_at": 1797938563.3483748,
+                "worker_pid": 266,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.707792520523071
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938555.591067,
+                "started_at": 1797938563.2982907,
+                "finished_at": 1797938563.3483865,
+                "worker_pid": 262,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.707223653793335
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938555.5916748,
+                "started_at": 1797938563.3501143,
+                "finished_at": 1797938563.4002132,
+                "worker_pid": 268,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.758439540863037
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938555.5922942,
+                "started_at": 1797938563.3501465,
+                "finished_at": 1797938563.4002647,
+                "worker_pid": 264,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.75785231590271
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938555.5929053,
+                "started_at": 1797938563.3513513,
+                "finished_at": 1797938563.401458,
+                "worker_pid": 266,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.758445978164673
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938555.5936396,
+                "started_at": 1797938563.3513908,
+                "finished_at": 1797938563.401486,
+                "worker_pid": 262,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.757751226425171
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938555.5942388,
+                "started_at": 1797938563.4031873,
+                "finished_at": 1797938563.4532964,
+                "worker_pid": 268,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808948516845703
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938555.594836,
+                "started_at": 1797938563.4032137,
+                "finished_at": 1797938563.4533167,
+                "worker_pid": 264,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808377742767334
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938555.5954585,
+                "started_at": 1797938563.4043396,
+                "finished_at": 1797938563.454438,
+                "worker_pid": 266,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808881044387817
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938555.5960536,
+                "started_at": 1797938563.4043763,
+                "finished_at": 1797938563.4545057,
+                "worker_pid": 262,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.8083226680755615
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938555.5965896,
+                "started_at": 1797938556.205205,
+                "finished_at": 1797938556.255335,
+                "worker_pid": 269,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6086153984069824
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938555.5971806,
+                "started_at": 1797938556.2065222,
+                "finished_at": 1797938556.2566268,
+                "worker_pid": 265,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6093416213989258
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938555.5977623,
+                "started_at": 1797938556.2078507,
+                "finished_at": 1797938556.257953,
+                "worker_pid": 267,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6100883483886719
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938555.5983298,
+                "started_at": 1797938556.2090287,
+                "finished_at": 1797938556.2591505,
+                "worker_pid": 263,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.610698938369751
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "drain": 8.17,
+            "short_p50_wait": 7.734,
+            "short_max_wait": 7.809,
+            "tasks_per_node": {
+              "scaleA": 16,
+              "scaleB": 4
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938569.2515438,
+                "started_at": 1797938569.2551167,
+                "finished_at": 1797938577.2552707,
+                "worker_pid": 283,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0035729408264160156
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938569.2527862,
+                "started_at": 1797938569.2565124,
+                "finished_at": 1797938577.2566073,
+                "worker_pid": 278,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0037262439727783203
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938569.2535539,
+                "started_at": 1797938569.257812,
+                "finished_at": 1797938577.2579367,
+                "worker_pid": 280,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004258155822753906
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938569.2542872,
+                "started_at": 1797938569.2590559,
+                "finished_at": 1797938577.2591717,
+                "worker_pid": 277,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0047686100006103516
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938569.5551631,
+                "started_at": 1797938577.2646902,
+                "finished_at": 1797938577.3148034,
+                "worker_pid": 283,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.709527015686035
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938569.5567083,
+                "started_at": 1797938577.2647548,
+                "finished_at": 1797938577.3148477,
+                "worker_pid": 278,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.7080464363098145
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938569.5573819,
+                "started_at": 1797938577.2647414,
+                "finished_at": 1797938577.3148243,
+                "worker_pid": 280,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.707359552383423
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938569.5580654,
+                "started_at": 1797938577.2657423,
+                "finished_at": 1797938577.315841,
+                "worker_pid": 277,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.707676887512207
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938569.5587385,
+                "started_at": 1797938577.317394,
+                "finished_at": 1797938577.3674986,
+                "worker_pid": 283,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.758655548095703
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938569.5594788,
+                "started_at": 1797938577.3174202,
+                "finished_at": 1797938577.367515,
+                "worker_pid": 280,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.757941484451294
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938569.5600781,
+                "started_at": 1797938577.31829,
+                "finished_at": 1797938577.368403,
+                "worker_pid": 278,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.758211851119995
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938569.5607297,
+                "started_at": 1797938577.3183265,
+                "finished_at": 1797938577.3684165,
+                "worker_pid": 277,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.757596731185913
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938569.5614054,
+                "started_at": 1797938577.3701017,
+                "finished_at": 1797938577.4202166,
+                "worker_pid": 283,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808696269989014
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938569.5620592,
+                "started_at": 1797938577.3701305,
+                "finished_at": 1797938577.4202282,
+                "worker_pid": 280,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.8080713748931885
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938569.5627236,
+                "started_at": 1797938577.3709493,
+                "finished_at": 1797938577.4210358,
+                "worker_pid": 278,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.808225631713867
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938569.5633907,
+                "started_at": 1797938577.3709886,
+                "finished_at": 1797938577.4210868,
+                "worker_pid": 277,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 7.807597875595093
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938569.5639753,
+                "started_at": 1797938570.1731873,
+                "finished_at": 1797938570.223317,
+                "worker_pid": 282,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6092119216918945
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938569.5646017,
+                "started_at": 1797938570.1744394,
+                "finished_at": 1797938570.2245317,
+                "worker_pid": 279,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6098377704620361
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938569.5651808,
+                "started_at": 1797938570.175577,
+                "finished_at": 1797938570.2256925,
+                "worker_pid": 281,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.610396146774292
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938569.565825,
+                "started_at": 1797938570.1766896,
+                "finished_at": 1797938570.2268002,
+                "worker_pid": 276,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6108646392822266
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "drain_median": 8.169,
+          "short_p50_wait_median": 7.733,
+          "short_max_wait_median": 7.809
+        }
+      },
+      "prefetch_1_fair": {
+        "runs": [
+          {
+            "run": 1,
+            "drain": 8.008,
+            "short_p50_wait": 0.686,
+            "short_max_wait": 0.766,
+            "tasks_per_node": {
+              "scaleA": 4,
+              "scaleB": 16
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938583.2312264,
+                "started_at": 1797938583.2351804,
+                "finished_at": 1797938591.2352793,
+                "worker_pid": 296,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0039539337158203125
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938583.2330863,
+                "started_at": 1797938583.2363546,
+                "finished_at": 1797938591.236445,
+                "worker_pid": 292,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0032682418823242188
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938583.2338486,
+                "started_at": 1797938583.2375503,
+                "finished_at": 1797938591.237677,
+                "worker_pid": 294,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0037016868591308594
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938583.2345371,
+                "started_at": 1797938583.2387533,
+                "finished_at": 1797938591.2388532,
+                "worker_pid": 290,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004216194152832031
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938583.5353582,
+                "started_at": 1797938584.1380422,
+                "finished_at": 1797938584.1881697,
+                "worker_pid": 297,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6026840209960938
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938583.5365815,
+                "started_at": 1797938584.1383617,
+                "finished_at": 1797938584.1884615,
+                "worker_pid": 293,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6017801761627197
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938583.5372975,
+                "started_at": 1797938584.1405098,
+                "finished_at": 1797938584.1906202,
+                "worker_pid": 295,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6032123565673828
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938583.538037,
+                "started_at": 1797938584.140487,
+                "finished_at": 1797938584.1906123,
+                "worker_pid": 291,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.602449893951416
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938583.5387053,
+                "started_at": 1797938584.1984427,
+                "finished_at": 1797938584.2485495,
+                "worker_pid": 297,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6597373485565186
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938583.5394742,
+                "started_at": 1797938584.1984801,
+                "finished_at": 1797938584.2485795,
+                "worker_pid": 293,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.659005880355835
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938583.5401316,
+                "started_at": 1797938584.2003608,
+                "finished_at": 1797938584.2504778,
+                "worker_pid": 295,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6602292060852051
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938583.540779,
+                "started_at": 1797938584.20152,
+                "finished_at": 1797938584.2516215,
+                "worker_pid": 291,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.660740852355957
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938583.5414226,
+                "started_at": 1797938584.2541487,
+                "finished_at": 1797938584.304249,
+                "worker_pid": 297,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7127261161804199
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938583.5425496,
+                "started_at": 1797938584.254183,
+                "finished_at": 1797938584.3042831,
+                "worker_pid": 293,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7116334438323975
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938583.5433555,
+                "started_at": 1797938584.2568927,
+                "finished_at": 1797938584.3069932,
+                "worker_pid": 295,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7135372161865234
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938583.5441258,
+                "started_at": 1797938584.2569792,
+                "finished_at": 1797938584.3070824,
+                "worker_pid": 291,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7128534317016602
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938583.5448205,
+                "started_at": 1797938584.3086674,
+                "finished_at": 1797938584.358761,
+                "worker_pid": 297,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7638468742370605
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938583.5455067,
+                "started_at": 1797938584.3098717,
+                "finished_at": 1797938584.3599663,
+                "worker_pid": 293,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7643649578094482
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938583.5461996,
+                "started_at": 1797938584.3125598,
+                "finished_at": 1797938584.3626528,
+                "worker_pid": 295,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7663602828979492
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938583.5468793,
+                "started_at": 1797938584.3126216,
+                "finished_at": 1797938584.3627117,
+                "worker_pid": 291,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.765742301940918
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "drain": 8.007,
+            "short_p50_wait": 0.7,
+            "short_max_wait": 0.78,
+            "tasks_per_node": {
+              "scaleA": 4,
+              "scaleB": 16
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938597.253697,
+                "started_at": 1797938597.257236,
+                "finished_at": 1797938605.2573726,
+                "worker_pid": 310,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0035390853881835938
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938597.2548938,
+                "started_at": 1797938597.258546,
+                "finished_at": 1797938605.2586653,
+                "worker_pid": 307,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.003652334213256836
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938597.255679,
+                "started_at": 1797938597.2596972,
+                "finished_at": 1797938605.259812,
+                "worker_pid": 309,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004018306732177734
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938597.2564585,
+                "started_at": 1797938597.2607818,
+                "finished_at": 1797938605.260899,
+                "worker_pid": 305,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004323244094848633
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938597.557346,
+                "started_at": 1797938598.1743164,
+                "finished_at": 1797938598.2244549,
+                "worker_pid": 311,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6169703006744385
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938597.5585895,
+                "started_at": 1797938598.175599,
+                "finished_at": 1797938598.2257016,
+                "worker_pid": 306,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6170096397399902
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938597.5593636,
+                "started_at": 1797938598.1767645,
+                "finished_at": 1797938598.226871,
+                "worker_pid": 308,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6174008846282959
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938597.5603132,
+                "started_at": 1797938598.1778276,
+                "finished_at": 1797938598.2279375,
+                "worker_pid": 304,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6175143718719482
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938597.561052,
+                "started_at": 1797938598.2344525,
+                "finished_at": 1797938598.284576,
+                "worker_pid": 311,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6734004020690918
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938597.5616658,
+                "started_at": 1797938598.2357953,
+                "finished_at": 1797938598.2859144,
+                "worker_pid": 306,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6741294860839844
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938597.5622492,
+                "started_at": 1797938598.2368202,
+                "finished_at": 1797938598.2869482,
+                "worker_pid": 308,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6745710372924805
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938597.5629108,
+                "started_at": 1797938598.2378457,
+                "finished_at": 1797938598.2879398,
+                "worker_pid": 304,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6749348640441895
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938597.5634873,
+                "started_at": 1797938598.2887871,
+                "finished_at": 1797938598.3388886,
+                "worker_pid": 311,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7252998352050781
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938597.5641024,
+                "started_at": 1797938598.290807,
+                "finished_at": 1797938598.3409185,
+                "worker_pid": 306,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7267045974731445
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938597.5646942,
+                "started_at": 1797938598.2922385,
+                "finished_at": 1797938598.3424175,
+                "worker_pid": 308,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7275443077087402
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938597.565259,
+                "started_at": 1797938598.2932827,
+                "finished_at": 1797938598.3433728,
+                "worker_pid": 304,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7280237674713135
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938597.5658207,
+                "started_at": 1797938598.3425107,
+                "finished_at": 1797938598.392634,
+                "worker_pid": 311,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7766900062561035
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938597.5663824,
+                "started_at": 1797938598.3445096,
+                "finished_at": 1797938598.3946004,
+                "worker_pid": 306,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7781271934509277
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938597.566946,
+                "started_at": 1797938598.346237,
+                "finished_at": 1797938598.3963325,
+                "worker_pid": 308,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7792909145355225
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938597.5675216,
+                "started_at": 1797938598.3472836,
+                "finished_at": 1797938598.3973837,
+                "worker_pid": 304,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7797620296478271
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "drain": 8.007,
+            "short_p50_wait": 0.702,
+            "short_max_wait": 0.782,
+            "tasks_per_node": {
+              "scaleB": 16,
+              "scaleA": 4
+            },
+            "tasks": [
+              {
+                "label": "L1",
+                "kind": "long",
+                "enqueued_at": 1797938611.2264118,
+                "started_at": 1797938611.2312102,
+                "finished_at": 1797938619.2313495,
+                "worker_pid": 325,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004798412322998047
+              },
+              {
+                "label": "L2",
+                "kind": "long",
+                "enqueued_at": 1797938611.2276907,
+                "started_at": 1797938611.2312374,
+                "finished_at": 1797938619.2313495,
+                "worker_pid": 321,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.0035467147827148438
+              },
+              {
+                "label": "L3",
+                "kind": "long",
+                "enqueued_at": 1797938611.2286818,
+                "started_at": 1797938611.2326229,
+                "finished_at": 1797938619.2327352,
+                "worker_pid": 323,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.003941059112548828
+              },
+              {
+                "label": "L4",
+                "kind": "long",
+                "enqueued_at": 1797938611.2294562,
+                "started_at": 1797938611.2336955,
+                "finished_at": 1797938619.2338417,
+                "worker_pid": 319,
+                "worker_node": "scaleA@7a7729a18071",
+                "wait": 0.004239320755004883
+              },
+              {
+                "label": "S1",
+                "kind": "short",
+                "enqueued_at": 1797938611.53028,
+                "started_at": 1797938612.1486251,
+                "finished_at": 1797938612.1987364,
+                "worker_pid": 324,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6183450222015381
+              },
+              {
+                "label": "S2",
+                "kind": "short",
+                "enqueued_at": 1797938611.531575,
+                "started_at": 1797938612.1486154,
+                "finished_at": 1797938612.1987367,
+                "worker_pid": 320,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6170403957366943
+              },
+              {
+                "label": "S3",
+                "kind": "short",
+                "enqueued_at": 1797938611.5322573,
+                "started_at": 1797938612.1498954,
+                "finished_at": 1797938612.2000122,
+                "worker_pid": 322,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.617638111114502
+              },
+              {
+                "label": "S4",
+                "kind": "short",
+                "enqueued_at": 1797938611.5328968,
+                "started_at": 1797938612.1509166,
+                "finished_at": 1797938612.201033,
+                "worker_pid": 318,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6180198192596436
+              },
+              {
+                "label": "S5",
+                "kind": "short",
+                "enqueued_at": 1797938611.5335288,
+                "started_at": 1797938612.2084296,
+                "finished_at": 1797938612.2585368,
+                "worker_pid": 324,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6749007701873779
+              },
+              {
+                "label": "S6",
+                "kind": "short",
+                "enqueued_at": 1797938611.5341508,
+                "started_at": 1797938612.208468,
+                "finished_at": 1797938612.258576,
+                "worker_pid": 320,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6743171215057373
+              },
+              {
+                "label": "S7",
+                "kind": "short",
+                "enqueued_at": 1797938611.5347705,
+                "started_at": 1797938612.2106702,
+                "finished_at": 1797938612.2607868,
+                "worker_pid": 322,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6758997440338135
+              },
+              {
+                "label": "S8",
+                "kind": "short",
+                "enqueued_at": 1797938611.5354283,
+                "started_at": 1797938612.2107103,
+                "finished_at": 1797938612.260816,
+                "worker_pid": 318,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.6752820014953613
+              },
+              {
+                "label": "S9",
+                "kind": "short",
+                "enqueued_at": 1797938611.5360522,
+                "started_at": 1797938612.264422,
+                "finished_at": 1797938612.3145275,
+                "worker_pid": 324,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7283697128295898
+              },
+              {
+                "label": "S10",
+                "kind": "short",
+                "enqueued_at": 1797938611.5366642,
+                "started_at": 1797938612.264482,
+                "finished_at": 1797938612.3145826,
+                "worker_pid": 320,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7278177738189697
+              },
+              {
+                "label": "S11",
+                "kind": "short",
+                "enqueued_at": 1797938611.5372784,
+                "started_at": 1797938612.2663405,
+                "finished_at": 1797938612.3164332,
+                "worker_pid": 322,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7290620803833008
+              },
+              {
+                "label": "S12",
+                "kind": "short",
+                "enqueued_at": 1797938611.538033,
+                "started_at": 1797938612.2671866,
+                "finished_at": 1797938612.3172874,
+                "worker_pid": 318,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7291536331176758
+              },
+              {
+                "label": "S13",
+                "kind": "short",
+                "enqueued_at": 1797938611.5386622,
+                "started_at": 1797938612.3198938,
+                "finished_at": 1797938612.3699977,
+                "worker_pid": 324,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7812316417694092
+              },
+              {
+                "label": "S14",
+                "kind": "short",
+                "enqueued_at": 1797938611.5393271,
+                "started_at": 1797938612.3199327,
+                "finished_at": 1797938612.3700578,
+                "worker_pid": 320,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7806055545806885
+              },
+              {
+                "label": "S15",
+                "kind": "short",
+                "enqueued_at": 1797938611.539946,
+                "started_at": 1797938612.321635,
+                "finished_at": 1797938612.3717344,
+                "worker_pid": 322,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.781688928604126
+              },
+              {
+                "label": "S16",
+                "kind": "short",
+                "enqueued_at": 1797938611.540555,
+                "started_at": 1797938612.3226821,
+                "finished_at": 1797938612.3727765,
+                "worker_pid": 318,
+                "worker_node": "scaleB@7a7729a18071",
+                "wait": 0.7821271419525146
+              }
+            ]
+          }
+        ],
+        "aggregates": {
+          "drain_median": 8.007,
+          "short_p50_wait_median": 0.7,
+          "short_max_wait_median": 0.78
+        }
+      }
+    }
+  }
+}

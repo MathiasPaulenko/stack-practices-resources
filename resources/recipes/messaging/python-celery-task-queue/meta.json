@@ -6,14 +6,31 @@
   "type": "recipes",
   "topic": "messaging",
   "slug": "python-celery-task-queue",
-  "source_urls": ["https://stackpractices.com/recipes/python-celery-task-queue/"],
+  "source_urls": [
+    "https://stackpractices.com/recipes/python-celery-task-queue/"
+  ],
   "language": "en",
-  "tags": ["python", "celery", "redis", "task-queue", "background-jobs"],
+  "tags": [
+    "python",
+    "celery",
+    "redis",
+    "task-queue",
+    "background-jobs"
+  ],
   "files": [
     "celery_app.py",
     "tasks.py",
     "test_workflow.py",
-    "simulate_prefetch_benchmark.py",
+    "bench_tasks.py",
+    "measure_prefetch_real.py",
+    "measure_result_memory.py",
+    "prefetch-real-results.json",
+    "result-memory-results.json",
+    "render_prefetch_svgs.py",
+    "python-celery-prefetch-hoarding.svg",
+    "python-celery-prefetch-hoarding-mobile.svg",
+    "python-celery-prefetch-hoarding.es.svg",
+    "python-celery-prefetch-hoarding-mobile.es.svg",
     "README.md",
     "README.es.md"
   ]

@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "date": "2026-12-22",
+    "celery_version": "5.7.0",
+    "redis_version": "8.12.2",
+    "tasks_per_arm": 2000,
+    "measurement": "redis INFO memory + DBSIZE on backend DB 1 before/after each arm"
+  },
+  "arms": {
+    "with_results": {
+      "before": {
+        "dbsize": 0,
+        "used_memory": 2408320,
+        "used_memory_human": "2.30M"
+      },
+      "after": {
+        "dbsize": 2000,
+        "used_memory": 3079808,
+        "used_memory_human": "2.94M"
+      }
+    },
+    "ignore_result": {
+      "before": {
+        "dbsize": 0,
+        "used_memory": 2447400,
+        "used_memory_human": "2.33M"
+      },
+      "after": {
+        "dbsize": 0,
+        "used_memory": 2447328,
+        "used_memory_human": "2.33M"
+      }
+    }
+  }
+}

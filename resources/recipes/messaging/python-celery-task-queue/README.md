@@ -8,7 +8,12 @@ Runnable production files accompanying the recipe
 | `celery_app.py` | Production Celery app: Redis broker DB 0, backend DB 1, `visibility_timeout=43200`, `worker_prefetch_multiplier=1`, `acks_late=True`, task annotations for retries, and Beat schedules. |
 | `tasks.py` | Production task definitions: `send_email` with exponential backoff and jitter, `process_audit_log` with `ignore_result=True`, `generate_report`, `send_report_email` (chain target), and `summarize_reports` (chord callback). |
 | `test_workflow.py` | Standalone verification test suite running in eager mode: validates Celery configuration flags, task execution, sequential chains, and parallel chords. |
-| `simulate_prefetch_benchmark.py` | Discrete-event benchmark verifying the latency impact of `worker_prefetch_multiplier=4` vs `worker_prefetch_multiplier=1`. |
+| `bench_tasks.py` | Minimal Celery app for the measurement lab: tasks record their own execution windows and worker node identity inside the task body. |
+| `measure_prefetch_real.py` | Real prefetch hoarding measurement: runs the batch through live Celery workers backed by Redis and writes `prefetch-real-results.json`. Two experiments — single-instance control (no starvation inside one worker) and clogged-instance scale-out (the real hoarding hazard). |
+| `measure_result_memory.py` | Real result-backend memory measurement: 2,000 tasks with results vs `ignore_result=True`, writing `result-memory-results.json`. |
+| `prefetch-real-results.json` | Versioned dataset of the prefetch measurement (median of 3 runs per scenario, Celery 5.7.0, Redis 8.12). |
+| `result-memory-results.json` | Versioned dataset of the memory measurement (336 bytes per result key, zero growth with `ignore_result`). |
+| `render_prefetch_svgs.py` | Regenerates the hoarding timeline SVGs (desktop/mobile, EN/ES) strictly from the dataset — zero hardcoded measurement literals. |
 
 ## Quick Start
 
@@ -25,11 +30,26 @@ docker run -d --name redis-celery -p 6379:6379 redis:alpine
 python test_workflow.py
 ```
 
-### 3. Run the prefetch starvation benchmark
+### 3. Reproduce the prefetch hoarding measurement (Docker lab)
 
 ```bash
-python simulate_prefetch_benchmark.py
+docker network create celery-bench-net
+docker run -d --name bench-redis --network celery-bench-net redis:alpine
+docker run -d --name bench-lab --network celery-bench-net -v "%cd%:/lab" python:3.13-alpine sleep infinity
+docker exec bench-lab pip install 'celery[redis]'
+docker exec -e REDIS_HOST=bench-redis bench-lab python /lab/measure_prefetch_real.py
+docker exec -e REDIS_HOST=bench-redis bench-lab python /lab/measure_result_memory.py
 ```
+
+The measurement scripts write `prefetch-real-results.json` and
+`result-memory-results.json`; `python render_prefetch_svgs.py` rebuilds the
+timeline SVGs from the dataset.
+
+Note: the retired `simulate_prefetch_benchmark.py` was removed after the real
+measurement falsified its model — inside one worker instance prefetched
+messages are not pinned to child processes, so the starvation it simulated
+does not exist in Celery 5.x. The hoarding hazard is cross-instance, and only
+the live measurement captures it.
 
 ### 4. Start Worker and Beat in production
 
