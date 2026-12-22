@@ -1,0 +1,50 @@
+{
+  "sessions": {
+    "inspection": [
+      {
+        "cmd": "redis-cli -n 0 llen reports",
+        "stdout": "50"
+      },
+      {
+        "cmd": "celery -A celery_app inspect active",
+        "stdout": "->  celery@e3d87d925169: OK\n    * {'id': '9795af91-7221-42d3-9db0-f80c9cf69087', 'name': 'tasks.generate_report', 'args': ['backfill', {'id': 'bf-13'}], 'kwargs': {}, 'type': 'tasks.generate_report', 'hostname': 'celery@e3d87d925169', 'time_start': 1797940062.2437844, 'acknowledged': False, 'delivery_info': {'exchange': '', 'routing_key': 'reports', 'priority': 0, 'redelivered': False}, 'worker_pid': 468}\n    * {'id': '8ba71154-d2ef-481c-952c-7b2f205a1016', 'name': 'tasks.generate_report', 'args': ['backfill', {'id': 'bf-12'}], 'kwargs': {}, 'type': 'tasks.generate_report', 'hostname': 'celery@e3d87d925169', 'time_start': 1797940062.2419386, 'acknowledged': False, 'delivery_info': {'exchange': '', 'routing_key': 'reports', 'priority': 0, 'redelivered': False}, 'worker_pid': 467}\n\n1 node online."
+      },
+      {
+        "cmd": "celery -A celery_app inspect reserved",
+        "stdout": "->  celery@e3d87d925169: OK\n    * {'id': 'f506714a-ffec-4bcd-83f0-a4582d4a854c', 'name': 'tasks.generate_report', 'args': ['backfill', {'id': 'bf-38'}], 'kwargs': {}, 'type': 'tasks.generate_report', 'hostname': 'celery@e3d87d925169', 'time_start': None, 'acknowledged': False, 'delivery_info': {'exchange': '', 'routing_key': 'reports', 'priority': 0, 'redelivered': False}, 'worker_pid': None}\n\n1 node online."
+      },
+      {
+        "cmd": "redis-cli -n 1 DBSIZE",
+        "stdout": "67"
+      },
+      {
+        "cmd": "redis-cli -n 1 --scan --pattern 'celery-task-meta-*' | wc -l",
+        "stdout": "66"
+      }
+    ],
+    "chord_failure": {
+      "dispatch": "chord(group(generate_report.s(...), generate_report.s(...), exploding_report.s('quarterly')))(summarize_reports.s('admin@example.com'))",
+      "repl": [
+        {
+          "cmd": ">>> res.state",
+          "stdout": "'FAILURE'"
+        },
+        {
+          "cmd": ">>> res.result",
+          "stdout": "ChordError(\"Dependency fe4c7b95-032b-4b32-b06c-e3fed09d0a7b raised ValueError('boom-quarterly')\")"
+        },
+        {
+          "cmd": ">>> print(res.traceback)",
+          "stdout": "celery.exceptions.ChordError: Dependency fe4c7b95-032b-4b32-b06c-e3fed09d0a7b raised ValueError('boom-quarterly')"
+        }
+      ],
+      "worker_log_excerpt": [
+        "[2026-12-22 11:47:45,687: ERROR/ForkPoolWorker-2] Task capture_tasks.exploding_report[fe4c7b95-032b-4b32-b06c-e3fed09d0a7b] raised unexpected: ValueError('boom-quarterly')",
+        "ValueError: boom-quarterly",
+        "[2026-12-22 11:47:45,793: ERROR/ForkPoolWorker-2] Chord 'cc5cf74b-5868-4a7e-9164-c4a12b803f2d' raised: ChordError(\"Dependency fe4c7b95-032b-4b32-b06c-e3fed09d0a7b raised ValueError('boom-quarterly')\")",
+        "ValueError: boom-quarterly",
+        "celery.exceptions.ChordError: Dependency fe4c7b95-032b-4b32-b06c-e3fed09d0a7b raised ValueError('boom-quarterly')"
+      ]
+    }
+  }
+}

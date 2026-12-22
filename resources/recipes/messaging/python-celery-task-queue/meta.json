@@ -32,6 +32,16 @@
     "python-celery-prefetch-hoarding.es.svg",
     "python-celery-prefetch-hoarding-mobile.es.svg",
     "README.md",
-    "README.es.md"
+    "README.es.md",
+    "capture_tasks.py",
+    "capture_live_evidence.py",
+    "render_live_gifs.py",
+    "results/live-capture.json",
+    "results/celery-redis-inspection-live.gif",
+    "results/celery-redis-inspection-live.es.gif",
+    "results/celery-chord-failure-live.gif",
+    "results/celery-chord-failure-live.es.gif",
+    "results/celery-flower-dashboard.png",
+    "results/celery-flower-tasks.png"
   ]
 }

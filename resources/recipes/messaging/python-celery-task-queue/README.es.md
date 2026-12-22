@@ -14,6 +14,11 @@ Archivos ejecutables de producción que acompañan a la receta
 | `prefetch-real-results.json` | Dataset versionado de la medición de prefetch (mediana de 3 corridas por escenario, Celery 5.7.0, Redis 8.12). |
 | `result-memory-results.json` | Dataset versionado de la medición de memoria (336 bytes por clave de resultado, crecimiento cero con `ignore_result`). |
 | `render_prefetch_svgs.py` | Regenera los SVG de timeline del acaparamiento (desktop/móvil, EN/ES) estrictamente desde el dataset — cero literales de medición hardcodeados. |
+| `capture_tasks.py` | Módulo de soporte para la captura de evidencia (no es arnés de producción): importa todas las tareas de producción y añade `exploding_report`, la tarea deliberadamente fallida del experimento de chord. |
+| `capture_live_evidence.py` | Captura salida verbatim de comandos contra un despliegue en vivo (backlog, `inspect active`/`reserved`, conteo de claves de resultados, estados del chord fallido y líneas del log del worker) en `results/live-capture.json`. Corre dentro del lab Docker. |
+| `render_live_gifs.py` | Regenera las reproducciones animadas de terminal (`celery-redis-inspection-live*.gif`, `celery-chord-failure-live*.gif`, EN/ES) estrictamente desde `results/live-capture.json`, con paso de optimización inter-frame lossless de ffmpeg. |
+| `results/live-capture.json` | Dataset versionado de captura verbatim: stdout real de cada comando mostrado en las reproducciones. |
+| `results/celery-flower-dashboard.png` / `results/celery-flower-tasks.png` | Capturas reales de Flower con este arnés corriendo en Docker y eventos habilitados — el historial muestra la fila roja de `exploding_report` del chord fallido. |
 
 ## Inicio Rápido
 
@@ -44,6 +49,21 @@ docker exec -e REDIS_HOST=bench-redis bench-lab python /lab/measure_result_memor
 Los scripts de medición escriben `prefetch-real-results.json` y
 `result-memory-results.json`; `python render_prefetch_svgs.py` reconstruye
 los SVG de timeline desde el dataset.
+
+### 3b. Reproducir las capturas de terminal en vivo
+
+Con el mismo lab corriendo, la captura de evidencia arranca un worker con `-E`
+(eventos de tarea para Flower), dispara cargas reales y graba salida verbatim:
+
+```bash
+docker exec bench-lab python /lab/capture_live_evidence.py
+python render_live_gifs.py   # en el host: necesita Pillow y ffmpeg
+```
+
+Flower mismo es un comando contra el mismo broker
+(`celery -A celery_app flower --port=5555`); las capturas PNG en `results/`
+se tomaron con un lote de chains y chords más un chord deliberadamente
+fallido en vuelo.
 
 Nota: el retirado `simulate_prefetch_benchmark.py` fue eliminado después de
 que la medición real falseara su modelo — dentro de una instancia los mensajes
