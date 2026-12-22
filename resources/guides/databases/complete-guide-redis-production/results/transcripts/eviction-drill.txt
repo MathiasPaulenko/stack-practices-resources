@@ -1,0 +1,6 @@
+# Eviction pressure drill
+12mb maxmemory, 12,000 attempted writes of 1KB values, canary key written before the fill
+
+allkeys-lru: accepted=12000; evicted=3132; canary=evicted; first_error=none
+allkeys-lfu: accepted=12000; evicted=3150; canary=survived; first_error=none
+noeviction: accepted=8873; evicted=0; canary=survived; first_error=command not allowed when used memory > 'maxmemory'.

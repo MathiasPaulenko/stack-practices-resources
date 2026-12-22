@@ -1,0 +1,5 @@
+# BGSAVE fork and write-latency drill
+Individual SET probe while BGSAVE runs; Docker Desktop caveat applies
+
+256MB payload: fork=4.394ms; bgsave_window=466.8ms; write p99 before/during=1.742/1.036ms; max during=4.984ms; cow=2146304B
+768MB payload: fork=9.933ms; bgsave_window=1395.7ms; write p99 before/during=1.055/1.121ms; max during=10.887ms; cow=3903488B

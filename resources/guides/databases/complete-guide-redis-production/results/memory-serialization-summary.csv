@@ -1,0 +1,10 @@
+shape,encoding,objects,canonicalJsonBytes,usedMemoryBytes,bytesPerObject,memoryOverheadVsJsonPayload
+small,json,1500,63.59,255944,170.63,2.68
+small,msgpack,1500,63.59,219192,146.13,2.3
+small,hash,1500,63.59,232496,155.0,2.44
+medium,json,1500,143.45,383288,255.53,1.78
+medium,msgpack,1500,143.45,311320,207.55,1.45
+medium,hash,1500,143.45,383520,255.68,1.78
+large,json,1500,520.01,1096600,731.07,1.41
+large,msgpack,1500,520.01,904392,602.93,1.16
+large,hash,1500,520.01,1912576,1275.05,2.45

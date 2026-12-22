@@ -1,0 +1,10 @@
+downAfterMs,run,outageMs,writesRejected,writesAmbiguous,writesInFailureWindow,promotedMaster,directFailuresAfterKill,directAttemptsAfterKill,rawLog
+1000,1,2417,10,0,10,172.42.0.11:6379,23,23,results/raw/failover-1000-run1.jsonl
+1000,2,2416,9,1,10,172.42.0.12:6379,22,23,results/raw/failover-1000-run2.jsonl
+1000,3,2266,9,0,9,172.42.0.11:6379,22,22,results/raw/failover-1000-run3.jsonl
+5000,1,6305,25,0,25,172.42.0.11:6379,36,36,results/raw/failover-5000-run1.jsonl
+5000,2,6311,25,0,25,172.42.0.11:6379,36,36,results/raw/failover-5000-run2.jsonl
+5000,3,5536,22,0,22,172.42.0.11:6379,36,36,results/raw/failover-5000-run3.jsonl
+10000,1,10831,43,0,43,172.42.0.11:6379,52,52,results/raw/failover-10000-run1.jsonl
+10000,2,11328,45,0,45,172.42.0.11:6379,52,52,results/raw/failover-10000-run2.jsonl
+10000,3,10573,42,0,42,172.42.0.11:6379,52,52,results/raw/failover-10000-run3.jsonl

@@ -1,0 +1,152 @@
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 45, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 1, "wallTime": 1797904618.7767315}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 45, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 1, "wallTime": 1797904618.7764487}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 195, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 2, "wallTime": 1797904618.9265587}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 345, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 2, "wallTime": 1797904619.0768595}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 345, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 3, "wallTime": 1797904619.076662}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 495, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 4, "wallTime": 1797904619.2267644}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 645, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 3, "wallTime": 1797904619.3769543}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 645, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 5, "wallTime": 1797904619.376875}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 795, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 6, "wallTime": 1797904619.5269763}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 945, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 4, "wallTime": 1797904619.6770613}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 946, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 7, "wallTime": 1797904619.6772282}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1096, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 8, "wallTime": 1797904619.8273325}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 1246, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 5, "wallTime": 1797904619.977174}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1246, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 9, "wallTime": 1797904619.9774406}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1396, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 10, "wallTime": 1797904620.1275465}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 1546, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 6, "wallTime": 1797904620.2772894}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1546, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 11, "wallTime": 1797904620.27765}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1696, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 12, "wallTime": 1797904620.427764}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 1846, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 7, "wallTime": 1797904620.5774322}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1846, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 13, "wallTime": 1797904620.5778592}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 1996, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 14, "wallTime": 1797904620.7279737}
+{"announcedMaster": "fixed", "detail": "OK", "elapsedMs": 2146, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "ok", "seq": 8, "wallTime": 1797904620.8775465}
+{"announcedMaster": "172.42.0.10:6379", "detail": "OK", "elapsedMs": 2147, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "ok", "seq": 15, "wallTime": 1797904620.8781152}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 2297, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 16, "wallTime": 1797904621.0282154}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 2446, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 9, "wallTime": 1797904621.1776571}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 2548, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 17, "wallTime": 1797904621.2800775}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 2746, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 10, "wallTime": 1797904621.4777756}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 2800, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 18, "wallTime": 1797904621.5318635}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 3046, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 11, "wallTime": 1797904621.777877}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 3052, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 19, "wallTime": 1797904621.7835445}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 3304, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 20, "wallTime": 1797904622.0352545}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 3346, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 12, "wallTime": 1797904622.0779727}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 3556, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 21, "wallTime": 1797904622.2870982}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 3646, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 13, "wallTime": 1797904622.378077}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 3807, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 22, "wallTime": 1797904622.5387208}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 3947, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 14, "wallTime": 1797904622.6781888}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 4059, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 23, "wallTime": 1797904622.7904828}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 4247, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 15, "wallTime": 1797904622.9782896}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 4311, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 24, "wallTime": 1797904623.042133}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 4547, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 16, "wallTime": 1797904623.2783892}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 4562, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 25, "wallTime": 1797904623.2939322}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 4814, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 26, "wallTime": 1797904623.5458937}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 4847, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 17, "wallTime": 1797904623.5785081}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 5066, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 27, "wallTime": 1797904623.7977374}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 5147, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 18, "wallTime": 1797904623.8786125}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 5318, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 28, "wallTime": 1797904624.0497274}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 5447, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 19, "wallTime": 1797904624.17872}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 5570, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 29, "wallTime": 1797904624.3014247}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 5747, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 20, "wallTime": 1797904624.478838}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 5822, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 30, "wallTime": 1797904624.55323}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 6047, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 21, "wallTime": 1797904624.7789595}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 6073, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 31, "wallTime": 1797904624.8050447}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 6325, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 32, "wallTime": 1797904625.0568027}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 6347, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 22, "wallTime": 1797904625.0790548}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 6577, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 33, "wallTime": 1797904625.3086095}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 6648, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 23, "wallTime": 1797904625.3791485}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 6829, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 34, "wallTime": 1797904625.5604308}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 6948, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 24, "wallTime": 1797904625.6792727}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 7081, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 35, "wallTime": 1797904625.8121371}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 7248, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 25, "wallTime": 1797904625.9793763}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 7332, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 36, "wallTime": 1797904626.063885}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 7548, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 26, "wallTime": 1797904626.2794826}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 7584, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 37, "wallTime": 1797904626.3159926}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 7836, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 38, "wallTime": 1797904626.5677066}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 7848, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 27, "wallTime": 1797904626.579573}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 8088, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 39, "wallTime": 1797904626.8194726}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 8148, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 28, "wallTime": 1797904626.8796687}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 8340, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 40, "wallTime": 1797904627.07122}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 8448, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 29, "wallTime": 1797904627.1797636}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 8591, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 41, "wallTime": 1797904627.323061}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 8748, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 30, "wallTime": 1797904627.4798803}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 8843, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 42, "wallTime": 1797904627.5746248}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 9048, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 31, "wallTime": 1797904627.7799828}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 9095, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 43, "wallTime": 1797904627.8261428}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 9346, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 44, "wallTime": 1797904628.0777214}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 9348, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 32, "wallTime": 1797904628.0800695}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 9598, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 45, "wallTime": 1797904628.3296704}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 9649, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 33, "wallTime": 1797904628.38019}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 9850, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 46, "wallTime": 1797904628.5812976}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 9949, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 34, "wallTime": 1797904628.6802857}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 10101, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 47, "wallTime": 1797904628.833024}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 10249, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 35, "wallTime": 1797904628.9803834}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 10353, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 48, "wallTime": 1797904629.0848176}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 10549, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 36, "wallTime": 1797904629.2804966}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 10605, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 49, "wallTime": 1797904629.336809}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 10849, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 37, "wallTime": 1797904629.5806003}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 10857, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 50, "wallTime": 1797904629.5886526}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 11109, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 51, "wallTime": 1797904629.840256}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 11149, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 38, "wallTime": 1797904629.8807063}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 11360, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 52, "wallTime": 1797904630.092}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 11449, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 39, "wallTime": 1797904630.1808155}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 11612, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 53, "wallTime": 1797904630.343763}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 11749, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 40, "wallTime": 1797904630.4809206}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 11864, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 54, "wallTime": 1797904630.5953927}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 12049, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 41, "wallTime": 1797904630.7810214}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 12116, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 55, "wallTime": 1797904630.8470976}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 12350, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 42, "wallTime": 1797904631.081135}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 12367, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 56, "wallTime": 1797904631.0988574}
+{"announcedMaster": "172.42.0.10:6379", "detail": "timed out", "elapsedMs": 12619, "endpoint": "172.42.0.10:6379", "kind": "sentinel", "outcome": "rejected", "seq": 57, "wallTime": 1797904631.3501596}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 12870, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 58, "wallTime": 1797904631.6019273}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 12650, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 43, "wallTime": 1797904631.3812332}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13020, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 59, "wallTime": 1797904631.752034}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13171, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 60, "wallTime": 1797904631.9021437}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 12950, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 44, "wallTime": 1797904631.6813302}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13321, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 61, "wallTime": 1797904632.0522542}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13471, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 62, "wallTime": 1797904632.2023883}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 13250, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 45, "wallTime": 1797904631.9814363}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13621, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 63, "wallTime": 1797904632.3524873}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13771, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 64, "wallTime": 1797904632.5025928}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 13550, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 46, "wallTime": 1797904632.281544}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 13921, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 65, "wallTime": 1797904632.652702}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14071, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 66, "wallTime": 1797904632.8028388}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 13850, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 47, "wallTime": 1797904632.5816534}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14221, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 67, "wallTime": 1797904632.9529579}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14371, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 68, "wallTime": 1797904633.1030662}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 14150, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 48, "wallTime": 1797904632.881752}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14522, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 69, "wallTime": 1797904633.2531753}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14672, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 70, "wallTime": 1797904633.40328}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 14450, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 49, "wallTime": 1797904633.1818645}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14822, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 71, "wallTime": 1797904633.5534172}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 14972, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 72, "wallTime": 1797904633.7035267}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 14750, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 50, "wallTime": 1797904633.481969}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 15122, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 73, "wallTime": 1797904633.8536408}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 15272, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 74, "wallTime": 1797904634.0037608}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 15050, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 51, "wallTime": 1797904633.782077}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 15422, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 75, "wallTime": 1797904634.1538715}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 15572, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 76, "wallTime": 1797904634.3039827}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 15351, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 52, "wallTime": 1797904634.0821836}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 15723, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 77, "wallTime": 1797904634.4541066}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 15873, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 78, "wallTime": 1797904634.6042228}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 15651, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 53, "wallTime": 1797904634.3822875}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16023, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 79, "wallTime": 1797904634.7543526}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16173, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 80, "wallTime": 1797904634.9044735}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 15951, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 54, "wallTime": 1797904634.6823845}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16323, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 81, "wallTime": 1797904635.0546327}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16473, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 82, "wallTime": 1797904635.2047436}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 16251, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 55, "wallTime": 1797904634.9824846}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16623, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 83, "wallTime": 1797904635.3548634}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16773, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 84, "wallTime": 1797904635.5049808}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 16551, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 56, "wallTime": 1797904635.2825966}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 16924, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 85, "wallTime": 1797904635.655104}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17074, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 86, "wallTime": 1797904635.8052142}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 16851, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 57, "wallTime": 1797904635.5827115}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17224, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 87, "wallTime": 1797904635.9553182}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17374, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 88, "wallTime": 1797904636.1054316}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 17151, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 58, "wallTime": 1797904635.8828175}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17524, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 89, "wallTime": 1797904636.2555335}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17674, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 90, "wallTime": 1797904636.4056485}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 17451, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 59, "wallTime": 1797904636.1829221}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17824, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 91, "wallTime": 1797904636.555761}
+{"announcedMaster": "172.42.0.11:6379", "detail": "OK", "elapsedMs": 17974, "endpoint": "172.42.0.11:6379", "kind": "sentinel", "outcome": "ok", "seq": 92, "wallTime": 1797904636.705874}
+{"announcedMaster": "fixed", "detail": "timed out", "elapsedMs": 17751, "endpoint": "172.42.0.10:6379", "kind": "direct", "outcome": "rejected", "seq": 60, "wallTime": 1797904636.483011}

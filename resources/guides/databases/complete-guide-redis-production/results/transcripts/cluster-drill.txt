@@ -1,0 +1,7 @@
+# Redis Cluster slot-availability drill
+3 masters + 3 replicas, cluster-node-timeout 2000ms
+
+cluster create: >>> Check for open slots... | >>> Check slots coverage... | [OK] All 16384 slots covered.
+victim master=redis-prod-cluster-1 replica=redis-prod-cluster-5 slot=1584 key=probe:{3} seed=OK
+killed master; replica promoted after 4.64s; write after promotion: OK
+killed promoted replica too; cluster_state=fail; write result: CLUSTERDOWN The cluster is down

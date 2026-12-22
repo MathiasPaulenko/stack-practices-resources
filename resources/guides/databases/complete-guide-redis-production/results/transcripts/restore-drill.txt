@@ -1,0 +1,4 @@
+# Restore drill
+BGSAVE on one container, restore dump.rdb into a clean container
+
+source keys=1000; restored keys=1000; checksum_match=True

@@ -1,0 +1,44 @@
+{
+  "assumptions": {
+    "copyOnWriteHeadroom": "100% of dataset bytes; worst-case conservative headroom, not a prediction",
+    "fragmentationAllowance": 0.15,
+    "objects": 5000000,
+    "replicationBacklogBytes": 67108864,
+    "shape": "medium"
+  },
+  "rows": [
+    {
+      "copyOnWriteHeadroomGiB": 1.19,
+      "dataGiB": 1.19,
+      "encoding": "hash",
+      "fragmentationAllowanceGiB": 0.18,
+      "measuredBytesPerObject": 255.68,
+      "objects": 5000000,
+      "plannedMemoryGiB": 2.62,
+      "replicationBacklogGiB": 0.06,
+      "scenario": "5,000,000 medium objects as hash"
+    },
+    {
+      "copyOnWriteHeadroomGiB": 1.19,
+      "dataGiB": 1.19,
+      "encoding": "json",
+      "fragmentationAllowanceGiB": 0.18,
+      "measuredBytesPerObject": 255.53,
+      "objects": 5000000,
+      "plannedMemoryGiB": 2.62,
+      "replicationBacklogGiB": 0.06,
+      "scenario": "5,000,000 medium objects as json"
+    },
+    {
+      "copyOnWriteHeadroomGiB": 0.97,
+      "dataGiB": 0.97,
+      "encoding": "msgpack",
+      "fragmentationAllowanceGiB": 0.14,
+      "measuredBytesPerObject": 207.55,
+      "objects": 5000000,
+      "plannedMemoryGiB": 2.14,
+      "replicationBacklogGiB": 0.06,
+      "scenario": "5,000,000 medium objects as msgpack"
+    }
+  ]
+}

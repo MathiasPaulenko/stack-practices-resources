@@ -1,0 +1,16 @@
+# Persistence crash drill
+redis:8.2.0, kill -9 after 100 timed writes
+RDB arms snapshot synchronously after write 50; writes 0-49 are pre-snapshot
+
+none run 1: 0/100 writes survived; lost=100; first_missing=0
+none run 2: 0/100 writes survived; lost=100; first_missing=0
+none run 3: 0/100 writes survived; lost=100; first_missing=0
+rdb run 1: 50/100 writes survived; lost=50; first_missing=50
+rdb run 2: 50/100 writes survived; lost=50; first_missing=50
+rdb run 3: 50/100 writes survived; lost=50; first_missing=50
+aof run 1: 100/100 writes survived; lost=0; first_missing=None
+aof run 2: 100/100 writes survived; lost=0; first_missing=None
+aof run 3: 100/100 writes survived; lost=0; first_missing=None
+rdb-aof run 1: 100/100 writes survived; lost=0; first_missing=None
+rdb-aof run 2: 100/100 writes survived; lost=0; first_missing=None
+rdb-aof run 3: 100/100 writes survived; lost=0; first_missing=None

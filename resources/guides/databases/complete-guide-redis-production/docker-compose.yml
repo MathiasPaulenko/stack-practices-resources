@@ -1,0 +1,111 @@
+services:
+  primary:
+    image: redis:8.2.0
+    container_name: redis-prod-primary
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.10
+
+  replica1:
+    image: redis:8.2.0
+    container_name: redis-prod-replica-1
+    depends_on:
+      - primary
+    command:
+      - sh
+      - -c
+      - >
+        exec redis-server --save "" --appendonly no
+        --replicaof 172.42.0.10 6379
+        --replica-announce-ip 172.42.0.11
+        --replica-announce-port 6379
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.11
+
+  replica2:
+    image: redis:8.2.0
+    container_name: redis-prod-replica-2
+    depends_on:
+      - primary
+    command:
+      - sh
+      - -c
+      - >
+        exec redis-server --save "" --appendonly no
+        --replicaof 172.42.0.10 6379
+        --replica-announce-ip 172.42.0.12
+        --replica-announce-port 6379
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.12
+
+  sentinel1:
+    image: redis:8.2.0
+    container_name: redis-prod-sentinel-1
+    depends_on:
+      - primary
+    environment:
+      DOWN_AFTER: ${DOWN_AFTER:-5000}
+    command:
+      - sh
+      - -c
+      - |
+        printf 'port 26379\nsentinel monitor mymaster 172.42.0.10 6379 2\nsentinel down-after-milliseconds mymaster %s\nsentinel failover-timeout mymaster 30000\nsentinel parallel-syncs mymaster 1\n' "$DOWN_AFTER" > /tmp/sentinel.conf
+        exec redis-sentinel /tmp/sentinel.conf
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.21
+
+  sentinel2:
+    image: redis:8.2.0
+    container_name: redis-prod-sentinel-2
+    depends_on:
+      - primary
+    environment:
+      DOWN_AFTER: ${DOWN_AFTER:-5000}
+    command:
+      - sh
+      - -c
+      - |
+        printf 'port 26379\nsentinel monitor mymaster 172.42.0.10 6379 2\nsentinel down-after-milliseconds mymaster %s\nsentinel failover-timeout mymaster 30000\nsentinel parallel-syncs mymaster 1\n' "$DOWN_AFTER" > /tmp/sentinel.conf
+        exec redis-sentinel /tmp/sentinel.conf
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.22
+
+  sentinel3:
+    image: redis:8.2.0
+    container_name: redis-prod-sentinel-3
+    depends_on:
+      - primary
+    environment:
+      DOWN_AFTER: ${DOWN_AFTER:-5000}
+    command:
+      - sh
+      - -c
+      - |
+        printf 'port 26379\nsentinel monitor mymaster 172.42.0.10 6379 2\nsentinel down-after-milliseconds mymaster %s\nsentinel failover-timeout mymaster 30000\nsentinel parallel-syncs mymaster 1\n' "$DOWN_AFTER" > /tmp/sentinel.conf
+        exec redis-sentinel /tmp/sentinel.conf
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.23
+
+  probe:
+    image: python:3.13-alpine
+    container_name: redis-prod-probe
+    working_dir: /lab
+    volumes:
+      - .:/lab
+    command: tail -f /dev/null
+    networks:
+      redisnet:
+        ipv4_address: 172.42.0.30
+
+networks:
+  redisnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.42.0.0/24

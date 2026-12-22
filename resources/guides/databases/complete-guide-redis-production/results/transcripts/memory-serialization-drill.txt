@@ -1,0 +1,12 @@
+# Memory serialization drill
+1500 objects per arm; same logical object corpus
+
+small/json: 170.63 bytes/object (2.68× canonical JSON payload)
+small/msgpack: 146.13 bytes/object (2.3× canonical JSON payload)
+small/hash: 155.0 bytes/object (2.44× canonical JSON payload)
+medium/json: 255.53 bytes/object (1.78× canonical JSON payload)
+medium/msgpack: 207.55 bytes/object (1.45× canonical JSON payload)
+medium/hash: 255.68 bytes/object (1.78× canonical JSON payload)
+large/json: 731.07 bytes/object (1.41× canonical JSON payload)
+large/msgpack: 602.93 bytes/object (1.16× canonical JSON payload)
+large/hash: 1275.05 bytes/object (2.45× canonical JSON payload)

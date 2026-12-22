@@ -1,0 +1,4 @@
+policy,attempts,writesAccepted,writeErrors,firstError,evictedKeys,canarySurvived,usedMemoryBytes
+allkeys-lru,12000,12000,0,,3132,False,12582136
+allkeys-lfu,12000,12000,0,,3150,True,12582960
+noeviction,12000,8873,1,command not allowed when used memory > 'maxmemory'.,0,True,12631360

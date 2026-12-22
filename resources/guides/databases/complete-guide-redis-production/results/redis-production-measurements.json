@@ -1,0 +1,456 @@
+{
+  "experiments": {
+    "bgsave": [
+      {
+        "after": {
+          "maxMs": 2.038,
+          "p50Ms": 0.66,
+          "p99Ms": 1.096,
+          "samples": 1020
+        },
+        "before": {
+          "maxMs": 5.473,
+          "p50Ms": 0.699,
+          "p99Ms": 1.742,
+          "samples": 1349
+        },
+        "bgsaveWindowMs": 466.8,
+        "during": {
+          "maxMs": 4.984,
+          "p50Ms": 0.693,
+          "p99Ms": 1.036,
+          "samples": 717
+        },
+        "forkMs": 4.394,
+        "forkUsec": 4394,
+        "keys": 262144,
+        "rdbLastCowSizeBytes": 2146304,
+        "targetPayloadMb": 256,
+        "usedMemoryBytes": 348349720,
+        "writeErrors": 0
+      },
+      {
+        "after": {
+          "maxMs": 1.935,
+          "p50Ms": 0.716,
+          "p99Ms": 1.005,
+          "samples": 958
+        },
+        "before": {
+          "maxMs": 2.029,
+          "p50Ms": 0.721,
+          "p99Ms": 1.055,
+          "samples": 1346
+        },
+        "bgsaveWindowMs": 1395.7,
+        "during": {
+          "maxMs": 10.887,
+          "p50Ms": 0.741,
+          "p99Ms": 1.121,
+          "samples": 1883
+        },
+        "forkMs": 9.933,
+        "forkUsec": 9933,
+        "keys": 786432,
+        "rdbLastCowSizeBytes": 3903488,
+        "targetPayloadMb": 768,
+        "usedMemoryBytes": 1048902128,
+        "writeErrors": 0
+      }
+    ],
+    "cluster": {
+      "clusterNodeTimeoutMs": 2000,
+      "clusterStateAfterMasterReplicaLoss": "fail",
+      "key": "probe:{3}",
+      "promotionSeconds": 4.64,
+      "replicaContainer": "redis-prod-cluster-5",
+      "slot": 1584,
+      "topology": "3 masters + 3 replicas",
+      "victimMasterContainer": "redis-prod-cluster-1",
+      "writeAfterMasterReplicaLoss": "CLUSTERDOWN The cluster is down",
+      "writeAfterPromotion": "OK"
+    },
+    "eviction": [
+      {
+        "attempts": 12000,
+        "canarySurvived": false,
+        "evictedKeys": 3132,
+        "firstError": null,
+        "policy": "allkeys-lru",
+        "usedMemoryBytes": 12582136,
+        "writeErrors": 0,
+        "writesAccepted": 12000
+      },
+      {
+        "attempts": 12000,
+        "canarySurvived": true,
+        "evictedKeys": 3150,
+        "firstError": null,
+        "policy": "allkeys-lfu",
+        "usedMemoryBytes": 12582960,
+        "writeErrors": 0,
+        "writesAccepted": 12000
+      },
+      {
+        "attempts": 12000,
+        "canarySurvived": true,
+        "evictedKeys": 0,
+        "firstError": "command not allowed when used memory > 'maxmemory'.",
+        "policy": "noeviction",
+        "usedMemoryBytes": 12631360,
+        "writeErrors": 1,
+        "writesAccepted": 8873
+      }
+    ],
+    "failover": {
+      "rawLogs": [
+        "results/raw/failover-1000-run1.jsonl",
+        "results/raw/failover-1000-run2.jsonl",
+        "results/raw/failover-1000-run3.jsonl",
+        "results/raw/failover-10000-run1.jsonl",
+        "results/raw/failover-10000-run2.jsonl",
+        "results/raw/failover-10000-run3.jsonl",
+        "results/raw/failover-5000-run1.jsonl",
+        "results/raw/failover-5000-run2.jsonl",
+        "results/raw/failover-5000-run3.jsonl"
+      ],
+      "runs": [
+        {
+          "directAttemptsAfterKill": 23,
+          "directFailuresAfterKill": 23,
+          "downAfterMs": 1000,
+          "firstFailureElapsedMs": 2148,
+          "outageMs": 2417,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-1000-run1.jsonl",
+          "recoveryElapsedMs": 4565,
+          "run": 1,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 10,
+          "writesRejected": 10
+        },
+        {
+          "directAttemptsAfterKill": 23,
+          "directFailuresAfterKill": 22,
+          "downAfterMs": 1000,
+          "firstFailureElapsedMs": 2153,
+          "outageMs": 2416,
+          "promotedMaster": "172.42.0.12:6379",
+          "rawLog": "results/raw/failover-1000-run2.jsonl",
+          "recoveryElapsedMs": 4569,
+          "run": 2,
+          "writesAmbiguous": 1,
+          "writesInFailureWindow": 10,
+          "writesRejected": 9
+        },
+        {
+          "directAttemptsAfterKill": 22,
+          "directFailuresAfterKill": 22,
+          "downAfterMs": 1000,
+          "firstFailureElapsedMs": 2300,
+          "outageMs": 2266,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-1000-run3.jsonl",
+          "recoveryElapsedMs": 4566,
+          "run": 3,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 9,
+          "writesRejected": 9
+        },
+        {
+          "directAttemptsAfterKill": 36,
+          "directFailuresAfterKill": 36,
+          "downAfterMs": 5000,
+          "firstFailureElapsedMs": 2298,
+          "outageMs": 6305,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-5000-run1.jsonl",
+          "recoveryElapsedMs": 8603,
+          "run": 1,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 25,
+          "writesRejected": 25
+        },
+        {
+          "directAttemptsAfterKill": 36,
+          "directFailuresAfterKill": 36,
+          "downAfterMs": 5000,
+          "firstFailureElapsedMs": 2308,
+          "outageMs": 6311,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-5000-run2.jsonl",
+          "recoveryElapsedMs": 8619,
+          "run": 2,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 25,
+          "writesRejected": 25
+        },
+        {
+          "directAttemptsAfterKill": 36,
+          "directFailuresAfterKill": 36,
+          "downAfterMs": 5000,
+          "firstFailureElapsedMs": 2432,
+          "outageMs": 5536,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-5000-run3.jsonl",
+          "recoveryElapsedMs": 7968,
+          "run": 3,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 22,
+          "writesRejected": 22
+        },
+        {
+          "directAttemptsAfterKill": 52,
+          "directFailuresAfterKill": 52,
+          "downAfterMs": 10000,
+          "firstFailureElapsedMs": 2158,
+          "outageMs": 10831,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-10000-run1.jsonl",
+          "recoveryElapsedMs": 12989,
+          "run": 1,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 43,
+          "writesRejected": 43
+        },
+        {
+          "directAttemptsAfterKill": 52,
+          "directFailuresAfterKill": 52,
+          "downAfterMs": 10000,
+          "firstFailureElapsedMs": 2304,
+          "outageMs": 11328,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-10000-run2.jsonl",
+          "recoveryElapsedMs": 13632,
+          "run": 2,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 45,
+          "writesRejected": 45
+        },
+        {
+          "directAttemptsAfterKill": 52,
+          "directFailuresAfterKill": 52,
+          "downAfterMs": 10000,
+          "firstFailureElapsedMs": 2297,
+          "outageMs": 10573,
+          "promotedMaster": "172.42.0.11:6379",
+          "rawLog": "results/raw/failover-10000-run3.jsonl",
+          "recoveryElapsedMs": 12870,
+          "run": 3,
+          "writesAmbiguous": 0,
+          "writesInFailureWindow": 42,
+          "writesRejected": 42
+        }
+      ]
+    },
+    "memorySerialization": [
+      {
+        "bytesPerObject": 170.63,
+        "canonicalJsonBytes": 63.59,
+        "encoding": "json",
+        "memoryOverheadVsJsonPayload": 2.68,
+        "objects": 1500,
+        "shape": "small",
+        "usedMemoryBytes": 255944
+      },
+      {
+        "bytesPerObject": 146.13,
+        "canonicalJsonBytes": 63.59,
+        "encoding": "msgpack",
+        "memoryOverheadVsJsonPayload": 2.3,
+        "objects": 1500,
+        "shape": "small",
+        "usedMemoryBytes": 219192
+      },
+      {
+        "bytesPerObject": 155.0,
+        "canonicalJsonBytes": 63.59,
+        "encoding": "hash",
+        "memoryOverheadVsJsonPayload": 2.44,
+        "objects": 1500,
+        "shape": "small",
+        "usedMemoryBytes": 232496
+      },
+      {
+        "bytesPerObject": 255.53,
+        "canonicalJsonBytes": 143.45,
+        "encoding": "json",
+        "memoryOverheadVsJsonPayload": 1.78,
+        "objects": 1500,
+        "shape": "medium",
+        "usedMemoryBytes": 383288
+      },
+      {
+        "bytesPerObject": 207.55,
+        "canonicalJsonBytes": 143.45,
+        "encoding": "msgpack",
+        "memoryOverheadVsJsonPayload": 1.45,
+        "objects": 1500,
+        "shape": "medium",
+        "usedMemoryBytes": 311320
+      },
+      {
+        "bytesPerObject": 255.68,
+        "canonicalJsonBytes": 143.45,
+        "encoding": "hash",
+        "memoryOverheadVsJsonPayload": 1.78,
+        "objects": 1500,
+        "shape": "medium",
+        "usedMemoryBytes": 383520
+      },
+      {
+        "bytesPerObject": 731.07,
+        "canonicalJsonBytes": 520.01,
+        "encoding": "json",
+        "memoryOverheadVsJsonPayload": 1.41,
+        "objects": 1500,
+        "shape": "large",
+        "usedMemoryBytes": 1096600
+      },
+      {
+        "bytesPerObject": 602.93,
+        "canonicalJsonBytes": 520.01,
+        "encoding": "msgpack",
+        "memoryOverheadVsJsonPayload": 1.16,
+        "objects": 1500,
+        "shape": "large",
+        "usedMemoryBytes": 904392
+      },
+      {
+        "bytesPerObject": 1275.05,
+        "canonicalJsonBytes": 520.01,
+        "encoding": "hash",
+        "memoryOverheadVsJsonPayload": 2.45,
+        "objects": 1500,
+        "shape": "large",
+        "usedMemoryBytes": 1912576
+      }
+    ],
+    "persistence": [
+      {
+        "firstMissing": 0,
+        "lossPct": 100.0,
+        "lost": 100,
+        "mode": "none",
+        "run": 1,
+        "survived": 0,
+        "writes": 100
+      },
+      {
+        "firstMissing": 0,
+        "lossPct": 100.0,
+        "lost": 100,
+        "mode": "none",
+        "run": 2,
+        "survived": 0,
+        "writes": 100
+      },
+      {
+        "firstMissing": 0,
+        "lossPct": 100.0,
+        "lost": 100,
+        "mode": "none",
+        "run": 3,
+        "survived": 0,
+        "writes": 100
+      },
+      {
+        "firstMissing": 50,
+        "lossPct": 50.0,
+        "lost": 50,
+        "mode": "rdb",
+        "run": 1,
+        "survived": 50,
+        "writes": 100
+      },
+      {
+        "firstMissing": 50,
+        "lossPct": 50.0,
+        "lost": 50,
+        "mode": "rdb",
+        "run": 2,
+        "survived": 50,
+        "writes": 100
+      },
+      {
+        "firstMissing": 50,
+        "lossPct": 50.0,
+        "lost": 50,
+        "mode": "rdb",
+        "run": 3,
+        "survived": 50,
+        "writes": 100
+      },
+      {
+        "firstMissing": null,
+        "lossPct": 0.0,
+        "lost": 0,
+        "mode": "aof",
+        "run": 1,
+        "survived": 100,
+        "writes": 100
+      },
+      {
+        "firstMissing": null,
+        "lossPct": 0.0,
+        "lost": 0,
+        "mode": "aof",
+        "run": 2,
+        "survived": 100,
+        "writes": 100
+      },
+      {
+        "firstMissing": null,
+        "lossPct": 0.0,
+        "lost": 0,
+        "mode": "aof",
+        "run": 3,
+        "survived": 100,
+        "writes": 100
+      },
+      {
+        "firstMissing": null,
+        "lossPct": 0.0,
+        "lost": 0,
+        "mode": "rdb-aof",
+        "run": 1,
+        "survived": 100,
+        "writes": 100
+      },
+      {
+        "firstMissing": null,
+        "lossPct": 0.0,
+        "lost": 0,
+        "mode": "rdb-aof",
+        "run": 2,
+        "survived": 100,
+        "writes": 100
+      },
+      {
+        "firstMissing": null,
+        "lossPct": 0.0,
+        "lost": 0,
+        "mode": "rdb-aof",
+        "run": 3,
+        "survived": 100,
+        "writes": 100
+      }
+    ],
+    "restore": {
+      "backupSha256": "c876621cc52e1e336aab9bec897d0821c582ba484b90cf38f2ec701ac1749310",
+      "checksumMatched": true,
+      "objects": 1000,
+      "restoredChecksum": "7d56073d019b69a98f78ea459f2fd7452290a9d52c3de4bd622818b26760f1ce",
+      "restoredDbsize": 1000,
+      "sourceChecksum": "7d56073d019b69a98f78ea459f2fd7452290a9d52c3de4bd622818b26760f1ce",
+      "sourceDbsize": 1000
+    }
+  },
+  "methodology": {
+    "dockerServerVersion": "29.10.1",
+    "environment": "Docker Desktop on Windows; values are reproducible orders of magnitude, not production SLOs",
+    "measuredAt": "2026-12-22",
+    "probe": "custom timestamped Redis clients; failover probe runs inside the Docker network",
+    "redisImage": "redis:8.2.0"
+  }
+}

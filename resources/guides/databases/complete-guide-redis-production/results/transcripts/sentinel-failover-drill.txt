@@ -1,0 +1,12 @@
+# Sentinel failover drill
+1 primary + 2 replicas + 3 sentinels; probe writes through Sentinel and to a fixed primary
+
+down-after 1000ms run 1: outage=2417ms; rejected=10; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=23/23
+down-after 1000ms run 2: outage=2416ms; rejected=9; ambiguous=1; promoted=172.42.0.12:6379; fixed-client failures=22/23
+down-after 1000ms run 3: outage=2266ms; rejected=9; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=22/22
+down-after 5000ms run 1: outage=6305ms; rejected=25; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=36/36
+down-after 5000ms run 2: outage=6311ms; rejected=25; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=36/36
+down-after 5000ms run 3: outage=5536ms; rejected=22; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=36/36
+down-after 10000ms run 1: outage=10831ms; rejected=43; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=52/52
+down-after 10000ms run 2: outage=11328ms; rejected=45; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=52/52
+down-after 10000ms run 3: outage=10573ms; rejected=42; ambiguous=0; promoted=172.42.0.11:6379; fixed-client failures=52/52

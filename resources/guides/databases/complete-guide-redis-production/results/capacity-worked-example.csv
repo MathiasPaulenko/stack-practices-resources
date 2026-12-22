@@ -1,0 +1,4 @@
+scenario,objects,encoding,measuredBytesPerObject,dataGiB,fragmentationAllowanceGiB,replicationBacklogGiB,copyOnWriteHeadroomGiB,plannedMemoryGiB
+"5,000,000 medium objects as hash",5000000,hash,255.68,1.19,0.18,0.06,1.19,2.62
+"5,000,000 medium objects as json",5000000,json,255.53,1.19,0.18,0.06,1.19,2.62
+"5,000,000 medium objects as msgpack",5000000,msgpack,207.55,0.97,0.14,0.06,0.97,2.14
