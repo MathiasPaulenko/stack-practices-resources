@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-22T18:05:00Z",
+    "date": "2026-12-22",
+    "os": "Windows 11 (10.0.26300)",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 621.47",
+    "ram_gb": 64,
+    "python_version": "3.15.2",
+    "ollama_version": "0.40.17",
+    "model_name": "llama3.2:3b",
+    "model_architecture": "llama 3.2",
+    "model_parameters": "3.2B",
+    "model_quantization": "Q4_K_M",
+    "model_digest": "a80c4f17acd5"
+  },
+  "experiments": {
+    "ttft_cold_vs_warm": {
+      "description": "Time To First Token (TTFT) comparison between cold start (disk-to-VRAM weight load) and warm resident model.",
+      "prompt": "Explain in one sentence why TCP uses a three-way handshake.",
+      "runs_count": 5,
+      "cold_start": {
+        "raw_ttft_sec": [
+          2.2242,
+          1.9102,
+          2.1928,
+          2.2858,
+          2.2062
+        ],
+        "raw_load_duration_sec": [
+          2.1217,
+          1.8218,
+          2.1018,
+          2.1994,
+          2.1177
+        ],
+        "median_ttft_sec": 2.206,
+        "median_load_duration_sec": 2.118,
+        "min_ttft_sec": 1.91,
+        "max_ttft_sec": 2.286
+      },
+      "warm_start": {
+        "raw_ttft_sec": [
+          0.0131,
+          0.017,
+          0.0127,
+          0.014,
+          0.016
+        ],
+        "median_ttft_sec": 0.014,
+        "min_ttft_sec": 0.013,
+        "max_ttft_sec": 0.017
+      },
+      "speedup_ratio_warm_vs_cold": 157.6
+    },
+    "throughput_raw_vs_pydantic": {
+      "description": "Throughput comparison between unconstrained free text generation and GBNF grammar-guided Pydantic v2 JSON decoding.",
+      "runs_count": 5,
+      "raw_text": {
+        "raw_tokens_per_second": [
+          249.81,
+          249.59,
+          245.58,
+          246.49,
+          250.89
+        ],
+        "median_tokens_per_second": 249.59,
+        "min_tokens_per_second": 245.58,
+        "max_tokens_per_second": 250.89
+      },
+      "pydantic_json": {
+        "raw_tokens_per_second": [
+          161.05,
+          164.36,
+          140.85,
+          176.24,
+          171.94
+        ],
+        "median_tokens_per_second": 164.36,
+        "min_tokens_per_second": 140.85,
+        "max_tokens_per_second": 176.24,
+        "pydantic_validation_success_rate": 1.0
+      },
+      "grammar_decoding_overhead_pct": 34.1
+    },
+    "vram_by_context_window": {
+      "description": "Resident GPU VRAM allocation measured across context window sizes (num_ctx) via client.ps().",
+      "context_windows": {
+        "2048": {
+          "num_ctx": 2048,
+          "size_vram_bytes": 2216217803,
+          "size_vram_gb": 2.06,
+          "delta_over_2048_mb": 0.0
+        },
+        "8192": {
+          "num_ctx": 8192,
+          "size_vram_bytes": 2680757943,
+          "size_vram_gb": 2.5,
+          "delta_over_2048_mb": 443.0
+        },
+        "16384": {
+          "num_ctx": 16384,
+          "size_vram_bytes": 3196657335,
+          "size_vram_gb": 2.98,
+          "delta_over_2048_mb": 935.0
+        }
+      }
+    }
+  }
+}
