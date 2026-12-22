@@ -1,0 +1,73 @@
+{
+  "measuredAt": "2026-12-22T00:32:06.960Z",
+  "target": "https://www.scrapethissite.com/pages/forms/?page_num=1",
+  "pythonVersion": "3.15.2",
+  "success": {
+    "command": "python table_scraper.py \"https://www.scrapethissite.com/pages/forms/?page_num=1\" --max-pages 3 --delay 1 --parser lxml --required team_name --min-rows 75 -o demo-output.csv",
+    "exitCode": 0,
+    "stdout": "page: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=1\npage: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=2\npage: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=3\nwrote 75 rows to demo-output.csv\n",
+    "stderr": "",
+    "outputCsv": "evidence/demo-output.csv",
+    "outputSha256": "c6c78b7f0bc3e7a15661a10aadfeea3e5d81acae07661fcdffb390470d88c383",
+    "rowCount": 75,
+    "requests": [
+      {
+        "run": "success",
+        "sequence": 1,
+        "url": "https://www.scrapethissite.com/pages/forms/?page_num=1",
+        "startedAt": "2026-12-22T00:32:01.052Z",
+        "startOffsetSeconds": 0.0,
+        "durationSeconds": 1.37,
+        "idleSincePreviousResponseSeconds": null,
+        "statusCode": 200,
+        "responseBytes": 50456,
+        "userAgent": "table-scraper/1.0 (+https://stackpractices.com)"
+      },
+      {
+        "run": "success",
+        "sequence": 2,
+        "url": "https://www.scrapethissite.com/pages/forms/?page_num=2",
+        "startedAt": "2026-12-22T00:32:03.422Z",
+        "startOffsetSeconds": 2.37,
+        "durationSeconds": 0.628,
+        "idleSincePreviousResponseSeconds": 1.0,
+        "statusCode": 200,
+        "responseBytes": 50761,
+        "userAgent": "table-scraper/1.0 (+https://stackpractices.com)"
+      },
+      {
+        "run": "success",
+        "sequence": 3,
+        "url": "https://www.scrapethissite.com/pages/forms/?page_num=3",
+        "startedAt": "2026-12-22T00:32:05.051Z",
+        "startOffsetSeconds": 3.999,
+        "durationSeconds": 0.601,
+        "idleSincePreviousResponseSeconds": 1.001,
+        "statusCode": 200,
+        "responseBytes": 50770,
+        "userAgent": "table-scraper/1.0 (+https://stackpractices.com)"
+      }
+    ]
+  },
+  "validationFailure": {
+    "command": "python table_scraper.py \"https://www.scrapethissite.com/pages/forms/?page_num=1\" --max-pages 1 --delay 1 --parser lxml --required team_name --min-rows 26 -o validation-output.csv",
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "error: only 25 rows extracted; expected at least 26\n",
+    "outputWritten": false,
+    "requests": [
+      {
+        "run": "validationFailure",
+        "sequence": 1,
+        "url": "https://www.scrapethissite.com/pages/forms/?page_num=1",
+        "startedAt": "2026-12-22T00:32:05.672Z",
+        "startOffsetSeconds": 0.0,
+        "durationSeconds": 1.273,
+        "idleSincePreviousResponseSeconds": null,
+        "statusCode": 200,
+        "responseBytes": 50456,
+        "userAgent": "table-scraper/1.0 (+https://stackpractices.com)"
+      }
+    ]
+  }
+}

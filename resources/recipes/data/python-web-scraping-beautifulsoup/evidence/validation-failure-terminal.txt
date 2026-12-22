@@ -1,0 +1,2 @@
+$ python table_scraper.py "https://www.scrapethissite.com/pages/forms/?page_num=1" --max-pages 1 --delay 1 --parser lxml --required team_name --min-rows 26 -o validation-output.csv
+error: only 25 rows extracted; expected at least 26

@@ -19,7 +19,7 @@ python table_scraper.py "https://www.scrapethissite.com/pages/forms/?page_num=1"
   --required team_name --min-rows 75 -o demo-output.csv
 ```
 
-Salida verificada el 2026-12-21:
+Salida verificada el 2026-12-22:
 
 ```text
 page: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=1
@@ -30,6 +30,22 @@ wrote 75 rows to demo-output.csv
 
 El CSV exacto y la salida de terminal quedaron en `evidence/demo-output.csv` y
 `evidence/demo-terminal.txt`.
+
+## Sondas de evidencia
+
+```bash
+python evidence/capture-live-pagination-probe.py
+python evidence/render-pagination-timeline.py
+python evidence/extract-fixture-excerpts.py
+```
+
+El primer comando hace peticiones reales contra el sitio de práctica. Reescribe
+el CSV y la captura de terminal de la demo, registra timing, status, bytes y
+User-Agent en `evidence/pagination-probe.json` y
+`evidence/pagination-probe-requests.csv`, y captura una falla deliberada de
+validación en `evidence/validation-failure-terminal.txt`. El segundo comando
+renderiza los SVG de la línea temporal de paginación. El tercero regenera los
+excerpts CSV de pósters y alojamiento de W3C usados en la receta.
 
 ## Reproducir el corpus de corrección
 
@@ -51,12 +67,12 @@ Resultado actual:
 
 | método | pass | parcial | falla | score medio |
 | --- | ---: | ---: | ---: | ---: |
-| loop de `tr`/`td` | 4 | 7 | 3 | 2.07/4 |
-| `dict(zip(headers, cells))` | 5 | 6 | 3 | 1.93/4 |
-| `pandas.read_html` | 5 | 7 | 2 | 2.64/4 |
-| `table_scraper` + `html.parser` | 13 | 1 | 0 | 3.86/4 |
-| `table_scraper` + `lxml` | 14 | 0 | 0 | 4.00/4 |
-| `table_scraper` + `html5lib` | 14 | 0 | 0 | 4.00/4 |
+| loop de `tr`/`td` | 4 | 7 | 3 | 2,07/4 |
+| `dict(zip(headers, cells))` | 5 | 6 | 3 | 1,93/4 |
+| `pandas.read_html` | 5 | 7 | 2 | 2,64/4 |
+| `table_scraper` + `html.parser` | 13 | 1 | 0 | 3,86/4 |
+| `table_scraper` + `lxml` | 14 | 0 | 0 | 4,00/4 |
+| `table_scraper` + `html5lib` | 14 | 0 | 0 | 4,00/4 |
 
 Es un corpus de corrección, no un benchmark de velocidad. `pandas.read_html`
 es una buena opción para tablas limpias; la matriz muestra dónde su inferencia

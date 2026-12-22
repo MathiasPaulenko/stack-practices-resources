@@ -18,7 +18,7 @@ python table_scraper.py "https://www.scrapethissite.com/pages/forms/?page_num=1"
   --required team_name --min-rows 75 -o demo-output.csv
 ```
 
-Verified output from 2026-12-21:
+Verified output from 2026-12-22:
 
 ```text
 page: 25 rows x 9 columns — https://www.scrapethissite.com/pages/forms/?page_num=1
@@ -29,6 +29,22 @@ wrote 75 rows to demo-output.csv
 
 The exact CSV and terminal output are kept in `evidence/demo-output.csv` and
 `evidence/demo-terminal.txt`.
+
+## Evidence probes
+
+```bash
+python evidence/capture-live-pagination-probe.py
+python evidence/render-pagination-timeline.py
+python evidence/extract-fixture-excerpts.py
+```
+
+The first command makes real requests against the practice site. It rewrites
+the demo CSV/terminal capture, records request timing, status, byte counts, and
+User-Agent in `evidence/pagination-probe.json` and
+`evidence/pagination-probe-requests.csv`, and captures a deliberate validation
+failure in `evidence/validation-failure-terminal.txt`. The second command
+renders the pagination timeline SVGs. The third regenerates the W3C poster and
+accommodation CSV excerpts used in the recipe.
 
 ## Reproduce the correctness corpus
 
