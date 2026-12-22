@@ -114,13 +114,23 @@ def render_failover(data, lang="en", mobile=False):
     max_seconds = max(row["outageMs"] for row in runs) / 1000 * 1.1
     if lang == "es":
         title = "El failover visible sigue el down-after, más la promoción"
-        subtitle = f"Redis 8.2.0 · medido {data['methodology']['measuredAt']} · Docker local, 1 primary + 2 réplicas"
+        display_title = "El failover sigue el down-after" if mobile else title
+        subtitle = (
+            f"Redis 8.2.0 · medido {data['methodology']['measuredAt']} · Docker local"
+            if mobile
+            else f"Redis 8.2.0 · medido {data['methodology']['measuredAt']} · Docker local, 1 primary + 2 réplicas"
+        )
         rejected_label = "rechazadas en total"
     else:
         title = "Client-visible failover tracks down-after, plus promotion"
-        subtitle = f"Redis 8.2.0 · measured {data['methodology']['measuredAt']} · local Docker, 1 primary + 2 replicas"
+        display_title = "Failover tracks down-after" if mobile else title
+        subtitle = (
+            f"Redis 8.2.0 · measured {data['methodology']['measuredAt']} · local Docker"
+            if mobile
+            else f"Redis 8.2.0 · measured {data['methodology']['measuredAt']} · local Docker, 1 primary + 2 replicas"
+        )
         rejected_label = "rejected across the runs"
-    parts = [text(20, 34, title, size=18 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
+    parts = [text(20, 34, display_title, size=18 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
     parts.extend(axis(max_seconds, left, right, top, bottom, nice_ticks(max_seconds), lambda v: f"{v:g}s"))
     for index, group in enumerate(groups):
         y = top + index * row_h + 12
@@ -133,11 +143,18 @@ def render_failover(data, lang="en", mobile=False):
             x = x_scale(value / 1000, max_seconds, left, right)
             parts.append(circle(x, y + 31 + offset * 7, 3, ORANGE))
         parts.append(text(left, y + 48, f"n={len(group['values'])} · {group['rejected']} {rejected_label}", size=10 if mobile else 11))
-    note = (
-        "Barras: media; puntos naranjas: corridas individuales. El entorno mide forma y orden de magnitud."
-        if lang == "es"
-        else "Bars are means; orange dots are individual runs. The environment measures shape and order of magnitude."
-    )
+    if lang == "es":
+        note = (
+            "Barras: media; puntos: ejecuciones. Docker muestra forma, no SLOs."
+            if mobile
+            else "Barras: media; puntos naranjas: corridas individuales. El entorno mide forma y orden de magnitud."
+        )
+    else:
+        note = (
+            "Bars are means; dots are runs. Local Docker shows shape, not SLOs."
+            if mobile
+            else "Bars are means; orange dots are individual runs. The environment measures shape and order of magnitude."
+        )
     parts.append(text(20, height - 16, note, size=10 if mobile else 11))
     suffix = "-mobile" if mobile else ""
     lang_suffix = ".es" if lang == "es" else ""
@@ -157,16 +174,34 @@ def render_memory(data, lang="en", mobile=False):
     max_bytes = max(row["bytesPerObject"] for row in rows) * 1.08
     if lang == "es":
         title = "El formato cambia el coste de memoria por objeto"
-        subtitle = f"Mismo corpus de 1.500 objetos por brazo · Redis 8.2.0 · medido {data['methodology']['measuredAt']}"
+        display_title = "El formato cambia el coste de memoria" if mobile else title
+        subtitle = (
+            f"1.500 objetos por brazo · Redis 8.2.0 · medido {data['methodology']['measuredAt']}"
+            if mobile
+            else f"Mismo corpus de 1.500 objetos por brazo · Redis 8.2.0 · medido {data['methodology']['measuredAt']}"
+        )
         labels = {"small": "pequeño", "medium": "mediano", "large": "grande"}
-        note = "Bytes por objeto derivados de used_memory en contenedores limpios; incluye overhead de Redis y allocator."
+        note = (
+            "Derivado de used_memory; incluye overhead de Redis y allocator."
+            if mobile
+            else "Bytes por objeto derivados de used_memory en contenedores limpios; incluye overhead de Redis y allocator."
+        )
     else:
         title = "Serialization format changes memory cost per object"
-        subtitle = f"Same 1,500-object corpus in each arm · Redis 8.2.0 · measured {data['methodology']['measuredAt']}"
+        display_title = "Serialization changes memory cost" if mobile else title
+        subtitle = (
+            f"1,500 objects per arm · Redis 8.2.0 · measured {data['methodology']['measuredAt']}"
+            if mobile
+            else f"Same 1,500-object corpus in each arm · Redis 8.2.0 · measured {data['methodology']['measuredAt']}"
+        )
         labels = {"small": "small", "medium": "medium", "large": "large"}
-        note = "Bytes per object derived from used_memory in clean containers; Redis and allocator overhead included."
+        note = (
+            "Derived from used_memory; Redis and allocator overhead included."
+            if mobile
+            else "Bytes per object derived from used_memory in clean containers; Redis and allocator overhead included."
+        )
     colors = {"json": BLUE, "msgpack": GREEN, "hash": ORANGE}
-    parts = [text(20, 34, title, size=17 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
+    parts = [text(20, 34, display_title, size=17 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
     legend_x = 20
     for encoding, color in colors.items():
         parts.append(rect(legend_x, 73, 14, 10, color, rx=2))
@@ -205,17 +240,35 @@ def render_bgsave(data, lang="en", mobile=False):
     max_latency = max(max_latency, 1)
     if lang == "es":
         title = "El fork aparece en el máximo, no siempre en el p99"
-        subtitle = f"SET individual bajo snapshot · Redis 8.2.0 · medido {data['methodology']['measuredAt']} · Docker local"
+        display_title = "El fork aparece en el máximo" if mobile else title
+        subtitle = (
+            f"SET bajo snapshot · Redis 8.2.0 · medido {data['methodology']['measuredAt']}"
+            if mobile
+            else f"SET individual bajo snapshot · Redis 8.2.0 · medido {data['methodology']['measuredAt']} · Docker local"
+        )
         before = "antes"
         during = "durante BGSAVE"
-        note = "La virtualización de Docker Desktop infla latencias; compara la forma dentro de cada corrida, no con producción."
+        note = (
+            "Docker Desktop infla latencias; compara la forma, no SLOs."
+            if mobile
+            else "La virtualización de Docker Desktop infla latencias; compara la forma dentro de cada corrida, no con producción."
+        )
     else:
         title = "Fork cost appears in the maximum, not always in p99"
-        subtitle = f"Individual SET writes during snapshot · Redis 8.2.0 · measured {data['methodology']['measuredAt']} · local Docker"
+        display_title = "Fork cost hits the maximum" if mobile else title
+        subtitle = (
+            f"SET writes during snapshot · Redis 8.2.0 · measured {data['methodology']['measuredAt']}"
+            if mobile
+            else f"Individual SET writes during snapshot · Redis 8.2.0 · measured {data['methodology']['measuredAt']} · local Docker"
+        )
         before = "before"
         during = "during BGSAVE"
-        note = "Docker Desktop virtualization inflates latency; compare the shape within each run, not with production."
-    parts = [text(20, 34, title, size=17 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
+        note = (
+            "Docker Desktop inflates latency; compare shape, not production SLOs."
+            if mobile
+            else "Docker Desktop virtualization inflates latency; compare the shape within each run, not with production."
+        )
+    parts = [text(20, 34, display_title, size=17 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
     parts.append(rect(20, 73, 14, 10, BLUE, rx=2))
     parts.append(text(40, 82, before))
     parts.append(rect(112 if mobile else 130, 73, 14, 10, RED, rx=2))
