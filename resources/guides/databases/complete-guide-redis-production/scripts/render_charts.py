@@ -453,11 +453,14 @@ def render_persistence_survival(data, lang="en", mobile=False):
         lost_label = "perdida"
         snapshot_label = "snapshot @ 50" if mobile else "corte del snapshot en escritura 50"
         result_label = "sobrevivieron"
-        note = (
-            "Kill de proceso; everysec sigue pudiendo perder hasta 1s si muere el host."
-            if mobile
-            else "Drill de kill de proceso. appendfsync everysec sigue pudiendo perder hasta un segundo si desaparece el host, la VM o el kernel."
-        )
+        notes = [
+            "Se muestra la corrida 1; las tres repeticiones dieron los mismos conteos.",
+            (
+                "Kill de proceso; everysec sigue pudiendo perder hasta 1s si muere el host."
+                if mobile
+                else "Drill de kill de proceso. appendfsync everysec sigue pudiendo perder hasta un segundo si desaparece el host, la VM o el kernel."
+            ),
+        ]
     else:
         title = "RDB preserves exactly the pre-snapshot prefix"
         display_title = "RDB preserves the snapshot prefix" if mobile else title
@@ -470,11 +473,14 @@ def render_persistence_survival(data, lang="en", mobile=False):
         lost_label = "lost"
         snapshot_label = "snapshot @ 50" if mobile else "snapshot boundary at write 50"
         result_label = "survived"
-        note = (
-            "Process kill; everysec can still lose up to 1s on host loss."
-            if mobile
-            else "Process-kill drill. appendfsync everysec can still lose up to one second if the host, VM, or kernel disappears."
-        )
+        notes = [
+            "Run 1 shown; all three repetitions produced the same counts.",
+            (
+                "Process kill; everysec can still lose up to 1s on host loss."
+                if mobile
+                else "Process-kill drill. appendfsync everysec can still lose up to one second if the host, VM, or kernel disappears."
+            ),
+        ]
     parts = [text(20, 34, display_title, size=17 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
     parts.append(rect(20, 73, 14, 10, GREEN, rx=2))
     parts.append(text(40, 82, survived_label, size=10))
@@ -498,7 +504,8 @@ def render_persistence_survival(data, lang="en", mobile=False):
         else:
             parts.append(text(20, y + 15, mode, size=11, fill=INK, weight=700))
             parts.append(text(right + 18, y + 15, f"{row['survived']}/{row['writes']} {result_label}", size=11, fill=INK, weight=700))
-    parts.append(text(20, height - 16, note, size=9 if mobile else 11))
+    for note_index, note in enumerate(notes):
+        parts.append(text(20, height - 34 + note_index * 18, note, size=9 if mobile else 11))
     suffix = "-mobile" if mobile else ""
     lang_suffix = ".es" if lang == "es" else ""
     write_chart(f"redis-persistence-survival{suffix}{lang_suffix}.svg", width, height, title, "".join(parts))
