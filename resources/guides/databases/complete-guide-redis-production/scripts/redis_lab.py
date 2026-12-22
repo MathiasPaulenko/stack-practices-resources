@@ -208,19 +208,64 @@ def compose_env(down_after):
     return env
 
 
+def parse_sentinel_replicas(output):
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    replicas = []
+    current = {}
+    for index in range(0, len(lines) - 1, 2):
+        key, value = lines[index], lines[index + 1]
+        if key == "name" and current:
+            replicas.append(current)
+            current = {}
+        current[key] = value
+    if current:
+        replicas.append(current)
+    return replicas
+
+
+def sentinel_replicas_ready(output, minimum=2):
+    replicas = parse_sentinel_replicas(output)
+    ready = sum(
+        1
+        for replica in replicas
+        if replica.get("master-link-status") == "ok" and "slave" in replica.get("flags", "").split(",")
+    )
+    return ready >= minimum
+
+
 def wait_for_sentinel_replicas(timeout=30):
     deadline = time.time() + timeout
+    sentinels = ("redis-prod-sentinel-1", "redis-prod-sentinel-2", "redis-prod-sentinel-3")
     while time.time() < deadline:
-        proc = docker(
-            "exec", "redis-prod-sentinel-1", "redis-cli", "-p", "26379",
-            "SENTINEL", "replicas", "mymaster", check=False
-        )
-        if proc.returncode == 0:
-            replica_count = sum(1 for line in proc.stdout.splitlines() if line.strip() == "name")
-            if replica_count >= 2:
-                return
+        ready_sentinels = 0
+        for container in sentinels:
+            proc = docker(
+                "exec", container, "redis-cli", "-p", "26379",
+                "SENTINEL", "replicas", "mymaster", check=False
+            )
+            if proc.returncode == 0 and sentinel_replicas_ready(proc.stdout):
+                ready_sentinels += 1
+        if ready_sentinels == len(sentinels):
+            return
         time.sleep(0.5)
-    raise RuntimeError("Sentinel did not discover both replicas before the failover drill")
+    raise RuntimeError("Sentinels did not all discover two synchronized replicas before the failover drill")
+
+
+def wait_for_replication_catchup(timeout=30):
+    deadline = time.time() + timeout
+    replicas = ("redis-prod-replica-1", "redis-prod-replica-2")
+    while time.time() < deadline:
+        ready = 0
+        for container in replicas:
+            proc = docker("exec", container, "redis-cli", "INFO", "replication", check=False)
+            link_ready = "master_link_status:up" in proc.stdout
+            sync_finished = "master_sync_in_progress:0" in proc.stdout
+            if proc.returncode == 0 and link_ready and sync_finished:
+                ready += 1
+        if ready == len(replicas):
+            return
+        time.sleep(0.5)
+    raise RuntimeError("Replicas did not finish initial synchronization before the failover drill")
 
 
 def _display_path(path):
@@ -286,6 +331,7 @@ def failover_drill(repetitions=3):
                 raw_path.unlink()
             try:
                 wait_for_sentinel_replicas()
+                wait_for_replication_catchup()
                 duration = down_after / 1000 + 8
                 proc = subprocess.Popen(
                     [

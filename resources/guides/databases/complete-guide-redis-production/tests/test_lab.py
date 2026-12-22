@@ -16,6 +16,21 @@ def test_resp_encoding_matches_redis_protocol():
     )
 
 
+def test_sentinel_replica_readiness_requires_two_ok_links():
+    healthy = (
+        "name\n172.42.0.11:6379\nflags\nslave\nmaster-link-status\nok\n"
+        "name\n172.42.0.12:6379\nflags\nslave\nmaster-link-status\nok\n"
+    )
+    stale = healthy.replace("master-link-status\nok", "master-link-status\nerr", 1)
+
+    replicas = redis_lab.parse_sentinel_replicas(healthy)
+
+    assert len(replicas) == 2
+    assert replicas[0]["name"] == "172.42.0.11:6379"
+    assert redis_lab.sentinel_replicas_ready(healthy)
+    assert not redis_lab.sentinel_replicas_ready(stale)
+
+
 def test_failover_analysis_counts_client_visible_window(tmp_path):
     events = [
         {"kind": "sentinel", "elapsedMs": 0, "seq": 1, "outcome": "ok", "detail": "OK", "endpoint": "old", "announcedMaster": "old"},
