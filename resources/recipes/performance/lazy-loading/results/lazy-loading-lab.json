@@ -5,8 +5,11 @@
     "browser": "159.0.8154.113",
     "viewport": "900x700",
     "imageRepetitions": 3,
-    "behaviorRepetitions": 5,
-    "imagePayload": "six deterministic SVG fixtures of about 33 KB each",
+    "interactionRepetitions": 3,
+    "timingLayoutRepetitions": 5,
+    "fixtureDelayMs": 350,
+    "imagePayload": "six deterministic SVG fixtures of 26753-26796 bytes each",
+    "byteMetric": "PerformanceResourceTiming transferSize with encoded/decoded body fallback; includes browser-reported transfer overhead",
     "caveat": "Measures trigger behavior in one controlled browser environment; it is not field Core Web Vitals data."
   },
   "imageInitial": {
@@ -126,57 +129,57 @@
   "intersectionObserverLead": {
     "root0": {
       "median": {
-        "leadMs": -0.2,
-        "loadAfterVisibleMs": 4.7
+        "leadMs": -0.3,
+        "loadAfterVisibleMs": 4.5
       },
       "runs": [
         {
-          "leadMs": -0.2,
-          "loadAfterVisibleMs": 4.5
-        },
-        {
-          "leadMs": -0.2,
-          "loadAfterVisibleMs": 4.9
-        },
-        {
-          "leadMs": -0.2,
-          "loadAfterVisibleMs": 4.7
+          "leadMs": -0.3,
+          "loadAfterVisibleMs": 4.3
         },
         {
           "leadMs": -0.3,
-          "loadAfterVisibleMs": 4.9
+          "loadAfterVisibleMs": 4.6
+        },
+        {
+          "leadMs": -0.1,
+          "loadAfterVisibleMs": 4.5
+        },
+        {
+          "leadMs": -0.3,
+          "loadAfterVisibleMs": 4.6
         },
         {
           "leadMs": -0.2,
-          "loadAfterVisibleMs": 4.5
+          "loadAfterVisibleMs": 4.2
         }
       ]
     },
     "root600": {
       "median": {
-        "leadMs": 186.6,
-        "loadAfterVisibleMs": -182
+        "leadMs": 186.5,
+        "loadAfterVisibleMs": -182.2
       },
       "runs": [
         {
-          "leadMs": 186.8,
-          "loadAfterVisibleMs": -182.3
-        },
-        {
-          "leadMs": 186.5,
-          "loadAfterVisibleMs": -182.5
+          "leadMs": 186.4,
+          "loadAfterVisibleMs": -182.2
         },
         {
           "leadMs": 186.6,
-          "loadAfterVisibleMs": -182
-        },
-        {
-          "leadMs": 186.7,
-          "loadAfterVisibleMs": -181.2
+          "loadAfterVisibleMs": -182.4
         },
         {
           "leadMs": 186.4,
-          "loadAfterVisibleMs": -181.8
+          "loadAfterVisibleMs": -182.2
+        },
+        {
+          "leadMs": 186.5,
+          "loadAfterVisibleMs": -181.4
+        },
+        {
+          "leadMs": 186.5,
+          "loadAfterVisibleMs": -182.2
         }
       ]
     }
@@ -230,45 +233,45 @@
   "lcpHero": {
     "eager": {
       "median": {
-        "lcpMs": 392
+        "lcpMs": 388
+      },
+      "runs": [
+        {
+          "lcpMs": 388
+        },
+        {
+          "lcpMs": 368
+        },
+        {
+          "lcpMs": 388
+        },
+        {
+          "lcpMs": 380
+        },
+        {
+          "lcpMs": 388
+        }
+      ]
+    },
+    "lazy": {
+      "median": {
+        "lcpMs": 380
       },
       "runs": [
         {
           "lcpMs": 380
         },
         {
+          "lcpMs": 396
+        },
+        {
+          "lcpMs": 404
+        },
+        {
           "lcpMs": 376
         },
         {
-          "lcpMs": 392
-        },
-        {
-          "lcpMs": 392
-        },
-        {
-          "lcpMs": 392
-        }
-      ]
-    },
-    "lazy": {
-      "median": {
-        "lcpMs": 392
-      },
-      "runs": [
-        {
-          "lcpMs": 392
-        },
-        {
-          "lcpMs": 384
-        },
-        {
-          "lcpMs": 396
-        },
-        {
-          "lcpMs": 396
-        },
-        {
-          "lcpMs": 384
+          "lcpMs": 380
         }
       ]
     }
@@ -300,22 +303,51 @@
   "data": {
     "median": {
       "initialApiRequests": 1,
-      "postScrollApiRequests": 2
+      "postScrollApiRequests": 3
     },
     "runs": [
       {
         "initialApiRequests": 1,
-        "postScrollApiRequests": 2
+        "postScrollApiRequests": 3,
+        "apiUrls": [
+          "/api/products",
+          "/api/products?after=c2",
+          "/api/products?after=c3"
+        ]
       },
       {
         "initialApiRequests": 1,
-        "postScrollApiRequests": 2
+        "postScrollApiRequests": 3,
+        "apiUrls": [
+          "/api/products",
+          "/api/products?after=c2",
+          "/api/products?after=c3"
+        ]
       },
       {
         "initialApiRequests": 1,
-        "postScrollApiRequests": 2
+        "postScrollApiRequests": 3,
+        "apiUrls": [
+          "/api/products",
+          "/api/products?after=c2",
+          "/api/products?after=c3"
+        ]
       }
     ]
+  },
+  "artifactChecks": {
+    "nativeExample": {
+      "heroLoadedInitially": true,
+      "lazyLoadedInitially": false,
+      "lazyLoadedAfterScroll": true
+    },
+    "intersectionObserverCleanup": {
+      "keptDeferredAfterDisconnect": true
+    },
+    "intersectionObserverErrorFallback": {
+      "alt": "Image failed to load",
+      "fallbackRequested": true
+    }
   },
   "failureModes": {
     "intersectionObserverMissing": {
@@ -325,11 +357,16 @@
     },
     "componentChunk404": {
       "errorBoundaryShown": true,
+      "hasReloadAction": true,
       "alertText": "This section could not be loaded.\n\nReload page"
     },
     "nextPage500": {
       "nextPageErrorShown": true,
-      "renderedRowsAfterFailure": 18
+      "retryShown": true,
+      "manualRetryWorked": true,
+      "renderedRowsAfterFailure": 18,
+      "automaticFailedNextPageAttempts": 1,
+      "failedNextPageAttempts": 2
     }
   }
 }

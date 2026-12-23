@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 import http from 'node:http';
 import { existsSync } from 'node:fs';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildExamples } from './build-examples.mjs';
@@ -10,7 +10,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const resultsPath = path.join(root, 'results', 'lazy-loading-lab.json');
 const viewport = { width: 900, height: 700 };
 const imageRepetitions = 3;
-const behaviorRepetitions = 5;
+const interactionRepetitions = 3;
+const timingLayoutRepetitions = 5;
+const fixtureDelayMs = 350;
 
 function findChrome() {
   const candidates = [
@@ -141,6 +143,98 @@ function photoStats(entries) {
   };
 }
 
+function assertLab(condition, message) {
+  if (!condition) throw new Error(`Lab assertion failed: ${message}`);
+}
+
+function usesCursorPagination(run) {
+  if (run.apiUrls.length !== 3) return false;
+  const urls = run.apiUrls.map((apiUrl) => new URL(apiUrl, 'http://fixture.local'));
+  return urls[0].search === '' && urls[1].searchParams.get('after') === 'c2' && urls[2].searchParams.get('after') === 'c3';
+}
+
+async function imagePayloadDescription() {
+  const sizes = [];
+  for (let index = 1; index <= 6; index += 1) {
+    sizes.push((await stat(path.join(root, 'images', `photo-${index}.svg`))).size);
+  }
+  return `six deterministic SVG fixtures of ${Math.min(...sizes)}-${Math.max(...sizes)} bytes each`;
+}
+
+async function assertFixtureDelay() {
+  for (const fixture of ['cls-reserved.html', 'cls-unreserved.html', 'lcp-eager.html', 'lcp-lazy.html']) {
+    const source = await readFile(path.join(root, 'fixtures', fixture), 'utf8');
+    assertLab(source.includes(`delay=${fixtureDelayMs}`), `${fixture} no longer uses delay=${fixtureDelayMs}`);
+  }
+}
+
+async function measureNativeExample(executablePath, baseUrl) {
+  const isolatedBrowser = await chromium.launch({ executablePath, headless: true });
+  const context = await isolatedBrowser.newContext({ viewport });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}/examples/native-images.html`, { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const initialEntries = await resourceEntries(page);
+
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(1000);
+  const finalEntries = await resourceEntries(page);
+  await isolatedBrowser.close();
+
+  return {
+    heroLoadedInitially: initialEntries.some((entry) => entry.name.includes('/images/hero-large.svg')),
+    lazyLoadedInitially: initialEntries.some((entry) => entry.name.includes('/images/photo-2.svg')),
+    lazyLoadedAfterScroll: finalEntries.some((entry) => entry.name.includes('/images/photo-2.svg')),
+  };
+}
+
+async function measureIoCleanup(browser, baseUrl) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}/fixtures/io-blank.html`, { waitUntil: 'load' });
+  const targetRequested = await page.evaluate(async () => {
+    document.body.innerHTML = `
+      <div style="height: 3000px"></div>
+      <img data-src="/img/photo-6.svg" alt="cleanup target" width="800" height="450">
+    `;
+    const { initLazyImages } = await import('/intersection-observer.js');
+    const stop = initLazyImages({ rootMargin: '600px 0px' });
+    stop();
+    window.scrollTo(0, document.body.scrollHeight);
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    return performance.getEntriesByType('resource').some((entry) => entry.name.includes('/img/photo-6.svg'));
+  });
+  await context.close();
+  return { keptDeferredAfterDisconnect: !targetRequested };
+}
+
+async function measureIoErrorFallback(browser, baseUrl) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}/fixtures/io-blank.html`, { waitUntil: 'load' });
+  const result = await page.evaluate(async () => {
+    document.body.innerHTML = '<img data-src="/img/definitely-missing.svg" alt="broken target" width="800" height="450">';
+    const image = document.querySelector('img');
+    const { initLazyImages } = await import('/intersection-observer.js');
+    initLazyImages({ rootMargin: '0px', fallbackSrc: '/img/fallback.svg' });
+    const started = performance.now();
+    await new Promise((resolve) => {
+      const timer = setInterval(() => {
+        if (image.src.includes('/img/fallback.svg') || performance.now() - started > 1500) {
+          clearInterval(timer);
+          resolve();
+        }
+      }, 25);
+    });
+    return {
+      alt: image.alt,
+      fallbackRequested: performance.getEntriesByType('resource').some((entry) => entry.name.includes('/img/fallback.svg')),
+    };
+  });
+  await context.close();
+  return result;
+}
+
 async function measureImagePage(browser, baseUrl, fixture, query = '') {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
@@ -201,7 +295,7 @@ async function measureIoLeadOnce(browser, baseUrl, rootMargin) {
 
 async function measureIoLead(browser, baseUrl, rootMargin) {
   const runs = [];
-  for (let index = 0; index < behaviorRepetitions; index += 1) {
+  for (let index = 0; index < timingLayoutRepetitions; index += 1) {
     runs.push(await measureIoLeadOnce(browser, baseUrl, rootMargin));
   }
   return {
@@ -225,7 +319,7 @@ async function measureClsOnce(browser, baseUrl, fixture) {
 
 async function measureCls(browser, baseUrl, fixture) {
   const runs = [];
-  for (let index = 0; index < behaviorRepetitions; index += 1) {
+  for (let index = 0; index < timingLayoutRepetitions; index += 1) {
     runs.push(await measureClsOnce(browser, baseUrl, fixture));
   }
   return {
@@ -255,7 +349,7 @@ async function measureLcpOnce(browser, baseUrl, fixture) {
 
 async function measureLcp(browser, baseUrl, fixture) {
   const runs = [];
-  for (let index = 0; index < behaviorRepetitions; index += 1) {
+  for (let index = 0; index < timingLayoutRepetitions; index += 1) {
     runs.push(await measureLcpOnce(browser, baseUrl, fixture));
   }
   return {
@@ -273,6 +367,7 @@ async function measureComponentOnce(browser, baseUrl) {
   const initialScripts = new Set(
     initialEntries.filter((entry) => entry.name.endsWith('.js')).map((entry) => entry.name)
   );
+  const initialDeferredRequests = initialEntries.filter((entry) => entry.name.includes('/HeavyPanel-')).length;
 
   await page.click('#load-component');
   await page.waitForSelector('#heavy-panel', { timeout: 5000 });
@@ -284,7 +379,7 @@ async function measureComponentOnce(browser, baseUrl) {
   await context.close();
 
   return {
-    initialDeferredRequests: 0,
+    initialDeferredRequests,
     postClickDeferredRequests: deferredScripts.length,
     deferredBytes: deferredScripts.reduce((total, entry) => total + byteSize(entry), 0),
   };
@@ -292,7 +387,7 @@ async function measureComponentOnce(browser, baseUrl) {
 
 async function measureComponent(browser, baseUrl) {
   const runs = [];
-  for (let index = 0; index < imageRepetitions; index += 1) {
+  for (let index = 0; index < interactionRepetitions; index += 1) {
     runs.push(await measureComponentOnce(browser, baseUrl));
   }
   return {
@@ -312,20 +407,29 @@ async function measureDataOnce(browser, baseUrl) {
 
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForFunction(() => document.querySelectorAll('article').length >= 36, null, { timeout: 5000 });
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForFunction(() => document.querySelectorAll('article').length >= 54, null, { timeout: 5000 });
   await page.waitForTimeout(300);
   const finalEntries = await resourceEntries(page);
-  const finalApiRequests = finalEntries.filter((entry) => entry.name.includes('/api/products')).length;
+  const finalApiEntries = finalEntries
+    .filter((entry) => entry.name.includes('/api/products'))
+    .sort((a, b) => a.startTime - b.startTime);
+  const finalApiRequests = finalApiEntries.length;
   await context.close();
 
   return {
     initialApiRequests,
     postScrollApiRequests: finalApiRequests,
+    apiUrls: finalApiEntries.map((entry) => {
+      const url = new URL(entry.name);
+      return `${url.pathname}${url.search}`;
+    }),
   };
 }
 
 async function measureData(browser, baseUrl) {
   const runs = [];
-  for (let index = 0; index < imageRepetitions; index += 1) {
+  for (let index = 0; index < interactionRepetitions; index += 1) {
     runs.push(await measureDataOnce(browser, baseUrl));
   }
   return {
@@ -360,19 +464,23 @@ async function measureChunkFailure(browser, baseUrl) {
   await page.click('#load-component');
   await page.waitForSelector('[role="alert"]', { timeout: 5000 });
   const alertText = await page.locator('[role="alert"]').innerText();
+  const hasReloadAction = (await page.getByRole('button', { name: 'Reload page' }).count()) === 1;
   await context.close();
 
   return {
     errorBoundaryShown: alertText.includes('This section could not be loaded.'),
+    hasReloadAction,
     alertText,
   };
 }
 
 async function measureNextPageFailure(browser, baseUrl) {
   const context = await browser.newContext({ viewport });
+  let failedNextPageAttempts = 0;
   await context.route('**/api/products**', (route) => {
     const url = new URL(route.request().url());
     if (url.searchParams.get('after') === 'c2') {
+      failedNextPageAttempts += 1;
       return route.fulfill({
         status: 500,
         contentType: 'application/json',
@@ -386,26 +494,31 @@ async function measureNextPageFailure(browser, baseUrl) {
   await page.waitForFunction(() => document.querySelectorAll('article').length >= 18, null, { timeout: 5000 });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForSelector('text=Could not load more products.', { timeout: 5000 });
+  await page.waitForTimeout(800);
+  const automaticFailedNextPageAttempts = failedNextPageAttempts;
+  const retryButton = page.getByRole('button', { name: 'Try again' });
+  const retryShown = (await retryButton.count()) === 1;
+  if (retryShown) {
+    await retryButton.click();
+    await page.waitForTimeout(500);
+  }
+  const manualRetryWorked = failedNextPageAttempts > automaticFailedNextPageAttempts;
   const renderedRows = await page.locator('article').count();
   await context.close();
 
   return {
     nextPageErrorShown: true,
+    retryShown,
+    manualRetryWorked,
     renderedRowsAfterFailure: renderedRows,
+    automaticFailedNextPageAttempts,
+    failedNextPageAttempts,
   };
-}
-
-async function existingMeasuredAt() {
-  try {
-    const existing = JSON.parse(await readFile(resultsPath, 'utf8'));
-    return existing.methodology?.measuredAt;
-  } catch {
-    return undefined;
-  }
 }
 
 async function main() {
   await buildExamples();
+  await assertFixtureDelay();
   const { server, port } = await startServer();
   const executablePath = findChrome();
   const browser = await chromium.launch({ executablePath, headless: true });
@@ -413,6 +526,12 @@ async function main() {
   try {
     const baseUrl = `http://127.0.0.1:${port}`;
     const browserVersion = browser.version();
+
+    const artifactChecks = {
+      nativeExample: await measureNativeExample(executablePath, baseUrl),
+      intersectionObserverCleanup: await measureIoCleanup(browser, baseUrl),
+      intersectionObserverErrorFallback: await measureIoErrorFallback(browser, baseUrl),
+    };
 
     const imageInitial = {
       eager: await measureImageSet(browser, baseUrl, 'images-eager.html'),
@@ -440,16 +559,42 @@ async function main() {
       nextPage500: await measureNextPageFailure(browser, baseUrl),
     };
 
-    const measuredAt = (await existingMeasuredAt()) ?? new Date().toISOString().slice(0, 10);
+    assertLab(artifactChecks.nativeExample.heroLoadedInitially, 'the native example did not load its eager hero');
+    assertLab(!artifactChecks.nativeExample.lazyLoadedInitially, 'the native example lazy image loaded before scrolling');
+    assertLab(artifactChecks.nativeExample.lazyLoadedAfterScroll, 'the native example lazy image did not load after scrolling');
+    assertLab(artifactChecks.intersectionObserverCleanup.keptDeferredAfterDisconnect, 'disconnecting the observer did not stop the deferred request');
+    assertLab(artifactChecks.intersectionObserverErrorFallback.fallbackRequested, 'a broken image did not request fallbackSrc');
+    assertLab(artifactChecks.intersectionObserverErrorFallback.alt === 'Image failed to load', 'the image error fallback did not replace the alt text');
+    assertLab(component.runs.every((run) => run.initialDeferredRequests === 0 && run.postClickDeferredRequests === 1 && run.deferredBytes > 0), 'the component fixture did not defer exactly one non-empty chunk until click');
+    assertLab(data.runs.every((run) => run.initialApiRequests === 1 && run.postScrollApiRequests === 3), 'the data fixture did not move from one to three API requests after two sentinel crossings');
+    assertLab(data.runs.every(usesCursorPagination), 'the data fixture did not follow the c2 and c3 cursor chain');
+    assertLab(imageInitial.observerRoot0.median.initialRequests === 1, 'IO rootMargin 0 no longer defers all lazy images on first paint');
+    assertLab(imageInitial.observerRoot600.median.initialRequests === 2, 'IO rootMargin 600 no longer prefetches exactly one additional image on first paint');
+    assertLab(intersectionObserverLead.root600.median.leadMs > 50, 'IO rootMargin 600 did not start meaningfully before visibility');
+    assertLab(intersectionObserverLead.root0.median.leadMs < 20, 'IO rootMargin 0 started too early for an at-visibility trigger');
+    assertLab(cls.unreserved.median.cls > 0, 'the unreserved image produced no CLS');
+    assertLab(cls.reserved.median.cls === 0, 'the reserved image produced CLS');
+    assertLab(failureModes.intersectionObserverMissing.passes, 'the no-IntersectionObserver fallback did not load every image');
+    assertLab(failureModes.componentChunk404.errorBoundaryShown, 'the chunk 404 did not render the error boundary');
+    assertLab(failureModes.componentChunk404.hasReloadAction, 'the chunk 404 error boundary lost its reload action');
+    assertLab(failureModes.nextPage500.nextPageErrorShown, 'the next-page failure did not render the inline error');
+    assertLab(failureModes.nextPage500.retryShown, 'the next-page failure did not render its retry action');
+    assertLab(failureModes.nextPage500.manualRetryWorked, 'the next-page retry action did not issue another fetch');
+    assertLab(failureModes.nextPage500.renderedRowsAfterFailure === 18, 'the next-page failure did not preserve the first 18 rows');
+    assertLab(failureModes.nextPage500.automaticFailedNextPageAttempts === 1, 'the sentinel kept re-arming failed next-page fetches');
+
     const output = {
       methodology: {
-        measuredAt,
+        measuredAt: new Date().toISOString().slice(0, 10),
         labType: 'controlled local browser lab',
         browser: browserVersion,
         viewport: `${viewport.width}x${viewport.height}`,
         imageRepetitions,
-        behaviorRepetitions,
-        imagePayload: 'six deterministic SVG fixtures of about 33 KB each',
+        interactionRepetitions,
+        timingLayoutRepetitions,
+        fixtureDelayMs,
+        imagePayload: await imagePayloadDescription(),
+        byteMetric: 'PerformanceResourceTiming transferSize with encoded/decoded body fallback; includes browser-reported transfer overhead',
         caveat: 'Measures trigger behavior in one controlled browser environment; it is not field Core Web Vitals data.',
       },
       imageInitial,
@@ -458,6 +603,7 @@ async function main() {
       lcpHero,
       component,
       data,
+      artifactChecks,
       failureModes,
     };
 

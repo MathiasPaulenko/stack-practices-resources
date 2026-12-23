@@ -49,7 +49,7 @@ Useful changes:
 
 ## Methodology
 
-The measurements are controlled local-browser evidence, not field Core Web Vitals data. Each run uses the same deterministic SVG payloads, viewport, scroll script, local server, and browser. Image scenarios run three times; timing and layout scenarios run five times. The JSON keeps the individual runs and the medians.
+The measurements are controlled local-browser evidence, not field Core Web Vitals data. Each run uses the same deterministic SVG payloads, viewport, scroll script, local server, and browser. Image and interaction scenarios run three times; timing and layout scenarios run five times. The JSON keeps the individual runs and the medians.
 
 The lab separates claims that are often conflated:
 

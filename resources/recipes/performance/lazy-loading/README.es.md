@@ -49,7 +49,7 @@ Cambios útiles:
 
 ## Metodología
 
-Las mediciones son evidencia controlada de navegador local, no datos de campo de Core Web Vitals. Cada corrida usa los mismos payloads SVG deterministas, viewport, script de scroll, servidor local y navegador. Los escenarios de imágenes se ejecutan tres veces; los de timing y layout, cinco. El JSON conserva las corridas individuales y las medianas.
+Las mediciones son evidencia controlada de navegador local, no datos de campo de Core Web Vitals. Cada corrida usa los mismos payloads SVG deterministas, viewport, script de scroll, servidor local y navegador. Los escenarios de imágenes e interacción se ejecutan tres veces; los de timing y layout, cinco. El JSON conserva las corridas individuales y las medianas.
 
 El laboratorio separa afirmaciones que suelen mezclarse:
 

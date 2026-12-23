@@ -92,8 +92,6 @@ def strings(lang):
             "chrome": "Chrome",
             "viewport": "viewport",
             "measured": "measured",
-            "median_runs": "median of 5 runs",
-            "run_summary": "rootMargin/CLS: 5 runs · LCP: 5 runs · fixture delay 350 ms",
         }
     return {
         "first_title": "Lo que lazy loading mantiene fuera del primer paint",
@@ -112,7 +110,7 @@ def strings(lang):
         "initial": "inicial",
         "first_note": "El lazy nativo igualmente trajo las imágenes cercanas al viewport; IO sin margen difirió todo menos la primera imagen eager.",
         "first_note_short": "IO sin margen difirió todo menos la primera imagen eager.",
-        "cost_title": "Lead time, CLS y LCP son mediciones distintas",
+        "cost_title": "Antelación, CLS y LCP son mediciones distintas",
         "cost_title_short": "Tres mediciones separadas",
         "cost_subtitle": "Medianas del laboratorio controlado; las unidades no se mezclan",
         "cost_subtitle_short": "Medianas de laboratorio · unidades separadas",
@@ -132,9 +130,20 @@ def strings(lang):
         "chrome": "Chrome",
         "viewport": "viewport",
         "measured": "medido",
-        "median_runs": "mediana de 5 corridas",
-        "run_summary": "rootMargin/CLS: 5 corridas · LCP: 5 corridas · demora del fixture 350 ms",
     }
+
+
+def timing_run_label(data, lang):
+    count = data["methodology"]["timingLayoutRepetitions"]
+    return f"mediana de {count} corridas" if lang == "es" else f"median of {count} runs"
+
+
+def timing_run_summary(data, lang):
+    count = data["methodology"]["timingLayoutRepetitions"]
+    delay = data["methodology"]["fixtureDelayMs"]
+    if lang == "es":
+        return f"rootMargin/CLS/LCP: {count} corridas · demora del fixture {delay} ms"
+    return f"rootMargin/CLS/LCP: {count} runs · fixture delay {delay} ms"
 
 
 def source_footer(data, lang, short=False):
@@ -257,7 +266,7 @@ def render_cost_desktop(data, lang):
     small_bar(parts, x, 164, 190, cls_unreserved, 0.025, RED, s["unreserved"], fmt_decimal(cls_unreserved, 3, lang), lang)
     small_bar(parts, x, 220, 190, cls_reserved, 0.025, TEAL, s["reserved"], fmt_decimal(cls_reserved, 3, lang), lang)
     parts.append(text(x, 285, "CLS", 10.5, 500, MUTED, family=MONO))
-    parts.append(text(x, 304, s["median_runs"], 10.5, 500, MUTED))
+    parts.append(text(x, 304, timing_run_label(data, lang), 10.5, 500, MUTED))
 
     eager_lcp = data["lcpHero"]["eager"]["median"]["lcpMs"]
     lazy_lcp = data["lcpHero"]["lazy"]["median"]["lcpMs"]
@@ -267,7 +276,7 @@ def render_cost_desktop(data, lang):
     parts.append(text(x, 278, s["same_lcp_line1"], 9.7, 650))
     parts.append(text(x, 296, s["same_lcp_line2"], 9.7, 650))
 
-    parts.append(text(32, 425, s["run_summary"], 10.5, 500, MUTED, family=MONO))
+    parts.append(text(32, 425, timing_run_summary(data, lang), 10.5, 500, MUTED, family=MONO))
     parts.append(text(32, 456, source_footer(data, lang), 9.5, 400, MUTED))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"

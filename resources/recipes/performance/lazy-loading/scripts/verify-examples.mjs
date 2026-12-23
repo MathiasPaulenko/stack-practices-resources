@@ -23,6 +23,9 @@ const nativeSource = await readFile(path.join(root, 'examples', 'native-images.h
 if (!nativeSource.includes('loading="eager"') || !nativeSource.includes('loading="lazy"')) {
   throw new Error('examples/native-images.html must contain eager and lazy native image examples');
 }
+if (!nativeSource.includes('fetchpriority="high"')) {
+  throw new Error('examples/native-images.html no longer prioritizes its in-viewport hero');
+}
 if ((nativeSource.match(/width="800" height="450"/g) || []).length !== 2) {
   throw new Error('examples/native-images.html must reserve dimensions on both images');
 }
