@@ -56,6 +56,43 @@ def test_group_consume_gap_includes_boundary_events():
     assert round(kafka_lab.longest_consume_gap_in_window(times, 1.0, 2.0), 2) == 920.0
 
 
+def test_running_broker_skips_exited_containers(monkeypatch):
+    class Proc:
+        def __init__(self, running):
+            self.returncode = 0
+            self.stdout = f"{running}\n"
+            self.stderr = ""
+
+    states = {
+        "kafka-prod-lab-1": "false",
+        "kafka-prod-lab-2": "true",
+        "kafka-prod-lab-3": "true",
+    }
+
+    def fake_docker(*args, check=True):
+        return Proc(states[args[-1]])
+
+    monkeypatch.setattr(kafka_lab, "docker", fake_docker)
+
+    assert kafka_lab.running_broker() == 2
+
+
+def test_wait_for_replacement_leader_queries_a_running_broker(monkeypatch):
+    calls = []
+
+    def fake_describe(topic, broker=1):
+        calls.append(broker)
+        return "Topic: orders	Partition: 0	Leader: 2	Replicas: 1,2	Isr: 2\n"
+
+    monkeypatch.setattr(kafka_lab, "running_broker", lambda: 2)
+    monkeypatch.setattr(kafka_lab, "describe_topic", fake_describe)
+
+    row = kafka_lab.wait_for_replacement_leader("orders", 0, dead_broker=1, timeout=0.1)
+
+    assert row["leader"] == 2
+    assert calls == [2]
+
+
 def test_assignment_state_tracks_eager_replacement_and_incremental_mutation():
     events = [
         {"type": "assign", "epoch": 1, "partitions": [{"partition": 0}, {"partition": 1}]},

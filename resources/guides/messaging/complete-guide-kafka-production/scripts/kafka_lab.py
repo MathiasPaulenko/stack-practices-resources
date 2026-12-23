@@ -102,6 +102,14 @@ def wait_for_cluster(timeout=45):
     raise RuntimeError(f"Kafka cluster did not become ready: {last_error}")
 
 
+def running_broker():
+    for broker in sorted(BROKERS):
+        proc = docker("inspect", "-f", "{{.State.Running}}", BROKERS[broker], check=False)
+        if proc.returncode == 0 and proc.stdout.strip() == "true":
+            return broker
+    raise RuntimeError("no Kafka broker containers are running")
+
+
 def create_topic(topic, partitions=12, replication_factor=3, configs=None, replica_assignment=None):
     delete_topic(topic)
     args = [
@@ -153,7 +161,7 @@ def delete_topic(topic):
         time.sleep(0.5)
 
 
-def describe_topic(topic):
+def describe_topic(topic, broker=1):
     proc = kafka_exec(
         "kafka-topics.sh",
         "--describe",
@@ -161,6 +169,7 @@ def describe_topic(topic):
         BOOTSTRAP_INTERNAL,
         "--topic",
         topic,
+        broker=broker,
     )
     return proc.stdout
 
@@ -438,7 +447,7 @@ def wait_for_replacement_leader(topic, partition, dead_broker, timeout=30):
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            row = parse_topic_describe(describe_topic(topic)).get(partition)
+            row = parse_topic_describe(describe_topic(topic, broker=running_broker())).get(partition)
             if row and row["leader"] not in {-1, dead_broker}:
                 return row
         except Exception:
