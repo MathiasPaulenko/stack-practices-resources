@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img">
+<rect width="920" height="460" fill="#ffffff"/>
+<text x="32" y="42" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="start">Lo que lazy loading mantiene fuera del primer paint</text>
+<text x="32" y="66" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#5d6b82" text-anchor="start">Requests y bytes iniciales de imágenes para el mismo fixture de seis imágenes</text>
+<text x="32" y="128" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="750" fill="#172033" text-anchor="start">Baseline eager</text>
+<text x="32" y="148" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">todo por adelantado</text>
+<rect x="255" y="110" width="500" height="30" rx="6" fill="#eef2f7"/>
+<rect x="255" y="110" width="500.00" height="30" rx="6" fill="#b42323"/>
+<text x="771" y="130" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#172033" text-anchor="start">6 requests · 158,6 KiB</text>
+<text x="32" y="196" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="750" fill="#172033" text-anchor="start">loading=&quot;lazy&quot; nativo</text>
+<text x="32" y="216" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">heurística de distancia del navegador</text>
+<rect x="255" y="178" width="500" height="30" rx="6" fill="#eef2f7"/>
+<rect x="255" y="178" width="250.05" height="30" rx="6" fill="#2563eb"/>
+<text x="771" y="198" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#172033" text-anchor="start">3 requests · 79,3 KiB</text>
+<text x="32" y="264" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="750" fill="#172033" text-anchor="start">IO rootMargin 0px</text>
+<text x="32" y="284" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">al hacerse visible</text>
+<rect x="255" y="246" width="500" height="30" rx="6" fill="#eef2f7"/>
+<rect x="255" y="246" width="83.41" height="30" rx="6" fill="#0f766e"/>
+<text x="771" y="266" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#172033" text-anchor="start">1 request · 26,5 KiB</text>
+<text x="32" y="332" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="750" fill="#172033" text-anchor="start">IO rootMargin 600px</text>
+<text x="32" y="352" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#5d6b82" text-anchor="start">600px antes del viewport</text>
+<rect x="255" y="314" width="500" height="30" rx="6" fill="#eef2f7"/>
+<rect x="255" y="314" width="166.74" height="30" rx="6" fill="#b45309"/>
+<text x="771" y="334" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#172033" text-anchor="start">2 requests · 52,9 KiB</text>
+<line x1="255" y1="374" x2="755" y2="374" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="255.0" y1="374" x2="255.0" y2="380" stroke="#d8e0ea" stroke-width="1"/>
+<text x="255.0" y="397" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">0</text>
+<line x1="412.6044129235619" y1="374" x2="412.6044129235619" y2="380" stroke="#d8e0ea" stroke-width="1"/>
+<text x="412.6044129235619" y="397" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">50</text>
+<line x1="570.2088258471238" y1="374" x2="570.2088258471238" y2="380" stroke="#d8e0ea" stroke-width="1"/>
+<text x="570.2088258471238" y="397" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">100</text>
+<line x1="727.8132387706855" y1="374" x2="727.8132387706855" y2="380" stroke="#d8e0ea" stroke-width="1"/>
+<text x="727.8132387706855" y="397" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="middle">150</text>
+<text x="755" y="397" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#5d6b82" text-anchor="end">KiB</text>
+<text x="32" y="414" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#172033" text-anchor="start">El lazy nativo igualmente trajo las imágenes cercanas al viewport; IO sin margen difirió todo menos la primera imagen eager.</text>
+<text x="32" y="438" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">Fuente: results/lazy-loading-lab.json · Chrome 159.0.8154.113 · viewport 900x700 · medido 2026-12-23</text>
+</svg>

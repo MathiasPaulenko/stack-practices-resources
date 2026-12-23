@@ -1,32 +1,42 @@
-// Shared IntersectionObserver for the demo and for reuse.
-// rootMargin starts the fetch before the element hits the viewport;
-// unobserve() stops repeat work once the image has loaded.
+export function initLazyImages({
+  selector = 'img[data-src]',
+  rootMargin = '200px 0px',
+  fallbackSrc,
+  onRequest,
+} = {}) {
+  const images = Array.from(document.querySelectorAll(selector));
 
-const counter = document.getElementById('counter');
-let fetched = 0;
+  const loadImage = (image) => {
+    const source = image.dataset.src;
+    if (!source) return;
 
-const imageObserver = new IntersectionObserver((entries, observer) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
+    if (fallbackSrc) {
+      image.addEventListener('error', () => {
+        if (image.dataset.fallbackApplied) return;
+        image.dataset.fallbackApplied = 'true';
+        image.src = fallbackSrc;
+        image.alt = 'Image failed to load';
+      });
+    }
 
-    const img = entry.target;
-    img.onerror = () => {
-      // Fail visibly: swap in a placeholder instead of leaving a blank.
-      img.src = 'images/fallback.svg';
-      img.alt = 'Image failed to load';
-    };
-    img.src = img.dataset.src;
-    img.removeAttribute('data-src');
-    observer.unobserve(img);
+    image.src = source;
+    image.removeAttribute('data-src');
+    onRequest?.(image);
+  };
 
-    fetched += 1;
-    if (counter) counter.textContent = `fetched: ${fetched}`;
+  if (!('IntersectionObserver' in window)) {
+    images.forEach(loadImage);
+    return () => {};
   }
-}, {
-  rootMargin: '200px 0px', // start loading ~200px before the edge
-  threshold: 0.01,
-});
 
-document.querySelectorAll('img[data-src]').forEach((img) => {
-  imageObserver.observe(img);
-});
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      loadImage(entry.target);
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin, threshold: 0.01 });
+
+  images.forEach((image) => observer.observe(image));
+  return () => observer.disconnect();
+}

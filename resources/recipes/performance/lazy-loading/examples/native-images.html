@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Native lazy images</title>
+  <style>
+    img { display: block; width: 800px; max-width: 100%; height: auto; }
+    .below-fold { margin-top: 120vh; }
+  </style>
+</head>
+<body>
+  <img src="../images/hero-large.svg" alt="Hero" width="800" height="450" loading="eager" fetchpriority="high">
+  <img class="below-fold" src="../images/photo-2.svg" alt="Below the fold" width="800" height="450" loading="lazy">
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
-  "title": "Lazy Loading — Companion Demo & Snippets",
-  "title_es": "Lazy Loading — Demo y Snippets Companion",
-  "description": "Runnable lazy loading demo: an offline IntersectionObserver image gallery with generated placeholders, a React.lazy + Suspense example with error boundary, and a TanStack Query infinite scroll hook with cursor pagination.",
-  "description_es": "Demo ejecutable de lazy loading: galería de imágenes offline con IntersectionObserver y placeholders generados, ejemplo de React.lazy + Suspense con error boundary, y hook de infinite scroll con TanStack Query y paginación por cursor.",
+  "title": "Lazy Loading — Measured Companion Lab",
+  "title_es": "Lazy Loading — Laboratorio companion medido",
+  "description": "Runnable lazy loading lab: offline IntersectionObserver demo, React.lazy + Suspense with error boundary, cursor-paginated TanStack Query infinite list, controlled browser measurements, failure drills, versioned JSON results, and data-derived bilingual evidence graphics.",
+  "description_es": "Laboratorio ejecutable de lazy loading: demo offline con IntersectionObserver, React.lazy + Suspense con error boundary, lista infinita de TanStack Query paginada por cursor, mediciones controladas de navegador, pruebas de fallos, resultados JSON versionados y gráficos de evidencia bilingües derivados de datos.",
   "type": "recipes",
   "topic": "performance",
   "slug": "lazy-loading",
@@ -11,14 +11,31 @@
     "https://stackpractices.com/es/recipes/lazy-loading/"
   ],
   "language": "javascript",
-  "tags": ["lazy-loading", "intersection-observer", "react", "suspense", "tanstack-query", "core-web-vitals", "performance"],
+  "tags": [
+    "lazy-loading",
+    "intersection-observer",
+    "react",
+    "suspense",
+    "tanstack-query",
+    "core-web-vitals",
+    "performance"
+  ],
   "files": [
     "README.md",
     "README.es.md",
     "index.html",
+    "examples/native-images.html",
     "intersection-observer.js",
     "make-placeholders.py",
     "LazyComponents.jsx",
-    "use-infinite-list.jsx"
+    "HeavyPanel.jsx",
+    "use-infinite-list.jsx",
+    "package.json",
+    "fixtures/",
+    "images/",
+    "scripts/",
+    "results/lazy-loading-lab.json",
+    "results/lazy-loading-first-load-requests.svg",
+    "results/lazy-loading-measurement-matrix.svg"
   ]
 }

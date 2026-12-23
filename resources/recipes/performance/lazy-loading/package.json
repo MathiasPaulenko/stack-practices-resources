@@ -1,0 +1,25 @@
+{
+  "name": "lazy-loading-companion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "images": "python make-placeholders.py",
+    "test": "node scripts/verify-examples.mjs",
+    "lab": "node scripts/run-lab.mjs",
+    "render": "python scripts/render_lab_svgs.py",
+    "verify": "npm run images && npm test && npm run lab && npm run render"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.62.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.49.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

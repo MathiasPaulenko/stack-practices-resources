@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Unreserved image CLS fixture</title>
+  <style>body{margin:0;font-family:Arial,sans-serif}main{width:800px;margin:auto}img{display:block;width:100%;height:auto}</style>
+  <script>
+    window.__layoutShifts = [];
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__layoutShifts.push(entry.value);
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  </script>
+</head>
+<body>
+<main>
+  <h1>Unreserved image CLS fixture</h1>
+  <img src="/img/cls-photo.svg?delay=350" alt="CLS fixture">
+  <p id="below-image">This paragraph starts directly below the image box.</p>
+</main>
+</body>
+</html>

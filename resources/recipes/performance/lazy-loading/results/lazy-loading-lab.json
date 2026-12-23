@@ -1,0 +1,335 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-23",
+    "labType": "controlled local browser lab",
+    "browser": "159.0.8154.113",
+    "viewport": "900x700",
+    "imageRepetitions": 3,
+    "behaviorRepetitions": 5,
+    "imagePayload": "six deterministic SVG fixtures of about 33 KB each",
+    "caveat": "Measures trigger behavior in one controlled browser environment; it is not field Core Web Vitals data."
+  },
+  "imageInitial": {
+    "eager": {
+      "median": {
+        "initialRequests": 6,
+        "initialBytes": 162432,
+        "afterScrollRequests": 6,
+        "afterScrollBytes": 162432
+      },
+      "runs": [
+        {
+          "initialRequests": 6,
+          "initialBytes": 162432,
+          "afterScrollRequests": 6,
+          "afterScrollBytes": 162432
+        },
+        {
+          "initialRequests": 6,
+          "initialBytes": 162432,
+          "afterScrollRequests": 6,
+          "afterScrollBytes": 162432
+        },
+        {
+          "initialRequests": 6,
+          "initialBytes": 162432,
+          "afterScrollRequests": 6,
+          "afterScrollBytes": 162432
+        }
+      ]
+    },
+    "nativeLazy": {
+      "median": {
+        "initialRequests": 3,
+        "initialBytes": 81233,
+        "afterScrollRequests": 6,
+        "afterScrollBytes": 162432
+      },
+      "runs": [
+        {
+          "initialRequests": 3,
+          "initialBytes": 81233,
+          "afterScrollRequests": 6,
+          "afterScrollBytes": 162432
+        },
+        {
+          "initialRequests": 3,
+          "initialBytes": 81233,
+          "afterScrollRequests": 6,
+          "afterScrollBytes": 162432
+        },
+        {
+          "initialRequests": 3,
+          "initialBytes": 81233,
+          "afterScrollRequests": 6,
+          "afterScrollBytes": 162432
+        }
+      ]
+    },
+    "observerRoot0": {
+      "median": {
+        "initialRequests": 1,
+        "initialBytes": 27096,
+        "afterScrollRequests": 2,
+        "afterScrollBytes": 54149
+      },
+      "runs": [
+        {
+          "initialRequests": 1,
+          "initialBytes": 27096,
+          "afterScrollRequests": 2,
+          "afterScrollBytes": 54149
+        },
+        {
+          "initialRequests": 1,
+          "initialBytes": 27096,
+          "afterScrollRequests": 2,
+          "afterScrollBytes": 54149
+        },
+        {
+          "initialRequests": 1,
+          "initialBytes": 27096,
+          "afterScrollRequests": 2,
+          "afterScrollBytes": 54149
+        }
+      ]
+    },
+    "observerRoot600": {
+      "median": {
+        "initialRequests": 2,
+        "initialBytes": 54168,
+        "afterScrollRequests": 4,
+        "afterScrollBytes": 108288
+      },
+      "runs": [
+        {
+          "initialRequests": 2,
+          "initialBytes": 54168,
+          "afterScrollRequests": 4,
+          "afterScrollBytes": 108288
+        },
+        {
+          "initialRequests": 2,
+          "initialBytes": 54168,
+          "afterScrollRequests": 4,
+          "afterScrollBytes": 108288
+        },
+        {
+          "initialRequests": 2,
+          "initialBytes": 54168,
+          "afterScrollRequests": 4,
+          "afterScrollBytes": 108288
+        }
+      ]
+    }
+  },
+  "intersectionObserverLead": {
+    "root0": {
+      "median": {
+        "leadMs": -0.2,
+        "loadAfterVisibleMs": 4.7
+      },
+      "runs": [
+        {
+          "leadMs": -0.2,
+          "loadAfterVisibleMs": 4.5
+        },
+        {
+          "leadMs": -0.2,
+          "loadAfterVisibleMs": 4.9
+        },
+        {
+          "leadMs": -0.2,
+          "loadAfterVisibleMs": 4.7
+        },
+        {
+          "leadMs": -0.3,
+          "loadAfterVisibleMs": 4.9
+        },
+        {
+          "leadMs": -0.2,
+          "loadAfterVisibleMs": 4.5
+        }
+      ]
+    },
+    "root600": {
+      "median": {
+        "leadMs": 186.6,
+        "loadAfterVisibleMs": -182
+      },
+      "runs": [
+        {
+          "leadMs": 186.8,
+          "loadAfterVisibleMs": -182.3
+        },
+        {
+          "leadMs": 186.5,
+          "loadAfterVisibleMs": -182.5
+        },
+        {
+          "leadMs": 186.6,
+          "loadAfterVisibleMs": -182
+        },
+        {
+          "leadMs": 186.7,
+          "loadAfterVisibleMs": -181.2
+        },
+        {
+          "leadMs": 186.4,
+          "loadAfterVisibleMs": -181.8
+        }
+      ]
+    }
+  },
+  "cls": {
+    "unreserved": {
+      "median": {
+        "cls": 0.023
+      },
+      "runs": [
+        {
+          "cls": 0.023
+        },
+        {
+          "cls": 0.023
+        },
+        {
+          "cls": 0.023
+        },
+        {
+          "cls": 0.023
+        },
+        {
+          "cls": 0.023
+        }
+      ]
+    },
+    "reserved": {
+      "median": {
+        "cls": 0
+      },
+      "runs": [
+        {
+          "cls": 0
+        },
+        {
+          "cls": 0
+        },
+        {
+          "cls": 0
+        },
+        {
+          "cls": 0
+        },
+        {
+          "cls": 0
+        }
+      ]
+    }
+  },
+  "lcpHero": {
+    "eager": {
+      "median": {
+        "lcpMs": 392
+      },
+      "runs": [
+        {
+          "lcpMs": 380
+        },
+        {
+          "lcpMs": 376
+        },
+        {
+          "lcpMs": 392
+        },
+        {
+          "lcpMs": 392
+        },
+        {
+          "lcpMs": 392
+        }
+      ]
+    },
+    "lazy": {
+      "median": {
+        "lcpMs": 392
+      },
+      "runs": [
+        {
+          "lcpMs": 392
+        },
+        {
+          "lcpMs": 384
+        },
+        {
+          "lcpMs": 396
+        },
+        {
+          "lcpMs": 396
+        },
+        {
+          "lcpMs": 384
+        }
+      ]
+    }
+  },
+  "component": {
+    "median": {
+      "initialDeferredRequests": 0,
+      "postClickDeferredRequests": 1,
+      "deferredBytes": 637
+    },
+    "runs": [
+      {
+        "initialDeferredRequests": 0,
+        "postClickDeferredRequests": 1,
+        "deferredBytes": 637
+      },
+      {
+        "initialDeferredRequests": 0,
+        "postClickDeferredRequests": 1,
+        "deferredBytes": 637
+      },
+      {
+        "initialDeferredRequests": 0,
+        "postClickDeferredRequests": 1,
+        "deferredBytes": 637
+      }
+    ]
+  },
+  "data": {
+    "median": {
+      "initialApiRequests": 1,
+      "postScrollApiRequests": 2
+    },
+    "runs": [
+      {
+        "initialApiRequests": 1,
+        "postScrollApiRequests": 2
+      },
+      {
+        "initialApiRequests": 1,
+        "postScrollApiRequests": 2
+      },
+      {
+        "initialApiRequests": 1,
+        "postScrollApiRequests": 2
+      }
+    ]
+  },
+  "failureModes": {
+    "intersectionObserverMissing": {
+      "fallbackRequests": 6,
+      "fallbackBytes": 162432,
+      "passes": true
+    },
+    "componentChunk404": {
+      "errorBoundaryShown": true,
+      "alertText": "This section could not be loaded.\n\nReload page"
+    },
+    "nextPage500": {
+      "nextPageErrorShown": true,
+      "renderedRowsAfterFailure": 18
+    }
+  }
+}

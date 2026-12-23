@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520" role="img">
+<rect width="360" height="520" fill="#ffffff"/>
+<text x="22" y="35" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#172033" text-anchor="start">First-paint savings</text>
+<text x="22" y="56" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="start">Same six-image fixture · initial load only</text>
+<rect x="20" y="88" width="320" height="83" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="110" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">Eager baseline</text>
+<text x="328" y="110" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="750" fill="#b42323" text-anchor="end">6 req</text>
+<rect x="32" y="130" width="270" height="15" rx="4" fill="#e4eaf2"/>
+<rect x="32" y="130" width="270.00" height="15" rx="4" fill="#b42323"/>
+<text x="32" y="161" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="650" fill="#172033" text-anchor="start">158.6 KiB initial</text>
+<rect x="20" y="180" width="320" height="83" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="202" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">Native loading=&quot;lazy&quot;</text>
+<text x="328" y="202" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="750" fill="#2563eb" text-anchor="end">3 req</text>
+<rect x="32" y="222" width="270" height="15" rx="4" fill="#e4eaf2"/>
+<rect x="32" y="222" width="135.03" height="15" rx="4" fill="#2563eb"/>
+<text x="32" y="253" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="650" fill="#172033" text-anchor="start">79.3 KiB initial</text>
+<rect x="20" y="272" width="320" height="83" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="294" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">IO rootMargin 0px</text>
+<text x="328" y="294" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="750" fill="#0f766e" text-anchor="end">1 req</text>
+<rect x="32" y="314" width="270" height="15" rx="4" fill="#e4eaf2"/>
+<rect x="32" y="314" width="45.04" height="15" rx="4" fill="#0f766e"/>
+<text x="32" y="345" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="650" fill="#172033" text-anchor="start">26.5 KiB initial</text>
+<rect x="20" y="364" width="320" height="83" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32" y="386" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="750" fill="#172033" text-anchor="start">IO rootMargin 600px</text>
+<text x="328" y="386" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="750" fill="#b45309" text-anchor="end">2 req</text>
+<rect x="32" y="406" width="270" height="15" rx="4" fill="#e4eaf2"/>
+<rect x="32" y="406" width="90.04" height="15" rx="4" fill="#b45309"/>
+<text x="32" y="437" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="650" fill="#172033" text-anchor="start">52.9 KiB initial</text>
+<text x="22" y="466" font-family="Inter, Arial, sans-serif" font-size="10.4" font-weight="650" fill="#172033" text-anchor="start">IO with no margin deferred all except the eager first image.</text>
+<text x="22" y="498" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">Source: lazy-loading-lab.json · 2026-12-23</text>
+</svg>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Native lazy images fixture</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    main { width: 800px; margin: 0 auto; }
+    img { display: block; width: 800px; height: auto; }
+    .spacer { height: 750px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Native lazy images fixture</h1>
+  <img src="/img/photo-1.svg" alt="Fixture 1" width="800" height="450" loading="eager">
+  <div class="spacer"></div>
+  <img src="/img/photo-2.svg" alt="Fixture 2" width="800" height="450" loading="lazy">
+  <div class="spacer"></div>
+  <img src="/img/photo-3.svg" alt="Fixture 3" width="800" height="450" loading="lazy">
+  <div class="spacer"></div>
+  <img src="/img/photo-4.svg" alt="Fixture 4" width="800" height="450" loading="lazy">
+  <div class="spacer"></div>
+  <img src="/img/photo-5.svg" alt="Fixture 5" width="800" height="450" loading="lazy">
+  <div class="spacer"></div>
+  <img data-testid="target-image" src="/img/photo-6.svg" alt="Fixture 6" width="800" height="450" loading="lazy">
+</main>
+</body>
+</html>

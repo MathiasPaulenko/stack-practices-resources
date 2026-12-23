@@ -1,12 +1,8 @@
-import { lazy, Suspense, Component } from 'react';
+import { Component, lazy, Suspense } from 'react';
 
-// lazy() wraps a dynamic import() — the bundler splits HeavyChart and
-// VideoPlayer into separate chunks that only download on first render.
-const HeavyChart = lazy(() => import('./HeavyChart'));
-const VideoPlayer = lazy(() => import('./VideoPlayer'));
+// lazy() must stay outside render so React does not recreate the import on every render.
+const HeavyPanel = lazy(() => import('./HeavyPanel.jsx'));
 
-// React.lazy throws on render if the chunk fails (e.g. 404 after a new
-// deploy). Without an error boundary, that crashes the whole tree.
 class ChunkErrorBoundary extends Component {
   state = { failed: false };
 
@@ -18,35 +14,28 @@ class ChunkErrorBoundary extends Component {
     if (this.state.failed) {
       return (
         <div role="alert">
-          <p>Could not load this section.</p>
-          <button onClick={() => window.location.reload()}>Reload page</button>
+          <p>This section could not be loaded.</p>
+          <button type="button" onClick={() => window.location.reload()}>
+            Reload page
+          </button>
         </div>
       );
     }
+
     return this.props.children;
   }
 }
 
-function SkeletonChart() {
-  return <div style={{ height: 320, background: '#e2e8f0', borderRadius: 8 }} />;
+function PanelSkeleton() {
+  return <div aria-hidden="true" style={{ minHeight: 180, background: '#e2e8f0' }} />;
 }
 
-function SkeletonPlayer() {
-  return <div style={{ height: 240, background: '#e2e8f0', borderRadius: 8 }} />;
-}
-
-export default function Dashboard() {
+export default function LazyComponents() {
   return (
-    <div>
-      <SummaryCards />
-      <ChunkErrorBoundary>
-        <Suspense fallback={<SkeletonChart />}>
-          <HeavyChart />
-        </Suspense>
-        <Suspense fallback={<SkeletonPlayer />}>
-          <VideoPlayer />
-        </Suspense>
-      </ChunkErrorBoundary>
-    </div>
+    <ChunkErrorBoundary>
+      <Suspense fallback={<PanelSkeleton />}>
+        <HeavyPanel />
+      </Suspense>
+    </ChunkErrorBoundary>
   );
 }
