@@ -1,0 +1,71 @@
+{
+  "model": "mock-model",
+  "input": "The sound is excellent and the battery lasts weeks, but the case is bulky.",
+  "instructions": "Extract the review into the schema. Infer a rating only when the text gives a clear overall judgment; otherwise return null. Keep the summary to one sentence and list only concrete pros and cons.",
+  "max_output_tokens": 400,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "strict": true,
+      "name": "ProductReview",
+      "schema": {
+        "additionalProperties": false,
+        "description": "Structured product review extracted from free text.",
+        "properties": {
+          "rating": {
+            "anyOf": [
+              {
+                "maximum": 5,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Overall rating from 1 to 5, or null when the text does not support one",
+            "title": "Rating"
+          },
+          "summary": {
+            "description": "One-sentence review summary",
+            "maxLength": 280,
+            "title": "Summary",
+            "type": "string"
+          },
+          "pros": {
+            "description": "Concrete positive aspects",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Pros",
+            "type": "array"
+          },
+          "cons": {
+            "description": "Concrete negative aspects",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Cons",
+            "type": "array"
+          },
+          "would_recommend": {
+            "description": "Whether the reviewer recommends the product",
+            "title": "Would Recommend",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rating",
+          "summary",
+          "pros",
+          "cons",
+          "would_recommend"
+        ],
+        "title": "ProductReview",
+        "type": "object"
+      }
+    }
+  }
+}

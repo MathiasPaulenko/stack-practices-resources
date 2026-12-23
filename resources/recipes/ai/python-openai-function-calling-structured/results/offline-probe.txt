@@ -1,0 +1,15 @@
+strict request probe
+strict: true
+additionalProperties: false
+required: rating, summary, pros, cons, would_recommend
+rating nullable: true
+rating range: 1..5
+success outcome: parsed
+truncated json retry: attempts=2 caps=400,800 outcome=parsed
+explicit incomplete retry: attempts=2 caps=400,800 outcome=parsed
+refusal: kind=refusal attempts=1
+schema invalid: kind=schema_validation attempts=1
+rate limit: sends=2 outcome=parsed
+raw pydantic schema probe
+raw additionalProperties: absent
+sent additionalProperties: false

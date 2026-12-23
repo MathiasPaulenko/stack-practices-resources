@@ -1,22 +1,32 @@
 {
-  "title": "Structured JSON Output from OpenAI Function Calling",
-  "title_es": "Salida JSON estructurada con OpenAI Function Calling",
-  "description": "Runnable structured-output project: Pydantic schemas, function calling, response_format with json_schema, retry with backoff, refusal handling, and batch extraction.",
-  "description_es": "Proyecto ejecutable de salida estructurada: esquemas Pydantic, function calling, response_format con json_schema, reintentos con backoff, manejo de rechazos y extracción en batch.",
+  "title": "OpenAI Structured Outputs in Python",
+  "title_es": "Salidas estructuradas de OpenAI en Python",
+  "description": "Runnable structured-extraction project: Responses API parsing, strict Pydantic schemas, offline SDK payload probes, refusal and incomplete handling, bounded retry, and pytest coverage.",
+  "description_es": "Proyecto ejecutable de extracción estructurada: parseo con Responses API, schemas strict de Pydantic, sondas offline del payload del SDK, manejo de rechazos e incompletos, reintentos acotados y cobertura con pytest.",
   "type": "recipes",
   "topic": "ai",
   "slug": "python-openai-function-calling-structured",
   "source_urls": [
     "https://stackpractices.com/recipes/python-openai-function-calling-structured/",
     "https://stackpractices.com/es/recipes/python-openai-function-calling-structured/",
-    "https://platform.openai.com/docs/guides/structured-outputs"
+    "https://developers.openai.com/api/docs/guides/structured-outputs"
   ],
   "language": "bilingual",
-  "tags": ["python", "openai", "function-calling", "structured-output", "pydantic"],
+  "tags": ["python", "openai", "responses-api", "structured-output", "pydantic"],
   "files": [
     "structured_extract.py",
     "main.py",
+    "examples/extract_review.py",
+    "examples/offline_probe.py",
+    "examples/legacy_chat_parse.py",
+    "tests/mock_openai.py",
+    "tests/test_structured_extract.py",
+    "tests/test_examples.py",
+    "results/offline-probe.txt",
+    "results/strict-request.json",
+    "spec/live-measurements.md",
     "requirements.txt",
+    "requirements-dev.txt",
     "README.md",
     "README.es.md"
   ]
