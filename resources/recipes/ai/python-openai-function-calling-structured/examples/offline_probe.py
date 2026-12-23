@@ -6,6 +6,7 @@ import httpx2
 from pydantic import BaseModel, Field
 
 from structured_extract import (
+    DEFAULT_MODEL,
     StructuredExtractionError,
     extract_product_review,
     extract_structured,
@@ -46,14 +47,14 @@ def run_scenario(bodies: list[tuple[int, dict]], *, use_legacy_schema: bool = Fa
                 SAMPLE_TEXT,
                 LegacyProductReview,
                 instructions="Extract the review.",
-                model="mock-model",
+                model=DEFAULT_MODEL,
                 max_output_tokens=400,
             )
         else:
             result = extract_product_review(
                 client,
                 SAMPLE_TEXT,
-                model="mock-model",
+                model=DEFAULT_MODEL,
                 max_output_tokens=400,
             )
         outcome = "parsed"

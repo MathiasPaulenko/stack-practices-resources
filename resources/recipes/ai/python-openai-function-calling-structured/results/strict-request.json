@@ -1,5 +1,5 @@
 {
-  "model": "mock-model",
+  "model": "gpt-6.3-astra",
   "input": "The sound is excellent and the battery lasts weeks, but the case is bulky.",
   "instructions": "Extract the review into the schema. Infer a rating only when the text gives a clear overall judgment; otherwise return null. Keep the summary to one sentence and list only concrete pros and cons.",
   "max_output_tokens": 400,

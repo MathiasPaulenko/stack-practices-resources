@@ -89,6 +89,7 @@ def test_offline_probe_writes_versioned_strict_request_capture():
     )
 
     capture = json.loads((ROOT / "results" / "strict-request.json").read_text(encoding="utf-8"))
+    assert capture["model"] == "gpt-6.3-astra"
     format_sent = capture["text"]["format"]
     assert format_sent["type"] == "json_schema"
     assert format_sent["strict"] is True
