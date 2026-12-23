@@ -30,6 +30,7 @@ El resultado de quota necesita un caveat operativo: las quotas de cliente de Kaf
 | `scripts/render_charts.py` | Genera los SVG localizados desktop/mobile desde el dataset JSON versionado |
 | `scripts/security_verification.py` | Genera credenciales locales descartables, arranca el nodo de verificación SASL/ACL y registra checks positivos y negativos de autenticación/autorización |
 | `security/docker-compose.yml` | Nodo KRaft combinado único usado solo para el drill local de SASL/PLAIN y StandardAuthorizer |
+| `dr/docker-compose.yml` y `dr/mm2.properties` | Dos clusters KRaft de un nodo más MirrorMaker 2 dedicado para experimentos de replicación de disaster recovery |
 | `scripts/run_evidence.py` | Ejecuta la pipeline completa de evidencia en orden |
 | `config/server-production.properties` | Baseline anotado de producción para listeners, replicación, durabilidad, retención, quotas y controlled shutdown |
 | `config/producer-tuning.py` | Smoke test ejecutable de producer con los ajustes durability-first discutidos en la guía |
@@ -68,12 +69,19 @@ python scripts/capacity_plan.py
 python scripts/render_charts.py
 ```
 
+Para arrancar solo la topología de replicación MirrorMaker:
+
+```bash
+docker compose -p kafka-dr-lab -f dr/docker-compose.yml up -d
+```
+
 Limpieza:
 
 ```bash
 python scripts/kafka_lab.py down   # detiene contenedores
 python scripts/kafka_lab.py clean  # también elimina volúmenes
 docker compose -p kafka-security-lab -f security/docker-compose.yml down -v
+docker compose -p kafka-dr-lab -f dr/docker-compose.yml down -v
 ```
 
 ## Caveats de medición
@@ -85,4 +93,5 @@ docker compose -p kafka-security-lab -f security/docker-compose.yml down -v
 - La comparación de rebalance usa dos rondas por protocolo. Alcanza para mostrar la diferencia de forma de revocación, no para publicar afirmaciones de percentiles.
 - Los números de reasignación dependen de tamaño de payload, cantidad de particiones, caché de disco y red de Docker. Usa la proporción entre corridas con y sin throttle, no los absolutos 2,88s o 6,71s.
 - El drill de seguridad usa SASL/PLAIN sobre PLAINTEXT en localhost a propósito para probar autenticación y autorización sin maquinaria de certificados. Verifica comportamiento de mecanismo y ACLs; el transporte de producción todavía necesita TLS, gestión de secretos y normalmente un mecanismo SASL más fuerte o mTLS.
+- La topología DR usa clusters source y target de un nodo para aislar la replicación MirrorMaker y la mecánica de cutover. No es evidencia de HA de brokers.
 - La calculadora de capacidad es aritmética determinista, no una prueba de carga. Valídala contra tráfico real, ratio de compresión, overhead de índices y headroom para reparación.
