@@ -49,6 +49,16 @@ def expect(output: str, needle: str, label: str) -> None:
         raise SystemExit(f"{label} output missing {needle!r}:\n{output}")
 
 
+def expect_source_order(relative_path: str, needles: list[str], label: str) -> None:
+    source = (ROOT / relative_path).read_text(encoding="utf-8")
+    position = -1
+    for needle in needles:
+        next_position = source.find(needle, position + 1)
+        if next_position < 0:
+            raise SystemExit(f"{label} source missing ordered fragment {needle!r}")
+        position = next_position
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--jdk-home", default=os.environ.get("JDK21_HOME"))
@@ -57,6 +67,31 @@ def main() -> None:
     javac = binary(args.jdk_home, "javac")
     java = binary(args.jdk_home, "java")
     VERIFY_CLASSES.mkdir(parents=True, exist_ok=True)
+
+    expect_source_order(
+        "examples/BoundedExecutorExample.java",
+        ["new ArrayBlockingQueue<>(32)", "new ThreadPoolExecutor.CallerRunsPolicy()"],
+        "bounded executor artifact",
+    )
+    expect_source_order(
+        "examples/LockOrderingExample.java",
+        [
+            "Account first = from.id < to.id ? from : to;",
+            "Account second = from.id < to.id ? to : from;",
+            "first.lock.lock();",
+            "second.lock.lock();",
+        ],
+        "lock ordering artifact",
+    )
+    expect_source_order(
+        "examples/TimeoutCancellationExample.java",
+        [
+            "catch (InterruptedException interrupted)",
+            "Thread.currentThread().interrupt();",
+            "return \"interrupted\";",
+        ],
+        "timeout cancellation artifact",
+    )
 
     sources = sorted(
         str(path)
