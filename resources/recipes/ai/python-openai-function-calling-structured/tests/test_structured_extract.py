@@ -126,6 +126,64 @@ def test_schema_invalid_output_is_not_retried():
     assert len(calls) == 1
 
 
+def test_missing_parsed_output_is_not_retried():
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx2.Response(200, json=message_response([], status="completed"))
+
+    client = make_client(handler)
+    with pytest.raises(StructuredExtractionError) as exc_info:
+        extract_product_review(client, SAMPLE_REVIEW, model="mock-model")
+
+    assert exc_info.value.kind == "unparsed"
+    assert len(calls) == 1
+
+
+def test_persistent_rate_limit_becomes_a_transient_domain_error_after_sdk_retries():
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx2.Response(429, json=rate_limit_error(), headers={"retry-after": "0"})
+
+    client = make_client(handler, max_retries=1)
+    with pytest.raises(StructuredExtractionError) as exc_info:
+        extract_product_review(client, SAMPLE_REVIEW, model="mock-model")
+
+    assert exc_info.value.kind == "transient_api"
+    assert len(calls) == 2
+
+
+def test_non_transient_api_status_is_not_retried():
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return httpx2.Response(400, json=rate_limit_error())
+
+    client = make_client(handler, max_retries=2)
+    with pytest.raises(StructuredExtractionError) as exc_info:
+        extract_product_review(client, SAMPLE_REVIEW, model="mock-model")
+
+    assert exc_info.value.kind == "api_error"
+    assert "status 400" in str(exc_info.value)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("transport_error", [httpx2.ConnectError, httpx2.ReadTimeout])
+def test_connection_and_timeout_failures_become_transient_domain_errors(transport_error):
+    def handler(request):
+        raise transport_error("offline transport failure", request=request)
+
+    client = make_client(handler, max_retries=0)
+    with pytest.raises(StructuredExtractionError) as exc_info:
+        extract_product_review(client, SAMPLE_REVIEW, model="mock-model")
+
+    assert exc_info.value.kind == "transient_api"
+
+
 def test_sdk_transport_retry_recovers_from_one_rate_limit():
     calls = []
 

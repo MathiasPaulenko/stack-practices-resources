@@ -23,7 +23,7 @@ from tests.mock_openai import (
 SAMPLE_TEXT = "The sound is excellent and the battery lasts weeks, but the case is bulky."
 
 
-class LegacyProductReview(BaseModel):
+class PlainProductReview(BaseModel):
     rating: int | None = Field(ge=1, le=5)
     summary: str
     pros: list[str]
@@ -31,7 +31,7 @@ class LegacyProductReview(BaseModel):
     would_recommend: bool
 
 
-def run_scenario(bodies: list[tuple[int, dict]], *, use_legacy_schema: bool = False):
+def run_scenario(bodies: list[tuple[int, dict]], *, use_plain_schema: bool = False):
     requests = []
 
     def handler(request):
@@ -41,11 +41,11 @@ def run_scenario(bodies: list[tuple[int, dict]], *, use_legacy_schema: bool = Fa
 
     client = make_client(handler)
     try:
-        if use_legacy_schema:
+        if use_plain_schema:
             result = extract_structured(
                 client,
                 SAMPLE_TEXT,
-                LegacyProductReview,
+                PlainProductReview,
                 instructions="Extract the review.",
                 model=DEFAULT_MODEL,
                 max_output_tokens=400,
@@ -112,11 +112,11 @@ def main() -> None:
     requests, outcome = run_scenario([(429, rate_limited), (200, success)])
     print(f"rate limit: sends={len(requests)} outcome={outcome}")
 
-    requests, outcome = run_scenario([(200, success)], use_legacy_schema=True)
-    raw_schema = LegacyProductReview.model_json_schema()
+    requests, outcome = run_scenario([(200, success)], use_plain_schema=True)
+    raw_schema = PlainProductReview.model_json_schema()
     sent_schema = requests[0]["text"]["format"]["schema"]
-    print("raw pydantic schema probe")
-    print(f"raw additionalProperties: {raw_schema.get('additionalProperties', 'absent')}")
+    print("plain pydantic schema probe")
+    print(f"plain additionalProperties: {raw_schema.get('additionalProperties', 'absent')}")
     print(f"sent additionalProperties: {_json_bool(sent_schema['additionalProperties'])}")
 
     results_dir = Path(__file__).resolve().parents[1] / "results"

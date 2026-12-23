@@ -10,6 +10,6 @@ explicit incomplete retry: attempts=2 caps=400,800 outcome=parsed
 refusal: kind=refusal attempts=1
 schema invalid: kind=schema_validation attempts=1
 rate limit: sends=2 outcome=parsed
-raw pydantic schema probe
-raw additionalProperties: absent
+plain pydantic schema probe
+plain additionalProperties: absent
 sent additionalProperties: false
