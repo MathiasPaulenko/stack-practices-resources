@@ -89,6 +89,8 @@ def main() -> None:
             "catch (InterruptedException interrupted)",
             "Thread.currentThread().interrupt();",
             "return \"interrupted\";",
+            "cancellationRequested.set(true);",
+            "cooperative worker stopped: ",
         ],
         "timeout cancellation artifact",
     )
@@ -103,7 +105,7 @@ def main() -> None:
     expectations = {
         "BoundedExecutorExample": "completed=100",
         "LockOrderingExample": "transfers completed in a stable lock order",
-        "TimeoutCancellationExample": "worker finished later: true",
+        "TimeoutCancellationExample": "cooperative worker stopped: true",
         "ExecutorExamples": "executor-examples-ok",
         "CircuitBreaker": "circuit-breaker-invariants-ok",
         "ConcurrencyTest": "concurrency-invariants-ok",

@@ -15,7 +15,8 @@
     "io": "300 tasks, 50 ms downstream delay, fixed pool 32, virtualBounded client limit 16, server worker pool 256, deterministic start stagger up to 32 ms to avoid a loopback listen-queue artifact, 3 rounds",
     "pinning": "1200 tasks, 128 independent shards, 50 ms socket delay, virtual threads, 3 rounds",
     "backpressure": "300 tasks, 40 ms task delay, core 4, max 8, queue 32, 4 KiB payload per queued task, 3 repetitions",
-    "contention": "8 threads x 1000000 increments, 5 rounds after three full warm-up rounds"
+    "contention": "8 threads x 1000000 increments, 5 rounds after three full warm-up rounds",
+    "cancellation": "500 ms worker, 100 ms orTimeout; contrast between timeout alone and an explicit cancellation token polled by the worker"
   },
   "caveats": [
     "localhost measurements isolate scheduler and executor behavior; they are not a prediction for a remote service",

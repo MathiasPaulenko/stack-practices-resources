@@ -32,6 +32,7 @@ DATA_FILES = [
     "backpressure-results.csv",
     "contention-results.csv",
     "timeout-events.csv",
+    "cancellation-contrast-events.csv",
     "deadlock-thread-info.txt",
 ]
 
@@ -251,6 +252,7 @@ def main() -> None:
             raise SystemExit(f"{label} measurement had client errors: {bad[0]}")
 
     timeout_output = lab(java25, "timeout", "--workMs", "500", "--timeoutMs", "100", timeout=20).stdout
+    cancellation_output = lab(java25, "cancellation", "--workMs", "500", "--timeoutMs", "100", timeout=20).stdout
     deadlock_output = lab(java25, "deadlock", timeout=20).stdout
 
     write_csv(output_dir / "pinning-results.csv", pinning_rows)
@@ -259,6 +261,11 @@ def main() -> None:
     write_csv(output_dir / "contention-results.csv", contention_rows)
     (output_dir / "timeout-events.csv").write_text(
         "elapsed_ms,thread,event\n" + timeout_output.strip().replace("\r\n", "\n") + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    (output_dir / "cancellation-contrast-events.csv").write_text(
+        "scenario,elapsed_ms,thread,event\n" + cancellation_output.strip().replace("\r\n", "\n") + "\n",
         encoding="utf-8",
         newline="\n",
     )
@@ -294,6 +301,7 @@ def main() -> None:
             "pinning": "1200 tasks, 128 independent shards, 50 ms socket delay, virtual threads, 3 rounds",
             "backpressure": "300 tasks, 40 ms task delay, core 4, max 8, queue 32, 4 KiB payload per queued task, 3 repetitions",
             "contention": "8 threads x 1000000 increments, 5 rounds after three full warm-up rounds",
+            "cancellation": "500 ms worker, 100 ms orTimeout; contrast between timeout alone and an explicit cancellation token polled by the worker",
         },
         "caveats": [
             "localhost measurements isolate scheduler and executor behavior; they are not a prediction for a remote service",

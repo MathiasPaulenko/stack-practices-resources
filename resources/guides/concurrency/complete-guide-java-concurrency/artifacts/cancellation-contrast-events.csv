@@ -1,0 +1,8 @@
+scenario,elapsed_ms,thread,event
+orTimeout-only,4,timeout-only-worker-1,worker-started
+orTimeout-only,104,main,future-completed-exceptionally
+orTimeout-only,508,timeout-only-worker-1,worker-finished
+orTimeout-plus-cancellation-token,4,cooperative-worker-1,worker-started
+orTimeout-plus-cancellation-token,105,main,future-completed-exceptionally
+orTimeout-plus-cancellation-token,105,main,cancellation-token-set
+orTimeout-plus-cancellation-token,107,cooperative-worker-1,worker-cancelled

@@ -9,10 +9,10 @@ This is not a loose snippet pack. It is the laboratory behind the numbers cited 
 
 | Path | Purpose |
 | --- | --- |
-| `src/ConcurrencyLab.java` + experiment classes | Measured laboratory harness for downstream-bound I/O, pinning, backpressure, contention, timeout behavior, and deadlock evidence |
+| `src/ConcurrencyLab.java` + experiment classes | Measured laboratory harness for downstream-bound I/O, pinning, backpressure, contention, timeout and cancellation behavior, and deadlock evidence |
 | `examples/BoundedExecutorExample.java` | Byte-verbatim bounded executor example embedded in the guide |
 | `examples/LockOrderingExample.java` | Stable lock-order transfer example |
-| `examples/TimeoutCancellationExample.java` | Demonstrates that `CompletableFuture.orTimeout` does not stop the worker |
+| `examples/TimeoutCancellationExample.java` | Demonstrates that `CompletableFuture.orTimeout` does not stop the worker, and how a cancellation token does |
 | `tests/ConcurrencyTest.java` | Dependency-free invariant checks; no timing assertions |
 | `scripts/run_experiments.py` | Compiles once with JDK 21 and runs the same bytecode on JDK 21 and JDK 25 |
 | `scripts/render_charts.py` | Regenerates the SVG charts from the canonical CSV artifacts |
@@ -52,7 +52,7 @@ The harness compiles `src/*.java` once with the JDK 21 compiler, then executes:
 
 - pinning on JDK 21 and JDK 25
 - I/O scenarios on JDK 25
-- backpressure, contention, timeout, and deadlock experiments on JDK 25
+- backpressure, contention, timeout, cancellation, and deadlock experiments on JDK 25
 
 Inspect `artifacts/methodology.json` for machine, operating system, exact JDK versions, parameters, and caveats.
 

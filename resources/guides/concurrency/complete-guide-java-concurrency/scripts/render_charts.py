@@ -152,6 +152,16 @@ def log_bar_row(parts, x, y, width, label, value, min_log, max_log, color, value
     parts.append(text(bar_x + bar_width + 8, y + 14, value_text, size=10, fill=INK, weight=600))
 
 
+def circle(cx, cy, radius, fill, stroke=None):
+    attrs = [
+        f'cx="{round(cx, 2)}"', f'cy="{round(cy, 2)}"', f'r="{radius}"', f'fill="{fill}"'
+    ]
+    if stroke:
+        attrs.append(f'stroke="{stroke}"')
+        attrs.append('stroke-width="1.5"')
+    return f"<circle {' '.join(attrs)}/>"
+
+
 def footer(parts, width, height, note, source, mobile):
     parts.append(text(20, height - 20, note, size=9 if mobile else 10))
     if not mobile:
@@ -370,6 +380,126 @@ def render_backpressure(meta, out_dir, lang="en", mobile=False):
     write_chart(out_dir, chart_name("java-concurrency-queue-backpressure", lang, mobile), width, height, title, "".join(parts))
 
 
+def render_cancellation(meta, out_dir, lang="en", mobile=False):
+    rows = read_csv("cancellation-contrast-events.csv")
+
+    def event_time(scenario, event):
+        matches = [float(row["elapsed_ms"]) for row in rows if row["scenario"] == scenario and row["event"] == event]
+        if not matches:
+            raise SystemExit(f"missing {event} for {scenario} in cancellation-contrast-events.csv")
+        return matches[0]
+
+    scenarios = [
+        {
+            "key": "orTimeout-only",
+            "label": localized(lang, "orTimeout only", "solo orTimeout"),
+            "end_event": "worker-finished",
+            "end_color": RED,
+        },
+        {
+            "key": "orTimeout-plus-cancellation-token",
+            "label": localized(lang, "orTimeout + token", "orTimeout + token"),
+            "end_event": "worker-cancelled",
+            "end_color": GREEN,
+        },
+    ]
+    for scenario in scenarios:
+        scenario["start"] = event_time(scenario["key"], "worker-started")
+        scenario["timeout"] = event_time(scenario["key"], "future-completed-exceptionally")
+        scenario["end"] = event_time(scenario["key"], scenario["end_event"])
+    token_set = event_time("orTimeout-plus-cancellation-token", "cancellation-token-set")
+
+    width = 430 if mobile else 920
+    height = 440 if mobile else 340
+    full_title = localized(lang,
+        "A timeout alone does not stop the worker",
+        "Un timeout solo no detiene al worker")
+    mobile_title = localized(lang,
+        "Timeout does not stop the worker",
+        "El timeout no detiene al worker")
+    title = mobile_title if mobile else full_title
+    subtitle = localized(lang,
+        f"500 ms worker · 100 ms orTimeout · measured {meta['measuredAt']}",
+        f"Worker de 500 ms · orTimeout de 100 ms · medido {meta['measuredAt']}")
+    if mobile:
+        subtitle = localized(lang,
+            f"500 ms worker · 100 ms timeout · measured {meta['measuredAt']}",
+            f"Worker 500 ms · timeout 100 ms · medido {meta['measuredAt']}")
+    negative_lag = int(round(scenarios[0]["end"] - scenarios[0]["timeout"]))
+    positive_lag = int(round(scenarios[1]["end"] - token_set))
+    note = localized(lang,
+        f"The timeout fires in both runs. Without cooperation the worker continues {negative_lag} ms; with a token it exits {positive_lag} ms after cancellation is requested.",
+        f"El timeout salta en ambas corridas. Sin cooperación el worker sigue {negative_lag} ms; con token sale {positive_lag} ms después de pedir la cancelación.")
+    if mobile:
+        note = localized(lang,
+            f"Same timeout; token changes the ending: +{positive_lag} ms instead of +{negative_lag} ms.",
+            f"Mismo timeout; el token cambia el final: +{positive_lag} ms en vez de +{negative_lag} ms.")
+    source = f"Source: {artifact_source('cancellation-contrast-events.csv')}" if lang == "en" else f"Fuente: {artifact_source('cancellation-contrast-events.csv')}"
+
+    parts = header(width, title, subtitle, mobile)
+    plot_x = 104 if mobile else 210
+    plot_w = width - plot_x - 38
+    axis_y = 312 if mobile else 268
+    lane_gap = 104 if mobile else 82
+    first_y = 116 if mobile else 104
+    max_ms = 550.0
+
+    def x_at(ms):
+        return plot_x + (ms / max_ms) * plot_w
+
+    for index, scenario in enumerate(scenarios):
+        label_y = first_y + index * lane_gap
+        bar_y = label_y + 12
+        center_y = bar_y + 9
+        end = scenario["end"]
+        timeout = scenario["timeout"]
+        start = scenario["start"]
+        duration_end = max(end, start + 1)
+        parts.append(text(24, label_y + 4, scenario["label"], size=10, fill=INK, weight=700))
+        parts.append(rect(x_at(start), bar_y, x_at(duration_end) - x_at(start), 18, TRACK, rx=5))
+        parts.append(rect(x_at(start), bar_y, x_at(duration_end) - x_at(start), 18, LIGHT_BLUE if index == 0 else GREEN, rx=5, opacity=0.32))
+        parts.append(circle(x_at(timeout), center_y, 5, ORANGE, "#fff"))
+        if index == 1:
+            parts.append(circle(x_at(token_set) + 8, center_y, 5, GREEN, "#fff"))
+        parts.append(circle(x_at(end), center_y, 6, scenario["end_color"], "#fff"))
+        if index == 0:
+            annotation = localized(lang,
+                f"observer sees failure at {int(round(timeout))} ms; worker ends at {int(round(end))} ms",
+                f"el observador falla a los {int(round(timeout))} ms; el worker termina a los {int(round(end))} ms")
+        else:
+            annotation = localized(lang,
+                f"token set at {int(round(token_set))} ms; worker exits at {int(round(end))} ms",
+                f"token pedido a los {int(round(token_set))} ms; el worker sale a los {int(round(end))} ms")
+        if mobile:
+            annotation = localized(lang,
+                f"failure {int(round(timeout))} ms → worker end {int(round(end))} ms" if index == 0 else f"token {int(round(token_set))} ms → exit {int(round(end))} ms",
+                f"fallo {int(round(timeout))} ms → fin worker {int(round(end))} ms" if index == 0 else f"token {int(round(token_set))} ms → salida {int(round(end))} ms")
+        parts.append(text(plot_x, bar_y + 38, annotation, size=9 if mobile else 10, fill=scenario["end_color"], weight=600))
+
+    parts.append(line(plot_x, axis_y, plot_x + plot_w, axis_y, stroke="#94a3b8", width=1))
+    for tick in range(0, 551, 100):
+        x = x_at(tick)
+        parts.append(line(x, axis_y - 4, x, axis_y + 4, stroke="#94a3b8", width=1))
+        parts.append(text(x, axis_y + 18, f"{tick} ms", size=9, anchor="middle"))
+
+    legend_y = axis_y + (42 if mobile else 34)
+    parts.append(circle(plot_x, legend_y - 3, 4, ORANGE))
+    parts.append(text(plot_x + 9, legend_y, localized(lang, "future timeout", "timeout del future"), size=9))
+    legend_x = plot_x + (96 if mobile else 145)
+    parts.append(circle(legend_x, legend_y - 3, 4, GREEN))
+    parts.append(text(legend_x + 9, legend_y, localized(lang, "cooperative cancellation", "cancelación cooperativa"), size=9))
+    if mobile:
+        parts.append(circle(plot_x, legend_y + 15, 4, RED))
+        parts.append(text(plot_x + 9, legend_y + 18, localized(lang, "worker end", "fin del worker"), size=9))
+    else:
+        legend_x += 205
+        parts.append(circle(legend_x, legend_y - 3, 4, RED))
+        parts.append(text(legend_x + 9, legend_y, localized(lang, "worker end", "fin del worker"), size=9))
+
+    footer(parts, width, height, note, source, mobile)
+    write_chart(out_dir, chart_name("java-concurrency-timeout-cancellation", lang, mobile), width, height, title, "".join(parts))
+
+
 def render_contention(meta, out_dir, lang="en", mobile=False):
     rows = median_by(read_csv("contention-results.csv"), ["counter"], "opsPerSecond")
     ordered = [
@@ -439,6 +569,7 @@ def main():
             render_io(meta, output_dir, lang, mobile)
             render_pinning(meta, output_dir, lang, mobile)
             render_backpressure(meta, output_dir, lang, mobile)
+            render_cancellation(meta, output_dir, lang, mobile)
             render_contention(meta, output_dir, lang, mobile)
     print(f"wrote charts in {output_dir}")
 

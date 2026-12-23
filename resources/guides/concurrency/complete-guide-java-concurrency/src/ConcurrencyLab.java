@@ -23,6 +23,7 @@ public final class ConcurrencyLab {
             case "backpressure" -> BackpressureExperiment.run(options);
             case "contention" -> ContentionExperiment.run(options);
             case "timeout" -> TimeoutExperiment.run(options);
+            case "cancellation" -> CancellationContrastExperiment.run(options);
             case "deadlock" -> DeadlockExperiment.run(options);
             default -> {
                 System.err.println("Unknown experiment: " + args[0]);
@@ -35,7 +36,7 @@ public final class ConcurrencyLab {
     private static void usage() {
         System.err.println("""
                 Usage: java -cp out ConcurrencyLab <experiment> [--key value]
-                Experiments: io, pinning, backpressure, contention, timeout, deadlock
+                Experiments: io, pinning, backpressure, contention, timeout, cancellation, deadlock
                 Examples:
                   java -cp out ConcurrencyLab io --executor virtual --serverLimit 0
                   java -cp out ConcurrencyLab pinning --lock synchronized --rounds 5

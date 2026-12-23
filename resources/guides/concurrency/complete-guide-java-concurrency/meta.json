@@ -40,6 +40,7 @@
     "scripts/render_charts.py",
     "scripts/verify_examples.py",
     "artifacts/backpressure-results.csv",
+    "artifacts/cancellation-contrast-events.csv",
     "artifacts/contention-results.csv",
     "artifacts/deadlock-thread-info.txt",
     "artifacts/io-results.csv",
@@ -62,6 +63,10 @@
     "artifacts/charts/java-concurrency-queue-backpressure-mobile.svg",
     "artifacts/charts/java-concurrency-queue-backpressure.es.svg",
     "artifacts/charts/java-concurrency-queue-backpressure.svg",
+    "artifacts/charts/java-concurrency-timeout-cancellation-mobile.es.svg",
+    "artifacts/charts/java-concurrency-timeout-cancellation-mobile.svg",
+    "artifacts/charts/java-concurrency-timeout-cancellation.es.svg",
+    "artifacts/charts/java-concurrency-timeout-cancellation.svg",
     "README.md",
     "README.es.md"
   ]
