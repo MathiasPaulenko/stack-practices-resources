@@ -10,7 +10,7 @@ Current checked-in run, measured 2026-12-23 with Docker Server 29.10.1:
 |---|---|
 | Broker failover | In three runs, the first post-kill ack on an affected partition arrived 8.66–11.30s after `docker kill`; the worst per-partition ack window was 9.40–11.94s. With `acks=all`, idempotence, and a 20s delivery timeout there were zero failed deliveries and zero producer backpressure events. |
 | Durability matrix | On an RF=2 partition with the follower paused, `acks=1` acknowledged 20/20 critical writes and all 20 were silently lost after the leader was killed. With `acks=all` plus `min.insync.replicas=2`, all 20 writes failed visibly as timed out and zero were silently lost. |
-| Rebalance comparison | When a third member joined a 12-partition group, the classic protocol revoked 100% of assigned partitions in both rounds. The KIP-848 consumer protocol revoked 33%. Mean same-owner consumption gap: 271.08ms classic versus 130.98ms consumer. |
+| Rebalance comparison | When a third member joined a 12-partition group, the classic protocol revoked 100% of assigned partitions in both rounds. The KIP-848 consumer protocol revoked 33%. Mean post-revoke group-wide consumption gap: 119.38ms classic versus 25.09ms consumer; the one-second baseline gaps were 23.07ms and 16.70ms. |
 | Controller failover | After killing the active controller, an admin `create topic` call was accepted after 17.26s. Data-plane writes on surviving brokers kept working: 1,151 writes, zero failures, p99 latency 25.92ms. |
 | Partition reassignment | Moving a 101MB RF=2 topic without a throttle took 2.88s and pushed write p99 from 41.45ms to 1,323.65ms. The same move with a 10MB/s broker throttle took 6.71s but kept write p99 at 471.23ms. Zero deliveries failed. |
 | Noisy-neighbor quota | A noisy producer writing 16KiB records fell from 665.49 to 524.84 ack/s after a 2MiB/s `producer_byte_rate` quota and its p99 rose from 19.64ms to 791.19ms. The baseline client's p99 also rose during the drain period, from 31.63ms to 63.74ms: quota protects the broker by delaying work, not by making queued load disappear. |
@@ -41,7 +41,7 @@ The quota result needs one operational caveat: Kafka client quotas are enforced 
 
 ## Run
 
-Requirements: Docker, Python 3.13+, and enough free memory for three Kafka containers. The complete evidence pipeline restarts containers many times and can take tens of minutes.
+Requirements: Docker, Python 3.12-3.14, and enough free memory for three Kafka containers. Python 3.15 is not supported by the pinned confluent-kafka 2.12.2 wheel yet. The complete evidence pipeline restarts containers many times and can take tens of minutes.
 
 ```bash
 python -m venv .venv

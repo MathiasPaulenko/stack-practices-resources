@@ -290,390 +290,392 @@
     "rebalance": {
       "runs": [
         {
-          "maxCallbackWindowMs": 112.43,
-          "maxSameOwnerPartitionGapMs": 520.25,
+          "maxCallbackWindowMs": 5.5,
+          "maxPostRevokeGroupConsumeGapMs": 126.71,
+          "maxSameOwnerPartitionGapMs": 527.75,
           "maxSameOwnerPartitionGapRatio": 1.75,
-          "meanCallbackWindowMs": 31.41,
-          "meanJoinToFirstRevokeMs": 1627.16,
+          "meanBaselineGroupConsumeGapMs": 23.07,
+          "meanCallbackWindowMs": 5.12,
+          "meanJoinToFirstRevokeMs": 1739.7,
+          "meanPostRevokeGroupConsumeGapMs": 119.38,
           "meanRevokedPartitionFraction": 1.0,
-          "meanSameOwnerPartitionGapMs": 271.08,
+          "meanSameOwnerPartitionGapMs": 300.76,
           "protocol": "classic",
           "roundCount": 2,
           "rounds": [
             {
+              "baselineGroupConsumeGapMs": 29.08,
               "initialConsumeCounts": [
-                27,
-                27
+                24,
+                24
               ],
-              "joinEpoch": 1797958423.879,
-              "maxCallbackWindowMs": 4.58,
-              "maxRetainedPartitionGapMs": null,
-              "maxRetainedPartitionGapRatio": null,
-              "maxSameOwnerPartitionGapMs": 519.84,
-              "maxSameOwnerPartitionGapRatio": 1.72,
-              "meanCallbackWindowMs": 4.55,
-              "meanJoinToFirstRevokeMs": 1589.49,
-              "meanRetainedPartitionGapMs": null,
-              "meanRevokedPartitionFraction": 1.0,
-              "meanSameOwnerPartitionGapMs": 251.68,
-              "members": [
-                {
-                  "callbackWindowMs": 4.58,
-                  "consumeEvents": 1023,
-                  "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 1589.43,
-                  "maxSameOwnerPartitionGapMs": 519.84,
-                  "member": 1,
-                  "retainedPartitions": 0,
-                  "revokedPartitionFraction": 1.0,
-                  "revokedPartitions": 6,
-                  "sameOwnerPartitionGaps": [
-                    {
-                      "baselineGapMs": 264.48,
-                      "crossingGapMs": 185.0,
-                      "gapRatio": 0.7,
-                      "partition": 0
-                    },
-                    {
-                      "baselineGapMs": 278.15,
-                      "crossingGapMs": 311.92,
-                      "gapRatio": 1.12,
-                      "partition": 1
-                    },
-                    {
-                      "baselineGapMs": 301.62,
-                      "crossingGapMs": 519.84,
-                      "gapRatio": 1.72,
-                      "partition": 2
-                    },
-                    {
-                      "baselineGapMs": 308.94,
-                      "crossingGapMs": 186.19,
-                      "gapRatio": 0.6,
-                      "partition": 3
-                    }
-                  ],
-                  "sameOwnerPartitionsAfter": 4
-                },
-                {
-                  "callbackWindowMs": 4.51,
-                  "consumeEvents": 1058,
-                  "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 1589.55,
-                  "maxSameOwnerPartitionGapMs": 169.87,
-                  "member": 2,
-                  "retainedPartitions": 0,
-                  "revokedPartitionFraction": 1.0,
-                  "revokedPartitions": 6,
-                  "sameOwnerPartitionGaps": [
-                    {
-                      "baselineGapMs": 344.25,
-                      "crossingGapMs": 169.87,
-                      "gapRatio": 0.49,
-                      "partition": 6
-                    },
-                    {
-                      "baselineGapMs": 250.88,
-                      "crossingGapMs": 137.27,
-                      "gapRatio": 0.55,
-                      "partition": 7
-                    }
-                  ],
-                  "sameOwnerPartitionsAfter": 2
-                }
-              ],
-              "protocol": "classic",
-              "round": 1
-            },
-            {
-              "initialConsumeCounts": [
-                26,
-                27
-              ],
-              "joinEpoch": 1797958449.185,
-              "maxCallbackWindowMs": 112.43,
-              "maxRetainedPartitionGapMs": null,
-              "maxRetainedPartitionGapRatio": null,
-              "maxSameOwnerPartitionGapMs": 520.25,
+              "joinEpoch": 1797987195.79,
+              "maxCallbackWindowMs": 5.5,
+              "maxSameOwnerPartitionGapMs": 520.9,
               "maxSameOwnerPartitionGapRatio": 1.75,
-              "meanCallbackWindowMs": 58.28,
-              "meanJoinToFirstRevokeMs": 1664.84,
-              "meanRetainedPartitionGapMs": null,
+              "meanCallbackWindowMs": 5.25,
+              "meanJoinToFirstRevokeMs": 1750.97,
               "meanRevokedPartitionFraction": 1.0,
-              "meanSameOwnerPartitionGapMs": 290.48,
+              "meanSameOwnerPartitionGapMs": 302.54,
               "members": [
                 {
-                  "callbackWindowMs": 4.14,
+                  "callbackWindowMs": 5.5,
                   "consumeEvents": 1028,
                   "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 1718.98,
-                  "maxSameOwnerPartitionGapMs": 520.25,
+                  "joinToFirstRevokeMs": 1750.97,
+                  "maxSameOwnerPartitionGapMs": 520.9,
                   "member": 1,
                   "retainedPartitions": 0,
                   "revokedPartitionFraction": 1.0,
                   "revokedPartitions": 6,
                   "sameOwnerPartitionGaps": [
                     {
-                      "baselineGapMs": 274.23,
-                      "crossingGapMs": 310.78,
-                      "gapRatio": 1.13,
+                      "baselineGapMs": 281.1,
+                      "crossingGapMs": 264.33,
+                      "gapRatio": 0.94,
                       "partition": 0
                     },
                     {
-                      "baselineGapMs": 278.0,
-                      "crossingGapMs": 145.6,
-                      "gapRatio": 0.52,
+                      "baselineGapMs": 281.83,
+                      "crossingGapMs": 225.29,
+                      "gapRatio": 0.8,
                       "partition": 1
                     },
                     {
-                      "baselineGapMs": 298.01,
-                      "crossingGapMs": 520.25,
+                      "baselineGapMs": 297.73,
+                      "crossingGapMs": 520.9,
                       "gapRatio": 1.75,
                       "partition": 2
                     },
                     {
-                      "baselineGapMs": 317.93,
-                      "crossingGapMs": 217.72,
-                      "gapRatio": 0.68,
+                      "baselineGapMs": 315.81,
+                      "crossingGapMs": 232.25,
+                      "gapRatio": 0.74,
                       "partition": 3
                     }
                   ],
                   "sameOwnerPartitionsAfter": 4
                 },
                 {
-                  "callbackWindowMs": 112.43,
-                  "consumeEvents": 1049,
+                  "callbackWindowMs": 5.0,
+                  "consumeEvents": 1060,
                   "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 1610.7,
-                  "maxSameOwnerPartitionGapMs": 293.98,
+                  "joinToFirstRevokeMs": 1750.97,
+                  "maxSameOwnerPartitionGapMs": 372.09,
                   "member": 2,
                   "retainedPartitions": 0,
                   "revokedPartitionFraction": 1.0,
                   "revokedPartitions": 6,
                   "sameOwnerPartitionGaps": [
                     {
-                      "baselineGapMs": 355.57,
-                      "crossingGapMs": 293.98,
-                      "gapRatio": 0.83,
+                      "baselineGapMs": 353.62,
+                      "crossingGapMs": 200.4,
+                      "gapRatio": 0.57,
                       "partition": 6
                     },
                     {
-                      "baselineGapMs": 248.7,
-                      "crossingGapMs": 254.55,
-                      "gapRatio": 1.02,
+                      "baselineGapMs": 256.68,
+                      "crossingGapMs": 372.09,
+                      "gapRatio": 1.45,
                       "partition": 7
                     }
                   ],
                   "sameOwnerPartitionsAfter": 2
                 }
               ],
+              "postRevokeGroupConsumeGapMs": 112.05,
+              "protocol": "classic",
+              "round": 1
+            },
+            {
+              "baselineGroupConsumeGapMs": 17.07,
+              "initialConsumeCounts": [
+                26,
+                26
+              ],
+              "joinEpoch": 1797987223.251,
+              "maxCallbackWindowMs": 5.0,
+              "maxSameOwnerPartitionGapMs": 527.75,
+              "maxSameOwnerPartitionGapRatio": 1.75,
+              "meanCallbackWindowMs": 5.0,
+              "meanJoinToFirstRevokeMs": 1728.44,
+              "meanRevokedPartitionFraction": 1.0,
+              "meanSameOwnerPartitionGapMs": 298.98,
+              "members": [
+                {
+                  "callbackWindowMs": 5.0,
+                  "consumeEvents": 1029,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 1728.44,
+                  "maxSameOwnerPartitionGapMs": 527.75,
+                  "member": 1,
+                  "retainedPartitions": 0,
+                  "revokedPartitionFraction": 1.0,
+                  "revokedPartitions": 6,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 278.4,
+                      "crossingGapMs": 311.96,
+                      "gapRatio": 1.12,
+                      "partition": 0
+                    },
+                    {
+                      "baselineGapMs": 293.17,
+                      "crossingGapMs": 229.98,
+                      "gapRatio": 0.78,
+                      "partition": 1
+                    },
+                    {
+                      "baselineGapMs": 301.46,
+                      "crossingGapMs": 527.75,
+                      "gapRatio": 1.75,
+                      "partition": 2
+                    },
+                    {
+                      "baselineGapMs": 328.46,
+                      "crossingGapMs": 219.47,
+                      "gapRatio": 0.67,
+                      "partition": 3
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 4
+                },
+                {
+                  "callbackWindowMs": 5.0,
+                  "consumeEvents": 1062,
+                  "initialPartitions": 6,
+                  "joinToFirstRevokeMs": 1728.44,
+                  "maxSameOwnerPartitionGapMs": 377.98,
+                  "member": 2,
+                  "retainedPartitions": 0,
+                  "revokedPartitionFraction": 1.0,
+                  "revokedPartitions": 6,
+                  "sameOwnerPartitionGaps": [
+                    {
+                      "baselineGapMs": 349.34,
+                      "crossingGapMs": 126.71,
+                      "gapRatio": 0.36,
+                      "partition": 6
+                    },
+                    {
+                      "baselineGapMs": 251.37,
+                      "crossingGapMs": 377.98,
+                      "gapRatio": 1.5,
+                      "partition": 7
+                    }
+                  ],
+                  "sameOwnerPartitionsAfter": 2
+                }
+              ],
+              "postRevokeGroupConsumeGapMs": 126.71,
               "protocol": "classic",
               "round": 2
             }
           ]
         },
         {
-          "maxCallbackWindowMs": 0.11,
-          "maxSameOwnerPartitionGapMs": 303.66,
-          "maxSameOwnerPartitionGapRatio": 1.14,
-          "meanCallbackWindowMs": 0.1,
-          "meanJoinToFirstRevokeMs": 620.84,
+          "maxCallbackWindowMs": 0.0,
+          "maxPostRevokeGroupConsumeGapMs": 25.18,
+          "maxSameOwnerPartitionGapMs": 356.4,
+          "maxSameOwnerPartitionGapRatio": 1.15,
+          "meanBaselineGroupConsumeGapMs": 16.7,
+          "meanCallbackWindowMs": 0.0,
+          "meanJoinToFirstRevokeMs": 766.29,
+          "meanPostRevokeGroupConsumeGapMs": 25.09,
           "meanRevokedPartitionFraction": 0.33,
-          "meanSameOwnerPartitionGapMs": 130.98,
+          "meanSameOwnerPartitionGapMs": 116.25,
           "protocol": "consumer",
           "roundCount": 2,
           "rounds": [
             {
+              "baselineGroupConsumeGapMs": 17.36,
               "initialConsumeCounts": [
-                27,
-                1430
+                11,
+                959
               ],
-              "joinEpoch": 1797958478.56,
-              "maxCallbackWindowMs": 0.09,
-              "maxRetainedPartitionGapMs": 303.66,
-              "maxRetainedPartitionGapRatio": 1.14,
-              "maxSameOwnerPartitionGapMs": 303.66,
-              "maxSameOwnerPartitionGapRatio": 1.14,
-              "meanCallbackWindowMs": 0.09,
-              "meanJoinToFirstRevokeMs": 617.53,
-              "meanRetainedPartitionGapMs": 128.94,
+              "joinEpoch": 1797987249.568,
+              "maxCallbackWindowMs": 0.0,
+              "maxSameOwnerPartitionGapMs": 355.58,
+              "maxSameOwnerPartitionGapRatio": 1.15,
+              "meanCallbackWindowMs": 0.0,
+              "meanJoinToFirstRevokeMs": 780.43,
               "meanRevokedPartitionFraction": 0.33,
-              "meanSameOwnerPartitionGapMs": 128.94,
+              "meanSameOwnerPartitionGapMs": 101.83,
               "members": [
                 {
-                  "callbackWindowMs": 0.08,
-                  "consumeEvents": 1044,
+                  "callbackWindowMs": 0.0,
+                  "consumeEvents": 1038,
                   "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 609.82,
-                  "maxSameOwnerPartitionGapMs": 138.53,
+                  "joinToFirstRevokeMs": 787.93,
+                  "maxSameOwnerPartitionGapMs": 355.58,
                   "member": 1,
                   "retainedPartitions": 4,
                   "revokedPartitionFraction": 0.33,
                   "revokedPartitions": 2,
                   "sameOwnerPartitionGaps": [
                     {
-                      "baselineGapMs": 247.65,
-                      "crossingGapMs": 69.21,
-                      "gapRatio": 0.28,
+                      "baselineGapMs": 309.81,
+                      "crossingGapMs": 355.58,
+                      "gapRatio": 1.15,
                       "partition": 6
                     },
                     {
-                      "baselineGapMs": 271.69,
-                      "crossingGapMs": 138.53,
-                      "gapRatio": 0.51,
+                      "baselineGapMs": 279.05,
+                      "crossingGapMs": 92.63,
+                      "gapRatio": 0.33,
                       "partition": 7
                     },
                     {
-                      "baselineGapMs": 268.12,
-                      "crossingGapMs": 62.16,
-                      "gapRatio": 0.23,
+                      "baselineGapMs": 256.96,
+                      "crossingGapMs": 55.07,
+                      "gapRatio": 0.21,
                       "partition": 8
                     },
                     {
-                      "baselineGapMs": 215.55,
-                      "crossingGapMs": 32.82,
-                      "gapRatio": 0.15,
+                      "baselineGapMs": 246.14,
+                      "crossingGapMs": 76.66,
+                      "gapRatio": 0.31,
                       "partition": 9
                     }
                   ],
                   "sameOwnerPartitionsAfter": 4
                 },
                 {
-                  "callbackWindowMs": 0.09,
-                  "consumeEvents": 2394,
+                  "callbackWindowMs": 0.0,
+                  "consumeEvents": 1928,
                   "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 625.25,
-                  "maxSameOwnerPartitionGapMs": 303.66,
+                  "joinToFirstRevokeMs": 772.93,
+                  "maxSameOwnerPartitionGapMs": 80.06,
                   "member": 2,
                   "retainedPartitions": 4,
                   "revokedPartitionFraction": 0.33,
                   "revokedPartitions": 2,
                   "sameOwnerPartitionGaps": [
                     {
-                      "baselineGapMs": 245.02,
-                      "crossingGapMs": 103.28,
-                      "gapRatio": 0.42,
+                      "baselineGapMs": 359.79,
+                      "crossingGapMs": 63.06,
+                      "gapRatio": 0.18,
                       "partition": 0
                     },
                     {
-                      "baselineGapMs": 275.5,
-                      "crossingGapMs": 102.9,
-                      "gapRatio": 0.37,
+                      "baselineGapMs": 261.19,
+                      "crossingGapMs": 80.06,
+                      "gapRatio": 0.31,
                       "partition": 1
                     },
                     {
-                      "baselineGapMs": 515.54,
-                      "crossingGapMs": 218.93,
-                      "gapRatio": 0.42,
+                      "baselineGapMs": 300.49,
+                      "crossingGapMs": 48.05,
+                      "gapRatio": 0.16,
                       "partition": 2
                     },
                     {
-                      "baselineGapMs": 267.26,
-                      "crossingGapMs": 303.66,
-                      "gapRatio": 1.14,
+                      "baselineGapMs": 320.1,
+                      "crossingGapMs": 43.57,
+                      "gapRatio": 0.14,
                       "partition": 3
                     }
                   ],
                   "sameOwnerPartitionsAfter": 4
                 }
               ],
+              "postRevokeGroupConsumeGapMs": 25.01,
               "protocol": "consumer",
               "round": 1
             },
             {
+              "baselineGroupConsumeGapMs": 16.03,
               "initialConsumeCounts": [
-                1428,
-                29
+                12,
+                957
               ],
-              "joinEpoch": 1797958507.957,
-              "maxCallbackWindowMs": 0.11,
-              "maxRetainedPartitionGapMs": 294.66,
-              "maxRetainedPartitionGapRatio": 1.12,
-              "maxSameOwnerPartitionGapMs": 294.66,
-              "maxSameOwnerPartitionGapRatio": 1.12,
-              "meanCallbackWindowMs": 0.1,
-              "meanJoinToFirstRevokeMs": 624.15,
-              "meanRetainedPartitionGapMs": 133.02,
+              "joinEpoch": 1797987275.653,
+              "maxCallbackWindowMs": 0.0,
+              "maxSameOwnerPartitionGapMs": 356.4,
+              "maxSameOwnerPartitionGapRatio": 1.08,
+              "meanCallbackWindowMs": 0.0,
+              "meanJoinToFirstRevokeMs": 752.15,
               "meanRevokedPartitionFraction": 0.33,
-              "meanSameOwnerPartitionGapMs": 133.02,
+              "meanSameOwnerPartitionGapMs": 130.67,
               "members": [
                 {
-                  "callbackWindowMs": 0.11,
-                  "consumeEvents": 2391,
+                  "callbackWindowMs": 0.0,
+                  "consumeEvents": 1038,
                   "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 639.82,
-                  "maxSameOwnerPartitionGapMs": 294.66,
+                  "joinToFirstRevokeMs": 767.55,
+                  "maxSameOwnerPartitionGapMs": 356.4,
                   "member": 1,
                   "retainedPartitions": 4,
                   "revokedPartitionFraction": 0.33,
                   "revokedPartitions": 2,
                   "sameOwnerPartitionGaps": [
                     {
-                      "baselineGapMs": 247.04,
-                      "crossingGapMs": 95.99,
-                      "gapRatio": 0.39,
-                      "partition": 0
+                      "baselineGapMs": 330.78,
+                      "crossingGapMs": 356.4,
+                      "gapRatio": 1.08,
+                      "partition": 6
                     },
                     {
-                      "baselineGapMs": 278.87,
-                      "crossingGapMs": 93.16,
-                      "gapRatio": 0.33,
-                      "partition": 1
+                      "baselineGapMs": 274.39,
+                      "crossingGapMs": 109.53,
+                      "gapRatio": 0.4,
+                      "partition": 7
                     },
                     {
-                      "baselineGapMs": 512.12,
-                      "crossingGapMs": 171.24,
-                      "gapRatio": 0.33,
-                      "partition": 2
+                      "baselineGapMs": 252.55,
+                      "crossingGapMs": 77.53,
+                      "gapRatio": 0.31,
+                      "partition": 8
                     },
                     {
-                      "baselineGapMs": 264.09,
-                      "crossingGapMs": 294.66,
-                      "gapRatio": 1.12,
-                      "partition": 3
+                      "baselineGapMs": 242.17,
+                      "crossingGapMs": 190.78,
+                      "gapRatio": 0.79,
+                      "partition": 9
                     }
                   ],
                   "sameOwnerPartitionsAfter": 4
                 },
                 {
-                  "callbackWindowMs": 0.09,
-                  "consumeEvents": 1042,
+                  "callbackWindowMs": 0.0,
+                  "consumeEvents": 1925,
                   "initialPartitions": 6,
-                  "joinToFirstRevokeMs": 608.48,
-                  "maxSameOwnerPartitionGapMs": 159.61,
+                  "joinToFirstRevokeMs": 736.74,
+                  "maxSameOwnerPartitionGapMs": 88.95,
                   "member": 2,
                   "retainedPartitions": 4,
                   "revokedPartitionFraction": 0.33,
                   "revokedPartitions": 2,
                   "sameOwnerPartitionGaps": [
                     {
-                      "baselineGapMs": 249.53,
-                      "crossingGapMs": 55.34,
-                      "gapRatio": 0.22,
-                      "partition": 6
+                      "baselineGapMs": 364.53,
+                      "crossingGapMs": 62.28,
+                      "gapRatio": 0.17,
+                      "partition": 0
                     },
                     {
-                      "baselineGapMs": 269.63,
-                      "crossingGapMs": 136.5,
-                      "gapRatio": 0.51,
-                      "partition": 7
+                      "baselineGapMs": 263.06,
+                      "crossingGapMs": 88.95,
+                      "gapRatio": 0.34,
+                      "partition": 1
                     },
                     {
-                      "baselineGapMs": 262.24,
-                      "crossingGapMs": 159.61,
-                      "gapRatio": 0.61,
-                      "partition": 8
+                      "baselineGapMs": 301.87,
+                      "crossingGapMs": 71.54,
+                      "gapRatio": 0.24,
+                      "partition": 2
                     },
                     {
-                      "baselineGapMs": 218.63,
-                      "crossingGapMs": 57.68,
-                      "gapRatio": 0.26,
-                      "partition": 9
+                      "baselineGapMs": 318.89,
+                      "crossingGapMs": 88.34,
+                      "gapRatio": 0.28,
+                      "partition": 3
                     }
                   ],
                   "sameOwnerPartitionsAfter": 4
                 }
               ],
+              "postRevokeGroupConsumeGapMs": 25.18,
               "protocol": "consumer",
               "round": 2
             }

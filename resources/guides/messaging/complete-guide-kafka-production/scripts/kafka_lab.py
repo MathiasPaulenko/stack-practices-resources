@@ -1021,6 +1021,26 @@ def assignment_state(events, protocol, before_epoch=None):
     return assigned
 
 
+def longest_consume_gap_in_window(times, start_epoch, end_epoch):
+    """Longest consume-event gap intersecting a time window, including boundary events."""
+    ordered = sorted(times)
+    before = max((value for value in ordered if value <= start_epoch), default=None)
+    inside = [value for value in ordered if start_epoch < value <= end_epoch]
+    after = min((value for value in ordered if value > end_epoch), default=None)
+    points = []
+    if before is not None:
+        points.append(before)
+    points.extend(inside)
+    if after is not None:
+        points.append(after)
+    points = sorted(set(points))
+    gaps = []
+    for left, right in zip(points, points[1:]):
+        if right >= start_epoch and left <= end_epoch:
+            gaps.append((right - left) * 1000)
+    return max(gaps) if gaps else None
+
+
 def analyze_rebalance(raw_paths, join_epoch, protocol):
     member_rows = []
     callback_windows = []
@@ -1028,6 +1048,25 @@ def analyze_rebalance(raw_paths, join_epoch, protocol):
     same_owner_ratios = []
     revoked_fractions = []
     revoke_delays = []
+    all_events = []
+    for path in raw_paths.values():
+        if Path(path).exists():
+            all_events.extend(read_jsonl(path))
+    consume_times = [event["epoch"] for event in all_events if event.get("type") == "consume"]
+    first_group_revoke = min(
+        (
+            event["epoch"]
+            for event in all_events
+            if event.get("type") in {"revoke", "lost"} and event["epoch"] >= join_epoch
+        ),
+        default=None,
+    )
+    baseline_group_gap = None
+    post_revoke_group_gap = None
+    if first_group_revoke is not None:
+        baseline_group_gap = longest_consume_gap_in_window(consume_times, join_epoch - 1, join_epoch)
+        post_revoke_group_gap = longest_consume_gap_in_window(consume_times, first_group_revoke, first_group_revoke + 1)
+
     for member, path in raw_paths.items():
         events = read_jsonl(path) if Path(path).exists() else []
         revocations = [event for event in events if event.get("type") in {"revoke", "lost"} and event["epoch"] >= join_epoch]
@@ -1104,6 +1143,8 @@ def analyze_rebalance(raw_paths, join_epoch, protocol):
         "maxSameOwnerPartitionGapMs": round_or_none(max(same_owner_gaps) if same_owner_gaps else None),
         "maxSameOwnerPartitionGapRatio": round_or_none(max(same_owner_ratios) if same_owner_ratios else None),
         "meanJoinToFirstRevokeMs": round_or_none(statistics.mean(revoke_delays) if revoke_delays else None),
+        "baselineGroupConsumeGapMs": round_or_none(baseline_group_gap),
+        "postRevokeGroupConsumeGapMs": round_or_none(post_revoke_group_gap),
     }
 
 
@@ -1142,6 +1183,9 @@ def aggregate_rebalance_rounds(protocol, rounds):
         "maxSameOwnerPartitionGapMs": round_or_none(max(values("maxSameOwnerPartitionGapMs")) if values("maxSameOwnerPartitionGapMs") else None),
         "maxSameOwnerPartitionGapRatio": round_or_none(max(values("maxSameOwnerPartitionGapRatio")) if values("maxSameOwnerPartitionGapRatio") else None),
         "meanJoinToFirstRevokeMs": mean_key("meanJoinToFirstRevokeMs"),
+        "meanBaselineGroupConsumeGapMs": mean_key("baselineGroupConsumeGapMs"),
+        "meanPostRevokeGroupConsumeGapMs": mean_key("postRevokeGroupConsumeGapMs"),
+        "maxPostRevokeGroupConsumeGapMs": round_or_none(max(values("postRevokeGroupConsumeGapMs")) if values("postRevokeGroupConsumeGapMs") else None),
     }
 
 
@@ -1151,7 +1195,7 @@ def rebalance_drill(rounds=2):
         "# Consumer rebalance drill",
         f"{KAFKA_IMAGE}; confluent-kafka-python 2.12.2; two established members, third member joins under load",
         "The classic client uses eager rebalancing; group.protocol=consumer uses broker-driven incremental KIP-848 rebalancing.",
-        "Same-owner partition gaps are the client-visible continuity metric; callback windows are only the revoke-to-assign callback interval.",
+        "Group-wide consume gaps after the first revocation are the client-visible continuity metric; same-owner partition gaps remain raw diagnostics and include normal poll cadence. Callback windows are only the revoke-to-assign callback interval.",
         "",
     ]
     rows = []
@@ -1208,7 +1252,7 @@ def rebalance_drill(rounds=2):
             protocol_rounds.append(round_row)
             transcript.extend(
                 [
-                    f"{protocol} round {round_id}: revoked fraction {round_row['meanRevokedPartitionFraction']}; same-owner gap mean/max {round_row['meanSameOwnerPartitionGapMs']}ms/{round_row['maxSameOwnerPartitionGapMs']}ms",
+                    f"{protocol} round {round_id}: revoked fraction {round_row['meanRevokedPartitionFraction']}; group consume gap baseline/post-revoke {round_row['baselineGroupConsumeGapMs']}ms/{round_row['postRevokeGroupConsumeGapMs']}ms",
                     f"  callback window mean/max {round_row['meanCallbackWindowMs']}ms/{round_row['maxCallbackWindowMs']}ms; join-to-first-revoke {round_row['meanJoinToFirstRevokeMs']}ms",
                     "",
                 ]

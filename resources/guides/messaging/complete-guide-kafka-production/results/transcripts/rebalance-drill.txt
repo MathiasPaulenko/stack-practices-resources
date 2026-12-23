@@ -1,10 +1,16 @@
 # Consumer rebalance drill
-Reanalyzed from checked-in raw member logs with same-owner partition continuity metrics.
+apache/kafka:4.4.0; confluent-kafka-python 2.12.2; two established members, third member joins under load
+The classic client uses eager rebalancing; group.protocol=consumer uses broker-driven incremental KIP-848 rebalancing.
+Group-wide consume gaps after the first revocation are the client-visible continuity metric; same-owner partition gaps remain raw diagnostics and include normal poll cadence. Callback windows are only the revoke-to-assign callback interval.
 
-classic round 1: revoked fraction 1.0; same-owner gap mean/max 251.68ms/519.84ms
+classic round 1: revoked fraction 1.0; group consume gap baseline/post-revoke 29.08ms/112.05ms
+  callback window mean/max 5.25ms/5.5ms; join-to-first-revoke 1750.97ms
 
-classic round 2: revoked fraction 1.0; same-owner gap mean/max 290.48ms/520.25ms
+classic round 2: revoked fraction 1.0; group consume gap baseline/post-revoke 17.07ms/126.71ms
+  callback window mean/max 5.0ms/5.0ms; join-to-first-revoke 1728.44ms
 
-consumer round 1: revoked fraction 0.33; same-owner gap mean/max 128.94ms/303.66ms
+consumer round 1: revoked fraction 0.33; group consume gap baseline/post-revoke 17.36ms/25.01ms
+  callback window mean/max 0.0ms/0.0ms; join-to-first-revoke 780.43ms
 
-consumer round 2: revoked fraction 0.33; same-owner gap mean/max 133.02ms/294.66ms
+consumer round 2: revoked fraction 0.33; group consume gap baseline/post-revoke 16.03ms/25.18ms
+  callback window mean/max 0.0ms/0.0ms; join-to-first-revoke 752.15ms

@@ -185,16 +185,16 @@ def render_rebalance(data, lang="en", mobile=False):
         subtitle = f"Kafka 4.4.0 · cliente 2.12.2 · medido {data['methodology']['measuredAt']} · 2 rondas por protocolo"
         names = {"classic": "classic (eager)", "consumer": "consumer (KIP-848)"}
         revoked_title = "particiones revocadas"
-        gap_title = "hueco medio en particiones que conservan dueño"
-        note = "Un tercer miembro entra al grupo. La brecha compara consumo en particiones que terminan con el mismo miembro; no es un SLO."
+        gap_title = "hueco medio de consumo del grupo tras revoke"
+        note = "Hueco: mayor intervalo sin consumo entre los dos miembros establecidos en el segundo posterior al primer revoke; incluye la cadencia normal de poll."
     else:
         title = "KIP-848 revokes only the partitions that move"
         display_title = "Rebalance: what is revoked" if mobile else title
         subtitle = f"Kafka 4.4.0 · client 2.12.2 · measured {data['methodology']['measuredAt']} · 2 rounds per protocol"
         names = {"classic": "classic (eager)", "consumer": "consumer (KIP-848)"}
         revoked_title = "partitions revoked"
-        gap_title = "mean gap on partitions keeping the same owner"
-        note = "A third member joins the group. The gap compares consumption on partitions that end with the same member; it is not an SLO."
+        gap_title = "mean group-wide consume gap after revoke"
+        note = "Gap: longest interval with no consume events across the two established members in the 1s after first revoke; normal poll cadence is included."
 
     parts = [text(20, 34, display_title, size=18 if mobile else 21, fill=INK, weight=700), text(20, 58, subtitle)]
 
@@ -219,13 +219,13 @@ def render_rebalance(data, lang="en", mobile=False):
             rendered = f"{decimal(value, lang, 0 if pct else 2)}%" if pct else f"{decimal(value, lang)}{unit}"
             parts.append(text(min(end + 7, right - 58), y + 15, rendered, size=10, fill=INK, weight=700))
 
-    max_gap = max(row["meanSameOwnerPartitionGapMs"] or 1 for row in ordered) * 1.18
+    max_gap = max(row["meanPostRevokeGroupConsumeGapMs"] or 1 for row in ordered) * 1.18
     if mobile:
         draw_panel(126, width - 24, 112, revoked_title, "meanRevokedPartitionFraction", 100, "", pct=True)
-        draw_panel(126, width - 24, 292, gap_title, "meanSameOwnerPartitionGapMs", max_gap, "ms")
+        draw_panel(126, width - 24, 292, gap_title, "meanPostRevokeGroupConsumeGapMs", max_gap, "ms")
     else:
         draw_panel(142, 410, 112, revoked_title, "meanRevokedPartitionFraction", 100, "", pct=True)
-        draw_panel(610, width - 34, 112, gap_title, "meanSameOwnerPartitionGapMs", max_gap, "ms")
+        draw_panel(610, width - 34, 112, gap_title, "meanPostRevokeGroupConsumeGapMs", max_gap, "ms")
     if mobile:
         note_lines = textwrap.wrap(note, width=72)
         start_y = height - 19 - 17 * (len(note_lines) - 1)

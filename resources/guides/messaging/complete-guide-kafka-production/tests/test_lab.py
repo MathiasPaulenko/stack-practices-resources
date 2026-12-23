@@ -50,6 +50,12 @@ def test_failover_analysis_separates_baseline_inflight_and_impact_writes():
     assert row["failuresAfterKill"] == 0
 
 
+def test_group_consume_gap_includes_boundary_events():
+    times = [0.90, 0.98, 1.90, 2.20]
+
+    assert round(kafka_lab.longest_consume_gap_in_window(times, 1.0, 2.0), 2) == 920.0
+
+
 def test_assignment_state_tracks_eager_replacement_and_incremental_mutation():
     events = [
         {"type": "assign", "epoch": 1, "partitions": [{"partition": 0}, {"partition": 1}]},
@@ -95,7 +101,8 @@ def test_checked_in_rebalance_result_shows_incremental_revocation_difference():
 
     assert rows["classic"]["meanRevokedPartitionFraction"] == 1.0
     assert rows["consumer"]["meanRevokedPartitionFraction"] < 0.5
-    assert rows["classic"]["meanSameOwnerPartitionGapMs"] > rows["consumer"]["meanSameOwnerPartitionGapMs"]
+    assert rows["classic"]["meanPostRevokeGroupConsumeGapMs"] > rows["consumer"]["meanPostRevokeGroupConsumeGapMs"]
+    assert rows["classic"]["meanPostRevokeGroupConsumeGapMs"] > rows["classic"]["meanBaselineGroupConsumeGapMs"] * 2
 
 
 def test_render_failover_writes_accessible_svg(tmp_path, monkeypatch):
@@ -144,8 +151,8 @@ def test_render_rebalance_writes_accessible_svg(tmp_path, monkeypatch):
         "experiments": {
             "rebalance": {
                 "runs": [
-                    {"protocol": "classic", "meanRevokedPartitionFraction": 1.0, "meanSameOwnerPartitionGapMs": 271.08},
-                    {"protocol": "consumer", "meanRevokedPartitionFraction": 0.33, "meanSameOwnerPartitionGapMs": 130.98},
+                    {"protocol": "classic", "meanRevokedPartitionFraction": 1.0, "meanPostRevokeGroupConsumeGapMs": 126.0},
+                    {"protocol": "consumer", "meanRevokedPartitionFraction": 0.33, "meanPostRevokeGroupConsumeGapMs": 30.0},
                 ]
             }
         },

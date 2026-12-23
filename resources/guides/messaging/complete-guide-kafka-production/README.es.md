@@ -10,7 +10,7 @@ Ejecución actual versionada, medida el 2026-12-23 con Docker Server 29.10.1:
 |---|---|
 | Failover de broker | En tres corridas, el primer ack posterior al kill en una partición afectada llegó entre 8,66 y 11,30s después de `docker kill`; la peor ventana de ack por partición fue de 9,40 a 11,94s. Con `acks=all`, idempotencia y delivery timeout de 20s no hubo entregas fallidas ni eventos de backpressure del producer. |
 | Matriz de durabilidad | En una partición RF=2 con el follower pausado, `acks=1` confirmó 20/20 escrituras críticas y las 20 se perdieron silenciosamente después de matar al líder. Con `acks=all` más `min.insync.replicas=2`, las 20 escrituras fallaron visiblemente por timeout y ninguna se perdió en silencio. |
-| Comparación de rebalance | Cuando un tercer miembro entró a un grupo de 12 particiones, el protocolo classic revocó el 100% de las particiones asignadas en ambas rondas. El protocolo consumer de KIP-848 revocó el 33%. Hueco medio de consumo en particiones que conservaron dueño: 271,08ms classic frente a 130,98ms consumer. |
+| Comparación de rebalance | Cuando un tercer miembro entró a un grupo de 12 particiones, el protocolo classic revocó el 100% de las particiones asignadas en ambas rondas. El protocolo consumer de KIP-848 revocó el 33%. Hueco medio de consumo grupal después del revoke: 119,38ms classic frente a 25,09ms consumer; los huecos baseline de un segundo fueron 23,07ms y 16,70ms. |
 | Failover de controller | Después de matar el controller activo, una llamada admin `create topic` fue aceptada tras 17,26s. Las escrituras del plano de datos en brokers sobrevivientes siguieron funcionando: 1.151 escrituras, cero fallos y p99 de 25,92ms. |
 | Reasignación de particiones | Mover un topic RF=2 de 101MB sin throttle tardó 2,88s y subió el p99 de escritura de 41,45ms a 1.323,65ms. El mismo movimiento con throttle de broker de 10MB/s tardó 6,71s, pero mantuvo el p99 en 471,23ms. Ninguna entrega falló. |
 | Quota de noisy neighbor | Un producer ruidoso con registros de 16KiB bajó de 665,49 a 524,84 ack/s después de una quota `producer_byte_rate` de 2MiB/s y su p99 subió de 19,64ms a 791,19ms. El p99 del cliente baseline también subió durante el drenaje, de 31,63ms a 63,74ms: la quota protege al broker demorando trabajo, no hace desaparecer carga ya encolada. |
@@ -41,7 +41,7 @@ El resultado de quota necesita un caveat operativo: las quotas de cliente de Kaf
 
 ## Ejecutar
 
-Requisitos: Docker, Python 3.13+ y suficiente memoria libre para tres contenedores Kafka. La pipeline completa de evidencia reinicia contenedores muchas veces y puede tardar decenas de minutos.
+Requisitos: Docker, Python 3.12-3.14 y suficiente memoria libre para tres contenedores Kafka. Python 3.15 todavía no tiene wheel compatible para confluent-kafka 2.12.2. La pipeline completa de evidencia reinicia contenedores muchas veces y puede tardar decenas de minutos.
 
 ```bash
 python -m venv .venv
