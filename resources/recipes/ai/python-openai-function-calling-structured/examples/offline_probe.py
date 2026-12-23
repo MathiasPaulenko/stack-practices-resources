@@ -31,7 +31,24 @@ class PlainProductReview(BaseModel):
     would_recommend: bool
 
 
-def run_scenario(bodies: list[tuple[int, dict]], *, use_plain_schema: bool = False):
+class Dimensions(BaseModel):
+    width_mm: float = Field(gt=0)
+    height_mm: float = Field(gt=0)
+
+
+class NestedReview(BaseModel):
+    rating: int = Field(ge=1, le=5, default=3)
+    summary: str = "no summary"
+    dimensions: Dimensions | None = None
+    tags: list[str] = Field(default_factory=list)
+
+
+class FreeformReview(BaseModel):
+    summary: str
+    metadata: dict[str, str] = Field(default_factory=dict)
+
+
+def run_scenario(bodies: list[tuple[int, dict]], *, schema_model: type[BaseModel] | None = None):
     requests = []
 
     def handler(request):
@@ -41,11 +58,11 @@ def run_scenario(bodies: list[tuple[int, dict]], *, use_plain_schema: bool = Fal
 
     client = make_client(handler)
     try:
-        if use_plain_schema:
+        if schema_model is not None:
             result = extract_structured(
                 client,
                 SAMPLE_TEXT,
-                PlainProductReview,
+                schema_model,
                 instructions="Extract the review.",
                 model=DEFAULT_MODEL,
                 max_output_tokens=400,
@@ -112,12 +129,29 @@ def main() -> None:
     requests, outcome = run_scenario([(429, rate_limited), (200, success)])
     print(f"rate limit: sends={len(requests)} outcome={outcome}")
 
-    requests, outcome = run_scenario([(200, success)], use_plain_schema=True)
+    requests, outcome = run_scenario([(200, success)], schema_model=PlainProductReview)
     raw_schema = PlainProductReview.model_json_schema()
     sent_schema = requests[0]["text"]["format"]["schema"]
     print("plain pydantic schema probe")
     print(f"plain additionalProperties: {raw_schema.get('additionalProperties', 'absent')}")
     print(f"sent additionalProperties: {_json_bool(sent_schema['additionalProperties'])}")
+
+    requests, _ = run_scenario([(200, success)], schema_model=NestedReview)
+    raw_nested = NestedReview.model_json_schema()
+    sent_nested = requests[0]["text"]["format"]["schema"]
+    print("nested schema probe")
+    print(f"raw required keys: {raw_nested.get('required', 'absent')}")
+    print(f"sent required keys: {', '.join(sent_nested['required'])}")
+    print(f"sent root additionalProperties: {_json_bool(sent_nested['additionalProperties'])}")
+    print(f"sent nested additionalProperties: {_json_bool(sent_nested['$defs']['Dimensions']['additionalProperties'])}")
+    print(f"scalar default in sent: rating default {sent_nested['properties']['rating'].get('default', 'absent')}")
+    print(f"null default in sent: {sent_nested['properties']['dimensions'].get('default', 'absent')}")
+
+    requests, _ = run_scenario([(200, success)], schema_model=FreeformReview)
+    sent_freeform = requests[0]["text"]["format"]["schema"]
+    freeform_ap = sent_freeform["properties"]["metadata"]["additionalProperties"]
+    print("free-form dict probe")
+    print(f"sent free-form additionalProperties: {json.dumps(freeform_ap)}")
 
     results_dir = Path(__file__).resolve().parents[1] / "results"
     results_dir.mkdir(exist_ok=True)

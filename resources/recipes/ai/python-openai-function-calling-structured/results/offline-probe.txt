@@ -13,3 +13,12 @@ rate limit: sends=2 outcome=parsed
 plain pydantic schema probe
 plain additionalProperties: absent
 sent additionalProperties: false
+nested schema probe
+raw required keys: absent
+sent required keys: rating, summary, dimensions, tags
+sent root additionalProperties: false
+sent nested additionalProperties: false
+scalar default in sent: rating default 3
+null default in sent: absent
+free-form dict probe
+sent free-form additionalProperties: {"type": "string"}
