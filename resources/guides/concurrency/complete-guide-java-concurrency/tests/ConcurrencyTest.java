@@ -1,35 +1,80 @@
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import java.util.concurrent.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-import org.junit.jupiter.api.Test;
 
-/** Tests assert invariants under contention, not scheduling. */
-class ConcurrencyTest {
-
-    @Test
-    void testConcurrentIncrement() throws Exception {
-        AtomicInteger counter = new AtomicInteger(0);
-        int threads = 100, perThread = 1000;
-        ExecutorService executor = Executors.newFixedThreadPool(threads);
-        CountDownLatch latch = new CountDownLatch(threads);
-
-        for (int i = 0; i < threads; i++) {
-            executor.submit(() -> {
-                for (int j = 0; j < perThread; j++) counter.incrementAndGet();
-                latch.countDown();
-            });
-        }
-        latch.await(10, TimeUnit.SECONDS);
-        executor.shutdown();
-        assertEquals(threads * perThread, counter.get());
+/**
+ * Dependency-free invariant checks. These assertions are valid under any legal
+ * scheduler interleaving; they do not assert timing.
+ */
+public class ConcurrencyTest {
+    public static void main(String[] args) throws Exception {
+        concurrentIncrementsPreserveTotal();
+        completableFutureCompositionCompletes();
+        System.out.println("concurrency-invariants-ok");
     }
 
-    @Test
-    void testCompletableFuture() throws Exception {
-        CompletableFuture<String> future = CompletableFuture
-            .supplyAsync(() -> "hello")
-            .thenApply(String::toUpperCase)
-            .thenApply(s -> s + " world");
-        assertEquals("HELLO world", future.get(5, TimeUnit.SECONDS));
+    private static void concurrentIncrementsPreserveTotal() throws Exception {
+        int threads = 8;
+        int incrementsPerThread = 10_000;
+        CountDownLatch ready = new CountDownLatch(threads);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger counter = new AtomicInteger();
+
+        ExecutorService executor = Executors.newFixedThreadPool(threads);
+        try {
+            for (int i = 0; i < threads; i++) {
+                executor.execute(() -> {
+                    ready.countDown();
+                    try {
+                        start.await();
+                        for (int j = 0; j < incrementsPerThread; j++) {
+                            counter.incrementAndGet();
+                        }
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        throw new IllegalStateException("interrupted", e);
+                    }
+                });
+            }
+            if (!ready.await(5, TimeUnit.SECONDS)) {
+                throw new AssertionError("workers did not start");
+            }
+            start.countDown();
+        } finally {
+            executor.shutdown();
+            if (!executor.awaitTermination(5, TimeUnit.SECONDS)) {
+                executor.shutdownNow();
+                throw new AssertionError("workers did not finish");
+            }
+        }
+
+        assertEquals(threads * incrementsPerThread, counter.get(), "atomic increment total");
+    }
+
+    private static void completableFutureCompositionCompletes() {
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            CompletableFuture<String> pipeline = CompletableFuture
+                    .supplyAsync(() -> "order", executor)
+                    .thenApply(value -> value + "-accepted");
+            assertEquals("order-accepted", pipeline.join(), "future composition result");
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    private static void assertEquals(int expected, int actual, String label) {
+        if (expected != actual) {
+            throw new AssertionError(label + ": expected=" + expected + " actual=" + actual);
+        }
+    }
+
+    private static void assertEquals(String expected, String actual, String label) {
+        if (!expected.equals(actual)) {
+            throw new AssertionError(label + ": expected=" + expected + " actual=" + actual);
+        }
     }
 }

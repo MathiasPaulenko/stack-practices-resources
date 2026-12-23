@@ -1,48 +1,77 @@
-import java.util.concurrent.*;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Thread-pool and backpressure examples for the concurrency guide. */
+/**
+ * Runnable executor examples. The measured evidence lives in the laboratory
+ * harness; this file keeps the small reusable factory shapes executable.
+ */
 public class ExecutorExamples {
 
-    /** Bounded queue + CallerRunsPolicy = natural backpressure. */
     public static ThreadPoolExecutor boundedPool() {
+        AtomicInteger threadNames = new AtomicInteger();
+        ThreadFactory factory = runnable ->
+                new Thread(runnable, "example-worker-" + threadNames.incrementAndGet());
         return new ThreadPoolExecutor(
-            4, 16, 60L, TimeUnit.SECONDS,
-            new LinkedBlockingQueue<>(100),
-            r -> {
-                Thread t = new Thread(r);
-                t.setDaemon(true);
-                return t;
-            },
-            new ThreadPoolExecutor.CallerRunsPolicy());
+                4,
+                8,
+                30L,
+                TimeUnit.SECONDS,
+                new ArrayBlockingQueue<>(32),
+                factory,
+                new ThreadPoolExecutor.CallerRunsPolicy());
     }
 
-    /** Graceful shutdown pattern. */
-    public static void shutdown(ExecutorService executor) throws InterruptedException {
-        executor.shutdown();
-        if (!executor.awaitTermination(60, TimeUnit.SECONDS)) {
-            executor.shutdownNow();
-            if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
-                System.err.println("Pool did not terminate");
-            }
-        }
-    }
-
-    /** Virtual-thread-per-task executor: do NOT pool these. */
-    public static void ioBoundWork() throws InterruptedException {
-        AtomicInteger done = new AtomicInteger(0);
-        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            for (int i = 0; i < 10_000; i++) {
+    public static void virtualThreadExample() throws InterruptedException {
+        AtomicInteger completed = new AtomicInteger();
+        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < 1_000; i++) {
                 executor.submit(() -> {
                     try {
                         Thread.sleep(100);
+                        completed.incrementAndGet();
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                     }
-                    done.incrementAndGet();
                 });
             }
         }
-        System.out.println("Completed: " + done.get());
+        if (completed.get() != 1_000) {
+            throw new AssertionError("virtual example completion mismatch");
+        }
+    }
+
+    public static void shutdown(ExecutorService executor) throws InterruptedException {
+        executor.shutdown();
+        if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
+            executor.shutdownNow();
+            throw new AssertionError("executor did not terminate");
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        ThreadPoolExecutor bounded = boundedPool();
+        AtomicInteger completed = new AtomicInteger();
+        for (int i = 0; i < 100; i++) {
+            bounded.execute(() -> {
+                try {
+                    Thread.sleep(10);
+                    completed.incrementAndGet();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+        }
+        shutdown(bounded);
+        if (completed.get() != 100) {
+            throw new AssertionError("bounded example completion mismatch");
+        }
+
+        virtualThreadExample();
+        System.out.println("executor-examples-ok");
     }
 }

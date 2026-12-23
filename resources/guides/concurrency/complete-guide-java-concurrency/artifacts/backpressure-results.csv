@@ -1,0 +1,7 @@
+experiment,mode,tasks,delayMs,core,max,queueCapacity,payloadBytes,producerMs,wallMs,maxQueueDepth,maxQueuedKiB,callerRuns,rejected,completed,jdk,repetition
+backpressure,unbounded,300,40,4,8,unbounded,4096,4,3033,296,1184,0,0,300,25,1
+backpressure,unbounded,300,40,4,8,unbounded,4096,4,3031,296,1184,0,0,300,25,2
+backpressure,unbounded,300,40,4,8,unbounded,4096,5,3030,296,1184,0,0,300,25,3
+backpressure,bounded,300,40,4,8,32,4096,1216,1379,32,128,30,0,300,25,1
+backpressure,bounded,300,40,4,8,32,4096,1176,1378,32,128,29,0,300,25,2
+backpressure,bounded,300,40,4,8,32,4096,1178,1381,32,128,29,0,300,25,3

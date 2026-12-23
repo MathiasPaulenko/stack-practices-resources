@@ -1,0 +1,13 @@
+experiment,lock,round,tasks,shards,delayMs,wallMs,throughputPerSecond,serverMaxActive,errors,jdk
+pinning,synchronized,1,1200,128,50,2361,508.26,32,0,21
+pinning,synchronized,2,1200,128,50,2389,502.30,32,0,21
+pinning,synchronized,3,1200,128,50,2323,516.57,32,0,21
+pinning,reentrant,1,1200,128,50,645,1860.47,128,0,21
+pinning,reentrant,2,1200,128,50,639,1877.93,128,0,21
+pinning,reentrant,3,1200,128,50,633,1895.73,128,0,21
+pinning,synchronized,1,1200,128,50,532,2255.64,128,0,25
+pinning,synchronized,2,1200,128,50,534,2247.19,128,0,25
+pinning,synchronized,3,1200,128,50,543,2209.94,128,0,25
+pinning,reentrant,1,1200,128,50,560,2142.86,128,0,25
+pinning,reentrant,2,1200,128,50,552,2173.91,128,0,25
+pinning,reentrant,3,1200,128,50,565,2123.89,129,0,25

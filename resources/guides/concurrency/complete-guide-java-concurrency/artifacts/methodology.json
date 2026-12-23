@@ -1,0 +1,25 @@
+{
+  "measuredAt": "2026-12-23",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": {
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logicalProcessors": 32,
+    "memoryGiB": 61.6
+  },
+  "jdk": {
+    "21": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "25": "openjdk version \"25.0.5.1\" 2026-11-17 LTS"
+  },
+  "compiler": "same bytecode compiled with JDK 21 javac for both runtime measurements",
+  "parameters": {
+    "io": "300 tasks, 50 ms downstream delay, fixed pool 32, virtualBounded client limit 16, server worker pool 256, deterministic start stagger up to 32 ms to avoid a loopback listen-queue artifact, 3 rounds",
+    "pinning": "1200 tasks, 128 independent shards, 50 ms socket delay, virtual threads, 3 rounds",
+    "backpressure": "300 tasks, 40 ms task delay, core 4, max 8, queue 32, 4 KiB payload per queued task, 3 repetitions",
+    "contention": "8 threads x 1000000 increments, 5 rounds after three full warm-up rounds"
+  },
+  "caveats": [
+    "localhost measurements isolate scheduler and executor behavior; they are not a prediction for a remote service",
+    "the server uses a fixed platform-thread pool so it is not competing for the same virtual-thread carriers as the client",
+    "this is a harness with explicit warm-up and repetitions, not a replacement for JMH microbenchmarks in every JIT-sensitive scenario"
+  ]
+}
