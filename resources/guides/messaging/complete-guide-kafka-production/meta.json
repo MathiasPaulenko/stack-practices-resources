@@ -1,8 +1,8 @@
 {
   "title": "Kafka in Production — measured operations lab",
   "title_es": "Kafka en Producción — laboratorio medido de operación",
-  "description": "Reproducible Apache Kafka 4.4.0 production laboratory: three-node KRaft Docker cluster, broker and controller failover probes, durability matrix, KIP-848 rebalance comparison, partition reassignment throttling, noisy-neighbor quota measurement, capacity calculation, localized SVG charts, raw logs, transcripts, and regression tests.",
-  "description_es": "Laboratorio reproducible de producción Apache Kafka 4.4.0: cluster KRaft Docker de tres nodos, sondas de failover de broker y controller, matriz de durabilidad, comparación de rebalance KIP-848, throttling de reasignación de particiones, medición de quota noisy-neighbor, cálculo de capacidad, gráficos SVG localizados, logs crudos, transcripts y tests de regresión.",
+  "description": "Reproducible Apache Kafka 4.4.0 production laboratory: three-node KRaft Docker cluster, broker and controller failover probes, durability matrix, KIP-848 rebalance comparison, partition reassignment throttling, noisy-neighbor quota measurement, capacity calculation, SASL/ACL security verification, localized SVG charts, raw logs, transcripts, and regression tests.",
+  "description_es": "Laboratorio reproducible de producción Apache Kafka 4.4.0: cluster KRaft Docker de tres nodos, sondas de failover de broker y controller, matriz de durabilidad, comparación de rebalance KIP-848, throttling de reasignación de particiones, medición de quota noisy-neighbor, cálculo de capacidad, verificación de seguridad SASL/ACL, gráficos SVG localizados, logs crudos, transcripts y tests de regresión.",
   "type": "guides",
   "topic": "messaging",
   "slug": "complete-guide-kafka-production",
@@ -24,6 +24,9 @@
     "partition-reassignment",
     "capacity-planning",
     "measurement",
+    "security",
+    "acl",
+    "sasl",
     "docker"
   ],
   "files": [
@@ -37,10 +40,12 @@
     "config/consumer-tuning.py",
     "scripts/create-topics.sh",
     "scripts/check-health.sh",
+    "security/docker-compose.yml",
     "scripts/kafka_lab.py",
     "scripts/rebalance_member.py",
     "scripts/capacity_plan.py",
     "scripts/render_charts.py",
+    "scripts/security_verification.py",
     "scripts/run_evidence.py",
     "tests/test_lab.py",
     "results/broker-failover-summary.csv",
@@ -84,6 +89,7 @@
     "results/raw/rebalance-consumer-r2-member1.jsonl",
     "results/raw/rebalance-consumer-r2-member2.jsonl",
     "results/raw/rebalance-consumer-r2-member3.jsonl",
+    "results/security-summary.csv",
     "results/reassignment-summary.csv",
     "results/rebalance-summary.csv",
     "results/transcripts/broker-failover-drill.txt",
@@ -91,6 +97,7 @@
     "results/transcripts/durability-drill.txt",
     "results/transcripts/quota-drill.txt",
     "results/transcripts/reassignment-drill.txt",
-    "results/transcripts/rebalance-drill.txt"
+    "results/transcripts/rebalance-drill.txt",
+    "results/transcripts/security-verification.txt"
   ]
 }

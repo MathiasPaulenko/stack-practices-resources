@@ -158,3 +158,25 @@ def test_render_rebalance_writes_accessible_svg(tmp_path, monkeypatch):
     content = output.read_text(encoding="utf-8")
     assert "particiones revocadas" in content
     assert "100%" in content
+
+
+def test_checked_in_security_verification_has_positive_and_negative_acl_evidence():
+    data = measurements()
+    experiment = data["experiments"]["securityVerification"]
+    rows = experiment["checks"]
+
+    assert experiment["mode"].startswith("single-node SASL_PLAINTEXT")
+    assert len(rows) >= 7
+    assert all(row["passed"] for row in rows)
+    assert any("invalid credential" in row["check"] for row in rows)
+    assert any("authorized write after ACL" in row["check"] for row in rows)
+    assert (ROOT / "results" / "transcripts" / "security-verification.txt").exists()
+
+
+def test_security_compose_uses_generated_runtime_credentials_only():
+    compose = (ROOT / "security" / "docker-compose.yml").read_text(encoding="utf-8")
+    gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+
+    assert "CONTROLLER:SASL_PLAINTEXT" in compose
+    assert "password=" not in compose
+    assert "security/runtime/" in gitignore

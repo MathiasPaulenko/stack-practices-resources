@@ -680,6 +680,77 @@
           ]
         }
       ]
+    },
+    "securityVerification": {
+      "checks": [
+        {
+          "check": "admin creates test topic",
+          "expected": "super user can create the test topic",
+          "observed": "topic created",
+          "passed": true
+        },
+        {
+          "check": "unauthenticated plaintext metadata request",
+          "expected": "request is rejected or never receives usable metadata",
+          "observed": "metadata request timed out without authentication",
+          "passed": true
+        },
+        {
+          "check": "invalid credential write",
+          "expected": "SASL authentication fails visibly",
+          "observed": "invalid username or password",
+          "passed": true
+        },
+        {
+          "check": "alice write before ACL",
+          "expected": "valid identity without topic ACL cannot write",
+          "observed": "TopicAuthorizationException",
+          "passed": true
+        },
+        {
+          "check": "bob write before ACL",
+          "expected": "valid identity without topic ACL cannot write",
+          "observed": "TopicAuthorizationException",
+          "passed": true
+        },
+        {
+          "check": "grant alice write ACL",
+          "expected": "admin can grant least-privilege write access",
+          "observed": "WRITE and DESCRIBE ACLs added",
+          "passed": true
+        },
+        {
+          "check": "authorized write after ACL",
+          "expected": "write is accepted for the authorized principal",
+          "observed": "write accepted without producer error",
+          "passed": true
+        },
+        {
+          "check": "authorized writer consume before group ACL",
+          "expected": "topic access alone does not authorize the consumer group",
+          "observed": "GroupAuthorizationException",
+          "passed": true
+        },
+        {
+          "check": "authorized consume after topic and group ACLs",
+          "expected": "consumer reads the record written by the same authorized identity",
+          "observed": "one message consumed",
+          "passed": true
+        },
+        {
+          "check": "inspect final ACL surface",
+          "expected": "operator can inspect exact principals and operations",
+          "observed": "alice ACLs visible",
+          "passed": true
+        }
+      ],
+      "consumerGroup": "alice-verify",
+      "mechanism": "PLAIN over PLAINTEXT inside local Docker; verifies authentication and authorization controls only, not production transport encryption",
+      "mode": "single-node SASL_PLAINTEXT mechanism/ACL verification lab",
+      "passed": 10,
+      "topic": "security-contract",
+      "total": 10,
+      "transcript": "results/transcripts/security-verification.txt"
     }
   },
   "methodology": {

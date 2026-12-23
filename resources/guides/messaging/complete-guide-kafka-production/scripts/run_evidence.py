@@ -15,6 +15,7 @@ def run(step):
 
 def main():
     run(["scripts/kafka_lab.py", "core", "--failover-runs", "3"])
+    run(["scripts/security_verification.py"])
     run(["scripts/capacity_plan.py"])
     run(["scripts/render_charts.py"])
     print("evidence pipeline complete")

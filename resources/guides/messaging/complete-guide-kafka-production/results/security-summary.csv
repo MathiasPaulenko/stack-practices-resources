@@ -1,0 +1,11 @@
+check,expected,observed,passed
+admin creates test topic,super user can create the test topic,topic created,True
+unauthenticated plaintext metadata request,request is rejected or never receives usable metadata,metadata request timed out without authentication,True
+invalid credential write,SASL authentication fails visibly,invalid username or password,True
+alice write before ACL,valid identity without topic ACL cannot write,TopicAuthorizationException,True
+bob write before ACL,valid identity without topic ACL cannot write,TopicAuthorizationException,True
+grant alice write ACL,admin can grant least-privilege write access,WRITE and DESCRIBE ACLs added,True
+authorized write after ACL,write is accepted for the authorized principal,write accepted without producer error,True
+authorized writer consume before group ACL,topic access alone does not authorize the consumer group,GroupAuthorizationException,True
+authorized consume after topic and group ACLs,consumer reads the record written by the same authorized identity,one message consumed,True
+inspect final ACL surface,operator can inspect exact principals and operations,alice ACLs visible,True

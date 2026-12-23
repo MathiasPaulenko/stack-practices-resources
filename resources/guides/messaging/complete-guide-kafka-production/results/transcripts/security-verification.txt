@@ -1,0 +1,100 @@
+Kafka security verification drill
+Image: apache/kafka:4.4.0; one combined KRaft node; SASL/PLAIN over PLAINTEXT for local mechanism verification only
+Credentials are generated into security/runtime/ for the run and are not committed.
+
+$ kafka-topics.sh --create --topic security-contract (as User:admin)
+expected: super user can create the test topic
+observed: topic created; passed=True
+Created topic security-contract.
+
+$ kafka-topics.sh --list with security.protocol=PLAINTEXT
+expected: request is rejected or never receives usable metadata
+observed: metadata request timed out without authentication; passed=True
+Error while executing topic command : Timed out waiting for a node assignment. Call: listTopics
+
+[2026-12-23 00:10:41,951] ERROR org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: listTopics
+ (org.apache.kafka.tools.TopicCommand)
+
+$ kafka-console-producer.sh as alice with a wrong password
+expected: SASL authentication fails visibly
+observed: invalid username or password; passed=True
+[2026-12-23 00:10:43,652] ERROR [Producer clientId=console-producer] Connection to node -1 (kafka-security/192.168.0.2:19094) failed authentication due to: Authentication failed: Invalid username or password (org.apache.kafka.clients.NetworkClient)
+[2026-12-23 00:10:43,655] WARN [Producer clientId=console-producer] Bootstrap broker kafka-security:19094 (id: -1 rack: null isFenced: false) disconnected (org.apache.kafka.clients.NetworkClient)
+[2026-12-23 00:10:43,657] ERROR Error when sending message to topic security-contract with key: null, value: 24 bytes with error: (org.apache.kafka.clients.producer.internals.ErrorLoggingCallback)
+org.apache.kafka.common.errors.SaslAuthenticationException: Authentication failed: Invalid username or password
+
+$ kafka-console-producer.sh as alice before topic ACLs
+expected: valid identity without topic ACL cannot write
+observed: TopicAuthorizationException; passed=True
+[2026-12-23 00:10:45,035] WARN [Producer clientId=console-producer] The metadata response from the cluster reported a recoverable issue with correlation id 1 : {security-contract=TOPIC_AUTHORIZATION_FAILED} (org.apache.kafka.clients.NetworkClient)
+[2026-12-23 00:10:45,037] ERROR [Producer clientId=console-producer] Topic authorization failed for topics [security-contract] (org.apache.kafka.clients.Metadata)
+[2026-12-23 00:10:45,040] ERROR Error when sending message to topic security-contract with key: null, value: 16 bytes with error: (org.apache.kafka.clients.producer.internals.ErrorLoggingCallback)
+org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [security-contract]
+[2026-12-23 00:10:45,047] ERROR [Producer clientId=console-producer] Error in kafka producer I/O thread while aborting transaction when during closing:  (org.apache.kafka.clients.producer.internals.Sender)
+java.lang.IllegalStateException: Transactional method invoked on a non-transactional producer.
+  at org.apache.kafka.clients.producer.internals.TransactionManager.ensureTransactional(TransactionManager.java:1175)
+  at org.apache.kafka.clients.producer.internals.TransactionManager.handleCachedTransactionRequestResult(TransactionManager.java:1322)
+  at org.apache.kafka.clients.producer.internals.TransactionManager.beginAbort(TransactionManager.java:388)
+  at org.apache.kafka.clients.producer.internals.Sender.run(Sender.java:273)
+  at java.base/java.lang.Thread.run(Unknown Source)
+
+$ kafka-console-producer.sh as bob before topic ACLs
+expected: valid identity without topic ACL cannot write
+observed: TopicAuthorizationException; passed=True
+[2026-12-23 00:10:46,526] WARN [Producer clientId=console-producer] The metadata response from the cluster reported a recoverable issue with correlation id 1 : {security-contract=TOPIC_AUTHORIZATION_FAILED} (org.apache.kafka.clients.NetworkClient)
+[2026-12-23 00:10:46,529] ERROR [Producer clientId=console-producer] Topic authorization failed for topics [security-contract] (org.apache.kafka.clients.Metadata)
+[2026-12-23 00:10:46,531] ERROR Error when sending message to topic security-contract with key: null, value: 14 bytes with error: (org.apache.kafka.clients.producer.internals.ErrorLoggingCallback)
+org.apache.kafka.common.errors.TopicAuthorizationException: Not authorized to access topics: [security-contract]
+[2026-12-23 00:10:46,538] ERROR [Producer clientId=console-producer] Error in kafka producer I/O thread while aborting transaction when during closing:  (org.apache.kafka.clients.producer.internals.Sender)
+java.lang.IllegalStateException: Transactional method invoked on a non-transactional producer.
+  at org.apache.kafka.clients.producer.internals.TransactionManager.ensureTransactional(TransactionManager.java:1175)
+  at org.apache.kafka.clients.producer.internals.TransactionManager.handleCachedTransactionRequestResult(TransactionManager.java:1322)
+  at org.apache.kafka.clients.producer.internals.TransactionManager.beginAbort(TransactionManager.java:388)
+  at org.apache.kafka.clients.producer.internals.Sender.run(Sender.java:273)
+  at java.base/java.lang.Thread.run(Unknown Source)
+
+$ kafka-acls.sh --add User:alice WRITE+DESCRIBE topic
+expected: admin can grant least-privilege write access
+observed: WRITE and DESCRIBE ACLs added; passed=True
+Adding ACLs for resource `ResourcePattern(resourceType=TOPIC, name=security-contract, patternType=LITERAL)`:
+   (principal=User:alice, host=*, operation=DESCRIBE, permissionType=ALLOW)
+  (principal=User:alice, host=*, operation=WRITE, permissionType=ALLOW)
+
+$ kafka-console-producer.sh as alice after WRITE ACL
+expected: write is accepted for the authorized principal
+observed: write accepted without producer error; passed=True
+(no output)
+
+$ kafka-console-consumer.sh as alice before group READ ACL
+expected: topic access alone does not authorize the consumer group
+observed: GroupAuthorizationException; passed=True
+The consumer rebalance protocol (KIP-848) is production-ready! Set group.protocol=consumer to try it out. See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+[2026-12-23 00:10:50,982] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
+org.apache.kafka.common.errors.GroupAuthorizationException: Not authorized to access group: alice-verify
+Processed a total of 0 messages
+
+$ kafka-acls.sh grant topic read
+Acl (pattern=ResourcePattern(resourceType=TOPIC, name=security-contract, patternType=LITERAL), entry=(principal=User:alice, host=*, operation=DESCRIBE, permissionType=ALLOW)) already exists.
+Adding ACLs for resource `ResourcePattern(resourceType=TOPIC, name=security-contract, patternType=LITERAL)`:
+   (principal=User:alice, host=*, operation=READ, permissionType=ALLOW)
+
+$ kafka-acls.sh grant group read
+Adding ACLs for resource `ResourcePattern(resourceType=GROUP, name=alice-verify, patternType=LITERAL)`:
+   (principal=User:alice, host=*, operation=DESCRIBE, permissionType=ALLOW)
+  (principal=User:alice, host=*, operation=READ, permissionType=ALLOW)
+
+$ kafka-console-consumer.sh as alice after topic+group READ ACLs
+expected: consumer reads the record written by the same authorized identity
+observed: one message consumed; passed=True
+alice-write
+
+The consumer rebalance protocol (KIP-848) is production-ready! Set group.protocol=consumer to try it out. See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+Processed a total of 1 messages
+
+$ kafka-acls.sh --list --topic security-contract
+expected: operator can inspect exact principals and operations
+observed: alice ACLs visible; passed=True
+Current ACLs for resource `ResourcePattern(resourceType=TOPIC, name=security-contract, patternType=LITERAL)`:
+  (principal=User:alice, host=*, operation=WRITE, permissionType=ALLOW)
+  (principal=User:alice, host=*, operation=DESCRIBE, permissionType=ALLOW)
+  (principal=User:alice, host=*, operation=READ, permissionType=ALLOW)
