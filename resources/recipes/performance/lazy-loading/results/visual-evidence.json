@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-24T05:17:06.409Z",
+  "browser": "159.0.8154.113",
+  "methodology": {
+    "capture": "Playwright recordVideo in a local Chrome instance with a 700ms recording warm-up trimmed before composition; ffmpeg converts real browser recordings to MP4 and timed screenshots to WebP posters.",
+    "cls": {
+      "viewport": {
+        "width": 960,
+        "height": 520
+      },
+      "imageServerDelayMs": 350,
+      "fixture": "fixtures/capture-cls-split.html"
+    },
+    "rootMarginScroll": {
+      "viewport": {
+        "width": 1200,
+        "height": 700
+      },
+      "imageServerDelayMs": 250,
+      "scrollDurationMs": 4800,
+      "fixture": "fixtures/capture-io-split.html",
+      "composition": "One recording of a single page with two side-by-side scrollable columns in the same document. Each column has its own IntersectionObserver rooted at its scroll container (rootMargin 0px left, 600px right); rootMargin is not applied across frames, so the same-document scroll-root pattern is the faithful harness. One requestAnimationFrame loop scrolls both columns to identical positions, so the panels are synchronized by construction. Per-column image URLs carry distinct cache keys with the same server delay. The transient capture-only sync marker at scroll start is used solely to trim the recording lead-in. No frames or browser behavior are simulated."
+    }
+  },
+  "artifacts": {
+    "clsReservation": {
+      "video": "results/captures/lazy-loading-cls-reservation.mp4",
+      "poster": "results/captures/lazy-loading-cls-reservation-poster.webp",
+      "videoBytes": 34299,
+      "posterBytes": 18988,
+      "measurements": {
+        "unreserved": {
+          "initialImageHeightPx": 0,
+          "paragraphDeltaPx": 450,
+          "cls": 0.031
+        },
+        "reserved": {
+          "initialImageHeightPx": 450,
+          "paragraphDeltaPx": 0,
+          "cls": 0
+        }
+      }
+    },
+    "rootMarginScroll": {
+      "video": "results/captures/lazy-loading-rootmargin-scroll.mp4",
+      "poster": "results/captures/lazy-loading-rootmargin-scroll-poster.webp",
+      "videoBytes": 416806,
+      "posterBytes": 26882,
+      "measurements": {
+        "root0": {
+          "requestLeadMs": -0.2,
+          "loadAfterVisibleMs": 257.8,
+          "targetCompleteAtFirstVisible": false
+        },
+        "root600": {
+          "requestLeadMs": 547.1,
+          "loadAfterVisibleMs": -283.9,
+          "targetCompleteAtFirstVisible": true
+        }
+      }
+    }
+  }
+}

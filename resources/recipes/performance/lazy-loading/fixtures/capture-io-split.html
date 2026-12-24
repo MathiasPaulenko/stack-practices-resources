@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>rootMargin prefetch capture comparison</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+    header { padding: 8px 14px 2px; }
+    header h1 { margin: 0; font-size: 17px; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 8px 14px; }
+    .panel { border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; overflow: hidden; }
+    .badge { margin: 8px 10px; padding: 6px 9px; border: 1px solid #94a3b8; border-radius: 8px; background: rgba(255,255,255,.95); font-size: 14px; line-height: 1.3; }
+    .badge strong { display: block; }
+    .badge span { color: #475569; font-size: 12px; }
+    .column { height: 560px; overflow-y: auto; border-top: 1px solid #e2e8f0; background: #fff; }
+    .column img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #e2e8f0; }
+    .spacer { height: 760px; }
+    [data-testid="target-left"], [data-testid="target-right"] { outline: 4px solid #f97316; outline-offset: -4px; }
+    #capture-sync-marker { position: fixed; top: 8px; right: 8px; width: 18px; height: 18px; z-index: 10; background: transparent; }
+  </style>
+</head>
+<body>
+<div id="capture-sync-marker"></div>
+<header>
+  <h1>When does the image request start while scrolling?</h1>
+</header>
+<div class="comparison">
+  <section class="panel">
+    <div class="badge"><strong>rootMargin: 0px</strong><span>request starts at visibility</span></div>
+    <div class="column" id="column-left">
+      <img src="/img/photo-1.svg?col=left&amp;delay=250" alt="Fixture 1" width="800" height="450" loading="eager">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-2.svg?col=left&amp;delay=250" alt="Fixture 2" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-3.svg?col=left&amp;delay=250" alt="Fixture 3" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-4.svg?col=left&amp;delay=250" alt="Fixture 4" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-5.svg?col=left&amp;delay=250" alt="Fixture 5" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-testid="target-left" data-src="/img/photo-6.svg?col=left&amp;delay=250" alt="Fixture 6" width="800" height="450">
+    </div>
+  </section>
+  <section class="panel">
+    <div class="badge"><strong>rootMargin: 600px</strong><span>request starts before visibility</span></div>
+    <div class="column" id="column-right">
+      <img src="/img/photo-1.svg?col=right&amp;delay=250" alt="Fixture 1" width="800" height="450" loading="eager">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-2.svg?col=right&amp;delay=250" alt="Fixture 2" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-3.svg?col=right&amp;delay=250" alt="Fixture 3" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-4.svg?col=right&amp;delay=250" alt="Fixture 4" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-src="/img/photo-5.svg?col=right&amp;delay=250" alt="Fixture 5" width="800" height="450">
+      <div class="spacer"></div>
+      <img data-testid="target-right" data-src="/img/photo-6.svg?col=right&amp;delay=250" alt="Fixture 6" width="800" height="450">
+    </div>
+  </section>
+</div>
+<script type="module">
+  const columns = {
+    left: {
+      root: document.getElementById('column-left'),
+      target: document.querySelector('[data-testid="target-left"]'),
+      rootMargin: '0px 0px',
+    },
+    right: {
+      root: document.getElementById('column-right'),
+      target: document.querySelector('[data-testid="target-right"]'),
+      rootMargin: '600px 0px',
+    },
+  };
+
+  window.__io = { left: { firstVisible: null, targetLoaded: null }, right: { firstVisible: null, targetLoaded: null } };
+
+  for (const [side, config] of Object.entries(columns)) {
+    const state = window.__io[side];
+    const lazyObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const image = entry.target;
+        image.src = image.dataset.src;
+        image.removeAttribute('data-src');
+        lazyObserver.unobserve(image);
+      }
+    }, { root: config.root, rootMargin: config.rootMargin, threshold: 0.01 });
+    config.root.querySelectorAll('img[data-src]').forEach((image) => lazyObserver.observe(image));
+
+    config.target.addEventListener('load', () => {
+      state.targetLoaded = performance.now();
+    });
+
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && state.firstVisible === null) {
+        state.firstVisible = performance.now();
+        state.stateAtFirstVisible = {
+          complete: config.target.complete && config.target.naturalWidth > 0,
+          src: config.target.getAttribute('src'),
+        };
+      }
+    }, { root: config.root, rootMargin: '0px' }).observe(config.target);
+  }
+
+  window.__scrollBoth = (duration) => {
+    window.__captureScrollDone = false;
+    const marker = document.getElementById('capture-sync-marker');
+    marker.style.background = '#ff00ff';
+    setTimeout(() => { marker.style.background = 'transparent'; }, 100);
+
+    const plans = Object.values(columns).map((config) => {
+      const targetTop = config.target.getBoundingClientRect().top;
+      const rootTop = config.root.getBoundingClientRect().top;
+      const start = config.root.scrollTop;
+      const destination = Math.max(0, start + (targetTop - rootTop) - 160);
+      return { root: config.root, start, destination };
+    });
+
+    const startedAt = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      for (const plan of plans) {
+        plan.root.scrollTop = plan.start + ((plan.destination - plan.start) * progress);
+      }
+      if (progress < 1) requestAnimationFrame(step);
+      else window.__captureScrollDone = true;
+    };
+    requestAnimationFrame(step);
+    return performance.timeOrigin + startedAt;
+  };
+</script>
+</body>
+</html>

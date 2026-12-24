@@ -16,6 +16,8 @@ npm run verify
 
 `npm run verify` regenerates the deterministic SVG fixtures, builds the React examples, runs the browser lab, writes `results/lazy-loading-lab.json`, and renders the evidence SVGs in `results/`.
 
+`node scripts/capture-visual-evidence.mjs` records the two video artifacts embedded in the recipe: the side-by-side `rootMargin` scroll comparison and the reserved/unreserved CLS comparison. It writes the MP4s, WebP posters, and `results/visual-evidence.json` with the per-capture resource timings, and fails if the captured behavior contradicts the claims (for example, if the `rootMargin: 600px` target is not already complete when it enters view).
+
 The lab uses the Chrome or Edge executable installed on the machine. If it is not in a standard location, set `CHROME_PATH` first.
 
 ## Manual demo
@@ -43,6 +45,11 @@ Useful changes:
 | `use-infinite-list.jsx` | TanStack Query infinite query with cursor pagination, sentinel loading, and next-page error handling |
 | `fixtures/` | Controlled HTML/JSX pages loaded by the browser lab |
 | `scripts/run-lab.mjs` | Local server plus Playwright measurements |
+| `scripts/capture-visual-evidence.mjs` | Records the recipe's video evidence with Playwright `recordVideo` plus ffmpeg |
+| `fixtures/capture-io-split.html` | Single-document, two-column scroll fixture; one animation loop keeps both panels synchronized by construction |
+| `fixtures/capture-cls-split.html` | Side-by-side reserved/unreserved CLS capture fixture |
+| `results/captures/` | Versioned MP4 evidence and WebP posters |
+| `results/visual-evidence.json` | Capture methodology and per-capture resource timings |
 | `scripts/verify-examples.mjs` | Build and source-level checks for the copyable examples |
 | `scripts/render_lab_svgs.py` | Renders the bilingual desktop/mobile evidence SVGs from the JSON results |
 | `results/lazy-loading-lab.json` | Versioned raw and median measurements |
@@ -61,3 +68,7 @@ The lab separates claims that are often conflated:
 - behavior when IntersectionObserver is missing, a chunk 404s, or the next data page returns 500.
 
 A failed next page keeps the already-rendered rows visible and shows an inline retry. The guard in `use-infinite-list.jsx` also stops the sentinel observer from entering a retry loop while it remains visible.
+
+### Why the scroll video uses scroll containers
+
+`rootMargin` is not applied when the target and the observer root live in different frames, so a two-iframe comparison cannot demonstrate the prefetch. Instead, `fixtures/capture-io-split.html` places both columns in one document and roots each observer at its own scroll container, the same pattern lazy loading inside scrollable panels uses in production. One `requestAnimationFrame` loop scrolls both columns to identical positions, so the side-by-side panels cannot drift apart; the server delay and the per-column cache keys are identical. The recording is a real single capture of that page, trimmed at the capture-only sync marker flash, not a composite of two recordings.

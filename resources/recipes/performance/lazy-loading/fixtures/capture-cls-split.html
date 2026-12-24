@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reserved dimensions CLS capture comparison</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+    header { padding: 10px 14px 4px; }
+    header h1 { margin: 0; font-size: 18px; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 10px 14px; }
+    .panel { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+    .panel h2 { margin: 0; padding: 8px 10px 2px; font-size: 15px; }
+    .panel p { margin: 0; padding: 0 10px 8px; color: #475569; font-size: 12px; }
+    .frame-window { width: 440px; height: 360px; overflow: hidden; border-top: 1px solid #e2e8f0; background: #fff; }
+    iframe { width: 800px; height: 655px; border: 0; transform: scale(.55); transform-origin: 0 0; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>What happens when a delayed image arrives?</h1>
+</header>
+<div class="comparison">
+  <section class="panel">
+    <h2>No width/height reservation</h2>
+    <p>The paragraph starts at the top and jumps when the image arrives.</p>
+    <div class="frame-window"><iframe title="unreserved CLS fixture" src="/fixtures/cls-unreserved.html" scrolling="no"></iframe></div>
+  </section>
+  <section class="panel">
+    <h2>Reserved width + height</h2>
+    <p>The paragraph keeps its position while the image arrives.</p>
+    <div class="frame-window"><iframe title="reserved CLS fixture" src="/fixtures/cls-reserved.html" scrolling="no"></iframe></div>
+  </section>
+</div>
+</body>
+</html>
