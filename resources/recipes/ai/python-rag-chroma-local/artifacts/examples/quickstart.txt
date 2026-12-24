@@ -1,0 +1,8 @@
+inserted  docs/chroma.md: 1 chunks
+inserted  docs/chunking.md: 1 chunks
+inserted  docs/ollama.md: 1 chunks
+
+Retrieved context:
+- docs/ollama.md distance=0.5185: Ollama serves local chat models behind a small HTTP API. Retrieval can run without Ollama, but answer generati
+- docs/chroma.md distance=0.6574: ChromaDB can persist vector collections on disk with PersistentClient. A collection stores documents, embeddin
+- docs/chunking.md distance=0.7347: Retrieval quality depends on chunk size and overlap. Small chunks isolate facts but lose context. Large chunks

@@ -1,0 +1,17 @@
+{
+  "baseline_rss_mib": 85.66,
+  "dimensions": 384,
+  "disk_after_delete_mib": 12.42,
+  "disk_before_delete_mib": 12.53,
+  "ingest_seconds": 1.063,
+  "query_count": 30,
+  "query_mean_ms": 0.845,
+  "query_p50_ms": 0.775,
+  "query_p95_ms": 1.148,
+  "rss_after_add_mib": 125.38,
+  "rss_after_delete_mib": 125.28,
+  "rss_after_queries_mib": 126.0,
+  "rss_delta_after_add_mib": 39.72,
+  "rss_reclaimed_by_delete_mib": 0.72,
+  "vectors": 5000
+}

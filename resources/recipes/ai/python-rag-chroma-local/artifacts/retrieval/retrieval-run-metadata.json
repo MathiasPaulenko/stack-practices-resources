@@ -1,0 +1,74 @@
+{
+  "BAAI/bge-m3|c300-o0": {
+    "chunks": 200,
+    "documents": 40,
+    "ingest_seconds": 12.992,
+    "query_mean_ms": 68.283,
+    "query_p50_ms": 66.987,
+    "query_p95_ms": 78.845,
+    "wall_seconds": 20.204
+  },
+  "BAAI/bge-m3|c300-o60": {
+    "chunks": 200,
+    "documents": 40,
+    "ingest_seconds": 12.891,
+    "query_mean_ms": 77.818,
+    "query_p50_ms": 77.469,
+    "query_p95_ms": 93.499,
+    "wall_seconds": 15.349
+  },
+  "BAAI/bge-m3|c500-o100": {
+    "chunks": 120,
+    "documents": 40,
+    "ingest_seconds": 12.815,
+    "query_mean_ms": 73.493,
+    "query_p50_ms": 74.497,
+    "query_p95_ms": 82.834,
+    "wall_seconds": 15.144
+  },
+  "BAAI/bge-m3|c800-o100": {
+    "chunks": 80,
+    "documents": 40,
+    "ingest_seconds": 13.123,
+    "query_mean_ms": 85.381,
+    "query_p50_ms": 84.695,
+    "query_p95_ms": 96.505,
+    "wall_seconds": 15.806
+  },
+  "sentence-transformers/all-MiniLM-L6-v2|c300-o0": {
+    "chunks": 200,
+    "documents": 40,
+    "ingest_seconds": 1.696,
+    "query_mean_ms": 6.431,
+    "query_p50_ms": 6.379,
+    "query_p95_ms": 7.514,
+    "wall_seconds": 8.946
+  },
+  "sentence-transformers/all-MiniLM-L6-v2|c300-o60": {
+    "chunks": 200,
+    "documents": 40,
+    "ingest_seconds": 1.818,
+    "query_mean_ms": 6.542,
+    "query_p50_ms": 6.429,
+    "query_p95_ms": 7.724,
+    "wall_seconds": 2.08
+  },
+  "sentence-transformers/all-MiniLM-L6-v2|c500-o100": {
+    "chunks": 120,
+    "documents": 40,
+    "ingest_seconds": 1.574,
+    "query_mean_ms": 6.393,
+    "query_p50_ms": 6.305,
+    "query_p95_ms": 7.015,
+    "wall_seconds": 1.83
+  },
+  "sentence-transformers/all-MiniLM-L6-v2|c800-o100": {
+    "chunks": 80,
+    "documents": 40,
+    "ingest_seconds": 1.603,
+    "query_mean_ms": 6.256,
+    "query_p50_ms": 6.165,
+    "query_p95_ms": 7.292,
+    "wall_seconds": 1.862
+  }
+}

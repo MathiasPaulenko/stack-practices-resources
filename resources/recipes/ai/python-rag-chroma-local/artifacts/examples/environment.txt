@@ -1,0 +1,7 @@
+chromadb=1.5.9
+sentence-transformers=6.3.0
+ollama-python=0.6.5
+embedding_model=sentence-transformers/all-MiniLM-L6-v2 dimensions=384
+ollama_daemon=available
+generation_model=qwen2.5:0.5b pulled=True
+ollama_models=11 installed

@@ -1,0 +1,2 @@
+model guard: Collection was embedded with 'toy-model-a', not 'toy-model-b'. Create the versioned collection for the new model and re-ingest.
+dimension guard: Stored vectors have 8 dimensions; 'toy-model-a' produces 16. Re-ingest into a new collection.

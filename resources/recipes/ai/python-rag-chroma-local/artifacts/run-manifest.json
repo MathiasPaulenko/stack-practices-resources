@@ -1,0 +1,88 @@
+{
+  "artifactHashes": {
+    "artifacts/examples/environment.txt": "891e4939f8002916ce820045430d82bd11812716eb7992d1abe07b22aca4a83b",
+    "artifacts/examples/generation.txt": "eb48d996bea5cb6acbfeda9a07ea532c914f492de20d1bc3815766ce6ccaf53c",
+    "artifacts/examples/model-mismatch.txt": "afd88b08056226d2fe7b069eac1d53aa99d4974d91c8331b943dedeb71af2795",
+    "artifacts/examples/page-usage.txt": "b2c573bf0029d4be6c1481bbdb77b0789da94de1321364a72f618119bb857c77",
+    "artifacts/examples/pytest.txt": "3994c26dbceb466b9f087ca4fb250d131a9d0630887813bfe3f3274a919132e9",
+    "artifacts/examples/quickstart.txt": "b2c573bf0029d4be6c1481bbdb77b0789da94de1321364a72f618119bb857c77",
+    "artifacts/examples/update-semantics.txt": "f0bf9a216380cd4cdcf49ee5f7fe241aab4249bb0e560ea45006b897b43826cf",
+    "artifacts/reranker/reranker-metadata.json": "2494a8366c18fb78f097b43f8308877c0eb55323da796b543cd2fe1a5b4f6291",
+    "artifacts/reranker/reranker-per-query.csv": "c8785f0155fdc788614cd6d2fa8eac6c090a1d021b2c6177ea68f6400c09f9c1",
+    "artifacts/reranker/reranker-summary.csv": "e7dfffaa3ce486ade64c2605c3a4d673eb9235b5ee465baffe96a674a20073e9",
+    "artifacts/retrieval/retrieval-per-query.csv": "ca2464122e8b2b9b17f9a54c06a03b8d3aa1f34e251e4335781048ac2afa2d89",
+    "artifacts/retrieval/retrieval-run-metadata.json": "346956665c12edaf44f1ce1d3af65f28d9e47a92aee321d019da9e453f21baea",
+    "artifacts/retrieval/retrieval-summary.csv": "b5797d61e90dd8ff3113f6323137e75d3a0ae59a6c49400d4d1368ce769313bf",
+    "artifacts/scaling/raw/scaling-1000.json": "9bab9b17129aa9a57a02214b7d66745b53a59b3c833ae886430d4afc45223c09",
+    "artifacts/scaling/raw/scaling-10000.json": "7607e4435e98383fd909ea85b4f53924f52a7403227e03745516cec08e71d076",
+    "artifacts/scaling/raw/scaling-20000.json": "cd46fffe0f0a25d47dfac0e885e0dc44441a277ceee45f940764243f2dba890e",
+    "artifacts/scaling/raw/scaling-5000.json": "fd172a5da389204af40bb69dd825bbe7fc021c973bc43a54bdb453f01c1711ba",
+    "artifacts/scaling/raw/scaling-50000.json": "5d1315b335409eee49c3bf6dd1c74b7271c4427e98a6478f19f0e7549638793c",
+    "artifacts/scaling/scaling-summary.csv": "1a9ebb0536ba350274d564eff6e1ef1a4cb53c28ea222926d37e035f280c86bb",
+    "artifacts/scaling/scaling-summary.json": "f72dfd11ebee9a9927a2d3b3994c011c9c99f7eaccefb15a9cf0a4e2e832faac",
+    "artifacts/visuals/rag-chroma-scaling-mobile.en.svg": "6df81fe89aff627153eab8b627ea8098b657bda09940d2be3f98cdbcfa61d33d",
+    "artifacts/visuals/rag-chroma-scaling-mobile.es.svg": "7e877b36f446a5a87603c722357037ed0bd5ea5adaf30cea47db184da3ffcbb2",
+    "artifacts/visuals/rag-chroma-scaling.en.svg": "4f0fe5805f0fe518a74ff5a43577814f04c57caaa34e7f2ed598a1c32d80fe2d",
+    "artifacts/visuals/rag-chroma-scaling.es.svg": "3f263c16bcd1741c5d89977de035ec5c05e24310f24539e4e9b73b7160f9b553",
+    "artifacts/visuals/rag-reranker-tradeoff-mobile.en.svg": "35db2f3e9693fa6e650ac1e61380a5036d3b3a3b37a4397d0353d0a9145dd4d8",
+    "artifacts/visuals/rag-reranker-tradeoff-mobile.es.svg": "2e6a3c8efda482ab77597898d46a8d7683c126a0d368e65087955d653aa7ae41",
+    "artifacts/visuals/rag-reranker-tradeoff.en.svg": "c384a4b68b17573be83da97d34fe5bfeb2bcf1d0372b8ea0e4765e6973506a17",
+    "artifacts/visuals/rag-reranker-tradeoff.es.svg": "bb825f808e0539855abb48147d5020722a9c269e0778ee238be87e2eb36586fc",
+    "artifacts/visuals/rag-retrieval-heatmap-mobile.en.svg": "d1e80462ebe2c89b96407845f354a7185087cfbe1fb4ae08c8f0199c7b3e5bd8",
+    "artifacts/visuals/rag-retrieval-heatmap-mobile.es.svg": "948d3390a70b6b8e6b09323df5b51e0ff1d6cec90cd42c239dd7f62aa4f1068c",
+    "artifacts/visuals/rag-retrieval-heatmap.en.svg": "1f362f694637cf1a6b46ac2f1ce0e3afc632481cf3b9dd8955cf8bb810ed7e61",
+    "artifacts/visuals/rag-retrieval-heatmap.es.svg": "70b227857736a4d69fe12778f8985d155201a1e2936337f6d66776a911d91552"
+  },
+  "embeddingModels": {
+    "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+    "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": "1427fd652930e4ba29e8149678df786c240d8825",
+    "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "hardware": {
+    "logicalCpuCount": 32,
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "totalMemoryGb": 61.56
+  },
+  "methodology": {
+    "corpus": "20 paired StackPractices recipes, EN/ES variants, frozen at 1200 characters per document",
+    "evaluatesGeneration": false,
+    "generationNote": "Retrieval evidence does not require Ollama; generation is a separate smoke path because it depends on the local daemon and pulled model.",
+    "measuredAt": "2026-12-24",
+    "queries": "30 intent-labeled queries with expected pair and target language; 8 cross-language target probes",
+    "rerankHarness": "scripts/benchmark_reranker.py",
+    "retrievalHarness": "scripts/evaluate_retrieval.py",
+    "scalingHarness": "scripts/benchmark_scaling.py",
+    "scalingVectors": "synthetic neighbors of embeddings computed from the frozen real corpus; each size in a fresh process"
+  },
+  "runtime": {
+    "packages": {
+      "chromadb": "1.5.9",
+      "matplotlib": "3.11.1",
+      "numpy": "2.5.5",
+      "ollama": "0.6.5",
+      "psutil": "7.2.1",
+      "pytest": "9.2.0",
+      "sentence-transformers": "6.3.0"
+    },
+    "python": "3.12.10"
+  },
+  "sourceHashes": {
+    "data/corpus.jsonl": "cb5002c73f131923a96a53380d5ffed53a0c6ecf849d553d07290ccc3a1bff36",
+    "data/gold_queries.jsonl": "e117a265f136cb0aafdaa0051cc89ef9be4026781877807f0f8725ae127b9b81",
+    "examples/check_environment.py": "3ab9f8be40a2c4d2cc5ae117634b69e96196fd16a7146f167ee4fbe52d302501",
+    "examples/model_mismatch.py": "042a785a715cbc7003a93bc8bc7e22d64f6ce3d43bd9c39c188c9489398f65b4",
+    "examples/page_usage.py": "eaab11a325e4af082dc5f92c7353145de398cd8e1eba1d162bbafbc5fd3c09f1",
+    "examples/quickstart.py": "3a395f275f1e08baacb051031c73f520baeb34f24c93f731fc8f0202dc7f0a14",
+    "examples/update_semantics.py": "797354d4943e5450bb13c1f5e1ad0e63305cf4be10bcb08bba92d2bcd0e39c40",
+    "local_rag.py": "7ca7d45a21c034c85bf80d68c5723bcccd74bc0d09d5a165ce1c7c20a51e9ad2",
+    "scripts/benchmark_reranker.py": "207da3847d45fecf42ecdfc5991b4b294b01b0e4d9aac02e1aac7c2066140a3f",
+    "scripts/benchmark_scaling.py": "21f405baa953a34d45856b825144832f05034058f80aedce105d9eec852c0465",
+    "scripts/build_dataset.py": "0cbc97a50ebaa85aecfde4e2872c9f0e43407024c7e196521ccd861c55be9ca5",
+    "scripts/evaluate_retrieval.py": "f80af2c7d4a4d07f4b3d7a821837af555d4806ae6367b549364b79f7a146ddee",
+    "scripts/generate_visuals.py": "a955baa4b22bc1676bc577e3035e6982631b10d084c31f34b2fe3dcc0473fe9c",
+    "scripts/write_manifest.py": "0ed89b8770ba99c1d050e1af9ec91e79524af0bbc0717d1e152afef9f00f58d8",
+    "tests/test_local_rag.py": "8110cfb04cc4fe530b706bd76e8bb6377e7ae8df5c421f45a85b8a94c1d8ba58"
+  }
+}

@@ -1,0 +1,9 @@
+embedding_model,config_id,chunk_size,overlap,queries,hit1,hit3,hit5,mrr,target_hit5,same_hit5,cross_target_hit5,query_lang_top1_rate
+BAAI/bge-m3,c300-o0,300,0,30,1,1,1,1.0,0.9667,1,0.875,0.8667
+BAAI/bge-m3,c300-o60,300,60,30,1,1,1,1.0,0.9667,1,0.875,0.8333
+BAAI/bge-m3,c500-o100,500,100,30,0.9667,1,1,0.9833,0.9667,1,0.875,0.8333
+BAAI/bge-m3,c800-o100,800,100,30,1,1,1,1.0,1,1,1,0.9
+sentence-transformers/all-MiniLM-L6-v2,c300-o0,300,0,30,0.9,0.9667,1,0.9361,0.9,1,0.625,0.9333
+sentence-transformers/all-MiniLM-L6-v2,c300-o60,300,60,30,0.9,1,1,0.9444,0.8333,1,0.375,0.9333
+sentence-transformers/all-MiniLM-L6-v2,c500-o100,500,100,30,0.8667,0.9667,1,0.9233,0.8667,1,0.625,0.9333
+sentence-transformers/all-MiniLM-L6-v2,c800-o100,800,100,30,0.9667,1,1,0.9778,0.8667,1,0.5,0.9667

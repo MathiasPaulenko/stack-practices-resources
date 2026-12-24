@@ -1,0 +1,30 @@
+{"expected_pair": "ai/python-ollama-local-llm", "lang": "en", "qid": "q001", "target_lang": "en", "text": "How do I keep an Ollama model loaded in memory instead of reloading it for every request?"}
+{"expected_pair": "ai/python-llm-eval-ragas-metrics", "lang": "en", "qid": "q002", "target_lang": "en", "text": "Which RAGAS metrics should I use to evaluate retrieval and answer faithfulness?"}
+{"expected_pair": "ai/python-openai-embeddings-cosine", "lang": "en", "qid": "q003", "target_lang": "en", "text": "How do I compare OpenAI embeddings with cosine similarity in Python?"}
+{"expected_pair": "ai/python-vector-database-pinecone", "lang": "en", "qid": "q004", "target_lang": "en", "text": "How do I upsert vectors into a Pinecone namespace without duplicating them?"}
+{"expected_pair": "ai/semantic-search", "lang": "en", "qid": "q005", "target_lang": "en", "text": "How can I build semantic search locally with sentence-transformers and FAISS?"}
+{"expected_pair": "ai/python-langchain-chains-composition", "lang": "en", "qid": "q006", "target_lang": "en", "text": "How do I compose several LangChain chains into one pipeline?"}
+{"expected_pair": "api/api-rate-limiting-redis", "lang": "en", "qid": "q007", "target_lang": "en", "text": "How do I implement a Redis-backed API rate limiter?"}
+{"expected_pair": "authentication/jwt-authentication", "lang": "en", "qid": "q008", "target_lang": "en", "text": "How should JWT authentication handle expiration and invalid tokens?"}
+{"expected_pair": "authentication/hash-passwords-argon2", "lang": "es", "qid": "q009", "target_lang": "es", "text": "¿Cómo configuro Argon2 para guardar contraseñas sin usar SHA-256?"}
+{"expected_pair": "api/idempotent-api-endpoints", "lang": "es", "qid": "q010", "target_lang": "es", "text": "¿Cómo hago que un endpoint sea idempotente cuando el cliente reintenta una operación?"}
+{"expected_pair": "databases/connect-to-postgresql", "lang": "es", "qid": "q011", "target_lang": "es", "text": "¿Cómo me conecto a PostgreSQL desde Python sin abrir una conexión nueva por consulta?"}
+{"expected_pair": "databases/optimistic-locking", "lang": "es", "qid": "q012", "target_lang": "es", "text": "¿Cómo evito actualizaciones perdidas con optimistic locking y una columna de versión?"}
+{"expected_pair": "databases/redis-cache-patterns", "lang": "en", "qid": "q013", "target_lang": "es", "text": "How do Redis cache patterns prevent stale data from being served?"}
+{"expected_pair": "databases/sql-index-optimization-analysis", "lang": "en", "qid": "q014", "target_lang": "es", "text": "How can PostgreSQL indexes be analyzed when a query becomes slow?"}
+{"expected_pair": "databases/soft-deletes", "lang": "en", "qid": "q015", "target_lang": "es", "text": "How do soft deletes preserve audit history without losing rows forever?"}
+{"expected_pair": "databases/database-transactions", "lang": "en", "qid": "q016", "target_lang": "es", "text": "How do database transactions isolate concurrent writes?"}
+{"expected_pair": "ai/python-ollama-local-llm", "lang": "es", "qid": "q017", "target_lang": "es", "text": "¿Cómo configuro un cliente Python de Ollama con salida estructurada y control de memoria?"}
+{"expected_pair": "ai/python-llm-eval-ragas-metrics", "lang": "es", "qid": "q018", "target_lang": "es", "text": "¿Qué diferencia hay entre faithfulness y context precision en RAGAS?"}
+{"expected_pair": "ai/python-openai-embeddings-cosine", "lang": "es", "qid": "q019", "target_lang": "es", "text": "¿Cómo calculo similitud coseno entre embeddings de OpenAI?"}
+{"expected_pair": "ai/python-vector-database-pinecone", "lang": "es", "qid": "q020", "target_lang": "es", "text": "¿Cómo actualizo vectores en Pinecone usando IDs estables?"}
+{"expected_pair": "ai/semantic-search", "lang": "es", "qid": "q021", "target_lang": "es", "text": "¿Cómo implemento búsqueda semántica local con FAISS?"}
+{"expected_pair": "ai/python-langchain-chains-composition", "lang": "es", "qid": "q022", "target_lang": "es", "text": "¿Cómo encadeno prompts y transformaciones en LangChain?"}
+{"expected_pair": "testing/integration-testing", "lang": "en", "qid": "q023", "target_lang": "en", "text": "How do integration tests verify the real behavior of a service boundary?"}
+{"expected_pair": "testing/python-pytest-fixtures-parametrize", "lang": "en", "qid": "q024", "target_lang": "en", "text": "How do pytest fixtures and parametrization reduce duplicated test setup?"}
+{"expected_pair": "testing/measure-test-coverage", "lang": "en", "qid": "q025", "target_lang": "en", "text": "How do I measure Python test coverage and find untested branches?"}
+{"expected_pair": "caching/redis-distributed-lock", "lang": "en", "qid": "q026", "target_lang": "en", "text": "How can Redis implement a distributed lock without two workers running the same job?"}
+{"expected_pair": "api/api-rate-limiting-redis", "lang": "es", "qid": "q027", "target_lang": "en", "text": "¿Cómo implemento un rate limiter de API con Redis?"}
+{"expected_pair": "testing/python-pytest-fixtures-parametrize", "lang": "es", "qid": "q028", "target_lang": "en", "text": "¿Cómo funcionan los fixtures parametrizados de pytest?"}
+{"expected_pair": "caching/redis-distributed-lock", "lang": "es", "qid": "q029", "target_lang": "en", "text": "¿Cómo configuro un bloqueo distribuido con Redis?"}
+{"expected_pair": "authentication/hash-passwords-argon2", "lang": "es", "qid": "q030", "target_lang": "en", "text": "¿Cómo se usa Argon2 para proteger contraseñas?"}
