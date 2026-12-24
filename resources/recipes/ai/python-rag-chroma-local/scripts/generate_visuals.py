@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -82,9 +83,13 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def mobile_title(text: str, width: int) -> str:
+    return textwrap.fill(text, width=width)
+
+
 def save(fig: plt.Figure, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None})
+    fig.savefig(path, format="svg", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -103,19 +108,31 @@ def heatmap(lang: str, mobile: bool) -> None:
     ax.set_yticks(range(len(CONFIG_ORDER)))
     ax.set_yticklabels(CONFIG_ORDER)
     ax.set_xlabel("")
-    ax.set_ylabel("chunk size / overlap" if lang == "en" else "tamaño de chunk / solape")
-    ax.set_title(LABELS[lang]["heat_title"], loc="left", fontsize=12 if not mobile else 10, fontweight="bold", pad=22)
+    label_size = 12.5 if mobile else 9
+    ax.set_ylabel("chunk size / overlap" if lang == "en" else "tamaño de chunk / solape", fontsize=label_size)
+    heat_title = mobile_title(LABELS[lang]["heat_title"], 28) if mobile else LABELS[lang]["heat_title"]
+    ax.set_title(heat_title, loc="left", fontsize=12, fontweight="bold", pad=20)
     fig.text(0.01, 0.955, LABELS[lang]["heat_subtitle"], color="#64748b", fontsize=8.5)
 
     for y in range(matrix.shape[0]):
         for x in range(matrix.shape[1]):
             value = matrix[y, x]
-            ax.text(x, y, f"{value:.0%}", ha="center", va="center", color="white" if value > 0.62 else "#0f172a", fontweight="bold")
+            ax.text(
+                x,
+                y,
+                f"{value:.0%}",
+                ha="center",
+                va="center",
+                color="white" if value > 0.62 else "#0f172a",
+                fontweight="bold",
+                fontsize=13 if mobile else 9,
+            )
 
     for spine in ax.spines.values():
         spine.set_visible(False)
-    ax.tick_params(length=0)
-    fig.colorbar(image, ax=ax, fraction=0.035, pad=0.03, format=lambda value, _: f"{value:.0%}")
+    ax.tick_params(length=0, labelsize=label_size)
+    colorbar = fig.colorbar(image, ax=ax, fraction=0.035, pad=0.03, format=lambda value, _: f"{value:.0%}")
+    colorbar.ax.tick_params(labelsize=label_size)
     fig.tight_layout(rect=(0, 0.07, 1, 0.88))
     fig.text(0.01, 0.01, LABELS[lang]["source_retrieval"], color="#64748b", fontsize=7)
     suffix = "-mobile" if mobile else ""
@@ -129,33 +146,41 @@ def scaling(lang: str, mobile: bool) -> None:
     p95 = [float(row["query_p95_ms"]) for row in rows]
 
     if mobile:
-        fig, axes = plt.subplots(2, 1, figsize=(4.8, 6.5), sharex=True)
+        fig, axes = plt.subplots(2, 1, figsize=(4.8, 7.1), sharex=True)
     else:
         fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.9))
-    fig.suptitle(LABELS[lang]["scaling_title"], x=0.02, ha="left", fontsize=12 if not mobile else 10, fontweight="bold")
+    label_size = 12 if mobile else 9
+    scaling_title = mobile_title(LABELS[lang]["scaling_title"], 40) if mobile else LABELS[lang]["scaling_title"]
+    fig.suptitle(scaling_title, x=0.02, ha="left", fontsize=12, fontweight="bold")
 
+    memory_label = LABELS[lang]["memory"] if not mobile else ("RSS delta (MiB)" if lang == "en" else "RSS (MiB)")
+    latency_label = LABELS[lang]["latency"] if not mobile else ("p95 latency (ms)" if lang == "en" else "p95 (ms)")
     axes[0].plot(x, memory, marker="o", color="#2563eb", linewidth=2)
-    axes[0].set_ylabel(LABELS[lang]["memory"])
+    axes[0].set_ylabel(memory_label, fontsize=label_size)
     axes[0].set_xscale("log")
     axes[0].grid(True, alpha=0.25)
 
     axes[1].plot(x, p95, marker="o", color="#d97706", linewidth=2)
-    axes[1].set_ylabel(LABELS[lang]["latency"])
+    axes[1].set_ylabel(latency_label, fontsize=label_size)
     axes[1].set_xscale("log")
     axes[1].grid(True, alpha=0.25)
 
     for axis in axes:
-        axis.set_xlabel(LABELS[lang]["vectors"])
-        axis.tick_params(axis="x", rotation=25)
+        axis.tick_params(axis="x", rotation=25 if not mobile else 35, labelsize=label_size)
+        axis.tick_params(axis="y", labelsize=label_size)
+    axes[-1].set_xlabel(LABELS[lang]["vectors"], fontsize=label_size)
+    if not mobile:
+        axes[0].set_xlabel(LABELS[lang]["vectors"], fontsize=label_size)
     fig.tight_layout(rect=(0, 0.05, 1, 0.92))
-    fig.text(0.01, 0.01, LABELS[lang]["source_scaling"], color="#64748b", fontsize=7)
+    source_scaling = textwrap.fill(LABELS[lang]["source_scaling"], width=72) if mobile else LABELS[lang]["source_scaling"]
+    fig.text(0.01, 0.01, source_scaling, color="#64748b", fontsize=7, va="bottom")
     suffix = "-mobile" if mobile else ""
     save(fig, OUTPUT / f"rag-chroma-scaling{suffix}.{lang}.svg")
 
 
 def reranker_tradeoff(lang: str, mobile: bool) -> None:
     rows = read_csv(RERANKER)
-    width, height = (4.8, 5.5) if mobile else (8.0, 4.3)
+    width, height = (4.8, 6.0) if mobile else (8.0, 4.3)
     fig, ax = plt.subplots(figsize=(width, height))
     colors = {
         "sentence-transformers/all-MiniLM-L6-v2": "#2563eb",
@@ -181,7 +206,7 @@ def reranker_tradeoff(lang: str, mobile: bool) -> None:
                 (float(row["total_mean_ms"]), float(row["target_hit5"])),
                 textcoords="offset points",
                 xytext=(6, -11 if mode_key == "rerank_mode" else 7),
-                fontsize=7.5,
+                fontsize=7.5 if not mobile else 11,
                 color="#475569",
             )
 
@@ -189,12 +214,15 @@ def reranker_tradeoff(lang: str, mobile: bool) -> None:
     ax.set_ylim(0.78, 1.03)
     ax.set_yticks([0.8, 0.9, 1.0])
     ax.set_yticklabels(["80%", "90%", "100%"])
-    ax.set_xlabel(LABELS[lang]["rerank_x"])
-    ax.set_ylabel(LABELS[lang]["rerank_y"])
-    ax.set_title(LABELS[lang]["rerank_title"], loc="left", fontsize=12 if not mobile else 10, fontweight="bold", pad=22)
+    label_size = 12 if mobile else 9
+    ax.set_xlabel(LABELS[lang]["rerank_x"], fontsize=label_size)
+    ax.set_ylabel(LABELS[lang]["rerank_y"], fontsize=label_size)
+    ax.tick_params(labelsize=label_size)
+    rerank_title = mobile_title(LABELS[lang]["rerank_title"], 34) if mobile else LABELS[lang]["rerank_title"]
+    ax.set_title(rerank_title, loc="left", fontsize=12, fontweight="bold", pad=20)
     fig.text(0.01, 0.955, LABELS[lang]["rerank_subtitle"], color="#64748b", fontsize=8.5)
     ax.grid(True, alpha=0.25)
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="lower right", fontsize=11 if mobile else 9)
     fig.tight_layout(rect=(0, 0.05, 1, 0.91))
     fig.text(0.01, 0.01, LABELS[lang]["source_rerank"], color="#64748b", fontsize=7)
     suffix = "-mobile" if mobile else ""
