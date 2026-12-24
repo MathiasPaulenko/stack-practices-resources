@@ -356,9 +356,10 @@ def reranker_shift(lang: str, mobile: bool) -> None:
     )
     shift_title = mobile_title(LABELS[lang]["shift_title"], 31) if mobile else LABELS[lang]["shift_title"]
     ax.set_title(shift_title, loc="left", fontsize=12, fontweight="bold", pad=20)
-    fig.text(0.01, 0.955, LABELS[lang]["shift_subtitle"], color="#64748b", fontsize=8.2)
-    fig.tight_layout(rect=(0, 0.16 if mobile else 0.13, 1, 0.87))
-    source_shift = textwrap.fill(LABELS[lang]["source_shift"], width=72) if mobile else LABELS[lang]["source_shift"]
+    shift_subtitle = mobile_title(LABELS[lang]["shift_subtitle"], 48) if mobile else LABELS[lang]["shift_subtitle"]
+    fig.text(0.01, 0.96 if mobile else 0.955, shift_subtitle, color="#64748b", fontsize=7.8 if mobile else 8.2)
+    fig.tight_layout(rect=(0, 0.16 if mobile else 0.13, 1, 0.84 if mobile else 0.87))
+    source_shift = textwrap.fill(LABELS[lang]["source_shift"], width=56) if mobile else LABELS[lang]["source_shift"]
     fig.text(0.01, 0.01, source_shift, color="#64748b", fontsize=7)
     suffix = "-mobile" if mobile else ""
     save(fig, OUTPUT / f"rag-reranker-rank-shift{suffix}.{lang}.svg")
@@ -399,10 +400,10 @@ def generation_latency(lang: str, mobile: bool) -> None:
     ax.annotate(
         cold_label,
         (cold_end, end_position),
-        xytext=(620 if not mobile else 210, end_position + 0.62),
+        xytext=(620 if not mobile else 150, end_position + (0.62 if not mobile else 0.48)),
         textcoords="data",
         arrowprops={"arrowstyle": "->", "color": "#dc2626", "lw": 1.1},
-        fontsize=10.5 if mobile else 8.5,
+        fontsize=9 if mobile else 8.5,
         color="#991b1b",
     )
 
@@ -425,7 +426,7 @@ def generation_latency(lang: str, mobile: bool) -> None:
     subtitle = mobile_title(LABELS[lang]["generation_subtitle"], 56) if mobile else LABELS[lang]["generation_subtitle"]
     fig.text(0.01, 0.955, subtitle, color="#64748b", fontsize=8.2)
     fig.tight_layout(rect=(0, 0.06, 1, 0.88))
-    source_generation = textwrap.fill(LABELS[lang]["source_generation"], width=72) if mobile else LABELS[lang]["source_generation"]
+    source_generation = textwrap.fill(LABELS[lang]["source_generation"], width=56) if mobile else LABELS[lang]["source_generation"]
     fig.text(0.01, 0.01, source_generation, color="#64748b", fontsize=7)
     suffix = "-mobile" if mobile else ""
     save(fig, OUTPUT / f"rag-generation-latency{suffix}.{lang}.svg")
