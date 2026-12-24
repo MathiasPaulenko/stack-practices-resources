@@ -1,0 +1,20 @@
+[
+  {
+    "probe": "default DESC NULL ordering",
+    "postgres": "NULL first (Bruno ranks first)",
+    "mysql": "NULL last (Bruno is last)",
+    "sqlite": "NULL last (Bruno is last)"
+  },
+  {
+    "probe": "NULLS LAST syntax",
+    "postgres": "supported",
+    "mysql": "error: ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your MySQL serv",
+    "sqlite": "supported"
+  },
+  {
+    "probe": "named WINDOW clause",
+    "postgres": "supported",
+    "mysql": "supported",
+    "sqlite": "supported"
+  }
+]

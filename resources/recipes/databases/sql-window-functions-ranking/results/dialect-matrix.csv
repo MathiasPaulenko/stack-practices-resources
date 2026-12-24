@@ -1,0 +1,4 @@
+probe,postgres,mysql,sqlite
+default DESC NULL ordering,NULL first (Bruno ranks first),NULL last (Bruno is last),NULL last (Bruno is last)
+NULLS LAST syntax,supported,error: ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your MySQL serv,supported
+named WINDOW clause,supported,supported,supported

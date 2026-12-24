@@ -1,0 +1,84 @@
+-- run 1
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.49 rows=10 width=31) (actual time=0.051..0.085 rows=10 loops=1)
+   Buffers: shared hit=10 read=3
+   ->  WindowAgg  (cost=0.42..3115.05 rows=5127 width=31) (actual time=0.050..0.082 rows=10 loops=1)
+         Buffers: shared hit=10 read=3
+         ->  Index Only Scan using perf_employees_department_salary_idx on perf_employees  (cost=0.42..3012.51 rows=5127 width=23) (actual time=0.045..0.072 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=10 read=3
+ Planning:
+   Buffers: shared hit=95 read=1
+ Planning Time: 0.528 ms
+ Execution Time: 0.137 ms
+(12 rows)
+
+-- run 2
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.49 rows=10 width=31) (actual time=0.033..0.067 rows=10 loops=1)
+   Buffers: shared hit=13
+   ->  WindowAgg  (cost=0.42..3115.05 rows=5127 width=31) (actual time=0.032..0.064 rows=10 loops=1)
+         Buffers: shared hit=13
+         ->  Index Only Scan using perf_employees_department_salary_idx on perf_employees  (cost=0.42..3012.51 rows=5127 width=23) (actual time=0.027..0.054 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.470 ms
+ Execution Time: 0.127 ms
+(12 rows)
+
+-- run 3
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.49 rows=10 width=31) (actual time=0.040..0.125 rows=10 loops=1)
+   Buffers: shared hit=13
+   ->  WindowAgg  (cost=0.42..3115.05 rows=5127 width=31) (actual time=0.039..0.119 rows=10 loops=1)
+         Buffers: shared hit=13
+         ->  Index Only Scan using perf_employees_department_salary_idx on perf_employees  (cost=0.42..3012.51 rows=5127 width=23) (actual time=0.033..0.106 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.509 ms
+ Execution Time: 0.182 ms
+(12 rows)
+
+-- run 4
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.49 rows=10 width=31) (actual time=0.037..0.070 rows=10 loops=1)
+   Buffers: shared hit=13
+   ->  WindowAgg  (cost=0.42..3115.05 rows=5127 width=31) (actual time=0.036..0.066 rows=10 loops=1)
+         Buffers: shared hit=13
+         ->  Index Only Scan using perf_employees_department_salary_idx on perf_employees  (cost=0.42..3012.51 rows=5127 width=23) (actual time=0.031..0.057 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.496 ms
+ Execution Time: 0.126 ms
+(12 rows)
+
+-- run 5
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.49 rows=10 width=31) (actual time=0.032..0.065 rows=10 loops=1)
+   Buffers: shared hit=13
+   ->  WindowAgg  (cost=0.42..3115.05 rows=5127 width=31) (actual time=0.031..0.061 rows=10 loops=1)
+         Buffers: shared hit=13
+         ->  Index Only Scan using perf_employees_department_salary_idx on perf_employees  (cost=0.42..3012.51 rows=5127 width=23) (actual time=0.026..0.052 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.490 ms
+ Execution Time: 0.119 ms
+(12 rows)

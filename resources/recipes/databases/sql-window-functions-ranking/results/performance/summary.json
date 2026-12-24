@@ -1,0 +1,35 @@
+{
+  "row_count": 100000,
+  "departments": 20,
+  "runs_per_variant": 5,
+  "no_index": {
+    "label": "no-index",
+    "query": "10_rank_one_department.sql",
+    "runs": [
+      6.818,
+      6.794,
+      7.262,
+      6.749,
+      7.012
+    ],
+    "median_ms": 6.818,
+    "sort_node_present": true,
+    "index_scan_present": false,
+    "seq_scan_present": true
+  },
+  "indexed": {
+    "label": "indexed",
+    "query": "10_rank_one_department.sql",
+    "runs": [
+      0.137,
+      0.127,
+      0.182,
+      0.126,
+      0.119
+    ],
+    "median_ms": 0.127,
+    "sort_node_present": false,
+    "index_scan_present": true,
+    "seq_scan_present": false
+  }
+}

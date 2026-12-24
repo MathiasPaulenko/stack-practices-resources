@@ -1,0 +1,26 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-24",
+    "harness": "harness/run_lab.py",
+    "dockerManagedByHarness": true,
+    "expectedRowsCompared": true,
+    "performanceRuns": 5
+  },
+  "engines": {
+    "postgres": "postgres (PostgreSQL) 16.16",
+    "mysql": "/usr/sbin/mysqld  Ver 8.4.13 for Linux on x86_64 (MySQL Community Server - GPL)",
+    "sqlite": "3.53.4"
+  },
+  "queries": [
+    "01_tie_semantics.sql",
+    "02_top_n_exact.sql",
+    "03_top_n_tied_levels.sql",
+    "04_running_total_frames.sql",
+    "05_moving_average_rows.sql",
+    "06_lag_twelve_rows_back.sql",
+    "07_lag_with_calendar_spine.sql",
+    "08_last_value_frame.sql",
+    "09_null_ordering_explicit.sql"
+  ],
+  "performanceQuery": "10_rank_one_department.sql"
+}
