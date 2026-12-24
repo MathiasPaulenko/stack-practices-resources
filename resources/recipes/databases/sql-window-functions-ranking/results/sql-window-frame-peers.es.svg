@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img">
+<rect width="760" height="500" fill="#ffffff"/>
+<text x="32" y="40" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800" fill="#172033" text-anchor="start">Qué filas cubre realmente cada frame</text>
+<text x="32" y="62" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">fixture revenue_entries · RANGE por defecto vs ROWS explícito · verificado en queries/04</text>
+<text x="32" y="100" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#d97706" text-anchor="start">RANGE por defecto (sin frame explícito)</text>
+<text x="396" y="100" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#2563eb" text-anchor="start">ROWS explícito con desempate único</text>
+<text x="103.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#1</text>
+<text x="103.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1 ene</text>
+<text x="103.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">100</text>
+<line x1="78" y1="170" x2="78" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="153.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#2</text>
+<text x="153.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1 ene</text>
+<text x="153.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">200</text>
+<line x1="128" y1="170" x2="128" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="203.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#3</text>
+<text x="203.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">2 ene</text>
+<text x="203.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">150</text>
+<line x1="178" y1="170" x2="178" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="253.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#4</text>
+<text x="253.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">3 ene</text>
+<text x="253.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">50</text>
+<line x1="228" y1="170" x2="228" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="303.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#5</text>
+<text x="303.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">4 ene</text>
+<text x="303.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">75</text>
+<line x1="278" y1="170" x2="278" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="34" y="190" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 1</text>
+<rect x="80" y="177" width="46" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="130" y="177" width="46" height="18" rx="4" fill="#fde8c8" stroke="#d97706" stroke-width="1.5"/>
+<text x="183" y="190" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 300</text>
+<text x="34" y="230" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 2</text>
+<rect x="80" y="217" width="96" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="183" y="230" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 300</text>
+<text x="34" y="270" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 3</text>
+<rect x="80" y="257" width="146" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="233" y="270" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 450</text>
+<text x="34" y="310" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 4</text>
+<rect x="80" y="297" width="196" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="283" y="310" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 500</text>
+<text x="34" y="350" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 5</text>
+<rect x="80" y="337" width="246" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="333" y="350" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 575</text>
+<text x="467.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#1</text>
+<text x="467.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1 ene</text>
+<text x="467.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">100</text>
+<line x1="442" y1="170" x2="442" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="517.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#2</text>
+<text x="517.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1 ene</text>
+<text x="517.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">200</text>
+<line x1="492" y1="170" x2="492" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="567.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#3</text>
+<text x="567.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">2 ene</text>
+<text x="567.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">150</text>
+<line x1="542" y1="170" x2="542" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="617.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#4</text>
+<text x="617.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">3 ene</text>
+<text x="617.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">50</text>
+<line x1="592" y1="170" x2="592" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="667.0" y="140" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#172033" text-anchor="middle">#5</text>
+<text x="667.0" y="153" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">4 ene</text>
+<text x="667.0" y="166" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">75</text>
+<line x1="642" y1="170" x2="642" y2="374" stroke="#d8e0ea" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="398" y="190" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 1</text>
+<rect x="444" y="177" width="46" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="497" y="190" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 100</text>
+<text x="398" y="230" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 2</text>
+<rect x="444" y="217" width="96" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="547" y="230" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 300</text>
+<text x="398" y="270" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 3</text>
+<rect x="444" y="257" width="146" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="597" y="270" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 450</text>
+<text x="398" y="310" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 4</text>
+<rect x="444" y="297" width="196" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="647" y="310" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 500</text>
+<text x="398" y="350" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">fila 5</text>
+<rect x="444" y="337" width="246" height="18" rx="4" fill="#dbe7fb" stroke="#2563eb" stroke-width="1.5"/>
+<text x="697" y="350" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="start">= 575</text>
+<rect x="32" y="386" width="12" height="12" rx="2" fill="#fde8c8" stroke="#d97706"/>
+<text x="50" y="397" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">La fila 1 ya suma la fila 2: misma fecha de venta,</text>
+<text x="50" y="411" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">mismo grupo de peers — el frame llega hasta el final del grupo.</text>
+<text x="32" y="486" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#5d6b82" text-anchor="start">Fuente: sql/postgres/00_setup.sql + expected/04_running_total_frames.json</text>
+</svg>

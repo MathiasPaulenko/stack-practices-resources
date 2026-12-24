@@ -3,7 +3,7 @@
 Reproducible SQL lab for the StackPractices recipe
 [SQL Window Functions for Ranking and Running Totals](https://stackpractices.com/recipes/sql-window-functions-ranking/).
 
-The lab verifies the nine semantic queries against PostgreSQL 16.16, MySQL 8.4.13, and SQLite 3.53.4. It also records a small PostgreSQL performance experiment: a selective top-10 leaderboard query over 100,000 generated rows, before and after a composite index.
+The lab verifies the nine semantic queries against PostgreSQL 16.16, MySQL 8.4.13, and SQLite 3.53.4. It also records two PostgreSQL performance experiments: a selective top-10 leaderboard query over 100,000 generated rows before and after a composite index, and a scaling benchmark that repeats the measurement at four table sizes.
 
 ## Layout
 
@@ -15,6 +15,8 @@ The lab verifies the nine semantic queries against PostgreSQL 16.16, MySQL 8.4.1
 | `sql/sqlite/` | SQLite fixture setup |
 | `expected/` | Expected rows for the nine semantic queries |
 | `harness/run_lab.py` | Docker/sqlite runner, assertions, dialect probes, and performance probe |
+| `harness/run_scaling.py` | Scaling benchmark: same query measured at 10k/100k/500k/1M rows, both variants |
+| `harness/generate_visuals.py` | Regenerates the recipe SVGs (frame coverage, LAG timeline, scaling chart) from fixture data and `results/scaling/scaling.json` |
 | `results/` | Raw outputs, canonical CSVs, dialect matrix, run manifest, and `EXPLAIN` receipts |
 
 ## Run it
@@ -45,5 +47,6 @@ The exact timings vary by machine. The checked-in receipts are the run used by t
 - Portable explicit NULL ordering.
 - `NULLS LAST`, named `WINDOW` clauses, and default descending NULL ordering probes.
 - PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)` for the selective top-10 query, five runs with and without the composite index.
+- Scaling benchmark (`python harness/run_scaling.py`): median of 5 runs after 2 warmups at 10k, 100k, 500k, and 1M rows per variant; receipts in `results/scaling/`.
 
 The harness fails if any engine output differs from the JSON files in `expected/`.

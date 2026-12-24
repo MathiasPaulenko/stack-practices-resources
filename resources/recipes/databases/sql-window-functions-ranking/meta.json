@@ -39,6 +39,10 @@
     "results/matrix.csv",
     "results/dialect-matrix.csv",
     "results/run-manifest.json",
-    "results/performance/summary.json"
+    "results/performance/summary.json",
+    "harness/run_scaling.py",
+    "harness/generate_visuals.py",
+    "results/scaling/scaling.json",
+    "results/scaling/scaling.csv"
   ]
 }

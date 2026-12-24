@@ -1,0 +1,43 @@
+-- no-index last plan
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=14796.61..14797.98 rows=10 width=32) (actual time=29.801..33.217 rows=10 loops=1)
+   Buffers: shared hit=7213
+   ->  WindowAgg  (cost=14796.61..21656.37 rows=50267 width=32) (actual time=29.799..33.214 rows=10 loops=1)
+         Buffers: shared hit=7213
+         ->  Gather Merge  (cost=14796.61..20651.03 rows=50267 width=24) (actual time=29.777..33.188 rows=10 loops=1)
+               Workers Planned: 2
+               Workers Launched: 2
+               Buffers: shared hit=7213
+               ->  Sort  (cost=13796.59..13848.95 rows=20945 width=24) (actual time=25.525..25.551 rows=815 loops=3)
+                     Sort Key: salary DESC, employee
+                     Sort Method: quicksort  Memory: 1771kB
+                     Buffers: shared hit=7213
+                     Worker 0:  Sort Method: quicksort  Memory: 1192kB
+                     Worker 1:  Sort Method: quicksort  Memory: 1194kB
+                     ->  Parallel Seq Scan on scaling_employees  (cost=0.00..12293.33 rows=20945 width=24) (actual time=0.007..12.445 rows=16667 loops=3)
+                           Filter: ((department)::text = 'dept_01'::text)
+                           Rows Removed by Filter: 316667
+                           Buffers: shared hit=7085
+ Planning:
+   Buffers: shared hit=50
+ Planning Time: 0.308 ms
+ Execution Time: 33.451 ms
+(22 rows)
+
+-- indexed last plan
+                                                                                      QUERY PLAN                                                                                      
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..6.58 rows=10 width=32) (actual time=0.037..0.064 rows=10 loops=1)
+   Buffers: shared hit=13
+   ->  WindowAgg  (cost=0.42..31400.14 rows=51000 width=32) (actual time=0.036..0.062 rows=10 loops=1)
+         Buffers: shared hit=13
+         ->  Index Only Scan using scaling_employees_department_salary_idx on scaling_employees  (cost=0.42..30380.14 rows=51000 width=24) (actual time=0.030..0.052 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.567 ms
+ Execution Time: 0.128 ms
+(12 rows)

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img">
+<rect width="760" height="470" fill="#ffffff"/>
+<text x="32" y="40" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#172033" text-anchor="start">The index doesn't degrade as the table grows</text>
+<text x="32" y="62" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d6b82" text-anchor="start">PostgreSQL 16.16 · median of 5 EXPLAIN ANALYZE runs after 2 warmups · 2026-12-24</text>
+<rect x="420" y="78" width="12" height="12" rx="2" fill="#d97706"/>
+<text x="437" y="89" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">no index</text>
+<rect x="504" y="78" width="12" height="12" rx="2" fill="#2563eb"/>
+<text x="521" y="89" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">composite index</text>
+<line x1="96.8" y1="118" x2="96.8" y2="386" stroke="#d8e0ea" stroke-width="1"/>
+<text x="96.75494572849256" y="404" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="middle">10k</text>
+<line x1="393.5" y1="118" x2="393.5" y2="386" stroke="#d8e0ea" stroke-width="1"/>
+<text x="393.4729507720182" y="404" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="middle">100k</text>
+<line x1="690.2" y1="118" x2="690.2" y2="386" stroke="#d8e0ea" stroke-width="1"/>
+<text x="690.1909558155437" y="404" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="middle">1M</text>
+<line x1="68" y1="377.0" x2="724" y2="377.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="60" y="380.9664938911527" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="end">0.1</text>
+<line x1="68" y1="283.8" x2="724" y2="283.8" stroke="#d8e0ea" stroke-width="1"/>
+<text x="60" y="287.751088914411" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="end">1</text>
+<line x1="68" y1="190.5" x2="724" y2="190.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="60" y="194.53568393766932" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="end">10</text>
+<line x1="68" y1="386" x2="724" y2="386" stroke="#5d6b82" stroke-width="1.2"/>
+<line x1="68" y1="118" x2="68" y2="386" stroke="#5d6b82" stroke-width="1.2"/>
+<text x="396.0" y="424" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="middle">rows in the table (log scale)</text>
+<text x="16" y="252.0" font-family="Inter, Arial, sans-serif" font-size="10" fill="#5d6b82" text-anchor="middle" transform="rotate(-90 16 252.0)">execution ms (log)</text>
+<path d="M 96.8 303.8 L 393.5 207.5 L 600.9 166.9 L 690.2 143.0" fill="none" stroke="#d97706" stroke-width="2.4"/>
+<circle cx="96.8" cy="299.2" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="96.8" cy="294.9" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="96.8" cy="304.2" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="96.8" cy="303.8" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="96.8" cy="304.6" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="96.8" cy="303.8" r="4.5" fill="#d97706"/>
+<text x="96.75494572849256" y="293.8280752066246" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">0.61</text>
+<circle cx="393.5" cy="208.5" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="393.5" cy="206.6" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="393.5" cy="207.5" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="393.5" cy="207.8" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="393.5" cy="207.5" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="393.5" cy="207.5" r="4.5" fill="#d97706"/>
+<text x="393.4729507720182" y="197.54140189593653" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">6.57</text>
+<circle cx="600.9" cy="167.1" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="600.9" cy="167.5" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="600.9" cy="166.9" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="600.9" cy="165.6" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="600.9" cy="166.0" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="600.9" cy="166.9" r="4.5" fill="#d97706"/>
+<text x="600.8699360438661" y="156.89357913892172" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">17.9</text>
+<circle cx="690.2" cy="143.5" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="690.2" cy="143.0" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="690.2" cy="142.3" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="690.2" cy="144.2" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="690.2" cy="141.7" r="2" fill="#d97706" opacity="0.3"/>
+<circle cx="690.2" cy="143.0" r="4.5" fill="#d97706"/>
+<text x="690.1909558155437" y="132.97877389680244" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">32.4</text>
+<path d="M 96.8 369.9 L 393.5 366.7 L 600.9 367.3 L 690.2 367.0" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="96.8" cy="369.9" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="96.8" cy="368.6" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="96.8" cy="372.0" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="96.8" cy="360.6" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="96.8" cy="371.0" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="96.8" cy="369.9" r="4.5" fill="#2563eb"/>
+<text x="96.75494572849256" y="359.9243532901857" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0.12</text>
+<circle cx="393.5" cy="367.9" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="393.5" cy="366.7" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="393.5" cy="365.4" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="393.5" cy="361.1" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="393.5" cy="367.6" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="393.5" cy="366.7" r="4.5" fill="#2563eb"/>
+<text x="393.4729507720182" y="356.6578292593477" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0.13</text>
+<circle cx="600.9" cy="367.3" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="600.9" cy="367.3" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="600.9" cy="364.5" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="600.9" cy="367.6" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="600.9" cy="367.6" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="600.9" cy="367.3" r="4.5" fill="#2563eb"/>
+<text x="600.8699360438661" y="357.2903880041505" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0.13</text>
+<circle cx="690.2" cy="363.6" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="690.2" cy="366.3" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="690.2" cy="368.3" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="690.2" cy="367.9" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="690.2" cy="367.0" r="2" fill="#2563eb" opacity="0.3"/>
+<circle cx="690.2" cy="367.0" r="4.5" fill="#2563eb"/>
+<text x="690.1909558155437" y="356.97287315288247" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">0.13</text>
+<text x="686.1909558155437" y="341.5249490182955" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#2563eb" text-anchor="end">flat: 0.12–0.13 ms at every scale</text>
+<text x="608.8699360438661" y="140.89357913892172" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#d97706" text-anchor="middle">grows with the table</text>
+<text x="686.1909558155437" y="254.97582352484244" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#172033" text-anchor="end">253×</text>
+<text x="32" y="456" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">Source: results/scaling/scaling.json · harness/run_scaling.py · postgres:16.16 container</text>
+</svg>

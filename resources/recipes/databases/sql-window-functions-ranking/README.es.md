@@ -3,7 +3,7 @@
 Laboratorio SQL reproducible de la receta de StackPractices
 [Funciones de ventana SQL para ranking y totales acumulados](https://stackpractices.com/es/recipes/sql-window-functions-ranking/).
 
-El laboratorio verifica las nueve consultas semánticas contra PostgreSQL 16.16, MySQL 8.4.13 y SQLite 3.53.4. También registra un experimento pequeño de rendimiento en PostgreSQL: una consulta selectiva de top-10 sobre 100.000 filas generadas, antes y después de un índice compuesto.
+El laboratorio verifica las nueve consultas semánticas contra PostgreSQL 16.16, MySQL 8.4.13 y SQLite 3.53.4. También registra dos experimentos de rendimiento en PostgreSQL: una consulta selectiva de top-10 sobre 100.000 filas generadas antes y después de un índice compuesto, y un benchmark de escalado que repite la medición a cuatro tamaños de tabla.
 
 ## Estructura
 
@@ -15,6 +15,8 @@ El laboratorio verifica las nueve consultas semánticas contra PostgreSQL 16.16,
 | `sql/sqlite/` | Carga de la fixture en SQLite |
 | `expected/` | Filas esperadas de las nueve consultas semánticas |
 | `harness/run_lab.py` | Runner Docker/sqlite, assertions, pruebas de dialecto y rendimiento |
+| `harness/run_scaling.py` | Benchmark de escalado: la misma consulta medida a 10k/100k/500k/1M filas, en ambas variantes |
+| `harness/generate_visuals.py` | Regenera los SVG de la receta (cobertura de frames, línea temporal de LAG, gráfico de escalado) desde los datos del fixture y `results/scaling/scaling.json` |
 | `results/` | Salidas crudas, CSV canónicos, matriz de dialecto, manifiesto y receipts de `EXPLAIN` |
 
 ## Ejecutarlo
@@ -45,5 +47,6 @@ Los tiempos exactos varían según la máquina. Los receipts versionados son la 
 - Ordenamiento explícito y portable de NULL.
 - Pruebas de `NULLS LAST`, cláusulas `WINDOW` nombradas y orden descendente de NULL por defecto.
 - `EXPLAIN (ANALYZE, BUFFERS)` en PostgreSQL para la consulta selectiva top-10, cinco corridas con y sin índice compuesto.
+- Benchmark de escalado (`python harness/run_scaling.py`): mediana de 5 corridas tras 2 calentamientos a 10k, 100k, 500k y 1M filas por variante; receipts en `results/scaling/`.
 
 El harness falla si la salida de algún motor difiere de los JSON en `expected/`.

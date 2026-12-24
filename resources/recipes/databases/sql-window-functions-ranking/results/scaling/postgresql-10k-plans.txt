@@ -1,0 +1,37 @@
+-- no-index last plan
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=211.41..211.64 rows=10 width=30) (actual time=0.536..0.539 rows=10 loops=1)
+   Buffers: shared hit=70
+   ->  WindowAgg  (cost=211.41..222.66 rows=500 width=30) (actual time=0.535..0.538 rows=10 loops=1)
+         Buffers: shared hit=70
+         ->  Sort  (cost=211.41..212.66 rows=500 width=22) (actual time=0.530..0.531 rows=10 loops=1)
+               Sort Key: salary DESC, employee
+               Sort Method: quicksort  Memory: 48kB
+               Buffers: shared hit=70
+               ->  Seq Scan on scaling_employees  (cost=0.00..189.00 rows=500 width=22) (actual time=0.005..0.319 rows=500 loops=1)
+                     Filter: ((department)::text = 'dept_01'::text)
+                     Rows Removed by Filter: 9500
+                     Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=50
+ Planning Time: 0.306 ms
+ Execution Time: 0.597 ms
+(16 rows)
+
+-- indexed last plan
+                                                                                    QUERY PLAN                                                                                    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..6.01 rows=10 width=30) (actual time=0.030..0.056 rows=10 loops=1)
+   Buffers: shared hit=12
+   ->  WindowAgg  (cost=0.29..286.66 rows=500 width=30) (actual time=0.029..0.054 rows=10 loops=1)
+         Buffers: shared hit=12
+         ->  Index Only Scan using scaling_employees_department_salary_idx on scaling_employees  (cost=0.29..276.66 rows=500 width=22) (actual time=0.025..0.045 rows=10 loops=1)
+               Index Cond: (department = 'dept_01'::text)
+               Heap Fetches: 10
+               Buffers: shared hit=12
+ Planning:
+   Buffers: shared hit=93
+ Planning Time: 0.461 ms
+ Execution Time: 0.116 ms
+(12 rows)
