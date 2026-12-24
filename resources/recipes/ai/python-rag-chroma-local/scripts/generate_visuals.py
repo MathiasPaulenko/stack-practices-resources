@@ -3,16 +3,20 @@
 from __future__ import annotations
 
 import csv
+import re
 import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parents[1]
 RETRIEVAL = ROOT / "artifacts" / "retrieval" / "retrieval-summary.csv"
 SCALING = ROOT / "artifacts" / "scaling" / "scaling-summary.csv"
 RERANKER = ROOT / "artifacts" / "reranker" / "reranker-summary.csv"
+RERANKER_SHIFT = ROOT / "artifacts" / "reranker" / "reranker-shift-summary.csv"
+GENERATION_LATENCY = ROOT / "artifacts" / "generation" / "generation-latency-per-query.csv"
 OUTPUT = ROOT / "artifacts" / "visuals"
 
 plt.rcParams.update(
@@ -48,6 +52,25 @@ LABELS = {
         "vector_mode": "vector only",
         "rerank_mode": "+ cross-encoder",
         "source_rerank": "Source: artifacts/reranker/reranker-summary.csv · 20 candidates reranked per query",
+        "shift_title": "Reranking rescues two MiniLM misses but reshuffles correct hits",
+        "shift_subtitle": "30 gold queries per model · target-language rank before → after cross-encoder",
+        "shift_x": "queries (out of 30)",
+        "rescued": "rescued",
+        "rank_up": "rank improved",
+        "unchanged": "unchanged",
+        "rank_down": "rank demoted",
+        "still_missed": "still missed",
+        "lost": "lost",
+        "source_shift": "Source: artifacts/reranker/reranker-rank-shift.csv · scripts/analyze_reranker_shift.py",
+        "generation_title": "Generation dominates warm local RAG latency",
+        "generation_subtitle": "30 gold queries · bge-m3 retrieval + qwen2.5:0.5b on RTX 5070 Ti · 256-token cap",
+        "generation_x": "milliseconds (log scale)",
+        "stage_retrieval": "retrieval\nembed + Chroma",
+        "stage_prompt": "prompt\nprocessing",
+        "stage_output": "output\ndecoding",
+        "stage_end_to_end": "end-to-end",
+        "cold_probe": "cold q001: {value:.2f} s",
+        "source_generation": "Source: artifacts/generation/generation-latency-per-query.csv · scripts/benchmark_generation_latency.py",
     },
     "es": {
         "heat_title": "hit@5 al idioma objetivo: chunking × modelo de embeddings",
@@ -67,6 +90,25 @@ LABELS = {
         "vector_mode": "solo vectorial",
         "rerank_mode": "+ cross-encoder",
         "source_rerank": "Fuente: artifacts/reranker/reranker-summary.csv · 20 candidatos rerankeados por query",
+        "shift_title": "El reranking rescata dos fallos de MiniLM pero reordena aciertos",
+        "shift_subtitle": "30 queries gold por modelo · rank al idioma objetivo antes → después del cross-encoder",
+        "shift_x": "queries (de 30)",
+        "rescued": "rescatada",
+        "rank_up": "mejoró posición",
+        "unchanged": "igual",
+        "rank_down": "empeoró posición",
+        "still_missed": "siguió fuera",
+        "lost": "perdió hit",
+        "source_shift": "Fuente: artifacts/reranker/reranker-rank-shift.csv · scripts/analyze_reranker_shift.py",
+        "generation_title": "La generación domina la latencia en caliente del RAG local",
+        "generation_subtitle": "30 queries gold · retrieval con bge-m3 + qwen2.5:0.5b en RTX 5070 Ti · límite de 256 tokens",
+        "generation_x": "milisegundos (escala log)",
+        "stage_retrieval": "retrieval\nembedding + Chroma",
+        "stage_prompt": "procesamiento\ndel prompt",
+        "stage_output": "decodificación\nde salida",
+        "stage_end_to_end": "end-to-end",
+        "cold_probe": "q001 en frío: {value:.2f} s",
+        "source_generation": "Fuente: artifacts/generation/generation-latency-per-query.csv · scripts/benchmark_generation_latency.py",
     },
 }
 
@@ -87,10 +129,24 @@ def mobile_title(text: str, width: int) -> str:
     return textwrap.fill(text, width=width)
 
 
+def stabilize_generated_ids(path: Path) -> None:
+    svg = path.read_text(encoding="utf-8")
+    generated_ids = []
+    for match in re.finditer(r'id="((?:[mp]|image)[0-9a-f]{8,12})"', svg):
+        if match.group(1) not in generated_ids:
+            generated_ids.append(match.group(1))
+    for index, old_id in enumerate(generated_ids):
+        new_id = f"spv{index:03d}"
+        svg = svg.replace(f'id="{old_id}"', f'id="{new_id}"').replace(f"#{old_id}", f"#{new_id}")
+    svg = "\n".join(line.rstrip() for line in svg.splitlines()) + "\n"
+    path.write_text(svg, encoding="utf-8")
+
+
 def save(fig: plt.Figure, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, format="svg", metadata={"Date": None})
     plt.close(fig)
+    stabilize_generated_ids(path)
 
 
 def heatmap(lang: str, mobile: bool) -> None:
@@ -229,12 +285,160 @@ def reranker_tradeoff(lang: str, mobile: bool) -> None:
     save(fig, OUTPUT / f"rag-reranker-tradeoff{suffix}.{lang}.svg")
 
 
+def localized_seconds(template: str, value_ms: float, lang: str) -> str:
+    text = template.format(value=value_ms / 1000)
+    return text.replace(".", ",") if lang == "es" else text
+
+
+def reranker_shift(lang: str, mobile: bool) -> None:
+    rows = read_csv(RERANKER_SHIFT)
+    categories = [
+        ("rescued_into_top5", "rescued", "#16a34a"),
+        ("improved_within_top5", "rank_up", "#86efac"),
+        ("unchanged", "unchanged", "#cbd5e1"),
+        ("demoted_within_top5", "rank_down", "#f59e0b"),
+        ("still_missed", "still_missed", "#64748b"),
+        ("lost_from_top5", "lost", "#dc2626"),
+    ]
+    model_order = ["sentence-transformers/all-MiniLM-L6-v2", "BAAI/bge-m3"]
+    model_labels = {
+        "sentence-transformers/all-MiniLM-L6-v2": "MiniLM-L6",
+        "BAAI/bge-m3": "bge-m3",
+    }
+    width, height = (4.8, 4.4) if mobile else (8.0, 2.9)
+    fig, ax = plt.subplots(figsize=(width, height))
+    y_positions = list(range(len(model_order)))
+
+    for y, model in zip(y_positions, model_order):
+        row = next(item for item in rows if item["embedding_model"] == model)
+        left = 0.0
+        for field, _label_key, color in categories:
+            value = int(row[field])
+            if value:
+                ax.barh(y, value, left=left, height=0.48, color=color, edgecolor="white", linewidth=0.7)
+                if value >= 2:
+                    ax.text(
+                        left + value / 2,
+                        y,
+                        str(value),
+                        ha="center",
+                        va="center",
+                        color="white" if color in {"#16a34a", "#64748b", "#dc2626"} else "#0f172a",
+                        fontsize=11 if mobile else 8.5,
+                        fontweight="bold",
+                    )
+            left += value
+
+    ax.set_yticks(y_positions)
+    ax.set_yticklabels([model_labels[model] for model in model_order])
+    ax.set_xlim(0, 30)
+    ax.set_xticks([0, 10, 20, 30])
+    label_size = 12 if mobile else 9
+    ax.tick_params(labelsize=label_size)
+    ax.grid(axis="x", alpha=0.2)
+    ax.set_axisbelow(True)
+    for spine in ("top", "right", "left"):
+        ax.spines[spine].set_visible(False)
+
+    visible = [
+        (field, label_key, color)
+        for field, label_key, color in categories
+        if any(int(row[field]) for row in rows)
+    ]
+    ax.legend(
+        [Patch(color=color) for _field, _label_key, color in visible],
+        [LABELS[lang][label_key] for _field, label_key, _color in visible],
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.22 if mobile else -0.28),
+        ncols=2 if mobile else 3,
+        fontsize=10 if mobile else 8,
+    )
+    shift_title = mobile_title(LABELS[lang]["shift_title"], 31) if mobile else LABELS[lang]["shift_title"]
+    ax.set_title(shift_title, loc="left", fontsize=12, fontweight="bold", pad=20)
+    fig.text(0.01, 0.955, LABELS[lang]["shift_subtitle"], color="#64748b", fontsize=8.2)
+    fig.tight_layout(rect=(0, 0.16 if mobile else 0.13, 1, 0.87))
+    source_shift = textwrap.fill(LABELS[lang]["source_shift"], width=72) if mobile else LABELS[lang]["source_shift"]
+    fig.text(0.01, 0.01, source_shift, color="#64748b", fontsize=7)
+    suffix = "-mobile" if mobile else ""
+    save(fig, OUTPUT / f"rag-reranker-rank-shift{suffix}.{lang}.svg")
+
+
+def generation_latency(lang: str, mobile: bool) -> None:
+    rows = read_csv(GENERATION_LATENCY)
+    warm = [row for row in rows if row["mode"] == "warm"]
+    cold = next(row for row in rows if row["mode"] == "cold")
+    stages = [
+        ("retrieval_ms", "stage_retrieval", "#2563eb"),
+        ("prompt_eval_ms", "stage_prompt", "#7c3aed"),
+        ("eval_ms", "stage_output", "#d97706"),
+        ("end_to_end_ms", "stage_end_to_end", "#0f766e"),
+    ]
+    width, height = (4.8, 5.2) if mobile else (8.0, 4.2)
+    fig, ax = plt.subplots(figsize=(width, height))
+    positions = list(range(len(stages), 0, -1))
+
+    for position, (field, _label_key, color) in zip(positions, stages):
+        values = [float(row[field]) for row in warm]
+        offsets = [((index % 7) - 3) * 0.035 for index in range(len(values))]
+        ax.scatter(
+            values,
+            [position + offset for offset in offsets],
+            s=16 if mobile else 13,
+            color=color,
+            alpha=0.55,
+            linewidths=0,
+        )
+        median = sorted(values)[len(values) // 2]
+        ax.plot([median, median], [position - 0.24, position + 0.24], color="#0f172a", linewidth=2)
+
+    cold_end = float(cold["end_to_end_ms"])
+    end_position = positions[-1]
+    ax.scatter([cold_end], [end_position], marker="D", s=36 if mobile else 30, color="#dc2626", zorder=4)
+    cold_label = localized_seconds(LABELS[lang]["cold_probe"], cold_end, lang)
+    ax.annotate(
+        cold_label,
+        (cold_end, end_position),
+        xytext=(620 if not mobile else 210, end_position + 0.62),
+        textcoords="data",
+        arrowprops={"arrowstyle": "->", "color": "#dc2626", "lw": 1.1},
+        fontsize=10.5 if mobile else 8.5,
+        color="#991b1b",
+    )
+
+    ax.set_xscale("log")
+    ax.set_xlim(7, 2300)
+    ax.set_xticks([10, 100, 500, 2000] if mobile else [10, 50, 100, 500, 1000, 2000])
+    ax.get_xaxis().set_major_formatter(plt.ScalarFormatter())
+    ax.set_yticks(positions)
+    ax.set_yticklabels([LABELS[lang][label_key] for _, label_key, _ in stages])
+    label_size = 11.5 if mobile else 9
+    ax.tick_params(labelsize=label_size)
+    ax.set_xlabel(LABELS[lang]["generation_x"], fontsize=label_size)
+    ax.grid(axis="x", alpha=0.25)
+    ax.set_axisbelow(True)
+    for spine in ("top", "right", "left"):
+        ax.spines[spine].set_visible(False)
+
+    generation_title = mobile_title(LABELS[lang]["generation_title"], 29) if mobile else LABELS[lang]["generation_title"]
+    ax.set_title(generation_title, loc="left", fontsize=12, fontweight="bold", pad=20)
+    subtitle = mobile_title(LABELS[lang]["generation_subtitle"], 56) if mobile else LABELS[lang]["generation_subtitle"]
+    fig.text(0.01, 0.955, subtitle, color="#64748b", fontsize=8.2)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.88))
+    source_generation = textwrap.fill(LABELS[lang]["source_generation"], width=72) if mobile else LABELS[lang]["source_generation"]
+    fig.text(0.01, 0.01, source_generation, color="#64748b", fontsize=7)
+    suffix = "-mobile" if mobile else ""
+    save(fig, OUTPUT / f"rag-generation-latency{suffix}.{lang}.svg")
+
+
 def main() -> None:
     for lang in ("en", "es"):
         for mobile in (False, True):
             heatmap(lang, mobile)
             scaling(lang, mobile)
             reranker_tradeoff(lang, mobile)
+            reranker_shift(lang, mobile)
+            generation_latency(lang, mobile)
     print(f"wrote SVG visuals to {OUTPUT}")
 
 

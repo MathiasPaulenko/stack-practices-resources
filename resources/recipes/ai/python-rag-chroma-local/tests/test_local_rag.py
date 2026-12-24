@@ -282,12 +282,22 @@ def test_generation_request_is_grounded_and_ask_returns_structured_sources(
     assert "Answer only from the provided context" in chat["messages"][0]["content"]
     assert "[source_id: docs/redis.md]" in user_message
     assert "Question: Where are values cached?" in user_message
-    assert chat["options"] == {"temperature": 0, "seed": 42}
+    assert chat["options"] == {"temperature": 0, "seed": 42, "num_predict": 256}
     assert chat["keep_alive"] == "5m"
     assert result["answer"] == "grounded answer"
     assert result["num_chunks"] == len(result["sources"])
     assert result["sources"][0]["source_id"] == "docs/redis.md"
     assert isinstance(result["sources"][0]["distance"], float)
+
+
+def test_generation_rejects_nonpositive_output_cap(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="max_output_tokens"):
+        LocalRAGPipeline(
+            persist_dir=str(tmp_path / "chroma"),
+            embedding_model="hash-test",
+            embedding_function=HashEmbeddingFunction(8),
+            max_output_tokens=0,
+        )
 
 
 def test_page_usage_example_runs_and_prints_real_retrieval(tmp_path: Path) -> None:

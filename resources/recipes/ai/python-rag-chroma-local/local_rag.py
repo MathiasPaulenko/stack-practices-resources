@@ -16,6 +16,7 @@ import chromadb
 
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_GENERATION_MODEL = "qwen2.5:0.5b"
+DEFAULT_MAX_OUTPUT_TOKENS = 256
 CHUNKING_VERSION = "v1"
 
 SYSTEM_PROMPT = (
@@ -216,14 +217,18 @@ class LocalRAGPipeline:
         collection_name: str | None = None,
         chunk_size: int = 500,
         overlap: int = 50,
+        max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS,
     ) -> None:
         validate_chunking(chunk_size, overlap)
+        if max_output_tokens <= 0:
+            raise ValueError("max_output_tokens must be positive")
         self.persist_dir = persist_dir
         self.embedding_model = embedding_model
         self.generation_model = generation_model
         self.ollama_host = ollama_host
         self.chunk_size = chunk_size
         self.overlap = overlap
+        self.max_output_tokens = max_output_tokens
 
         if embedding_function is None:
             from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
@@ -422,7 +427,11 @@ class LocalRAGPipeline:
                     ),
                 },
             ],
-            options={"temperature": 0, "seed": 42},
+            options={
+                "temperature": 0,
+                "seed": 42,
+                "num_predict": self.max_output_tokens,
+            },
             keep_alive="5m",
         )
         message = getattr(response, "message", None)

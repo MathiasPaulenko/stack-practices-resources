@@ -1,0 +1,24 @@
+{
+  "chunk_size": 800,
+  "embedding_model": "BAAI/bge-m3",
+  "generation_model": "qwen2.5:0.5b",
+  "generation_options": {
+    "num_predict": 256,
+    "seed": 42,
+    "temperature": 0
+  },
+  "hardware": {
+    "logicalCpuCount": 32,
+    "machine": "AMD64",
+    "nvidiaGpu": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 621.47",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "totalMemoryGb": 61.56
+  },
+  "keep_alive": "5m",
+  "method": "one explicit cold probe after unloading the model, then the same 30 gold queries warm",
+  "n_results": 5,
+  "ollama_host": "http://localhost:11434",
+  "ollama_ps_after_run": "NAME            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen2.5:0.5b    a8b0c5157701    748 MB    100% GPU     32768      llamacpp    4 minutes from now",
+  "overlap": 100,
+  "quality_scope": "latency and token telemetry only; answer quality is not evaluated"
+}
