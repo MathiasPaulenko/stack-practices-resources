@@ -1,20 +1,49 @@
-# Funciones de ventana en SQL: ranking y totales acumulados
+# Funciones de ventana SQL para ranking y totales acumulados
 
-Ejemplos SQL ejecutables de la receta de StackPractices
-[Funciones de ventana en SQL: ranking y totales acumulados](https://stackpractices.com/es/recipes/sql-window-functions-ranking/).
+Laboratorio SQL reproducible de la receta de StackPractices
+[Funciones de ventana SQL para ranking y totales acumulados](https://stackpractices.com/es/recipes/sql-window-functions-ranking/).
 
-## Contenido
+El laboratorio verifica las nueve consultas semánticas contra PostgreSQL 16.16, MySQL 8.4.13 y SQLite 3.53.4. También registra un experimento pequeño de rendimiento en PostgreSQL: una consulta selectiva de top-10 sobre 100.000 filas generadas, antes y después de un índice compuesto.
 
-| Archivo | Qué muestra |
+## Estructura
+
+| Ruta | Propósito |
 | --- | --- |
-| `setup_test_data.sql` | Datos de empleados, ingresos mensuales y registros de usuario |
-| `01_ranking_and_running_totals.sql` | `ROW_NUMBER`, `RANK`, `DENSE_RANK`, totales acumulados, `LAG` |
-| `02_top_n_per_group.sql` | Top-N filas por partición con `ROW_NUMBER` |
-| `03_moving_average_and_growth.sql` | Marcos de ventana (`ROWS BETWEEN`) y crecimiento interanual |
-| `04_deduplicate_rows.sql` | Mantener la fila más reciente por grupo |
-| `05_rank_variants_comparison.sql` | Variantes de ranking, `NTILE`, `PERCENT_RANK`, `CUME_DIST` |
+| `queries/` | Diez artefactos SQL copiados verbatim en la receta |
+| `sql/postgres/` | Carga de la fixture en PostgreSQL |
+| `sql/mysql/` | Carga de la fixture en MySQL |
+| `sql/sqlite/` | Carga de la fixture en SQLite |
+| `expected/` | Filas esperadas de las nueve consultas semánticas |
+| `harness/run_lab.py` | Runner Docker/sqlite, assertions, pruebas de dialecto y rendimiento |
+| `results/` | Salidas crudas, CSV canónicos, matriz de dialecto, manifiesto y receipts de `EXPLAIN` |
 
-## Uso
+## Ejecutarlo
 
-Ejecuta primero `setup_test_data.sql` y luego cualquier script numerado.
-Probado en PostgreSQL 14+; la mayoría de las consultas funcionan en MySQL 8.0+, SQLite 3.25+ y SQL Server.
+Requisitos: Docker y Python 3.11+ usando solo la biblioteca estándar. El harness levanta contenedores desechables por sí mismo.
+
+```bash
+python harness/run_lab.py
+```
+
+Una corrida correcta termina con un mensaje como este:
+
+```text
+verified 9 queries across postgres, mysql and sqlite
+performance median ms: no-index=6.818, indexed=0.127
+```
+
+Los tiempos exactos varían según la máquina. Los receipts versionados son la corrida usada por la receta: `results/run-manifest.json` y `results/performance/summary.json`.
+
+## Qué se verifica
+
+- `ROW_NUMBER`, `RANK` y `DENSE_RANK` sobre empates deliberados.
+- Consultas top-N de exactamente N filas frente a niveles con empates.
+- Comportamiento de pares con `RANGE` por defecto frente a frames `ROWS` explícitos.
+- Promedio móvil sobre filas, con fechas duplicadas en la entrada.
+- `LAG(revenue, 12)` en una serie mensual incompleta y el mismo cálculo sobre una tabla calendario.
+- `LAST_VALUE` con el frame por defecto frente a un frame completo.
+- Ordenamiento explícito y portable de NULL.
+- Pruebas de `NULLS LAST`, cláusulas `WINDOW` nombradas y orden descendente de NULL por defecto.
+- `EXPLAIN (ANALYZE, BUFFERS)` en PostgreSQL para la consulta selectiva top-10, cinco corridas con y sin índice compuesto.
+
+El harness falla si la salida de algún motor difiere de los JSON en `expected/`.

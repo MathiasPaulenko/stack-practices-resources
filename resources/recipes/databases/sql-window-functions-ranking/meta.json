@@ -1,8 +1,8 @@
 {
-  "title": "Rank Rows and Calculate Running Totals with Window Functions",
-  "title_es": "Funciones de ventana en SQL: ranking y totales acumulados",
-  "description": "Runnable SQL examples for ranking rows, running totals, moving averages, and deduplication with window functions.",
-  "description_es": "Ejemplos SQL ejecutables para clasificar filas, totales acumulados, promedios móviles y desduplicación con funciones de ventana.",
+  "title": "SQL Window Functions for Ranking and Running Totals",
+  "title_es": "Funciones de ventana SQL para ranking y totales acumulados",
+  "description": "Reproducible SQL lab for ranking, tied top-N queries, running totals, moving averages, LAG calendar traps, dialect differences, and a PostgreSQL indexing probe.",
+  "description_es": "Laboratorio SQL reproducible para ranking, consultas top-N con empates, totales acumulados, promedios móviles, trampas de calendario con LAG, diferencias de dialecto y una prueba de índices en PostgreSQL.",
   "type": "recipes",
   "topic": "databases",
   "slug": "sql-window-functions-ranking",
@@ -10,14 +10,35 @@
     "https://stackpractices.com/recipes/sql-window-functions-ranking/",
     "https://stackpractices.com/es/recipes/sql-window-functions-ranking/"
   ],
-  "language": "sql",
-  "tags": ["sql", "window-functions", "postgresql", "analytics", "row_number", "rank"],
+  "language": "bilingual",
+  "tags": [
+    "sql",
+    "window-functions",
+    "postgresql",
+    "mysql",
+    "sqlite",
+    "analytics",
+    "row_number",
+    "rank"
+  ],
   "files": [
-    "setup_test_data.sql",
-    "01_ranking_and_running_totals.sql",
-    "02_top_n_per_group.sql",
-    "03_moving_average_and_growth.sql",
-    "04_deduplicate_rows.sql",
-    "05_rank_variants_comparison.sql"
+    "harness/run_lab.py",
+    "queries/01_tie_semantics.sql",
+    "queries/02_top_n_exact.sql",
+    "queries/03_top_n_tied_levels.sql",
+    "queries/04_running_total_frames.sql",
+    "queries/05_moving_average_rows.sql",
+    "queries/06_lag_twelve_rows_back.sql",
+    "queries/07_lag_with_calendar_spine.sql",
+    "queries/08_last_value_frame.sql",
+    "queries/09_null_ordering_explicit.sql",
+    "queries/10_rank_one_department.sql",
+    "sql/postgres/00_setup.sql",
+    "sql/mysql/00_setup.sql",
+    "sql/sqlite/00_setup.sql",
+    "results/matrix.csv",
+    "results/dialect-matrix.csv",
+    "results/run-manifest.json",
+    "results/performance/summary.json"
   ]
 }

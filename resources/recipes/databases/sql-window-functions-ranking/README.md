@@ -1,20 +1,49 @@
-# Rank Rows and Calculate Running Totals with Window Functions
+# SQL Window Functions for Ranking and Running Totals
 
-Runnable SQL examples for the StackPractices recipe
-[Rank Rows and Calculate Running Totals with Window Functions](https://stackpractices.com/recipes/sql-window-functions-ranking/).
+Reproducible SQL lab for the StackPractices recipe
+[SQL Window Functions for Ranking and Running Totals](https://stackpractices.com/recipes/sql-window-functions-ranking/).
 
-## Contents
+The lab verifies the nine semantic queries against PostgreSQL 16.16, MySQL 8.4.13, and SQLite 3.53.4. It also records a small PostgreSQL performance experiment: a selective top-10 leaderboard query over 100,000 generated rows, before and after a composite index.
 
-| File | What it shows |
+## Layout
+
+| Path | Purpose |
 | --- | --- |
-| `setup_test_data.sql` | Employees, monthly revenue, and user-record fixtures |
-| `01_ranking_and_running_totals.sql` | `ROW_NUMBER`, `RANK`, `DENSE_RANK`, running totals, `LAG` |
-| `02_top_n_per_group.sql` | Top-N rows per partition via `ROW_NUMBER` |
-| `03_moving_average_and_growth.sql` | Window frames (`ROWS BETWEEN`) and YoY growth |
-| `04_deduplicate_rows.sql` | Keep the latest row per group |
-| `05_rank_variants_comparison.sql` | Ranking variants, `NTILE`, `PERCENT_RANK`, `CUME_DIST` |
+| `queries/` | Ten SQL artifacts copied verbatim into the recipe |
+| `sql/postgres/` | PostgreSQL fixture setup |
+| `sql/mysql/` | MySQL fixture setup |
+| `sql/sqlite/` | SQLite fixture setup |
+| `expected/` | Expected rows for the nine semantic queries |
+| `harness/run_lab.py` | Docker/sqlite runner, assertions, dialect probes, and performance probe |
+| `results/` | Raw outputs, canonical CSVs, dialect matrix, run manifest, and `EXPLAIN` receipts |
 
-## Usage
+## Run it
 
-Run `setup_test_data.sql` first, then any numbered script.
-Tested on PostgreSQL 14+; most queries also work on MySQL 8.0+, SQLite 3.25+, and SQL Server.
+Requirements: Docker and Python 3.11+ with only the standard library. The harness starts disposable containers itself.
+
+```bash
+python harness/run_lab.py
+```
+
+A successful run ends with a message like:
+
+```text
+verified 9 queries across postgres, mysql and sqlite
+performance median ms: no-index=6.818, indexed=0.127
+```
+
+The exact timings vary by machine. The checked-in receipts are the run used by the recipe: `results/run-manifest.json` and `results/performance/summary.json`.
+
+## What is checked
+
+- `ROW_NUMBER`, `RANK`, and `DENSE_RANK` on deliberate ties.
+- Exactly-N versus tied-level top-N queries.
+- Default `RANGE` peer behavior versus explicit `ROWS` frames.
+- A moving average over rows, with duplicate dates in the input.
+- `LAG(revenue, 12)` on an incomplete monthly series and the same calculation over a calendar spine.
+- `LAST_VALUE` with the default frame versus a full frame.
+- Portable explicit NULL ordering.
+- `NULLS LAST`, named `WINDOW` clauses, and default descending NULL ordering probes.
+- PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)` for the selective top-10 query, five runs with and without the composite index.
+
+The harness fails if any engine output differs from the JSON files in `expected/`.
