@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import platform
 import re
 import sqlite3
 import statistics
@@ -206,6 +208,15 @@ def write_json(path: Path, payload: Any) -> None:
         encoding="utf-8",
         newline="\n",
     )
+
+
+def hardware_info() -> dict[str, Any]:
+    return {
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "processor": platform.processor() or "unknown",
+        "logicalCpuCount": os.cpu_count(),
+    }
 
 
 def load_expected(path: Path) -> list[dict[str, str | None]]:
@@ -467,6 +478,7 @@ ANALYZE perf_employees;
                 "dockerManagedByHarness": True,
                 "expectedRowsCompared": True,
                 "performanceRuns": PERF_RUNS,
+                "hardware": hardware_info(),
             },
             "engines": {
                 "postgres": pg_version,

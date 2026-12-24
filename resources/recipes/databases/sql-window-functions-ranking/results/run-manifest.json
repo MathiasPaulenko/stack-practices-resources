@@ -4,7 +4,13 @@
     "harness": "harness/run_lab.py",
     "dockerManagedByHarness": true,
     "expectedRowsCompared": true,
-    "performanceRuns": 5
+    "performanceRuns": 5,
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "logicalCpuCount": 32
+    }
   },
   "engines": {
     "postgres": "postgres (PostgreSQL) 16.16",
