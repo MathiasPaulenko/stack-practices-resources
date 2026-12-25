@@ -27,7 +27,7 @@ Abre una tercera terminal y ejecuta `npm run client` otra vez si quieres un segu
 npm run test:artifact
 ```
 
-La comprobación del artefacto ejercita nombres de room inválidos, acknowledgements por room no unida y texto inválido, inclusión del emisor, límite de ritmo por socket y supresión de duplicados en el `server-core.mjs` verbatim. Su receipt se escribe en `results/receipts/artifact-checks.txt`.
+La comprobación del artefacto ejercita nombres de room inválidos, acknowledgements por room no unida y texto inválido, inclusión del emisor, límite de ritmo por socket, supresión de duplicados y restauración de `connectedAt` durante recovery en el `server-core.mjs` verbatim. Su receipt se escribe en `results/receipts/artifact-checks.txt`.
 
 ## Ejecutar el laboratorio medido
 

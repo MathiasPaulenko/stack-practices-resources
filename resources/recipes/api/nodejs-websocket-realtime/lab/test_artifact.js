@@ -25,7 +25,8 @@ async function waitFor(predicate, timeoutMs, label) {
 }
 
 process.env.ADAPTER = "memory";
-process.env.RECOVERY = "false";
+process.env.RECOVERY = "true";
+process.env.RECOVERY_MAX_MS = "2000";
 process.env.NODE_NAME = "artifact-test";
 process.env.MESSAGE_RATE_MAX = "100";
 process.env.MESSAGE_RATE_WINDOW_MS = "1000";
@@ -159,6 +160,39 @@ try {
     assert.equal(second.ok, true);
     assert.equal(second.duplicate, true);
     assert.equal(copies, 1);
+  });
+
+  await check("recovery restores socket.data connectedAt", async () => {
+    const recoverySocket = io(`http://127.0.0.1:${port}`, {
+      auth: { client: "artifact-recovery" },
+      reconnectionDelay: 50,
+      reconnectionDelayMax: 100,
+      transports: ["websocket"]
+    });
+    const infos = [];
+    recoverySocket.on("server-info", (info) => infos.push({
+      socketId: recoverySocket.id,
+      recovered: recoverySocket.recovered,
+      info
+    }));
+
+    try {
+      await waitFor(() => recoverySocket.connected && infos.length === 1, 3000, "initial recovery probe server-info");
+      const first = infos[0];
+      recoverySocket.io.engine.close();
+      await waitFor(
+        () => recoverySocket.connected && recoverySocket.recovered && infos.length >= 2,
+        3000,
+        "recovered server-info"
+      );
+      const second = infos.at(-1);
+      assert.equal(recoverySocket.id, first.socketId);
+      assert.equal(second.recovered, true);
+      assert.equal(second.info.connectedAt, first.info.connectedAt);
+      assert.equal(second.info.client, "artifact-recovery");
+    } finally {
+      recoverySocket.disconnect();
+    }
   });
 } finally {
   socket.disconnect();

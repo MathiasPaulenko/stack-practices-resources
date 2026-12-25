@@ -27,7 +27,7 @@ Open a third terminal and run `npm run client` again if you want a second room m
 npm run test:artifact
 ```
 
-The artifact check exercises invalid room names, unjoined-room and invalid-text acknowledgements, sender inclusion, per-socket rate limiting, and duplicate suppression in the verbatim `server-core.mjs`. Its receipt is written to `results/receipts/artifact-checks.txt`.
+The artifact check exercises invalid room names, unjoined-room and invalid-text acknowledgements, sender inclusion, per-socket rate limiting, duplicate suppression, and `connectedAt` restoration during recovery in the verbatim `server-core.mjs`. Its receipt is written to `results/receipts/artifact-checks.txt`.
 
 ## Run the measured lab
 
