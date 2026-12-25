@@ -297,7 +297,7 @@ def scatter_panel(out: list[str], rows: dict[tuple[str, str, str], dict[str, Any
                 out.append(text(x - 8, y - 7, label, 8, MUTED, 400, FONT, "end"))
             else:
                 out.append(text(x + 7, y - 7, label, 8, MUTED))
-    out.append(text(x0 + 10, y0 + 22, MODEL_LABELS[model], 12, INK, 700))
+    out.append(text(x0 + w - 10, y0 + 22, MODEL_LABELS[model], 12, INK, 700, FONT, "end"))
     out.append(text(x0 + w - 8, y0 + h + 34, s["tokens"], 10, MUTED, 400, FONT, "end"))
     out.append(text(x0 - 8, y0 - 10, s["accuracy"], 10, MUTED, 400, FONT, "end"))
 
