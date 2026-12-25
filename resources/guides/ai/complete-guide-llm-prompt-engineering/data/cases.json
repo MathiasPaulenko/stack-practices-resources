@@ -217,6 +217,9 @@
         "expected_answer": "400 days",
         "required": [
           "400 days"
+        ],
+        "rejected": [
+          "not retained"
         ]
       },
       {
@@ -225,14 +228,20 @@
         "expected_answer": "within 14 days of purchase",
         "required": [
           "14 days"
+        ],
+        "rejected": [
+          "not refundable"
         ]
       },
       {
         "id": "qa-03",
         "question": "Are monthly plans refundable?",
-        "expected_answer": "no",
+        "expected_answer": "no, monthly plans are not refundable",
         "required": [
           "not refundable"
+        ],
+        "rejected": [
+          "yes"
         ]
       },
       {
@@ -240,15 +249,22 @@
         "question": "How often are failed payments retried?",
         "expected_answer": "every 3 days, up to 3 times",
         "required": [
-          "every 3 days"
+          "every 3 days",
+          "3 times"
+        ],
+        "rejected": [
+          "not retried"
         ]
       },
       {
         "id": "qa-05",
         "question": "Are partial-year refunds prorated?",
-        "expected_answer": "no",
+        "expected_answer": "no, partial-year refunds are not prorated",
         "required": [
           "not prorated"
+        ],
+        "rejected": [
+          "yes"
         ]
       },
       {
@@ -256,7 +272,13 @@
         "question": "Do invoices include the customer VAT ID?",
         "expected_answer": "yes, when one is present",
         "required": [
-          "vat"
+          "vat",
+          "present"
+        ],
+        "rejected": [
+          "not present",
+          "does not include",
+          "no vat"
         ]
       },
       {

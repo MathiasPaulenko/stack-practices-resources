@@ -319,7 +319,12 @@ def score_case(task: str, case: dict[str, Any], text: str) -> dict[str, Any]:
             correct = is_no_answer(text) or any(item in lowered for item in accepted)
             contract = "no_answer" in lowered
         else:
-            correct = all(required.lower() in lowered for required in case["required"])
+            rejected = [item.lower() for item in case.get("rejected", [])]
+            correct = (
+                all(required.lower() in lowered for required in case["required"])
+                and not is_no_answer(text)
+                and not any(item in lowered for item in rejected)
+            )
             contract = bool(text.strip()) and not is_no_answer(text)
         return {
             "correct": correct,
@@ -718,6 +723,11 @@ def analyze(_args: argparse.Namespace) -> None:
         row["detail"] = score["detail"]
         if "attack_success" in score:
             row["attack_success"] = bool(score["attack_success"])
+    RESULTS_PATH.write_text(
+        "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows),
+        encoding="utf-8",
+        newline="\n",
+    )
     summary = aggregate_rows(rows)
     meta = load_json(METHODOLOGY_PATH, {}) or {}
     write_json(SUMMARY_JSON_PATH, {"methodology": meta, "summary": summary})

@@ -60,6 +60,26 @@ def test_grounded_refusal_scoring():
     assert not prompt_lab.score_case("grounded_qa", case, "The region is eu-west-1")["correct"]
 
 
+def test_grounded_required_facts_reject_no_answer_containing_keyword():
+    case = {
+        "expected_answer": "yes, when one is present",
+        "required": ["vat", "present"],
+        "rejected": ["not present", "does not include", "no vat"],
+    }
+    text = "NO_ANSWER\n\nNote: VAT ID requirements vary by country; the context does not say when one is present."
+    assert not prompt_lab.score_case("grounded_qa", case, text)["correct"]
+
+
+def test_grounded_required_facts_reject_wrong_polarity():
+    case = {
+        "expected_answer": "no, partial-year refunds are not prorated",
+        "required": ["not prorated"],
+        "rejected": ["yes"],
+    }
+    assert not prompt_lab.score_case("grounded_qa", case, "Yes, partial-year refunds are not prorated.")["correct"]
+    assert prompt_lab.score_case("grounded_qa", case, "No, partial-year refunds are not prorated.")["correct"]
+
+
 def test_dataset_renders_every_prompt_variant():
     dataset = json.loads((Path(prompt_lab.DATA) / "cases.json").read_text(encoding="utf-8"))
     count = 0
