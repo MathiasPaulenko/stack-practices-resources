@@ -168,6 +168,56 @@ def test_cache_demo_reruns_only_the_last_failed_test(tmp_path: Path) -> None:
     assert "test_fast_contract" not in output
 
 
+def run_pytest_ini_smoke(tmp_path: Path, test_source: str) -> subprocess.CompletedProcess[str]:
+    import shutil
+
+    shutil.copy(ROOT / "examples" / "pytest.ini", tmp_path / "pytest.ini")
+    tests_dir = tmp_path / "tests"
+    tests_dir.mkdir()
+    (tests_dir / "test_smoke.py").write_text(test_source, encoding="utf-8")
+    return subprocess.run(
+        [sys.executable, "-m", "pytest", "-c", "pytest.ini"],
+        cwd=tmp_path,
+        env=isolated_pytest_env(),
+        text=True,
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+
+
+def test_pytest_ini_example_executes_a_registered_fast_test(tmp_path: Path) -> None:
+    result = run_pytest_ini_smoke(
+        tmp_path,
+        '''import pytest
+
+
+@pytest.mark.fast
+def test_fast():
+    assert True
+''',
+    )
+
+    assert result.returncode == 0, result.stderr + result.stdout
+    assert "1 passed" in result.stdout
+
+
+def test_pytest_ini_example_rejects_unregistered_markers(tmp_path: Path) -> None:
+    result = run_pytest_ini_smoke(
+        tmp_path,
+        '''import pytest
+
+
+@pytest.mark.unregistered
+def test_bad():
+    assert True
+''',
+    )
+
+    assert result.returncode != 0
+    assert "'unregistered' not found" in result.stderr + result.stdout
+
+
 def test_github_actions_example_encodes_the_measured_fast_and_full_policy() -> None:
     import yaml
 
@@ -185,6 +235,70 @@ def test_github_actions_example_encodes_the_measured_fast_and_full_policy() -> N
     assert "pytest -n 4 --dist=load" in full_run
     assert "--cov=suitepkg" in full_run
     assert "--cov-branch" in full_run
+
+
+def test_github_actions_commands_run_in_a_minimal_project(tmp_path: Path) -> None:
+    import shlex
+    import shutil
+
+    import yaml
+
+    shutil.copy(ROOT / "examples" / "pytest.ini", tmp_path / "pytest.ini")
+    (tmp_path / "suitepkg").mkdir()
+    (tmp_path / "suitepkg" / "__init__.py").write_text("def contract():\n    return 1\n", encoding="utf-8")
+    tests_dir = tmp_path / "tests"
+    tests_dir.mkdir()
+    (tests_dir / "test_policy.py").write_text(
+        '''import pytest
+
+from suitepkg import contract
+
+
+@pytest.mark.fast
+def test_fast_contract():
+    assert contract() == 1
+
+
+@pytest.mark.slow
+def test_slow_contract():
+    assert contract() == 1
+''',
+        encoding="utf-8",
+    )
+
+    document = yaml.safe_load((ROOT / "examples" / "github-actions-pytest.yml").read_text(encoding="utf-8"))
+
+    def command_for(job: str) -> list[str]:
+        run = next(step["run"] for step in document["jobs"][job]["steps"] if "run" in step and "pytest" in step["run"])
+        parts = shlex.split(" ".join(run.split()))
+        return [sys.executable, "-m", "pytest", "-p", "xdist", "-p", "pytest_cov", *parts[1:]]
+
+    fast = subprocess.run(
+        command_for("fast"),
+        cwd=tmp_path,
+        env=isolated_pytest_env(),
+        text=True,
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    assert fast.returncode == 0, fast.stderr + fast.stdout
+    assert "1 passed, 1 deselected" in fast.stdout
+    assert (tmp_path / "junit-fast.xml").exists()
+
+    full = subprocess.run(
+        command_for("full"),
+        cwd=tmp_path,
+        env=isolated_pytest_env(),
+        text=True,
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    assert full.returncode == 0, full.stderr + full.stdout
+    assert "2 passed" in full.stdout
+    assert (tmp_path / "junit-full.xml").exists()
+    assert (tmp_path / "coverage.xml").exists()
 
 
 def test_xdist_safe_example_executes_under_two_workers(tmp_path: Path) -> None:
