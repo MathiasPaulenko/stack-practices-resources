@@ -217,3 +217,18 @@ def test_ephemeral_listener_uses_a_dynamic_port(ephemeral_tcp_listener) -> None:
     )
 
     assert result.returncode == 0, result.stderr + result.stdout
+
+
+def test_run_lab_help_exposes_hyperfine_run_count() -> None:
+    result = subprocess.run(
+        [sys.executable, "run_lab.py", "--help"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        timeout=10,
+        check=False,
+    )
+
+    assert result.returncode == 0
+    assert "--hyperfine-runs" in result.stdout
+

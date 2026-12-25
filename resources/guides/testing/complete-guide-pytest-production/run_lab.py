@@ -17,6 +17,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repetitions", type=int, default=3)
     parser.add_argument("--hyperfine", action="store_true", help="also refresh the hyperfine validation artifact")
+    parser.add_argument("--hyperfine-runs", type=int, default=10, help="measured runs per hyperfine command")
     args = parser.parse_args()
 
     benchmark = run_benchmark(ROOT, repetitions=args.repetitions)
@@ -27,7 +28,7 @@ def main() -> None:
     if args.hyperfine:
         from scripts.run_hyperfine_validation import run_validation
 
-        hyperfine = str(run_validation(ROOT).relative_to(ROOT))
+        hyperfine = str(run_validation(ROOT, runs=args.hyperfine_runs).relative_to(ROOT))
     print(
         json.dumps(
             {
