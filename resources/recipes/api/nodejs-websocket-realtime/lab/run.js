@@ -72,8 +72,12 @@ async function waitForOptional(predicate, timeoutMs) {
   }
 }
 
+async function docker(args) {
+  return execFileAsync("docker", args, { cwd: ROOT, maxBuffer: 1024 * 1024 });
+}
+
 async function dockerCompose(args) {
-  return execFileAsync("docker", ["compose", ...args], { cwd: ROOT, maxBuffer: 1024 * 1024 });
+  return docker(["compose", ...args]);
 }
 
 async function postJson(port, endpoint, body) {
@@ -130,7 +134,8 @@ class TestClient {
       timeout: 5000,
       transports: options.transports || ["websocket"],
       retries: options.retries,
-      ackTimeout: options.ackTimeout
+      ackTimeout: options.ackTimeout,
+      query: options.query
     });
 
     this.socket.on("connect", () => {
@@ -416,6 +421,7 @@ async function measureServerRestart(configKey, config) {
     const connectCountBeforeStop = client.connects.length;
     const disconnectCountBeforeStop = client.disconnects.length;
 
+    const stopStartedAt = Date.now();
     await dockerCompose(["stop", "-t", "1", config.nodeServiceA]);
     await waitFor(() => client.disconnects.length > disconnectCountBeforeStop, 6_000, "server-stop disconnect");
 
@@ -425,6 +431,7 @@ async function measureServerRestart(configKey, config) {
 
     await dockerCompose(["start", config.nodeServiceA]);
     await waitHealth(config.ports.a);
+    const restartDownMs = Date.now() - stopStartedAt;
     await waitFor(() => client.connects.length > connectCountBeforeStop, 10_000, "post-restart reconnect");
     const second = client.connects[client.connects.length - 1];
 
@@ -439,13 +446,16 @@ async function measureServerRestart(configKey, config) {
     const replayRequirement = config.clustered ? replayedMissed === true : true;
     const restored = recovered && sameSocketId && Boolean(roomDelivery) && replayRequirement;
 
+    const expiredBeforeReconnect = restartDownMs > 3_000;
     return {
-      status: restored ? "restored" : "new session",
+      status: restored ? "restored" : expiredBeforeReconnect ? "expired" : "new session",
       recovered,
       sameSocketId,
       replayedMissed,
       roomDeliveryAfterRestart: Boolean(roomDelivery),
-      detail: `recovered=${recovered}, sameId=${sameSocketId}, missedReplay=${replayedMissed}, roomProbe=${Boolean(roomDelivery)}`
+      restartDownMs,
+      expiredBeforeReconnect,
+      detail: `recovered=${recovered}, sameId=${sameSocketId}, missedReplay=${replayedMissed}, roomProbe=${Boolean(roomDelivery)}, downMs=${restartDownMs}`
     };
   } finally {
     await client.close();
@@ -502,7 +512,7 @@ async function measureRedisOutage(configKey, config, trials = 5) {
   const deliveredCount = details.filter((item) => item.delivered).length;
   const receiptLines = [
     `adapter=${configKey}; redis=${config.redisService}; trials=${trials}`,
-    ...details.map((item) => `trial ${item.trial}: emittedWhileStopped=${item.emitError ? "endpoint-error" : "yes"}; deliveredAfterRestart=${item.delivered}`)
+    ...details.map((item) => `trial ${item.trial}: emitAcceptedWhileStopped=${item.emitError ? "endpoint-error" : "yes"}; deliveredAfterRestart=${item.delivered}`)
   ];
   writeReceipt(`${configKey}-redis-outage.txt`, receiptLines);
 
@@ -665,6 +675,198 @@ async function measureLoadBalancer(trials = 10) {
   return { scenarios: output };
 }
 
+async function measureRecoveryWindow(trials = 3) {
+  const durationsMs = [500, 2500, 3500];
+  const maxDisconnectionDurationMs = 3000;
+  const outputs = [];
+
+  for (const key of ["memoryOn", "pubsub", "streams"]) {
+    const config = CONFIGS[key];
+    const cells = [];
+
+    for (const targetOfflineMs of durationsMs) {
+      const attempts = [];
+
+      for (let trial = 1; trial <= trials; trial += 1) {
+        const room = `window-${key}-${targetOfflineMs}-${trial}`;
+        const missedId = `window-${key}-${targetOfflineMs}-${trial}`;
+        const client = await new TestClient(`http://127.0.0.1:${config.ports.a}`, {
+          auth: { client: `window-${key}-${trial}` },
+          reconnection: false
+        }).open();
+
+        try {
+          await joinRoom(client, room);
+          const first = client.connects[client.connects.length - 1];
+          const connectCount = client.connects.length;
+          await forceDisconnect(client);
+          const disconnectedAt = Date.now();
+          await postJson(config.ports.a, "/lab/emit", { room, data: { id: missedId, text: `offline for ${targetOfflineMs} ms` } });
+
+          const remainingMs = Math.max(0, targetOfflineMs - (Date.now() - disconnectedAt));
+          await delay(remainingMs);
+          if (config.clustered) {
+            client.socket.io.uri = `http://127.0.0.1:${config.ports.b}`;
+          }
+          client.socket.connect();
+          await waitFor(() => client.connects.length > connectCount, 5_000, "controlled recovery-window reconnect");
+          const reconnectedAt = Date.now();
+          const second = client.connects[client.connects.length - 1];
+          const replayed = Boolean(await waitForOptional(() => client.roomMessages.some((message) => message.id === missedId), 900));
+
+          attempts.push({
+            trial,
+            targetOfflineMs,
+            actualOfflineMs: reconnectedAt - disconnectedAt,
+            recovered: second.recovered === true,
+            sameSocketId: second.id === first.id,
+            replayed,
+            reconnectNode: config.clustered ? "other-node" : "same-node"
+          });
+        } finally {
+          await client.close();
+        }
+      }
+
+      const recoveredCount = attempts.filter((attempt) => attempt.recovered).length;
+      const replayedCount = attempts.filter((attempt) => attempt.replayed).length;
+      cells.push({
+        targetOfflineMs,
+        withinConfiguredWindow: targetOfflineMs < maxDisconnectionDurationMs,
+        attempts,
+        recoveredCount,
+        replayedCount,
+        recoveryRate: recoveredCount / trials
+      });
+    }
+
+    outputs.push({
+      adapter: key,
+      label: config.label,
+      reconnectNode: config.clustered ? "other node" : "same node",
+      cells
+    });
+  }
+
+  writeReceipt("recovery-window.txt", outputs.flatMap((run) => run.cells.map((cell) => `${run.adapter} · offline ${cell.targetOfflineMs} ms: recovered=${cell.recoveredCount}/${trials}; replayed=${cell.replayedCount}/${trials}; actual=${cell.attempts.map((attempt) => attempt.actualOfflineMs).join(",")} ms`)));
+  return { maxDisconnectionDurationMs, durationsMs, trialsPerCell: trials, runs: outputs };
+}
+
+async function containerIp(service) {
+  const id = (await dockerCompose(["ps", "-q", service])).stdout.trim();
+  if (!id) throw new Error(`container for ${service} is not running`);
+  return (await docker(["inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", id])).stdout.trim();
+}
+
+function parseNginxSequenceLine(line, probe, nodeByIp) {
+  if (!line.includes(`probe=${probe}`)) return null;
+  const match = line.match(/port=(\d+) (GET|POST) (\/socket\.io\/\?\S+) status=(\d+) upstream=([^ ]+) upstream_status=([^ ]+) bytes=(\d+)/);
+  if (!match) return null;
+
+  const [, port, method, uri, status, upstream, upstreamStatus, bytes] = match;
+  const parsed = new URL(`http://nginx-lab.local${uri}`);
+  const upstreamNode = nodeByIp.get(upstream.replace(/:3000$/, "")) || upstream;
+  return {
+    port: Number(port),
+    method,
+    status: Number(status),
+    upstreamNode,
+    upstreamStatus: upstreamStatus === "-" ? null : Number(upstreamStatus),
+    bytes: Number(bytes),
+    transport: parsed.searchParams.get("transport"),
+    hasSessionId: parsed.searchParams.has("sid"),
+    normalized: `${method} transport=${parsed.searchParams.get("transport")} sid=${parsed.searchParams.has("sid") ? "yes" : "initial"} status=${status} upstream=${upstreamNode}`
+  };
+}
+
+async function probeRoundRobinPollingSequence(probe) {
+  const client = new TestClient("http://127.0.0.1:19031", {
+    auth: { client: "lb-sequence-roundrobin" },
+    reconnection: false,
+    transports: ["polling"],
+    timeout: 1200,
+    query: { probe }
+  });
+
+  await delay(1_800);
+  const outcome = {
+    connected: client.socket.connected,
+    connectErrors: client.connectErrors.slice(),
+    disconnectReasons: client.disconnects.map((entry) => entry.reason)
+  };
+  await client.close();
+  return outcome;
+}
+
+async function probeStickyPollingSequence(probe) {
+  const client = await new TestClient("http://127.0.0.1:19032", {
+    auth: { client: "lb-sequence-sticky" },
+    reconnection: false,
+    transports: ["polling"],
+    timeout: 1200,
+    query: { probe }
+  }).open();
+
+  let joinAck = null;
+  try {
+    joinAck = await client.socket.emitWithAck("join-room", { room: "lb-sequence-room" });
+    await delay(650);
+  } finally {
+    await client.close();
+  }
+
+  return {
+    connected: true,
+    joinAck,
+    connectErrors: client.connectErrors.slice(),
+    disconnectReasons: client.disconnects.map((entry) => entry.reason)
+  };
+}
+
+async function measureLoadBalancerSequences() {
+  const [ipA, ipB] = await Promise.all([containerIp("streams-a"), containerIp("streams-b")]);
+  const nodeByIp = new Map([[ipA, "streams-a"], [ipB, "streams-b"]]);
+  const roundRobinProbe = `rr-${Date.now().toString(36)}`;
+  const stickyProbe = `sticky-${Date.now().toString(36)}`;
+
+  const roundRobinOutcome = await probeRoundRobinPollingSequence(roundRobinProbe);
+  const stickyOutcome = await probeStickyPollingSequence(stickyProbe);
+  await delay(500);
+
+  const logs = (await dockerCompose(["logs", "--since", "10m", "nginx-lb"])).stdout.split(/\r?\n/);
+  const parseProbe = (probe) => logs
+    .map((line) => parseNginxSequenceLine(line, probe, nodeByIp))
+    .filter(Boolean)
+    .map((entry, index) => ({ sequence: index + 1, ...entry }));
+
+  const scenarios = [
+    {
+      name: "round-robin / polling",
+      probeKind: "round-robin",
+      outcome: roundRobinOutcome,
+      requests: parseProbe(roundRobinProbe)
+    },
+    {
+      name: "ip-hash sticky / polling",
+      probeKind: "sticky",
+      outcome: stickyOutcome,
+      requests: parseProbe(stickyProbe)
+    }
+  ];
+
+  for (const scenario of scenarios) {
+    if (scenario.requests.length < 3) {
+      throw new Error(`missing NGINX sequence evidence for ${scenario.name}`);
+    }
+  }
+
+  writeReceipt("lb-sequence.txt", scenarios.flatMap((scenario) => [
+    `${scenario.name}: connected=${scenario.outcome.connected}; connectErrors=${scenario.outcome.connectErrors.join("|") || "none"}`,
+    ...scenario.requests.slice(0, 8).map((entry) => `  ${entry.sequence}. ${entry.normalized}`)
+  ]));
+  return { scenarios };
+}
+
 async function measureReconnectTimeline() {
   const config = CONFIGS.streams;
   const room = "timeline-room";
@@ -755,13 +957,19 @@ async function main() {
   console.log("measuring load balancer behavior...");
   const loadBalancer = await measureLoadBalancer();
 
+  console.log("capturing load balancer request sequences...");
+  const lbSequence = await measureLoadBalancerSequences();
+
+  console.log("measuring recovery window boundaries...");
+  const recoveryWindow = await measureRecoveryWindow();
+
   console.log("capturing reconnect timeline...");
   const reconnectTimeline = await measureReconnectTimeline();
 
   const packageJson = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   const manifest = {
     measuredAt: runStartedAt,
-    methodology: "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    methodology: "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes with normalized NGINX upstream sequences, controlled recovery-window boundary probes, and ack retry probes.",
     versions: {
       nodeImage: "node:22-alpine",
       redisImage: "redis:7.4-alpine",
@@ -782,6 +990,8 @@ async function main() {
   writeJson("join-race.json", { manifest, runs: joinRace.filter(Boolean) });
   writeJson("ack-retry.json", { manifest, ...ackRetry });
   writeJson("load-balancer.json", { manifest, ...loadBalancer });
+  writeJson("lb-sequence.json", { manifest, ...lbSequence });
+  writeJson("recovery-window.json", { manifest, ...recoveryWindow });
   writeJson("reconnect-timeline.json", { manifest, ...reconnectTimeline });
 
   console.log("lab complete");

@@ -1,6 +1,6 @@
 adapter=streams; redis=redis-streams; trials=5
-trial 1: emittedWhileStopped=yes; deliveredAfterRestart=true
-trial 2: emittedWhileStopped=yes; deliveredAfterRestart=true
-trial 3: emittedWhileStopped=yes; deliveredAfterRestart=true
-trial 4: emittedWhileStopped=yes; deliveredAfterRestart=true
-trial 5: emittedWhileStopped=yes; deliveredAfterRestart=true
+trial 1: emitAcceptedWhileStopped=yes; deliveredAfterRestart=true
+trial 2: emitAcceptedWhileStopped=yes; deliveredAfterRestart=true
+trial 3: emitAcceptedWhileStopped=yes; deliveredAfterRestart=true
+trial 4: emitAcceptedWhileStopped=yes; deliveredAfterRestart=true
+trial 5: emitAcceptedWhileStopped=yes; deliveredAfterRestart=true

@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "measuredAt": "2026-12-24T22:44:22.683Z",
-    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "measuredAt": "2026-12-25T03:01:35.743Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes with normalized NGINX upstream sequences, controlled recovery-window boundary probes, and ack retry probes.",
     "versions": {
       "nodeImage": "node:22-alpine",
       "redisImage": "redis:7.4-alpine",
@@ -240,7 +240,7 @@
           "detail": "single-node configuration"
         },
         "pubsub": {
-          "status": "0/5 delivered",
+          "status": "2/5 delivered",
           "trials": [
             {
               "trial": 1,
@@ -268,19 +268,19 @@
               "room": "outage-pubsub-4",
               "eventId": "outage-pubsub-4",
               "emitError": null,
-              "delivered": false
+              "delivered": true
             },
             {
               "trial": 5,
               "room": "outage-pubsub-5",
               "eventId": "outage-pubsub-5",
               "emitError": null,
-              "delivered": false
+              "delivered": true
             }
           ],
-          "deliveredCount": 0,
-          "lostCount": 5,
-          "detail": "0 of 5 events reached the client after Redis came back"
+          "deliveredCount": 2,
+          "lostCount": 3,
+          "detail": "2 of 5 events reached the client after Redis came back"
         },
         "streams": {
           "status": "5/5 delivered",
@@ -337,7 +337,9 @@
           "sameSocketId": false,
           "replayedMissed": null,
           "roomDeliveryAfterRestart": false,
-          "detail": "recovered=false, sameId=false, missedReplay=null, roomProbe=false"
+          "restartDownMs": 1246,
+          "expiredBeforeReconnect": false,
+          "detail": "recovered=false, sameId=false, missedReplay=null, roomProbe=false, downMs=1246"
         },
         "memoryOn": {
           "status": "new session",
@@ -345,7 +347,9 @@
           "sameSocketId": false,
           "replayedMissed": null,
           "roomDeliveryAfterRestart": false,
-          "detail": "recovered=false, sameId=false, missedReplay=null, roomProbe=false"
+          "restartDownMs": 1212,
+          "expiredBeforeReconnect": false,
+          "detail": "recovered=false, sameId=false, missedReplay=null, roomProbe=false, downMs=1212"
         },
         "pubsub": {
           "status": "new session",
@@ -353,7 +357,9 @@
           "sameSocketId": false,
           "replayedMissed": false,
           "roomDeliveryAfterRestart": false,
-          "detail": "recovered=false, sameId=false, missedReplay=false, roomProbe=false"
+          "restartDownMs": 1921,
+          "expiredBeforeReconnect": false,
+          "detail": "recovered=false, sameId=false, missedReplay=false, roomProbe=false, downMs=1921"
         },
         "streams": {
           "status": "restored",
@@ -361,7 +367,9 @@
           "sameSocketId": true,
           "replayedMissed": true,
           "roomDeliveryAfterRestart": true,
-          "detail": "recovered=true, sameId=true, missedReplay=true, roomProbe=true"
+          "restartDownMs": 1384,
+          "expiredBeforeReconnect": false,
+          "detail": "recovered=true, sameId=true, missedReplay=true, roomProbe=true, downMs=1384"
         }
       }
     }

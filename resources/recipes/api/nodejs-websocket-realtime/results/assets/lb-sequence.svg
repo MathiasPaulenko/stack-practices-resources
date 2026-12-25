@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="388" viewBox="0 0 980 388" role="img" aria-labelledby="title desc">
+<title id="title">Socket.io polling request sequence behind round-robin and sticky load balancers</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start">Why polling breaks behind round-robin</text>
+<text x="18" y="54" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#667085" text-anchor="start">Normalized NGINX upstream log sequence from real Socket.io polling probes</text>
+<rect x="18" y="78" rx="10" width="452" height="246" fill="#fbfcfe" stroke="#d8dee8"/>
+<text x="32" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172033" text-anchor="start">round-robin / polling</text>
+<text x="456" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#93251f" text-anchor="end">join failed</text>
+<rect x="30" y="121" rx="7" width="428" height="39" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="40" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">1</text>
+<text x="64" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">GET · handshake</text>
+<text x="316" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">HTTP 200</text>
+<text x="446" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="end">streams-a</text>
+<rect x="30" y="168" rx="7" width="428" height="39" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="40" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">2</text>
+<text x="64" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#93251f" text-anchor="start">POST · sid</text>
+<text x="316" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">HTTP 400</text>
+<text x="446" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="end">streams-b</text>
+<rect x="30" y="215" rx="7" width="428" height="39" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="40" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">3</text>
+<text x="64" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#93251f" text-anchor="start">POST · sid</text>
+<text x="316" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">HTTP 400</text>
+<text x="446" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="end">streams-b</text>
+<text x="32" y="308" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">handshake on one node, write on the other</text>
+<rect x="498" y="78" rx="10" width="452" height="246" fill="#fbfcfe" stroke="#d8dee8"/>
+<text x="512" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172033" text-anchor="start">ip-hash sticky / polling</text>
+<text x="936" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="end">stable join</text>
+<rect x="510" y="121" rx="7" width="428" height="39" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="520" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">1</text>
+<text x="544" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">GET · handshake</text>
+<text x="796" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">HTTP 200</text>
+<text x="926" y="145" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="end">streams-b</text>
+<rect x="510" y="168" rx="7" width="428" height="39" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="520" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">2</text>
+<text x="544" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">POST · sid</text>
+<text x="796" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">HTTP 200</text>
+<text x="926" y="192" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="end">streams-b</text>
+<rect x="510" y="215" rx="7" width="428" height="39" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="520" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">3</text>
+<text x="544" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">GET · sid</text>
+<text x="796" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">HTTP 200</text>
+<text x="926" y="239" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="end">streams-b</text>
+<rect x="510" y="262" rx="7" width="428" height="39" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="520" y="286" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">4</text>
+<text x="544" y="286" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">GET · sid</text>
+<text x="796" y="286" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">HTTP 200</text>
+<text x="926" y="286" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="end">streams-b</text>
+<text x="512" y="308" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">every request stays on one upstream</text>
+<text x="22" y="364" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">The probe query is used only to correlate log lines; random Engine.IO tokens are normalized away.</text>
+</svg>

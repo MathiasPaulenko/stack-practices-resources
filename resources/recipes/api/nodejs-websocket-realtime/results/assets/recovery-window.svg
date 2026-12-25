@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="416" viewBox="0 0 920 416" role="img" aria-labelledby="title desc">
+<title id="title">Socket.io connection recovery window measurements</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start">Connection state recovery window</text>
+<text x="18" y="54" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#667085" text-anchor="start">Configured maxDisconnectionDuration: 3000 ms</text>
+<text x="315.0" y="70" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#667085" text-anchor="middle">offline 500 ms</text>
+<text x="505.0" y="70" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#667085" text-anchor="middle">offline 2500 ms</text>
+<text x="695.0" y="70" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#667085" text-anchor="middle">offline 3500 ms</text>
+<line x1="600" y1="70" x2="600" y2="340" stroke="#93251f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="607" y="66" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">expiry</text>
+<text x="22" y="116" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#172033" text-anchor="start">in-memory</text>
+<text x="22" y="134" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">same node</text>
+<rect x="228" y="90" rx="8" width="172" height="70" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="240" y="118" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="240" y="137" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3 · 537–540 ms</text>
+<rect x="418" y="90" rx="8" width="172" height="70" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="430" y="118" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="430" y="137" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3 · 2533–2545 ms</text>
+<rect x="608" y="90" rx="8" width="172" height="70" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="620" y="118" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="620" y="137" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3 · 3536–3549 ms</text>
+<text x="22" y="202" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#172033" text-anchor="start">Redis Pub/Sub</text>
+<text x="22" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">other node</text>
+<rect x="228" y="176" rx="8" width="172" height="70" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="240" y="204" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="240" y="223" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3 · 538–539 ms</text>
+<rect x="418" y="176" rx="8" width="172" height="70" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="430" y="204" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="430" y="223" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3 · 2534–2538 ms</text>
+<rect x="608" y="176" rx="8" width="172" height="70" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="620" y="204" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="620" y="223" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3 · 3537–3551 ms</text>
+<text x="22" y="288" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#172033" text-anchor="start">Redis Streams</text>
+<text x="22" y="306" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">other node</text>
+<rect x="228" y="262" rx="8" width="172" height="70" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="240" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="240" y="309" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3 · 540–542 ms</text>
+<rect x="418" y="262" rx="8" width="172" height="70" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="430" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="430" y="309" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3 · 2541–2544 ms</text>
+<rect x="608" y="262" rx="8" width="172" height="70" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="620" y="290" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="620" y="309" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3 · 3533–3539 ms</text>
+<text x="22" y="382" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">Manual reconnects after controlled offline periods. Clustered adapters reconnect to the other node.</text>
+<text x="22" y="400" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085" text-anchor="start">The probes prove window enforcement in this lab; they are not a latency benchmark.</text>
+</svg>

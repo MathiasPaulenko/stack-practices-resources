@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "measuredAt": "2026-12-24T22:44:22.683Z",
-    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "measuredAt": "2026-12-25T03:01:35.743Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes with normalized NGINX upstream sequences, controlled recovery-window boundary probes, and ack retry probes.",
     "versions": {
       "nodeImage": "node:22-alpine",
       "redisImage": "redis:7.4-alpine",
@@ -14,7 +14,7 @@
   },
   "events": [
     {
-      "elapsedMs": 31,
+      "elapsedMs": 30,
       "event": "connected to 19021 (streams-a)"
     },
     {
@@ -26,7 +26,7 @@
       "event": "engine closed; server sees disconnect"
     },
     {
-      "elapsedMs": 35,
+      "elapsedMs": 34,
       "event": "published timeline-missed-1 through streams-b"
     },
     {
@@ -34,15 +34,15 @@
       "event": "published timeline-missed-2 through streams-b"
     },
     {
-      "elapsedMs": 709,
+      "elapsedMs": 725,
       "event": "reconnected; recovered=true"
     },
     {
-      "elapsedMs": 709,
+      "elapsedMs": 725,
       "event": "received replay timeline-missed-1"
     },
     {
-      "elapsedMs": 709,
+      "elapsedMs": 725,
       "event": "received replay timeline-missed-2"
     }
   ]

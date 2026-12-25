@@ -86,7 +86,9 @@ def concise_cell_lines(row_key, cell):
     if row_key == "serverRestart":
         missed = cell.get("replayedMissed")
         missed_text = "n/a" if missed is None else str(missed).lower()
-        return [f"recovered={str(cell.get('recovered')).lower()} · replay={missed_text}", f"room={str(cell.get('roomDeliveryAfterRestart')).lower()}"]
+        down = cell.get("restartDownMs")
+        down_text = f"down={down}ms" if isinstance(down, int) else "down=n/a"
+        return [f"rec={str(cell.get('recovered')).lower()} {down_text}", f"replay={missed_text} room={str(cell.get('roomDeliveryAfterRestart')).lower()}"]
     return [str(cell.get("detail", ""))[:32]]
 
 
@@ -321,10 +323,151 @@ def render_timeline_mobile(data):
     write_svg("reconnect-timeline-mobile.svg", width, height, "\n".join(body), "Socket.io Redis Streams reconnect timeline, mobile layout")
 
 
+def render_recovery_window(data):
+    runs = data["runs"]
+    durations = data["durationsMs"]
+    width = 920
+    left = 220
+    col_w = 190
+    top = 82
+    row_h = 86
+    height = top + row_h * len(runs) + 76
+    cutoff_x = left + col_w * 2
+    body = [text(18, 30, "Connection state recovery window", 18, weight=700)]
+    body.append(text(18, 54, f"Configured maxDisconnectionDuration: {data['maxDisconnectionDurationMs']} ms", 11.5, MUTED))
+    for i, duration in enumerate(durations):
+        x = left + i * col_w
+        body.append(text(x + col_w / 2, 70, f"offline {duration} ms", 12, MUTED, 700, anchor="middle"))
+    body.append(f'<line x1="{cutoff_x}" y1="{top-12}" x2="{cutoff_x}" y2="{top + row_h * len(runs)}" stroke="{RED_INK}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    body.append(text(cutoff_x + 7, top - 16, "expiry", 10.5, RED_INK, 700))
+    for r, run in enumerate(runs):
+        y = top + r * row_h
+        label = run["label"].replace(" / recovery on", "")
+        body.append(text(22, y + 34, label, 13, INK, 700))
+        body.append(text(22, y + 52, run["reconnectNode"], 11, MUTED))
+        for c, cell in enumerate(run["cells"]):
+            x = left + c * col_w
+            rate = cell["recoveryRate"]
+            if rate == 1:
+                fill, ink = GREEN, GREEN_INK
+            elif rate == 0:
+                fill, ink = RED, RED_INK
+            else:
+                fill, ink = AMBER, AMBER_INK
+            body.append(f'<rect x="{x+8}" y="{y+8}" rx="8" width="{col_w-18}" height="{row_h-16}" fill="{fill}" stroke="{GRID}"/>')
+            body.append(text(x + 20, y + 36, f"{cell['recoveredCount']}/{data['trialsPerCell']} recovered", 12.5, ink, 700))
+            actual_values = [attempt["actualOfflineMs"] for attempt in cell["attempts"]]
+            actual = f"{min(actual_values)}–{max(actual_values)}"
+            body.append(text(x + 20, y + 55, f"replay {cell['replayedCount']}/{data['trialsPerCell']} · {actual} ms", 10.5, ink))
+    body.append(text(22, height - 34, "Manual reconnects after controlled offline periods. Clustered adapters reconnect to the other node.", 11, MUTED))
+    body.append(text(22, height - 16, "The probes prove window enforcement in this lab; they are not a latency benchmark.", 11, MUTED))
+    write_svg("recovery-window.svg", width, height, "\n".join(body), "Socket.io connection recovery window measurements")
+
+
+def render_recovery_window_mobile(data):
+    width = 430
+    top = 64
+    adapter_h = 112
+    height = top + adapter_h * len(data["runs"]) + 30
+    body = [text(18, 30, "Connection recovery window", 17, weight=700)]
+    body.append(text(18, 52, f"cutoff {data['maxDisconnectionDurationMs']} ms · {data['trialsPerCell']} trials per cell", 10.5, MUTED))
+    for r, run in enumerate(data["runs"]):
+        y = top + r * adapter_h
+        label = run["label"].replace(" / recovery on", "")
+        body.append(text(18, y, label, 12.5, INK, 700))
+        cell_w = 126
+        for c, cell in enumerate(run["cells"]):
+            x = 18 + c * (cell_w + 8)
+            rate = cell["recoveryRate"]
+            if rate == 1:
+                fill, ink = GREEN, GREEN_INK
+            elif rate == 0:
+                fill, ink = RED, RED_INK
+            else:
+                fill, ink = AMBER, AMBER_INK
+            body.append(f'<rect x="{x}" y="{y+13}" rx="7" width="{cell_w}" height="66" fill="{fill}" stroke="{GRID}"/>')
+            body.append(text(x + 9, y + 34, f"{cell['targetOfflineMs']} ms", 10.5, ink, 700))
+            body.append(text(x + 9, y + 52, f"{cell['recoveredCount']}/{data['trialsPerCell']} recovered", 10.5, ink, 700))
+            body.append(text(x + 9, y + 68, f"replay {cell['replayedCount']}/{data['trialsPerCell']}", 10, ink))
+    write_svg("recovery-window-mobile.svg", width, height, "\n".join(body), "Socket.io recovery window measurements, mobile layout")
+
+
+def lb_display_requests(scenario):
+    limit = 3 if scenario["probeKind"] == "round-robin" else 4
+    return scenario["requests"][:limit]
+
+
+def lb_row(x, y, width, entry):
+    ok = entry["status"] == 200
+    fill = GREEN if ok else RED
+    ink = GREEN_INK if ok else RED_INK
+    sid = "sid" if entry["hasSessionId"] else "handshake"
+    body = []
+    body.append(f'<rect x="{x}" y="{y}" rx="7" width="{width}" height="39" fill="{fill}" stroke="{GRID}"/>')
+    body.append(text(x + 10, y + 24, f"{entry['sequence']}", 10.5, ink, 700))
+    body.append(text(x + 34, y + 24, f"{entry['method']} · {sid}", 11, ink, 700))
+    body.append(text(x + width - 142, y + 24, f"HTTP {entry['status']}", 10.5, ink, 700))
+    body.append(text(x + width - 12, y + 24, entry["upstreamNode"], 10.5, ink, 700, anchor="end"))
+    return "\n".join(body)
+
+
+def render_lb_sequence(data):
+    width = 980
+    panel_w = 452
+    top = 78
+    panel_h = 246
+    height = top + panel_h + 64
+    body = [text(18, 30, "Why polling breaks behind round-robin", 18, weight=700)]
+    body.append(text(18, 54, "Normalized NGINX upstream log sequence from real Socket.io polling probes", 11.5, MUTED))
+    for p, scenario in enumerate(data["scenarios"]):
+        x = 18 + p * (panel_w + 28)
+        body.append(f'<rect x="{x}" y="{top}" rx="10" width="{panel_w}" height="{panel_h}" fill="#fbfcfe" stroke="{GRID}"/>')
+        ok = scenario["probeKind"] == "sticky"
+        ink = GREEN_INK if ok else RED_INK
+        outcome = "stable join" if ok else "join failed"
+        body.append(text(x + 14, top + 26, scenario["name"], 12.5, INK, 700))
+        body.append(text(x + panel_w - 14, top + 26, outcome, 11, ink, 700, anchor="end"))
+        for i, entry in enumerate(lb_display_requests(scenario)):
+            body.append(lb_row(x + 12, top + 43 + i * 47, panel_w - 24, entry))
+        note = "handshake on one node, write on the other" if not ok else "every request stays on one upstream"
+        body.append(text(x + 14, top + panel_h - 16, note, 10.5, ink, 700))
+    body.append(text(22, height - 24, "The probe query is used only to correlate log lines; random Engine.IO tokens are normalized away.", 11, MUTED))
+    write_svg("lb-sequence.svg", width, height, "\n".join(body), "Socket.io polling request sequence behind round-robin and sticky load balancers")
+
+
+def render_lb_sequence_mobile(data):
+    width = 430
+    panel_h = 238
+    top = 66
+    height = top + panel_h * len(data["scenarios"]) + 52
+    body = [text(18, 30, "Why polling breaks behind round-robin", 16.5, weight=700)]
+    body.append(text(18, 52, "normalized NGINX upstream sequence", 10.5, MUTED))
+    for p, scenario in enumerate(data["scenarios"]):
+        y0 = top + p * (panel_h + 16)
+        body.append(f'<rect x="14" y="{y0}" rx="9" width="402" height="{panel_h-16}" fill="#fbfcfe" stroke="{GRID}"/>')
+        ok = scenario["probeKind"] == "sticky"
+        ink = GREEN_INK if ok else RED_INK
+        body.append(text(26, y0 + 24, scenario["name"], 11.5, INK, 700))
+        for i, entry in enumerate(lb_display_requests(scenario)):
+            y = y0 + 39 + i * 42
+            ok_entry = entry["status"] == 200
+            fill = GREEN if ok_entry else RED
+            entry_ink = GREEN_INK if ok_entry else RED_INK
+            sid = "sid" if entry["hasSessionId"] else "handshake"
+            body.append(f'<rect x="24" y="{y}" rx="6" width="382" height="34" fill="{fill}" stroke="{GRID}"/>')
+            body.append(text(34, y + 21, f"{entry['sequence']} · {entry['method']} · {sid}", 10, entry_ink, 700))
+            body.append(text(398, y + 21, f"{entry['status']} · {entry['upstreamNode']}", 10, entry_ink, 700, anchor="end"))
+        note = "round-robin splits the session" if not ok else "sticky keeps one upstream"
+        body.append(text(26, y0 + panel_h - 29, note, 10, ink, 700))
+    write_svg("lb-sequence-mobile.svg", width, height, "\n".join(body), "Socket.io polling upstream sequence, mobile layout")
+
+
 def main():
     matrix = load("behavior-matrix.json")
     join_race = load("join-race.json")
     load_balancer = load("load-balancer.json")
+    lb_sequence = load("lb-sequence.json")
+    recovery_window = load("recovery-window.json")
     timeline = load("reconnect-timeline.json")
     render_matrix(matrix)
     render_matrix_mobile(matrix)
@@ -332,6 +475,10 @@ def main():
     render_join_race_mobile(join_race)
     render_load_balancer(load_balancer)
     render_load_balancer_mobile(load_balancer)
+    render_lb_sequence(lb_sequence)
+    render_lb_sequence_mobile(lb_sequence)
+    render_recovery_window(recovery_window)
+    render_recovery_window_mobile(recovery_window)
     render_timeline(timeline)
     render_timeline_mobile(timeline)
     print(f"rendered SVG assets in {ASSETS}")

@@ -1,0 +1,13 @@
+round-robin / polling: connected=false; connectErrors=xhr post error
+  1. GET transport=polling sid=initial status=200 upstream=streams-a
+  2. POST transport=polling sid=yes status=400 upstream=streams-b
+  3. POST transport=polling sid=yes status=400 upstream=streams-b
+ip-hash sticky / polling: connected=true; connectErrors=none
+  1. GET transport=polling sid=initial status=200 upstream=streams-b
+  2. POST transport=polling sid=yes status=200 upstream=streams-b
+  3. GET transport=polling sid=yes status=200 upstream=streams-b
+  4. GET transport=polling sid=yes status=200 upstream=streams-b
+  5. POST transport=polling sid=yes status=200 upstream=streams-b
+  6. GET transport=polling sid=yes status=200 upstream=streams-b
+  7. POST transport=polling sid=yes status=200 upstream=streams-b
+  8. GET transport=polling sid=yes status=200 upstream=streams-b

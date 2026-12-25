@@ -40,15 +40,20 @@ npm run lab
 npm run render
 ```
 
+Con los servicios Compose todavía activos, `node examples/streams-recovery-demo.mjs` ejecuta una recuperación Redis Streams entre nodos legible en terminal. Si tienes `vhs` y `ffmpeg` instalados, `npm run capture:recovery` graba el mismo script en `results/captures/socketio-streams-recovery.mp4` y `npm run capture:poster` extrae el frame del poster; el propio tape arranca los dos servicios Streams cuando hace falta.
+
 Los resultados se escriben en `results/`:
 
 - `behavior-matrix.json` — escenarios de reconexión, recovery, reinicio y caída de Redis en cuatro configuraciones.
 - `join-race.json` — trials repetidos de join-then-emit remoto para Redis Pub/Sub y Redis Streams.
 - `ack-retry.json` — conteos de invocaciones del handler y emisiones cuando se pierde el primer acknowledgement.
 - `load-balancer.json` — comportamiento de polling y WebSocket con upstreams NGINX round-robin y sticky.
+- `lb-sequence.json` — secuencias normalizadas de upstream NGINX que muestran por qué el polling round-robin pierde la sesión.
+- `recovery-window.json` — tres trials de reconexión por adapter con periodos offline dentro y fuera de la ventana configurada.
 - `reconnect-timeline.json` — una secuencia de recuperación con Redis Streams y sus tiempos.
 - `receipts/` — salidas cortas en texto de las mismas mediciones.
 - `assets/` — gráficos SVG generados por `lab/render_results.py`.
+- `captures/` — grabación de terminal de la demo de recuperación Redis Streams entre nodos.
 
 `results/run-manifest.json` registra la fecha de medición, la metodología y las versiones pinneadas. Cada corrida del laboratorio escribe un manifiesto nuevo; el renderer lo lee pero nunca lo reescribe.
 

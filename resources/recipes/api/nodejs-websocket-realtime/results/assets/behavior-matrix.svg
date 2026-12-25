@@ -138,10 +138,10 @@
 <rect x="414" y="632" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
 <text x="424" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
 <text x="424" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
-<rect x="604" y="632" rx="8" width="176" height="62" fill="#ffe1df" stroke="#d8dee8"/>
-<text x="614" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#93251f" text-anchor="start">0/5 delivered</text>
-<text x="614" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">emitted while Redis down</text>
-<text x="614" y="687" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">after broker restart</text>
+<rect x="604" y="632" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">2/5 delivered</text>
+<text x="614" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">emitted while Redis down</text>
+<text x="614" y="687" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">after broker restart</text>
 <rect x="794" y="632" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
 <text x="804" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">5/5 delivered</text>
 <text x="804" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">emitted while Redis down</text>
@@ -150,18 +150,18 @@
 <text x="22" y="731" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Server process restart</text>
 <rect x="224" y="710" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
 <text x="234" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
-<text x="234" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=n/a</text>
-<text x="234" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<text x="234" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">rec=false down=1246ms</text>
+<text x="234" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">replay=n/a room=false</text>
 <rect x="414" y="710" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
 <text x="424" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
-<text x="424" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=n/a</text>
-<text x="424" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<text x="424" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">rec=false down=1212ms</text>
+<text x="424" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">replay=n/a room=false</text>
 <rect x="604" y="710" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
 <text x="614" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
-<text x="614" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=false</text>
-<text x="614" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<text x="614" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">rec=false down=1921ms</text>
+<text x="614" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">replay=false room=false</text>
 <rect x="794" y="710" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
 <text x="804" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">restored</text>
-<text x="804" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">recovered=true · replay=true</text>
-<text x="804" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">room=true</text>
+<text x="804" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">rec=true down=1384ms</text>
+<text x="804" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">replay=true room=true</text>
 </svg>

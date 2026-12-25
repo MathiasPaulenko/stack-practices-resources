@@ -1,0 +1,369 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-25T03:01:35.743Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes with normalized NGINX upstream sequences, controlled recovery-window boundary probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "maxDisconnectionDurationMs": 3000,
+  "durationsMs": [
+    500,
+    2500,
+    3500
+  ],
+  "trialsPerCell": 3,
+  "runs": [
+    {
+      "adapter": "memoryOn",
+      "label": "in-memory / recovery on",
+      "reconnectNode": "same node",
+      "cells": [
+        {
+          "targetOfflineMs": 500,
+          "withinConfiguredWindow": true,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 537,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "same-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 540,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "same-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 539,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "same-node"
+            }
+          ],
+          "recoveredCount": 3,
+          "replayedCount": 3,
+          "recoveryRate": 1
+        },
+        {
+          "targetOfflineMs": 2500,
+          "withinConfiguredWindow": true,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2545,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "same-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2535,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "same-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2533,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "same-node"
+            }
+          ],
+          "recoveredCount": 3,
+          "replayedCount": 3,
+          "recoveryRate": 1
+        },
+        {
+          "targetOfflineMs": 3500,
+          "withinConfiguredWindow": false,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3549,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "same-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3536,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "same-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3541,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "same-node"
+            }
+          ],
+          "recoveredCount": 0,
+          "replayedCount": 0,
+          "recoveryRate": 0
+        }
+      ]
+    },
+    {
+      "adapter": "pubsub",
+      "label": "Redis Pub/Sub / recovery on",
+      "reconnectNode": "other node",
+      "cells": [
+        {
+          "targetOfflineMs": 500,
+          "withinConfiguredWindow": true,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 538,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 539,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 539,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            }
+          ],
+          "recoveredCount": 0,
+          "replayedCount": 0,
+          "recoveryRate": 0
+        },
+        {
+          "targetOfflineMs": 2500,
+          "withinConfiguredWindow": true,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2538,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2534,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2534,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            }
+          ],
+          "recoveredCount": 0,
+          "replayedCount": 0,
+          "recoveryRate": 0
+        },
+        {
+          "targetOfflineMs": 3500,
+          "withinConfiguredWindow": false,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3551,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3539,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3537,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            }
+          ],
+          "recoveredCount": 0,
+          "replayedCount": 0,
+          "recoveryRate": 0
+        }
+      ]
+    },
+    {
+      "adapter": "streams",
+      "label": "Redis Streams / recovery on",
+      "reconnectNode": "other node",
+      "cells": [
+        {
+          "targetOfflineMs": 500,
+          "withinConfiguredWindow": true,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 540,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 542,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 500,
+              "actualOfflineMs": 540,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "other-node"
+            }
+          ],
+          "recoveredCount": 3,
+          "replayedCount": 3,
+          "recoveryRate": 1
+        },
+        {
+          "targetOfflineMs": 2500,
+          "withinConfiguredWindow": true,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2543,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2544,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 2500,
+              "actualOfflineMs": 2541,
+              "recovered": true,
+              "sameSocketId": true,
+              "replayed": true,
+              "reconnectNode": "other-node"
+            }
+          ],
+          "recoveredCount": 3,
+          "replayedCount": 3,
+          "recoveryRate": 1
+        },
+        {
+          "targetOfflineMs": 3500,
+          "withinConfiguredWindow": false,
+          "attempts": [
+            {
+              "trial": 1,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3533,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 2,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3539,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            },
+            {
+              "trial": 3,
+              "targetOfflineMs": 3500,
+              "actualOfflineMs": 3536,
+              "recovered": false,
+              "sameSocketId": false,
+              "replayed": false,
+              "reconnectNode": "other-node"
+            }
+          ],
+          "recoveredCount": 0,
+          "replayedCount": 0,
+          "recoveryRate": 0
+        }
+      ]
+    }
+  ]
+}

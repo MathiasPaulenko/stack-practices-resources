@@ -8,7 +8,9 @@
     "client": "node client.js",
     "lab": "node lab/run.js",
     "test:artifact": "node lab/test_artifact.js",
-    "render": "python lab/render_results.py"
+    "render": "python lab/render_results.py",
+    "capture:recovery": "vhs lab/captures/streams-recovery.tape",
+    "capture:poster": "ffmpeg -y -v error -ss 2.2 -i results/captures/socketio-streams-recovery.mp4 -frames:v 1 -c:v libwebp -quality 88 results/captures/socketio-streams-recovery-poster.webp"
   },
   "dependencies": {
     "@socket.io/redis-adapter": "8.3.0",

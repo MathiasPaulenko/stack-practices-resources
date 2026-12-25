@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="594" viewBox="0 0 430 594" role="img" aria-labelledby="title desc">
+<title id="title">Socket.io polling upstream sequence, mobile layout</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#172033" text-anchor="start">Why polling breaks behind round-robin</text>
+<text x="18" y="52" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#667085" text-anchor="start">normalized NGINX upstream sequence</text>
+<rect x="14" y="66" rx="9" width="402" height="222" fill="#fbfcfe" stroke="#d8dee8"/>
+<text x="26" y="90" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#172033" text-anchor="start">round-robin / polling</text>
+<rect x="24" y="105" rx="6" width="382" height="34" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="34" y="126" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="start">1 · GET · handshake</text>
+<text x="398" y="126" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="end">200 · streams-a</text>
+<rect x="24" y="147" rx="6" width="382" height="34" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="34" y="168" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#93251f" text-anchor="start">2 · POST · sid</text>
+<text x="398" y="168" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#93251f" text-anchor="end">400 · streams-b</text>
+<rect x="24" y="189" rx="6" width="382" height="34" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="34" y="210" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#93251f" text-anchor="start">3 · POST · sid</text>
+<text x="398" y="210" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#93251f" text-anchor="end">400 · streams-b</text>
+<text x="26" y="275" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#93251f" text-anchor="start">round-robin splits the session</text>
+<rect x="14" y="320" rx="9" width="402" height="222" fill="#fbfcfe" stroke="#d8dee8"/>
+<text x="26" y="344" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#172033" text-anchor="start">ip-hash sticky / polling</text>
+<rect x="24" y="359" rx="6" width="382" height="34" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="34" y="380" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="start">1 · GET · handshake</text>
+<text x="398" y="380" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="end">200 · streams-b</text>
+<rect x="24" y="401" rx="6" width="382" height="34" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="34" y="422" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="start">2 · POST · sid</text>
+<text x="398" y="422" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="end">200 · streams-b</text>
+<rect x="24" y="443" rx="6" width="382" height="34" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="34" y="464" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="start">3 · GET · sid</text>
+<text x="398" y="464" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="end">200 · streams-b</text>
+<rect x="24" y="485" rx="6" width="382" height="34" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="34" y="506" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="start">4 · GET · sid</text>
+<text x="398" y="506" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="end">200 · streams-b</text>
+<text x="26" y="529" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#17623a" text-anchor="start">sticky keeps one upstream</text>
+</svg>

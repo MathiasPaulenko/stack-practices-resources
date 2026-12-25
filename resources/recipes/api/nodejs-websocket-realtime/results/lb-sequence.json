@@ -1,0 +1,195 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-25T03:01:35.743Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes with normalized NGINX upstream sequences, controlled recovery-window boundary probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "round-robin / polling",
+      "probeKind": "round-robin",
+      "outcome": {
+        "connected": false,
+        "connectErrors": [
+          "xhr post error"
+        ],
+        "disconnectReasons": [
+          "transport error"
+        ]
+      },
+      "requests": [
+        {
+          "sequence": 1,
+          "port": 8080,
+          "method": "GET",
+          "status": 200,
+          "upstreamNode": "streams-a",
+          "upstreamStatus": 200,
+          "bytes": 118,
+          "transport": "polling",
+          "hasSessionId": false,
+          "normalized": "GET transport=polling sid=initial status=200 upstream=streams-a"
+        },
+        {
+          "sequence": 2,
+          "port": 8080,
+          "method": "POST",
+          "status": 400,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 400,
+          "bytes": 52,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "POST transport=polling sid=yes status=400 upstream=streams-b"
+        },
+        {
+          "sequence": 3,
+          "port": 8080,
+          "method": "POST",
+          "status": 400,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 400,
+          "bytes": 52,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "POST transport=polling sid=yes status=400 upstream=streams-b"
+        }
+      ]
+    },
+    {
+      "name": "ip-hash sticky / polling",
+      "probeKind": "sticky",
+      "outcome": {
+        "connected": true,
+        "joinAck": {
+          "ok": true,
+          "room": "lb-sequence-room",
+          "node": "streams-b",
+          "socketId": "ZxGAvfu1lo2g3HFrAABS"
+        },
+        "connectErrors": [],
+        "disconnectReasons": [
+          "io client disconnect"
+        ]
+      },
+      "requests": [
+        {
+          "sequence": 1,
+          "port": 8081,
+          "method": "GET",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 118,
+          "transport": "polling",
+          "hasSessionId": false,
+          "normalized": "GET transport=polling sid=initial status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 2,
+          "port": 8081,
+          "method": "POST",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 2,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "POST transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 3,
+          "port": 8081,
+          "method": "GET",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 61,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "GET transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 4,
+          "port": 8081,
+          "method": "GET",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 166,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "GET transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 5,
+          "port": 8081,
+          "method": "POST",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 2,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "POST transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 6,
+          "port": 8081,
+          "method": "GET",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 95,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "GET transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 7,
+          "port": 8081,
+          "method": "POST",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 2,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "POST transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 8,
+          "port": 8081,
+          "method": "GET",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 1,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "GET transport=polling sid=yes status=200 upstream=streams-b"
+        },
+        {
+          "sequence": 9,
+          "port": 8081,
+          "method": "POST",
+          "status": 200,
+          "upstreamNode": "streams-b",
+          "upstreamStatus": 200,
+          "bytes": 2,
+          "transport": "polling",
+          "hasSessionId": true,
+          "normalized": "POST transport=polling sid=yes status=200 upstream=streams-b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="430" viewBox="0 0 430 430" role="img" aria-labelledby="title desc">
+<title id="title">Socket.io recovery window measurements, mobile layout</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="start">Connection recovery window</text>
+<text x="18" y="52" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#667085" text-anchor="start">cutoff 3000 ms · 3 trials per cell</text>
+<text x="18" y="64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172033" text-anchor="start">in-memory</text>
+<rect x="18" y="77" rx="7" width="126" height="66" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="27" y="98" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">500 ms</text>
+<text x="27" y="116" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="27" y="132" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3</text>
+<rect x="152" y="77" rx="7" width="126" height="66" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="161" y="98" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">2500 ms</text>
+<text x="161" y="116" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="161" y="132" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3</text>
+<rect x="286" y="77" rx="7" width="126" height="66" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="295" y="98" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">3500 ms</text>
+<text x="295" y="116" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="295" y="132" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3</text>
+<text x="18" y="176" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172033" text-anchor="start">Redis Pub/Sub</text>
+<rect x="18" y="189" rx="7" width="126" height="66" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="27" y="210" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">500 ms</text>
+<text x="27" y="228" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="27" y="244" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3</text>
+<rect x="152" y="189" rx="7" width="126" height="66" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="161" y="210" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">2500 ms</text>
+<text x="161" y="228" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="161" y="244" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3</text>
+<rect x="286" y="189" rx="7" width="126" height="66" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="295" y="210" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">3500 ms</text>
+<text x="295" y="228" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="295" y="244" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3</text>
+<text x="18" y="288" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#172033" text-anchor="start">Redis Streams</text>
+<rect x="18" y="301" rx="7" width="126" height="66" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="27" y="322" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">500 ms</text>
+<text x="27" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="27" y="356" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3</text>
+<rect x="152" y="301" rx="7" width="126" height="66" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="161" y="322" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">2500 ms</text>
+<text x="161" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#17623a" text-anchor="start">3/3 recovered</text>
+<text x="161" y="356" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#17623a" text-anchor="start">replay 3/3</text>
+<rect x="286" y="301" rx="7" width="126" height="66" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="295" y="322" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">3500 ms</text>
+<text x="295" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#93251f" text-anchor="start">0/3 recovered</text>
+<text x="295" y="356" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="400" fill="#93251f" text-anchor="start">replay 0/3</text>
+</svg>
