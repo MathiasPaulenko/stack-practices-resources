@@ -48,7 +48,7 @@ python run_lab.py --repetitions 5 --hyperfine --hyperfine-runs 10
 - Fallos reales de xdist por puertos fijos, rutas SQLite compartidas y archivos lock compartidos, seguidos de la versión con namespace.
 - `--lf` reejecutando solo el test reparado.
 
-El entorno medido queda registrado en `data/methodology.json`. El orden de las configuraciones de benchmark se mezcla de forma determinista dentro de cada repetición, y `data/hyperfine-scaling.json` valida las filas principales de escalado con diez corridas de hyperfine. Los tiempos absolutos dependen de la máquina; la comparación útil es dentro del mismo harness y runner. El workflow de ejemplo mantiene serial el slice rápido de pull requests porque xdist solo ahorró unos 0.2s ahí en la ejecución publicada, mientras el job de suite completa opta explícitamente por cuatro workers.
+El entorno medido queda registrado en `data/methodology.json`. El orden de las configuraciones de benchmark se mezcla de forma determinista dentro de cada repetición. `data/benchmark-runs.jsonl` y `data/coverage-runs.jsonl` conservan todas las repeticiones para los gráficos de dispersión, y `data/hyperfine-scaling.json` valida las filas principales de escalado con diez corridas de hyperfine. Los tiempos absolutos dependen de la máquina; la comparación útil es dentro del mismo harness y runner. El workflow de ejemplo mantiene serial el slice rápido de pull requests porque xdist solo ahorró unos 0.2s ahí en la ejecución publicada, mientras el job de suite completa opta explícitamente por cuatro workers.
 
 ## Seguridad de la demo de colisiones
 

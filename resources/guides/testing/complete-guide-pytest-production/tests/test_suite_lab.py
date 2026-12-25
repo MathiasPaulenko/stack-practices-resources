@@ -130,15 +130,56 @@ def test_render_all_writes_localized_desktop_and_mobile_svgs(tmp_path: Path) -> 
         + "\n",
         encoding="utf-8",
     )
+    (data_dir / "benchmark-runs.jsonl").write_text(
+        '\n'.join(
+            [
+                json.dumps({"shape": "unit", "configuration": "serial", "wall_seconds": 2.0, "repetition": 0, "returncode": 0}),
+                json.dumps({"shape": "unit", "configuration": "n4-load", "wall_seconds": 1.0, "repetition": 0, "returncode": 0}),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (data_dir / "coverage-runs.jsonl").write_text(
+        '\n'.join(
+            [
+                json.dumps({"shape": "unit", "mode": "off", "wall_seconds": 2.0, "repetition": 0, "returncode": 0}),
+                json.dumps({"shape": "unit", "mode": "branch", "wall_seconds": 2.4, "repetition": 0, "returncode": 0}),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    command_prefix = "python -m pytest generated/unit -q"
+    (data_dir / "hyperfine-scaling.json").write_text(
+        json.dumps(
+            {
+                "results": [
+                    {
+                        "command": command_prefix,
+                        "measurements": [{"exit_code": 0, "time_wall_clock": {"value": 2.0}}],
+                    },
+                    {
+                        "command": command_prefix + " -n 4 --dist=load",
+                        "measurements": [{"exit_code": 0, "time_wall_clock": {"value": 1.0}}],
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
 
     written = render_all(data_dir=data_dir, figures_dir=figures_dir)
 
     names = {path.name for path in written}
     assert "pytest-runtime-scaling.svg" in names
     assert "pytest-runtime-scaling-mobile.es.svg" in names
+    assert "pytest-benchmark-spread.svg" in names
+    assert "pytest-instrument-validation-mobile.es.svg" in names
     assert "pytest-coverage-cost.svg" in names
+    assert "pytest-coverage-spread.svg" in names
     assert "pytest-worker-schedule-mobile.svg" in names
-    assert len(written) == 12
+    assert len(written) == 24
 
 
 def test_collision_demo_captures_shared_failure_and_safe_fix(tmp_path: Path) -> None:
