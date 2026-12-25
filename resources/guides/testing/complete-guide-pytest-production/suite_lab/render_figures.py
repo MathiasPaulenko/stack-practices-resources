@@ -127,8 +127,19 @@ def methodology_date(data_dir: Path) -> str:
     return str(load_json(data_dir / "methodology.json").get("measuredAt", "unknown"))
 
 
-def format_seconds(value: float) -> str:
-    return f"{value:.2f}".rstrip("0").rstrip(".")
+def format_number(value: float, locale: str, digits: int = 2, strip_zeros: bool = True) -> str:
+    formatted = f"{value:.{digits}f}"
+    if strip_zeros:
+        formatted = formatted.rstrip("0").rstrip(".")
+    return formatted.replace(".", ",") if locale == "es" else formatted
+
+
+def format_seconds(value: float, locale: str) -> str:
+    return format_number(value, locale)
+
+
+def format_factor(value: float, locale: str) -> str:
+    return format_number(value, locale, strip_zeros=False)
 
 
 def runtime_rows(data_dir: Path) -> dict[tuple[str, str], dict[str, Any]]:
@@ -158,7 +169,7 @@ def render_runtime_scaling(data_dir: Path, locale: str, mobile: bool) -> str:
                 value = max_seconds * tick / 3
                 y = top + 18 + chart_h - (value / max_seconds) * chart_h
                 body.append(line(left + 38, y, left + 38 + chart_w - 55, y))
-                body.append(text(left + 32, y + 4, format_seconds(value), 9, fill=MUTED, anchor="end"))
+                body.append(text(left + 32, y + 4, format_seconds(value, locale), 10, fill=MUTED, anchor="end"))
             bar_w = 42
             for config_index, config in enumerate(CONFIGS):
                 row = rows.get((shape, config))
@@ -168,9 +179,9 @@ def render_runtime_scaling(data_dir: Path, locale: str, mobile: bool) -> str:
                 bar_h = (row["median_seconds"] / max_seconds) * chart_h
                 y = top + 18 + chart_h - bar_h
                 body.append(rect(x, y, bar_w, bar_h, COLORS[shape], radius=3))
-                body.append(text(x + bar_w / 2, y - 5, f"{row['speedup_vs_serial']:.2f}×", 9, anchor="middle", family=MONO))
+                body.append(text(x + bar_w / 2, y - 5, f"{format_factor(row['speedup_vs_serial'], locale)}×", 10, anchor="middle", family=MONO))
                 label = CONFIG_LABELS[config].replace("-n ", "n")
-                body.append(text(x + bar_w / 2, top + 18 + chart_h + 17, label, 8, fill=MUTED, anchor="middle"))
+                body.append(text(x + bar_w / 2, top + 18 + chart_h + 17, label, 10, fill=MUTED, anchor="middle"))
     else:
         left, top = 68, 94
         chart_w, chart_h = 990, 250
@@ -178,7 +189,7 @@ def render_runtime_scaling(data_dir: Path, locale: str, mobile: bool) -> str:
             value = max_seconds * tick / 4
             y = top + chart_h - (value / max_seconds) * chart_h
             body.append(line(left, y, left + chart_w, y))
-            body.append(text(left - 10, y + 4, format_seconds(value), 11, fill=MUTED, anchor="end"))
+            body.append(text(left - 10, y + 4, format_seconds(value, locale), 12, fill=MUTED, anchor="end"))
         body.append(text(24, top + chart_h / 2, s["seconds"], 12, fill=MUTED))
         group_w = chart_w / len(CONFIGS)
         bar_w = 42
@@ -192,15 +203,15 @@ def render_runtime_scaling(data_dir: Path, locale: str, mobile: bool) -> str:
                 bar_h = (row["median_seconds"] / max_seconds) * chart_h
                 y = top + chart_h - bar_h
                 body.append(rect(x, y, bar_w, bar_h, COLORS[shape], radius=3))
-                body.append(text(x + bar_w / 2, y - 6, f"{row['speedup_vs_serial']:.2f}×", 10, anchor="middle", family=MONO))
-            body.append(text(group_x + group_w / 2, top + chart_h + 24, CONFIG_LABELS[config], 11, fill=MUTED, anchor="middle"))
-        legend_x = 700
+                body.append(text(x + bar_w / 2, y - 6, f"{format_factor(row['speedup_vs_serial'], locale)}×", 11, anchor="middle", family=MONO))
+            body.append(text(group_x + group_w / 2, top + chart_h + 24, CONFIG_LABELS[config], 12, fill=MUTED, anchor="middle"))
+        legend_x = 860
         for index, shape in enumerate(SHAPES):
             y = 34 + index * 18
-            body.append(rect(legend_x + index * 135, y - 10, 10, 10, COLORS[shape], radius=2))
-            body.append(text(legend_x + 16 + index * 135, y, s["shape_labels"][shape], 11, fill=MUTED))
+            body.append(rect(legend_x, y - 10, 10, 10, COLORS[shape], radius=2))
+            body.append(text(legend_x + 16, y, s["shape_labels"][shape], 12, fill=MUTED))
 
-    body.append(text(28, height - 18, s["source"].format(date=measured), 10, fill=MUTED))
+    body.append(text(28, height - 18, s["source"].format(date=measured), 11, fill=MUTED))
     title = s["runtime_title"]
     return svg_doc(width, height, title, title, body)
 
@@ -244,7 +255,7 @@ def render_coverage_cost(data_dir: Path, locale: str, mobile: bool) -> str:
                 value = max_seconds * tick / 3
                 y = top + chart_h - (value / max_seconds) * chart_h
                 body.append(line(left + 38, y, left + 38 + chart_w, y))
-                body.append(text(left + 32, y + 4, format_seconds(value), 9, fill=MUTED, anchor="end"))
+                body.append(text(left + 32, y + 4, format_seconds(value, locale), 10, fill=MUTED, anchor="end"))
             group_w = chart_w / max(len(modes), 1)
             for index, mode in enumerate(modes):
                 row = row_map.get((shape, mode))
@@ -254,8 +265,8 @@ def render_coverage_cost(data_dir: Path, locale: str, mobile: bool) -> str:
                 bar_h = (row["median_seconds"] / max_seconds) * chart_h
                 y = top + chart_h - bar_h
                 body.append(rect(x, y, 36, bar_h, COLORS[shape], radius=4))
-                body.append(text(x + 18, y - 6, f"{row.get('cost_vs_off', 1):.2f}×", 9, anchor="middle", family=MONO, weight=700))
-                body.append(text(x + 18, top + chart_h + 16, short_mode_label(mode), 8, fill=MUTED, anchor="middle"))
+                body.append(text(x + 18, y - 6, f"{format_factor(row.get('cost_vs_off', 1), locale)}×", 10, anchor="middle", family=MONO, weight=700))
+                body.append(text(x + 18, top + chart_h + 16, short_mode_label(mode), 10, fill=MUTED, anchor="middle"))
     else:
         left, top = 78, 104
         chart_w, chart_h = 950, 230
@@ -263,7 +274,7 @@ def render_coverage_cost(data_dir: Path, locale: str, mobile: bool) -> str:
             value = max_seconds * tick / 4
             y = top + chart_h - (value / max_seconds) * chart_h
             body.append(line(left, y, left + chart_w, y))
-            body.append(text(left - 10, y + 4, format_seconds(value), 11, fill=MUTED, anchor="end"))
+            body.append(text(left - 10, y + 4, format_seconds(value, locale), 12, fill=MUTED, anchor="end"))
         group_w = chart_w / max(len(modes), 1)
         bar_w = 48
         for mode_index, mode in enumerate(modes):
@@ -276,15 +287,15 @@ def render_coverage_cost(data_dir: Path, locale: str, mobile: bool) -> str:
                 bar_h = (row["median_seconds"] / max_seconds) * chart_h
                 y = top + chart_h - bar_h
                 body.append(rect(x, y, bar_w, bar_h, COLORS[shape], radius=4))
-                body.append(text(x + bar_w / 2, y - 7, f"{row.get('cost_vs_off', 1):.2f}×", 10, anchor="middle", family=MONO, weight=700))
-            body.append(text(group_x + group_w / 2, top + chart_h + 24, mode, 11, fill=MUTED, anchor="middle"))
-        legend_x = 760
+                body.append(text(x + bar_w / 2, y - 7, f"{format_factor(row.get('cost_vs_off', 1), locale)}×", 11, anchor="middle", family=MONO, weight=700))
+            body.append(text(group_x + group_w / 2, top + chart_h + 24, mode, 12, fill=MUTED, anchor="middle"))
+        legend_x = 900
         for index, shape in enumerate(shapes):
             y = 36 + index * 18
-            body.append(rect(legend_x + index * 145, y - 10, 10, 10, COLORS[shape], radius=2))
-            body.append(text(legend_x + 16 + index * 145, y, s["shape_labels"][shape], 11, fill=MUTED))
+            body.append(rect(legend_x, y - 10, 10, 10, COLORS[shape], radius=2))
+            body.append(text(legend_x + 16, y, s["shape_labels"][shape], 12, fill=MUTED))
 
-    body.append(text(28, height - 18, s["coverage_source"].format(date=measured), 10, fill=MUTED))
+    body.append(text(28, height - 18, s["coverage_source"].format(date=measured), 11, fill=MUTED))
     title = s["coverage_title"]
     return svg_doc(width, height, title, title, body)
 
@@ -313,7 +324,7 @@ def pair_events(events: list[dict[str, Any]], shape: str, configuration: str) ->
 def draw_schedule_panel(body: list[str], segments: dict[str, list[tuple[float, float, str]]], x0: float, y0: float,
                         width: float, height: float, label: str, locale: str) -> None:
     s = STRINGS[locale]
-    body.append(text(x0, y0 - 10, label, 13, weight=700))
+    body.append(text(x0, y0 - 10, label, 14, weight=700))
     all_times = [value for worker_segments in segments.values() for segment in worker_segments for value in segment[:2]]
     if not all_times:
         body.append(text(x0 + width / 2, y0 + height / 2, s["no_events"], 12, fill=MUTED, anchor="middle"))
@@ -325,7 +336,7 @@ def draw_schedule_panel(body: list[str], segments: dict[str, list[tuple[float, f
     lane_h = min(28, (height - 34) / max(len(workers), 1))
     for index, worker in enumerate(workers):
         lane_y = y0 + 18 + index * (lane_h + 8)
-        body.append(text(x0, lane_y + 14, worker, 10, fill=MUTED, family=MONO))
+        body.append(text(x0, lane_y + 14, worker, 11, fill=MUTED, family=MONO))
         bar_x0 = x0 + 48
         bar_w = width - 58
         body.append(rect(bar_x0, lane_y, bar_w, lane_h, "#f2f4f7", radius=4))
@@ -338,7 +349,7 @@ def draw_schedule_panel(body: list[str], segments: dict[str, list[tuple[float, f
     for tick in range(3):
         value = span * tick / 2
         x = x0 + 48 + (width - 58) * tick / 2
-        body.append(text(x, axis_y + 14, f"{value:.1f}s", 9, fill=MUTED, anchor="middle", family=MONO))
+        body.append(text(x, axis_y + 14, f"{format_number(value, locale, 1, strip_zeros=False)}s", 10, fill=MUTED, anchor="middle", family=MONO))
 
 
 def render_worker_schedule(data_dir: Path, locale: str, mobile: bool) -> str:
@@ -390,7 +401,7 @@ def render_worker_schedule(data_dir: Path, locale: str, mobile: bool) -> str:
             s["loadscope"],
             locale,
         )
-    body.append(text(28, height - 18, s["source"].format(date=measured), 10, fill=MUTED))
+    body.append(text(28, height - 18, s["source"].format(date=measured), 11, fill=MUTED))
     title = s["schedule_title"]
     return svg_doc(width, height, title, title, body)
 
