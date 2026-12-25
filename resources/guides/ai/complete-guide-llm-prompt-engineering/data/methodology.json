@@ -1,0 +1,28 @@
+{
+  "measuredAt": "2026-12-25",
+  "provider": "Ollama local inference",
+  "ollamaHost": "http://127.0.0.1:11434",
+  "models": [
+    {
+      "name": "llama3.1:8b",
+      "digest": "46e0c10c039e"
+    },
+    {
+      "name": "qwen2.5:0.5b",
+      "digest": "a8b0c5157701"
+    },
+    {
+      "name": "deepseek-r1:7b",
+      "digest": "755ced02ce7b"
+    }
+  ],
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "notes": [
+    "Synthetic controlled corpus; expected answers are fixed in data/cases.json.",
+    "Local inference means token count and latency are compute-cost proxies, not hosted API prices.",
+    "Self-consistency uses three independent samples at temperature 0.7; other first-pass arms use temperature 0."
+  ]
+}
