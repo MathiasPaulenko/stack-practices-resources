@@ -1,0 +1,6 @@
+adapter=pubsub; redis=redis-pubsub; trials=5
+trial 1: emittedWhileStopped=yes; deliveredAfterRestart=false
+trial 2: emittedWhileStopped=yes; deliveredAfterRestart=false
+trial 3: emittedWhileStopped=yes; deliveredAfterRestart=false
+trial 4: emittedWhileStopped=yes; deliveredAfterRestart=false
+trial 5: emittedWhileStopped=yes; deliveredAfterRestart=false

@@ -1,0 +1,699 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-24T22:44:22.683Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "runs": [
+    {
+      "adapter": "pubsub",
+      "variants": [
+        {
+          "variant": "no await",
+          "trials": 20,
+          "receivedCount": 20,
+          "lostCount": 0,
+          "lossRate": 0,
+          "joinReturnTypes": [
+            "void"
+          ],
+          "attempts": [
+            {
+              "trial": 1,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 2,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 3,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 4,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 5,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 6,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 7,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 8,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 9,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 10,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 11,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 12,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 13,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 14,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 15,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 16,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 17,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 18,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 19,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 20,
+              "received": true,
+              "joinReturnType": "void"
+            }
+          ]
+        },
+        {
+          "variant": "await join",
+          "trials": 20,
+          "receivedCount": 20,
+          "lostCount": 0,
+          "lossRate": 0,
+          "joinReturnTypes": [
+            "void"
+          ],
+          "attempts": [
+            {
+              "trial": 1,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 2,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 3,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 4,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 5,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 6,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 7,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 8,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 9,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 10,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 11,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 12,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 13,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 14,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 15,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 16,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 17,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 18,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 19,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 20,
+              "received": true,
+              "joinReturnType": "void"
+            }
+          ]
+        },
+        {
+          "variant": "await plus 25ms",
+          "trials": 20,
+          "receivedCount": 20,
+          "lostCount": 0,
+          "lossRate": 0,
+          "joinReturnTypes": [
+            "void"
+          ],
+          "attempts": [
+            {
+              "trial": 1,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 2,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 3,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 4,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 5,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 6,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 7,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 8,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 9,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 10,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 11,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 12,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 13,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 14,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 15,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 16,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 17,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 18,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 19,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 20,
+              "received": true,
+              "joinReturnType": "void"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adapter": "streams",
+      "variants": [
+        {
+          "variant": "no await",
+          "trials": 20,
+          "receivedCount": 20,
+          "lostCount": 0,
+          "lossRate": 0,
+          "joinReturnTypes": [
+            "void"
+          ],
+          "attempts": [
+            {
+              "trial": 1,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 2,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 3,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 4,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 5,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 6,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 7,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 8,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 9,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 10,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 11,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 12,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 13,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 14,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 15,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 16,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 17,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 18,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 19,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 20,
+              "received": true,
+              "joinReturnType": "void"
+            }
+          ]
+        },
+        {
+          "variant": "await join",
+          "trials": 20,
+          "receivedCount": 20,
+          "lostCount": 0,
+          "lossRate": 0,
+          "joinReturnTypes": [
+            "void"
+          ],
+          "attempts": [
+            {
+              "trial": 1,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 2,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 3,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 4,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 5,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 6,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 7,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 8,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 9,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 10,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 11,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 12,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 13,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 14,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 15,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 16,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 17,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 18,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 19,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 20,
+              "received": true,
+              "joinReturnType": "void"
+            }
+          ]
+        },
+        {
+          "variant": "await plus 25ms",
+          "trials": 20,
+          "receivedCount": 20,
+          "lostCount": 0,
+          "lossRate": 0,
+          "joinReturnTypes": [
+            "void"
+          ],
+          "attempts": [
+            {
+              "trial": 1,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 2,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 3,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 4,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 5,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 6,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 7,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 8,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 9,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 10,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 11,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 12,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 13,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 14,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 15,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 16,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 17,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 18,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 19,
+              "received": true,
+              "joinReturnType": "void"
+            },
+            {
+              "trial": 20,
+              "received": true,
+              "joinReturnType": "void"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

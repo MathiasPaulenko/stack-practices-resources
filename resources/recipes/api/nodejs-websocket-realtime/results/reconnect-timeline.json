@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-24T22:44:22.683Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "events": [
+    {
+      "elapsedMs": 31,
+      "event": "connected to 19021 (streams-a)"
+    },
+    {
+      "elapsedMs": 32,
+      "event": "joined timeline-room"
+    },
+    {
+      "elapsedMs": 32,
+      "event": "engine closed; server sees disconnect"
+    },
+    {
+      "elapsedMs": 35,
+      "event": "published timeline-missed-1 through streams-b"
+    },
+    {
+      "elapsedMs": 37,
+      "event": "published timeline-missed-2 through streams-b"
+    },
+    {
+      "elapsedMs": 709,
+      "event": "reconnected; recovered=true"
+    },
+    {
+      "elapsedMs": 709,
+      "event": "received replay timeline-missed-1"
+    },
+    {
+      "elapsedMs": 709,
+      "event": "received replay timeline-missed-2"
+    }
+  ]
+}

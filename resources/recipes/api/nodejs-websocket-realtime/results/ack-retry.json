@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-24T22:44:22.683Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "runs": [
+    {
+      "dedupe": false,
+      "messageId": "ack-raw-1",
+      "ack": {
+        "ok": true,
+        "message": {
+          "id": "ack-raw-1",
+          "room": "ack-retry-room",
+          "text": "ack probe dedupe=false",
+          "from": "ack-retry",
+          "node": "memory-off",
+          "at": 1798152359691
+        }
+      },
+      "handlerRuns": 2,
+      "emissions": 2,
+      "copiesReceivedBySender": 2
+    },
+    {
+      "dedupe": true,
+      "messageId": "ack-dedupe-1",
+      "ack": {
+        "ok": true,
+        "duplicate": true,
+        "id": "ack-dedupe-1"
+      },
+      "handlerRuns": 2,
+      "emissions": 1,
+      "copiesReceivedBySender": 1
+    }
+  ]
+}

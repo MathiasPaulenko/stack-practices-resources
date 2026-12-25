@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="292" viewBox="0 0 430 292" role="img" aria-labelledby="title desc">
+<title id="title">Load balancer transport behavior</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="start">Load balancer transport behavior</text>
+<text x="18" y="62" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">round-robin / polling · 0/10 stable</text>
+<rect x="18" y="73" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#93251f" text-anchor="start">0%</text>
+<text x="18" y="124" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">ip-hash sticky / polling · 10/10 stable</text>
+<rect x="18" y="135" width="290" height="20" rx="6" fill="#eef1f5"/>
+<rect x="18" y="135" width="290" height="20" rx="6" fill="#2d8a55"/>
+<text x="322" y="150" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">100%</text>
+<text x="18" y="186" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">round-robin / websocket · 10/10 stable</text>
+<rect x="18" y="197" width="290" height="20" rx="6" fill="#eef1f5"/>
+<rect x="18" y="197" width="290" height="20" rx="6" fill="#2d8a55"/>
+<text x="322" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">100%</text>
+<text x="18" y="276" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#667085" text-anchor="start">Higher is better; polling round-robin fails before join.</text>
+</svg>

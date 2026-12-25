@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="478" viewBox="0 0 430 478" role="img" aria-labelledby="title desc">
+<title id="title">Join-then-emit packet loss</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="start">Join-then-emit packet loss</text>
+<text x="18" y="62" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">pubsub · no await · 20/20 received</text>
+<rect x="18" y="73" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">0%</text>
+<text x="18" y="124" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">pubsub · await join · 20/20 received</text>
+<rect x="18" y="135" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="150" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">0%</text>
+<text x="18" y="186" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">pubsub · await plus 25ms · 20/20 received</text>
+<rect x="18" y="197" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="212" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">0%</text>
+<text x="18" y="248" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">streams · no await · 20/20 received</text>
+<rect x="18" y="259" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="274" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">0%</text>
+<text x="18" y="310" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">streams · await join · 20/20 received</text>
+<rect x="18" y="321" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="336" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">0%</text>
+<text x="18" y="372" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#172033" text-anchor="start">streams · await plus 25ms · 20/20 received</text>
+<rect x="18" y="383" width="290" height="20" rx="6" fill="#eef1f5"/>
+<text x="322" y="398" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#17623a" text-anchor="start">0%</text>
+<text x="18" y="462" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#667085" text-anchor="start">20 trials per variant; lower is safer.</text>
+</svg>

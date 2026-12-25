@@ -1,0 +1,9 @@
+artifact-checks: 8/8 passed
+PASS: invalid join-room is rejected
+PASS: valid join-room is acknowledged
+PASS: message to an unjoined room is rejected
+PASS: invalid message room is rejected
+PASS: empty and oversized messages are rejected
+PASS: io.to(room) includes the sender copy
+PASS: per-socket message rate limiting trips
+PASS: duplicate message ids emit once

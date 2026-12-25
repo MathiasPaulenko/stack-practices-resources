@@ -1,0 +1,316 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-24T22:44:22.683Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "round-robin / polling",
+      "port": 19031,
+      "transports": [
+        "polling"
+      ],
+      "trials": 10,
+      "successCount": 0,
+      "failureCount": 10,
+      "successRate": 0,
+      "attempts": [
+        {
+          "trial": 1,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 2,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 3,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 4,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 5,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 6,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 7,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 8,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 9,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        },
+        {
+          "trial": 10,
+          "success": false,
+          "ackOk": false,
+          "connectedAfterJoin": false,
+          "error": "timed out waiting for connect to http://127.0.0.1:19031",
+          "connectErrors": [
+            "xhr post error"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ip-hash sticky / polling",
+      "port": 19032,
+      "transports": [
+        "polling"
+      ],
+      "trials": 10,
+      "successCount": 10,
+      "failureCount": 0,
+      "successRate": 1,
+      "attempts": [
+        {
+          "trial": 1,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 2,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 3,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 4,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 5,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 6,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 7,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 8,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 9,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 10,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        }
+      ]
+    },
+    {
+      "name": "round-robin / websocket",
+      "port": 19031,
+      "transports": [
+        "websocket"
+      ],
+      "trials": 10,
+      "successCount": 10,
+      "failureCount": 0,
+      "successRate": 1,
+      "attempts": [
+        {
+          "trial": 1,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 2,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 3,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 4,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 5,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 6,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 7,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 8,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 9,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        },
+        {
+          "trial": 10,
+          "success": true,
+          "ackOk": true,
+          "connectedAfterJoin": true,
+          "error": null,
+          "connectErrors": []
+        }
+      ]
+    }
+  ]
+}

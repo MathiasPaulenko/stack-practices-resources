@@ -1,0 +1,369 @@
+{
+  "manifest": {
+    "measuredAt": "2026-12-24T22:44:22.683Z",
+    "methodology": "Docker Compose lab; two Node instances per clustered adapter; forced engine close, controlled reconnection timing, Node and Redis stop/start, repeated remote join-then-emit trials, load-balancer transport probes, and ack retry probes.",
+    "versions": {
+      "nodeImage": "node:22-alpine",
+      "redisImage": "redis:7.4-alpine",
+      "socketio": "4.8.4",
+      "socketioClient": "4.8.4",
+      "redisAdapter": "8.3.0",
+      "redisStreamsAdapter": "0.3.1",
+      "express": "4.22.3"
+    }
+  },
+  "columns": {
+    "memoryOff": "in-memory / recovery off",
+    "memoryOn": "in-memory / recovery on",
+    "pubsub": "Redis Pub/Sub / recovery on",
+    "streams": "Redis Streams / recovery on"
+  },
+  "rows": [
+    {
+      "scenario": "Cross-instance fan-out",
+      "key": "crossInstanceFanout",
+      "cells": {
+        "memoryOff": {
+          "status": "n/a",
+          "detail": "single-node configuration"
+        },
+        "memoryOn": {
+          "status": "n/a",
+          "detail": "single-node configuration"
+        },
+        "pubsub": {
+          "status": "delivered",
+          "delivered": true,
+          "detail": "publish on A reached client on B"
+        },
+        "streams": {
+          "status": "delivered",
+          "delivered": true,
+          "detail": "publish on A reached client on B"
+        }
+      }
+    },
+    {
+      "scenario": "Cross-node recovery",
+      "key": "crossNodeRecovery",
+      "cells": {
+        "memoryOff": {
+          "status": "n/a",
+          "detail": "single-node configuration"
+        },
+        "memoryOn": {
+          "status": "n/a",
+          "detail": "single-node configuration"
+        },
+        "pubsub": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayedMissed": false,
+          "roomDeliveryAfterReconnect": false,
+          "detail": "recovered=false, sameId=false, missedReplay=false, roomProbe=false"
+        },
+        "streams": {
+          "status": "restored",
+          "recovered": true,
+          "sameSocketId": true,
+          "replayedMissed": true,
+          "roomDeliveryAfterReconnect": true,
+          "detail": "recovered=true, sameId=true, missedReplay=true, roomProbe=true"
+        }
+      }
+    },
+    {
+      "scenario": "Unexpected reconnect state",
+      "key": "reconnectState",
+      "cells": {
+        "memoryOff": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "roomDeliveryAfterReconnect": false,
+          "detail": "recovered=false, sameId=false, roomProbe=false"
+        },
+        "memoryOn": {
+          "status": "restored",
+          "recovered": true,
+          "sameSocketId": true,
+          "roomDeliveryAfterReconnect": true,
+          "detail": "recovered=true, sameId=true, roomProbe=true"
+        },
+        "pubsub": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "roomDeliveryAfterReconnect": false,
+          "detail": "recovered=false, sameId=false, roomProbe=false"
+        },
+        "streams": {
+          "status": "restored",
+          "recovered": true,
+          "sameSocketId": true,
+          "roomDeliveryAfterReconnect": true,
+          "detail": "recovered=true, sameId=true, roomProbe=true"
+        }
+      }
+    },
+    {
+      "scenario": "Room event missed while offline",
+      "key": "missedRoomEvent",
+      "cells": {
+        "memoryOff": {
+          "status": "lost",
+          "replayed": false,
+          "detail": "no copy after reconnect"
+        },
+        "memoryOn": {
+          "status": "replayed",
+          "replayed": true,
+          "detail": "missed packet arrived after reconnect"
+        },
+        "pubsub": {
+          "status": "lost",
+          "replayed": false,
+          "detail": "no copy after reconnect"
+        },
+        "streams": {
+          "status": "replayed",
+          "replayed": true,
+          "detail": "missed packet arrived after reconnect"
+        }
+      }
+    },
+    {
+      "scenario": "Manual disconnect",
+      "key": "manualDisconnect",
+      "cells": {
+        "memoryOff": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayed": false,
+          "detail": "recovered=false, sameId=false, replayed=false"
+        },
+        "memoryOn": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayed": false,
+          "detail": "recovered=false, sameId=false, replayed=false"
+        },
+        "pubsub": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayed": false,
+          "detail": "recovered=false, sameId=false, replayed=false"
+        },
+        "streams": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayed": false,
+          "detail": "recovered=false, sameId=false, replayed=false"
+        }
+      }
+    },
+    {
+      "scenario": "Recovery after expiry",
+      "key": "expiredRecovery",
+      "cells": {
+        "memoryOff": {
+          "status": "expired",
+          "recovered": false,
+          "replayed": false,
+          "detail": "recovered=false, replayed=false after maxDisconnectionDuration"
+        },
+        "memoryOn": {
+          "status": "expired",
+          "recovered": false,
+          "replayed": false,
+          "detail": "recovered=false, replayed=false after maxDisconnectionDuration"
+        },
+        "pubsub": {
+          "status": "expired",
+          "recovered": false,
+          "replayed": false,
+          "detail": "recovered=false, replayed=false after maxDisconnectionDuration"
+        },
+        "streams": {
+          "status": "expired",
+          "recovered": false,
+          "replayed": false,
+          "detail": "recovered=false, replayed=false after maxDisconnectionDuration"
+        }
+      }
+    },
+    {
+      "scenario": "Recovery without a prior server event",
+      "key": "noPriorOffset",
+      "cells": {
+        "memoryOff": {
+          "status": "not recovered",
+          "recovered": false,
+          "sameSocketId": false,
+          "detail": "recovered=false without a pre-disconnect server event"
+        },
+        "memoryOn": {
+          "status": "not recovered",
+          "recovered": false,
+          "sameSocketId": false,
+          "detail": "recovered=false without a pre-disconnect server event"
+        },
+        "pubsub": {
+          "status": "not recovered",
+          "recovered": false,
+          "sameSocketId": false,
+          "detail": "recovered=false without a pre-disconnect server event"
+        },
+        "streams": {
+          "status": "not recovered",
+          "recovered": false,
+          "sameSocketId": false,
+          "detail": "recovered=false without a pre-disconnect server event"
+        }
+      }
+    },
+    {
+      "scenario": "Emit while Redis is stopped",
+      "key": "redisOutage",
+      "cells": {
+        "memoryOff": {
+          "status": "n/a",
+          "detail": "single-node configuration"
+        },
+        "memoryOn": {
+          "status": "n/a",
+          "detail": "single-node configuration"
+        },
+        "pubsub": {
+          "status": "0/5 delivered",
+          "trials": [
+            {
+              "trial": 1,
+              "room": "outage-pubsub-1",
+              "eventId": "outage-pubsub-1",
+              "emitError": null,
+              "delivered": false
+            },
+            {
+              "trial": 2,
+              "room": "outage-pubsub-2",
+              "eventId": "outage-pubsub-2",
+              "emitError": null,
+              "delivered": false
+            },
+            {
+              "trial": 3,
+              "room": "outage-pubsub-3",
+              "eventId": "outage-pubsub-3",
+              "emitError": null,
+              "delivered": false
+            },
+            {
+              "trial": 4,
+              "room": "outage-pubsub-4",
+              "eventId": "outage-pubsub-4",
+              "emitError": null,
+              "delivered": false
+            },
+            {
+              "trial": 5,
+              "room": "outage-pubsub-5",
+              "eventId": "outage-pubsub-5",
+              "emitError": null,
+              "delivered": false
+            }
+          ],
+          "deliveredCount": 0,
+          "lostCount": 5,
+          "detail": "0 of 5 events reached the client after Redis came back"
+        },
+        "streams": {
+          "status": "5/5 delivered",
+          "trials": [
+            {
+              "trial": 1,
+              "room": "outage-streams-1",
+              "eventId": "outage-streams-1",
+              "emitError": null,
+              "delivered": true
+            },
+            {
+              "trial": 2,
+              "room": "outage-streams-2",
+              "eventId": "outage-streams-2",
+              "emitError": null,
+              "delivered": true
+            },
+            {
+              "trial": 3,
+              "room": "outage-streams-3",
+              "eventId": "outage-streams-3",
+              "emitError": null,
+              "delivered": true
+            },
+            {
+              "trial": 4,
+              "room": "outage-streams-4",
+              "eventId": "outage-streams-4",
+              "emitError": null,
+              "delivered": true
+            },
+            {
+              "trial": 5,
+              "room": "outage-streams-5",
+              "eventId": "outage-streams-5",
+              "emitError": null,
+              "delivered": true
+            }
+          ],
+          "deliveredCount": 5,
+          "lostCount": 0,
+          "detail": "5 of 5 events reached the client after Redis came back"
+        }
+      }
+    },
+    {
+      "scenario": "Server process restart",
+      "key": "serverRestart",
+      "cells": {
+        "memoryOff": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayedMissed": null,
+          "roomDeliveryAfterRestart": false,
+          "detail": "recovered=false, sameId=false, missedReplay=null, roomProbe=false"
+        },
+        "memoryOn": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayedMissed": null,
+          "roomDeliveryAfterRestart": false,
+          "detail": "recovered=false, sameId=false, missedReplay=null, roomProbe=false"
+        },
+        "pubsub": {
+          "status": "new session",
+          "recovered": false,
+          "sameSocketId": false,
+          "replayedMissed": false,
+          "roomDeliveryAfterRestart": false,
+          "detail": "recovered=false, sameId=false, missedReplay=false, roomProbe=false"
+        },
+        "streams": {
+          "status": "restored",
+          "recovered": true,
+          "sameSocketId": true,
+          "replayedMissed": true,
+          "roomDeliveryAfterRestart": true,
+          "detail": "recovered=true, sameId=true, missedReplay=true, roomProbe=true"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="822" viewBox="0 0 1012 822" role="img" aria-labelledby="title desc">
+<title id="title">Socket.io behavior matrix</title>
+<desc id="desc">Generated from the companion laboratory JSON datasets.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="30" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#172033" text-anchor="start">Socket.io behavior matrix</text>
+<text x="228" y="48" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">in-memory</text>
+<text x="228" y="64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">recovery off</text>
+<text x="418" y="48" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">in-memory</text>
+<text x="418" y="64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">recovery on</text>
+<text x="608" y="48" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">Redis Pub/Sub</text>
+<text x="608" y="64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">recovery on</text>
+<text x="798" y="48" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">Redis Streams</text>
+<text x="798" y="64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="650" fill="#667085" text-anchor="start">recovery on</text>
+<line x1="18" y1="78" x2="996" y2="78" stroke="#d8dee8"/>
+<text x="22" y="107" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Cross-instance fan-out</text>
+<rect x="224" y="86" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
+<text x="234" y="110" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
+<text x="234" y="128" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
+<rect x="414" y="86" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
+<text x="424" y="110" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
+<text x="424" y="128" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
+<rect x="604" y="86" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="614" y="110" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">delivered</text>
+<text x="614" y="128" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">publish on A reached B</text>
+<rect x="794" y="86" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="804" y="110" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">delivered</text>
+<text x="804" y="128" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">publish on A reached B</text>
+<line x1="18" y1="156" x2="996" y2="156" stroke="#d8dee8"/>
+<text x="22" y="185" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Cross-node recovery</text>
+<rect x="224" y="164" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
+<text x="234" y="188" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
+<text x="234" y="206" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
+<rect x="414" y="164" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
+<text x="424" y="188" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
+<text x="424" y="206" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
+<rect x="604" y="164" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="188" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="614" y="206" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=false</text>
+<text x="614" y="219" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<rect x="794" y="164" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="804" y="188" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">restored</text>
+<text x="804" y="206" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">recovered=true · replay=true</text>
+<text x="804" y="219" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">room=true</text>
+<line x1="18" y1="234" x2="996" y2="234" stroke="#d8dee8"/>
+<text x="22" y="263" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Unexpected reconnect</text>
+<text x="22" y="278" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">state</text>
+<rect x="224" y="242" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="234" y="266" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="234" y="284" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false</text>
+<text x="234" y="297" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">same id=false · room=false</text>
+<rect x="414" y="242" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="424" y="266" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">restored</text>
+<text x="424" y="284" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">recovered=true</text>
+<text x="424" y="297" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">same id=true · room=true</text>
+<rect x="604" y="242" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="266" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="614" y="284" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false</text>
+<text x="614" y="297" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">same id=false · room=false</text>
+<rect x="794" y="242" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="804" y="266" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">restored</text>
+<text x="804" y="284" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">recovered=true</text>
+<text x="804" y="297" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">same id=true · room=true</text>
+<line x1="18" y1="312" x2="996" y2="312" stroke="#d8dee8"/>
+<text x="22" y="341" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Room event missed while</text>
+<text x="22" y="356" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">offline</text>
+<rect x="224" y="320" rx="8" width="176" height="62" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="234" y="344" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#93251f" text-anchor="start">lost</text>
+<text x="234" y="362" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">offline packet missing</text>
+<rect x="414" y="320" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="424" y="344" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">replayed</text>
+<text x="424" y="362" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">offline packet replayed</text>
+<rect x="604" y="320" rx="8" width="176" height="62" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="614" y="344" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#93251f" text-anchor="start">lost</text>
+<text x="614" y="362" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">offline packet missing</text>
+<rect x="794" y="320" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="804" y="344" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">replayed</text>
+<text x="804" y="362" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">offline packet replayed</text>
+<line x1="18" y1="390" x2="996" y2="390" stroke="#d8dee8"/>
+<text x="22" y="419" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Manual disconnect</text>
+<rect x="224" y="398" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="234" y="422" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="234" y="440" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">intentional close</text>
+<text x="234" y="453" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">starts a new session</text>
+<rect x="414" y="398" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="424" y="422" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="424" y="440" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">intentional close</text>
+<text x="424" y="453" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">starts a new session</text>
+<rect x="604" y="398" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="422" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="614" y="440" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">intentional close</text>
+<text x="614" y="453" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">starts a new session</text>
+<rect x="794" y="398" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="804" y="422" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="804" y="440" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">intentional close</text>
+<text x="804" y="453" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">starts a new session</text>
+<line x1="18" y1="468" x2="996" y2="468" stroke="#d8dee8"/>
+<text x="22" y="497" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Recovery after expiry</text>
+<rect x="224" y="476" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="234" y="500" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">expired</text>
+<text x="234" y="518" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">after maxDisconnectionDuration</text>
+<text x="234" y="531" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">session is discarded</text>
+<rect x="414" y="476" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="424" y="500" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">expired</text>
+<text x="424" y="518" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">after maxDisconnectionDuration</text>
+<text x="424" y="531" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">session is discarded</text>
+<rect x="604" y="476" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="500" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">expired</text>
+<text x="614" y="518" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">after maxDisconnectionDuration</text>
+<text x="614" y="531" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">session is discarded</text>
+<rect x="794" y="476" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="804" y="500" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">expired</text>
+<text x="804" y="518" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">after maxDisconnectionDuration</text>
+<text x="804" y="531" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">session is discarded</text>
+<line x1="18" y1="546" x2="996" y2="546" stroke="#d8dee8"/>
+<text x="22" y="575" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">No prior server event</text>
+<rect x="224" y="554" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="234" y="578" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">not recovered</text>
+<text x="234" y="596" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no pre-disconnect event</text>
+<text x="234" y="609" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no offset to resume</text>
+<rect x="414" y="554" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="424" y="578" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">not recovered</text>
+<text x="424" y="596" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no pre-disconnect event</text>
+<text x="424" y="609" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no offset to resume</text>
+<rect x="604" y="554" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="578" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">not recovered</text>
+<text x="614" y="596" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no pre-disconnect event</text>
+<text x="614" y="609" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no offset to resume</text>
+<rect x="794" y="554" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="804" y="578" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">not recovered</text>
+<text x="804" y="596" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no pre-disconnect event</text>
+<text x="804" y="609" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">no offset to resume</text>
+<line x1="18" y1="624" x2="996" y2="624" stroke="#d8dee8"/>
+<text x="22" y="653" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Emit while Redis is</text>
+<text x="22" y="668" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">stopped</text>
+<rect x="224" y="632" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
+<text x="234" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
+<text x="234" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
+<rect x="414" y="632" rx="8" width="176" height="62" fill="#eef1f5" stroke="#d8dee8"/>
+<text x="424" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#5f6875" text-anchor="start">n/a</text>
+<text x="424" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#5f6875" text-anchor="start">single node</text>
+<rect x="604" y="632" rx="8" width="176" height="62" fill="#ffe1df" stroke="#d8dee8"/>
+<text x="614" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#93251f" text-anchor="start">0/5 delivered</text>
+<text x="614" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">emitted while Redis down</text>
+<text x="614" y="687" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#93251f" text-anchor="start">after broker restart</text>
+<rect x="794" y="632" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="804" y="656" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">5/5 delivered</text>
+<text x="804" y="674" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">emitted while Redis down</text>
+<text x="804" y="687" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">after broker restart</text>
+<line x1="18" y1="702" x2="996" y2="702" stroke="#d8dee8"/>
+<text x="22" y="731" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="650" fill="#172033" text-anchor="start">Server process restart</text>
+<rect x="224" y="710" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="234" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="234" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=n/a</text>
+<text x="234" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<rect x="414" y="710" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="424" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="424" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=n/a</text>
+<text x="424" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<rect x="604" y="710" rx="8" width="176" height="62" fill="#fff0c7" stroke="#d8dee8"/>
+<text x="614" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="start">new session</text>
+<text x="614" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">recovered=false · replay=false</text>
+<text x="614" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#7a4d00" text-anchor="start">room=false</text>
+<rect x="794" y="710" rx="8" width="176" height="62" fill="#dff4e5" stroke="#d8dee8"/>
+<text x="804" y="734" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#17623a" text-anchor="start">restored</text>
+<text x="804" y="752" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">recovered=true · replay=true</text>
+<text x="804" y="765" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#17623a" text-anchor="start">room=true</text>
+</svg>
