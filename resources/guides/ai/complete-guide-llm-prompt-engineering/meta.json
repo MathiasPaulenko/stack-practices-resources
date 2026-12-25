@@ -13,6 +13,7 @@
   "language": "bilingual",
   "tags": ["llm", "prompt-engineering", "ollama", "evaluation", "few-shot", "structured-output", "rag", "prompt-injection"],
   "files": [
+    ".gitignore",
     "prompt_lab.py",
     "test_prompt_lab.py",
     "requirements.txt",
@@ -25,6 +26,10 @@
     "data/failure-examples.json",
     "cache/responses.json",
     "scripts/render_figures.py",
+    "scripts/prepare_ci_sabotage.py",
+    "captures/llm-prompt-ci-gate.tape",
+    "captures/llm-prompt-ci-gate.mp4",
+    "captures/llm-prompt-ci-gate-poster.webp",
     "figures/llm-prompt-technique-matrix.svg",
     "figures/llm-prompt-technique-matrix.es.svg",
     "figures/llm-prompt-technique-matrix-mobile.svg",
@@ -37,6 +42,14 @@
     "figures/llm-prompt-reasoning-models.es.svg",
     "figures/llm-prompt-reasoning-models-mobile.svg",
     "figures/llm-prompt-reasoning-models-mobile.es.svg",
+    "figures/llm-prompt-contract-accuracy.svg",
+    "figures/llm-prompt-contract-accuracy.es.svg",
+    "figures/llm-prompt-contract-accuracy-mobile.svg",
+    "figures/llm-prompt-contract-accuracy-mobile.es.svg",
+    "figures/llm-prompt-latency-multiplier.svg",
+    "figures/llm-prompt-latency-multiplier.es.svg",
+    "figures/llm-prompt-latency-multiplier-mobile.svg",
+    "figures/llm-prompt-latency-multiplier-mobile.es.svg",
     "README.md",
     "README.es.md"
   ]

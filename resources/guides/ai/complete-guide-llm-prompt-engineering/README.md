@@ -24,8 +24,14 @@ local open-weight models.
   guide.
 - `scripts/render_figures.py` — regenerates the localized desktop/mobile SVG
   charts from the measured summary.
+- `scripts/prepare_ci_sabotage.py` — builds an isolated lab copy with two golden
+  labels flipped, used to prove that the CI gate discriminates.
 - `figures/` — generated SVG evidence used by the page.
-- `test_prompt_lab.py` — scorer and prompt-rendering tests.
+- `captures/llm-prompt-ci-gate.tape` — reproducible VHS recording of the CI gate
+  passing and then failing in the sabotaged copy.
+- `captures/llm-prompt-ci-gate.mp4` and `-poster.webp` — web-ready terminal
+  capture used by the guide.
+- `test_prompt_lab.py` — scorer, prompt-rendering, and CI-sabotage tests.
 
 ## Requirements
 
@@ -35,6 +41,7 @@ local open-weight models.
   - `llama3.1:8b`
   - `qwen2.5:0.5b`
   - `deepseek-r1:7b` (arithmetic/reasoning arm only)
+- Optional, only to regenerate the terminal capture: VHS 2+ and ffmpeg
 
 ```bash
 ollama pull llama3.1:8b
@@ -81,6 +88,22 @@ python prompt_lab.py ci \
 
 The command exits non-zero below the threshold and writes `data/ci-result.json`
 plus `data/ci-raw-calls.jsonl` for debugging.
+
+## Terminal capture
+
+The published MP4 records the real cached gate twice: once in the normal lab and
+once in a copy where `cls-01` and `cls-02` have flipped expected labels. The
+first run exits 0 at 10/10; the second exits 1 at 8/10. Regenerate it with VHS
+and ffmpeg:
+
+```bash
+vhs captures/llm-prompt-ci-gate.tape
+ffmpeg -y -ss 5.8 -i captures/llm-prompt-ci-gate.mp4 \
+  -frames:v 1 -q:v 3 captures/llm-prompt-ci-gate-poster.webp
+```
+
+The tape prepares the sabotage fixture with `scripts/prepare_ci_sabotage.py` and
+executes the same `prompt_lab.py ci` command in both directories.
 
 ## Methodology and limits
 

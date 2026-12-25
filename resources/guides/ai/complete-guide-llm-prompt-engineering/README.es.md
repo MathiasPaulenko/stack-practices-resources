@@ -24,8 +24,15 @@ prompt en modelos open-weight locales.
 - `data/failure-examples.json` — extractos verbatim de fallos usados por la guía.
 - `scripts/render_figures.py` — regenera los SVG localizados en desktop/móvil a
   partir del resumen medido.
+- `scripts/prepare_ci_sabotage.py` — crea una copia aislada del laboratorio con
+  dos etiquetas golden cambiadas para probar que el gate de CI discrimina.
 - `figures/` — evidencia SVG generada para la página.
-- `test_prompt_lab.py` — tests del scorer y de renderizado de prompts.
+- `captures/llm-prompt-ci-gate.tape` — grabación VHS reproducible del gate de CI
+  pasando y luego fallando en la copia saboteada.
+- `captures/llm-prompt-ci-gate.mp4` y `-poster.webp` — captura de terminal lista
+  para la web usada por la guía.
+- `test_prompt_lab.py` — tests del scorer, renderizado de prompts y sabotaje del
+  gate CI.
 
 ## Requisitos
 
@@ -35,6 +42,7 @@ prompt en modelos open-weight locales.
   - `llama3.1:8b`
   - `qwen2.5:0.5b`
   - `deepseek-r1:7b` (solo para el brazo aritmético/de razonamiento)
+- Opcional, solo para regenerar la captura de terminal: VHS 2+ y ffmpeg
 
 ```bash
 ollama pull llama3.1:8b
@@ -80,6 +88,22 @@ python prompt_lab.py ci \
 
 El comando devuelve código distinto de cero si baja del umbral y escribe
 `data/ci-result.json` más `data/ci-raw-calls.jsonl` para depurar.
+
+## Captura de terminal
+
+El MP4 publicado graba el gate cacheado real dos veces: una en el laboratorio
+normal y otra en una copia donde `cls-01` y `cls-02` tienen etiquetas esperadas
+cambiadas. La primera corrida sale con 0 al pasar 10/10; la segunda sale con 1 al
+quedarse en 8/10. Se regenera con VHS y ffmpeg:
+
+```bash
+vhs captures/llm-prompt-ci-gate.tape
+ffmpeg -y -ss 5.8 -i captures/llm-prompt-ci-gate.mp4 \
+  -frames:v 1 -q:v 3 captures/llm-prompt-ci-gate-poster.webp
+```
+
+El tape prepara el fixture de sabotaje con `scripts/prepare_ci_sabotage.py` y
+ejecuta el mismo comando `prompt_lab.py ci` en ambos directorios.
 
 ## Metodología y límites
 

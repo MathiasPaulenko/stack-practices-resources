@@ -1,5 +1,7 @@
 from pathlib import Path
 import json
+import subprocess
+import sys
 
 import prompt_lab
 
@@ -90,3 +92,28 @@ def test_dataset_renders_every_prompt_variant():
                 assert system and prompt and max_tokens > 0
                 count += 1
     assert count == 132
+
+
+def test_ci_gate_fails_in_sabotaged_lab_copy(tmp_path):
+    root = Path(prompt_lab.__file__).resolve().parent
+    target = tmp_path / "sabotaged-lab"
+    subprocess.run(
+        [sys.executable, str(root / "scripts" / "prepare_ci_sabotage.py"), str(target)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    cases = json.loads((target / "data" / "cases.json").read_text(encoding="utf-8"))
+    expectations = {case["id"]: case["expected"] for case in cases["tasks"]["classification"]}
+    assert expectations["cls-01"] == "BILLING"
+    assert expectations["cls-02"] == "BILLING"
+
+    completed = subprocess.run(
+        [sys.executable, "prompt_lab.py", "ci", "--threshold", "0.9"],
+        cwd=target,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 1
+    assert "8/10 passed (80%)" in completed.stdout
