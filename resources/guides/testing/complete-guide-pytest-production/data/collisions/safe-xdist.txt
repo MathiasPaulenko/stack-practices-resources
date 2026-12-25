@@ -1,0 +1,8 @@
+$ C:\Python315\python.exe -m pytest generated/collision/safe -q -n 2 --dist=load -p xdist --tb=short
+
+bringing up nodes...
+bringing up nodes...
+
+............                                                             [100%]
+12 passed in 5.11s
+

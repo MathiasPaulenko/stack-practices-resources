@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-8.3.5, pluggy-1.7.0 -- C:\Python315\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Proyectos\codigo\stack-practices-resources\resources\guides\testing\complete-guide-pytest-production
+configfile: pytest.ini
+collecting ... collected 2 items
+
+test_cache_demo.py::test_fast_contract PASSED                            [ 50%]
+test_cache_demo.py::test_repaired_contract FAILED                        [100%]
+
+================================== FAILURES ===================================
+___________________________ test_repaired_contract ____________________________
+test_cache_demo.py:14: in test_repaired_contract
+    assert FIXED_VALUE == "1"
+E   AssertionError: assert None == '1'
+=========================== short test summary info ===========================
+FAILED test_cache_demo.py::test_repaired_contract - AssertionError: assert No...
+========================= 1 failed, 1 passed in 0.05s =========================
+

@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "cost_vs_execution_baseline": 1.0,
+      "cost_vs_off": 1.0,
+      "mean_seconds": 0.8396,
+      "median_seconds": 0.8284,
+      "mode": "off",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0472
+    },
+    {
+      "cost_vs_execution_baseline": 1.085,
+      "cost_vs_off": 1.085,
+      "mean_seconds": 0.9095,
+      "median_seconds": 0.8986,
+      "mode": "line",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0311
+    },
+    {
+      "cost_vs_execution_baseline": 1.129,
+      "cost_vs_off": 1.129,
+      "mean_seconds": 0.9607,
+      "median_seconds": 0.9351,
+      "mode": "branch",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0722
+    },
+    {
+      "cost_vs_execution_baseline": 1.105,
+      "cost_vs_off": 1.105,
+      "mean_seconds": 0.9429,
+      "median_seconds": 0.915,
+      "mode": "sysmon-branch",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0633
+    },
+    {
+      "cost_vs_execution_baseline": 1.0,
+      "cost_vs_off": 1.738,
+      "mean_seconds": 1.4351,
+      "median_seconds": 1.44,
+      "mode": "xdist-off",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0371
+    },
+    {
+      "cost_vs_execution_baseline": 1.172,
+      "cost_vs_off": 2.038,
+      "mean_seconds": 1.7021,
+      "median_seconds": 1.6879,
+      "mode": "xdist-line",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.075
+    },
+    {
+      "cost_vs_execution_baseline": 1.178,
+      "cost_vs_off": 2.049,
+      "mean_seconds": 1.6782,
+      "median_seconds": 1.697,
+      "mode": "xdist-branch",
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0571
+    },
+    {
+      "cost_vs_execution_baseline": 1.0,
+      "cost_vs_off": 1.0,
+      "mean_seconds": 3.9168,
+      "median_seconds": 3.8701,
+      "mode": "off",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.1078
+    },
+    {
+      "cost_vs_execution_baseline": 1.014,
+      "cost_vs_off": 1.014,
+      "mean_seconds": 3.9165,
+      "median_seconds": 3.9262,
+      "mode": "line",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.028
+    },
+    {
+      "cost_vs_execution_baseline": 1.023,
+      "cost_vs_off": 1.023,
+      "mean_seconds": 3.9509,
+      "median_seconds": 3.9605,
+      "mode": "branch",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.0571
+    },
+    {
+      "cost_vs_execution_baseline": 1.023,
+      "cost_vs_off": 1.023,
+      "mean_seconds": 3.964,
+      "median_seconds": 3.9582,
+      "mode": "sysmon-branch",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.0542
+    },
+    {
+      "cost_vs_execution_baseline": 1.0,
+      "cost_vs_off": 0.582,
+      "mean_seconds": 2.3259,
+      "median_seconds": 2.2509,
+      "mode": "xdist-off",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.2957
+    },
+    {
+      "cost_vs_execution_baseline": 1.061,
+      "cost_vs_off": 0.617,
+      "mean_seconds": 2.4169,
+      "median_seconds": 2.3882,
+      "mode": "xdist-line",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.0925
+    },
+    {
+      "cost_vs_execution_baseline": 1.06,
+      "cost_vs_off": 0.617,
+      "mean_seconds": 2.3836,
+      "median_seconds": 2.3867,
+      "mode": "xdist-branch",
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.0339
+    }
+  ]
+}

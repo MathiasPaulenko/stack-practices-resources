@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "median_seconds": 0.803,
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0153,
+      "test_count": 240,
+      "variant": "heavy-import"
+    },
+    {
+      "median_seconds": 0.4491,
+      "runs": 5,
+      "shape": "unit",
+      "stdev_seconds": 0.0152,
+      "test_count": 240,
+      "variant": "normal"
+    },
+    {
+      "median_seconds": 0.4485,
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.0209,
+      "test_count": 144,
+      "variant": "normal"
+    },
+    {
+      "median_seconds": 0.8163,
+      "runs": 5,
+      "shape": "io",
+      "stdev_seconds": 0.0506,
+      "test_count": 144,
+      "variant": "heavy-import"
+    },
+    {
+      "median_seconds": 0.7887,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "stdev_seconds": 0.0064,
+      "test_count": 96,
+      "variant": "heavy-import"
+    },
+    {
+      "median_seconds": 0.4348,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "stdev_seconds": 0.0069,
+      "test_count": 96,
+      "variant": "normal"
+    }
+  ]
+}

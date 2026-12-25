@@ -1,0 +1,32 @@
+{
+  "io": {
+    "cases_per_file": 12,
+    "fast_delay": 0.008,
+    "fast_share": 0.83,
+    "files": 12,
+    "iterations": 0,
+    "session_setup_seconds": 0.0,
+    "slow_delay": 0.08,
+    "test_count": 144
+  },
+  "setup-heavy": {
+    "cases_per_file": 12,
+    "fast_delay": 0.015,
+    "fast_share": 0.75,
+    "files": 8,
+    "iterations": 0,
+    "session_setup_seconds": 0.7,
+    "slow_delay": 0.035,
+    "test_count": 96
+  },
+  "unit": {
+    "cases_per_file": 20,
+    "fast_delay": 0.0,
+    "fast_share": 0.8,
+    "files": 12,
+    "iterations": 9000,
+    "session_setup_seconds": 0.0,
+    "slow_delay": 0.0,
+    "test_count": 240
+  }
+}

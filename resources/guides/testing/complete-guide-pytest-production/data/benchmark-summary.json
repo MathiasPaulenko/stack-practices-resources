@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "configuration": "serial",
+      "max_seconds": 0.9401,
+      "mean_seconds": 0.8581,
+      "median_seconds": 0.8434,
+      "min_seconds": 0.7855,
+      "runs": 5,
+      "shape": "unit",
+      "speedup_vs_serial": 1.0,
+      "stdev_seconds": 0.0736
+    },
+    {
+      "configuration": "n2-load",
+      "max_seconds": 1.5404,
+      "mean_seconds": 1.44,
+      "median_seconds": 1.4601,
+      "min_seconds": 1.3138,
+      "runs": 5,
+      "shape": "unit",
+      "speedup_vs_serial": 0.578,
+      "stdev_seconds": 0.0859
+    },
+    {
+      "configuration": "n4-load",
+      "max_seconds": 1.5353,
+      "mean_seconds": 1.4312,
+      "median_seconds": 1.3912,
+      "min_seconds": 1.3885,
+      "runs": 5,
+      "shape": "unit",
+      "speedup_vs_serial": 0.606,
+      "stdev_seconds": 0.0642
+    },
+    {
+      "configuration": "n4-loadscope",
+      "max_seconds": 1.5415,
+      "mean_seconds": 1.4682,
+      "median_seconds": 1.4976,
+      "min_seconds": 1.3921,
+      "runs": 5,
+      "shape": "unit",
+      "speedup_vs_serial": 0.563,
+      "stdev_seconds": 0.0635
+    },
+    {
+      "configuration": "n4-loadfile",
+      "max_seconds": 1.4614,
+      "mean_seconds": 1.4185,
+      "median_seconds": 1.4193,
+      "min_seconds": 1.3652,
+      "runs": 5,
+      "shape": "unit",
+      "speedup_vs_serial": 0.594,
+      "stdev_seconds": 0.0346
+    },
+    {
+      "configuration": "serial",
+      "max_seconds": 3.8663,
+      "mean_seconds": 3.8302,
+      "median_seconds": 3.8358,
+      "min_seconds": 3.7807,
+      "runs": 5,
+      "shape": "io",
+      "speedup_vs_serial": 1.0,
+      "stdev_seconds": 0.0349
+    },
+    {
+      "configuration": "n2-load",
+      "max_seconds": 2.8872,
+      "mean_seconds": 2.8289,
+      "median_seconds": 2.8428,
+      "min_seconds": 2.7788,
+      "runs": 5,
+      "shape": "io",
+      "speedup_vs_serial": 1.349,
+      "stdev_seconds": 0.0477
+    },
+    {
+      "configuration": "n4-load",
+      "max_seconds": 2.1324,
+      "mean_seconds": 2.1183,
+      "median_seconds": 2.1226,
+      "min_seconds": 2.1007,
+      "runs": 5,
+      "shape": "io",
+      "speedup_vs_serial": 1.807,
+      "stdev_seconds": 0.0137
+    },
+    {
+      "configuration": "n4-loadscope",
+      "max_seconds": 2.5803,
+      "mean_seconds": 2.559,
+      "median_seconds": 2.5584,
+      "min_seconds": 2.5369,
+      "runs": 5,
+      "shape": "io",
+      "speedup_vs_serial": 1.499,
+      "stdev_seconds": 0.0179
+    },
+    {
+      "configuration": "n4-loadfile",
+      "max_seconds": 2.6075,
+      "mean_seconds": 2.572,
+      "median_seconds": 2.573,
+      "min_seconds": 2.5399,
+      "runs": 5,
+      "shape": "io",
+      "speedup_vs_serial": 1.491,
+      "stdev_seconds": 0.0242
+    },
+    {
+      "configuration": "serial",
+      "max_seconds": 3.2807,
+      "mean_seconds": 3.1777,
+      "median_seconds": 3.1549,
+      "min_seconds": 3.14,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "speedup_vs_serial": 1.0,
+      "stdev_seconds": 0.0591
+    },
+    {
+      "configuration": "n2-load",
+      "max_seconds": 2.8481,
+      "mean_seconds": 2.8141,
+      "median_seconds": 2.8075,
+      "min_seconds": 2.7896,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "speedup_vs_serial": 1.124,
+      "stdev_seconds": 0.023
+    },
+    {
+      "configuration": "n4-load",
+      "max_seconds": 2.5458,
+      "mean_seconds": 2.4805,
+      "median_seconds": 2.4738,
+      "min_seconds": 2.3795,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "speedup_vs_serial": 1.275,
+      "stdev_seconds": 0.0679
+    },
+    {
+      "configuration": "n4-loadscope",
+      "max_seconds": 3.2844,
+      "mean_seconds": 2.7558,
+      "median_seconds": 2.6721,
+      "min_seconds": 2.5532,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "speedup_vs_serial": 1.181,
+      "stdev_seconds": 0.3031
+    },
+    {
+      "configuration": "n4-loadfile",
+      "max_seconds": 2.6866,
+      "mean_seconds": 2.6321,
+      "median_seconds": 2.6261,
+      "min_seconds": 2.6056,
+      "runs": 5,
+      "shape": "setup-heavy",
+      "speedup_vs_serial": 1.201,
+      "stdev_seconds": 0.0317
+    }
+  ]
+}

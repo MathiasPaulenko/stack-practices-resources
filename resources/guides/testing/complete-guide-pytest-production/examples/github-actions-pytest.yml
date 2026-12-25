@@ -1,0 +1,55 @@
+name: pytest
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+env:
+  PYTEST_TESTRUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Fast pull-request slice
+        run: pytest -m fast --junitxml=junit-fast.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-fast
+          path: junit-fast.xml
+          if-no-files-found: ignore
+
+  full:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Full suite with measured coverage
+        run: |
+          pytest -n 4 --dist=load --cov=suitepkg --cov-branch --cov-report=xml --junitxml=junit-full.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-full-artifacts
+          path: |
+            junit-full.xml
+            coverage.xml
+          if-no-files-found: ignore

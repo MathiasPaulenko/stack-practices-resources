@@ -1,0 +1,12 @@
+{
+  "safe": {
+    "artifact": "data\\collisions\\safe-xdist.txt",
+    "command": "C:\\Python315\\python.exe -m pytest generated/collision/safe -q -n 2 --dist=load -p xdist --tb=short",
+    "returncode": 0
+  },
+  "shared": {
+    "artifact": "data\\collisions\\shared-xdist.txt",
+    "command": "C:\\Python315\\python.exe -m pytest generated/collision/shared -q -n 2 --dist=load -p xdist --tb=short",
+    "returncode": 1
+  }
+}

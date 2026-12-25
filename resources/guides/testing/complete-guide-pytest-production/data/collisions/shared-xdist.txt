@@ -1,0 +1,46 @@
+$ C:\Python315\python.exe -m pytest generated/collision/shared -q -n 2 --dist=load -p xdist --tb=short
+
+bringing up nodes...
+bringing up nodes...
+
+EE....EEEE..                                                             [100%]
+=================================== ERRORS ====================================
+_______________ ERROR at setup of test_shared_database_file[0] ________________
+[gw0] win32 -- Python 3.15.2 C:\Python315\python.exe
+generated\collision\shared\test_db_collision.py:15: in shared_database
+    connection.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, worker TEXT NOT NULL)")
+E   sqlite3.OperationalError: table orders already exists
+_______________ ERROR at setup of test_shared_database_file[1] ________________
+[gw0] win32 -- Python 3.15.2 C:\Python315\python.exe
+generated\collision\shared\test_db_collision.py:15: in shared_database
+    connection.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, worker TEXT NOT NULL)")
+E   sqlite3.OperationalError: table orders already exists
+_________________ ERROR at setup of test_shared_lock_file[2] __________________
+[gw1] win32 -- Python 3.15.2 C:\Python315\python.exe
+generated\collision\shared\test_file_collision.py:14: in shared_lock_file
+    fd = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+E   FileExistsError: [Errno 17] File exists: 'D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\testing\\complete-guide-pytest-production\\generated\\collision\\shared\\shared-worker.lock'
+_________________ ERROR at setup of test_shared_lock_file[3] __________________
+[gw1] win32 -- Python 3.15.2 C:\Python315\python.exe
+generated\collision\shared\test_file_collision.py:14: in shared_lock_file
+    fd = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+E   FileExistsError: [Errno 17] File exists: 'D:\\Proyectos\\codigo\\stack-practices-resources\\resources\\guides\\testing\\complete-guide-pytest-production\\generated\\collision\\shared\\shared-worker.lock'
+_________________ ERROR at setup of test_shared_fixed_port[2] _________________
+[gw1] win32 -- Python 3.15.2 C:\Python315\python.exe
+generated\collision\shared\test_port_collision.py:12: in fixed_port
+    sock.bind(("127.0.0.1", 27654))
+E   OSError: [WinError 10048] Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+_________________ ERROR at setup of test_shared_fixed_port[3] _________________
+[gw1] win32 -- Python 3.15.2 C:\Python315\python.exe
+generated\collision\shared\test_port_collision.py:12: in fixed_port
+    sock.bind(("127.0.0.1", 27654))
+E   OSError: [WinError 10048] Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+=========================== short test summary info ===========================
+ERROR generated/collision/shared/test_db_collision.py::test_shared_database_file[0]
+ERROR generated/collision/shared/test_db_collision.py::test_shared_database_file[1]
+ERROR generated/collision/shared/test_file_collision.py::test_shared_lock_file[2]
+ERROR generated/collision/shared/test_file_collision.py::test_shared_lock_file[3]
+ERROR generated/collision/shared/test_port_collision.py::test_shared_fixed_port[2]
+ERROR generated/collision/shared/test_port_collision.py::test_shared_fixed_port[3]
+6 passed, 6 errors in 3.66s
+

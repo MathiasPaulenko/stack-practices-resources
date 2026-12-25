@@ -1,0 +1,1644 @@
+{
+  "metadata": {
+    "hyperfine_version": "2.0.0",
+    "platform": {
+      "architecture": "x86_64",
+      "os": "Windows_NT"
+    }
+  },
+  "primary_metric": "time_wall_clock",
+  "results": [
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/unit -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.25
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.734375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.6336475
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.21875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.65625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.5625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.6159442
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.28125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.390625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.890625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.8032192
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.40625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.890625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.7207741
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.265625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.4375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.828125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.6174955
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.359375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.40625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.9531250000000001
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.6459701
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.234375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.48437500000000006
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.75
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.5643674
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.171875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.5
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.671875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.5971448000000001
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.359375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.421875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.9375000000000001
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.6599844
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.359375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.40625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.9531250000000001
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 1.6519664
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 1.40625,
+          "mean": 1.290625,
+          "median": 1.2734375,
+          "min": 1.171875,
+          "stddev": 0.07626252174051303,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 0.734375,
+          "mean": 0.4953125,
+          "median": 0.4609375,
+          "min": 0.390625,
+          "stddev": 0.11506763183377562,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 0.9531250000000001,
+          "mean": 0.7953125,
+          "median": 0.859375,
+          "min": 0.515625,
+          "stddev": 0.1629550919092947,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 1.8032192,
+          "mean": 1.6510513599999999,
+          "median": 1.6398088,
+          "min": 1.5643674,
+          "stddev": 0.06766272287950975,
+          "unit": "second"
+        }
+      }
+    },
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/unit -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short -n 4 --dist=load",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.96875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.9218750000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 3.046875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6244969
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.53125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 2.078125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.453125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5411469
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.234375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 2.265625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.9687500000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.4888008
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.265625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 2.078125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.1875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.4914302
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.578125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.9843750000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.59375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5243267
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.53125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.71875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.8125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6078624
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.609375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.703125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.90625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5216712
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.15625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.8906250000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.265625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5659537
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.15625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.9375000000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.21875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5382381
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.8750000000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.75
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5888257
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 4.96875,
+          "mean": 4.465625,
+          "median": 4.53125,
+          "min": 4.15625,
+          "stddev": 0.2593519902779061,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 2.265625,
+          "mean": 1.9453125,
+          "median": 1.9296875000000002,
+          "min": 1.703125,
+          "stddev": 0.16929086419942713,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 3.046875,
+          "mean": 2.5203125,
+          "median": 2.5234375,
+          "min": 1.9687500000000002,
+          "stddev": 0.356689087350205,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 2.6244969,
+          "mean": 2.5492752600000004,
+          "median": 2.5396925,
+          "min": 2.4888008,
+          "stddev": 0.046557814659844675,
+          "unit": "second"
+        }
+      }
+    },
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/io -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.21875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.671875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.546875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.7349567
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.140625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.7890699
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.296875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.609375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.6875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.7507484
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.3125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.703125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.609375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.7348504
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.984375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.53125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.45312500000000006
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.441818
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.0625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.640625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.421875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.5332343
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.03125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.533525
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.15625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.5
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.65625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.5459128
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.171875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.609375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.5625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.7010624
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 1.09375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.671875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.421875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 4.5405846
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 1.3125,
+          "mean": 1.146875,
+          "median": 1.1484375,
+          "min": 0.984375,
+          "stddev": 0.10830328108808361,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 0.703125,
+          "mean": 0.596875,
+          "median": 0.609375,
+          "min": 0.5,
+          "stddev": 0.07576290227486741,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 0.6875,
+          "mean": 0.55,
+          "median": 0.5546875,
+          "min": 0.421875,
+          "stddev": 0.09598041249824535,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 4.7890699,
+          "mean": 4.63057625,
+          "median": 4.6234876,
+          "min": 4.441818,
+          "stddev": 0.12296735379913062,
+          "unit": "second"
+        }
+      }
+    },
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/io -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short -n 4 --dist=load",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.640625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.234375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.0765317
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.0
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 2.0
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.0
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.127304
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.078125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.8593750000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.21875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.0418039
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.859375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.8593750000000002
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.0
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1696116
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.4375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 2.265625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.171875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.2742479
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.0625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.765625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.296875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.421334
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.921875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.140625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.78125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.8940502
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.328125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.9687500000000001
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.359375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.3912993
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.65625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.15625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.5
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.4679974
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.015625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.859375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.15625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.2873921
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 4.4375,
+          "mean": 3.8234375,
+          "median": 3.8984375,
+          "min": 3.015625,
+          "stddev": 0.40411095513794226,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 2.265625,
+          "mean": 1.5515625,
+          "median": 1.703125,
+          "min": 0.859375,
+          "stddev": 0.48283525431817836,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 2.78125,
+          "mean": 2.271875,
+          "median": 2.2265625,
+          "min": 2.0,
+          "stddev": 0.23457167673821527,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 3.421334,
+          "mean": 2.9151572099999994,
+          "median": 3.0591678,
+          "min": 2.2873921,
+          "stddev": 0.3952367811186,
+          "unit": "second"
+        }
+      }
+    },
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/io -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short -n 4 --dist=loadscope",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.859375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.46875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.390625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.2950728
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.015625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.734375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.28125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.613326
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 4.28125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 2.046875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.234375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.6296215
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.078125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.9843750000000001
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.09375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6873617000000003
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.796875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.8125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.9843750000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6182018
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.859375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.03125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.8281250000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6134521
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.96875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.75
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.21875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6796866
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.171875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.046875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.655888
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.7968750000000004
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.9687500000000001
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.8281250000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6210690000000003
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.84375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 1.140625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.703125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5849843
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 4.28125,
+          "mean": 3.2671875,
+          "median": 3.0234375,
+          "min": 2.796875,
+          "stddev": 0.5638222306831293,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 2.046875,
+          "mean": 1.20625,
+          "median": 1.078125,
+          "min": 0.75,
+          "stddev": 0.41697904956697496,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 2.390625,
+          "mean": 2.0609375,
+          "median": 2.0703125,
+          "min": 1.703125,
+          "stddev": 0.2250397823626598,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 3.6296215,
+          "mean": 2.8998663799999997,
+          "median": 2.6677873,
+          "min": 2.5849843,
+          "stddev": 0.43322625372003115,
+          "unit": "second"
+        }
+      }
+    },
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/setup-heavy -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.5
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.09375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.40625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.2038212
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.171875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.34375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1575763
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.5625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.09375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.46875000000000006
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.242577
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.40625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.0625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.34375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1594581
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.40625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.171875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.23437500000000003
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1446263
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.5
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.140625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.359375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.2012808
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.421875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.078125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.34375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.2052782
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.4375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.0625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.375
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1852775
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.515625
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.390625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1863056
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 0.453125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.1875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 0.265625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 3.1612215
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 0.5625,
+          "mean": 0.471875,
+          "median": 0.4765625,
+          "min": 0.40625,
+          "stddev": 0.05402626033287475,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 0.1875,
+          "mean": 0.11875,
+          "median": 0.109375,
+          "min": 0.0625,
+          "stddev": 0.047278357157959236,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 0.46875000000000006,
+          "mean": 0.353125,
+          "median": 0.3515625,
+          "min": 0.23437500000000003,
+          "stddev": 0.06678050177010253,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 3.242577,
+          "mean": 3.18474225,
+          "median": 3.1857915500000002,
+          "min": 3.1446263,
+          "stddev": 0.029714635900970062,
+          "unit": "second"
+        }
+      }
+    },
+    {
+      "command": "\"C:\\Python315\\python.exe\" -m pytest generated/setup-heavy -q -p no:cacheprovider -p xdist -p pytest_cov --tb=short -n 4 --dist=load",
+      "measurements": [
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 3.0
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.9687500000000001
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.03125
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.6213478
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.703125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.890625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.8125000000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5398240000000003
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.59375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.84375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.75
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5036337
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.875
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.0
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5520755
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.71875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.828125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.8906250000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5176223
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.59375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.9687500000000001
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.459625
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.609375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.765625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.8437500000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5482574
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.796875
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.84375
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.9531250000000002
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.5587885
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.8125
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.640625
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 2.171875
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.4695315
+          }
+        },
+        {
+          "exit_code": 0,
+          "time_cpu": {
+            "unit": "second",
+            "value": 2.484375
+          },
+          "time_system": {
+            "unit": "second",
+            "value": 0.828125
+          },
+          "time_user": {
+            "unit": "second",
+            "value": 1.65625
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "value": 2.4656346
+          }
+        }
+      ],
+      "summary": {
+        "time_cpu": {
+          "count": 10,
+          "max": 3.0,
+          "mean": 2.71875,
+          "median": 2.7109375,
+          "min": 2.484375,
+          "stddev": 0.15520483776824312,
+          "unit": "second"
+        },
+        "time_system": {
+          "count": 10,
+          "max": 0.9687500000000001,
+          "mean": 0.8453125,
+          "median": 0.84375,
+          "min": 0.640625,
+          "stddev": 0.09559810351588224,
+          "unit": "second"
+        },
+        "time_user": {
+          "count": 10,
+          "max": 2.171875,
+          "mean": 1.8734375,
+          "median": 1.8671875000000002,
+          "min": 1.625,
+          "stddev": 0.1717092003334902,
+          "unit": "second"
+        },
+        "time_wall_clock": {
+          "count": 10,
+          "max": 2.6213478,
+          "mean": 2.5236340299999998,
+          "median": 2.5287231500000003,
+          "min": 2.459625,
+          "stddev": 0.050865277345684905,
+          "unit": "second"
+        }
+      }
+    }
+  ],
+  "schema_version": 2
+}

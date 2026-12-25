@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "cost_vs_full": 0.473,
+      "mean_seconds": 1.806,
+      "median_seconds": 1.8034,
+      "runs": 5,
+      "selection": "without-slow",
+      "stdev_seconds": 0.0367
+    },
+    {
+      "cost_vs_full": 0.43,
+      "mean_seconds": 1.6598,
+      "median_seconds": 1.6385,
+      "runs": 5,
+      "selection": "fast-xdist",
+      "stdev_seconds": 0.0605
+    },
+    {
+      "cost_vs_full": 0.471,
+      "mean_seconds": 1.8026,
+      "median_seconds": 1.7936,
+      "runs": 5,
+      "selection": "fast-only",
+      "stdev_seconds": 0.0173
+    },
+    {
+      "cost_vs_full": 1.0,
+      "mean_seconds": 3.8291,
+      "median_seconds": 3.8104,
+      "runs": 5,
+      "selection": "full",
+      "stdev_seconds": 0.0624
+    }
+  ]
+}

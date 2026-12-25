@@ -1,0 +1,15 @@
+{
+  "coverage": "7.17.3",
+  "logicalCpus": 32,
+  "machine": "AMD64",
+  "measuredAt": "2026-12-25",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "pytest": "8.3.5",
+  "pytestCov": "4.1.0",
+  "python": "3.15.2",
+  "repetitions": 5,
+  "repetitionsNote": "Median of repeated subprocess runs; configuration order is deterministically shuffled within each repetition, and timing events are kept for repetition 0 of each scaling cell.",
+  "suiteManifest": "data/suite-manifest.json",
+  "xdist": "3.8.0"
+}
