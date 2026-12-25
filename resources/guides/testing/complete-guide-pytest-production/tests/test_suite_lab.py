@@ -226,6 +226,8 @@ def test_github_actions_example_encodes_the_measured_fast_and_full_policy() -> N
     assert document["permissions"] == {"contents": "read"}
     assert "github.run_id" in document["env"]["PYTEST_TESTRUN_ID"]
     assert "github.run_attempt" in document["env"]["PYTEST_TESTRUN_ID"]
+    assert document["jobs"]["fast"]["if"] == "github.event_name == 'pull_request'"
+    assert document["jobs"]["full"]["if"] == "github.event_name != 'pull_request'"
 
     fast_run = next(step["run"] for step in document["jobs"]["fast"]["steps"] if "run" in step and "pytest" in step["run"])
     full_run = next(step["run"] for step in document["jobs"]["full"]["steps"] if "run" in step and "pytest" in step["run"])
