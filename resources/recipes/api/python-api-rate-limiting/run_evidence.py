@@ -199,6 +199,156 @@ def experiment_outage():
     return log
 
 
+def experiment_xff_spoof():
+    """Rotating X-Forwarded-For attack vs three uvicorn trust configurations.
+
+    Simulates rows 4-5 of the failure atlas: 30 requests, each with a distinct
+    spoofed XFF and no API key, against /search (capacity 5 per minute).
+    """
+    import httpx
+
+    scenarios = [
+        ("default (trusts 127.0.0.1,::1)", []),
+        ("forwarded-allow-ips=*", ["--forwarded-allow-ips=*"]),
+        ("hardened (trusts only 10.99.99.99)", ["--forwarded-allow-ips=10.99.99.99"]),
+    ]
+    results = []
+    port = 8231
+    for label, extra in scenarios:
+        flush()
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "uvicorn", "examples.fastapi_example:app",
+             "--host", "127.0.0.1", "--port", str(port)] + extra,
+            cwd=Path(__file__).parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        try:
+            if not _wait_port(port):
+                raise RuntimeError(f"uvicorn did not start for scenario {label}")
+            passed = throttled = 0
+            with httpx.Client() as client:
+                for i in range(30):
+                    r = client.get(
+                        f"http://127.0.0.1:{port}/search",
+                        headers={"X-Forwarded-For": f"203.0.113.{i + 1}"},
+                    )
+                    if r.status_code == 200:
+                        passed += 1
+                    elif r.status_code == 429:
+                        throttled += 1
+            results.append({"config": label, "passed": passed, "throttled": throttled})
+        finally:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+
+    out = {
+        "setup": "30 requests with rotating spoofed X-Forwarded-For, no API key, limit 5 per minute",
+        "nominal_limit": 5,
+        "scenarios": results,
+    }
+    (EVIDENCE / "xff-spoofing.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    return out
+
+
+def experiment_refill_curve():
+    """Burst to zero, then probe once a second: does retry-after count down
+    truthfully, and does success return exactly when it promised?
+
+    Uses the bucket directly (capacity 5, refill 5/minute -> one token per 12s),
+    same numbers as the /search wire capture.
+    """
+    flush()
+    client = redis.Redis.from_url(REDIS_URL, decode_responses=True)
+    bucket = RedisTokenBucket(client, capacity=5, refill_rate=5 / 60, scope="curve")
+
+    for _ in range(5):
+        assert bucket.check("probe").allowed
+    t0 = time.monotonic()
+    probes = []
+    while time.monotonic() - t0 < 27:
+        d = bucket.check("probe")
+        probes.append({
+            "t": round(time.monotonic() - t0, 2),
+            "allowed": d.allowed,
+            "retry_after": d.retry_after,
+        })
+        time.sleep(max(0.0, 1.0 - (time.monotonic() - t0 - probes[-1]["t"])))
+
+    first_success = next((p["t"] for p in probes if p["allowed"]), None)
+    first_promise = probes[0]["retry_after"]
+    out = {
+        "setup": "capacity 5 drained, refill 5 tokens/minute (1 token per 12s), one probe per second",
+        "first_retry_after_promise": first_promise,
+        "first_success_at_s": first_success,
+        "probes": probes,
+    }
+    (EVIDENCE / "refill-curve.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    return out
+
+
+async def _instrumented_naive(client, key, capacity, events, idx, t0):
+    start_read = time.perf_counter() - t0
+    data = await client.hgetall(key)
+    end_read = time.perf_counter() - t0
+    tokens = float(data.get("tokens", capacity))
+    if tokens >= 1:
+        tokens -= 1
+        start_write = time.perf_counter() - t0
+        await client.hset(key, mapping={"tokens": tokens, "ts": time.time()})
+        end_write = time.perf_counter() - t0
+        events.append({"i": idx, "read": [round(start_read * 1000, 2), round(end_read * 1000, 2)],
+                       "write": [round(start_write * 1000, 2), round(end_write * 1000, 2)], "allowed": True})
+    else:
+        events.append({"i": idx, "read": [round(start_read * 1000, 2), round(end_read * 1000, 2)],
+                       "write": None, "allowed": False})
+
+
+async def _instrumented_atomic(client, capacity, events, idx, t0):
+    bucket = AsyncRedisTokenBucket(client, capacity=capacity, refill_rate=0.01, scope="trace")
+    start = time.perf_counter() - t0
+    decision = await bucket.check("same-client")
+    end = time.perf_counter() - t0
+    events.append({"i": idx, "op": [round(start * 1000, 2), round(end * 1000, 2)], "allowed": decision.allowed})
+
+
+def experiment_race_timeline():
+    """One trial of the race, instrumented: when does each request read and
+    write the balance? The naive limiter's reads all land before the writes
+    catch up; the atomic one is a single serialized operation per request.
+    """
+
+    async def run():
+        client = aioredis.Redis.from_url(REDIS_URL, decode_responses=True, max_connections=300)
+        await client.flushdb()
+
+        naive_events = []
+        t0 = time.perf_counter()
+        await asyncio.gather(*(_instrumented_naive(client, "rl:trace-naive", 10, naive_events, i, t0) for i in range(200)))
+
+        await client.flushdb()
+        atomic_events = []
+        t0 = time.perf_counter()
+        await asyncio.gather(*(_instrumented_atomic(client, 10, atomic_events, i, t0) for i in range(200)))
+
+        await client.aclose()
+        return naive_events, atomic_events
+
+    naive_events, atomic_events = asyncio.run(run())
+    naive_allowed = sum(1 for e in naive_events if e["allowed"])
+    atomic_allowed = sum(1 for e in atomic_events if e["allowed"])
+    out = {
+        "setup": "one trial, 200 concurrent requests on one key, capacity 10, timings in ms from trial start",
+        "naive_allowed": naive_allowed,
+        "atomic_allowed": atomic_allowed,
+        "naive": sorted(naive_events, key=lambda e: e["read"][0]),
+        "atomic": sorted(atomic_events, key=lambda e: e["op"][0]),
+    }
+    (EVIDENCE / "race-timeline.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    return out
+
+
 def write_manifest():
     from importlib.metadata import version as pkg_version
 
@@ -241,6 +391,14 @@ def main():
     print("== outage ==")
     for line in experiment_outage():
         print(line)
+    print("== xff spoof ==")
+    print(json.dumps(experiment_xff_spoof(), indent=2))
+    print("== refill curve ==")
+    curve = experiment_refill_curve()
+    print(json.dumps({k: curve[k] for k in ("first_retry_after_promise", "first_success_at_s")}, indent=2))
+    print("== race timeline ==")
+    tl = experiment_race_timeline()
+    print(json.dumps({k: tl[k] for k in ("naive_allowed", "atomic_allowed")}, indent=2))
     write_manifest()
     print("evidence written to", EVIDENCE)
 

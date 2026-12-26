@@ -13,7 +13,18 @@
     "https://datatracker.ietf.org/doc/html/rfc6585#section-4"
   ],
   "language": "bilingual",
-  "tags": ["rate-limiting", "token-bucket", "redis", "lua", "python", "flask", "fastapi", "api", "pytest", "docker"],
+  "tags": [
+    "rate-limiting",
+    "token-bucket",
+    "redis",
+    "lua",
+    "python",
+    "flask",
+    "fastapi",
+    "api",
+    "pytest",
+    "docker"
+  ],
   "files": [
     "token_bucket_redis.py",
     "memory_bucket.py",
@@ -22,6 +33,7 @@
     "examples/fastapi_example.py",
     "test_rate_limiting.py",
     "run_evidence.py",
+    "render_svgs.py",
     "docker-compose.yml",
     "requirements.txt",
     "evidence/manifest.json",
@@ -29,6 +41,13 @@
     "evidence/race.json",
     "evidence/multiworker.json",
     "evidence/outage.txt",
+    "evidence/race-timeline-mobile.svg",
+    "evidence/race-timeline.svg",
+    "evidence/refill-countdown-mobile.svg",
+    "evidence/refill-countdown.svg",
+    "evidence/race-timeline.json",
+    "evidence/refill-curve.json",
+    "evidence/xff-spoofing.json",
     "README.md",
     "README.es.md"
   ]

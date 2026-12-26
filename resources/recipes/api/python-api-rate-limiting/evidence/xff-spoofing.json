@@ -1,0 +1,21 @@
+{
+  "setup": "30 requests with rotating spoofed X-Forwarded-For, no API key, limit 5 per minute",
+  "nominal_limit": 5,
+  "scenarios": [
+    {
+      "config": "default (trusts 127.0.0.1,::1)",
+      "passed": 30,
+      "throttled": 0
+    },
+    {
+      "config": "forwarded-allow-ips=*",
+      "passed": 30,
+      "throttled": 0
+    },
+    {
+      "config": "hardened (trusts only 10.99.99.99)",
+      "passed": 5,
+      "throttled": 25
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "setup": "capacity 5 drained, refill 5 tokens/minute (1 token per 12s), one probe per second",
+  "first_retry_after_promise": 12,
+  "first_success_at_s": 12.0,
+  "probes": [
+    {
+      "t": 0.0,
+      "allowed": false,
+      "retry_after": 12
+    },
+    {
+      "t": 1.0,
+      "allowed": false,
+      "retry_after": 11
+    },
+    {
+      "t": 2.0,
+      "allowed": false,
+      "retry_after": 10
+    },
+    {
+      "t": 3.0,
+      "allowed": false,
+      "retry_after": 9
+    },
+    {
+      "t": 4.0,
+      "allowed": false,
+      "retry_after": 8
+    },
+    {
+      "t": 5.0,
+      "allowed": false,
+      "retry_after": 7
+    },
+    {
+      "t": 6.0,
+      "allowed": false,
+      "retry_after": 6
+    },
+    {
+      "t": 7.0,
+      "allowed": false,
+      "retry_after": 5
+    },
+    {
+      "t": 8.0,
+      "allowed": false,
+      "retry_after": 4
+    },
+    {
+      "t": 9.0,
+      "allowed": false,
+      "retry_after": 3
+    },
+    {
+      "t": 10.0,
+      "allowed": false,
+      "retry_after": 2
+    },
+    {
+      "t": 11.0,
+      "allowed": false,
+      "retry_after": 1
+    },
+    {
+      "t": 12.0,
+      "allowed": true,
+      "retry_after": 0
+    },
+    {
+      "t": 13.0,
+      "allowed": false,
+      "retry_after": 11
+    },
+    {
+      "t": 14.0,
+      "allowed": false,
+      "retry_after": 10
+    },
+    {
+      "t": 15.0,
+      "allowed": false,
+      "retry_after": 9
+    },
+    {
+      "t": 16.0,
+      "allowed": false,
+      "retry_after": 8
+    },
+    {
+      "t": 17.0,
+      "allowed": false,
+      "retry_after": 7
+    },
+    {
+      "t": 18.0,
+      "allowed": false,
+      "retry_after": 6
+    },
+    {
+      "t": 19.0,
+      "allowed": false,
+      "retry_after": 5
+    },
+    {
+      "t": 20.0,
+      "allowed": false,
+      "retry_after": 4
+    },
+    {
+      "t": 21.0,
+      "allowed": false,
+      "retry_after": 3
+    },
+    {
+      "t": 22.0,
+      "allowed": false,
+      "retry_after": 2
+    },
+    {
+      "t": 23.0,
+      "allowed": false,
+      "retry_after": 1
+    },
+    {
+      "t": 24.0,
+      "allowed": true,
+      "retry_after": 0
+    },
+    {
+      "t": 25.0,
+      "allowed": false,
+      "retry_after": 11
+    },
+    {
+      "t": 26.0,
+      "allowed": false,
+      "retry_after": 10
+    }
+  ]
+}

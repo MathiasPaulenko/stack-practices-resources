@@ -1,7 +1,7 @@
 {
   "setup": "capacity 10, refill 0.01/s, 200 concurrent requests on one key, 20 trials each",
   "naive_allowed_per_trial": [
-    200,
+    128,
     200,
     200,
     200,
@@ -44,7 +44,7 @@
     10,
     10
   ],
-  "naive_min": 200,
+  "naive_min": 128,
   "naive_max": 200,
   "atomic_min": 10,
   "atomic_max": 10,

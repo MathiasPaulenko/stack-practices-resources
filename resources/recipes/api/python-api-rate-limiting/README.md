@@ -15,7 +15,10 @@ and transcript shown on the page.
   multiplication, not recommended for production.
 - `naive_bucket.py` — the broken read-modify-write limiter, only for the race experiment.
 - `run_evidence.py` — evidence harness: burst/headers transcript, race matrix,
-  multiworker comparison, Redis outage drill.
+  multiworker comparison, Redis outage drill, XFF spoofing under three uvicorn
+  proxy configurations, retry-after countdown probes, race interleaving timeline.
+- `render_svgs.py` — renders the refill-countdown and race-timeline SVG figures
+  (desktop + mobile) from the measured JSON in `evidence/`.
 - `test_rate_limiting.py` — pytest suite (integration tests skip when Redis is down).
 - `evidence/` — outputs of the last harness run, with `manifest.json` (versions, date).
 
@@ -26,6 +29,7 @@ pip install -r requirements.txt
 docker compose up -d redis
 python -m pytest test_rate_limiting.py -q
 python run_evidence.py
+python render_svgs.py   # optional: rebuild the SVG figures
 ```
 
 `run_evidence.py` pauses and unpauses the Redis container for the outage drill;

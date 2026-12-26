@@ -15,7 +15,11 @@ número y transcripción que muestra la página.
   la multiplicación por workers, no es recomendable en producción.
 - `naive_bucket.py` — el limitador roto de read-modify-write, solo para el experimento de carrera.
 - `run_evidence.py` — harness de evidencia: transcripción de ráfaga/headers, matriz
-  de carrera, comparación multiworker, simulacro de caída de Redis.
+  de carrera, comparación multiworker, simulacro de caída de Redis, spoofing de XFF
+  bajo tres configuraciones de proxy de uvicorn, sondas de cuenta atrás de retry-after,
+  timeline de entrelazado de la carrera.
+- `render_svgs.py` — renderiza las figuras SVG refill-countdown y race-timeline
+  (desktop + mobile) a partir del JSON medido en `evidence/`.
 - `test_rate_limiting.py` — suite pytest (los tests de integración se saltan si Redis no responde).
 - `evidence/` — salidas de la última corrida del harness, con `manifest.json` (versiones, fecha).
 
@@ -26,6 +30,7 @@ pip install -r requirements.txt
 docker compose up -d redis
 python -m pytest test_rate_limiting.py -q
 python run_evidence.py
+python render_svgs.py   # opcional: regenerar las figuras SVG
 ```
 
 `run_evidence.py` pausa y reanuda el contenedor de Redis para el simulacro de
