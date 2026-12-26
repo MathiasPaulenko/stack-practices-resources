@@ -12,7 +12,7 @@
       "api/Dockerfile": "34e95567837662e3657f5b5cfbba23720bcdfca388968de1817b88b52eca46fa",
       "docker-compose.yml": "20a3a73300d4be4dbab7bb68216d9ee2d964449503fa34d4e2e7ff2a8833d96e",
       "api/server.js": "3a2af81eef1969ee8c7f84ff2f2f116df4ed1ed09bb3adee035def09420027e4",
-      "suite.js": "467dea7012becfb55bec2ff7e2d5fea905f11f71a3f55e360d201c8e45199544",
+      "suite.js": "d55709edbb7445a16b558a98c905dabe2f1ec68417e1acdae3ff76137451a245",
       "traffic-mix.json": "ad28825690b4b63b2490b61cc026456ec40652ffdef960c58de67ed1c5dae889",
       "users.csv": "b5802843b017e13f55b67fc0e5504a158baf254e07a8f2352cfa646aba041dad",
       "lib/auth.js": "72ebcbda2e22249afe0d392853e03ade074c3a6c4822d326611dfdcd03a817ac",
@@ -48,17 +48,17 @@
       "endpointRates": [
         {
           "endpoint": "product_list",
-          "observedRatePerSecond": 7.999520028798272,
+          "observedRatePerSecond": 7.997376860389792,
           "targetRatePerSecond": 8
         },
         {
           "endpoint": "product_detail",
-          "observedRatePerSecond": 4.999775010124544,
+          "observedRatePerSecond": 5.0002750151258315,
           "targetRatePerSecond": 5
         },
         {
           "endpoint": "cart_write",
-          "observedRatePerSecond": 2.000392076847062,
+          "observedRatePerSecond": 1.999930002449914,
           "targetRatePerSecond": 2
         },
         {
@@ -70,8 +70,8 @@
     },
     "writeSafety": {
       "writeCounts": {
-        "cart_write": 40,
-        "checkout_write": 21
+        "cart_write": 41,
+        "checkout_write": 20
       },
       "totalWrites": 61,
       "writeAttempts": 61,
@@ -100,7 +100,7 @@
     "thresholdProbe": {
       "exitCode": 99,
       "thresholdP95Ms": 450,
-      "observedP95Ms": 651.4961185,
+      "observedP95Ms": 651.6197804999999,
       "iterations": 11,
       "degradedServerDelayMs": 650
     }

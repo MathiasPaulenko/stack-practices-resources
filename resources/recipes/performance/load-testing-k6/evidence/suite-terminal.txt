@@ -162,16 +162,16 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
     ✓ 'count==0' count=0
 
     http_req_duration{endpoint:cart_write}
-    ✓ 'p(95)<350' p(95)=52.32ms
+    ✓ 'p(95)<350' p(95)=51.74ms
 
     http_req_duration{endpoint:checkout_write}
-    ✓ 'p(95)<450' p(95)=81.79ms
+    ✓ 'p(95)<450' p(95)=81.61ms
 
     http_req_duration{endpoint:product_detail}
-    ✓ 'p(95)<300' p(95)=36.9ms
+    ✓ 'p(95)<300' p(95)=36.5ms
 
     http_req_duration{endpoint:product_list}
-    ✓ 'p(95)<250' p(95)=26.9ms
+    ✓ 'p(95)<250' p(95)=26.3ms
 
     http_req_failed
     ✓ 'rate===0' rate=0.00%
@@ -179,7 +179,7 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 646     32.144568/s
+    checks_total.......: 646     32.203951/s
     checks_succeeded...: 100.00% 646 out of 646
     checks_failed......: 0.00%   0 out of 646
 
@@ -193,29 +193,29 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
     ✓ checkout_write contract
 
     CUSTOM
-    applied_cart_write.................: 40     1.990376/s
-    applied_checkout_write.............: 21     1.044947/s
-    applied_product_detail.............: 101    5.025699/s
-    applied_product_list...............: 161    8.011262/s
+    applied_cart_write.................: 41     2.043904/s
+    applied_checkout_write.............: 20     0.997026/s
+    applied_product_detail.............: 101    5.034983/s
+    applied_product_list...............: 161    8.026062/s
     contract_failures_cart_write.......: 0      0/s
     contract_failures_checkout_write...: 0      0/s
     contract_failures_product_detail...: 0      0/s
     contract_failures_product_list.....: 0      0/s
 
     HTTP
-    http_req_duration..................: avg=34.54ms min=420.75µs med=27.12ms max=82.46ms p(90)=51.31ms p(95)=80.63ms
-      { endpoint:cart_write }..........: avg=51.14ms min=50.17ms  med=50.98ms max=54.11ms p(90)=51.72ms p(95)=52.32ms
-      { endpoint:checkout_write }......: avg=81.16ms min=80.17ms  med=81.11ms max=82.46ms p(90)=81.69ms p(95)=81.79ms
-      { endpoint:product_detail }......: avg=35.98ms min=34.82ms  med=35.96ms max=38.16ms p(90)=36.55ms p(95)=36.9ms 
-      { endpoint:product_list }........: avg=25.94ms min=24.81ms  med=25.95ms max=28.06ms p(90)=26.48ms p(95)=26.9ms 
-      { expected_response:true }.......: avg=34.54ms min=420.75µs med=27.12ms max=82.46ms p(90)=51.31ms p(95)=80.63ms
+    http_req_duration..................: avg=34.31ms min=309.59µs med=26.42ms max=81.69ms p(90)=51.36ms p(95)=80.49ms
+      { endpoint:cart_write }..........: avg=50.98ms min=49.99ms  med=50.92ms max=51.76ms p(90)=51.64ms p(95)=51.74ms
+      { endpoint:checkout_write }......: avg=81.09ms min=80.39ms  med=81.2ms  max=81.69ms p(90)=81.54ms p(95)=81.61ms
+      { endpoint:product_detail }......: avg=35.82ms min=34.9ms   med=35.95ms max=36.88ms p(90)=36.29ms p(95)=36.5ms 
+      { endpoint:product_list }........: avg=25.82ms min=24.79ms  med=25.94ms max=26.74ms p(90)=26.21ms p(95)=26.3ms 
+      { expected_response:true }.......: avg=34.31ms min=309.59µs med=26.42ms max=81.69ms p(90)=51.36ms p(95)=80.49ms
     http_req_failed....................: 0.00%  0 out of 335
-    http_reqs..........................: 335    16.669397/s
+    http_reqs..........................: 335    16.700192/s
 
     EXECUTION
     dropped_iterations.................: 0      0/s
-    iteration_duration.................: avg=36.12ms min=25.1ms   med=35.02ms max=82.83ms p(90)=51.8ms  p(95)=80.94ms
-    iterations.........................: 323    16.072284/s
+    iteration_duration.................: avg=35.85ms min=25.07ms  med=35.1ms  max=81.98ms p(90)=51.78ms p(95)=80.85ms
+    iterations.........................: 323    16.101976/s
     vus................................: 0      min=0        max=0 
     vus_max............................: 11     min=11       max=11
 
@@ -234,5 +234,5 @@ product_list   ✓ [ 100% ] 0/4 VUs  20s  8.00 iters/s
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-f492a5d85662 Creating 
- Container load-testing-k6-k6-run-f492a5d85662 Created 
+ Container load-testing-k6-k6-run-76d1b1e9b3e3 Creating 
+ Container load-testing-k6-k6-run-76d1b1e9b3e3 Created 

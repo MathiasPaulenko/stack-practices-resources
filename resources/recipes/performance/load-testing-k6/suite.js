@@ -4,7 +4,7 @@ import { cartWrite, checkoutWrite, productDetail, productList } from './lib/endp
 
 const users = new SharedArray('load-test users', () =>
   open('./users.csv')
-    .split('\n')
+    .split(/\r?\n/)
     .slice(1)
     .filter(Boolean)
     .map((line) => {
