@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +88,65 @@ def verify_gate_workflow() -> None:
     xml_pos = gate_job.index("python -m coverage xml -o coverage.xml")
     if not combine_pos < report_pos < xml_pos:
         raise RuntimeError("coverage-gate.yml reports before combining raw coverage data")
+
+
+def verify_ci_timeline_evidence() -> None:
+    timeline_path = EVIDENCE / "github-actions-python-gate-jobs.json"
+    data = json.loads(timeline_path.read_text(encoding="utf-8"))
+    require_equal(data["run"]["id"], 51874910796, "CI timeline run id")
+    require_equal(data["run"]["conclusion"], "success", "CI timeline run conclusion")
+    require_equal(len(data["jobs"]), 3, "CI timeline job count")
+
+    def parse_ts(value: str) -> datetime:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+    jobs = {job["name"]: job for job in data["jobs"]}
+    expected = {
+        "Python shard (standard)": ("2026-12-26T01:04:29Z", "2026-12-26T01:04:41Z", 12),
+        "Python shard (express)": ("2026-12-26T01:04:29Z", "2026-12-26T01:04:42Z", 13),
+        "Merge raw data and enforce gate": ("2026-12-26T01:04:47Z", "2026-12-26T01:04:59Z", 12),
+    }
+    require_equal(set(jobs), set(expected), "CI timeline job names")
+    for name, (started, completed, duration) in expected.items():
+        job = jobs[name]
+        require_equal(job["startedAt"], started, f"{name} startedAt")
+        require_equal(job["completedAt"], completed, f"{name} completedAt")
+        require_equal(job["durationSeconds"], duration, f"{name} duration")
+        require_equal(
+            int((parse_ts(job["completedAt"]) - parse_ts(job["startedAt"])).total_seconds()),
+            duration,
+            f"{name} recomputed duration",
+        )
+
+    shard_end = max(parse_ts(jobs[name]["completedAt"]) for name in ("Python shard (standard)", "Python shard (express)"))
+    gate_start = parse_ts(jobs["Merge raw data and enforce gate"]["startedAt"])
+    if gate_start < shard_end:
+        raise RuntimeError("CI timeline gate started before both shards finished")
+
+    run([sys.executable, str(ROOT / "scripts" / "render_ci_timeline.py")], ROOT)
+    figure_sizes = {
+        "measure-test-coverage-ci-timeline.svg": (760, 350),
+        "measure-test-coverage-ci-timeline.es.svg": (760, 350),
+        "measure-test-coverage-ci-timeline-mobile.svg": (360, 520),
+        "measure-test-coverage-ci-timeline-mobile.es.svg": (360, 520),
+    }
+    for filename, (width, height) in figure_sizes.items():
+        content = (ROOT / "figures" / filename).read_text(encoding="utf-8")
+        ET.fromstring(content)
+        required = f'width="{width}" height="{height}"'
+        if required not in content or "51874910796" not in content:
+            raise RuntimeError(f"{filename} is stale or missing its measured-run metadata")
+        for entity in ("&rarr;", "&middot;", "&nbsp;"):
+            if entity in content:
+                raise RuntimeError(f"{filename} contains named HTML entity {entity}")
+
+    for filename in (
+        "measure-test-coverage-html-branch-report.webp",
+        "measure-test-coverage-html-branch-report-mobile.webp",
+    ):
+        payload = (ROOT / "figures" / filename).read_bytes()
+        if len(payload) < 5_000 or not payload.startswith(b"RIFF") or payload[8:12] != b"WEBP":
+            raise RuntimeError(f"{filename} is missing or is not a valid WebP capture")
 
 
 def require_equal(actual: object, expected: object, label: str) -> None:
@@ -726,6 +785,7 @@ def main() -> None:
     EVIDENCE.mkdir(exist_ok=True)
 
     verify_gate_workflow()
+    verify_ci_timeline_evidence()
     python_result = verify_python()
     python_result["failureModes"] = verify_python_failure_modes(python_executable())
     python_result["subprocess"] = verify_python_subprocess(python_executable())

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "id": 51874910796,
+    "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/51874910796",
+    "conclusion": "success",
+    "createdAt": "2026-12-26T01:04:21Z",
+    "updatedAt": "2026-12-26T01:04:59Z",
+    "captureCommand": "gh run view 51874910796 --repo mathiaspaulenko/stack-practices-resources --json jobs,conclusion,createdAt,updatedAt"
+  },
+  "jobs": [
+    {
+      "name": "Python shard (standard)",
+      "conclusion": "success",
+      "startedAt": "2026-12-26T01:04:29Z",
+      "completedAt": "2026-12-26T01:04:41Z",
+      "durationSeconds": 12,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/51874910796/job/160380492380"
+    },
+    {
+      "name": "Python shard (express)",
+      "conclusion": "success",
+      "startedAt": "2026-12-26T01:04:29Z",
+      "completedAt": "2026-12-26T01:04:42Z",
+      "durationSeconds": 13,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/51874910796/job/160380492759"
+    },
+    {
+      "name": "Merge raw data and enforce gate",
+      "conclusion": "success",
+      "startedAt": "2026-12-26T01:04:47Z",
+      "completedAt": "2026-12-26T01:04:59Z",
+      "durationSeconds": 12,
+      "url": "https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/51874910796/job/160380611849"
+    }
+  ]
+}

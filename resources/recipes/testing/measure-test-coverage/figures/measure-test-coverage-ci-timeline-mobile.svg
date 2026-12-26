@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520" role="img">
+<title>Real CI run: parallel shards, one downstream gate</title>
+<rect width="360" height="520" fill="#ffffff"/>
+<text x="22.0" y="32.0" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#172033" text-anchor="start">Real CI run:</text>
+<text x="22.0" y="53.0" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#172033" text-anchor="start">parallel shards, one downstream gate</text>
+<text x="22.0" y="74.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">Run 51874910796 · UTC times</text>
+<text x="26.0" y="112.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="750" fill="#172033" text-anchor="start">queue + runner</text>
+<text x="26.0" y="128.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">run created before jobs start</text>
+<text x="330.0" y="128.0" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="750" fill="#172033" text-anchor="end">8 s</text>
+<rect x="26.0" y="137.0" width="304.0" height="24" rx="7" fill="#f7f9fc" stroke="#d8e0ea"/>
+<rect x="26.0" y="137.0" width="64.0" height="24" rx="7" fill="#8a94a6"/>
+<text x="26.0" y="194.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="750" fill="#172033" text-anchor="start">Python shard (standard)</text>
+<text x="26.0" y="210.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">uploads .coverage.standard</text>
+<text x="330.0" y="210.0" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="750" fill="#172033" text-anchor="end">12 s</text>
+<rect x="26.0" y="219.0" width="304.0" height="24" rx="7" fill="#f7f9fc" stroke="#d8e0ea"/>
+<rect x="90.0" y="219.0" width="96.0" height="24" rx="7" fill="#2563eb"/>
+<text x="26.0" y="276.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="750" fill="#172033" text-anchor="start">Python shard (express)</text>
+<text x="26.0" y="292.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">uploads .coverage.express</text>
+<text x="330.0" y="292.0" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="750" fill="#172033" text-anchor="end">13 s</text>
+<rect x="26.0" y="301.0" width="304.0" height="24" rx="7" fill="#f7f9fc" stroke="#d8e0ea"/>
+<rect x="90.0" y="301.0" width="104.0" height="24" rx="7" fill="#0f766e"/>
+<text x="26.0" y="386.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="750" fill="#172033" text-anchor="start">merge + gate</text>
+<text x="26.0" y="402.0" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">combine, report, and XML</text>
+<text x="330.0" y="402.0" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="750" fill="#172033" text-anchor="end">12 s</text>
+<rect x="26.0" y="411.0" width="304.0" height="24" rx="7" fill="#f7f9fc" stroke="#d8e0ea"/>
+<rect x="234.0" y="411.0" width="96.0" height="24" rx="7" fill="#15803d"/>
+<line x1="90.0" y1="342.0" x2="186.0" y2="342.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="90.0" y1="337.0" x2="90.0" y2="347.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="186.0" y1="337.0" x2="186.0" y2="347.0" stroke="#2563eb" stroke-width="2"/>
+<text x="138.0" y="363.0" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">12 s of real shard overlap</text>
+<line x1="194.0" y1="360.0" x2="194.0" y2="372.0" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="234.0" y1="360.0" x2="234.0" y2="372.0" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="180.0" y="379.0" font-family="Inter, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#b45309" text-anchor="middle">the gate waits for both shards</text>
+<line x1="26.0" y1="466.0" x2="330.0" y2="466.0" stroke="#d8e0ea" stroke-width="1"/>
+<line x1="26.0" y1="466.0" x2="26.0" y2="471.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="26.0" y="482.0" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">0</text>
+<line x1="106.0" y1="466.0" x2="106.0" y2="471.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="106.0" y="482.0" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">10</text>
+<line x1="186.0" y1="466.0" x2="186.0" y2="471.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="186.0" y="482.0" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">20</text>
+<line x1="266.0" y1="466.0" x2="266.0" y2="471.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="266.0" y="482.0" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">30</text>
+<line x1="330.0" y1="466.0" x2="330.0" y2="471.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="330.0" y="482.0" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="middle">38</text>
+<text x="330.0" y="497.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="end">seconds since run creation</text>
+<text x="22.0" y="506.0" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="400" fill="#5d6b82" text-anchor="start">Source: github-actions-python-gate-jobs.json</text>
+</svg>
