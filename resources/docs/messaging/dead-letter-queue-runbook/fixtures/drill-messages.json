@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ord-1001",
+    "key": "order-1001",
+    "schema_version": 2,
+    "payload": {
+      "type": "order.created",
+      "order_id": "ord-1001",
+      "customer_id": "cus-481",
+      "total": 129.90,
+      "currency": "EUR",
+      "created_at": "2026-12-26T09:00:00Z",
+      "failure": {
+        "category": "transient_outage",
+        "error": "payments API timeout after 5s",
+        "consumer_version": "orders-consumer-2.3.9"
+      }
+    }
+  },
+  {
+    "id": "ord-1002",
+    "key": "order-1002",
+    "schema_version": 2,
+    "payload": {
+      "type": "order.created",
+      "order_id": "ord-1002",
+      "customer_id": "cus-933",
+      "total": 42.50,
+      "currency": "EUR",
+      "created_at": "2026-12-26T09:00:12Z",
+      "failure": {
+        "category": "schema_mismatch_fixed",
+        "error": "missing required field shipping_method in consumer 2.3.9; fixed in 2.4.1",
+        "consumer_version": "orders-consumer-2.3.9"
+      }
+    }
+  },
+  {
+    "id": "ord-1003",
+    "key": "order-1003",
+    "schema_version": 2,
+    "payload": {
+      "type": "order.created",
+      "order_id": "ord-1003",
+      "customer_id": "cus-117",
+      "total": "not-a-number",
+      "currency": "EUR",
+      "created_at": "2026-12-26T09:00:19Z",
+      "failure": {
+        "category": "poison_payload",
+        "error": "total is not numeric; producer contract violation",
+        "consumer_version": "orders-consumer-2.4.1"
+      }
+    }
+  },
+  {
+    "id": "ord-1004",
+    "key": "order-1004",
+    "schema_version": 2,
+    "payload": {
+      "type": "inventory.updated",
+      "order_id": "ord-1004",
+      "sku": "sku-8842",
+      "quantity": 3,
+      "superseded_by": "evt-9918",
+      "created_at": "2026-12-26T09:00:31Z",
+      "failure": {
+        "category": "superseded_event",
+        "error": "newer inventory event evt-9918 already applied",
+        "consumer_version": "inventory-consumer-1.8.0"
+      }
+    }
+  },
+  {
+    "id": "ord-1005",
+    "key": "order-1005",
+    "schema_version": 2,
+    "payload": {
+      "type": "order.created",
+      "order_id": "ord-1005",
+      "customer_id": "cus-220",
+      "total": 980.00,
+      "currency": "EUR",
+      "created_at": "2026-12-26T09:00:44Z",
+      "failure": {
+        "category": "business_rejection",
+        "error": "fraud review rejected the order; replay cannot change the outcome",
+        "consumer_version": "orders-consumer-2.4.1"
+      }
+    }
+  },
+  {
+    "id": "ord-1006",
+    "key": "order-1006",
+    "schema_version": 2,
+    "payload": {
+      "type": "payment.capture.requested",
+      "order_id": "ord-1006",
+      "customer_id": "cus-775",
+      "total": 75.25,
+      "currency": "EUR",
+      "created_at": "2026-12-26T09:01:02Z",
+      "failure": {
+        "category": "duplicate_risk",
+        "error": "consumer crashed after capture attempt before committing; provider state unknown",
+        "consumer_version": "payments-consumer-3.1.2"
+      }
+    }
+  }
+]

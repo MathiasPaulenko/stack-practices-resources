@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Drill de replay DLQ: el trabajo cierra antes que la retención de Kafka</title>
+<desc id="desc">Backlog de 6 mensajes por broker · medido el 2026-12-26 · RabbitMQ 4.4.1, Kafka 4.4.0, LocalStack SQS 4.11.1</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.small{letter-spacing:.01em}</style>
+<text x="34" y="36" font-size="24" fill="#172033" text-anchor="start" font-weight="650">Drill de replay DLQ: el trabajo cierra antes que la retención de Kafka</text>
+<text x="34" y="61" font-size="13" fill="#667085" text-anchor="start" font-weight="400">Backlog de 6 mensajes por broker · medido el 2026-12-26 · RabbitMQ 4.4.1, Kafka 4.4.0, LocalStack SQS 4.11.1</text>
+<text x="82" y="90" font-size="14" fill="#172033" text-anchor="start" font-weight="650">Trabajo operativo sin resolver</text>
+<line x1="82" y1="253.0" x2="908" y2="253.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="257.0" font-size="11" fill="#667085" text-anchor="end" font-weight="400">0</text>
+<line x1="82" y1="212.7" x2="908" y2="212.7" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="216.66666666666669" font-size="11" fill="#667085" text-anchor="end" font-weight="400">2</text>
+<line x1="82" y1="172.3" x2="908" y2="172.3" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="176.33333333333334" font-size="11" fill="#667085" text-anchor="end" font-weight="400">4</text>
+<line x1="82" y1="132.0" x2="908" y2="132.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="136.0" font-size="11" fill="#667085" text-anchor="end" font-weight="400">6</text>
+<line x1="82.0" y1="253.0" x2="82.0" y2="258.0" stroke="#667085"/>
+<text x="82.0" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">detección</text>
+<line x1="219.7" y1="253.0" x2="219.7" y2="258.0" stroke="#667085"/>
+<text x="219.66666666666666" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">inspección</text>
+<line x1="357.3" y1="253.0" x2="357.3" y2="258.0" stroke="#667085"/>
+<text x="357.3333333333333" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">exportación</text>
+<line x1="495.0" y1="253.0" x2="495.0" y2="258.0" stroke="#667085"/>
+<text x="495.0" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">canary</text>
+<line x1="632.7" y1="253.0" x2="632.7" y2="258.0" stroke="#667085"/>
+<text x="632.6666666666666" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">batch</text>
+<line x1="770.3" y1="253.0" x2="770.3" y2="258.0" stroke="#667085"/>
+<text x="770.3333333333334" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">descarte</text>
+<line x1="908.0" y1="253.0" x2="908.0" y2="258.0" stroke="#667085"/>
+<text x="908.0" y="272.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">cierre</text>
+<polyline points="82.0,132.0 219.7,132.0 357.3,132.0 495.0,152.2 632.7,172.3 770.3,232.8 908.0,232.8" fill="none" stroke="#147d64" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="132.0" r="4" fill="#147d64"/>
+<circle cx="219.7" cy="132.0" r="4" fill="#147d64"/>
+<circle cx="357.3" cy="132.0" r="4" fill="#147d64"/>
+<circle cx="495.0" cy="152.2" r="4" fill="#147d64"/>
+<circle cx="632.7" cy="172.3" r="4" fill="#147d64"/>
+<circle cx="770.3" cy="232.8" r="4" fill="#147d64"/>
+<circle cx="908.0" cy="232.8" r="4" fill="#147d64"/>
+<line x1="357.3" y1="116" x2="357.3" y2="245" stroke="#2358d6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="365.3333333333333" y="126" font-size="11" fill="#2358d6" text-anchor="start" font-weight="400">exportar cambia la custodia; no resuelve el trabajo</text>
+<text x="82" y="309" font-size="14" fill="#172033" text-anchor="start" font-weight="650">Registros visibles en el broker</text>
+<line x1="82" y1="472.0" x2="908" y2="472.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="476.0" font-size="11" fill="#667085" text-anchor="end" font-weight="400">0</text>
+<line x1="82" y1="431.7" x2="908" y2="431.7" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="435.6666666666667" font-size="11" fill="#667085" text-anchor="end" font-weight="400">2</text>
+<line x1="82" y1="391.3" x2="908" y2="391.3" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="395.33333333333337" font-size="11" fill="#667085" text-anchor="end" font-weight="400">4</text>
+<line x1="82" y1="351.0" x2="908" y2="351.0" stroke="#d8dee9" stroke-width="1"/>
+<text x="72" y="355.0" font-size="11" fill="#667085" text-anchor="end" font-weight="400">6</text>
+<line x1="82.0" y1="472.0" x2="82.0" y2="477.0" stroke="#667085"/>
+<text x="82.0" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">detección</text>
+<line x1="219.7" y1="472.0" x2="219.7" y2="477.0" stroke="#667085"/>
+<text x="219.66666666666666" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">inspección</text>
+<line x1="357.3" y1="472.0" x2="357.3" y2="477.0" stroke="#667085"/>
+<text x="357.3333333333333" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">exportación</text>
+<line x1="495.0" y1="472.0" x2="495.0" y2="477.0" stroke="#667085"/>
+<text x="495.0" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">canary</text>
+<line x1="632.7" y1="472.0" x2="632.7" y2="477.0" stroke="#667085"/>
+<text x="632.6666666666666" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">batch</text>
+<line x1="770.3" y1="472.0" x2="770.3" y2="477.0" stroke="#667085"/>
+<text x="770.3333333333334" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">descarte</text>
+<line x1="908.0" y1="472.0" x2="908.0" y2="477.0" stroke="#667085"/>
+<text x="908.0" y="491.0" font-size="11" fill="#667085" text-anchor="middle" font-weight="400">cierre</text>
+<polyline points="82.0,351.0 219.7,351.0 357.3,351.0 495.0,351.0 632.7,351.0 770.3,351.0 908.0,351.0" fill="none" stroke="#667085" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="82.0,351.0 219.7,351.0 357.3,472.0 495.0,472.0 632.7,472.0 770.3,472.0 908.0,451.8" fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="351.0" r="4" fill="#d97706"/>
+<circle cx="82.0" cy="351.0" r="3.5" fill="#667085"/>
+<circle cx="219.7" cy="351.0" r="4" fill="#d97706"/>
+<circle cx="219.7" cy="351.0" r="3.5" fill="#667085"/>
+<circle cx="357.3" cy="472.0" r="4" fill="#d97706"/>
+<circle cx="357.3" cy="351.0" r="3.5" fill="#667085"/>
+<circle cx="495.0" cy="472.0" r="4" fill="#d97706"/>
+<circle cx="495.0" cy="351.0" r="3.5" fill="#667085"/>
+<circle cx="632.7" cy="472.0" r="4" fill="#d97706"/>
+<circle cx="632.7" cy="351.0" r="3.5" fill="#667085"/>
+<circle cx="770.3" cy="472.0" r="4" fill="#d97706"/>
+<circle cx="770.3" cy="351.0" r="3.5" fill="#667085"/>
+<circle cx="908.0" cy="451.8" r="4" fill="#d97706"/>
+<circle cx="908.0" cy="351.0" r="3.5" fill="#667085"/>
+<text x="668" y="341.0" font-size="11" fill="#667085" text-anchor="start" font-weight="400">Kafka sigue reteniendo los 6 registros</text>
+<text x="638" y="421.8333333333333" font-size="11" fill="#d97706" text-anchor="start" font-weight="400">queda 1 mensaje con riesgo de duplicado retenido</text>
+<line x1="34" y1="526" x2="62" y2="526" stroke="#147d64" stroke-width="3"/>
+<text x="70" y="530" font-size="11.5" fill="#172033" text-anchor="start" font-weight="400">sin resolver / lag de replay Kafka</text>
+<line x1="318" y1="526" x2="346" y2="526" stroke="#d97706" stroke-width="3"/>
+<text x="354" y="530" font-size="11.5" fill="#172033" text-anchor="start" font-weight="400">profundidad visible RabbitMQ + SQS</text>
+<line x1="602" y1="526" x2="630" y2="526" stroke="#667085" stroke-width="3"/>
+<text x="638" y="530" font-size="11.5" fill="#172033" text-anchor="start" font-weight="400">registros retenidos en Kafka</text>
+</svg>

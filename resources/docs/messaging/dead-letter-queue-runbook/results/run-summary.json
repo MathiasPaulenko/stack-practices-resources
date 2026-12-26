@@ -1,0 +1,157 @@
+{
+  "execution": {
+    "batchReplayed": [
+      "ord-1002"
+    ],
+    "canaryReplayed": [
+      "ord-1001"
+    ],
+    "discarded": [
+      "ord-1003",
+      "ord-1004",
+      "ord-1005"
+    ],
+    "held": [
+      "ord-1006"
+    ],
+    "verify": {
+      "kafka": {
+        "dlq_retained_records": 6,
+        "expected_replay_lag": 1,
+        "expected_source_records": 2,
+        "replay_lag": 1,
+        "source_records": 2
+      },
+      "rabbitmq": {
+        "dlq_depth": 1,
+        "expected_dlq_depth": 1,
+        "expected_source_depth": 2,
+        "source_depth": 2
+      },
+      "sqs": {
+        "dlq_depth": 1,
+        "expected_dlq_depth": 1,
+        "expected_source_depth": 2,
+        "source_depth": 2
+      }
+    }
+  },
+  "fixture": {
+    "categories": {
+      "business_rejection": {
+        "discard": 1,
+        "hold": 0,
+        "messages": 1,
+        "replay": 0
+      },
+      "duplicate_risk": {
+        "discard": 0,
+        "hold": 1,
+        "messages": 1,
+        "replay": 0
+      },
+      "poison_payload": {
+        "discard": 1,
+        "hold": 0,
+        "messages": 1,
+        "replay": 0
+      },
+      "schema_mismatch_fixed": {
+        "discard": 0,
+        "hold": 0,
+        "messages": 1,
+        "replay": 1
+      },
+      "superseded_event": {
+        "discard": 1,
+        "hold": 0,
+        "messages": 1,
+        "replay": 0
+      },
+      "transient_outage": {
+        "discard": 0,
+        "hold": 0,
+        "messages": 1,
+        "replay": 1
+      }
+    },
+    "dispositions": {
+      "discard": 3,
+      "hold": 1,
+      "replay": 2
+    },
+    "messagesPerBroker": 6
+  },
+  "methodology": {
+    "brokerImages": {
+      "kafka": "apache/kafka:4.4.0",
+      "rabbitmq": "rabbitmq:4.4.1-management-alpine",
+      "sqs": "localstack/localstack:4.11.1"
+    },
+    "caveats": [
+      "SQS behavior is exercised against LocalStack; AWS-native redrive semantics are documented separately.",
+      "Kafka DLQ topics retain replayed/discarded records; replay progress is measured by consumer-group lag, not topic size.",
+      "RabbitMQ and SQS selective replay uses an export file because neither broker offers selective destructive replay."
+    ],
+    "environment": "Docker Compose; runner python:3.12-slim; brokers on an isolated compose network",
+    "measuredAt": "2026-12-26"
+  },
+  "phaseMarks": [
+    {
+      "kafka_actionable_lag": 6,
+      "kafka_retained": 6,
+      "phase": "detect",
+      "rabbitmq_visible": 6,
+      "sqs_visible": 6,
+      "unresolved": 6
+    },
+    {
+      "kafka_actionable_lag": 6,
+      "kafka_retained": 6,
+      "phase": "inspect",
+      "rabbitmq_visible": 6,
+      "sqs_visible": 6,
+      "unresolved": 6
+    },
+    {
+      "kafka_actionable_lag": 6,
+      "kafka_retained": 6,
+      "phase": "export",
+      "rabbitmq_visible": 0,
+      "sqs_visible": 0,
+      "unresolved": 6
+    },
+    {
+      "kafka_actionable_lag": 5,
+      "kafka_retained": 6,
+      "phase": "canary",
+      "rabbitmq_visible": 0,
+      "sqs_visible": 0,
+      "unresolved": 5
+    },
+    {
+      "kafka_actionable_lag": 4,
+      "kafka_retained": 6,
+      "phase": "batch_replay",
+      "rabbitmq_visible": 0,
+      "sqs_visible": 0,
+      "unresolved": 4
+    },
+    {
+      "kafka_actionable_lag": 1,
+      "kafka_retained": 6,
+      "phase": "discard",
+      "rabbitmq_visible": 0,
+      "sqs_visible": 0,
+      "unresolved": 1
+    },
+    {
+      "kafka_actionable_lag": 1,
+      "kafka_retained": 6,
+      "phase": "close",
+      "rabbitmq_visible": 1,
+      "sqs_visible": 1,
+      "unresolved": 1
+    }
+  ]
+}

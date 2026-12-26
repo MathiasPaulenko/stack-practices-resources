@@ -1,0 +1,47 @@
+groups:
+  - name: dlq-runbook
+    rules:
+      - alert: DlqActionableBacklog
+        expr: max by (service, queue) (dlq_actionable_backlog) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DLQ {{ $labels.queue }} has actionable messages for {{ $labels.service }}"
+          runbook: "Open the DLQ incident card; classify before replaying."
+
+      - alert: DlqOldestMessageAge
+        expr: max by (service, queue) (dlq_oldest_unprocessed_age_seconds) > 3600
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Oldest unprocessed DLQ message in {{ $labels.queue }} is over one hour old"
+          runbook: "Check ownership and triage timebox before backlog becomes unrecoverable."
+
+      - alert: RabbitmqDlqGrowth
+        expr: deriv(rabbitmq_queue_messages_ready{queue=~".*\\.dlq"}[15m]) * 60 > 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "RabbitMQ DLQ {{ $labels.queue }} is growing faster than one message per minute"
+          runbook: "Freeze automated redrive and inspect new arrivals before replaying."
+
+      - alert: KafkaDlqReplayLag
+        expr: max by (consumergroup, topic) (kafka_consumergroup_lag{topic=~".*dlq.*"}) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kafka DLQ {{ $labels.topic }} has unprocessed replay lag"
+          runbook: "Measure replay progress by consumer-group lag; topic retention alone is not backlog."
+
+      - alert: DlqReplayInProgressTooLong
+        expr: max by (service, queue) (dlq_replay_in_progress) > 0
+        for: 2h
+        labels:
+          severity: info
+        annotations:
+          summary: "Replay for {{ $labels.queue }} has been active for over two hours"
+          runbook: "Confirm the batch is still making progress; pause if downstream saturation or duplicates appear."

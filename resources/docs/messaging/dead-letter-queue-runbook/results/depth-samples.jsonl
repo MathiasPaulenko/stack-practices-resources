@@ -1,0 +1,7 @@
+{"kafka_actionable_lag":6,"kafka_retained":6,"phase":"detect","rabbitmq_visible":6,"sqs_visible":6,"unresolved":6}
+{"kafka_actionable_lag":6,"kafka_retained":6,"phase":"inspect","rabbitmq_visible":6,"sqs_visible":6,"unresolved":6}
+{"kafka_actionable_lag":6,"kafka_retained":6,"phase":"export","rabbitmq_visible":0,"sqs_visible":0,"unresolved":6}
+{"kafka_actionable_lag":5,"kafka_retained":6,"phase":"canary","rabbitmq_visible":0,"sqs_visible":0,"unresolved":5}
+{"kafka_actionable_lag":4,"kafka_retained":6,"phase":"batch_replay","rabbitmq_visible":0,"sqs_visible":0,"unresolved":4}
+{"kafka_actionable_lag":1,"kafka_retained":6,"phase":"discard","rabbitmq_visible":0,"sqs_visible":0,"unresolved":1}
+{"kafka_actionable_lag":1,"kafka_retained":6,"phase":"close","rabbitmq_visible":1,"sqs_visible":1,"unresolved":1}

@@ -1,0 +1,17 @@
+DLQ operations drill — triage summary
+
+Backlog per broker at detection: 6 messages
+Disposition after classification: 2 replay, 3 discard, 1 hold
+
+Categories observed:
+- business_rejection: 1 message(s) -> replay=0, discard=1, hold=0
+- duplicate_risk: 1 message(s) -> replay=0, discard=0, hold=1
+- poison_payload: 1 message(s) -> replay=0, discard=1, hold=0
+- schema_mismatch_fixed: 1 message(s) -> replay=1, discard=0, hold=0
+- superseded_event: 1 message(s) -> replay=0, discard=1, hold=0
+- transient_outage: 1 message(s) -> replay=1, discard=0, hold=0
+
+Canary replay: ord-1001
+Batch replay: ord-1002
+Documented discard: ord-1003, ord-1004, ord-1005
+Held for provider-state check: ord-1006
