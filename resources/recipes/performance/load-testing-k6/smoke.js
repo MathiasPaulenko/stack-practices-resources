@@ -18,12 +18,15 @@ export const options = {
 };
 
 export function setup() {
-  return { token: login(baseUrl, user) };
+  return {
+    token: login(baseUrl, user),
+    runId: __ENV.RUN_ID || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+  };
 }
 
 export default function (data) {
   productList(baseUrl);
   productDetail(baseUrl, 1);
-  cartWrite(baseUrl, data.token, `smoke-cart-${__VU}-${__ITER}`, 1, 1);
-  checkoutWrite(baseUrl, data.token, `smoke-checkout-${__VU}-${__ITER}`, 900);
+  cartWrite(baseUrl, data.token, `${data.runId}-smoke-cart-${__VU}-${__ITER}`, 1, 1);
+  checkoutWrite(baseUrl, data.token, `${data.runId}-smoke-checkout-${__VU}-${__ITER}`, 900);
 }

@@ -52,7 +52,10 @@ export function setup() {
   for (const user of users) {
     tokens[user.email] = login(baseUrl, user);
   }
-  return { tokens };
+  return {
+    tokens,
+    runId: __ENV.RUN_ID || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+  };
 }
 
 function tokenForIteration(data) {
@@ -77,7 +80,7 @@ export function runCartWrite(data) {
   cartWrite(
     baseUrl,
     tokenForIteration(data),
-    `cart-${__VU}-${__ITER}`,
+    `${data.runId}-cart-${__VU}-${__ITER}`,
     id,
     (id % 3) + 1,
   );
@@ -87,7 +90,7 @@ export function runCheckoutWrite(data) {
   checkoutWrite(
     baseUrl,
     tokenForIteration(data),
-    `checkout-${__VU}-${__ITER}`,
+    `${data.runId}-checkout-${__VU}-${__ITER}`,
     900 + ((__VU + __ITER) % 20) * 137,
   );
 }

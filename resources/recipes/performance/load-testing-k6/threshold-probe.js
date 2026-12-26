@@ -26,14 +26,17 @@ export const options = {
 };
 
 export function setup() {
-  return { token: login(baseUrl, user) };
+  return {
+    token: login(baseUrl, user),
+    runId: __ENV.RUN_ID || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+  };
 }
 
 export function probeCheckout(data) {
   checkoutWrite(
     baseUrl,
     data.token,
-    `threshold-probe-${__VU}-${__ITER}`,
+    `${data.runId}-threshold-probe-${__VU}-${__ITER}`,
     1200 + __ITER,
   );
 }

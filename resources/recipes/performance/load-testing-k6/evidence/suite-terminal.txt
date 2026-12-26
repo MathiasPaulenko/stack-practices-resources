@@ -1,4 +1,4 @@
-$ docker compose run --rm -e BASE_URL=http://api:4010 k6 run --summary-export /work/evidence/suite-summary.json --out json=/work/.lab/suite-points.jsonl suite.js
+$ docker compose run --rm -e BASE_URL=http://api:4010 -e RUN_ID=verification-suite k6 run --summary-export /work/evidence/suite-summary.json --out json=/work/.lab/suite-points.jsonl suite.js
 exit code: 0
 
 
@@ -162,16 +162,16 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
     ✓ 'count==0' count=0
 
     http_req_duration{endpoint:cart_write}
-    ✓ 'p(95)<350' p(95)=52.14ms
+    ✓ 'p(95)<350' p(95)=52.32ms
 
     http_req_duration{endpoint:checkout_write}
-    ✓ 'p(95)<450' p(95)=82.15ms
+    ✓ 'p(95)<450' p(95)=81.79ms
 
     http_req_duration{endpoint:product_detail}
-    ✓ 'p(95)<300' p(95)=36.41ms
+    ✓ 'p(95)<300' p(95)=36.9ms
 
     http_req_duration{endpoint:product_list}
-    ✓ 'p(95)<250' p(95)=26.53ms
+    ✓ 'p(95)<250' p(95)=26.9ms
 
     http_req_failed
     ✓ 'rate===0' rate=0.00%
@@ -179,9 +179,9 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 640     31.980199/s
-    checks_succeeded...: 100.00% 640 out of 640
-    checks_failed......: 0.00%   0 out of 640
+    checks_total.......: 646     32.144568/s
+    checks_succeeded...: 100.00% 646 out of 646
+    checks_failed......: 0.00%   0 out of 646
 
     ✓ product_list status
     ✓ product_list contract
@@ -193,40 +193,40 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
     ✓ checkout_write contract
 
     CUSTOM
-    applied_cart_write.................: 40     1.998762/s
-    applied_checkout_write.............: 20     0.999381/s
-    applied_product_detail.............: 100    4.996906/s
-    applied_product_list...............: 160    7.99505/s
+    applied_cart_write.................: 40     1.990376/s
+    applied_checkout_write.............: 21     1.044947/s
+    applied_product_detail.............: 101    5.025699/s
+    applied_product_list...............: 161    8.011262/s
     contract_failures_cart_write.......: 0      0/s
     contract_failures_checkout_write...: 0      0/s
     contract_failures_product_detail...: 0      0/s
     contract_failures_product_list.....: 0      0/s
 
     HTTP
-    http_req_duration..................: avg=34.41ms min=413.94µs med=26.54ms max=82.19ms p(90)=51.39ms p(95)=80.51ms
-      { endpoint:cart_write }..........: avg=51.19ms min=50.29ms  med=51.11ms max=52.21ms p(90)=51.91ms p(95)=52.14ms
-      { endpoint:checkout_write }......: avg=81.12ms min=80.39ms  med=80.99ms max=82.19ms p(90)=81.91ms p(95)=82.15ms
-      { endpoint:product_detail }......: avg=35.92ms min=34.87ms  med=35.98ms max=36.76ms p(90)=36.29ms p(95)=36.41ms
-      { endpoint:product_list }........: avg=25.97ms min=24.85ms  med=26.04ms max=27.02ms p(90)=26.41ms p(95)=26.53ms
-      { expected_response:true }.......: avg=34.41ms min=413.94µs med=26.54ms max=82.19ms p(90)=51.39ms p(95)=80.51ms
-    http_req_failed....................: 0.00%  0 out of 332
-    http_reqs..........................: 332    16.589728/s
+    http_req_duration..................: avg=34.54ms min=420.75µs med=27.12ms max=82.46ms p(90)=51.31ms p(95)=80.63ms
+      { endpoint:cart_write }..........: avg=51.14ms min=50.17ms  med=50.98ms max=54.11ms p(90)=51.72ms p(95)=52.32ms
+      { endpoint:checkout_write }......: avg=81.16ms min=80.17ms  med=81.11ms max=82.46ms p(90)=81.69ms p(95)=81.79ms
+      { endpoint:product_detail }......: avg=35.98ms min=34.82ms  med=35.96ms max=38.16ms p(90)=36.55ms p(95)=36.9ms 
+      { endpoint:product_list }........: avg=25.94ms min=24.81ms  med=25.95ms max=28.06ms p(90)=26.48ms p(95)=26.9ms 
+      { expected_response:true }.......: avg=34.54ms min=420.75µs med=27.12ms max=82.46ms p(90)=51.31ms p(95)=80.63ms
+    http_req_failed....................: 0.00%  0 out of 335
+    http_reqs..........................: 335    16.669397/s
 
     EXECUTION
     dropped_iterations.................: 0      0/s
-    iteration_duration.................: avg=36.01ms min=25.12ms  med=31.39ms max=82.79ms p(90)=51.79ms p(95)=80.85ms
-    iterations.........................: 320    15.990099/s
+    iteration_duration.................: avg=36.12ms min=25.1ms   med=35.02ms max=82.83ms p(90)=51.8ms  p(95)=80.94ms
+    iterations.........................: 323    16.072284/s
     vus................................: 0      min=0        max=0 
     vus_max............................: 11     min=11       max=11
 
     NETWORK
-    data_received......................: 304 kB 15 kB/s
-    data_sent..........................: 35 kB  1.8 kB/s
+    data_received......................: 306 kB 15 kB/s
+    data_sent..........................: 37 kB  1.8 kB/s
 
 
 
 
-running (20.0s), 00/11 VUs, 320 complete and 0 interrupted iterations
+running (20.1s), 00/11 VUs, 323 complete and 0 interrupted iterations
 cart_write     ✓ [ 100% ] 0/2 VUs  20s  2.00 iters/s
 checkout_write ✓ [ 100% ] 0/2 VUs  20s  1.00 iters/s
 product_detail ✓ [ 100% ] 0/3 VUs  20s  5.00 iters/s
@@ -234,5 +234,5 @@ product_list   ✓ [ 100% ] 0/4 VUs  20s  8.00 iters/s
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-64c1b2befa62 Creating 
- Container load-testing-k6-k6-run-64c1b2befa62 Created 
+ Container load-testing-k6-k6-run-f492a5d85662 Creating 
+ Container load-testing-k6-k6-run-f492a5d85662 Created 

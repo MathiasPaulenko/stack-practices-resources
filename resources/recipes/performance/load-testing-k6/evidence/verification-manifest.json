@@ -10,25 +10,28 @@
     "apiBaseImageDigest": "node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
     "artifactSha256": {
       "api/Dockerfile": "34e95567837662e3657f5b5cfbba23720bcdfca388968de1817b88b52eca46fa",
-      "docker-compose.yml": "32e239b78ba972c1a024d062992e19f76676bd4472397abfa9a8b32cc1104475",
-      "api/server.js": "edeacc553045a566856e96f4c0b30e91c1f623e24394464ff664459d0e37e97e",
-      "suite.js": "efb745e2499b7467242a847b0c5c85211ff8c9ff232d955c45de444068711084",
+      "docker-compose.yml": "20a3a73300d4be4dbab7bb68216d9ee2d964449503fa34d4e2e7ff2a8833d96e",
+      "api/server.js": "3a2af81eef1969ee8c7f84ff2f2f116df4ed1ed09bb3adee035def09420027e4",
+      "suite.js": "467dea7012becfb55bec2ff7e2d5fea905f11f71a3f55e360d201c8e45199544",
       "traffic-mix.json": "ad28825690b4b63b2490b61cc026456ec40652ffdef960c58de67ed1c5dae889",
       "users.csv": "b5802843b017e13f55b67fc0e5504a158baf254e07a8f2352cfa646aba041dad",
       "lib/auth.js": "72ebcbda2e22249afe0d392853e03ade074c3a6c4822d326611dfdcd03a817ac",
       "lib/endpoints.js": "00fc8701e541c2dac7897e0c4ad607e222a8237d27a66ab50e7aaca341e203e3",
       "lib/metrics.js": "7b0a5f1171a020f9ef758c0860082a7c91171d27edcaa98ac6b53bc07a4d4c21",
-      "smoke.js": "c6eca22444a3975ce96014173afc971ad93bd5fdfcebd99a1fc26caf97f3c928",
+      "smoke.js": "ae4e35f37a675c541ad375f1f93d2866a9de552f6fc37bf8f7aa81eaac84fde3",
       "generator-probe.js": "07dd2cf3476344c9312088a11ff29cd8e52594dfb36176edcd3e79fe732263dc",
-      "threshold-probe.js": "a8ab1714758599abab5886b289046ea032d788549ea8b926cc65d3ed91752241",
-      "load-test-ci.yml": "f4b6a97c52ce66a91035dc39cf71333dbfe4685478db04f5b53a5ff3df1502d2",
-      "scripts/verify_lab.py": "43dfe08f6b138c263c4f2af1be2763647cd490e6084f2886c0156d5b56d3d286"
+      "threshold-probe.js": "b100683fc9a7610fad6a1468336141813a5d3a902190c007c5a3b2910a122503",
+      "load-test-ci.yml": "df78124a52ebb6739aa6ef34a8434e6976bf3f9afa6aaafcc83e7d5a008afd14",
+      "scripts/verify_lab.py": "abf5d44a94bc2c2d3219215d3ac2856ffed7afba1920c61b820d334d6b1b2a91"
     },
     "commands": [
-      "docker compose up -d --build api",
-      "docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js",
-      "docker compose run --rm -e BASE_URL=http://api:4010 k6 run --summary-export /work/evidence/suite-summary.json --out json=/work/.lab/suite-points.jsonl suite.js",
       "python scripts/verify_lab.py"
+    ],
+    "commandEvidence": [
+      "evidence/smoke-terminal.txt",
+      "evidence/suite-terminal.txt",
+      "evidence/generator-probe-terminal.txt",
+      "evidence/threshold-probe-terminal.txt"
     ],
     "caveats": [
       "The deterministic API validates workload application, thresholds, write isolation, and CI behavior; it does not estimate production capacity.",
@@ -36,28 +39,31 @@
     ]
   },
   "validated": {
+    "smoke": {
+      "exitCode": 0
+    },
     "suite": {
       "exitCode": 0,
       "droppedIterations": 0,
       "endpointRates": [
         {
           "endpoint": "product_list",
-          "observedRatePerSecond": 8.00102413108878,
+          "observedRatePerSecond": 7.999520028798272,
           "targetRatePerSecond": 8
         },
         {
           "endpoint": "product_detail",
-          "observedRatePerSecond": 4.999275105109758,
+          "observedRatePerSecond": 4.999775010124544,
           "targetRatePerSecond": 5
         },
         {
           "endpoint": "cart_write",
-          "observedRatePerSecond": 1.999968000511992,
+          "observedRatePerSecond": 2.000392076847062,
           "targetRatePerSecond": 2
         },
         {
           "endpoint": "checkout_write",
-          "observedRatePerSecond": 0.9999800003999921,
+          "observedRatePerSecond": 1.000005000025,
           "targetRatePerSecond": 1
         }
       ]
@@ -65,10 +71,14 @@
     "writeSafety": {
       "writeCounts": {
         "cart_write": 40,
-        "checkout_write": 20
+        "checkout_write": 21
       },
-      "totalWrites": 60,
-      "uniqueTypeAndKeyPairs": 60,
+      "totalWrites": 61,
+      "writeAttempts": 61,
+      "createdWrites": 61,
+      "replayedWriteAttempts": 0,
+      "crossUserConflictAttempts": 0,
+      "uniqueTypeAndKeyPairs": 61,
       "duplicateKeys": 0,
       "crossUserKeyConflicts": 0,
       "distinctUsers": 12
@@ -78,19 +88,19 @@
       "durationSeconds": 5,
       "constrained": {
         "maxVUs": 1,
-        "appliedIterations": 125,
+        "appliedIterations": 126,
         "droppedIterations": 125
       },
       "corrected": {
         "maxVUs": 4,
-        "appliedIterations": 250,
+        "appliedIterations": 251,
         "droppedIterations": 0
       }
     },
     "thresholdProbe": {
       "exitCode": 99,
       "thresholdP95Ms": 450,
-      "observedP95Ms": 651.7932125,
+      "observedP95Ms": 651.4961185,
       "iterations": 11,
       "degradedServerDelayMs": 650
     }

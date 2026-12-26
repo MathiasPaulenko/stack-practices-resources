@@ -1,5 +1,7 @@
 {
   "firstStatus": 201,
+  "crossUserStatus": 409,
+  "crossUserError": "idempotency_key_owned_by_another_user",
   "secondStatus": 200,
   "sameWriteId": true,
   "deduplicated": true,

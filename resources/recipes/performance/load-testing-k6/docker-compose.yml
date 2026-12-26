@@ -5,6 +5,18 @@ services:
       dockerfile: api/Dockerfile
     ports:
       - "127.0.0.1:4010:4010"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4010/health').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+      start_period: 1s
   k6:
     image: grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276
     working_dir: /work

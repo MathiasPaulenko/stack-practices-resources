@@ -1,440 +1,30 @@
 {
   "writeCounts": {
     "cart_write": 40,
-    "checkout_write": 20
+    "checkout_write": 21
   },
   "writes": [
     {
       "writeId": "write-000001",
       "type": "cart_write",
-      "user": "load.user04@example.test",
-      "idempotencyKey": "cart-3-0",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-cart-8-0",
       "response": {
         "writeId": "write-000001",
         "type": "cart_write",
-        "user": "load.user04@example.test",
+        "user": "load.user09@example.test",
         "deduplicated": false,
-        "productId": 4,
-        "quantity": 2
+        "productId": 9,
+        "quantity": 1
       }
     },
     {
       "writeId": "write-000002",
       "type": "checkout_write",
-      "user": "load.user07@example.test",
-      "idempotencyKey": "checkout-6-0",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-0",
       "response": {
         "writeId": "write-000002",
-        "type": "checkout_write",
-        "user": "load.user07@example.test",
-        "deduplicated": false,
-        "amountCents": 1722
-      }
-    },
-    {
-      "writeId": "write-000003",
-      "type": "cart_write",
-      "user": "load.user05@example.test",
-      "idempotencyKey": "cart-4-0",
-      "response": {
-        "writeId": "write-000003",
-        "type": "cart_write",
-        "user": "load.user05@example.test",
-        "deduplicated": false,
-        "productId": 5,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000004",
-      "type": "cart_write",
-      "user": "load.user05@example.test",
-      "idempotencyKey": "cart-3-1",
-      "response": {
-        "writeId": "write-000004",
-        "type": "cart_write",
-        "user": "load.user05@example.test",
-        "deduplicated": false,
-        "productId": 5,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000005",
-      "type": "checkout_write",
-      "user": "load.user02@example.test",
-      "idempotencyKey": "checkout-1-0",
-      "response": {
-        "writeId": "write-000005",
-        "type": "checkout_write",
-        "user": "load.user02@example.test",
-        "deduplicated": false,
-        "amountCents": 1037
-      }
-    },
-    {
-      "writeId": "write-000006",
-      "type": "cart_write",
-      "user": "load.user06@example.test",
-      "idempotencyKey": "cart-4-1",
-      "response": {
-        "writeId": "write-000006",
-        "type": "cart_write",
-        "user": "load.user06@example.test",
-        "deduplicated": false,
-        "productId": 6,
-        "quantity": 1
-      }
-    },
-    {
-      "writeId": "write-000007",
-      "type": "cart_write",
-      "user": "load.user06@example.test",
-      "idempotencyKey": "cart-3-2",
-      "response": {
-        "writeId": "write-000007",
-        "type": "cart_write",
-        "user": "load.user06@example.test",
-        "deduplicated": false,
-        "productId": 6,
-        "quantity": 1
-      }
-    },
-    {
-      "writeId": "write-000008",
-      "type": "checkout_write",
-      "user": "load.user08@example.test",
-      "idempotencyKey": "checkout-6-1",
-      "response": {
-        "writeId": "write-000008",
-        "type": "checkout_write",
-        "user": "load.user08@example.test",
-        "deduplicated": false,
-        "amountCents": 1859
-      }
-    },
-    {
-      "writeId": "write-000009",
-      "type": "cart_write",
-      "user": "load.user07@example.test",
-      "idempotencyKey": "cart-4-2",
-      "response": {
-        "writeId": "write-000009",
-        "type": "cart_write",
-        "user": "load.user07@example.test",
-        "deduplicated": false,
-        "productId": 7,
-        "quantity": 2
-      }
-    },
-    {
-      "writeId": "write-000010",
-      "type": "cart_write",
-      "user": "load.user07@example.test",
-      "idempotencyKey": "cart-3-3",
-      "response": {
-        "writeId": "write-000010",
-        "type": "cart_write",
-        "user": "load.user07@example.test",
-        "deduplicated": false,
-        "productId": 7,
-        "quantity": 2
-      }
-    },
-    {
-      "writeId": "write-000011",
-      "type": "checkout_write",
-      "user": "load.user03@example.test",
-      "idempotencyKey": "checkout-1-1",
-      "response": {
-        "writeId": "write-000011",
-        "type": "checkout_write",
-        "user": "load.user03@example.test",
-        "deduplicated": false,
-        "amountCents": 1174
-      }
-    },
-    {
-      "writeId": "write-000012",
-      "type": "cart_write",
-      "user": "load.user08@example.test",
-      "idempotencyKey": "cart-4-3",
-      "response": {
-        "writeId": "write-000012",
-        "type": "cart_write",
-        "user": "load.user08@example.test",
-        "deduplicated": false,
-        "productId": 8,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000013",
-      "type": "cart_write",
-      "user": "load.user08@example.test",
-      "idempotencyKey": "cart-3-4",
-      "response": {
-        "writeId": "write-000013",
-        "type": "cart_write",
-        "user": "load.user08@example.test",
-        "deduplicated": false,
-        "productId": 8,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000014",
-      "type": "checkout_write",
-      "user": "load.user09@example.test",
-      "idempotencyKey": "checkout-6-2",
-      "response": {
-        "writeId": "write-000014",
-        "type": "checkout_write",
-        "user": "load.user09@example.test",
-        "deduplicated": false,
-        "amountCents": 1996
-      }
-    },
-    {
-      "writeId": "write-000015",
-      "type": "cart_write",
-      "user": "load.user09@example.test",
-      "idempotencyKey": "cart-4-4",
-      "response": {
-        "writeId": "write-000015",
-        "type": "cart_write",
-        "user": "load.user09@example.test",
-        "deduplicated": false,
-        "productId": 9,
-        "quantity": 1
-      }
-    },
-    {
-      "writeId": "write-000016",
-      "type": "cart_write",
-      "user": "load.user09@example.test",
-      "idempotencyKey": "cart-3-5",
-      "response": {
-        "writeId": "write-000016",
-        "type": "cart_write",
-        "user": "load.user09@example.test",
-        "deduplicated": false,
-        "productId": 9,
-        "quantity": 1
-      }
-    },
-    {
-      "writeId": "write-000017",
-      "type": "checkout_write",
-      "user": "load.user04@example.test",
-      "idempotencyKey": "checkout-1-2",
-      "response": {
-        "writeId": "write-000017",
-        "type": "checkout_write",
-        "user": "load.user04@example.test",
-        "deduplicated": false,
-        "amountCents": 1311
-      }
-    },
-    {
-      "writeId": "write-000018",
-      "type": "cart_write",
-      "user": "load.user10@example.test",
-      "idempotencyKey": "cart-4-5",
-      "response": {
-        "writeId": "write-000018",
-        "type": "cart_write",
-        "user": "load.user10@example.test",
-        "deduplicated": false,
-        "productId": 10,
-        "quantity": 2
-      }
-    },
-    {
-      "writeId": "write-000019",
-      "type": "cart_write",
-      "user": "load.user10@example.test",
-      "idempotencyKey": "cart-3-6",
-      "response": {
-        "writeId": "write-000019",
-        "type": "cart_write",
-        "user": "load.user10@example.test",
-        "deduplicated": false,
-        "productId": 10,
-        "quantity": 2
-      }
-    },
-    {
-      "writeId": "write-000020",
-      "type": "checkout_write",
-      "user": "load.user10@example.test",
-      "idempotencyKey": "checkout-6-3",
-      "response": {
-        "writeId": "write-000020",
-        "type": "checkout_write",
-        "user": "load.user10@example.test",
-        "deduplicated": false,
-        "amountCents": 2133
-      }
-    },
-    {
-      "writeId": "write-000021",
-      "type": "cart_write",
-      "user": "load.user11@example.test",
-      "idempotencyKey": "cart-4-6",
-      "response": {
-        "writeId": "write-000021",
-        "type": "cart_write",
-        "user": "load.user11@example.test",
-        "deduplicated": false,
-        "productId": 11,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000022",
-      "type": "cart_write",
-      "user": "load.user11@example.test",
-      "idempotencyKey": "cart-3-7",
-      "response": {
-        "writeId": "write-000022",
-        "type": "cart_write",
-        "user": "load.user11@example.test",
-        "deduplicated": false,
-        "productId": 11,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000023",
-      "type": "checkout_write",
-      "user": "load.user05@example.test",
-      "idempotencyKey": "checkout-1-3",
-      "response": {
-        "writeId": "write-000023",
-        "type": "checkout_write",
-        "user": "load.user05@example.test",
-        "deduplicated": false,
-        "amountCents": 1448
-      }
-    },
-    {
-      "writeId": "write-000024",
-      "type": "cart_write",
-      "user": "load.user12@example.test",
-      "idempotencyKey": "cart-4-7",
-      "response": {
-        "writeId": "write-000024",
-        "type": "cart_write",
-        "user": "load.user12@example.test",
-        "deduplicated": false,
-        "productId": 12,
-        "quantity": 1
-      }
-    },
-    {
-      "writeId": "write-000025",
-      "type": "cart_write",
-      "user": "load.user12@example.test",
-      "idempotencyKey": "cart-3-8",
-      "response": {
-        "writeId": "write-000025",
-        "type": "cart_write",
-        "user": "load.user12@example.test",
-        "deduplicated": false,
-        "productId": 12,
-        "quantity": 1
-      }
-    },
-    {
-      "writeId": "write-000026",
-      "type": "checkout_write",
-      "user": "load.user11@example.test",
-      "idempotencyKey": "checkout-6-4",
-      "response": {
-        "writeId": "write-000026",
-        "type": "checkout_write",
-        "user": "load.user11@example.test",
-        "deduplicated": false,
-        "amountCents": 2270
-      }
-    },
-    {
-      "writeId": "write-000027",
-      "type": "cart_write",
-      "user": "load.user01@example.test",
-      "idempotencyKey": "cart-4-8",
-      "response": {
-        "writeId": "write-000027",
-        "type": "cart_write",
-        "user": "load.user01@example.test",
-        "deduplicated": false,
-        "productId": 13,
-        "quantity": 2
-      }
-    },
-    {
-      "writeId": "write-000028",
-      "type": "cart_write",
-      "user": "load.user01@example.test",
-      "idempotencyKey": "cart-3-9",
-      "response": {
-        "writeId": "write-000028",
-        "type": "cart_write",
-        "user": "load.user01@example.test",
-        "deduplicated": false,
-        "productId": 13,
-        "quantity": 2
-      }
-    },
-    {
-      "writeId": "write-000029",
-      "type": "checkout_write",
-      "user": "load.user06@example.test",
-      "idempotencyKey": "checkout-1-4",
-      "response": {
-        "writeId": "write-000029",
-        "type": "checkout_write",
-        "user": "load.user06@example.test",
-        "deduplicated": false,
-        "amountCents": 1585
-      }
-    },
-    {
-      "writeId": "write-000030",
-      "type": "cart_write",
-      "user": "load.user02@example.test",
-      "idempotencyKey": "cart-4-9",
-      "response": {
-        "writeId": "write-000030",
-        "type": "cart_write",
-        "user": "load.user02@example.test",
-        "deduplicated": false,
-        "productId": 14,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000031",
-      "type": "cart_write",
-      "user": "load.user02@example.test",
-      "idempotencyKey": "cart-3-10",
-      "response": {
-        "writeId": "write-000031",
-        "type": "cart_write",
-        "user": "load.user02@example.test",
-        "deduplicated": false,
-        "productId": 14,
-        "quantity": 3
-      }
-    },
-    {
-      "writeId": "write-000032",
-      "type": "checkout_write",
-      "user": "load.user12@example.test",
-      "idempotencyKey": "checkout-6-5",
-      "response": {
-        "writeId": "write-000032",
         "type": "checkout_write",
         "user": "load.user12@example.test",
         "deduplicated": false,
@@ -442,81 +32,81 @@
       }
     },
     {
-      "writeId": "write-000033",
+      "writeId": "write-000003",
       "type": "cart_write",
-      "user": "load.user03@example.test",
-      "idempotencyKey": "cart-4-10",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-9-0",
       "response": {
-        "writeId": "write-000033",
+        "writeId": "write-000003",
         "type": "cart_write",
-        "user": "load.user03@example.test",
+        "user": "load.user10@example.test",
         "deduplicated": false,
-        "productId": 15,
-        "quantity": 1
+        "productId": 10,
+        "quantity": 2
       }
     },
     {
-      "writeId": "write-000034",
+      "writeId": "write-000004",
       "type": "cart_write",
-      "user": "load.user03@example.test",
-      "idempotencyKey": "cart-3-11",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-8-1",
       "response": {
-        "writeId": "write-000034",
+        "writeId": "write-000004",
         "type": "cart_write",
-        "user": "load.user03@example.test",
+        "user": "load.user10@example.test",
         "deduplicated": false,
-        "productId": 15,
-        "quantity": 1
+        "productId": 10,
+        "quantity": 2
       }
     },
     {
-      "writeId": "write-000035",
+      "writeId": "write-000005",
       "type": "checkout_write",
-      "user": "load.user07@example.test",
-      "idempotencyKey": "checkout-1-5",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-0",
       "response": {
-        "writeId": "write-000035",
+        "writeId": "write-000005",
         "type": "checkout_write",
-        "user": "load.user07@example.test",
-        "deduplicated": false,
-        "amountCents": 1722
-      }
-    },
-    {
-      "writeId": "write-000036",
-      "type": "cart_write",
-      "user": "load.user04@example.test",
-      "idempotencyKey": "cart-4-11",
-      "response": {
-        "writeId": "write-000036",
-        "type": "cart_write",
         "user": "load.user04@example.test",
         "deduplicated": false,
-        "productId": 16,
-        "quantity": 2
+        "amountCents": 1311
       }
     },
     {
-      "writeId": "write-000037",
+      "writeId": "write-000006",
       "type": "cart_write",
-      "user": "load.user04@example.test",
-      "idempotencyKey": "cart-3-12",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-cart-9-1",
       "response": {
-        "writeId": "write-000037",
+        "writeId": "write-000006",
         "type": "cart_write",
-        "user": "load.user04@example.test",
+        "user": "load.user11@example.test",
         "deduplicated": false,
-        "productId": 16,
-        "quantity": 2
+        "productId": 11,
+        "quantity": 3
       }
     },
     {
-      "writeId": "write-000038",
+      "writeId": "write-000007",
+      "type": "cart_write",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-cart-8-2",
+      "response": {
+        "writeId": "write-000007",
+        "type": "cart_write",
+        "user": "load.user11@example.test",
+        "deduplicated": false,
+        "productId": 11,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000008",
       "type": "checkout_write",
       "user": "load.user01@example.test",
-      "idempotencyKey": "checkout-6-6",
+      "idempotencyKey": "verification-suite-checkout-11-1",
       "response": {
-        "writeId": "write-000038",
+        "writeId": "write-000008",
         "type": "checkout_write",
         "user": "load.user01@example.test",
         "deduplicated": false,
@@ -524,81 +114,81 @@
       }
     },
     {
-      "writeId": "write-000039",
+      "writeId": "write-000009",
       "type": "cart_write",
-      "user": "load.user05@example.test",
-      "idempotencyKey": "cart-4-12",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-9-2",
       "response": {
-        "writeId": "write-000039",
+        "writeId": "write-000009",
         "type": "cart_write",
-        "user": "load.user05@example.test",
+        "user": "load.user12@example.test",
         "deduplicated": false,
-        "productId": 17,
-        "quantity": 3
+        "productId": 12,
+        "quantity": 1
       }
     },
     {
-      "writeId": "write-000040",
+      "writeId": "write-000010",
       "type": "cart_write",
-      "user": "load.user05@example.test",
-      "idempotencyKey": "cart-3-13",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-8-3",
       "response": {
-        "writeId": "write-000040",
+        "writeId": "write-000010",
         "type": "cart_write",
-        "user": "load.user05@example.test",
+        "user": "load.user12@example.test",
         "deduplicated": false,
-        "productId": 17,
-        "quantity": 3
+        "productId": 12,
+        "quantity": 1
       }
     },
     {
-      "writeId": "write-000041",
+      "writeId": "write-000011",
       "type": "checkout_write",
-      "user": "load.user08@example.test",
-      "idempotencyKey": "checkout-1-6",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-1",
       "response": {
-        "writeId": "write-000041",
+        "writeId": "write-000011",
         "type": "checkout_write",
-        "user": "load.user08@example.test",
+        "user": "load.user05@example.test",
         "deduplicated": false,
-        "amountCents": 1859
+        "amountCents": 1448
       }
     },
     {
-      "writeId": "write-000042",
+      "writeId": "write-000012",
       "type": "cart_write",
-      "user": "load.user06@example.test",
-      "idempotencyKey": "cart-4-13",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-9-3",
       "response": {
-        "writeId": "write-000042",
+        "writeId": "write-000012",
         "type": "cart_write",
-        "user": "load.user06@example.test",
+        "user": "load.user01@example.test",
         "deduplicated": false,
-        "productId": 18,
-        "quantity": 1
+        "productId": 13,
+        "quantity": 2
       }
     },
     {
-      "writeId": "write-000043",
+      "writeId": "write-000013",
       "type": "cart_write",
-      "user": "load.user06@example.test",
-      "idempotencyKey": "cart-3-14",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-8-4",
       "response": {
-        "writeId": "write-000043",
+        "writeId": "write-000013",
         "type": "cart_write",
-        "user": "load.user06@example.test",
+        "user": "load.user01@example.test",
         "deduplicated": false,
-        "productId": 18,
-        "quantity": 1
+        "productId": 13,
+        "quantity": 2
       }
     },
     {
-      "writeId": "write-000044",
+      "writeId": "write-000014",
       "type": "checkout_write",
       "user": "load.user02@example.test",
-      "idempotencyKey": "checkout-6-7",
+      "idempotencyKey": "verification-suite-checkout-11-2",
       "response": {
-        "writeId": "write-000044",
+        "writeId": "write-000014",
         "type": "checkout_write",
         "user": "load.user02@example.test",
         "deduplicated": false,
@@ -606,81 +196,81 @@
       }
     },
     {
-      "writeId": "write-000045",
+      "writeId": "write-000015",
       "type": "cart_write",
-      "user": "load.user07@example.test",
-      "idempotencyKey": "cart-4-14",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-9-4",
       "response": {
-        "writeId": "write-000045",
+        "writeId": "write-000015",
         "type": "cart_write",
-        "user": "load.user07@example.test",
+        "user": "load.user02@example.test",
         "deduplicated": false,
-        "productId": 19,
-        "quantity": 2
+        "productId": 14,
+        "quantity": 3
       }
     },
     {
-      "writeId": "write-000046",
+      "writeId": "write-000016",
       "type": "cart_write",
-      "user": "load.user07@example.test",
-      "idempotencyKey": "cart-3-15",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-8-5",
       "response": {
-        "writeId": "write-000046",
+        "writeId": "write-000016",
         "type": "cart_write",
-        "user": "load.user07@example.test",
+        "user": "load.user02@example.test",
         "deduplicated": false,
-        "productId": 19,
-        "quantity": 2
+        "productId": 14,
+        "quantity": 3
       }
     },
     {
-      "writeId": "write-000047",
+      "writeId": "write-000017",
       "type": "checkout_write",
-      "user": "load.user09@example.test",
-      "idempotencyKey": "checkout-1-7",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-2",
       "response": {
-        "writeId": "write-000047",
+        "writeId": "write-000017",
         "type": "checkout_write",
-        "user": "load.user09@example.test",
+        "user": "load.user06@example.test",
         "deduplicated": false,
-        "amountCents": 1996
+        "amountCents": 1585
       }
     },
     {
-      "writeId": "write-000048",
+      "writeId": "write-000018",
       "type": "cart_write",
-      "user": "load.user08@example.test",
-      "idempotencyKey": "cart-4-15",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-9-5",
       "response": {
-        "writeId": "write-000048",
+        "writeId": "write-000018",
         "type": "cart_write",
-        "user": "load.user08@example.test",
+        "user": "load.user03@example.test",
         "deduplicated": false,
-        "productId": 20,
-        "quantity": 3
+        "productId": 15,
+        "quantity": 1
       }
     },
     {
-      "writeId": "write-000049",
+      "writeId": "write-000019",
       "type": "cart_write",
-      "user": "load.user08@example.test",
-      "idempotencyKey": "cart-3-16",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-8-6",
       "response": {
-        "writeId": "write-000049",
+        "writeId": "write-000019",
         "type": "cart_write",
-        "user": "load.user08@example.test",
+        "user": "load.user03@example.test",
         "deduplicated": false,
-        "productId": 20,
-        "quantity": 3
+        "productId": 15,
+        "quantity": 1
       }
     },
     {
-      "writeId": "write-000050",
+      "writeId": "write-000020",
       "type": "checkout_write",
       "user": "load.user03@example.test",
-      "idempotencyKey": "checkout-6-8",
+      "idempotencyKey": "verification-suite-checkout-11-3",
       "response": {
-        "writeId": "write-000050",
+        "writeId": "write-000020",
         "type": "checkout_write",
         "user": "load.user03@example.test",
         "deduplicated": false,
@@ -688,81 +278,81 @@
       }
     },
     {
-      "writeId": "write-000051",
+      "writeId": "write-000021",
       "type": "cart_write",
-      "user": "load.user09@example.test",
-      "idempotencyKey": "cart-4-16",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-9-6",
       "response": {
-        "writeId": "write-000051",
+        "writeId": "write-000021",
         "type": "cart_write",
-        "user": "load.user09@example.test",
+        "user": "load.user04@example.test",
         "deduplicated": false,
-        "productId": 1,
+        "productId": 16,
         "quantity": 2
       }
     },
     {
-      "writeId": "write-000052",
+      "writeId": "write-000022",
       "type": "cart_write",
-      "user": "load.user09@example.test",
-      "idempotencyKey": "cart-3-17",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-8-7",
       "response": {
-        "writeId": "write-000052",
+        "writeId": "write-000022",
         "type": "cart_write",
-        "user": "load.user09@example.test",
+        "user": "load.user04@example.test",
         "deduplicated": false,
-        "productId": 1,
+        "productId": 16,
         "quantity": 2
       }
     },
     {
-      "writeId": "write-000053",
+      "writeId": "write-000023",
       "type": "checkout_write",
-      "user": "load.user10@example.test",
-      "idempotencyKey": "checkout-1-8",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-3",
       "response": {
-        "writeId": "write-000053",
+        "writeId": "write-000023",
         "type": "checkout_write",
-        "user": "load.user10@example.test",
+        "user": "load.user07@example.test",
         "deduplicated": false,
-        "amountCents": 2133
+        "amountCents": 1722
       }
     },
     {
-      "writeId": "write-000054",
+      "writeId": "write-000024",
       "type": "cart_write",
-      "user": "load.user10@example.test",
-      "idempotencyKey": "cart-4-17",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-cart-9-7",
       "response": {
-        "writeId": "write-000054",
+        "writeId": "write-000024",
         "type": "cart_write",
-        "user": "load.user10@example.test",
+        "user": "load.user05@example.test",
         "deduplicated": false,
-        "productId": 2,
+        "productId": 17,
         "quantity": 3
       }
     },
     {
-      "writeId": "write-000055",
+      "writeId": "write-000025",
       "type": "cart_write",
-      "user": "load.user10@example.test",
-      "idempotencyKey": "cart-3-18",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-cart-8-8",
       "response": {
-        "writeId": "write-000055",
+        "writeId": "write-000025",
         "type": "cart_write",
-        "user": "load.user10@example.test",
+        "user": "load.user05@example.test",
         "deduplicated": false,
-        "productId": 2,
+        "productId": 17,
         "quantity": 3
       }
     },
     {
-      "writeId": "write-000056",
+      "writeId": "write-000026",
       "type": "checkout_write",
       "user": "load.user04@example.test",
-      "idempotencyKey": "checkout-6-9",
+      "idempotencyKey": "verification-suite-checkout-11-4",
       "response": {
-        "writeId": "write-000056",
+        "writeId": "write-000026",
         "type": "checkout_write",
         "user": "load.user04@example.test",
         "deduplicated": false,
@@ -770,12 +360,217 @@
       }
     },
     {
-      "writeId": "write-000057",
+      "writeId": "write-000027",
+      "type": "cart_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-cart-9-8",
+      "response": {
+        "writeId": "write-000027",
+        "type": "cart_write",
+        "user": "load.user06@example.test",
+        "deduplicated": false,
+        "productId": 18,
+        "quantity": 1
+      }
+    },
+    {
+      "writeId": "write-000028",
+      "type": "cart_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-cart-8-9",
+      "response": {
+        "writeId": "write-000028",
+        "type": "cart_write",
+        "user": "load.user06@example.test",
+        "deduplicated": false,
+        "productId": 18,
+        "quantity": 1
+      }
+    },
+    {
+      "writeId": "write-000029",
+      "type": "checkout_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-4",
+      "response": {
+        "writeId": "write-000029",
+        "type": "checkout_write",
+        "user": "load.user08@example.test",
+        "deduplicated": false,
+        "amountCents": 1859
+      }
+    },
+    {
+      "writeId": "write-000030",
+      "type": "cart_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-cart-9-9",
+      "response": {
+        "writeId": "write-000030",
+        "type": "cart_write",
+        "user": "load.user07@example.test",
+        "deduplicated": false,
+        "productId": 19,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000031",
+      "type": "cart_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-cart-8-10",
+      "response": {
+        "writeId": "write-000031",
+        "type": "cart_write",
+        "user": "load.user07@example.test",
+        "deduplicated": false,
+        "productId": 19,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000032",
+      "type": "checkout_write",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-5",
+      "response": {
+        "writeId": "write-000032",
+        "type": "checkout_write",
+        "user": "load.user05@example.test",
+        "deduplicated": false,
+        "amountCents": 3092
+      }
+    },
+    {
+      "writeId": "write-000033",
+      "type": "cart_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-cart-9-10",
+      "response": {
+        "writeId": "write-000033",
+        "type": "cart_write",
+        "user": "load.user08@example.test",
+        "deduplicated": false,
+        "productId": 20,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000034",
+      "type": "cart_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-cart-8-11",
+      "response": {
+        "writeId": "write-000034",
+        "type": "cart_write",
+        "user": "load.user08@example.test",
+        "deduplicated": false,
+        "productId": 20,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000035",
+      "type": "checkout_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-5",
+      "response": {
+        "writeId": "write-000035",
+        "type": "checkout_write",
+        "user": "load.user09@example.test",
+        "deduplicated": false,
+        "amountCents": 1996
+      }
+    },
+    {
+      "writeId": "write-000036",
+      "type": "cart_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-cart-9-11",
+      "response": {
+        "writeId": "write-000036",
+        "type": "cart_write",
+        "user": "load.user09@example.test",
+        "deduplicated": false,
+        "productId": 1,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000037",
+      "type": "cart_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-cart-8-12",
+      "response": {
+        "writeId": "write-000037",
+        "type": "cart_write",
+        "user": "load.user09@example.test",
+        "deduplicated": false,
+        "productId": 1,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000038",
+      "type": "checkout_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-6",
+      "response": {
+        "writeId": "write-000038",
+        "type": "checkout_write",
+        "user": "load.user06@example.test",
+        "deduplicated": false,
+        "amountCents": 3229
+      }
+    },
+    {
+      "writeId": "write-000039",
+      "type": "cart_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-9-12",
+      "response": {
+        "writeId": "write-000039",
+        "type": "cart_write",
+        "user": "load.user10@example.test",
+        "deduplicated": false,
+        "productId": 2,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000040",
+      "type": "cart_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-8-13",
+      "response": {
+        "writeId": "write-000040",
+        "type": "cart_write",
+        "user": "load.user10@example.test",
+        "deduplicated": false,
+        "productId": 2,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000041",
+      "type": "checkout_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-6",
+      "response": {
+        "writeId": "write-000041",
+        "type": "checkout_write",
+        "user": "load.user10@example.test",
+        "deduplicated": false,
+        "amountCents": 2133
+      }
+    },
+    {
+      "writeId": "write-000042",
       "type": "cart_write",
       "user": "load.user11@example.test",
-      "idempotencyKey": "cart-4-18",
+      "idempotencyKey": "verification-suite-cart-9-13",
       "response": {
-        "writeId": "write-000057",
+        "writeId": "write-000042",
         "type": "cart_write",
         "user": "load.user11@example.test",
         "deduplicated": false,
@@ -784,12 +579,12 @@
       }
     },
     {
-      "writeId": "write-000058",
+      "writeId": "write-000043",
       "type": "cart_write",
       "user": "load.user11@example.test",
-      "idempotencyKey": "cart-3-19",
+      "idempotencyKey": "verification-suite-cart-8-14",
       "response": {
-        "writeId": "write-000058",
+        "writeId": "write-000043",
         "type": "cart_write",
         "user": "load.user11@example.test",
         "deduplicated": false,
@@ -798,12 +593,53 @@
       }
     },
     {
-      "writeId": "write-000059",
+      "writeId": "write-000044",
+      "type": "checkout_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-7",
+      "response": {
+        "writeId": "write-000044",
+        "type": "checkout_write",
+        "user": "load.user07@example.test",
+        "deduplicated": false,
+        "amountCents": 3366
+      }
+    },
+    {
+      "writeId": "write-000045",
+      "type": "cart_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-9-14",
+      "response": {
+        "writeId": "write-000045",
+        "type": "cart_write",
+        "user": "load.user12@example.test",
+        "deduplicated": false,
+        "productId": 4,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000046",
+      "type": "cart_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-8-15",
+      "response": {
+        "writeId": "write-000046",
+        "type": "cart_write",
+        "user": "load.user12@example.test",
+        "deduplicated": false,
+        "productId": 4,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000047",
       "type": "checkout_write",
       "user": "load.user11@example.test",
-      "idempotencyKey": "checkout-1-9",
+      "idempotencyKey": "verification-suite-checkout-3-7",
       "response": {
-        "writeId": "write-000059",
+        "writeId": "write-000047",
         "type": "checkout_write",
         "user": "load.user11@example.test",
         "deduplicated": false,
@@ -811,18 +647,563 @@
       }
     },
     {
+      "writeId": "write-000048",
+      "type": "cart_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-9-15",
+      "response": {
+        "writeId": "write-000048",
+        "type": "cart_write",
+        "user": "load.user01@example.test",
+        "deduplicated": false,
+        "productId": 5,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000049",
+      "type": "cart_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-8-16",
+      "response": {
+        "writeId": "write-000049",
+        "type": "cart_write",
+        "user": "load.user01@example.test",
+        "deduplicated": false,
+        "productId": 5,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000050",
+      "type": "checkout_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-8",
+      "response": {
+        "writeId": "write-000050",
+        "type": "checkout_write",
+        "user": "load.user08@example.test",
+        "deduplicated": false,
+        "amountCents": 3503
+      }
+    },
+    {
+      "writeId": "write-000051",
+      "type": "cart_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-9-16",
+      "response": {
+        "writeId": "write-000051",
+        "type": "cart_write",
+        "user": "load.user02@example.test",
+        "deduplicated": false,
+        "productId": 6,
+        "quantity": 1
+      }
+    },
+    {
+      "writeId": "write-000052",
+      "type": "cart_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-8-17",
+      "response": {
+        "writeId": "write-000052",
+        "type": "cart_write",
+        "user": "load.user02@example.test",
+        "deduplicated": false,
+        "productId": 6,
+        "quantity": 1
+      }
+    },
+    {
+      "writeId": "write-000053",
+      "type": "checkout_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-8",
+      "response": {
+        "writeId": "write-000053",
+        "type": "checkout_write",
+        "user": "load.user12@example.test",
+        "deduplicated": false,
+        "amountCents": 2407
+      }
+    },
+    {
+      "writeId": "write-000054",
+      "type": "cart_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-9-17",
+      "response": {
+        "writeId": "write-000054",
+        "type": "cart_write",
+        "user": "load.user03@example.test",
+        "deduplicated": false,
+        "productId": 7,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000055",
+      "type": "cart_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-8-18",
+      "response": {
+        "writeId": "write-000055",
+        "type": "cart_write",
+        "user": "load.user03@example.test",
+        "deduplicated": false,
+        "productId": 7,
+        "quantity": 2
+      }
+    },
+    {
+      "writeId": "write-000056",
+      "type": "checkout_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-9",
+      "response": {
+        "writeId": "write-000056",
+        "type": "checkout_write",
+        "user": "load.user09@example.test",
+        "deduplicated": false,
+        "amountCents": 900
+      }
+    },
+    {
+      "writeId": "write-000057",
+      "type": "cart_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-9-18",
+      "response": {
+        "writeId": "write-000057",
+        "type": "cart_write",
+        "user": "load.user04@example.test",
+        "deduplicated": false,
+        "productId": 8,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000058",
+      "type": "cart_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-8-19",
+      "response": {
+        "writeId": "write-000058",
+        "type": "cart_write",
+        "user": "load.user04@example.test",
+        "deduplicated": false,
+        "productId": 8,
+        "quantity": 3
+      }
+    },
+    {
+      "writeId": "write-000059",
+      "type": "checkout_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-9",
+      "response": {
+        "writeId": "write-000059",
+        "type": "checkout_write",
+        "user": "load.user01@example.test",
+        "deduplicated": false,
+        "amountCents": 2544
+      }
+    },
+    {
       "writeId": "write-000060",
       "type": "cart_write",
-      "user": "load.user12@example.test",
-      "idempotencyKey": "cart-4-19",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-cart-9-19",
       "response": {
         "writeId": "write-000060",
         "type": "cart_write",
-        "user": "load.user12@example.test",
+        "user": "load.user05@example.test",
         "deduplicated": false,
-        "productId": 4,
-        "quantity": 2
+        "productId": 9,
+        "quantity": 1
       }
+    },
+    {
+      "writeId": "write-000061",
+      "type": "checkout_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-10",
+      "response": {
+        "writeId": "write-000061",
+        "type": "checkout_write",
+        "user": "load.user10@example.test",
+        "deduplicated": false,
+        "amountCents": 1037
+      }
+    }
+  ],
+  "writeAttempts": [
+    {
+      "type": "cart_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-cart-8-0",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-0",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-9-0",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-8-1",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-0",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-cart-9-1",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-cart-8-2",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-1",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-9-2",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-8-3",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-1",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-9-3",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-8-4",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-2",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-9-4",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-8-5",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-2",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-9-5",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-8-6",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-3",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-9-6",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-8-7",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-3",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-cart-9-7",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-cart-8-8",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-4",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-cart-9-8",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-cart-8-9",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-4",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-cart-9-9",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-cart-8-10",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-5",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-cart-9-10",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-cart-8-11",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-5",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-cart-9-11",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-cart-8-12",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user06@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-6",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-9-12",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-cart-8-13",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-6",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-cart-9-13",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-cart-8-14",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user07@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-7",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-9-14",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-cart-8-15",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user11@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-7",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-9-15",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-cart-8-16",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user08@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-8",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-9-16",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user02@example.test",
+      "idempotencyKey": "verification-suite-cart-8-17",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user12@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-8",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-9-17",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user03@example.test",
+      "idempotencyKey": "verification-suite-cart-8-18",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user09@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-9",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-9-18",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user04@example.test",
+      "idempotencyKey": "verification-suite-cart-8-19",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user01@example.test",
+      "idempotencyKey": "verification-suite-checkout-3-9",
+      "outcome": "created"
+    },
+    {
+      "type": "cart_write",
+      "user": "load.user05@example.test",
+      "idempotencyKey": "verification-suite-cart-9-19",
+      "outcome": "created"
+    },
+    {
+      "type": "checkout_write",
+      "user": "load.user10@example.test",
+      "idempotencyKey": "verification-suite-checkout-11-10",
+      "outcome": "created"
     }
   ],
   "degradeCheckout": false

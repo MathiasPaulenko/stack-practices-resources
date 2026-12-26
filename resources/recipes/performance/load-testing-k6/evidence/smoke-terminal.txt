@@ -1,0 +1,77 @@
+$ docker compose run --rm -e BASE_URL=http://api:4010 -e RUN_ID=verification-smoke k6 run smoke.js
+exit code: 0
+
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate===1' rate=100.00%
+
+    http_req_duration
+    ✓ 'max<1000' max=82.04ms
+
+    http_req_failed
+    ✓ 'rate===0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 8       39.017862/s
+    checks_succeeded...: 100.00% 8 out of 8
+    checks_failed......: 0.00%   0 out of 8
+
+    ✓ product_list status
+    ✓ product_list contract
+    ✓ product_detail status
+    ✓ product_detail contract
+    ✓ cart_write status
+    ✓ cart_write contract
+    ✓ checkout_write status
+    ✓ checkout_write contract
+
+    CUSTOM
+    applied_cart_write.............: 1      4.877233/s
+    applied_checkout_write.........: 1      4.877233/s
+    applied_product_detail.........: 1      4.877233/s
+    applied_product_list...........: 1      4.877233/s
+
+    HTTP
+    http_req_duration..............: avg=39.91ms  min=1.82ms   med=37.08ms  max=82.04ms  p(90)=70.09ms  p(95)=76.07ms 
+      { expected_response:true }...: avg=39.91ms  min=1.82ms   med=37.08ms  max=82.04ms  p(90)=70.09ms  p(95)=76.07ms 
+    http_req_failed................: 0.00%  0 out of 5
+    http_reqs......................: 5      24.386164/s
+
+    EXECUTION
+    iteration_duration.............: avg=199.54ms min=199.54ms med=199.54ms max=199.54ms p(90)=199.54ms p(95)=199.54ms
+    iterations.....................: 1      4.877233/s
+
+    NETWORK
+    data_received..................: 2.7 kB 13 kB/s
+    data_sent......................: 851 B  4.2 kB/s
+
+
+
+
+running (00m00.2s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.2s/10m0s  1/1 shared iters
+
+stderr:
+ Container load-testing-k6-api-1 Running 
+ Container load-testing-k6-k6-run-f5a6d898a531 Creating 
+ Container load-testing-k6-k6-run-f5a6d898a531 Created 

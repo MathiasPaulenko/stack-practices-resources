@@ -129,29 +129,43 @@ def reset_api() -> None:
 
 def direct_write_safety_probe() -> dict:
     reset_api()
-    status, login = request(
-        "POST",
-        "/login",
-        {"email": "load.user01@example.test", "password": "load-test-password"},
-    )
-    require(status == 200, "direct probe login failed")
-    headers = {
-        "authorization": f"Bearer {login['accessToken']}",
-        "idempotency-key": "direct-probe-cart-write-1",
+
+    def login(email: str) -> str:
+        status, body = request(
+            "POST",
+            "/login",
+            {"email": email, "password": "load-test-password"},
+        )
+        require(status == 200, f"direct probe login failed for {email}")
+        return body["accessToken"]
+
+    key = "direct-probe-cart-write-1"
+    headers_one = {
+        "authorization": f"Bearer {login('load.user01@example.test')}",
+        "idempotency-key": key,
     }
-    first_status, first = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers)
-    second_status, second = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers)
+    headers_two = {
+        "authorization": f"Bearer {login('load.user02@example.test')}",
+        "idempotency-key": key,
+    }
+    first_status, first = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers_one)
+    cross_status, cross = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers_two)
+    second_status, second = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers_one)
     state_status, state = request("GET", "/__state")
     require(state_status == 200, "could not read state after direct probe")
     writes_created = len(state["writes"])
     proof = {
         "firstStatus": first_status,
+        "crossUserStatus": cross_status,
+        "crossUserError": cross.get("error"),
         "secondStatus": second_status,
         "sameWriteId": first.get("writeId") == second.get("writeId"),
         "deduplicated": second.get("deduplicated") is True,
         "writesCreated": writes_created,
     }
     require(first_status == 201, "first direct write should be 201")
+    require(cross_status == 409, "cross-user idempotency replay should be 409")
+    require(proof["crossUserError"] == "idempotency_key_owned_by_another_user", "cross-user replay returned the wrong error")
     require(second_status == 200, "replayed direct write should be 200")
     require(proof["sameWriteId"], "replayed write returned a different writeId")
     require(proof["deduplicated"], "replayed write was not marked deduplicated")
@@ -236,6 +250,16 @@ def analyze_suite(summary_path: Path, points_path: Path) -> dict:
         rate_error_percent = abs(observed_rate - target["ratePerSecond"]) / target["ratePerSecond"] * 100
         summary_count = metric_count(summary, f"applied_{name}")
         duration_metric = metric(summary, f"http_req_duration{{endpoint:{name}}}")
+        expected_threshold = f"p(95)<{target['sloP95Ms']}"
+        require(
+            expected_threshold in duration_metric.get("thresholds", {}),
+            f"{name} is missing suite threshold {expected_threshold}",
+        )
+        contract_metric = metric(summary, f"contract_failures_{name}")
+        require(
+            "count==0" in contract_metric.get("thresholds", {}),
+            f"{name} is missing contract failure threshold count==0",
+        )
         endpoints.append(
             {
                 "endpoint": name,
@@ -254,16 +278,18 @@ def analyze_suite(summary_path: Path, points_path: Path) -> dict:
         require(duration_metric["p(95)"] < target["sloP95Ms"], f"{name} p95 crossed its SLO")
         require(metric_count(summary, f"contract_failures_{name}") == 0, f"{name} had contract failures")
 
-    require(metric(summary, "checks")["fails"] == 0, "suite had failed checks")
+    checks_metric = metric(summary, "checks")
+    require(checks_metric["fails"] == 0, "suite had failed checks")
+    require("rate===1" in checks_metric.get("thresholds", {}), "suite is missing checks threshold rate===1")
+    dropped_metric = metric(summary, "dropped_iterations")
     require(metric_count(summary, "dropped_iterations") == 0, "suite dropped iterations")
+    require("count==0" in dropped_metric.get("thresholds", {}), "suite is missing dropped_iterations threshold count==0")
     failed = metric(summary, "http_req_failed")
     failed_rate = failed.get("rate", failed.get("value"))
     require(failed_rate == 0, "suite had failed HTTP requests")
+    require("rate===0" in failed.get("thresholds", {}), "suite is missing http_req_failed threshold rate===0")
 
     measured_at = date.today().isoformat()
-    existing_manifest = EVIDENCE / "verification-manifest.json"
-    if existing_manifest.exists():
-        measured_at = read_json(existing_manifest)["methodology"]["measuredAt"]
 
     data = {
         "methodology": {
@@ -295,34 +321,52 @@ def analyze_suite(summary_path: Path, points_path: Path) -> dict:
 def analyze_write_state(direct_probe: dict) -> dict:
     status, state = request("GET", "/__state")
     require(status == 200, "could not read post-run server state")
-    keys = [(write["type"], write["idempotencyKey"]) for write in state["writes"]]
+    attempts = state.get("writeAttempts", [])
+    require(attempts, "post-run state has no write attempts")
+    keys = [(attempt["type"], attempt["idempotencyKey"]) for attempt in attempts]
     key_counts = Counter(keys)
     duplicate_keys = sum(count - 1 for count in key_counts.values())
+    outcome_counts = Counter(attempt["outcome"] for attempt in attempts)
     owner_by_key = {}
     cross_user_conflicts = 0
-    for write in state["writes"]:
-        key = (write["type"], write["idempotencyKey"])
-        if key in owner_by_key and owner_by_key[key] != write["user"]:
+    for attempt in attempts:
+        key = (attempt["type"], attempt["idempotencyKey"])
+        if key in owner_by_key and owner_by_key[key] != attempt["user"]:
             cross_user_conflicts += 1
-        owner_by_key[key] = write["user"]
+        owner_by_key[key] = attempt["user"]
 
     proof = {
         "directIdempotencyProbe": direct_probe,
         "loadRun": {
             "writeCounts": state["writeCounts"],
             "totalWrites": len(state["writes"]),
+            "writeAttempts": len(attempts),
+            "createdWrites": outcome_counts.get("created", 0),
+            "replayedWriteAttempts": outcome_counts.get("deduplicated", 0),
+            "crossUserConflictAttempts": outcome_counts.get("cross_user_conflict", 0),
             "uniqueTypeAndKeyPairs": len(key_counts),
             "duplicateKeys": duplicate_keys,
             "crossUserKeyConflicts": cross_user_conflicts,
             "distinctUsers": len({write["user"] for write in state["writes"]}),
         },
     }
-    require(duplicate_keys == 0, "duplicate write keys found in server state")
+    require(duplicate_keys == 0, "suite reused an idempotency key")
+    require(proof["loadRun"]["replayedWriteAttempts"] == 0, "suite replayed an idempotency key")
+    require(proof["loadRun"]["crossUserConflictAttempts"] == 0, "suite triggered a cross-user idempotency conflict")
     require(cross_user_conflicts == 0, "one idempotency key was used by multiple users")
+    require(len(attempts) == len(state["writes"]), "write attempts and created writes diverged")
     require(proof["loadRun"]["distinctUsers"] >= 6, "write traffic did not use a realistic user pool")
     write_json("write-safety-proof.json", proof)
     write_json("server-state-after-suite.json", state)
     return proof
+
+
+def run_smoke_gate() -> subprocess.CompletedProcess[str]:
+    command = k6_command("smoke.js", extra_env={"RUN_ID": "verification-smoke"})
+    result = run(command, check=False)
+    write_text("smoke-terminal.txt", terminal_evidence(command, result))
+    require(result.returncode == 0, f"smoke gate exited {result.returncode}")
+    return result
 
 
 def run_generator_probe() -> dict:
@@ -363,7 +407,7 @@ def run_threshold_probe() -> dict:
     status, control = request("POST", "/__control/degrade-checkout", {"enabled": True})
     require(status == 200 and control.get("degradeCheckout") is True, "could not degrade checkout")
     summary_rel = ".lab/threshold-probe-summary.json"
-    command = k6_command("threshold-probe.js", summary_path=f"/work/{summary_rel}")
+    command = k6_command("threshold-probe.js", summary_path=f"/work/{summary_rel}", extra_env={"RUN_ID": "verification-threshold"})
     try:
         result = run(command, check=False)
     finally:
@@ -390,9 +434,10 @@ def run_threshold_probe() -> dict:
 def validate_copyable_workflow() -> None:
     workflow = (ROOT / "load-test-ci.yml").read_text(encoding="utf-8")
     required = [
-        "docker compose up -d --build api",
+        "docker compose up -d --build --wait api",
         "k6 run smoke.js",
         "--summary-export /work/reports/suite-summary.json suite.js",
+        "- name: Upload k6 evidence\n        if: always()",
         "actions/upload-artifact@v4",
         "if-no-files-found: error",
         "docker compose down --remove-orphans",
@@ -415,9 +460,6 @@ def image_digest(image: str) -> str:
 def write_manifest(k6_version_output: str, results: dict) -> None:
     docker_version = run(["docker", "version", "--format", "{{.Server.Version}}"], check=True).stdout.strip()
     measured_at = date.today().isoformat()
-    existing = EVIDENCE / "verification-manifest.json"
-    if existing.exists():
-        measured_at = read_json(existing)["methodology"]["measuredAt"]
     first_line = next(
         (line for line in k6_version_output.splitlines() if line.strip().startswith("k6 v")),
         k6_version_output.strip().splitlines()[0],
@@ -449,10 +491,13 @@ def write_manifest(k6_version_output: str, results: dict) -> None:
                 "scripts/verify_lab.py": sha256_file("scripts/verify_lab.py"),
             },
             "commands": [
-                "docker compose up -d --build api",
-                "docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js",
-                "docker compose run --rm -e BASE_URL=http://api:4010 k6 run --summary-export /work/evidence/suite-summary.json --out json=/work/.lab/suite-points.jsonl suite.js",
                 "python scripts/verify_lab.py",
+            ],
+            "commandEvidence": [
+                "evidence/smoke-terminal.txt",
+                "evidence/suite-terminal.txt",
+                "evidence/generator-probe-terminal.txt",
+                "evidence/threshold-probe-terminal.txt",
             ],
             "caveats": [
                 "The deterministic API validates workload application, thresholds, write isolation, and CI behavior; it does not estimate production capacity.",
@@ -477,6 +522,8 @@ def main() -> int:
         version_result = compose("run", "--rm", "k6", "version")
         write_text("k6-version.txt", version_result.stdout)
 
+        reset_api()
+        smoke_result = run_smoke_gate()
         direct_probe = direct_write_safety_probe()
 
         reset_api()
@@ -489,19 +536,23 @@ def main() -> int:
             "suite.js",
             summary_path=f"/work/{summary_rel}",
             json_path=f"/work/{points_rel}",
+            extra_env={"RUN_ID": "verification-suite"},
         )
         suite_result = run(command, check=False)
         write_text("suite-terminal.txt", terminal_evidence(command, suite_result))
+        write_proof = analyze_write_state(direct_probe)
         require(suite_result.returncode == 0, f"production-shaped suite exited {suite_result.returncode}")
 
         mix_data = analyze_suite(EVIDENCE / "suite-summary.json", ROOT / points_rel)
-        write_proof = analyze_write_state(direct_probe)
         generator_data = run_generator_probe()
         threshold_data = run_threshold_probe()
 
         write_manifest(
             version_result.stdout,
             {
+                "smoke": {
+                    "exitCode": smoke_result.returncode,
+                },
                 "suite": {
                     "exitCode": suite_result.returncode,
                     "droppedIterations": mix_data["droppedIterations"],

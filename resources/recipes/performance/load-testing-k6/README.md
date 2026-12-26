@@ -35,7 +35,7 @@ The verifier builds the API, runs the smoke gate and the full suite, analyzes th
 To run the main suite manually:
 
 ```bash
-docker compose up -d --build api
+docker compose up -d --build --wait api
 docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js
 docker compose run --rm -e BASE_URL=http://api:4010 \
   k6 run --summary-export /work/evidence/suite-summary.json \
@@ -48,8 +48,9 @@ docker compose down --remove-orphans
 - The measured inter-arrival rate of each endpoint stays within 1% of the designed rate.
 - The suite exits 0 with all checks passing, zero failed HTTP requests, and zero dropped iterations.
 - Replaying the same idempotency key returns the same write without creating a second server-side record.
-- The checked-in reference run leaves 60 unique write keys, no duplicate keys, no cross-user key conflicts, and traffic spread across 12 users.
-- A 50 iterations/s probe with `maxVUs: 1` applies only 125 of 250 planned iteration starts and drops 125; raising the cap to 4 applies 250 and drops none. Totals can move by one on the duration boundary, so the oracle is drop behavior rather than a fixed total.
+- Reusing that key with a different user's token is rejected with 409 and creates no write.
+- The checked-in reference run leaves 61 write attempts and 61 created writes: no replayed keys, no cross-user key conflicts, and traffic spread across 12 users.
+- In the checked-in 50 iterations/s probe, `maxVUs: 1` applies 126 starts and drops 125; raising the cap to 4 applies 251 and drops none. Totals can move by one on the duration boundary, so the oracle is drop behavior rather than a fixed total.
 - Degrading checkout to about 650 ms crosses `p(95)<450` for `http_req_duration{endpoint:checkout_write}` and k6 exits 99.
 - `evidence/verification-manifest.json` records the measurement date, k6 version, Docker version, image digests, artifact hashes, commands, and caveats.
 

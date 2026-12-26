@@ -35,7 +35,7 @@ El verificador construye la API, ejecuta el gate smoke y la suite completa, anal
 Para ejecutar manualmente la suite principal:
 
 ```bash
-docker compose up -d --build api
+docker compose up -d --build --wait api
 docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js
 docker compose run --rm -e BASE_URL=http://api:4010 \
   k6 run --summary-export /work/evidence/suite-summary.json \
@@ -48,8 +48,9 @@ docker compose down --remove-orphans
 - La tasa medida entre llegadas de cada endpoint queda dentro del 1% de la tasa diseñada.
 - La suite sale con 0, todos los checks en verde, cero requests HTTP fallidos y cero iteraciones descartadas.
 - Reenviar la misma clave de idempotencia devuelve la misma escritura sin crear un segundo registro en el servidor.
-- La corrida de referencia versionada deja 60 claves únicas de escritura, sin duplicados, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios.
-- Una sonda de 50 iteraciones/s con `maxVUs: 1` aplica solo 125 de 250 inicios de iteración planeados y descarta 125; al subir el límite a 4 aplica 250 y no descarta ninguna. Los totales pueden moverse en uno en el borde final de duración, así que el oráculo es el comportamiento de drops, no un total fijo.
+- Reutilizar esa clave con el token de otro usuario se rechaza con 409 y no crea ninguna escritura.
+- La corrida de referencia versionada deja 61 intentos de escritura y 61 escrituras creadas: sin claves reenviadas, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios.
+- En la sonda versionada de 50 iteraciones/s, `maxVUs: 1` aplica 126 inicios y descarta 125; al subir el límite a 4 aplica 251 y no descarta ninguna. Los totales pueden moverse en uno en el borde final de duración, así que el oráculo es el comportamiento de drops, no un total fijo.
 - Degradar checkout a unos 650 ms cruza `p(95)<450` en `http_req_duration{endpoint:checkout_write}` y k6 sale con 99.
 - `evidence/verification-manifest.json` registra fecha de medición, versión de k6, versión de Docker, digests de imágenes, hashes de artefactos, comandos y caveats.
 

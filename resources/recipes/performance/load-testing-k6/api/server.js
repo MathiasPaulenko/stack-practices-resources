@@ -23,6 +23,7 @@ const products = Array.from({ length: 20 }, (_, index) => ({
 
 const state = {
   writes: [],
+  writeAttempts: [],
   sequence: 0,
   degradeCheckout: false,
 };
@@ -94,14 +95,32 @@ function recordWrite(type, user, key, payload) {
   const existing = state.writes.find((write) => write.type === type && write.idempotencyKey === key);
   if (existing) {
     if (existing.user !== user.email) {
+      state.writeAttempts.push({
+        type,
+        user: user.email,
+        idempotencyKey: key,
+        outcome: 'cross_user_conflict',
+      });
       return { status: 409, body: { error: 'idempotency_key_owned_by_another_user' } };
     }
+    state.writeAttempts.push({
+      type,
+      user: user.email,
+      idempotencyKey: key,
+      outcome: 'deduplicated',
+    });
     return {
       status: 200,
       body: { ...existing.response, deduplicated: true },
     };
   }
 
+  state.writeAttempts.push({
+    type,
+    user: user.email,
+    idempotencyKey: key,
+    outcome: 'created',
+  });
   state.sequence += 1;
   const writeId = `write-${String(state.sequence).padStart(6, '0')}`;
   const response = {
@@ -197,6 +216,7 @@ async function handle(req, res) {
     send(res, 200, {
       writeCounts: writeCounts(),
       writes: state.writes,
+      writeAttempts: state.writeAttempts,
       degradeCheckout: state.degradeCheckout,
     });
     return;
@@ -204,6 +224,7 @@ async function handle(req, res) {
 
   if (req.method === 'POST' && path === '/__reset') {
     state.writes = [];
+    state.writeAttempts = [];
     state.sequence = 0;
     state.degradeCheckout = false;
     send(res, 200, { ok: true });

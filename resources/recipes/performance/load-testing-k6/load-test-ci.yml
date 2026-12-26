@@ -15,7 +15,7 @@ jobs:
 
       - name: Start the deterministic API
         working-directory: resources/recipes/performance/load-testing-k6
-        run: docker compose up -d --build api
+        run: docker compose up -d --build --wait api
 
       - name: Run the smoke gate
         working-directory: resources/recipes/performance/load-testing-k6
@@ -29,6 +29,7 @@ jobs:
             k6 run --summary-export /work/reports/suite-summary.json suite.js
 
       - name: Upload k6 evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: k6-api-gate-evidence
