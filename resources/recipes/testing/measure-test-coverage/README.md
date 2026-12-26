@@ -34,6 +34,7 @@ On Windows, use the same variable with the Maven installation path, for example 
 ## What to inspect first
 
 - `evidence/python-combined-report.txt` — two 55.56% shards combine into an 88.89% branch-aware report; the gate passes only after `coverage combine`.
+- `evidence/github-actions-python-gate-log.txt` — GitHub Actions run 51874910796 uploads the hidden `.coverage.*` artifacts, combines two files, reports 89%, and writes the XML report.
 - `evidence/python-xml-merge-failure.txt` — `coverage combine` exits 1 with `No data to combine` when the directory contains only `coverage.xml`.
 - `evidence/python-subprocess-off-report.txt` and `evidence/python-subprocess-on-report.txt` — the child process moves from 0% to 70% file coverage when `patch = ["subprocess"]` is enabled and the two raw files are combined.
 - `evidence/javascript-gate-failure.txt` — c8 merges four raw V8 files, then fails at 72.22% lines because `--all` makes `untested.js` visible.

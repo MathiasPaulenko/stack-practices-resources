@@ -1,0 +1,37 @@
+GitHub Actions verification of the copyable Python shard/merge/gate workflow
+
+Run: https://github.com/MathiasPaulenko/stack-practices-resources/actions/runs/51874910796
+Created: 2026-12-26T01:04:21Z
+Conclusion: success
+Workflow: .github/workflows/verify-measure-test-coverage.yml
+Runner Python: 3.15.3
+
+Python shard (standard):
+COVERAGE_FILE: .coverage.standard
+============================== 2 passed in 0.05s ===============================
+path: resources/recipes/testing/measure-test-coverage/python/.coverage.standard
+include-hidden-files: true
+Artifact coverage-data-standard has been successfully uploaded! Final size is 1688 bytes. Artifact ID is 17883670653
+
+Python shard (express):
+COVERAGE_FILE: .coverage.express
+============================== 2 passed in 0.05s ===============================
+path: resources/recipes/testing/measure-test-coverage/python/.coverage.express
+include-hidden-files: true
+Artifact coverage-data-express has been successfully uploaded! Final size is 1678 bytes. Artifact ID is 17883580367
+
+Merge raw data and enforce gate:
+downloaded raw coverage files:
+total 112
+drwxr-xr-x 2 runner runner  4096 Dec 26 01:04 .
+drwxr-xr-x 8 runner runner  4096 Dec 26 01:04 ..
+-rw-r--r-- 1 runner runner 53248 Dec 26 01:04 .coverage.express
+-rw-r--r-- 1 runner runner 53248 Dec 26 01:04 .coverage.standard
+Combined 2 files
+Name                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------
+src/coverage_gate_demo/__init__.py       0      0      0      0   100%
+src/coverage_gate_demo/shipping.py      10      1      8      1    89%   6
+--------------------------------------------------------------------------------
+TOTAL                                   10      1      8      1    89%
+Wrote XML report to coverage.xml

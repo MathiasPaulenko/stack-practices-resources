@@ -34,6 +34,7 @@ En Windows usa la misma variable con la ruta de instalación de Maven, por ejemp
 ## Qué mirar primero
 
 - `evidence/python-combined-report.txt` — dos shards de 55,56% se combinan en un reporte branch-aware de 88,89%; el gate pasa solo después de `coverage combine`.
+- `evidence/github-actions-python-gate-log.txt` — la corrida 51874910796 de GitHub Actions sube los artifacts ocultos `.coverage.*`, combina dos archivos, reporta 89% y escribe el reporte XML.
 - `evidence/python-xml-merge-failure.txt` — `coverage combine` sale con 1 y `No data to combine` cuando el directorio solo contiene `coverage.xml`.
 - `evidence/python-subprocess-off-report.txt` y `evidence/python-subprocess-on-report.txt` — el proceso hijo pasa de 0% a 70% de cobertura de archivo al activar `patch = ["subprocess"]` y combinar los dos archivos crudos.
 - `evidence/javascript-gate-failure.txt` — c8 fusiona cuatro archivos crudos de V8 y después falla con 72,22% de líneas porque `--all` hace visible `untested.js`.
