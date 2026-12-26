@@ -157,7 +157,7 @@ def render_mobile(lang: str) -> str:
         f'<title id="title">{escape(labels["title"])}</title>',
         f'<desc id="desc">{escape(labels["measured"])} {escape(data["methodology"]["measuredAt"])}</desc>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="20" y="32" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#172033">{escape(labels["title"])}</text>',
+        f'<text x="20" y="32" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#172033">{escape(labels["title"])}</text>',
         f'<text x="20" y="57" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">{escape(labels["measured"])}: {escape(data["methodology"]["measuredAt"])} · ubuntu-26.04</text>',
         *cards,
         f'<text x="20" y="{height - 12}" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">{escape(labels["source"])}</text>',
