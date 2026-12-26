@@ -6,49 +6,49 @@
 <text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">Measured: 2026-12-26 · ubuntu-26.04 · workflow_dispatch</text>
 <rect x="32" y="94" width="916" height="48" rx="8" fill="#e8f5ec"/>
 <text x="48" y="114" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Happy path</text>
-<text x="48" y="132" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961466444</text>
+<text x="48" y="132" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966096020</text>
 <rect x="210" y="104" width="78" height="25" rx="12.5" fill="#188038"/>
 <text x="249.0" y="121" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
 <text x="335" y="123" font-family="Arial, sans-serif" font-size="14" fill="#172033">Inputs and the secret crossed; caller env did not. Checkout used the consumer repo.</text>
 <rect x="32" y="152" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="172" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Missing input</text>
-<text x="48" y="190" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961738964</text>
+<text x="48" y="190" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966104034</text>
 <rect x="210" y="162" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="179" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="181" font-family="Arial, sans-serif" font-size="14" fill="#172033">Validation failed before any runner job: required input app-name was absent.</text>
 <rect x="32" y="210" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="230" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Wrong type</text>
-<text x="48" y="248" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961745875</text>
+<text x="48" y="248" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966112637</text>
 <rect x="210" y="220" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="237" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="239" font-family="Arial, sans-serif" font-size="14" fill="#172033">The string &#x27;yes&#x27; was rejected for a boolean input before startup.</text>
 <rect x="32" y="268" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="288" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Secret omitted</text>
-<text x="48" y="306" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961753327</text>
+<text x="48" y="306" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966124087</text>
 <rect x="210" y="278" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="295" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="297" font-family="Arial, sans-serif" font-size="14" fill="#172033">A missing required secret mapping is caller-side validation failure.</text>
 <rect x="32" y="326" width="916" height="48" rx="8" fill="#fdeceb"/>
 <text x="48" y="346" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Secret empty</text>
-<text x="48" y="364" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961761151</text>
+<text x="48" y="364" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966134539</text>
 <rect x="210" y="336" width="78" height="25" rx="12.5" fill="#c5221f"/>
 <text x="249.0" y="353" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
 <text x="335" y="355" font-family="Arial, sans-serif" font-size="14" fill="#172033">A mapped but unresolved secret passed validation and arrived empty at runtime.</text>
 <rect x="32" y="384" width="916" height="48" rx="8" fill="#fdeceb"/>
 <text x="48" y="404" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Environments</text>
-<text x="48" y="422" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961768389</text>
+<text x="48" y="422" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966144171</text>
 <rect x="210" y="394" width="78" height="25" rx="12.5" fill="#c5221f"/>
 <text x="249.0" y="411" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
 <text x="335" y="413" font-family="Arial, sans-serif" font-size="14" fill="#172033">staging overrode the repository secret; the non-environment job missed the env-only secret.</text>
 <rect x="32" y="442" width="916" height="48" rx="8" fill="#e8f5ec"/>
 <text x="48" y="462" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Matrix outputs</text>
-<text x="48" y="480" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961776515</text>
+<text x="48" y="480" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966153730</text>
 <rect x="210" y="452" width="78" height="25" rx="12.5" fill="#188038"/>
 <text x="249.0" y="469" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
-<text x="335" y="471" font-family="Arial, sans-serif" font-size="14" fill="#172033">The empty last cell did not erase the earlier non-empty aggregate output.</text>
+<text x="335" y="471" font-family="Arial, sans-serif" font-size="14" fill="#172033">fast won this run, slow won another; the empty final cell never erased either value.</text>
 <rect x="32" y="500" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="520" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Permissions</text>
-<text x="48" y="538" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961783604</text>
+<text x="48" y="538" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966163113</text>
 <rect x="210" y="510" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="527" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="529" font-family="Arial, sans-serif" font-size="14" fill="#172033">The callee could not upgrade actions:none to actions:read; validation failed.</text>

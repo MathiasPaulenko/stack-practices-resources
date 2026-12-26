@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1295" viewBox="0 0 420 1295" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1314" viewBox="0 0 420 1314" role="img" aria-labelledby="title desc">
 <title id="title">Verified workflow_call contract runs</title>
 <desc id="desc">Measured 2026-12-26</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
@@ -8,7 +8,7 @@
 <text x="34" y="109" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Happy path</text>
 <rect x="292" y="96" width="92" height="23" rx="11.5" fill="#188038"/>
 <text x="338" y="112" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
-<text x="34" y="129" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961466444</text>
+<text x="34" y="129" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966096020</text>
 <text x="34" y="154" font-family="Arial, sans-serif" font-size="14" fill="#172033">Inputs and the secret crossed; caller</text>
 <text x="34" y="173" font-family="Arial, sans-serif" font-size="14" fill="#172033">env did not. Checkout used the consumer</text>
 <text x="34" y="192" font-family="Arial, sans-serif" font-size="14" fill="#172033">repo.</text>
@@ -16,7 +16,7 @@
 <text x="34" y="247" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Missing input</text>
 <rect x="292" y="234" width="92" height="23" rx="11.5" fill="#b06000"/>
 <text x="338" y="250" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
-<text x="34" y="267" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961738964</text>
+<text x="34" y="267" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966104034</text>
 <text x="34" y="292" font-family="Arial, sans-serif" font-size="14" fill="#172033">Validation failed before any runner</text>
 <text x="34" y="311" font-family="Arial, sans-serif" font-size="14" fill="#172033">job: required input app-name was</text>
 <text x="34" y="330" font-family="Arial, sans-serif" font-size="14" fill="#172033">absent.</text>
@@ -24,21 +24,21 @@
 <text x="34" y="385" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Wrong type</text>
 <rect x="292" y="372" width="92" height="23" rx="11.5" fill="#b06000"/>
 <text x="338" y="388" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
-<text x="34" y="405" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961745875</text>
+<text x="34" y="405" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966112637</text>
 <text x="34" y="430" font-family="Arial, sans-serif" font-size="14" fill="#172033">The string &#x27;yes&#x27; was rejected for a</text>
 <text x="34" y="449" font-family="Arial, sans-serif" font-size="14" fill="#172033">boolean input before startup.</text>
 <rect x="20" y="481" width="380" height="107" rx="8" fill="#fff4df"/>
 <text x="34" y="504" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Secret omitted</text>
 <rect x="292" y="491" width="92" height="23" rx="11.5" fill="#b06000"/>
 <text x="338" y="507" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
-<text x="34" y="524" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961753327</text>
+<text x="34" y="524" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966124087</text>
 <text x="34" y="549" font-family="Arial, sans-serif" font-size="14" fill="#172033">A missing required secret mapping is</text>
 <text x="34" y="568" font-family="Arial, sans-serif" font-size="14" fill="#172033">caller-side validation failure.</text>
 <rect x="20" y="600" width="380" height="126" rx="8" fill="#fdeceb"/>
 <text x="34" y="623" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Secret empty</text>
 <rect x="292" y="610" width="92" height="23" rx="11.5" fill="#c5221f"/>
 <text x="338" y="626" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
-<text x="34" y="643" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961761151</text>
+<text x="34" y="643" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966134539</text>
 <text x="34" y="668" font-family="Arial, sans-serif" font-size="14" fill="#172033">A mapped but unresolved secret passed</text>
 <text x="34" y="687" font-family="Arial, sans-serif" font-size="14" fill="#172033">validation and arrived empty at</text>
 <text x="34" y="706" font-family="Arial, sans-serif" font-size="14" fill="#172033">runtime.</text>
@@ -46,32 +46,33 @@
 <text x="34" y="761" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Environments</text>
 <rect x="292" y="748" width="92" height="23" rx="11.5" fill="#c5221f"/>
 <text x="338" y="764" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
-<text x="34" y="781" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961768389</text>
+<text x="34" y="781" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966144171</text>
 <text x="34" y="806" font-family="Arial, sans-serif" font-size="14" fill="#172033">staging overrode the repository secret;</text>
 <text x="34" y="825" font-family="Arial, sans-serif" font-size="14" fill="#172033">the non-environment job missed the env-</text>
 <text x="34" y="844" font-family="Arial, sans-serif" font-size="14" fill="#172033">only secret.</text>
-<rect x="20" y="876" width="380" height="107" rx="8" fill="#e8f5ec"/>
+<rect x="20" y="876" width="380" height="126" rx="8" fill="#e8f5ec"/>
 <text x="34" y="899" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Matrix outputs</text>
 <rect x="292" y="886" width="92" height="23" rx="11.5" fill="#188038"/>
 <text x="338" y="902" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
-<text x="34" y="919" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961776515</text>
-<text x="34" y="944" font-family="Arial, sans-serif" font-size="14" fill="#172033">The empty last cell did not erase the</text>
-<text x="34" y="963" font-family="Arial, sans-serif" font-size="14" fill="#172033">earlier non-empty aggregate output.</text>
-<rect x="20" y="995" width="380" height="126" rx="8" fill="#fff4df"/>
-<text x="34" y="1018" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Permissions</text>
-<rect x="292" y="1005" width="92" height="23" rx="11.5" fill="#b06000"/>
-<text x="338" y="1021" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
-<text x="34" y="1038" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961783604</text>
-<text x="34" y="1063" font-family="Arial, sans-serif" font-size="14" fill="#172033">The callee could not upgrade</text>
-<text x="34" y="1082" font-family="Arial, sans-serif" font-size="14" fill="#172033">actions:none to actions:read;</text>
-<text x="34" y="1101" font-family="Arial, sans-serif" font-size="14" fill="#172033">validation failed.</text>
-<rect x="20" y="1133" width="380" height="126" rx="8" fill="#e8f5ec"/>
-<text x="34" y="1156" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Re-runs</text>
-<rect x="292" y="1143" width="92" height="23" rx="11.5" fill="#188038"/>
-<text x="338" y="1159" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
-<text x="34" y="1176" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51962415063</text>
-<text x="34" y="1201" font-family="Arial, sans-serif" font-size="14" fill="#172033">Re-run failed kept the original SHA;</text>
-<text x="34" y="1220" font-family="Arial, sans-serif" font-size="14" fill="#172033">re-run all resolved the moved branch</text>
-<text x="34" y="1239" font-family="Arial, sans-serif" font-size="14" fill="#172033">again.</text>
-<text x="20" y="1283" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Source: workflow-call-contract-runs.json in this repository</text>
+<text x="34" y="919" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966153730</text>
+<text x="34" y="944" font-family="Arial, sans-serif" font-size="14" fill="#172033">fast won this run, slow won another;</text>
+<text x="34" y="963" font-family="Arial, sans-serif" font-size="14" fill="#172033">the empty final cell never erased</text>
+<text x="34" y="982" font-family="Arial, sans-serif" font-size="14" fill="#172033">either value.</text>
+<rect x="20" y="1014" width="380" height="126" rx="8" fill="#fff4df"/>
+<text x="34" y="1037" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Permissions</text>
+<rect x="292" y="1024" width="92" height="23" rx="11.5" fill="#b06000"/>
+<text x="338" y="1040" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
+<text x="34" y="1057" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966163113</text>
+<text x="34" y="1082" font-family="Arial, sans-serif" font-size="14" fill="#172033">The callee could not upgrade</text>
+<text x="34" y="1101" font-family="Arial, sans-serif" font-size="14" fill="#172033">actions:none to actions:read;</text>
+<text x="34" y="1120" font-family="Arial, sans-serif" font-size="14" fill="#172033">validation failed.</text>
+<rect x="20" y="1152" width="380" height="126" rx="8" fill="#e8f5ec"/>
+<text x="34" y="1175" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Re-runs</text>
+<rect x="292" y="1162" width="92" height="23" rx="11.5" fill="#188038"/>
+<text x="338" y="1178" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="34" y="1195" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51962415063</text>
+<text x="34" y="1220" font-family="Arial, sans-serif" font-size="14" fill="#172033">Re-run failed kept the original SHA;</text>
+<text x="34" y="1239" font-family="Arial, sans-serif" font-size="14" fill="#172033">re-run all resolved the moved branch</text>
+<text x="34" y="1258" font-family="Arial, sans-serif" font-size="14" fill="#172033">again.</text>
+<text x="20" y="1302" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Source: workflow-call-contract-runs.json in this repository</text>
 </svg>

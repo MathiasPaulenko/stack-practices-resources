@@ -6,49 +6,49 @@
 <text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">Medido: 2026-12-26 · ubuntu-26.04 · workflow_dispatch</text>
 <rect x="32" y="94" width="916" height="48" rx="8" fill="#e8f5ec"/>
 <text x="48" y="114" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Happy path</text>
-<text x="48" y="132" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961466444</text>
+<text x="48" y="132" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966096020</text>
 <rect x="210" y="104" width="78" height="25" rx="12.5" fill="#188038"/>
 <text x="249.0" y="121" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
 <text x="335" y="123" font-family="Arial, sans-serif" font-size="14" fill="#172033">Inputs y secret cruzaron; el env del caller no. Checkout usó el repo consumer.</text>
 <rect x="32" y="152" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="172" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Input ausente</text>
-<text x="48" y="190" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961738964</text>
+<text x="48" y="190" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966104034</text>
 <rect x="210" y="162" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="179" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="181" font-family="Arial, sans-serif" font-size="14" fill="#172033">La validación falló antes de crear jobs: faltaba el input obligatorio app-name.</text>
 <rect x="32" y="210" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="230" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Tipo incorrecto</text>
-<text x="48" y="248" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961745875</text>
+<text x="48" y="248" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966112637</text>
 <rect x="210" y="220" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="237" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="239" font-family="Arial, sans-serif" font-size="14" fill="#172033">El string &#x27;yes&#x27; fue rechazado para un input boolean antes del startup.</text>
 <rect x="32" y="268" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="288" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Secret omitido</text>
-<text x="48" y="306" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961753327</text>
+<text x="48" y="306" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966124087</text>
 <rect x="210" y="278" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="295" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="297" font-family="Arial, sans-serif" font-size="14" fill="#172033">Un mapping obligatorio ausente es un fallo de validación del caller.</text>
 <rect x="32" y="326" width="916" height="48" rx="8" fill="#fdeceb"/>
 <text x="48" y="346" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Secret vacío</text>
-<text x="48" y="364" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961761151</text>
+<text x="48" y="364" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966134539</text>
 <rect x="210" y="336" width="78" height="25" rx="12.5" fill="#c5221f"/>
 <text x="249.0" y="353" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
 <text x="335" y="355" font-family="Arial, sans-serif" font-size="14" fill="#172033">Un secret mapeado pero sin resolver pasó validación y llegó vacío en runtime.</text>
 <rect x="32" y="384" width="916" height="48" rx="8" fill="#fdeceb"/>
 <text x="48" y="404" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Environments</text>
-<text x="48" y="422" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961768389</text>
+<text x="48" y="422" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966144171</text>
 <rect x="210" y="394" width="78" height="25" rx="12.5" fill="#c5221f"/>
 <text x="249.0" y="411" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
 <text x="335" y="413" font-family="Arial, sans-serif" font-size="14" fill="#172033">staging pisó el secret del repo; el job sin environment no tuvo el secret env-only.</text>
 <rect x="32" y="442" width="916" height="48" rx="8" fill="#e8f5ec"/>
 <text x="48" y="462" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Outputs matrix</text>
-<text x="48" y="480" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961776515</text>
+<text x="48" y="480" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966153730</text>
 <rect x="210" y="452" width="78" height="25" rx="12.5" fill="#188038"/>
 <text x="249.0" y="469" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
-<text x="335" y="471" font-family="Arial, sans-serif" font-size="14" fill="#172033">La última celda vacía no borró el output agregado no vacío anterior.</text>
+<text x="335" y="471" font-family="Arial, sans-serif" font-size="14" fill="#172033">fast ganó este run y slow otro; la celda vacía final nunca borró el valor.</text>
 <rect x="32" y="500" width="916" height="48" rx="8" fill="#fff4df"/>
 <text x="48" y="520" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Permissions</text>
-<text x="48" y="538" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961783604</text>
+<text x="48" y="538" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966163113</text>
 <rect x="210" y="510" width="106" height="25" rx="12.5" fill="#b06000"/>
 <text x="263.0" y="527" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="529" font-family="Arial, sans-serif" font-size="14" fill="#172033">El callee no pudo subir de actions:none a actions:read; falló la validación.</text>
