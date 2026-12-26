@@ -1,0 +1,5 @@
+before outage, fail-open allows:   True
+before outage, fail-closed allows: True
+during outage, fail-open:          True
+during outage, fail-closed:        raised TimeoutError
+after recovery, allows again:      True

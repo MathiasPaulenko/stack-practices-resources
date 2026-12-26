@@ -1,0 +1,6 @@
+{
+  "setup": "limit 10 per client, 40 requests round-robin across 4 workers, refill ~0",
+  "memory_workers_passed": 40,
+  "redis_shared_passed": 10,
+  "nominal_limit": 10
+}

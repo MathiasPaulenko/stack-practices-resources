@@ -1,0 +1,81 @@
+=== FastAPI (uvicorn) + Redis 8 ===
+
+GET /search  (request 1)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=4;w=60
+
+GET /search  (request 2)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=3;w=60
+
+GET /search  (request 3)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=2;w=60
+
+GET /search  (request 4)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=1;w=60
+
+GET /search  (request 5)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=0;w=60
+
+GET /search  (request 6)
+  HTTP/1.1 429
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=0;w=12
+  retry-after:      12
+  body: {"type": "https://iana.org/assignments/http-problem-types#quota-exceeded", "title": "Request cannot be satisfied as assigned quota has been exceeded", "status": 429, "violated-policies": ["default"]}
+
+GET /search  (request 7)
+  HTTP/1.1 429
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=0;w=12
+  retry-after:      12
+  body: {"type": "https://iana.org/assignments/http-problem-types#quota-exceeded", "title": "Request cannot be satisfied as assigned quota has been exceeded", "status": 429, "violated-policies": ["default"]}
+
+=== Flask + Redis 8 ===
+
+GET /search  (request 1)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=4;w=60
+
+GET /search  (request 2)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=3;w=60
+
+GET /search  (request 3)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=2;w=60
+
+GET /search  (request 4)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=1;w=60
+
+GET /search  (request 5)
+  HTTP/1.1 200
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=0;w=60
+
+GET /search  (request 6)
+  HTTP/1.1 429
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=0;w=12
+  retry-after:      12
+  body: {"status": 429, "title": "Request cannot be satisfied as assigned quota has been exceeded", "type": "https://iana.org/assignments/http-problem-types#quota-exceeded", "violated-policies": ["default"]}
+
+GET /search  (request 7)
+  HTTP/1.1 429
+  rateLimit-policy: "default";q=5;w=60
+  rateLimit:        "default";a=0;w=12
+  retry-after:      12
+  body: {"status": 429, "title": "Request cannot be satisfied as assigned quota has been exceeded", "type": "https://iana.org/assignments/http-problem-types#quota-exceeded", "violated-policies": ["default"]}

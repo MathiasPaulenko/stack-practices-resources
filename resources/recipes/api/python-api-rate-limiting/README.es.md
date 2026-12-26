@@ -1,19 +1,42 @@
-# Rate Limiting de API en Python — Companion
+# Rate Limiting de API en Python con Token Bucket — laboratorio companion
 
-Companion ejecutable de la recipe de StackPractices: un `TokenBucket` en memoria, una app Flask mínima que lo aplica por IP con header `Retry-After`, cobertura pytest para ráfagas, recarga, rechazos y el cálculo de `retry_after`, más extras de FastAPI con Redis.
+Companion ejecutable de la recipe de StackPractices. Un núcleo token bucket
+sobre Redis, conectado a Flask y FastAPI, más el harness que produce cada
+número y transcripción que muestra la página.
 
-## Archivos
+## Estructura
 
-- `token_bucket.py` — el limitador. Ejecuta `python token_bucket.py` para una demo rápida.
-- `flask_app.py` — app Flask que aplica el cubo por IP de cliente. `python flask_app.py` y llama a `/api/data` más de 11 veces.
-- `test_token_bucket.py` — 7 tests. `pytest test_token_bucket.py` (los tests unitarios no necesitan Redis ni Flask).
-- `extras/fastapi-redis/` — implementaciones de ventana deslizante, ventana fija y token bucket atómico con Redis, middleware de FastAPI y tests con fakeredis.
+- `token_bucket_redis.py` — el artefacto: token bucket atómico en Lua (reloj
+  `TIME` de Redis, coste, remaining, retry-after), variantes sync y async,
+  política fail-open / fail-closed.
+- `examples/flask_example.py` — integración Flask (decorador, ProxyFix, hash de API keys).
+- `examples/fastapi_example.py` — integración FastAPI (dependency, notas de proxy en uvicorn).
+- `memory_bucket.py` — variante en memoria para desarrollo; se usa para demostrar
+  la multiplicación por workers, no es recomendable en producción.
+- `naive_bucket.py` — el limitador roto de read-modify-write, solo para el experimento de carrera.
+- `run_evidence.py` — harness de evidencia: transcripción de ráfaga/headers, matriz
+  de carrera, comparación multiworker, simulacro de caída de Redis.
+- `test_rate_limiting.py` — suite pytest (los tests de integración se saltan si Redis no responde).
+- `evidence/` — salidas de la última corrida del harness, con `manifest.json` (versiones, fecha).
 
-## Notas
+## Ejecutarlo
 
-Los cubos en memoria son por proceso — usa la variante con Redis y Lua de la recipe cuando ejecutes más de una instancia.
+```bash
+pip install -r requirements.txt
+docker compose up -d redis
+python -m pytest test_rate_limiting.py -q
+python run_evidence.py
+```
 
-## Fuente
+`run_evidence.py` pausa y reanuda el contenedor de Redis para el simulacro de
+caída; ejecútalo contra el compose del laboratorio, no contra un Redis que te importe.
 
-- [Python API Rate Limiting with Token Bucket — StackPractices](https://stackpractices.com/recipes/python-api-rate-limiting/)
-- [Rate Limiting de API en Python — StackPractices](https://stackpractices.com/es/recipes/python-api-rate-limiting/)
+## Metodología
+
+Medido el 2026-12-26 en Windows 11, Python 3.15.2, Redis server 8.2.13
+(Docker `redis:8.2-alpine`), redis-py 8.2.0, Flask 3.1.3, FastAPI 0.135.4 — ver
+`evidence/manifest.json`. El experimento de carrera es asyncio en un solo
+proceso, donde todas las lecturas llegan antes que cualquier escritura; el
+exceso en producción varía con el timing, pero cualquier número por encima del
+límite nominal es un limitador roto. Reejecutar el harness reproduce los
+artefactos; los números que dependen del timing pueden variar.

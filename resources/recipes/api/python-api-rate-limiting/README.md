@@ -1,19 +1,41 @@
-# Python API Rate Limiting — Companion
+# Python API Rate Limiting with Token Bucket — companion lab
 
-Runnable companion for the StackPractices recipe: an in-memory `TokenBucket`, a minimal Flask app that applies it per-IP with a `Retry-After` header, pytest coverage for burst, refill, rejection, and `retry_after` math, plus Redis-backed FastAPI extras.
+Runnable companion for the StackPractices recipe. One Redis-backed token bucket
+core, wired into Flask and FastAPI, plus the harness that produces every number
+and transcript shown on the page.
 
-## Files
+## Layout
 
-- `token_bucket.py` — the limiter. Run `python token_bucket.py` for a quick demo.
-- `flask_app.py` — Flask app applying the bucket per client IP. `python flask_app.py`, then hit `/api/data` 11+ times.
-- `test_token_bucket.py` — 7 tests. `pytest test_token_bucket.py` (no Redis or Flask needed for the unit tests).
-- `extras/fastapi-redis/` — sliding-window, fixed-window, and atomic Redis token-bucket implementations with FastAPI middleware and fakeredis tests.
+- `token_bucket_redis.py` — the artifact: atomic Lua token bucket (Redis `TIME`
+  clock, cost, remaining, retry-after), sync and async variants, fail-open /
+  fail-closed policy.
+- `examples/flask_example.py` — Flask wiring (decorator, ProxyFix, API key hashing).
+- `examples/fastapi_example.py` — FastAPI wiring (dependency, uvicorn proxy notes).
+- `memory_bucket.py` — in-memory dev variant; used to demonstrate the multiworker
+  multiplication, not recommended for production.
+- `naive_bucket.py` — the broken read-modify-write limiter, only for the race experiment.
+- `run_evidence.py` — evidence harness: burst/headers transcript, race matrix,
+  multiworker comparison, Redis outage drill.
+- `test_rate_limiting.py` — pytest suite (integration tests skip when Redis is down).
+- `evidence/` — outputs of the last harness run, with `manifest.json` (versions, date).
 
-## Notes
+## Run it
 
-In-memory buckets are per-process — use the Redis Lua variant from the recipe when you run more than one instance.
+```bash
+pip install -r requirements.txt
+docker compose up -d redis
+python -m pytest test_rate_limiting.py -q
+python run_evidence.py
+```
 
-## Source
+`run_evidence.py` pauses and unpauses the Redis container for the outage drill;
+run it in the lab compose project, not against a Redis you care about.
 
-- [Python API Rate Limiting with Token Bucket — StackPractices](https://stackpractices.com/recipes/python-api-rate-limiting/)
-- [Rate Limiting de API en Python — StackPractices](https://stackpractices.com/es/recipes/python-api-rate-limiting/)
+## Methodology
+
+Measured 2026-12-26 on Windows 11, Python 3.15.2, Redis server 8.2.13
+(Docker `redis:8.2-alpine`), redis-py 8.2.0, Flask 3.1.3, FastAPI 0.135.4 — see
+`evidence/manifest.json`. The race experiment is single-process asyncio, where
+every read lands before any write; production overcommit varies with timing,
+but anything above the nominal limit is a broken limiter. Re-running the
+harness reproduces the artifacts; numbers that depend on timing may shift.
