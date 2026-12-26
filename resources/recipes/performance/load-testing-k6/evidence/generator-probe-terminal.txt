@@ -17,25 +17,25 @@ exit code: 0
               * generator_probe: 50.00 iterations/s for 5s (maxVUs: 1, gracefulStop: 30s)
 
 
-running (01.0s), 1/1 VUs, 25 complete and 0 interrupted iterations
-generator_probe   [  20% ] 1/1 VUs  1.0s/5s  50.00 iters/s
+running (01.0s), 0/1 VUs, 25 complete and 0 interrupted iterations
+generator_probe   [  20% ] 0/1 VUs  1.0s/5s  50.00 iters/s
 
-running (02.0s), 1/1 VUs, 50 complete and 0 interrupted iterations
-generator_probe   [  40% ] 1/1 VUs  2.0s/5s  50.00 iters/s
+running (02.0s), 0/1 VUs, 50 complete and 0 interrupted iterations
+generator_probe   [  40% ] 0/1 VUs  2.0s/5s  50.00 iters/s
 
 running (03.0s), 0/1 VUs, 75 complete and 0 interrupted iterations
 generator_probe   [  60% ] 0/1 VUs  3.0s/5s  50.00 iters/s
 
-running (04.0s), 1/1 VUs, 100 complete and 0 interrupted iterations
-generator_probe   [  80% ] 1/1 VUs  4.0s/5s  50.00 iters/s
+running (04.0s), 0/1 VUs, 100 complete and 0 interrupted iterations
+generator_probe   [  80% ] 0/1 VUs  4.0s/5s  50.00 iters/s
 
 running (05.0s), 0/1 VUs, 125 complete and 0 interrupted iterations
-generator_probe   [ 100% ] 0/1 VUs  5.0s/5s  50.00 iters/s
+generator_probe   [ 100% ] 0/1 VUs  5s  50.00 iters/s
 
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 250     49.990521/s
+    checks_total.......: 250     49.993562/s
     checks_succeeded...: 100.00% 250 out of 250
     checks_failed......: 0.00%   0 out of 250
 
@@ -43,18 +43,18 @@ generator_probe   [ 100% ] 0/1 VUs  5.0s/5s  50.00 iters/s
     ✓ product_list contract
 
     CUSTOM
-    applied_product_list...........: 125    24.99526/s
+    applied_product_list...........: 125    24.996781/s
 
     HTTP
-    http_req_duration..............: avg=25.86ms min=24.87ms med=25.88ms max=26.28ms p(90)=26.05ms p(95)=26.1ms 
-      { expected_response:true }...: avg=25.86ms min=24.87ms med=25.88ms max=26.28ms p(90)=26.05ms p(95)=26.1ms 
+    http_req_duration..............: avg=25.81ms min=24.65ms med=25.87ms max=26.46ms p(90)=26.08ms p(95)=26.14ms
+      { expected_response:true }...: avg=25.81ms min=24.65ms med=25.87ms max=26.46ms p(90)=26.08ms p(95)=26.14ms
     http_req_failed................: 0.00%  0 out of 125
-    http_reqs......................: 125    24.99526/s
+    http_reqs......................: 125    24.996781/s
 
     EXECUTION
-    dropped_iterations.............: 125    24.99526/s
-    iteration_duration.............: avg=26.2ms  min=25.2ms  med=26.21ms max=27.6ms  p(90)=26.46ms p(95)=26.61ms
-    iterations.....................: 125    24.99526/s
+    dropped_iterations.............: 125    24.996781/s
+    iteration_duration.............: avg=26.14ms min=24.84ms med=26.18ms max=27.47ms p(90)=26.48ms p(95)=26.54ms
+    iterations.....................: 125    24.996781/s
     vus............................: 0      min=0        max=1
     vus_max........................: 1      min=1        max=1
 
@@ -70,9 +70,9 @@ generator_probe ✓ [ 100% ] 0/1 VUs  5s  50.00 iters/s
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-05e141cbb6d3 Creating 
- Container load-testing-k6-k6-run-05e141cbb6d3 Created 
-time="2026-12-26T04:01:53Z" level=warning msg="Insufficient VUs, reached 1 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=generator_probe
+ Container load-testing-k6-k6-run-a9a7fa21f62c Creating 
+ Container load-testing-k6-k6-run-a9a7fa21f62c Created 
+time="2026-12-26T04:17:11Z" level=warning msg="Insufficient VUs, reached 1 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=generator_probe
 
 
 ---
@@ -114,7 +114,7 @@ generator_probe   [ 100% ] 1/4 VUs  5.0s/5s  50.00 iters/s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 500     99.852694/s
+    checks_total.......: 500     99.851068/s
     checks_succeeded...: 100.00% 500 out of 500
     checks_failed......: 0.00%   0 out of 500
 
@@ -122,17 +122,17 @@ generator_probe   [ 100% ] 1/4 VUs  5.0s/5s  50.00 iters/s
     ✓ product_list contract
 
     CUSTOM
-    applied_product_list...........: 250    49.926347/s
+    applied_product_list...........: 250    49.925534/s
 
     HTTP
-    http_req_duration..............: avg=25.64ms min=24.53ms med=25.67ms max=27.42ms p(90)=26.05ms p(95)=26.2ms 
-      { expected_response:true }...: avg=25.64ms min=24.53ms med=25.67ms max=27.42ms p(90)=26.05ms p(95)=26.2ms 
+    http_req_duration..............: avg=25.86ms min=24.88ms med=25.94ms max=28.15ms p(90)=26.39ms p(95)=26.51ms
+      { expected_response:true }...: avg=25.86ms min=24.88ms med=25.94ms max=28.15ms p(90)=26.39ms p(95)=26.51ms
     http_req_failed................: 0.00%  0 out of 250
-    http_reqs......................: 250    49.926347/s
+    http_reqs......................: 250    49.925534/s
 
     EXECUTION
-    iteration_duration.............: avg=25.9ms  min=24.72ms med=25.93ms max=27.7ms  p(90)=26.32ms p(95)=26.54ms
-    iterations.....................: 250    49.926347/s
+    iteration_duration.............: avg=26.2ms  min=25.21ms med=26.25ms max=30.03ms p(90)=26.78ms p(95)=26.87ms
+    iterations.....................: 250    49.925534/s
     vus............................: 1      min=1        max=1
     vus_max........................: 4      min=4        max=4
 
@@ -148,5 +148,5 @@ generator_probe ✓ [ 100% ] 0/4 VUs  5s  50.00 iters/s
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-3cf52f4274f5 Creating 
- Container load-testing-k6-k6-run-3cf52f4274f5 Created 
+ Container load-testing-k6-k6-run-d662aeec85ea Creating 
+ Container load-testing-k6-k6-run-d662aeec85ea Created 

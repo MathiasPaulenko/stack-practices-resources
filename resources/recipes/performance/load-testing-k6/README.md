@@ -9,7 +9,7 @@ This is a closed-loop lab, not a folder of syntax examples. Docker Compose start
 | Path | What it does |
 |------|--------------|
 | `api/server.js` + `api/Dockerfile` | Deterministic practice API with reads, authenticated writes, idempotency keys, seeded latency, state inspection, reset, and a checkout degradation control |
-| `docker-compose.yml` | Local API plus the pinned `grafana/k6:2.4.0` runner |
+| `docker-compose.yml` | Local API plus the digest-pinned `grafana/k6:2.4.0` runner |
 | `traffic-mix.json` | Designed traffic mix: rates, shares, route-level p95 budgets, and VU limits |
 | `suite.js` | Production-shaped suite generated from `traffic-mix.json` with constant-arrival-rate scenarios |
 | `lib/auth.js`, `lib/endpoints.js`, `lib/metrics.js` | Login, endpoint contracts, write headers, and custom verification metrics |
@@ -48,7 +48,7 @@ docker compose down --remove-orphans
 - The measured inter-arrival rate of each endpoint stays within 1% of the designed rate.
 - The suite exits 0 with all checks passing, zero failed HTTP requests, and zero dropped iterations.
 - Replaying the same idempotency key returns the same write without creating a second server-side record.
-- The checked-in reference run leaves 62 unique write keys, no duplicate keys, no cross-user key conflicts, and traffic spread across 12 users.
+- The checked-in reference run leaves 60 unique write keys, no duplicate keys, no cross-user key conflicts, and traffic spread across 12 users.
 - A 50 iterations/s probe with `maxVUs: 1` applies only 125 of 250 planned iteration starts and drops 125; raising the cap to 4 applies 250 and drops none. Totals can move by one on the duration boundary, so the oracle is drop behavior rather than a fixed total.
 - Degrading checkout to about 650 ms crosses `p(95)<450` for `http_req_duration{endpoint:checkout_write}` and k6 exits 99.
 - `evidence/verification-manifest.json` records the measurement date, k6 version, Docker version, image digests, artifact hashes, commands, and caveats.

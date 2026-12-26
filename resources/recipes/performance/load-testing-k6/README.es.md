@@ -9,7 +9,7 @@ Esto es un laboratorio cerrado, no una carpeta de ejemplos de sintaxis. Docker C
 | Ruta | Qué hace |
 |------|----------|
 | `api/server.js` + `api/Dockerfile` | API de práctica determinística con lecturas, escrituras autenticadas, claves de idempotencia, latencia sembrada, inspección de estado, reset y control para degradar checkout |
-| `docker-compose.yml` | API local más el runner fijado `grafana/k6:2.4.0` |
+| `docker-compose.yml` | API local más el runner `grafana/k6:2.4.0` fijado por digest |
 | `traffic-mix.json` | Mezcla diseñada: tasas, proporciones, presupuestos p95 por ruta y límites de VUs |
 | `suite.js` | Suite con forma de producción generada desde `traffic-mix.json` con escenarios constant-arrival-rate |
 | `lib/auth.js`, `lib/endpoints.js`, `lib/metrics.js` | Login, contratos de endpoints, cabeceras de escritura y métricas custom de verificación |
@@ -48,7 +48,7 @@ docker compose down --remove-orphans
 - La tasa medida entre llegadas de cada endpoint queda dentro del 1% de la tasa diseñada.
 - La suite sale con 0, todos los checks en verde, cero requests HTTP fallidos y cero iteraciones descartadas.
 - Reenviar la misma clave de idempotencia devuelve la misma escritura sin crear un segundo registro en el servidor.
-- La corrida de referencia versionada deja 62 claves únicas de escritura, sin duplicados, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios.
+- La corrida de referencia versionada deja 60 claves únicas de escritura, sin duplicados, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios.
 - Una sonda de 50 iteraciones/s con `maxVUs: 1` aplica solo 125 de 250 inicios de iteración planeados y descarta 125; al subir el límite a 4 aplica 250 y no descarta ninguna. Los totales pueden moverse en uno en el borde final de duración, así que el oráculo es el comportamiento de drops, no un total fijo.
 - Degradar checkout a unos 650 ms cruza `p(95)<450` en `http_req_duration{endpoint:checkout_write}` y k6 sale con 99.
 - `evidence/verification-manifest.json` registra fecha de medición, versión de k6, versión de Docker, digests de imágenes, hashes de artefactos, comandos y caveats.

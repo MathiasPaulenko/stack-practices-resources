@@ -4,11 +4,13 @@
     "hostPlatform": "Windows-11-10.0.26300-SP0",
     "dockerServerVersion": "29.10.1",
     "k6Version": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)",
-    "k6Image": "grafana/k6:2.4.0",
+    "k6Image": "grafana/k6:2.4.0@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276",
     "k6ImageDigest": "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276",
-    "apiBaseImage": "node:22-alpine",
+    "apiBaseImage": "node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
     "apiBaseImageDigest": "node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
     "artifactSha256": {
+      "api/Dockerfile": "34e95567837662e3657f5b5cfbba23720bcdfca388968de1817b88b52eca46fa",
+      "docker-compose.yml": "32e239b78ba972c1a024d062992e19f76676bd4472397abfa9a8b32cc1104475",
       "api/server.js": "edeacc553045a566856e96f4c0b30e91c1f623e24394464ff664459d0e37e97e",
       "suite.js": "efb745e2499b7467242a847b0c5c85211ff8c9ff232d955c45de444068711084",
       "traffic-mix.json": "ad28825690b4b63b2490b61cc026456ec40652ffdef960c58de67ed1c5dae889",
@@ -20,7 +22,7 @@
       "generator-probe.js": "07dd2cf3476344c9312088a11ff29cd8e52594dfb36176edcd3e79fe732263dc",
       "threshold-probe.js": "a8ab1714758599abab5886b289046ea032d788549ea8b926cc65d3ed91752241",
       "load-test-ci.yml": "f4b6a97c52ce66a91035dc39cf71333dbfe4685478db04f5b53a5ff3df1502d2",
-      "scripts/verify_lab.py": "80aecbcc9226da94d587f9d90eb1d9cb815d157741db876ef1f47ccd9a47bcb3"
+      "scripts/verify_lab.py": "43dfe08f6b138c263c4f2af1be2763647cd490e6084f2886c0156d5b56d3d286"
     },
     "commands": [
       "docker compose up -d --build api",
@@ -40,33 +42,33 @@
       "endpointRates": [
         {
           "endpoint": "product_list",
-          "observedRatePerSecond": 7.997760627024433,
+          "observedRatePerSecond": 8.00102413108878,
           "targetRatePerSecond": 8
         },
         {
           "endpoint": "product_detail",
-          "observedRatePerSecond": 4.999250112483128,
+          "observedRatePerSecond": 4.999275105109758,
           "targetRatePerSecond": 5
         },
         {
           "endpoint": "cart_write",
-          "observedRatePerSecond": 1.9999960000080002,
+          "observedRatePerSecond": 1.999968000511992,
           "targetRatePerSecond": 2
         },
         {
           "endpoint": "checkout_write",
-          "observedRatePerSecond": 0.9999810003609931,
+          "observedRatePerSecond": 0.9999800003999921,
           "targetRatePerSecond": 1
         }
       ]
     },
     "writeSafety": {
       "writeCounts": {
-        "cart_write": 41,
-        "checkout_write": 21
+        "cart_write": 40,
+        "checkout_write": 20
       },
-      "totalWrites": 62,
-      "uniqueTypeAndKeyPairs": 62,
+      "totalWrites": 60,
+      "uniqueTypeAndKeyPairs": 60,
       "duplicateKeys": 0,
       "crossUserKeyConflicts": 0,
       "distinctUsers": 12
@@ -88,7 +90,7 @@
     "thresholdProbe": {
       "exitCode": 99,
       "thresholdP95Ms": 450,
-      "observedP95Ms": 651.5987145,
+      "observedP95Ms": 651.7932125,
       "iterations": 11,
       "degradedServerDelayMs": 650
     }
