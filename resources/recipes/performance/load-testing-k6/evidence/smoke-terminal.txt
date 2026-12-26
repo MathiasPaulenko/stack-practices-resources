@@ -24,7 +24,7 @@ exit code: 0
     ✓ 'rate===1' rate=100.00%
 
     http_req_duration
-    ✓ 'max<1000' max=81.35ms
+    ✓ 'max<1000' max=81.53ms
 
     http_req_failed
     ✓ 'rate===0' rate=0.00%
@@ -32,7 +32,7 @@ exit code: 0
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 8       40.067865/s
+    checks_total.......: 8       39.523508/s
     checks_succeeded...: 100.00% 8 out of 8
     checks_failed......: 0.00%   0 out of 8
 
@@ -46,24 +46,24 @@ exit code: 0
     ✓ checkout_write contract
 
     CUSTOM
-    applied_cart_write.............: 1      5.008483/s
-    applied_checkout_write.........: 1      5.008483/s
-    applied_product_detail.........: 1      5.008483/s
-    applied_product_list...........: 1      5.008483/s
+    applied_cart_write.............: 1      4.940438/s
+    applied_checkout_write.........: 1      4.940438/s
+    applied_product_detail.........: 1      4.940438/s
+    applied_product_list...........: 1      4.940438/s
 
     HTTP
-    http_req_duration..............: avg=39.35ms  min=1.59ms   med=36.28ms  max=81.35ms  p(90)=69.35ms  p(95)=75.35ms 
-      { expected_response:true }...: avg=39.35ms  min=1.59ms   med=36.28ms  max=81.35ms  p(90)=69.35ms  p(95)=75.35ms 
+    http_req_duration..............: avg=39.7ms   min=1.56ms   med=36.54ms  max=81.53ms  p(90)=69.85ms  p(95)=75.69ms 
+      { expected_response:true }...: avg=39.7ms   min=1.56ms   med=36.54ms  max=81.53ms  p(90)=69.85ms  p(95)=75.69ms 
     http_req_failed................: 0.00%  0 out of 5
-    http_reqs......................: 5      25.042416/s
+    http_reqs......................: 5      24.702192/s
 
     EXECUTION
-    iteration_duration.............: avg=196.26ms min=196.26ms med=196.26ms max=196.26ms p(90)=196.26ms p(95)=196.26ms
-    iterations.....................: 1      5.008483/s
+    iteration_duration.............: avg=198.47ms min=198.47ms med=198.47ms max=198.47ms p(90)=198.47ms p(95)=198.47ms
+    iterations.....................: 1      4.940438/s
 
     NETWORK
     data_received..................: 2.7 kB 13 kB/s
-    data_sent......................: 851 B  4.3 kB/s
+    data_sent......................: 851 B  4.2 kB/s
 
 
 
@@ -73,5 +73,5 @@ default ✓ [ 100% ] 1 VUs  00m00.2s/10m0s  1/1 shared iters
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-2e95ce0d73e1 Creating 
- Container load-testing-k6-k6-run-2e95ce0d73e1 Created 
+ Container load-testing-k6-k6-run-35fac4155263 Creating 
+ Container load-testing-k6-k6-run-35fac4155263 Created 

@@ -162,16 +162,16 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
     ✓ 'count==0' count=0
 
     http_req_duration{endpoint:cart_write}
-    ✓ 'p(95)<350' p(95)=51.74ms
+    ✓ 'p(95)<350' p(95)=51.92ms
 
     http_req_duration{endpoint:checkout_write}
-    ✓ 'p(95)<450' p(95)=81.61ms
+    ✓ 'p(95)<450' p(95)=81.57ms
 
     http_req_duration{endpoint:product_detail}
-    ✓ 'p(95)<300' p(95)=36.5ms
+    ✓ 'p(95)<300' p(95)=36.59ms
 
     http_req_duration{endpoint:product_list}
-    ✓ 'p(95)<250' p(95)=26.3ms
+    ✓ 'p(95)<250' p(95)=26.36ms
 
     http_req_failed
     ✓ 'rate===0' rate=0.00%
@@ -179,9 +179,9 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 646     32.203951/s
-    checks_succeeded...: 100.00% 646 out of 646
-    checks_failed......: 0.00%   0 out of 646
+    checks_total.......: 648     32.253492/s
+    checks_succeeded...: 100.00% 648 out of 648
+    checks_failed......: 0.00%   0 out of 648
 
     ✓ product_list status
     ✓ product_list contract
@@ -193,29 +193,29 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
     ✓ checkout_write contract
 
     CUSTOM
-    applied_cart_write.................: 41     2.043904/s
-    applied_checkout_write.............: 20     0.997026/s
-    applied_product_detail.............: 101    5.034983/s
-    applied_product_list...............: 161    8.026062/s
+    applied_cart_write.................: 41     2.04073/s
+    applied_checkout_write.............: 21     1.045252/s
+    applied_product_detail.............: 101    5.027165/s
+    applied_product_list...............: 161    8.013599/s
     contract_failures_cart_write.......: 0      0/s
     contract_failures_checkout_write...: 0      0/s
     contract_failures_product_detail...: 0      0/s
     contract_failures_product_list.....: 0      0/s
 
     HTTP
-    http_req_duration..................: avg=34.31ms min=309.59µs med=26.42ms max=81.69ms p(90)=51.36ms p(95)=80.49ms
-      { endpoint:cart_write }..........: avg=50.98ms min=49.99ms  med=50.92ms max=51.76ms p(90)=51.64ms p(95)=51.74ms
-      { endpoint:checkout_write }......: avg=81.09ms min=80.39ms  med=81.2ms  max=81.69ms p(90)=81.54ms p(95)=81.61ms
-      { endpoint:product_detail }......: avg=35.82ms min=34.9ms   med=35.95ms max=36.88ms p(90)=36.29ms p(95)=36.5ms 
-      { endpoint:product_list }........: avg=25.82ms min=24.79ms  med=25.94ms max=26.74ms p(90)=26.21ms p(95)=26.3ms 
-      { expected_response:true }.......: avg=34.31ms min=309.59µs med=26.42ms max=81.69ms p(90)=51.36ms p(95)=80.49ms
-    http_req_failed....................: 0.00%  0 out of 335
-    http_reqs..........................: 335    16.700192/s
+    http_req_duration..................: avg=34.54ms min=337.34µs med=26.51ms max=81.68ms p(90)=51.43ms p(95)=80.57ms
+      { endpoint:cart_write }..........: avg=51.11ms min=49.91ms  med=51.03ms max=52.01ms p(90)=51.88ms p(95)=51.92ms
+      { endpoint:checkout_write }......: avg=81.08ms min=80.18ms  med=81.23ms max=81.68ms p(90)=81.55ms p(95)=81.57ms
+      { endpoint:product_detail }......: avg=35.9ms  min=35ms     med=35.98ms max=37.24ms p(90)=36.46ms p(95)=36.59ms
+      { endpoint:product_list }........: avg=25.93ms min=24.58ms  med=25.95ms max=32.91ms p(90)=26.27ms p(95)=26.36ms
+      { expected_response:true }.......: avg=34.54ms min=337.34µs med=26.51ms max=81.68ms p(90)=51.43ms p(95)=80.57ms
+    http_req_failed....................: 0.00%  0 out of 336
+    http_reqs..........................: 336    16.724033/s
 
     EXECUTION
     dropped_iterations.................: 0      0/s
-    iteration_duration.................: avg=35.85ms min=25.07ms  med=35.1ms  max=81.98ms p(90)=51.78ms p(95)=80.85ms
-    iterations.........................: 323    16.101976/s
+    iteration_duration.................: avg=36.1ms  min=24.85ms  med=35.25ms max=82.02ms p(90)=51.79ms p(95)=80.95ms
+    iterations.........................: 324    16.126746/s
     vus................................: 0      min=0        max=0 
     vus_max............................: 11     min=11       max=11
 
@@ -226,7 +226,7 @@ product_list     [ 100% ] 0/4 VUs  20.0s/20s  8.00 iters/s
 
 
 
-running (20.1s), 00/11 VUs, 323 complete and 0 interrupted iterations
+running (20.1s), 00/11 VUs, 324 complete and 0 interrupted iterations
 cart_write     ✓ [ 100% ] 0/2 VUs  20s  2.00 iters/s
 checkout_write ✓ [ 100% ] 0/2 VUs  20s  1.00 iters/s
 product_detail ✓ [ 100% ] 0/3 VUs  20s  5.00 iters/s
@@ -234,5 +234,5 @@ product_list   ✓ [ 100% ] 0/4 VUs  20s  8.00 iters/s
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-76d1b1e9b3e3 Creating 
- Container load-testing-k6-k6-run-76d1b1e9b3e3 Created 
+ Container load-testing-k6-k6-run-b26ff18cfca4 Creating 
+ Container load-testing-k6-k6-run-b26ff18cfca4 Created 

@@ -205,6 +205,42 @@ def parse_points(path: Path) -> list[tuple[datetime, str]]:
     return sorted(points)
 
 
+def write_start_spacing_csv(points: list[tuple[datetime, str]], mix: dict, first_point: datetime) -> None:
+    rows = []
+    for name, target in mix["targets"].items():
+        starts = sorted(timestamp for timestamp, endpoint in points if endpoint == name)
+        target_gap_ms = 1000 / target["ratePerSecond"]
+        for gap_index, (earlier, later) in enumerate(zip(starts, starts[1:]), start=1):
+            gap_ms = (later - earlier).total_seconds() * 1000
+            rows.append(
+                {
+                    "endpoint": name,
+                    "gap_index": gap_index,
+                    "previous_start_offset_ms": round((earlier - first_point).total_seconds() * 1000, 3),
+                    "start_offset_ms": round((later - first_point).total_seconds() * 1000, 3),
+                    "gap_ms": round(gap_ms, 3),
+                    "target_gap_ms": round(target_gap_ms, 3),
+                    "deviation_percent": round((gap_ms / target_gap_ms - 1) * 100, 4),
+                }
+            )
+
+    expected_rows = len(points) - len(mix["targets"])
+    require(len(rows) == expected_rows, f"spacing export has {len(rows)} rows, expected {expected_rows}")
+    with (EVIDENCE / "start-spacing.csv").open("w", encoding="utf-8", newline="") as handle:
+        fieldnames = [
+            "endpoint",
+            "gap_index",
+            "previous_start_offset_ms",
+            "start_offset_ms",
+            "gap_ms",
+            "target_gap_ms",
+            "deviation_percent",
+        ]
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def analyze_suite(summary_path: Path, points_path: Path) -> dict:
     summary = read_json(summary_path)
     mix = read_json(ROOT / "traffic-mix.json")
@@ -310,6 +346,7 @@ def analyze_suite(summary_path: Path, points_path: Path) -> dict:
     }
 
     write_json("applied-mix.json", data)
+    write_start_spacing_csv(points, mix, first_point)
     with (EVIDENCE / "applied-rps.csv").open("w", encoding="utf-8", newline="") as handle:
         fieldnames = ["second", *endpoint_names, "total"]
         writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
@@ -318,11 +355,38 @@ def analyze_suite(summary_path: Path, points_path: Path) -> dict:
     return data
 
 
+def write_write_distribution_csv(state: dict) -> None:
+    attempts = state.get("writeAttempts", [])
+    users = sorted({attempt["user"] for attempt in attempts})
+    rows = []
+    for user in users:
+        user_attempts = [attempt for attempt in attempts if attempt["user"] == user]
+        counts = Counter(attempt["type"] for attempt in user_attempts)
+        rows.append(
+            {
+                "user": user,
+                "cart_write": counts.get("cart_write", 0),
+                "checkout_write": counts.get("checkout_write", 0),
+                "total": len(user_attempts),
+            }
+        )
+
+    require(rows, "write distribution has no users")
+    require(sum(row["total"] for row in rows) == len(attempts), "write distribution does not match write attempts")
+    require(sum(row["cart_write"] for row in rows) == state["writeCounts"]["cart_write"], "cart write distribution mismatch")
+    require(sum(row["checkout_write"] for row in rows) == state["writeCounts"]["checkout_write"], "checkout write distribution mismatch")
+    with (EVIDENCE / "write-distribution.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["user", "cart_write", "checkout_write", "total"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def analyze_write_state(direct_probe: dict) -> dict:
     status, state = request("GET", "/__state")
     require(status == 200, "could not read post-run server state")
     attempts = state.get("writeAttempts", [])
     require(attempts, "post-run state has no write attempts")
+    write_write_distribution_csv(state)
     keys = [(attempt["type"], attempt["idempotencyKey"]) for attempt in attempts]
     key_counts = Counter(keys)
     duplicate_keys = sum(count - 1 for count in key_counts.values())
@@ -570,6 +634,7 @@ def main() -> int:
                 "thresholdProbe": threshold_data,
             },
         )
+        run([sys.executable, "scripts/render_evidence.py"])
     finally:
         if os.environ.get("KEEP_API_UP") != "1":
             compose("down", "--remove-orphans", check=False)

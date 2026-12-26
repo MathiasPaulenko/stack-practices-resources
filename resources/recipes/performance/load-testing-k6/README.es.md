@@ -18,8 +18,10 @@ Esto es un laboratorio cerrado, no una carpeta de ejemplos de sintaxis. Docker C
 | `generator-probe.js` | Reproduce la saturación del generador cuando `maxVUs` es insuficiente |
 | `threshold-probe.js` | Reproduce un incumplimiento de p95 por ruta y el código de salida 99 |
 | `load-test-ci.yml` | Gate de GitHub Actions copiable para un repositorio con esta estructura |
-| `scripts/verify_lab.py` | Reconstruye el laboratorio, ejecuta todos los experimentos, valida oráculos y regenera `evidence/` |
+| `scripts/verify_lab.py` | Reconstruye el laboratorio, ejecuta todos los experimentos, valida oráculos, regenera `evidence/` y renderiza las figuras |
+| `scripts/render_evidence.py` | Renderiza figuras SVG de evidencia bilingües desktop/mobile desde `start-spacing.csv` y `write-distribution.csv` |
 | `evidence/` | Salida medida de referencia de la última corrida verificada |
+| `figures/` | Figuras SVG de evidencia generadas desde los datasets versionados |
 
 ## Ejecutarlo
 
@@ -30,7 +32,7 @@ cd resources/recipes/performance/load-testing-k6
 python scripts/verify_lab.py
 ```
 
-El verificador construye la API, ejecuta el gate smoke y la suite completa, analiza la salida JSON de k6, corre las sondas de generador y threshold, valida el estado de escrituras, reescribe `evidence/` y detiene el proyecto Compose. Solo imprime `load-testing-k6 lab verified` cuando pasan todos los oráculos.
+El verificador construye la API, ejecuta el gate smoke y la suite completa, analiza la salida JSON de k6, corre las sondas de generador y threshold, valida el estado de escrituras, reescribe `evidence/`, regenera `figures/` y detiene el proyecto Compose. Solo imprime `load-testing-k6 lab verified` cuando pasan todos los oráculos.
 
 Para ejecutar manualmente la suite principal:
 
@@ -49,8 +51,8 @@ docker compose down --remove-orphans
 - La suite sale con 0, todos los checks en verde, cero requests HTTP fallidos y cero iteraciones descartadas.
 - Reenviar la misma clave de idempotencia devuelve la misma escritura sin crear un segundo registro en el servidor.
 - Reutilizar esa clave con el token de otro usuario se rechaza con 409 y no crea ninguna escritura.
-- La corrida de referencia versionada deja 61 intentos de escritura y 61 escrituras creadas: sin claves reenviadas, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios.
-- En la sonda versionada de 50 iteraciones/s, `maxVUs: 1` aplica 126 inicios y descarta 125; al subir el límite a 4 aplica 251 y no descarta ninguna. Los totales pueden moverse en uno en el borde final de duración, así que el oráculo es el comportamiento de drops, no un total fijo.
+- La corrida de referencia versionada deja conteos coincidentes de intentos y escrituras creadas en `evidence/write-safety-proof.json`: sin claves reenviadas, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios. Los totales exactos pueden moverse en el borde final de duración.
+- En la sonda versionada de 50 iteraciones/s, el generador limitado descarta inicios planificados mientras el límite corregido no descarta ninguno; `evidence/generator-probe.json` registra los totales exactos. Los totales pueden moverse en uno en el borde final de duración, así que el oráculo es el comportamiento de drops, no un total fijo.
 - Degradar checkout a unos 650 ms cruza `p(95)<450` en `http_req_duration{endpoint:checkout_write}` y k6 sale con 99.
 - `evidence/verification-manifest.json` registra fecha de medición, versión de k6, versión de Docker, digests de imágenes, hashes de artefactos, comandos y caveats.
 

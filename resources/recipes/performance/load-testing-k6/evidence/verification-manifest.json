@@ -22,7 +22,7 @@
       "generator-probe.js": "07dd2cf3476344c9312088a11ff29cd8e52594dfb36176edcd3e79fe732263dc",
       "threshold-probe.js": "b100683fc9a7610fad6a1468336141813a5d3a902190c007c5a3b2910a122503",
       "load-test-ci.yml": "df78124a52ebb6739aa6ef34a8434e6976bf3f9afa6aaafcc83e7d5a008afd14",
-      "scripts/verify_lab.py": "abf5d44a94bc2c2d3219215d3ac2856ffed7afba1920c61b820d334d6b1b2a91"
+      "scripts/verify_lab.py": "7d23bd741c95d6cc3e0233ef87db2b51867b6b8b615d30718bd452407ffa8fba"
     },
     "commands": [
       "python scripts/verify_lab.py"
@@ -48,22 +48,22 @@
       "endpointRates": [
         {
           "endpoint": "product_list",
-          "observedRatePerSecond": 7.997376860389792,
+          "observedRatePerSecond": 8.001664346184006,
           "targetRatePerSecond": 8
         },
         {
           "endpoint": "product_detail",
-          "observedRatePerSecond": 5.0002750151258315,
+          "observedRatePerSecond": 5.000262513781974,
           "targetRatePerSecond": 5
         },
         {
           "endpoint": "cart_write",
-          "observedRatePerSecond": 1.999930002449914,
+          "observedRatePerSecond": 2.0003300544589857,
           "targetRatePerSecond": 2
         },
         {
           "endpoint": "checkout_write",
-          "observedRatePerSecond": 1.000005000025,
+          "observedRatePerSecond": 1.000079006241493,
           "targetRatePerSecond": 1
         }
       ]
@@ -71,14 +71,14 @@
     "writeSafety": {
       "writeCounts": {
         "cart_write": 41,
-        "checkout_write": 20
+        "checkout_write": 21
       },
-      "totalWrites": 61,
-      "writeAttempts": 61,
-      "createdWrites": 61,
+      "totalWrites": 62,
+      "writeAttempts": 62,
+      "createdWrites": 62,
       "replayedWriteAttempts": 0,
       "crossUserConflictAttempts": 0,
-      "uniqueTypeAndKeyPairs": 61,
+      "uniqueTypeAndKeyPairs": 62,
       "duplicateKeys": 0,
       "crossUserKeyConflicts": 0,
       "distinctUsers": 12
@@ -88,19 +88,19 @@
       "durationSeconds": 5,
       "constrained": {
         "maxVUs": 1,
-        "appliedIterations": 126,
+        "appliedIterations": 125,
         "droppedIterations": 125
       },
       "corrected": {
         "maxVUs": 4,
-        "appliedIterations": 251,
+        "appliedIterations": 250,
         "droppedIterations": 0
       }
     },
     "thresholdProbe": {
       "exitCode": 99,
       "thresholdP95Ms": 450,
-      "observedP95Ms": 651.6197804999999,
+      "observedP95Ms": 651.758656,
       "iterations": 11,
       "degradedServerDelayMs": 650
     }

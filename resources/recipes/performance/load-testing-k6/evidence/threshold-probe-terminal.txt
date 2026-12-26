@@ -36,7 +36,7 @@ degraded_checkout   [ 100% ] 1/2 VUs  5.0s/5s  2.00 iters/s
   █ THRESHOLDS 
 
     http_req_duration{endpoint:checkout_write}
-    ✗ 'p(95)<450' p(95)=651.61ms
+    ✗ 'p(95)<450' p(95)=651.75ms
 
     http_req_failed
     ✓ 'rate===0' rate=0.00%
@@ -44,7 +44,7 @@ degraded_checkout   [ 100% ] 1/2 VUs  5.0s/5s  2.00 iters/s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 22      3.891231/s
+    checks_total.......: 22      3.890343/s
     checks_succeeded...: 100.00% 22 out of 22
     checks_failed......: 0.00%   0 out of 22
 
@@ -52,24 +52,24 @@ degraded_checkout   [ 100% ] 1/2 VUs  5.0s/5s  2.00 iters/s
     ✓ checkout_write contract
 
     CUSTOM
-    applied_checkout_write..........: 11     1.945615/s
+    applied_checkout_write..........: 11     1.945171/s
 
     HTTP
-    http_req_duration...............: avg=596.74ms min=671.68µs med=650.89ms max=651.95ms p(90)=651.27ms p(95)=651.58ms
-      { endpoint:checkout_write }...: avg=650.93ms min=650.22ms med=650.97ms max=651.95ms p(90)=651.28ms p(95)=651.61ms
-      { expected_response:true }....: avg=596.74ms min=671.68µs med=650.89ms max=651.95ms p(90)=651.27ms p(95)=651.58ms
+    http_req_duration...............: avg=596.94ms min=721.71µs med=651.12ms max=651.85ms p(90)=651.63ms p(95)=651.74ms
+      { endpoint:checkout_write }...: avg=651.14ms min=650.34ms med=651.17ms max=651.85ms p(90)=651.66ms p(95)=651.75ms
+      { expected_response:true }....: avg=596.94ms min=721.71µs med=651.12ms max=651.85ms p(90)=651.63ms p(95)=651.74ms
     http_req_failed.................: 0.00%  0 out of 12
-    http_reqs.......................: 12     2.12249/s
+    http_reqs.......................: 12     2.122005/s
 
     EXECUTION
-    iteration_duration..............: avg=651.24ms min=650.47ms med=651.23ms max=652.18ms p(90)=651.55ms p(95)=651.86ms
-    iterations......................: 11     1.945615/s
+    iteration_duration..............: avg=651.49ms min=650.86ms med=651.44ms max=652.13ms p(90)=651.93ms p(95)=652.03ms
+    iterations......................: 11     1.945171/s
     vus.............................: 1      min=1       max=1
     vus_max.........................: 2      min=2       max=2
 
     NETWORK
     data_received...................: 3.4 kB 594 B/s
-    data_sent.......................: 3.1 kB 540 B/s
+    data_sent.......................: 3.1 kB 539 B/s
 
 
 
@@ -79,6 +79,6 @@ degraded_checkout ✓ [ 100% ] 0/2 VUs  5s  2.00 iters/s
 
 stderr:
  Container load-testing-k6-api-1 Running 
- Container load-testing-k6-k6-run-58c1e65533b0 Creating 
- Container load-testing-k6-k6-run-58c1e65533b0 Created 
-time="2026-12-26T05:09:52Z" level=error msg="thresholds on metrics 'http_req_duration{endpoint:checkout_write}' have been crossed"
+ Container load-testing-k6-k6-run-40c24906bed8 Creating 
+ Container load-testing-k6-k6-run-40c24906bed8 Created 
+time="2026-12-26T05:46:40Z" level=error msg="thresholds on metrics 'http_req_duration{endpoint:checkout_write}' have been crossed"

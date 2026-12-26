@@ -13,10 +13,10 @@
       "targetShare": 0.5,
       "requestStarts": 161,
       "summaryCount": 161,
-      "medianInterarrivalMs": 125.041,
-      "observedRatePerSecond": 7.997376860389792,
-      "rateErrorPercent": 0.032789245127595734,
-      "p95Ms": 26.304033,
+      "medianInterarrivalMs": 124.974,
+      "observedRatePerSecond": 8.001664346184006,
+      "rateErrorPercent": 0.020804327300072423,
+      "p95Ms": 26.365474,
       "sloP95Ms": 250
     },
     {
@@ -25,10 +25,10 @@
       "targetShare": 0.3125,
       "requestStarts": 101,
       "summaryCount": 101,
-      "medianInterarrivalMs": 199.989,
-      "observedRatePerSecond": 5.0002750151258315,
-      "rateErrorPercent": 0.005500302516630029,
-      "p95Ms": 36.503335,
+      "medianInterarrivalMs": 199.9895,
+      "observedRatePerSecond": 5.000262513781974,
+      "rateErrorPercent": 0.005250275639472335,
+      "p95Ms": 36.598341,
       "sloP95Ms": 300
     },
     {
@@ -37,30 +37,30 @@
       "targetShare": 0.125,
       "requestStarts": 41,
       "summaryCount": 41,
-      "medianInterarrivalMs": 500.01750000000004,
-      "observedRatePerSecond": 1.999930002449914,
-      "rateErrorPercent": 0.0034998775042982544,
-      "p95Ms": 51.742862,
+      "medianInterarrivalMs": 499.91749999999996,
+      "observedRatePerSecond": 2.0003300544589857,
+      "rateErrorPercent": 0.016502722949285342,
+      "p95Ms": 51.927835,
       "sloP95Ms": 350
     },
     {
       "endpoint": "checkout_write",
       "targetRatePerSecond": 1,
       "targetShare": 0.0625,
-      "requestStarts": 20,
-      "summaryCount": 20,
-      "medianInterarrivalMs": 999.995,
-      "observedRatePerSecond": 1.000005000025,
-      "rateErrorPercent": 0.0005000025000034825,
-      "p95Ms": 81.6184789,
+      "requestStarts": 21,
+      "summaryCount": 21,
+      "medianInterarrivalMs": 999.9209999999999,
+      "observedRatePerSecond": 1.000079006241493,
+      "rateErrorPercent": 0.007900624149304036,
+      "p95Ms": 81.577837,
       "sloP95Ms": 450
     }
   ],
   "droppedIterations": 0,
   "summary": {
-    "iterations": 323,
-    "httpReqs": 335,
-    "checksPassed": 646,
+    "iterations": 324,
+    "httpReqs": 336,
+    "checksPassed": 648,
     "checksFailed": 0
   }
 }
