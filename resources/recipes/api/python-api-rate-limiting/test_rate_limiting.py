@@ -146,3 +146,37 @@ def test_examples_are_runnable():
     assert flask_ex.app is not None
     routes = {r.path for r in fastapi_ex.app.routes}
     assert "/search" in routes and "/expensive-report" in routes
+
+
+@needs_redis
+def test_keys_expire_after_full_refill():
+    """The page promises no stale accumulation: keys must carry a TTL of
+    twice the full-refill time (capacity 5 at 1 token/s -> 10s)."""
+    import redis
+
+    client = redis.Redis.from_url("redis://localhost:6379/0", decode_responses=True)
+    client.flushdb()
+    bucket = RedisTokenBucket(client, capacity=5, refill_rate=1.0, scope="ttl")
+    bucket.check("client-a")
+    ttl = client.ttl("rl:ttl:client-a")
+    assert 9 <= ttl <= 10
+
+
+@needs_redis
+def test_flask_endpoint_burst_then_429_with_headers():
+    """The pattern the FAQ tells readers to copy: hit the endpoint capacity
+    times, assert the next one is a 429 carrying the rate limit headers."""
+    import redis
+
+    redis.Redis.from_url("redis://localhost:6379/0").flushdb()
+    from examples.flask_example import app
+
+    client = app.test_client()
+    codes = [client.get("/search").status_code for _ in range(5)]
+    assert codes == [200] * 5
+    denied = client.get("/search")
+    assert denied.status_code == 429
+    assert denied.headers["Retry-After"].isdigit()
+    assert denied.headers["RateLimit-Policy"].startswith('"default";q=5')
+    assert denied.headers["RateLimit"].startswith('"default";a=0')
+    assert denied.content_type.startswith("application/problem+json")
