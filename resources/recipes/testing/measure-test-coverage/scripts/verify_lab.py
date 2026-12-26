@@ -55,6 +55,46 @@ def clean(path: Path) -> None:
     path.mkdir(parents=True, exist_ok=True)
 
 
+def verify_gate_workflow() -> None:
+    workflow = (ROOT / "coverage-gate.yml").read_text(encoding="utf-8")
+    if "\n  gate:\n" not in workflow:
+        raise RuntimeError("coverage-gate.yml has no downstream gate job")
+    test_job, gate_job = workflow.split("\n  gate:\n", 1)
+
+    test_requirements = {
+        "shard matrix": "shard: [standard, express]",
+        "raw per-shard data file": "COVERAGE_FILE: .coverage.${{ matrix.shard }}",
+        "neutral shard gate": "python -m pytest tests/test_${{ matrix.shard }}.py --cov=coverage_gate_demo --cov-report= --cov-fail-under=0",
+        "raw artifact upload": "path: python/.coverage.${{ matrix.shard }}",
+        "hidden coverage upload": "include-hidden-files: true",
+        "missing artifact failure": "if-no-files-found: error",
+    }
+    gate_requirements = {
+        "artifact download pattern": "pattern: coverage-data-*",
+        "merged artifact download": "merge-multiple: true",
+        "raw combine before reporting": "python -m coverage combine --keep ../coverage-data",
+        "combined gate report": "python -m coverage report",
+        "combined XML publication": "python -m coverage xml -o coverage.xml",
+    }
+    for label, needle in test_requirements.items():
+        if needle not in test_job:
+            raise RuntimeError(f"coverage-gate.yml test job is missing {label}")
+    for label, needle in gate_requirements.items():
+        if needle not in gate_job:
+            raise RuntimeError(f"coverage-gate.yml gate job is missing {label}")
+
+    combine_pos = gate_job.index("python -m coverage combine --keep ../coverage-data")
+    report_pos = gate_job.index("python -m coverage report")
+    xml_pos = gate_job.index("python -m coverage xml -o coverage.xml")
+    if not combine_pos < report_pos < xml_pos:
+        raise RuntimeError("coverage-gate.yml reports before combining raw coverage data")
+
+
+def require_equal(actual: object, expected: object, label: str) -> None:
+    if actual != expected:
+        raise RuntimeError(f"{label}: expected {expected!r}, got {actual!r}")
+
+
 def python_executable() -> Path:
     scripts_dir = "Scripts" if os.name == "nt" else "bin"
     executable = "python.exe" if os.name == "nt" else "python"
@@ -177,19 +217,39 @@ def verify_python() -> dict:
         PY_DIR,
     )
     combined = json.loads(combined_json.read_text(encoding="utf-8"))["totals"]
-    return {
-        "shards": shard_results,
-        "combined": {
+    combined_result = {
+        "testsPassed": 4,
+        "percentCovered": round(combined["percent_covered"], 2),
+        "coveredLines": combined["covered_lines"],
+        "missingLines": combined["missing_lines"],
+        "coveredBranches": combined["covered_branches"],
+        "missingBranches": combined["missing_branches"],
+        "partialBranches": combined["num_partial_branches"],
+        "gate": "pass",
+    }
+    for shard, shard_result in shard_results.items():
+        require_equal(shard_result["percentCovered"], 55.56, f"python {shard} shard coverage")
+    require_equal(
+        combined_result,
+        {
             "testsPassed": 4,
-            "percentCovered": round(combined["percent_covered"], 2),
-            "coveredLines": combined["covered_lines"],
-            "missingLines": combined["missing_lines"],
-            "coveredBranches": combined["covered_branches"],
-            "missingBranches": combined["missing_branches"],
-            "partialBranches": combined["num_partial_branches"],
+            "percentCovered": 88.89,
+            "coveredLines": 9,
+            "missingLines": 1,
+            "coveredBranches": 7,
+            "missingBranches": 1,
+            "partialBranches": 1,
             "gate": "pass",
         },
-        "combineOutput": combine.stdout.strip() + combine.stderr.strip(),
+        "python combined coverage oracle",
+    )
+    combine_output = combine.stdout.strip() + combine.stderr.strip()
+    require_equal(combine_output, "Combined 2 files", "python raw-data combine output")
+    require_equal(xml_combine.returncode, 1, "python XML-only combine exit code")
+    return {
+        "shards": shard_results,
+        "combined": combined_result,
+        "combineOutput": combine_output,
         "xmlOnlyCombineExitCode": xml_combine.returncode,
     }
 
@@ -294,6 +354,26 @@ def verify_python_failure_modes(python: Path) -> dict:
         "totalStatements": int(total_match.group(1)) if total_match else None,
         "totalPct": int(total_match.group(5)) if total_match else None,
     }
+    require_equal(
+        wrong_source_result,
+        {
+            "testsPassed": 2,
+            "totalPct": 42,
+            "testFilesInReport": 2,
+            "productionFilesInReport": 0,
+        },
+        "python wrong-source failure oracle",
+    )
+    require_equal(
+        absolute_paths_result,
+        {
+            "combinedFiles": 2,
+            "shippingEntries": 2,
+            "totalStatements": 20,
+            "totalPct": 56,
+        },
+        "python absolute-paths failure oracle",
+    )
     return {
         "wrongSource": wrong_source_result,
         "absolutePaths": absolute_paths_result,
@@ -373,6 +453,14 @@ def verify_python_subprocess(python: Path) -> dict:
             "totalPct": round(data["totals"]["percent_covered"], 2),
         }
 
+    require_equal(
+        results,
+        {
+            "off": {"rawDataFiles": 1, "childJobsPct": 0.0, "totalPct": 45.0},
+            "on": {"rawDataFiles": 2, "childJobsPct": 70.0, "totalPct": 80.0},
+        },
+        "python subprocess coverage oracle",
+    )
     for old in PY_DIR.glob(".coverage.subprocess*"):
         old.unlink()
     return results
@@ -462,7 +550,7 @@ def verify_javascript() -> dict:
     summary = json.loads((combined_report / "coverage-summary.json").read_text(encoding="utf-8"))
     total = summary["total"]
     shipping = next(value for key, value in summary.items() if key.endswith("shipping.js"))
-    return {
+    result = {
         "combined": {
             "testsPassed": 4,
             "linesPct": total["lines"]["pct"],
@@ -474,6 +562,24 @@ def verify_javascript() -> dict:
         },
         "rawFilesMerged": len(list(combined_tmp.glob('*.json'))),
     }
+    require_equal(gate.returncode, 1, "javascript aggregate gate exit code")
+    require_equal(
+        result,
+        {
+            "combined": {
+                "testsPassed": 4,
+                "linesPct": 72.22,
+                "branchesPct": 77.77,
+                "shippingLinesPct": 86.66,
+                "shippingBranchesPct": 87.5,
+                "gate": "fail",
+                "gateReason": "untested.js is included by --all at 0%",
+            },
+            "rawFilesMerged": 4,
+        },
+        "javascript merged coverage oracle",
+    )
+    return result
 
 
 def maven_command() -> str:
@@ -576,7 +682,7 @@ def verify_java() -> dict:
         )
     ]
     write_text("java-maven-verify.txt", "\n".join(interesting) + "\n")
-    return {
+    result = {
         "combined": {
             "testsPassed": 4,
             "linesPct": ratio(counters, "LINE"),
@@ -587,6 +693,22 @@ def verify_java() -> dict:
         },
         "execFilesMerged": 2,
     }
+    require_equal(
+        result,
+        {
+            "combined": {
+                "testsPassed": 4,
+                "linesPct": 88.89,
+                "branchesPct": 87.5,
+                "coveredLines": 8,
+                "missingLines": 1,
+                "gate": "pass",
+            },
+            "execFilesMerged": 2,
+        },
+        "java merged coverage oracle",
+    )
+    return result
 
 
 def existing_measured_at() -> str:
@@ -603,6 +725,7 @@ def main() -> None:
     LAB.mkdir(exist_ok=True)
     EVIDENCE.mkdir(exist_ok=True)
 
+    verify_gate_workflow()
     python_result = verify_python()
     python_result["failureModes"] = verify_python_failure_modes(python_executable())
     python_result["subprocess"] = verify_python_subprocess(python_executable())
