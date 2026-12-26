@@ -38,6 +38,20 @@
       },
       "combineOutput": "Combined 2 files",
       "xmlOnlyCombineExitCode": 1,
+      "failureModes": {
+        "wrongSource": {
+          "testsPassed": 2,
+          "totalPct": 42,
+          "testFilesInReport": 2,
+          "productionFilesInReport": 0
+        },
+        "absolutePaths": {
+          "combinedFiles": 2,
+          "shippingEntries": 2,
+          "totalStatements": 20,
+          "totalPct": 56
+        }
+      },
       "subprocess": {
         "off": {
           "rawDataFiles": 1,

@@ -1,0 +1,13 @@
+python -m pytest tests/test_standard.py --cov=tests --cov-report=term --cov-fail-under=0 -q
+
+..                                                                       [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.15.2-final-0 _______________
+
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------
+tests\test_express.py        7      7      0      0     0%   1-12
+tests\test_standard.py       5      0      0      0   100%
+--------------------------------------------------------------------
+TOTAL                       12      7      0      0    42%
+2 passed

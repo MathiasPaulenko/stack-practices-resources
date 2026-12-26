@@ -1,0 +1,11 @@
+# standard shard collected in <checkout-a>; express shard collected in <checkout-b>; both with relative_files = false
+Combined 2 files
+
+Name                                                                                                                                                        Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<checkout-a>\src\coverage_gate_demo\__init__.py       0      0      0      0   100%
+<checkout-a>\src\coverage_gate_demo\shipping.py      10      4      8      2    56%
+<checkout-b>\src\coverage_gate_demo\__init__.py       0      0      0      0   100%
+<checkout-b>\src\coverage_gate_demo\shipping.py      10      4      8      2    56%
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                                                                                                          20      8     16      4    56%

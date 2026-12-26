@@ -194,6 +194,111 @@ def verify_python() -> dict:
     }
 
 
+def verify_python_failure_modes(python: Path) -> dict:
+    wrong_source_file = PY_DIR / ".coverage.wrong-source"
+    if wrong_source_file.exists():
+        wrong_source_file.unlink()
+
+    env = os.environ.copy()
+    env["COVERAGE_FILE"] = wrong_source_file.name
+    wrong_source = run(
+        [
+            str(python),
+            "-m",
+            "pytest",
+            "tests/test_standard.py",
+            "--cov=tests",
+            "--cov-report=term",
+            "--cov-fail-under=0",
+            "-q",
+        ],
+        PY_DIR,
+        env=env,
+    )
+    wrong_output = wrong_source.stdout + wrong_source.stderr
+    wrong_output = re.sub(r" in [0-9.]+s", "", wrong_output)
+    write_text(
+        "python-wrong-source-report.txt",
+        "python -m pytest tests/test_standard.py --cov=tests --cov-report=term --cov-fail-under=0 -q\n\n"
+        + wrong_output,
+    )
+    total_match = re.search(r"^TOTAL\s+\d+\s+\d+\s+\d+\s+\d+\s+(\d+)%", wrong_output, re.M)
+    wrong_source_result = {
+        "testsPassed": 2,
+        "totalPct": int(total_match.group(1)) if total_match else None,
+        "testFilesInReport": len(re.findall(r"^tests", wrong_output, re.M)),
+        "productionFilesInReport": len(re.findall(r"coverage_gate_demo", wrong_output, re.M)),
+    }
+    if wrong_source_file.exists():
+        wrong_source_file.unlink()
+
+    paths_lab = LAB / "python-path-roots"
+    clean(paths_lab)
+    merge_input = paths_lab / "merge-input"
+    merge_cwd = paths_lab / "merge-cwd"
+    merge_input.mkdir()
+    merge_cwd.mkdir()
+
+    for checkout, shard in (("a", "standard"), ("b", "express")):
+        checkout_dir = paths_lab / checkout
+        shutil.copytree(PY_DIR / "src", checkout_dir / "src")
+        shutil.copytree(PY_DIR / "tests", checkout_dir / "tests")
+        config = (PY_DIR / "pyproject.toml").read_text(encoding="utf-8").replace(
+            "relative_files = true",
+            "relative_files = false",
+        )
+        (checkout_dir / "pyproject.toml").write_text(config, encoding="utf-8")
+        shard_env = os.environ.copy()
+        shard_env["COVERAGE_FILE"] = ".coverage.path"
+        run(
+            [
+                str(python),
+                "-m",
+                "pytest",
+                f"tests/test_{shard}.py",
+                "--cov=coverage_gate_demo",
+                "--cov-report=",
+                "--cov-fail-under=0",
+                "-q",
+            ],
+            checkout_dir,
+            env=shard_env,
+        )
+        shutil.copy2(checkout_dir / ".coverage.path", merge_input / f".coverage.{checkout}")
+
+    combine = run(
+        [str(python), "-m", "coverage", "combine", "--keep", str(merge_input)],
+        merge_cwd,
+    )
+    report = run(
+        [str(python), "-m", "coverage", "report", "--fail-under=0"],
+        merge_cwd,
+    )
+    raw_report = report.stdout + report.stderr
+    normalized_report = raw_report.replace(str(paths_lab / "a"), "<checkout-a>").replace(
+        str(paths_lab / "b"),
+        "<checkout-b>",
+    )
+    combine_output = combine.stdout + combine.stderr
+    write_text(
+        "python-absolute-paths-report.txt",
+        "# standard shard collected in <checkout-a>; express shard collected in <checkout-b>; both with relative_files = false\n"
+        + combine_output
+        + "\n"
+        + normalized_report,
+    )
+    total_match = re.search(r"^TOTAL\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)%", raw_report, re.M)
+    absolute_paths_result = {
+        "combinedFiles": 2,
+        "shippingEntries": len(re.findall(r"shipping\.py", raw_report)),
+        "totalStatements": int(total_match.group(1)) if total_match else None,
+        "totalPct": int(total_match.group(5)) if total_match else None,
+    }
+    return {
+        "wrongSource": wrong_source_result,
+        "absolutePaths": absolute_paths_result,
+    }
+
 def verify_python_subprocess(python: Path) -> dict:
     for old in PY_DIR.glob(".coverage.subprocess*"):
         old.unlink()
@@ -499,6 +604,7 @@ def main() -> None:
     EVIDENCE.mkdir(exist_ok=True)
 
     python_result = verify_python()
+    python_result["failureModes"] = verify_python_failure_modes(python_executable())
     python_result["subprocess"] = verify_python_subprocess(python_executable())
     javascript_result = verify_javascript()
     java_result = verify_java()

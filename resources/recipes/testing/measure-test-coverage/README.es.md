@@ -37,6 +37,8 @@ En Windows usa la misma variable con la ruta de instalación de Maven, por ejemp
 - `evidence/github-actions-python-gate-log.txt` — la corrida 51874910796 de GitHub Actions sube los artifacts ocultos `.coverage.*`, combina dos archivos, reporta 89% y escribe el reporte XML.
 - `evidence/python-xml-merge-failure.txt` — `coverage combine` sale con 1 y `No data to combine` cuando el directorio solo contiene `coverage.xml`.
 - `evidence/python-subprocess-off-report.txt` y `evidence/python-subprocess-on-report.txt` — el proceso hijo pasa de 0% a 70% de cobertura de archivo al activar `patch = ["subprocess"]` y combinar los dos archivos crudos.
+- `evidence/python-wrong-source-report.txt` — apuntar `--cov` a `tests` pasa dos tests pero mide archivos de tests en vez del código de producción.
+- `evidence/python-absolute-paths-report.txt` — combinar dos raíces absolutas de checkout tiene éxito técnico, duplica `shipping.py` y mantiene el total en 56% en vez de fusionar el archivo lógico.
 - `evidence/javascript-gate-failure.txt` — c8 fusiona cuatro archivos crudos de V8 y después falla con 72,22% de líneas porque `--all` hace visible `untested.js`.
 - `evidence/java-jacoco-merge-log.txt` y `evidence/java-maven-verify.txt` — dos `.exec` se fusionan antes de generar XML; el bundle pasa LINE ≥ 80% y BRANCH ≥ 60%.
 
