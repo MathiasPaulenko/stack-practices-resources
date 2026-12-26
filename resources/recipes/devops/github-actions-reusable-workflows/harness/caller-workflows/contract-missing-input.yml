@@ -5,7 +5,7 @@ on:
 
 jobs:
   missing-input:
-    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@workflow-call-contract-v1
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@dc8a0564475cb200dd633c0daa60aee433e26aba
     with:
       node-version: "22"
       working-directory: fixture

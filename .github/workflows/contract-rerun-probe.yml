@@ -9,5 +9,4 @@ jobs:
     steps:
       - name: Print the reusable workflow revision
         run: |
-          echo "rerun probe marker: v1"
-          exit 1
+          echo "rerun probe marker: v2"

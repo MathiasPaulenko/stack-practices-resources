@@ -8,9 +8,9 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@workflow-call-contract-v1
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba
 
   restricted:
     permissions:
       contents: read
-    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@workflow-call-contract-v1
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba

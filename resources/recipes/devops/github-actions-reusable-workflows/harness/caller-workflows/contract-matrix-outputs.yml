@@ -14,7 +14,7 @@ jobs:
             sleep-seconds: "12"
           - label: ""
             sleep-seconds: "20"
-    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-output-probe.yml@workflow-call-contract-v1
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-output-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba
     with:
       label: ${{ matrix.case.label }}
       sleep-seconds: ${{ matrix.case.sleep-seconds }}
