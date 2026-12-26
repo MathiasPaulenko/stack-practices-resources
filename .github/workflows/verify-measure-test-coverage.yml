@@ -1,0 +1,68 @@
+name: Verify measure test coverage lab
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/verify-measure-test-coverage.yml
+      - resources/recipes/testing/measure-test-coverage/**
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python shard (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [standard, express]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - run: python -m pip install pytest==8.3.5 pytest-cov==7.1.0 'coverage[toml]==7.17.3'
+        working-directory: resources/recipes/testing/measure-test-coverage/python
+      - name: Run one shard and keep raw coverage data
+        working-directory: resources/recipes/testing/measure-test-coverage/python
+        env:
+          COVERAGE_FILE: .coverage.${{ matrix.shard }}
+        run: python -m pytest tests/test_${{ matrix.shard }}.py --cov=coverage_gate_demo --cov-report= --cov-fail-under=0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-data-${{ matrix.shard }}
+          path: resources/recipes/testing/measure-test-coverage/python/.coverage.${{ matrix.shard }}
+          include-hidden-files: true
+          if-no-files-found: error
+
+  gate:
+    name: Merge raw data and enforce gate
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-data-*
+          path: resources/recipes/testing/measure-test-coverage/coverage-data
+          merge-multiple: true
+      - run: python -m pip install 'coverage[toml]==7.17.3'
+        working-directory: resources/recipes/testing/measure-test-coverage/python
+      - name: Combine raw data, then report and gate
+        working-directory: resources/recipes/testing/measure-test-coverage/python
+        run: |
+          echo "downloaded raw coverage files:"
+          ls -la ../coverage-data
+          python -m coverage combine --keep ../coverage-data
+          python -m coverage report
+          python -m coverage xml -o coverage.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: resources/recipes/testing/measure-test-coverage/python/coverage.xml
+          if-no-files-found: error
