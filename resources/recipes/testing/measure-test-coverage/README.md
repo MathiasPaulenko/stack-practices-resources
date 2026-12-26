@@ -1,16 +1,41 @@
-# Measure Test Coverage — Companion Resources
+# Measure Test Coverage — Runnable Coverage Gate Lab
 
-Runnable coverage configurations for the [Measure Test Coverage](https://stackpractices.com/recipes/measure-test-coverage/) recipe on StackPractices.
+Companion lab for the [StackPractices recipe](https://stackpractices.com/recipes/measure-test-coverage/). It uses the same shipping-cost fixture in Python, JavaScript, and Java, splits the tests into `standard` and `express` shards, merges the raw coverage data, and only then evaluates the gate.
 
-| File | What it is |
-|------|------------|
-| `pyproject-coverage.toml` | coverage.py / pytest-cov config: branch coverage, omit rules, `fail_under = 80`, practical `exclude_also` entries |
-| `vitest.config.ts` | Vitest coverage with the correct `coverage.thresholds` shape (Vitest 1.x+) and `lcov` reporter for trend tools |
-| `jacoco-pom-snippet.xml` | JaCoCo Maven plugin: report on `test`, `check` goal with BUNDLE rules plus a stricter PACKAGE rule for core code |
-| `coverage-gate.yml` | GitHub Actions pipeline: parallel test groups emit partial coverage, a merge job combines them and enforces the gate |
+The measured manifest lives in `evidence/coverage-merge-manifest.json`. The current run was recorded on 2026-12-26 with Python 3.15.2, coverage.py 7.17.3, Node 26.13.1, c8 12.0.0, Java 21.0.13.1, Maven 3.9.11, and JaCoCo 0.8.13.
 
-## Notes
+## Layout
 
-- `--cov` takes the importable package name, not the tests directory — that's the most common cause of 0% reports.
-- Always emit an XML or lcov report alongside HTML: humans read HTML, tools read XML.
-- Gate on diffs and trends, not a magic number. Ratchet thresholds up as the suite improves.
+| Path | What it proves |
+|---|---|
+| `coverage-gate.yml` | GitHub Actions shape: shards upload raw `.coverage.*` data, the gate job combines it, reports XML, and enforces the threshold |
+| `python/` | pytest-cov fixture with branch coverage, relative paths, and an 80% combined gate |
+| `javascript/` | c8 fixture; merging raw V8 JSON works, while `--all` exposes `untested.js` and correctly fails the aggregate line gate |
+| `java/` | Maven + JaCoCo fixture with separate LINE and BRANCH rules |
+| `scripts/verify_lab.py` | Re-runs the three stacks and regenerates the evidence excerpts |
+| `evidence/` | Stable excerpts and the machine-readable manifest from the measured run |
+
+## Run it
+
+Requirements: Python 3.11+, Node 20+, Java 21+, and Maven 3.9+ on `PATH`.
+
+```bash
+python scripts/verify_lab.py
+```
+
+The script creates `python/.venv`, installs the pinned pytest/coverage versions there, runs `npm ci` if `node_modules` is missing, executes two test shards per stack, merges their raw data, and rewrites `evidence/`. If Maven is not on `PATH`, point the script at it:
+
+```bash
+MAVEN=/opt/apache-maven/bin/mvn python scripts/verify_lab.py
+```
+
+On Windows, use the same variable with the Maven installation path, for example `MAVEN=C:\tools\apache-maven\bin\mvn`.
+
+## What to inspect first
+
+- `evidence/python-combined-report.txt` — two 55.56% shards combine into an 88.89% branch-aware report; the gate passes only after `coverage combine`.
+- `evidence/python-xml-merge-failure.txt` — `coverage combine` exits 1 with `No data to combine` when the directory contains only `coverage.xml`.
+- `evidence/javascript-gate-failure.txt` — c8 merges four raw V8 files, then fails at 72.22% lines because `--all` makes `untested.js` visible.
+- `evidence/java-jacoco-merge-log.txt` and `evidence/java-maven-verify.txt` — two `.exec` files merge before XML generation; the bundle passes LINE ≥ 80% and BRANCH ≥ 60%.
+
+The XML, HTML, and lcov reports are build outputs. Merge raw data first; treat those reports as publication formats, not as the input to the merge.

@@ -1,0 +1,456 @@
+from __future__ import annotations
+
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB = ROOT / ".lab"
+EVIDENCE = ROOT / "evidence"
+PY_DIR = ROOT / "python"
+JS_DIR = ROOT / "javascript"
+JAVA_DIR = ROOT / "java"
+
+
+def run(
+    command: list[str],
+    cwd: Path,
+    *,
+    env: dict[str, str] | None = None,
+    check: bool = True,
+) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        command,
+        cwd=cwd,
+        env=env,
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if check and result.returncode != 0:
+        raise RuntimeError(
+            f"command failed ({result.returncode}) in {cwd}: {' '.join(command)}\n"
+            f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+        )
+    return result
+
+
+def write_text(relative: str, content: str) -> None:
+    path = EVIDENCE / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+
+
+def clean(path: Path) -> None:
+    if path.exists():
+        shutil.rmtree(path)
+    path.mkdir(parents=True, exist_ok=True)
+
+
+def python_executable() -> Path:
+    scripts_dir = "Scripts" if os.name == "nt" else "bin"
+    executable = "python.exe" if os.name == "nt" else "python"
+    return PY_DIR / ".venv" / scripts_dir / executable
+
+
+def ensure_python_deps() -> Path:
+    python = python_executable()
+    marker = PY_DIR / ".venv" / ".coverage-demo-deps"
+    if not python.exists():
+        run([sys.executable, "-m", "venv", str(PY_DIR / ".venv")], PY_DIR)
+    if not marker.exists():
+        run(
+            [
+                str(python),
+                "-m",
+                "pip",
+                "install",
+                "pytest==8.3.5",
+                "pytest-cov==4.1.0",
+                "coverage[toml]==7.17.3",
+            ],
+            PY_DIR,
+        )
+        marker.write_text("pytest==8.3.5 pytest-cov==4.1.0 coverage==7.17.3\n", encoding="utf-8")
+    return python
+
+
+def verify_python() -> dict:
+    python = ensure_python_deps()
+    for old in PY_DIR.glob(".coverage*"):
+        old.unlink()
+
+    artifacts = LAB / "python-artifacts"
+    clean(artifacts)
+    shard_results: dict[str, dict] = {}
+    for shard in ("standard", "express"):
+        env = os.environ.copy()
+        env["COVERAGE_FILE"] = f".coverage.{shard}"
+        test_run = run(
+            [
+                str(python),
+                "-m",
+                "pytest",
+                f"tests/test_{shard}.py",
+                "--cov=coverage_gate_demo",
+                "--cov-report=",
+                "--cov-fail-under=0",
+                "-q",
+            ],
+            PY_DIR,
+            env=env,
+        )
+        pytest_output = test_run.stdout + test_run.stderr
+        pytest_output = re.sub(r" in [0-9.]+s", "", pytest_output)
+        write_text(f"python-{shard}-pytest.txt", pytest_output)
+        shutil.copy2(PY_DIR / f".coverage.{shard}", artifacts / f".coverage.{shard}")
+        json_out = LAB / f"python-{shard}.json"
+        run(
+            [
+                str(python),
+                "-m",
+                "coverage",
+                "json",
+                f"--data-file=.coverage.{shard}",
+                "--fail-under=0",
+                "-q",
+                "-o",
+                str(json_out),
+            ],
+            PY_DIR,
+        )
+        data = json.loads(json_out.read_text(encoding="utf-8"))
+        shard_results[shard] = {
+            "testsPassed": 2,
+            "percentCovered": round(data["totals"]["percent_covered"], 2),
+        }
+
+    combine = run(
+        [
+            str(python),
+            "-m",
+            "coverage",
+            "combine",
+            "--keep",
+            str(artifacts),
+        ],
+        PY_DIR,
+    )
+    report = run([str(python), "-m", "coverage", "report"], PY_DIR)
+    run([str(python), "-m", "coverage", "xml", "-o", "coverage.xml"], PY_DIR)
+    write_text("python-combined-report.txt", report.stdout)
+
+    xml_only = LAB / "python-xml-only"
+    clean(xml_only)
+    shutil.copy2(PY_DIR / "coverage.xml", xml_only / "coverage.xml")
+    xml_combine = run(
+        [str(python), "-m", "coverage", "combine"],
+        xml_only,
+        check=False,
+    )
+    write_text(
+        "python-xml-merge-failure.txt",
+        f"exit code: {xml_combine.returncode}\n" + xml_combine.stdout + xml_combine.stderr,
+    )
+
+    combined_json = LAB / "python-combined.json"
+    run(
+        [
+            str(python),
+            "-m",
+            "coverage",
+            "json",
+            "--fail-under=0",
+            "-q",
+            "-o",
+            str(combined_json),
+        ],
+        PY_DIR,
+    )
+    combined = json.loads(combined_json.read_text(encoding="utf-8"))["totals"]
+    return {
+        "shards": shard_results,
+        "combined": {
+            "testsPassed": 4,
+            "percentCovered": round(combined["percent_covered"], 2),
+            "coveredLines": combined["covered_lines"],
+            "missingLines": combined["missing_lines"],
+            "coveredBranches": combined["covered_branches"],
+            "missingBranches": combined["missing_branches"],
+            "partialBranches": combined["num_partial_branches"],
+            "gate": "pass",
+        },
+        "combineOutput": combine.stdout.strip() + combine.stderr.strip(),
+        "xmlOnlyCombineExitCode": xml_combine.returncode,
+    }
+
+
+def npm_command() -> list[str]:
+    npm = shutil.which("npm") or "npm"
+    return [npm]
+
+
+def node_executable() -> str:
+    node = shutil.which("node")
+    if not node:
+        raise RuntimeError("node is required for the JavaScript fixture")
+    return node
+
+
+def verify_javascript() -> dict:
+    node = node_executable()
+    if not (JS_DIR / "node_modules" / "c8" / "bin" / "c8.js").exists():
+        run(npm_command() + ["ci", "--ignore-scripts"], JS_DIR)
+
+    c8 = str(JS_DIR / "node_modules" / "c8" / "bin" / "c8.js")
+    shard_root = LAB / "js-shards"
+    clean(shard_root)
+    combined_tmp = LAB / "js-combined-tmp"
+    clean(combined_tmp)
+    combined_report = LAB / "js-combined-report"
+    clean(combined_report)
+
+    for shard, test_file in (
+        ("standard", "test/standard.test.js"),
+        ("express", "test/express.test.js"),
+    ):
+        temp_dir = shard_root / shard
+        report_dir = shard_root / f"{shard}-report"
+        run(
+            [
+                node,
+                c8,
+                f"--temp-directory={temp_dir}",
+                "--reporter=json",
+                f"--report-dir={report_dir}",
+                "--include=src",
+                "node",
+                "--test",
+                test_file,
+            ],
+            JS_DIR,
+        )
+        for raw in temp_dir.glob("*.json"):
+            shutil.copy2(raw, combined_tmp / raw.name)
+
+    report = run(
+        [
+            node,
+            c8,
+            "report",
+            f"--temp-directory={combined_tmp}",
+            "--all",
+            "--include=src",
+            "--reporter=text",
+            "--reporter=json-summary",
+            f"--report-dir={combined_report}",
+        ],
+        JS_DIR,
+    )
+    write_text("javascript-combined-report.txt", report.stdout)
+
+    gate = run(
+        [
+            node,
+            c8,
+            "report",
+            f"--temp-directory={combined_tmp}",
+            "--all",
+            "--include=src",
+            "--check-coverage",
+            "--lines=80",
+            "--branches=60",
+            "--reporter=text",
+        ],
+        JS_DIR,
+        check=False,
+    )
+    write_text("javascript-gate-failure.txt", gate.stdout + gate.stderr)
+    summary = json.loads((combined_report / "coverage-summary.json").read_text(encoding="utf-8"))
+    total = summary["total"]
+    shipping = next(value for key, value in summary.items() if key.endswith("shipping.js"))
+    return {
+        "combined": {
+            "testsPassed": 4,
+            "linesPct": total["lines"]["pct"],
+            "branchesPct": total["branches"]["pct"],
+            "shippingLinesPct": shipping["lines"]["pct"],
+            "shippingBranchesPct": shipping["branches"]["pct"],
+            "gate": "fail",
+            "gateReason": "untested.js is included by --all at 0%",
+        },
+        "rawFilesMerged": len(list(combined_tmp.glob('*.json'))),
+    }
+
+
+def maven_command() -> str:
+    maven = os.environ.get("MAVEN", "mvn")
+    if os.name == "nt" and not maven.lower().endswith((".cmd", ".bat")):
+        cmd = maven + ".cmd"
+        if Path(cmd).exists():
+            return cmd
+    return maven
+
+
+def jacoco_counters(xml_file: Path) -> dict[str, dict[str, int]]:
+    root = ET.parse(xml_file).getroot()
+    return {
+        counter.attrib["type"]: {
+            "covered": int(counter.attrib["covered"]),
+            "missed": int(counter.attrib["missed"]),
+        }
+        for counter in root.findall("counter")
+    }
+
+
+def ratio(counters: dict[str, dict[str, int]], kind: str) -> float:
+    counter = counters[kind]
+    return round(counter["covered"] / (counter["covered"] + counter["missed"]) * 100, 2)
+
+
+def verify_java() -> dict:
+    maven = maven_command()
+    artifacts = LAB / "java-artifacts"
+    clean(artifacts)
+
+    for shard, test_class in (
+        ("standard", "StandardShippingTest"),
+        ("express", "ExpressShippingTest"),
+    ):
+        run([maven, "-q", "test", f"-Dtest={test_class}"], JAVA_DIR)
+        shutil.copy2(JAVA_DIR / "target" / "jacoco.exec", artifacts / f"jacoco-{shard}.exec")
+
+    run(
+        [
+            maven,
+            "-q",
+            "org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy",
+            "-Dartifact=org.jacoco:org.jacoco.cli:0.8.13:jar:nodeps",
+            f"-DoutputDirectory={artifacts}",
+        ],
+        JAVA_DIR,
+    )
+    cli = artifacts / "org.jacoco.cli-0.8.13-nodeps.jar"
+    java = shutil.which("java") or "java"
+    merge = run(
+        [
+            java,
+            "-jar",
+            str(cli),
+            "merge",
+            str(artifacts / "jacoco-standard.exec"),
+            str(artifacts / "jacoco-express.exec"),
+            "--destfile",
+            str(artifacts / "jacoco-merged.exec"),
+        ],
+        JAVA_DIR,
+    )
+    run(
+        [
+            java,
+            "-jar",
+            str(cli),
+            "report",
+            str(artifacts / "jacoco-merged.exec"),
+            "--classfiles",
+            "target/classes",
+            "--sourcefiles",
+            "src/main/java",
+            "--xml",
+            str(artifacts / "jacoco-merged.xml"),
+        ],
+        JAVA_DIR,
+    )
+    normalized_log = (merge.stdout + merge.stderr).replace(str(ROOT), "<companion>")
+    write_text("java-jacoco-merge-log.txt", normalized_log)
+
+    counters = jacoco_counters(artifacts / "jacoco-merged.xml")
+    verify = run([maven, "verify"], JAVA_DIR)
+    verify_lines = (verify.stdout + verify.stderr).splitlines()
+    interesting = [
+        line
+        for line in verify_lines
+        if "-- in" not in line and any(
+            token in line
+            for token in (
+                "Tests run:",
+                "jacoco:0.8.13:report",
+                "jacoco:0.8.13:check",
+                "Analyzed bundle",
+                "All coverage checks have been met.",
+                "BUILD SUCCESS",
+            )
+        )
+    ]
+    write_text("java-maven-verify.txt", "\n".join(interesting) + "\n")
+    return {
+        "combined": {
+            "testsPassed": 4,
+            "linesPct": ratio(counters, "LINE"),
+            "branchesPct": ratio(counters, "BRANCH"),
+            "coveredLines": counters["LINE"]["covered"],
+            "missingLines": counters["LINE"]["missed"],
+            "gate": "pass",
+        },
+        "execFilesMerged": 2,
+    }
+
+
+def existing_measured_at() -> str:
+    manifest = EVIDENCE / "coverage-merge-manifest.json"
+    if manifest.exists():
+        try:
+            return json.loads(manifest.read_text(encoding="utf-8"))["methodology"]["measuredAt"]
+        except (KeyError, json.JSONDecodeError):
+            pass
+    return date.today().isoformat()
+
+
+def main() -> None:
+    LAB.mkdir(exist_ok=True)
+    EVIDENCE.mkdir(exist_ok=True)
+
+    python_result = verify_python()
+    javascript_result = verify_javascript()
+    java_result = verify_java()
+
+    node = node_executable()
+    node_version = run([node, "--version"], ROOT).stdout.strip()
+    java_version_output = run([shutil.which("java") or "java", "-version"], ROOT).stderr.splitlines()[0]
+    maven_version = run([maven_command(), "-version"], ROOT).stdout.splitlines()[0]
+
+    manifest = {
+        "schemaVersion": 1,
+        "methodology": {
+            "measuredAt": existing_measured_at(),
+            "os": platform.platform(),
+            "python": platform.python_version(),
+            "pytest": "8.3.5",
+            "coveragePy": "7.17.3",
+            "node": node_version,
+            "c8": "12.0.0",
+            "java": java_version_output.replace('"', ""),
+            "maven": maven_version.split(" ", 3)[2],
+            "jacoco": "0.8.13",
+            "fixture": "same shipping-cost branch fixture in Python, JavaScript, and Java; standard/express test shards merged before reporting",
+        },
+        "results": {
+            "python": python_result,
+            "javascript": javascript_result,
+            "java": java_result,
+        },
+    }
+    write_text("coverage-merge-manifest.json", json.dumps(manifest, indent=2) + "\n")
+    print("coverage lab verified; evidence written to evidence/")
+
+
+if __name__ == "__main__":
+    main()

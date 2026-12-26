@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "methodology": {
+    "measuredAt": "2026-12-26",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "pytest": "8.3.5",
+    "coveragePy": "7.17.3",
+    "node": "v26.13.1",
+    "c8": "12.0.0",
+    "java": "openjdk version 21.0.13.1 2026-11-17 LTS",
+    "maven": "3.9.11",
+    "jacoco": "0.8.13",
+    "fixture": "same shipping-cost branch fixture in Python, JavaScript, and Java; standard/express test shards merged before reporting"
+  },
+  "results": {
+    "python": {
+      "shards": {
+        "standard": {
+          "testsPassed": 2,
+          "percentCovered": 55.56
+        },
+        "express": {
+          "testsPassed": 2,
+          "percentCovered": 55.56
+        }
+      },
+      "combined": {
+        "testsPassed": 4,
+        "percentCovered": 88.89,
+        "coveredLines": 9,
+        "missingLines": 1,
+        "coveredBranches": 7,
+        "missingBranches": 1,
+        "partialBranches": 1,
+        "gate": "pass"
+      },
+      "combineOutput": "Combined 2 files",
+      "xmlOnlyCombineExitCode": 1
+    },
+    "javascript": {
+      "combined": {
+        "testsPassed": 4,
+        "linesPct": 72.22,
+        "branchesPct": 77.77,
+        "shippingLinesPct": 86.66,
+        "shippingBranchesPct": 87.5,
+        "gate": "fail",
+        "gateReason": "untested.js is included by --all at 0%"
+      },
+      "rawFilesMerged": 4
+    },
+    "java": {
+      "combined": {
+        "testsPassed": 4,
+        "linesPct": 88.89,
+        "branchesPct": 87.5,
+        "coveredLines": 8,
+        "missingLines": 1,
+        "gate": "pass"
+      },
+      "execFilesMerged": 2
+    }
+  }
+}

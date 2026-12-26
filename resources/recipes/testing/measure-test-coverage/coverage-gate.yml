@@ -1,35 +1,62 @@
-# GitHub Actions: parallel test jobs emit partial coverage, merge job enforces the gate
-name: Coverage
-on: [push, pull_request]
+name: Coverage gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [standard, express]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - run: pip install pytest pytest-cov pytest-split
-      # each group runs a subset and writes its own coverage data
-      - run: pytest --cov=myproject --cov-report=xml --cov-append --splits 2 --group ${{ matrix.shard }} tests/
+          python-version: '3.15'
+      - run: python -m pip install pytest==8.3.5 pytest-cov==4.1.0 'coverage[toml]==7.17.3'
+        working-directory: python
+      - name: Run one shard and keep raw coverage data
+        working-directory: python
+        env:
+          COVERAGE_FILE: .coverage.${{ matrix.shard }}
+        run: python -m pytest tests/test_${{ matrix.shard }}.py --cov=coverage_gate_demo --cov-report= --cov-fail-under=0
       - uses: actions/upload-artifact@v4
         with:
-          name: coverage-${{ matrix.shard }}
-          path: coverage.xml
+          name: coverage-data-${{ matrix.shard }}
+          path: python/.coverage.${{ matrix.shard }}
+          include-hidden-files: true
+          if-no-files-found: error
 
   gate:
     needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-      - run: pip install coverage[toml]
-      # merge partial reports, then enforce the threshold on the combined data
-      - run: coverage combine . && coverage report --fail-under=80
-      - uses: codecov/codecov-action@v5
+      - uses: actions/setup-python@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          python-version: '3.15'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-data-*
+          path: coverage-data
+          merge-multiple: true
+      - run: python -m pip install 'coverage[toml]==7.17.3'
+        working-directory: python
+      - name: Combine raw data, then report and gate
+        working-directory: python
+        run: |
+          python -m coverage combine --keep ../coverage-data
+          python -m coverage report
+          python -m coverage xml -o coverage.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: python/coverage.xml
+          if-no-files-found: error
