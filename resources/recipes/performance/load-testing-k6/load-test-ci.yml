@@ -1,43 +1,41 @@
-# GitHub Actions: smoke test per PR, full load test on demand.
-# Threshold breaches exit non-zero, so the job fails on its own.
+# Copy-ready GitHub Actions gate for this companion layout.
+# In this repository the resource lives at resources/recipes/performance/load-testing-k6.
 
-name: Load Testing
+name: k6 API gate
 
 on:
   pull_request:
-    branches: [main]
   workflow_dispatch:
-    inputs:
-      script:
-        description: 'k6 script to run'
-        required: true
-        default: 'basic.js'
-        type: choice
-        options: [basic.js, scenario.js, authenticated.js, data.js]
 
 jobs:
-  smoke:
-    if: github.event_name == 'pull_request'
+  production-shaped-suite:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: grafana/setup-k6-action@v1
-      - name: Smoke test
-        working-directory: resources/recipes/performance/load-testing-k6
-        env:
-          BASE_URL: ${{ secrets.STAGING_API_URL }}
-        run: k6 run smoke.js
 
-  load:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: grafana/setup-k6-action@v1
-      - name: Load test
+      - name: Start the deterministic API
         working-directory: resources/recipes/performance/load-testing-k6
-        env:
-          BASE_URL: ${{ secrets.STAGING_API_URL }}
-          CLIENT_ID: ${{ secrets.K6_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.K6_CLIENT_SECRET }}
-        run: k6 run ${{ github.event.inputs.script }}
+        run: docker compose up -d --build api
+
+      - name: Run the smoke gate
+        working-directory: resources/recipes/performance/load-testing-k6
+        run: docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js
+
+      - name: Run the production-shaped suite
+        working-directory: resources/recipes/performance/load-testing-k6
+        run: |
+          mkdir -p reports
+          docker compose run --rm -e BASE_URL=http://api:4010 \
+            k6 run --summary-export /work/reports/suite-summary.json suite.js
+
+      - name: Upload k6 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-api-gate-evidence
+          path: resources/recipes/performance/load-testing-k6/reports/
+          if-no-files-found: error
+
+      - name: Stop the practice API
+        if: always()
+        working-directory: resources/recipes/performance/load-testing-k6
+        run: docker compose down --remove-orphans

@@ -1,0 +1,96 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-26",
+    "hostPlatform": "Windows-11-10.0.26300-SP0",
+    "dockerServerVersion": "29.10.1",
+    "k6Version": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)",
+    "k6Image": "grafana/k6:2.4.0",
+    "k6ImageDigest": "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276",
+    "apiBaseImage": "node:22-alpine",
+    "apiBaseImageDigest": "node@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+    "artifactSha256": {
+      "api/server.js": "edeacc553045a566856e96f4c0b30e91c1f623e24394464ff664459d0e37e97e",
+      "suite.js": "efb745e2499b7467242a847b0c5c85211ff8c9ff232d955c45de444068711084",
+      "traffic-mix.json": "ad28825690b4b63b2490b61cc026456ec40652ffdef960c58de67ed1c5dae889",
+      "users.csv": "b5802843b017e13f55b67fc0e5504a158baf254e07a8f2352cfa646aba041dad",
+      "lib/auth.js": "72ebcbda2e22249afe0d392853e03ade074c3a6c4822d326611dfdcd03a817ac",
+      "lib/endpoints.js": "00fc8701e541c2dac7897e0c4ad607e222a8237d27a66ab50e7aaca341e203e3",
+      "lib/metrics.js": "7b0a5f1171a020f9ef758c0860082a7c91171d27edcaa98ac6b53bc07a4d4c21",
+      "smoke.js": "c6eca22444a3975ce96014173afc971ad93bd5fdfcebd99a1fc26caf97f3c928",
+      "generator-probe.js": "07dd2cf3476344c9312088a11ff29cd8e52594dfb36176edcd3e79fe732263dc",
+      "threshold-probe.js": "a8ab1714758599abab5886b289046ea032d788549ea8b926cc65d3ed91752241",
+      "load-test-ci.yml": "f4b6a97c52ce66a91035dc39cf71333dbfe4685478db04f5b53a5ff3df1502d2",
+      "scripts/verify_lab.py": "80aecbcc9226da94d587f9d90eb1d9cb815d157741db876ef1f47ccd9a47bcb3"
+    },
+    "commands": [
+      "docker compose up -d --build api",
+      "docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js",
+      "docker compose run --rm -e BASE_URL=http://api:4010 k6 run --summary-export /work/evidence/suite-summary.json --out json=/work/.lab/suite-points.jsonl suite.js",
+      "python scripts/verify_lab.py"
+    ],
+    "caveats": [
+      "The deterministic API validates workload application, thresholds, write isolation, and CI behavior; it does not estimate production capacity.",
+      "HTTP timings are machine-dependent. Counts, exit codes, drop behavior, and state assertions are the stable evidence."
+    ]
+  },
+  "validated": {
+    "suite": {
+      "exitCode": 0,
+      "droppedIterations": 0,
+      "endpointRates": [
+        {
+          "endpoint": "product_list",
+          "observedRatePerSecond": 7.997760627024433,
+          "targetRatePerSecond": 8
+        },
+        {
+          "endpoint": "product_detail",
+          "observedRatePerSecond": 4.999250112483128,
+          "targetRatePerSecond": 5
+        },
+        {
+          "endpoint": "cart_write",
+          "observedRatePerSecond": 1.9999960000080002,
+          "targetRatePerSecond": 2
+        },
+        {
+          "endpoint": "checkout_write",
+          "observedRatePerSecond": 0.9999810003609931,
+          "targetRatePerSecond": 1
+        }
+      ]
+    },
+    "writeSafety": {
+      "writeCounts": {
+        "cart_write": 41,
+        "checkout_write": 21
+      },
+      "totalWrites": 62,
+      "uniqueTypeAndKeyPairs": 62,
+      "duplicateKeys": 0,
+      "crossUserKeyConflicts": 0,
+      "distinctUsers": 12
+    },
+    "generatorProbe": {
+      "targetRatePerSecond": 50,
+      "durationSeconds": 5,
+      "constrained": {
+        "maxVUs": 1,
+        "appliedIterations": 125,
+        "droppedIterations": 125
+      },
+      "corrected": {
+        "maxVUs": 4,
+        "appliedIterations": 250,
+        "droppedIterations": 0
+      }
+    },
+    "thresholdProbe": {
+      "exitCode": 99,
+      "thresholdP95Ms": 450,
+      "observedP95Ms": 651.5987145,
+      "iterations": 11,
+      "degradedServerDelayMs": 650
+    }
+  }
+}

@@ -1,0 +1,152 @@
+$ docker compose run --rm -e BASE_URL=http://api:4010 -e MAX_VUS=1 k6 run --summary-export /work/.lab/generator-constrained-summary.json generator-probe.js
+exit code: 0
+
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: generator-probe.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 35s max duration (incl. graceful stop):
+              * generator_probe: 50.00 iterations/s for 5s (maxVUs: 1, gracefulStop: 30s)
+
+
+running (01.0s), 1/1 VUs, 25 complete and 0 interrupted iterations
+generator_probe   [  20% ] 1/1 VUs  1.0s/5s  50.00 iters/s
+
+running (02.0s), 1/1 VUs, 50 complete and 0 interrupted iterations
+generator_probe   [  40% ] 1/1 VUs  2.0s/5s  50.00 iters/s
+
+running (03.0s), 0/1 VUs, 75 complete and 0 interrupted iterations
+generator_probe   [  60% ] 0/1 VUs  3.0s/5s  50.00 iters/s
+
+running (04.0s), 1/1 VUs, 100 complete and 0 interrupted iterations
+generator_probe   [  80% ] 1/1 VUs  4.0s/5s  50.00 iters/s
+
+running (05.0s), 0/1 VUs, 125 complete and 0 interrupted iterations
+generator_probe   [ 100% ] 0/1 VUs  5.0s/5s  50.00 iters/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 250     49.990521/s
+    checks_succeeded...: 100.00% 250 out of 250
+    checks_failed......: 0.00%   0 out of 250
+
+    ✓ product_list status
+    ✓ product_list contract
+
+    CUSTOM
+    applied_product_list...........: 125    24.99526/s
+
+    HTTP
+    http_req_duration..............: avg=25.86ms min=24.87ms med=25.88ms max=26.28ms p(90)=26.05ms p(95)=26.1ms 
+      { expected_response:true }...: avg=25.86ms min=24.87ms med=25.88ms max=26.28ms p(90)=26.05ms p(95)=26.1ms 
+    http_req_failed................: 0.00%  0 out of 125
+    http_reqs......................: 125    24.99526/s
+
+    EXECUTION
+    dropped_iterations.............: 125    24.99526/s
+    iteration_duration.............: avg=26.2ms  min=25.2ms  med=26.21ms max=27.6ms  p(90)=26.46ms p(95)=26.61ms
+    iterations.....................: 125    24.99526/s
+    vus............................: 0      min=0        max=1
+    vus_max........................: 1      min=1        max=1
+
+    NETWORK
+    data_received..................: 204 kB 41 kB/s
+    data_sent......................: 9.0 kB 1.8 kB/s
+
+
+
+
+running (05.0s), 0/1 VUs, 125 complete and 0 interrupted iterations
+generator_probe ✓ [ 100% ] 0/1 VUs  5s  50.00 iters/s
+
+stderr:
+ Container load-testing-k6-api-1 Running 
+ Container load-testing-k6-k6-run-05e141cbb6d3 Creating 
+ Container load-testing-k6-k6-run-05e141cbb6d3 Created 
+time="2026-12-26T04:01:53Z" level=warning msg="Insufficient VUs, reached 1 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=generator_probe
+
+
+---
+
+$ docker compose run --rm -e BASE_URL=http://api:4010 -e MAX_VUS=4 k6 run --summary-export /work/.lab/generator-corrected-summary.json generator-probe.js
+exit code: 0
+
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: generator-probe.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 35s max duration (incl. graceful stop):
+              * generator_probe: 50.00 iterations/s for 5s (maxVUs: 4, gracefulStop: 30s)
+
+
+running (01.0s), 1/4 VUs, 49 complete and 0 interrupted iterations
+generator_probe   [  20% ] 1/4 VUs  1.0s/5s  50.00 iters/s
+
+running (02.0s), 1/4 VUs, 99 complete and 0 interrupted iterations
+generator_probe   [  40% ] 1/4 VUs  2.0s/5s  50.00 iters/s
+
+running (03.0s), 1/4 VUs, 149 complete and 0 interrupted iterations
+generator_probe   [  60% ] 1/4 VUs  3.0s/5s  50.00 iters/s
+
+running (04.0s), 1/4 VUs, 199 complete and 0 interrupted iterations
+generator_probe   [  80% ] 1/4 VUs  4.0s/5s  50.00 iters/s
+
+running (05.0s), 1/4 VUs, 249 complete and 0 interrupted iterations
+generator_probe   [ 100% ] 1/4 VUs  5.0s/5s  50.00 iters/s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 500     99.852694/s
+    checks_succeeded...: 100.00% 500 out of 500
+    checks_failed......: 0.00%   0 out of 500
+
+    ✓ product_list status
+    ✓ product_list contract
+
+    CUSTOM
+    applied_product_list...........: 250    49.926347/s
+
+    HTTP
+    http_req_duration..............: avg=25.64ms min=24.53ms med=25.67ms max=27.42ms p(90)=26.05ms p(95)=26.2ms 
+      { expected_response:true }...: avg=25.64ms min=24.53ms med=25.67ms max=27.42ms p(90)=26.05ms p(95)=26.2ms 
+    http_req_failed................: 0.00%  0 out of 250
+    http_reqs......................: 250    49.926347/s
+
+    EXECUTION
+    iteration_duration.............: avg=25.9ms  min=24.72ms med=25.93ms max=27.7ms  p(90)=26.32ms p(95)=26.54ms
+    iterations.....................: 250    49.926347/s
+    vus............................: 1      min=1        max=1
+    vus_max........................: 4      min=4        max=4
+
+    NETWORK
+    data_received..................: 408 kB 82 kB/s
+    data_sent......................: 18 kB  3.6 kB/s
+
+
+
+
+running (05.0s), 0/4 VUs, 250 complete and 0 interrupted iterations
+generator_probe ✓ [ 100% ] 0/4 VUs  5s  50.00 iters/s
+
+stderr:
+ Container load-testing-k6-api-1 Running 
+ Container load-testing-k6-k6-run-3cf52f4274f5 Creating 
+ Container load-testing-k6-k6-run-3cf52f4274f5 Created 

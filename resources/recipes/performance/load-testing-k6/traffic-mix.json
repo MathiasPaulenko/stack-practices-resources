@@ -1,0 +1,33 @@
+{
+  "durationSeconds": 20,
+  "targets": {
+    "product_list": {
+      "ratePerSecond": 8,
+      "share": 0.5,
+      "sloP95Ms": 250,
+      "preAllocatedVUs": 4,
+      "maxVUs": 8
+    },
+    "product_detail": {
+      "ratePerSecond": 5,
+      "share": 0.3125,
+      "sloP95Ms": 300,
+      "preAllocatedVUs": 3,
+      "maxVUs": 6
+    },
+    "cart_write": {
+      "ratePerSecond": 2,
+      "share": 0.125,
+      "sloP95Ms": 350,
+      "preAllocatedVUs": 2,
+      "maxVUs": 4
+    },
+    "checkout_write": {
+      "ratePerSecond": 1,
+      "share": 0.0625,
+      "sloP95Ms": 450,
+      "preAllocatedVUs": 2,
+      "maxVUs": 4
+    }
+  }
+}

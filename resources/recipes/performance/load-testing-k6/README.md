@@ -1,45 +1,60 @@
-# Load Testing APIs with k6 — Companion Resources
+# Production-shaped API load testing with k6 — Companion Resources
 
-Runnable k6 scripts for the [Load Testing APIs with k6 and Threshold-Based Assertions](https://stackpractices.com/recipes/load-testing-k6/) recipe.
+Runnable laboratory for the [k6 API Load Tests with Verified Traffic Mix](https://stackpractices.com/recipes/load-testing-k6/) recipe.
+
+This is a closed-loop lab, not a folder of syntax examples. Docker Compose starts a deterministic practice API, k6 applies a weighted endpoint mix with authenticated writes, and `scripts/verify_lab.py` checks the rates, write effects, drop behavior, threshold exit code, and evidence files.
 
 ## Contents
 
-| File | What it does |
+| Path | What it does |
 |------|--------------|
-| `basic.js` | Staged ramp (100→200 VUs) with composite thresholds and `abortOnFail` |
-| `scenario.js` | `ramping-arrival-rate` open-model scenario targeting 100→300 RPS, per-tag thresholds |
-| `authenticated.js` | OAuth2 client-credentials login in `setup()`, cart → checkout flow |
-| `data.js` + `users.csv` | `SharedArray`-parsed CSV test data distributed across VUs |
-| `smoke.js` | 1 VU / 1 iteration CI gate with strict thresholds |
-| `load-test-ci.yml` | GitHub Actions: smoke per PR, full load on `workflow_dispatch` |
+| `api/server.js` + `api/Dockerfile` | Deterministic practice API with reads, authenticated writes, idempotency keys, seeded latency, state inspection, reset, and a checkout degradation control |
+| `docker-compose.yml` | Local API plus the pinned `grafana/k6:2.4.0` runner |
+| `traffic-mix.json` | Designed traffic mix: rates, shares, route-level p95 budgets, and VU limits |
+| `suite.js` | Production-shaped suite generated from `traffic-mix.json` with constant-arrival-rate scenarios |
+| `lib/auth.js`, `lib/endpoints.js`, `lib/metrics.js` | Login, endpoint contracts, write headers, and custom verification metrics |
+| `users.csv` | Pool of 12 practice users loaded through `SharedArray` |
+| `smoke.js` | One-iteration gate that proves the target, auth, contracts, and write paths before a load run |
+| `generator-probe.js` | Reproduces generator saturation when `maxVUs` is too small |
+| `threshold-probe.js` | Reproduces a route-level p95 threshold breach and exit code 99 |
+| `load-test-ci.yml` | Copy-ready GitHub Actions gate for a repository using this layout |
+| `scripts/verify_lab.py` | Rebuilds the lab, runs every experiment, validates oracles, and regenerates `evidence/` |
+| `evidence/` | Measured reference output from the last verified run |
 
-## Usage
+## Run it
+
+You need Docker with Compose and Python 3. You do not need a local k6 installation; the k6 container is part of the lab.
 
 ```bash
-# install k6: https://k6.io/docs/get-started/installation/
-
-# smoke test
-k6 run --env BASE_URL=https://staging.example.com smoke.js
-
-# staged load test
-k6 run --env BASE_URL=https://staging.example.com basic.js
-
-# arrival-rate scenario
-k6 run --env BASE_URL=https://staging.example.com scenario.js
-
-# authenticated flow
-k6 run --env BASE_URL=https://staging.example.com \
-     --env CLIENT_ID=x --env CLIENT_SECRET=y authenticated.js
-
-# CSV-driven logins
-k6 run --env BASE_URL=https://staging.example.com data.js
-
-# metrics to Prometheus remote write
-k6 run -o experimental-prometheus-rw basic.js
+cd resources/recipes/performance/load-testing-k6
+python scripts/verify_lab.py
 ```
 
-## Notes
+The verifier builds the API, runs the smoke gate and the full suite, analyzes the k6 JSON output, executes the generator and threshold probes, validates the write state, rewrites `evidence/`, and stops the Compose project. It prints `load-testing-k6 lab verified` only when every oracle passes.
 
-- Point everything at staging — never production.
-- Threshold breaches exit non-zero; that's what makes these scripts CI gates.
-- Watch `dropped_iterations` in arrival-rate runs: it means the generator can't hold the target RPS and results flatter the API.
+To run the main suite manually:
+
+```bash
+docker compose up -d --build api
+docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js
+docker compose run --rm -e BASE_URL=http://api:4010 \
+  k6 run --summary-export /work/evidence/suite-summary.json \
+  --out json=/work/.lab/suite-points.jsonl suite.js
+docker compose down --remove-orphans
+```
+
+## What the verifier proves
+
+- The measured inter-arrival rate of each endpoint stays within 1% of the designed rate.
+- The suite exits 0 with all checks passing, zero failed HTTP requests, and zero dropped iterations.
+- Replaying the same idempotency key returns the same write without creating a second server-side record.
+- The checked-in reference run leaves 62 unique write keys, no duplicate keys, no cross-user key conflicts, and traffic spread across 12 users.
+- A 50 iterations/s probe with `maxVUs: 1` applies only 125 of 250 planned iteration starts and drops 125; raising the cap to 4 applies 250 and drops none. Totals can move by one on the duration boundary, so the oracle is drop behavior rather than a fixed total.
+- Degrading checkout to about 650 ms crosses `p(95)<450` for `http_req_duration{endpoint:checkout_write}` and k6 exits 99.
+- `evidence/verification-manifest.json` records the measurement date, k6 version, Docker version, image digests, artifact hashes, commands, and caveats.
+
+## Adapt it to a real service
+
+Point `BASE_URL` at a staging service only after replacing the practice login, users, data partitioning, idempotency rules, and reset strategy with the equivalent controls of that service. The `/__state`, `/__reset`, and `/__control/*` endpoints belong to the practice API; never copy them into a production service.
+
+The measured API is deliberately small and deterministic. It validates the load-test engineering, not the production capacity of any real system.

@@ -1,0 +1,20 @@
+{
+  "directIdempotencyProbe": {
+    "firstStatus": 201,
+    "secondStatus": 200,
+    "sameWriteId": true,
+    "deduplicated": true,
+    "writesCreated": 1
+  },
+  "loadRun": {
+    "writeCounts": {
+      "cart_write": 41,
+      "checkout_write": 21
+    },
+    "totalWrites": 62,
+    "uniqueTypeAndKeyPairs": 62,
+    "duplicateKeys": 0,
+    "crossUserKeyConflicts": 0,
+    "distinctUsers": 12
+  }
+}

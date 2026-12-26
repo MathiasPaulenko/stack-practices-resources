@@ -1,0 +1,155 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.13574825000000001,
+            "min": 0.094221,
+            "med": 0.133712,
+            "max": 0.199083,
+            "p(90)": 0.165571,
+            "p(95)": 0.18137245
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 12,
+            "thresholds": {
+                "rate===0": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.06172708333333333,
+            "min": 0.04324,
+            "med": 0.0509755,
+            "max": 0.122437,
+            "p(90)": 0.0947255,
+            "p(95)": 0.10902194999999998
+        },
+        "data_received": {
+            "count": 3359,
+            "rate": 593.8045028706701
+        },
+        "data_sent": {
+            "count": 2797,
+            "rate": 494.45406208075747
+        },
+        "checks": {
+            "passes": 22,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "max": 652.49208,
+            "p(90)": 651.724059,
+            "p(95)": 652.1080695,
+            "avg": 651.3123955454546,
+            "min": 650.493413,
+            "med": 651.189812
+        },
+        "http_req_connecting": {
+            "avg": 0.06901625,
+            "min": 0,
+            "med": 0,
+            "max": 0.324371,
+            "p(90)": 0.2630904,
+            "p(95)": 0.29220369999999996
+        },
+        "applied_checkout_write": {
+            "count": 11,
+            "rate": 1.944581581297223
+        },
+        "iterations": {
+            "count": 11,
+            "rate": 1.944581581297223
+        },
+        "http_req_blocked": {
+            "med": 0.0078905,
+            "max": 2.309744,
+            "p(90)": 0.3761383,
+            "p(95)": 1.2487186499999985,
+            "avg": 0.257521,
+            "min": 0.00549
+        },
+        "http_req_duration": {
+            "med": 650.8328979999999,
+            "max": 651.840366,
+            "p(90)": 651.3473885000001,
+            "p(95)": 651.57454935,
+            "avg": 596.7379394166668,
+            "min": 0.719378
+        },
+        "http_reqs": {
+            "count": 12,
+            "rate": 2.121361725051516
+        },
+        "http_req_duration{endpoint:checkout_write}": {
+            "p(90)": 651.357063,
+            "p(95)": 651.5987145,
+            "avg": 650.9214450000001,
+            "min": 650.147349,
+            "med": 650.875788,
+            "max": 651.840366,
+            "thresholds": {
+                "p(95)<450": true
+            }
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_waiting": {
+            "med": 650.6448105,
+            "max": 651.652208,
+            "p(90)": 651.1681054,
+            "p(95)": 651.3907786999999,
+            "avg": 596.5404640833333,
+            "min": 0.4575
+        },
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 596.7379394166668,
+            "min": 0.719378,
+            "med": 650.8328979999999,
+            "max": 651.840366,
+            "p(90)": 651.3473885000001,
+            "p(95)": 651.57454935
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        }
+    },
+    "setup_data": {
+        "token": "token-load.user01@example.test"
+    },
+    "root_group": {
+        "checks": {
+            "checkout_write status": {
+                "name": "checkout_write status",
+                "path": "::checkout_write status",
+                "id": "57a34d3a0d028b05753b1397515e7d23",
+                "passes": 11,
+                "fails": 0
+            },
+            "checkout_write contract": {
+                "name": "checkout_write contract",
+                "path": "::checkout_write contract",
+                "id": "8ef681de355152d267eb3b4a8d32f176",
+                "passes": 11,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

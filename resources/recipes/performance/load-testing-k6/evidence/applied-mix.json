@@ -1,0 +1,66 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-26",
+    "durationSeconds": 20,
+    "rateMeasurement": "inverse of the median gap between reconstructed request-start times for each endpoint; k6 JSON points are timestamped at request completion, so start time is point time minus http_req_duration",
+    "boundaryCaveat": "raw iteration totals can include one extra iteration on the final duration boundary; spacing is the stable rate measurement",
+    "targetTotalRatePerSecond": 16
+  },
+  "endpoints": [
+    {
+      "endpoint": "product_list",
+      "targetRatePerSecond": 8,
+      "targetShare": 0.5,
+      "requestStarts": 161,
+      "summaryCount": 161,
+      "medianInterarrivalMs": 125.03500000000001,
+      "observedRatePerSecond": 7.997760627024433,
+      "rateErrorPercent": 0.027992162194589998,
+      "p95Ms": 26.624951,
+      "sloP95Ms": 250
+    },
+    {
+      "endpoint": "product_detail",
+      "targetRatePerSecond": 5,
+      "targetShare": 0.3125,
+      "requestStarts": 100,
+      "summaryCount": 100,
+      "medianInterarrivalMs": 200.03,
+      "observedRatePerSecond": 4.999250112483128,
+      "rateErrorPercent": 0.014997750337446545,
+      "p95Ms": 36.4606773,
+      "sloP95Ms": 300
+    },
+    {
+      "endpoint": "cart_write",
+      "targetRatePerSecond": 2,
+      "targetShare": 0.125,
+      "requestStarts": 41,
+      "summaryCount": 41,
+      "medianInterarrivalMs": 500.001,
+      "observedRatePerSecond": 1.9999960000080002,
+      "rateErrorPercent": 0.00019999959999239536,
+      "p95Ms": 51.799616,
+      "sloP95Ms": 350
+    },
+    {
+      "endpoint": "checkout_write",
+      "targetRatePerSecond": 1,
+      "targetShare": 0.0625,
+      "requestStarts": 21,
+      "summaryCount": 21,
+      "medianInterarrivalMs": 1000.019,
+      "observedRatePerSecond": 0.9999810003609931,
+      "rateErrorPercent": 0.0018999639006866964,
+      "p95Ms": 81.992777,
+      "sloP95Ms": 450
+    }
+  ],
+  "droppedIterations": 0,
+  "summary": {
+    "iterations": 323,
+    "httpReqs": 335,
+    "checksPassed": 646,
+    "checksFailed": 0
+  }
+}

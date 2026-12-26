@@ -1,45 +1,60 @@
-# Testing de carga de APIs con k6 — Recursos companion
+# Testing de carga de APIs con tráfico verificado en k6 — Recursos companion
 
-Scripts k6 ejecutables para la receta [Testing de Carga de APIs con k6 y Aserciones de Umbral](https://stackpractices.com/es/recipes/load-testing-k6/).
+Laboratorio ejecutable para la receta [Pruebas de carga k6 de API con tráfico verificado](https://stackpractices.com/es/recipes/load-testing-k6/).
+
+Esto es un laboratorio cerrado, no una carpeta de ejemplos de sintaxis. Docker Compose levanta una API de práctica determinística, k6 aplica una mezcla ponderada de endpoints con escrituras autenticadas y `scripts/verify_lab.py` comprueba tasas, efectos de escritura, saturación del generador, código de salida por umbral y archivos de evidencia.
 
 ## Contenido
 
-| Archivo | Qué hace |
-|---------|----------|
-| `basic.js` | Rampa por etapas (100→200 VUs) con umbrales compuestos y `abortOnFail` |
-| `scenario.js` | Escenario `ramping-arrival-rate` de modelo abierto apuntando a 100→300 RPS, umbrales por tag |
-| `authenticated.js` | Login OAuth2 client-credentials en `setup()`, flujo carrito → checkout |
-| `data.js` + `users.csv` | Datos de prueba desde CSV parseados con `SharedArray` y repartidos entre VUs |
-| `smoke.js` | Gate de CI de 1 VU / 1 iteración con umbrales estrictos |
-| `load-test-ci.yml` | GitHub Actions: smoke por PR, carga completa con `workflow_dispatch` |
+| Ruta | Qué hace |
+|------|----------|
+| `api/server.js` + `api/Dockerfile` | API de práctica determinística con lecturas, escrituras autenticadas, claves de idempotencia, latencia sembrada, inspección de estado, reset y control para degradar checkout |
+| `docker-compose.yml` | API local más el runner fijado `grafana/k6:2.4.0` |
+| `traffic-mix.json` | Mezcla diseñada: tasas, proporciones, presupuestos p95 por ruta y límites de VUs |
+| `suite.js` | Suite con forma de producción generada desde `traffic-mix.json` con escenarios constant-arrival-rate |
+| `lib/auth.js`, `lib/endpoints.js`, `lib/metrics.js` | Login, contratos de endpoints, cabeceras de escritura y métricas custom de verificación |
+| `users.csv` | Pool de 12 usuarios de práctica cargado con `SharedArray` |
+| `smoke.js` | Gate de una iteración que demuestra target, auth, contratos y escrituras antes de una corrida de carga |
+| `generator-probe.js` | Reproduce la saturación del generador cuando `maxVUs` es insuficiente |
+| `threshold-probe.js` | Reproduce un incumplimiento de p95 por ruta y el código de salida 99 |
+| `load-test-ci.yml` | Gate de GitHub Actions copiable para un repositorio con esta estructura |
+| `scripts/verify_lab.py` | Reconstruye el laboratorio, ejecuta todos los experimentos, valida oráculos y regenera `evidence/` |
+| `evidence/` | Salida medida de referencia de la última corrida verificada |
 
-## Uso
+## Ejecutarlo
+
+Necesitas Docker con Compose y Python 3. No hace falta instalar k6 localmente; el contenedor de k6 forma parte del laboratorio.
 
 ```bash
-# instalar k6: https://k6.io/docs/get-started/installation/
-
-# smoke test
-k6 run --env BASE_URL=https://staging.example.com smoke.js
-
-# prueba de carga por etapas
-k6 run --env BASE_URL=https://staging.example.com basic.js
-
-# escenario de tasa de llegada
-k6 run --env BASE_URL=https://staging.example.com scenario.js
-
-# flujo autenticado
-k6 run --env BASE_URL=https://staging.example.com \
-     --env CLIENT_ID=x --env CLIENT_SECRET=y authenticated.js
-
-# logins desde CSV
-k6 run --env BASE_URL=https://staging.example.com data.js
-
-# métricas a Prometheus remote write
-k6 run -o experimental-prometheus-rw basic.js
+cd resources/recipes/performance/load-testing-k6
+python scripts/verify_lab.py
 ```
 
-## Notas
+El verificador construye la API, ejecuta el gate smoke y la suite completa, analiza la salida JSON de k6, corre las sondas de generador y threshold, valida el estado de escrituras, reescribe `evidence/` y detiene el proyecto Compose. Solo imprime `load-testing-k6 lab verified` cuando pasan todos los oráculos.
 
-- Apunta todo a staging — nunca a producción.
-- Los umbrales incumplidos salen con código no-cero; eso es lo que convierte estos scripts en gates de CI.
-- Vigila `dropped_iterations` en ejecuciones de tasa de llegada: significa que el generador no sostiene los RPS objetivo y los resultados adulan a la API.
+Para ejecutar manualmente la suite principal:
+
+```bash
+docker compose up -d --build api
+docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js
+docker compose run --rm -e BASE_URL=http://api:4010 \
+  k6 run --summary-export /work/evidence/suite-summary.json \
+  --out json=/work/.lab/suite-points.jsonl suite.js
+docker compose down --remove-orphans
+```
+
+## Qué demuestra el verificador
+
+- La tasa medida entre llegadas de cada endpoint queda dentro del 1% de la tasa diseñada.
+- La suite sale con 0, todos los checks en verde, cero requests HTTP fallidos y cero iteraciones descartadas.
+- Reenviar la misma clave de idempotencia devuelve la misma escritura sin crear un segundo registro en el servidor.
+- La corrida de referencia versionada deja 62 claves únicas de escritura, sin duplicados, sin conflictos entre usuarios y con tráfico repartido entre 12 usuarios.
+- Una sonda de 50 iteraciones/s con `maxVUs: 1` aplica solo 125 de 250 inicios de iteración planeados y descarta 125; al subir el límite a 4 aplica 250 y no descarta ninguna. Los totales pueden moverse en uno en el borde final de duración, así que el oráculo es el comportamiento de drops, no un total fijo.
+- Degradar checkout a unos 650 ms cruza `p(95)<450` en `http_req_duration{endpoint:checkout_write}` y k6 sale con 99.
+- `evidence/verification-manifest.json` registra fecha de medición, versión de k6, versión de Docker, digests de imágenes, hashes de artefactos, comandos y caveats.
+
+## Adaptarlo a un servicio real
+
+Apunta `BASE_URL` a un servicio de staging solo después de sustituir login, usuarios, partición de datos, reglas de idempotencia y estrategia de reset por los controles equivalentes de ese servicio. Los endpoints `/__state`, `/__reset` y `/__control/*` pertenecen a la API de práctica; nunca los copies a un servicio de producción.
+
+La API medida es pequeña y determinística a propósito. Valida la ingeniería del load test, no la capacidad de producción de ningún sistema real.

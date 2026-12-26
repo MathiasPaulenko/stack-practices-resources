@@ -1,0 +1,529 @@
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from collections import Counter
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB = ROOT / ".lab"
+EVIDENCE = ROOT / "evidence"
+HOST_API = "http://localhost:4010"
+CONTAINER_API = "http://api:4010"
+DURATION_SECONDS = 20
+CENTRAL_START_SECOND = 2
+CENTRAL_END_SECOND = 18
+
+
+def run(command: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        command,
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if check and result.returncode != 0:
+        raise RuntimeError(
+            f"command failed ({result.returncode}): {' '.join(command)}\n"
+            f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+        )
+    return result
+
+
+def compose(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    return run(["docker", "compose", *args], check=check)
+
+
+def write_text(relative: str, content: str) -> None:
+    path = EVIDENCE / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+
+
+def write_json(relative: str, data: object) -> None:
+    write_text(relative, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def read_json(path: Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def request(method: str, path: str, payload: dict | None = None, headers: dict | None = None) -> tuple[int, dict]:
+    body = None if payload is None else json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        HOST_API + path,
+        data=body,
+        method=method,
+        headers={"content-type": "application/json", **(headers or {})},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5) as response:
+            return response.status, json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        raw = error.read().decode("utf-8")
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            parsed = {"raw": raw}
+        return error.code, parsed
+
+
+def wait_for_api() -> None:
+    deadline = datetime.now() + timedelta(seconds=30)
+    while datetime.now() < deadline:
+        try:
+            status, body = request("GET", "/health")
+            if status == 200 and body.get("ok") is True:
+                return
+        except Exception:
+            pass
+    raise RuntimeError("practice API did not become healthy")
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise RuntimeError(message)
+
+
+def metric(summary: dict, name: str) -> dict:
+    require(name in summary["metrics"], f"summary is missing metric {name}")
+    return summary["metrics"][name]
+
+
+def metric_count(summary: dict, name: str) -> int:
+    if name not in summary["metrics"]:
+        if name == "dropped_iterations":
+            return 0
+        raise RuntimeError(f"summary is missing metric {name}")
+    data = summary["metrics"][name]
+    if "count" in data:
+        return int(data["count"])
+    raise RuntimeError(f"metric {name} has no count")
+
+
+def terminal_evidence(command: list[str], result: subprocess.CompletedProcess[str]) -> str:
+    return (
+        "$ " + " ".join(command) + "\n"
+        f"exit code: {result.returncode}\n\n"
+        + result.stdout
+        + ("\nstderr:\n" + result.stderr if result.stderr else "")
+    )
+
+
+def reset_api() -> None:
+    status, body = request("POST", "/__reset", {})
+    require(status == 200 and body.get("ok") is True, "API reset failed")
+
+
+def direct_write_safety_probe() -> dict:
+    reset_api()
+    status, login = request(
+        "POST",
+        "/login",
+        {"email": "load.user01@example.test", "password": "load-test-password"},
+    )
+    require(status == 200, "direct probe login failed")
+    headers = {
+        "authorization": f"Bearer {login['accessToken']}",
+        "idempotency-key": "direct-probe-cart-write-1",
+    }
+    first_status, first = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers)
+    second_status, second = request("POST", "/cart/items", {"productId": 1, "quantity": 1}, headers)
+    state_status, state = request("GET", "/__state")
+    require(state_status == 200, "could not read state after direct probe")
+    writes_created = len(state["writes"])
+    proof = {
+        "firstStatus": first_status,
+        "secondStatus": second_status,
+        "sameWriteId": first.get("writeId") == second.get("writeId"),
+        "deduplicated": second.get("deduplicated") is True,
+        "writesCreated": writes_created,
+    }
+    require(first_status == 201, "first direct write should be 201")
+    require(second_status == 200, "replayed direct write should be 200")
+    require(proof["sameWriteId"], "replayed write returned a different writeId")
+    require(proof["deduplicated"], "replayed write was not marked deduplicated")
+    require(writes_created == 1, "replayed idempotency key created more than one write")
+    write_json("write-safety-direct-probe.json", proof)
+    reset_api()
+    return proof
+
+
+def k6_command(script: str, summary_path: str | None = None, json_path: str | None = None, extra_env: dict | None = None) -> list[str]:
+    command = ["docker", "compose", "run", "--rm", "-e", f"BASE_URL={CONTAINER_API}"]
+    for key, value in (extra_env or {}).items():
+        command.extend(["-e", f"{key}={value}"])
+    command.extend(["k6", "run"])
+    if summary_path:
+        command.extend(["--summary-export", summary_path])
+    if json_path:
+        command.extend(["--out", f"json={json_path}"])
+    command.append(script)
+    return command
+
+
+def parse_points(path: Path) -> list[tuple[datetime, str]]:
+    points: list[tuple[datetime, str]] = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            if row.get("type") != "Point" or row.get("metric") != "http_req_duration":
+                continue
+            endpoint = row["data"].get("tags", {}).get("endpoint")
+            if not endpoint:
+                continue
+            completed_at = datetime.fromisoformat(row["data"]["time"].replace("Z", "+00:00"))
+            started_at = completed_at - timedelta(milliseconds=row["data"]["value"])
+            points.append((started_at, endpoint))
+    require(points, "no endpoint-tagged http_req_duration points found")
+    return sorted(points)
+
+
+def analyze_suite(summary_path: Path, points_path: Path) -> dict:
+    summary = read_json(summary_path)
+    mix = read_json(ROOT / "traffic-mix.json")
+    points = parse_points(points_path)
+    first_point = points[0][0]
+
+    per_second_rows = []
+    endpoint_names = list(mix["targets"].keys())
+    for second in range(DURATION_SECONDS + 1):
+        start = first_point + timedelta(seconds=second)
+        end = start + timedelta(seconds=1)
+        counts = Counter(endpoint for timestamp, endpoint in points if start <= timestamp < end)
+        row = {"second": second, "total": sum(counts.values())}
+        row.update({name: counts.get(name, 0) for name in endpoint_names})
+        per_second_rows.append(row)
+
+    total_target_rate = sum(target["ratePerSecond"] for target in mix["targets"].values())
+    total_share = sum(target["share"] for target in mix["targets"].values())
+    require(abs(total_share - 1) < 0.000001, f"traffic mix shares sum to {total_share}, not 1")
+    for name, target in mix["targets"].items():
+        expected_share = target["ratePerSecond"] / total_target_rate
+        require(
+            abs(target["share"] - expected_share) < 0.000001,
+            f"{name} share {target['share']} does not match rate share {expected_share}",
+        )
+
+    endpoints = []
+    for name, target in mix["targets"].items():
+        starts = sorted(timestamp for timestamp, endpoint in points if endpoint == name)
+        gaps_ms = [
+            (later - earlier).total_seconds() * 1000
+            for earlier, later in zip(starts, starts[1:])
+        ]
+        require(gaps_ms, f"{name} has too few timed requests to measure spacing")
+        gaps_ms.sort()
+        middle = len(gaps_ms) // 2
+        median_gap_ms = (
+            gaps_ms[middle]
+            if len(gaps_ms) % 2 == 1
+            else (gaps_ms[middle - 1] + gaps_ms[middle]) / 2
+        )
+        observed_rate = 1000 / median_gap_ms
+        rate_error_percent = abs(observed_rate - target["ratePerSecond"]) / target["ratePerSecond"] * 100
+        summary_count = metric_count(summary, f"applied_{name}")
+        duration_metric = metric(summary, f"http_req_duration{{endpoint:{name}}}")
+        endpoints.append(
+            {
+                "endpoint": name,
+                "targetRatePerSecond": target["ratePerSecond"],
+                "targetShare": target["share"],
+                "requestStarts": len(starts),
+                "summaryCount": summary_count,
+                "medianInterarrivalMs": median_gap_ms,
+                "observedRatePerSecond": observed_rate,
+                "rateErrorPercent": rate_error_percent,
+                "p95Ms": duration_metric["p(95)"],
+                "sloP95Ms": target["sloP95Ms"],
+            }
+        )
+        require(rate_error_percent <= 1, f"{name} rate error {rate_error_percent:.3f}% exceeds 1%")
+        require(duration_metric["p(95)"] < target["sloP95Ms"], f"{name} p95 crossed its SLO")
+        require(metric_count(summary, f"contract_failures_{name}") == 0, f"{name} had contract failures")
+
+    require(metric(summary, "checks")["fails"] == 0, "suite had failed checks")
+    require(metric_count(summary, "dropped_iterations") == 0, "suite dropped iterations")
+    failed = metric(summary, "http_req_failed")
+    failed_rate = failed.get("rate", failed.get("value"))
+    require(failed_rate == 0, "suite had failed HTTP requests")
+
+    measured_at = date.today().isoformat()
+    existing_manifest = EVIDENCE / "verification-manifest.json"
+    if existing_manifest.exists():
+        measured_at = read_json(existing_manifest)["methodology"]["measuredAt"]
+
+    data = {
+        "methodology": {
+            "measuredAt": measured_at,
+            "durationSeconds": DURATION_SECONDS,
+            "rateMeasurement": "inverse of the median gap between reconstructed request-start times for each endpoint; k6 JSON points are timestamped at request completion, so start time is point time minus http_req_duration",
+            "boundaryCaveat": "raw iteration totals can include one extra iteration on the final duration boundary; spacing is the stable rate measurement",
+            "targetTotalRatePerSecond": sum(target["ratePerSecond"] for target in mix["targets"].values()),
+        },
+        "endpoints": endpoints,
+        "droppedIterations": metric_count(summary, "dropped_iterations"),
+        "summary": {
+            "iterations": metric_count(summary, "iterations"),
+            "httpReqs": metric_count(summary, "http_reqs"),
+            "checksPassed": metric(summary, "checks")["passes"],
+            "checksFailed": metric(summary, "checks")["fails"],
+        },
+    }
+
+    write_json("applied-mix.json", data)
+    with (EVIDENCE / "applied-rps.csv").open("w", encoding="utf-8", newline="") as handle:
+        fieldnames = ["second", *endpoint_names, "total"]
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(per_second_rows)
+    return data
+
+
+def analyze_write_state(direct_probe: dict) -> dict:
+    status, state = request("GET", "/__state")
+    require(status == 200, "could not read post-run server state")
+    keys = [(write["type"], write["idempotencyKey"]) for write in state["writes"]]
+    key_counts = Counter(keys)
+    duplicate_keys = sum(count - 1 for count in key_counts.values())
+    owner_by_key = {}
+    cross_user_conflicts = 0
+    for write in state["writes"]:
+        key = (write["type"], write["idempotencyKey"])
+        if key in owner_by_key and owner_by_key[key] != write["user"]:
+            cross_user_conflicts += 1
+        owner_by_key[key] = write["user"]
+
+    proof = {
+        "directIdempotencyProbe": direct_probe,
+        "loadRun": {
+            "writeCounts": state["writeCounts"],
+            "totalWrites": len(state["writes"]),
+            "uniqueTypeAndKeyPairs": len(key_counts),
+            "duplicateKeys": duplicate_keys,
+            "crossUserKeyConflicts": cross_user_conflicts,
+            "distinctUsers": len({write["user"] for write in state["writes"]}),
+        },
+    }
+    require(duplicate_keys == 0, "duplicate write keys found in server state")
+    require(cross_user_conflicts == 0, "one idempotency key was used by multiple users")
+    require(proof["loadRun"]["distinctUsers"] >= 6, "write traffic did not use a realistic user pool")
+    write_json("write-safety-proof.json", proof)
+    write_json("server-state-after-suite.json", state)
+    return proof
+
+
+def run_generator_probe() -> dict:
+    outputs = []
+    results = {}
+    for label, max_vus in [("constrained", 1), ("corrected", 4)]:
+        summary_rel = f".lab/generator-{label}-summary.json"
+        command = k6_command(
+            "generator-probe.js",
+            summary_path=f"/work/{summary_rel}",
+            extra_env={"MAX_VUS": str(max_vus)},
+        )
+        result = run(command, check=False)
+        outputs.append(terminal_evidence(command, result))
+        require(result.returncode == 0, f"generator probe {label} exited {result.returncode}")
+        summary = read_json(ROOT / summary_rel)
+        results[label] = {
+            "maxVUs": max_vus,
+            "appliedIterations": metric_count(summary, "applied_product_list"),
+            "droppedIterations": metric_count(summary, "dropped_iterations"),
+        }
+
+    require(results["constrained"]["droppedIterations"] > 0, "constrained generator did not drop iterations")
+    require(results["corrected"]["droppedIterations"] == 0, "corrected generator still dropped iterations")
+    require(results["corrected"]["appliedIterations"] >= 240, "corrected generator applied too little load")
+    data = {
+        "targetRatePerSecond": 50,
+        "durationSeconds": 5,
+        **results,
+    }
+    write_json("generator-probe.json", data)
+    write_text("generator-probe-terminal.txt", "\n\n---\n\n".join(outputs))
+    return data
+
+
+def run_threshold_probe() -> dict:
+    reset_api()
+    status, control = request("POST", "/__control/degrade-checkout", {"enabled": True})
+    require(status == 200 and control.get("degradeCheckout") is True, "could not degrade checkout")
+    summary_rel = ".lab/threshold-probe-summary.json"
+    command = k6_command("threshold-probe.js", summary_path=f"/work/{summary_rel}")
+    try:
+        result = run(command, check=False)
+    finally:
+        restore_status, restore = request("POST", "/__control/degrade-checkout", {"enabled": False})
+        require(restore_status == 200 and restore.get("degradeCheckout") is False, "could not restore checkout latency")
+
+    write_text("threshold-probe-terminal.txt", terminal_evidence(command, result))
+    require(result.returncode == 99, f"threshold probe should exit 99, got {result.returncode}")
+    summary = read_json(ROOT / summary_rel)
+    checkout = metric(summary, "http_req_duration{endpoint:checkout_write}")
+    data = {
+        "exitCode": result.returncode,
+        "thresholdP95Ms": 450,
+        "observedP95Ms": checkout["p(95)"],
+        "iterations": metric_count(summary, "applied_checkout_write"),
+        "degradedServerDelayMs": 650,
+    }
+    require(data["observedP95Ms"] > 450, "degraded checkout did not cross the p95 threshold")
+    write_json("threshold-probe.json", data)
+    shutil.copyfile(ROOT / summary_rel, EVIDENCE / "threshold-probe-summary.json")
+    return data
+
+
+def validate_copyable_workflow() -> None:
+    workflow = (ROOT / "load-test-ci.yml").read_text(encoding="utf-8")
+    required = [
+        "docker compose up -d --build api",
+        "k6 run smoke.js",
+        "--summary-export /work/reports/suite-summary.json suite.js",
+        "actions/upload-artifact@v4",
+        "if-no-files-found: error",
+        "docker compose down --remove-orphans",
+    ]
+    for needle in required:
+        require(needle in workflow, f"load-test-ci.yml is missing {needle}")
+
+
+def sha256_file(relative: str) -> str:
+    return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+
+
+def image_digest(image: str) -> str:
+    output = run(["docker", "image", "inspect", image, "--format", "{{json .RepoDigests}}"]).stdout.strip()
+    digests = json.loads(output)
+    require(digests, f"no repo digest found for {image}")
+    return digests[0]
+
+
+def write_manifest(k6_version_output: str, results: dict) -> None:
+    docker_version = run(["docker", "version", "--format", "{{.Server.Version}}"], check=True).stdout.strip()
+    measured_at = date.today().isoformat()
+    existing = EVIDENCE / "verification-manifest.json"
+    if existing.exists():
+        measured_at = read_json(existing)["methodology"]["measuredAt"]
+    first_line = next(
+        (line for line in k6_version_output.splitlines() if line.strip().startswith("k6 v")),
+        k6_version_output.strip().splitlines()[0],
+    )
+    manifest = {
+        "methodology": {
+            "measuredAt": measured_at,
+            "hostPlatform": platform.platform(),
+            "dockerServerVersion": docker_version,
+            "k6Version": first_line,
+            "k6Image": "grafana/k6:2.4.0",
+            "k6ImageDigest": image_digest("grafana/k6:2.4.0"),
+            "apiBaseImage": "node:22-alpine",
+            "apiBaseImageDigest": image_digest("node:22-alpine"),
+            "artifactSha256": {
+                "api/server.js": sha256_file("api/server.js"),
+                "suite.js": sha256_file("suite.js"),
+                "traffic-mix.json": sha256_file("traffic-mix.json"),
+                "users.csv": sha256_file("users.csv"),
+                "lib/auth.js": sha256_file("lib/auth.js"),
+                "lib/endpoints.js": sha256_file("lib/endpoints.js"),
+                "lib/metrics.js": sha256_file("lib/metrics.js"),
+                "smoke.js": sha256_file("smoke.js"),
+                "generator-probe.js": sha256_file("generator-probe.js"),
+                "threshold-probe.js": sha256_file("threshold-probe.js"),
+                "load-test-ci.yml": sha256_file("load-test-ci.yml"),
+                "scripts/verify_lab.py": sha256_file("scripts/verify_lab.py"),
+            },
+            "commands": [
+                "docker compose up -d --build api",
+                "docker compose run --rm -e BASE_URL=http://api:4010 k6 run smoke.js",
+                "docker compose run --rm -e BASE_URL=http://api:4010 k6 run --summary-export /work/evidence/suite-summary.json --out json=/work/.lab/suite-points.jsonl suite.js",
+                "python scripts/verify_lab.py",
+            ],
+            "caveats": [
+                "The deterministic API validates workload application, thresholds, write isolation, and CI behavior; it does not estimate production capacity.",
+                "HTTP timings are machine-dependent. Counts, exit codes, drop behavior, and state assertions are the stable evidence.",
+            ],
+        },
+        "validated": results,
+    }
+    write_json("verification-manifest.json", manifest)
+
+
+def main() -> int:
+    LAB.mkdir(exist_ok=True)
+    EVIDENCE.mkdir(exist_ok=True)
+    validate_copyable_workflow()
+
+    compose("build", "api")
+    compose("up", "-d", "api")
+    wait_for_api()
+
+    try:
+        version_result = compose("run", "--rm", "k6", "version")
+        write_text("k6-version.txt", version_result.stdout)
+
+        direct_probe = direct_write_safety_probe()
+
+        reset_api()
+        summary_rel = "evidence/suite-summary.json"
+        points_rel = ".lab/suite-points.jsonl"
+        for path in [EVIDENCE / "suite-summary.json", ROOT / points_rel]:
+            if path.exists():
+                path.unlink()
+        command = k6_command(
+            "suite.js",
+            summary_path=f"/work/{summary_rel}",
+            json_path=f"/work/{points_rel}",
+        )
+        suite_result = run(command, check=False)
+        write_text("suite-terminal.txt", terminal_evidence(command, suite_result))
+        require(suite_result.returncode == 0, f"production-shaped suite exited {suite_result.returncode}")
+
+        mix_data = analyze_suite(EVIDENCE / "suite-summary.json", ROOT / points_rel)
+        write_proof = analyze_write_state(direct_probe)
+        generator_data = run_generator_probe()
+        threshold_data = run_threshold_probe()
+
+        write_manifest(
+            version_result.stdout,
+            {
+                "suite": {
+                    "exitCode": suite_result.returncode,
+                    "droppedIterations": mix_data["droppedIterations"],
+                    "endpointRates": [
+                        {
+                            "endpoint": endpoint["endpoint"],
+                            "observedRatePerSecond": endpoint["observedRatePerSecond"],
+                            "targetRatePerSecond": endpoint["targetRatePerSecond"],
+                        }
+                        for endpoint in mix_data["endpoints"]
+                    ],
+                },
+                "writeSafety": write_proof["loadRun"],
+                "generatorProbe": generator_data,
+                "thresholdProbe": threshold_data,
+            },
+        )
+    finally:
+        if os.environ.get("KEEP_API_UP") != "1":
+            compose("down", "--remove-orphans", check=False)
+
+    print("load-testing-k6 lab verified")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

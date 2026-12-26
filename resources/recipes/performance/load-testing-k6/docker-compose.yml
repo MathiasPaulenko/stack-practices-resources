@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "127.0.0.1:4010:4010"
+  k6:
+    image: grafana/k6:2.4.0
+    working_dir: /work
+    volumes:
+      - ./:/work
+    entrypoint: ["k6"]
+    depends_on:
+      - api

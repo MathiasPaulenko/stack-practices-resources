@@ -1,0 +1,14 @@
+{
+  "targetRatePerSecond": 50,
+  "durationSeconds": 5,
+  "constrained": {
+    "maxVUs": 1,
+    "appliedIterations": 125,
+    "droppedIterations": 125
+  },
+  "corrected": {
+    "maxVUs": 4,
+    "appliedIterations": 250,
+    "droppedIterations": 0
+  }
+}

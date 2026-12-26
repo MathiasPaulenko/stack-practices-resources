@@ -1,23 +1,29 @@
-// Smoke test for CI: 1 VU, 1 iteration, strict thresholds. Fast PR gate.
-// Run: k6 run --env BASE_URL=... smoke.js
+import { login } from './lib/auth.js';
+import { cartWrite, checkoutWrite, productDetail, productList } from './lib/endpoints.js';
 
-import http from 'k6/http';
-import { check } from 'k6';
-
-const BASE_URL = __ENV.BASE_URL || 'https://api.example.com';
+const baseUrl = __ENV.BASE_URL || 'http://localhost:4010';
+const user = {
+  email: 'load.user01@example.test',
+  password: 'load-test-password',
+};
 
 export const options = {
   vus: 1,
   iterations: 1,
   thresholds: {
-    http_req_duration: ['max<2000'],
+    checks: ['rate===1'],
     http_req_failed: ['rate===0'],
+    http_req_duration: ['max<1000'],
   },
 };
 
-export default function () {
-  for (const endpoint of ['/health', '/products', '/users/me']) {
-    const res = http.get(`${BASE_URL}${endpoint}`);
-    check(res, { [`${endpoint} is 200`]: (r) => r.status === 200 });
-  }
+export function setup() {
+  return { token: login(baseUrl, user) };
+}
+
+export default function (data) {
+  productList(baseUrl);
+  productDetail(baseUrl, 1);
+  cartWrite(baseUrl, data.token, `smoke-cart-${__VU}-${__ITER}`, 1, 1);
+  checkoutWrite(baseUrl, data.token, `smoke-checkout-${__VU}-${__ITER}`, 900);
 }
