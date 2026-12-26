@@ -1,0 +1,27 @@
+name: Contract Matrix Outputs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fanout:
+    strategy:
+      matrix:
+        case:
+          - label: fast
+            sleep-seconds: "4"
+          - label: slow
+            sleep-seconds: "12"
+          - label: ""
+            sleep-seconds: "20"
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-output-probe.yml@workflow-call-contract-v1
+    with:
+      label: ${{ matrix.case.label }}
+      sleep-seconds: ${{ matrix.case.sleep-seconds }}
+
+  consume:
+    needs: fanout
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the aggregated matrix output
+        run: echo "aggregated-output=${{ needs.fanout.outputs.label }}"

@@ -1,0 +1,15 @@
+name: Contract Wrong Input Type
+
+on:
+  workflow_dispatch:
+
+jobs:
+  wrong-type:
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@workflow-call-contract-v1
+    with:
+      app-name: contract-demo
+      node-version: "22"
+      working-directory: fixture
+      run-tests: "yes"
+    secrets:
+      CONTRACT_TOKEN: ${{ secrets.CONTRACT_TOKEN }}

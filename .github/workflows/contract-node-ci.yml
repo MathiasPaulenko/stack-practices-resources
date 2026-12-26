@@ -1,0 +1,85 @@
+name: Reusable Node CI Contract
+
+on:
+  workflow_call:
+    inputs:
+      app-name:
+        description: Name used for the uploaded build artifact
+        required: true
+        type: string
+      node-version:
+        description: Node.js version used to install, test, and build
+        required: false
+        type: string
+        default: "22"
+      working-directory:
+        description: Directory that contains package.json and package-lock.json
+        required: false
+        type: string
+        default: .
+      run-tests:
+        description: Run npm test before the build
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      CONTRACT_TOKEN:
+        description: Credential required by the called workflow; pass it through env, never argv
+        required: true
+    outputs:
+      node-version-used:
+        description: Node.js version reported by the runner
+        value: ${{ jobs.build.outputs.node-version-used }}
+      artifact-url:
+        description: Download URL returned by actions/upload-artifact
+        value: ${{ jobs.build.outputs.artifact-url }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      node-version-used: ${{ steps.contract.outputs.node-version-used }}
+      artifact-url: ${{ steps.upload.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ inputs.working-directory }}
+        run: npm ci
+
+      - name: Check the caller/callee boundary
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          CONTRACT_TOKEN: ${{ secrets.CONTRACT_TOKEN }}
+          INPUT_APP_NAME: ${{ inputs.app-name }}
+        run: node scripts/check-contract.mjs
+
+      - name: Run tests
+        if: inputs.run-tests
+        working-directory: ${{ inputs.working-directory }}
+        run: npm test
+
+      - name: Build
+        working-directory: ${{ inputs.working-directory }}
+        run: npm run build
+
+      - name: Upload build artifact
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.app-name }}-dist
+          path: ${{ inputs.working-directory }}/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Record workflow outputs
+        id: contract
+        run: echo "node-version-used=$(node --version)" >> "$GITHUB_OUTPUT"

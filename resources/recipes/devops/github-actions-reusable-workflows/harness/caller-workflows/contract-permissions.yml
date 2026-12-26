@@ -1,0 +1,16 @@
+name: Contract Permissions Boundary
+
+on:
+  workflow_dispatch:
+
+jobs:
+  granted:
+    permissions:
+      actions: read
+      contents: read
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@workflow-call-contract-v1
+
+  restricted:
+    permissions:
+      contents: read
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@workflow-call-contract-v1

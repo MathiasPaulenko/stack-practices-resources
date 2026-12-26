@@ -1,0 +1,29 @@
+name: Contract Output Probe
+
+on:
+  workflow_call:
+    inputs:
+      label:
+        required: false
+        type: string
+        default: ""
+      sleep-seconds:
+        required: false
+        type: string
+        default: "1"
+    outputs:
+      label:
+        value: ${{ jobs.probe.outputs.label }}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    outputs:
+      label: ${{ steps.value.outputs.label }}
+    steps:
+      - name: Wait for deterministic matrix completion order
+        run: sleep "${{ inputs.sleep-seconds }}"
+
+      - id: value
+        name: Emit matrix cell output
+        run: echo "label=${{ inputs.label }}" >> "$GITHUB_OUTPUT"

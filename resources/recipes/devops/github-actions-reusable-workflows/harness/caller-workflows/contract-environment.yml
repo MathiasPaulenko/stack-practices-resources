@@ -1,0 +1,11 @@
+name: Contract Environment Boundary
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-environment-probe.yml@workflow-call-contract-v1
+    with:
+      environment: staging
+    secrets: inherit

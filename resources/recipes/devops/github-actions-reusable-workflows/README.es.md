@@ -1,49 +1,48 @@
-# Workflows reutilizables de GitHub Actions — Ejemplos
+# Workflows reutilizables de GitHub Actions — contrato verificado
 
-Código complementario de la receta de StackPractices:
+Código companion de la recipe de StackPractices:
 https://stackpractices.com/es/recipes/github-actions-reusable-workflows/
 
-## Qué contiene
+Este companion no es un catálogo de ejemplos parecidos a la documentación. Es un laboratorio pequeño del contrato: el workflow reusable de Node CI es ejecutable, el repositorio caller es independiente y los casos límite se prueban contra runs reales de GitHub Actions.
 
-Workflows reutilizables (llamables vía `workflow_call`):
-
-| Archivo | Propósito |
-|---|---|
-| `.github/workflows/reusable-build.yml` | Build reutilizable básico con inputs tipados `node-version` y `run-tests` |
-| `.github/workflows/reusable-deploy.yml` | Deploy controlado por el input `environment` + secrets obligatorios/opcionales |
-| `.github/workflows/reusable-test-matrix.yml` | Matrix pasada como input JSON y expandida con `fromJSON` |
-| `.github/workflows/reusable-ci.yml` | Jobs condicionales dirigidos por inputs booleanos (`skip-lint`, `deploy`) |
-| `.github/workflows/reusable-build-with-output.yml` | Expone `artifact-url` a través de `workflow_call.outputs` |
-| `.github/workflows/reusable-docker-build.yml` | Build/push de Docker a GHCR con `permissions` explícitos |
-| `.github/workflows/reusable-quality.yml` | Ejemplo anidado: orquesta los workflows de build y test-matrix |
-
-Workflows que llaman:
+## Artefactos canónicos
 
 | Archivo | Propósito |
 |---|---|
-| `.github/workflows/ci.yml` | Llama a los workflows de build y matrix en push/PR |
-| `.github/workflows/deploy.yml` | Cadena staging → production con `needs` y secrets mapeados |
-| `.github/workflows/release.yml` | Release por tags que consume el output `artifact-url` |
+| `.github/workflows/reusable-node-ci.yml` | Contrato reusable de Node CI con inputs tipados, un secret obligatorio, permissions reducidos y dos outputs de workflow |
+| `.github/workflows/caller-ci.yml` | Caller cross-repository fijado al SHA de commit verificado |
+| `fixture/` | Proyecto npm mínimo usado por el repositorio caller |
 
-## Cómo usarlo
+El workflow reusable también existe en la raíz del repositorio como `.github/workflows/contract-node-ci.yml`. GitHub Actions solo ejecuta workflows desde esa ubicación. La copia del recurso es byte a byte idéntica y es el artefacto canónico que copia la recipe.
 
-1. Copia los archivos que necesites a tu repositorio, manteniendo la estructura `.github/`.
-2. Crea los secrets `STAGING_DEPLOY_TOKEN`, `PROD_DEPLOY_TOKEN` y `REGISTRY_PASSWORD` en **Settings > Secrets and variables > Actions**.
-3. Crea los environments `staging` y `production` en **Settings > Environments** si quieres aprobaciones manuales.
-4. `./deploy.sh` es un placeholder — apunta los pasos de deploy a tu propio script o action.
-5. Para llamar a un workflow desde otro repo, referéncialo por ruta y ref:
+## Probes del contrato
 
-```yaml
-jobs:
-  call-build:
-    uses: my-org/shared-workflows/.github/workflows/reusable-build.yml@v1
-    with:
-      node-version: '20'
-```
+Los archivos de `harness/` definen los escenarios del lado caller usados para verificar comportamientos que la prosa suele describir sin evidencia:
 
-Los repositorios privados o internos deben habilitar el acceso de Actions para otros repos de la organización (**Settings > Actions > General > Access**).
+| Escenario | Pregunta |
+|---|---|
+| `contract-happy-path.yml` | ¿Inputs, secrets, outputs, contexto de checkout y URLs de artifacts cruzan la frontera como documenta GitHub? |
+| `contract-missing-input.yml` | ¿Qué pasa cuando falta un input obligatorio? |
+| `contract-wrong-type.yml` | ¿Qué pasa cuando un input boolean recibe un string? |
+| `contract-secret-omitted.yml` | ¿Qué pasa cuando falta el mapping de un secret obligatorio? |
+| `contract-secret-empty.yml` | ¿Un secret mapeado pero inexistente equivale a omitir el mapping? |
+| `contract-environment.yml` | ¿Qué secret gana cuando repository y environment usan el mismo nombre? |
+| `contract-matrix-outputs.yml` | ¿Qué celda de matrix escribe el único output agregado? |
+| `contract-permissions.yml` | ¿Puede un workflow llamado ampliar permissions denegados por el caller? |
+| `contract-rerun.yml` | ¿Qué revisión del reusable usa re-run failed jobs y re-run all jobs? |
 
-## Notas
+Los workflows probe del lado callee viven en la raíz del repositorio porque esa es la única ubicación que GitHub Actions ejecuta. Las copias en `harness/` documentan las versiones exactas usadas por el experimento.
 
-- Fija los callers a un tag o SHA (`@v1`) en lugar de `@main` para que un workflow modificado no rompa a los consumidores.
-- Mantén `workflow_call` como único trigger en los workflows reutilizables — mezclarlo con `push` o `pull_request` también los dispara con los eventos de su propio repo.
+## Evidencia
+
+`evidence/workflow-call-contract-runs.json` registra los run IDs públicos, conclusiones, extractos relevantes de logs, SHAs de commit y comandos de reproducción. Los SVG del mismo directorio se generan desde ese JSON, no se dibujan a mano.
+
+## Reproducir
+
+1. Crea un repositorio consumer público e independiente.
+2. Copia `fixture/` y el workflow caller deseado desde `harness/caller-workflows/`.
+3. Fija la referencia `uses:` a un SHA de commit de `MathiasPaulenko/stack-practices-resources`.
+4. Crea el secret sintético `CONTRACT_TOKEN` para el happy path. Para el probe de environments, crea un environment `staging` y los secrets sentinel de repository/environment descritos en el JSON de evidencia.
+5. Ejecuta el caller con `gh workflow run` e inspecciona el run con `gh run view --log`.
+
+No uses credenciales reales en este laboratorio. Los valores secretos son sentinels cuyos hashes SHA-256 están integrados en el probe de environment.

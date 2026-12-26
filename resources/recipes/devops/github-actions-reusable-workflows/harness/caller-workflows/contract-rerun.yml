@@ -1,0 +1,8 @@
+name: Contract Rerun Semantics
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-rerun-probe.yml@contract-rerun-probe

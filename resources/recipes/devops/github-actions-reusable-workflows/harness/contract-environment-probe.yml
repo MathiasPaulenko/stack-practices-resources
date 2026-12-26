@@ -1,0 +1,79 @@
+name: Contract Environment Probe
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+    secrets:
+      BOUNDARY_SECRET:
+        required: true
+      ENVIRONMENT_ONLY_SECRET:
+        required: true
+
+jobs:
+  without-environment:
+    runs-on: ubuntu-latest
+    env:
+      BOUNDARY_SECRET: ${{ secrets.BOUNDARY_SECRET }}
+      ENVIRONMENT_ONLY_SECRET: ${{ secrets.ENVIRONMENT_ONLY_SECRET }}
+      EXPECTED_REPO_HASH: "0bff9847ba3b934f06443fba8245247287b704baccb5ca236b437cdcf3d38e36"
+      EXPECTED_ENV_HASH: "f79239992318272633a564a6336749cb02a1ea3a867df8317b31a5cc3455a695"
+      EXPECTED_ONLY_HASH: "364dd072065b64b779444b10a747c2a3a116c822cec13e52ebde6293f7a11c45"
+    steps:
+      - name: Classify secrets without an environment
+        run: |
+          classify() {
+            label="$1"
+            value="$2"
+            repo_hash="$3"
+            env_hash="$4"
+            if [ -z "$value" ]; then
+              echo "${label} source: empty"
+              return
+            fi
+            actual_hash=$(printf '%s' "$value" | sha256sum | awk '{print $1}')
+            if [ "$actual_hash" = "$repo_hash" ]; then
+              echo "${label} source: repository"
+            elif [ "$actual_hash" = "$env_hash" ]; then
+              echo "${label} source: environment"
+            else
+              echo "${label} source: unknown"
+            fi
+          }
+          classify boundary-secret "$BOUNDARY_SECRET" "$EXPECTED_REPO_HASH" "$EXPECTED_ENV_HASH"
+          classify environment-only-secret "$ENVIRONMENT_ONLY_SECRET" "0000000000000000000000000000000000000000000000000000000000000000" "$EXPECTED_ONLY_HASH"
+
+  with-environment:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      BOUNDARY_SECRET: ${{ secrets.BOUNDARY_SECRET }}
+      ENVIRONMENT_ONLY_SECRET: ${{ secrets.ENVIRONMENT_ONLY_SECRET }}
+      EXPECTED_REPO_HASH: "0bff9847ba3b934f06443fba8245247287b704baccb5ca236b437cdcf3d38e36"
+      EXPECTED_ENV_HASH: "f79239992318272633a564a6336749cb02a1ea3a867df8317b31a5cc3455a695"
+      EXPECTED_ONLY_HASH: "364dd072065b64b779444b10a747c2a3a116c822cec13e52ebde6293f7a11c45"
+    steps:
+      - name: Classify secrets with an environment
+        run: |
+          classify() {
+            label="$1"
+            value="$2"
+            repo_hash="$3"
+            env_hash="$4"
+            if [ -z "$value" ]; then
+              echo "${label} source: empty"
+              return
+            fi
+            actual_hash=$(printf '%s' "$value" | sha256sum | awk '{print $1}')
+            if [ "$actual_hash" = "$repo_hash" ]; then
+              echo "${label} source: repository"
+            elif [ "$actual_hash" = "$env_hash" ]; then
+              echo "${label} source: environment"
+            else
+              echo "${label} source: unknown"
+            fi
+          }
+          classify boundary-secret "$BOUNDARY_SECRET" "$EXPECTED_REPO_HASH" "$EXPECTED_ENV_HASH"
+          classify environment-only-secret "$ENVIRONMENT_ONLY_SECRET" "0000000000000000000000000000000000000000000000000000000000000000" "$EXPECTED_ONLY_HASH"

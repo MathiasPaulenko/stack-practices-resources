@@ -1,0 +1,27 @@
+name: Caller CI
+
+on:
+  workflow_dispatch:
+
+env:
+  CONTRACT_MARKER: caller-env-value
+
+jobs:
+  build:
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@workflow-call-contract-v1
+    with:
+      app-name: contract-demo
+      node-version: "22"
+      working-directory: fixture
+      run-tests: true
+    secrets:
+      CONTRACT_TOKEN: ${{ secrets.CONTRACT_TOKEN }}
+
+  consume:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read reusable workflow outputs
+        run: |
+          echo "node-version-used=${{ needs.build.outputs.node-version-used }}"
+          echo "artifact-url=${{ needs.build.outputs.artifact-url }}"

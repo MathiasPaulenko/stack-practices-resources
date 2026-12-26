@@ -1,0 +1,14 @@
+name: Contract Missing Input
+
+on:
+  workflow_dispatch:
+
+jobs:
+  missing-input:
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@workflow-call-contract-v1
+    with:
+      node-version: "22"
+      working-directory: fixture
+      run-tests: true
+    secrets:
+      CONTRACT_TOKEN: ${{ secrets.CONTRACT_TOKEN }}
