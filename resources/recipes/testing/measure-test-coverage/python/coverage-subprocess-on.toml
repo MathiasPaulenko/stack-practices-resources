@@ -1,0 +1,10 @@
+[tool.coverage.run]
+source = ["subprocess_demo"]
+branch = true
+relative_files = true
+parallel = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

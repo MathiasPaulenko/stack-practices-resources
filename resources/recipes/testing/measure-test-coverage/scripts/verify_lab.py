@@ -66,7 +66,8 @@ def ensure_python_deps() -> Path:
     marker = PY_DIR / ".venv" / ".coverage-demo-deps"
     if not python.exists():
         run([sys.executable, "-m", "venv", str(PY_DIR / ".venv")], PY_DIR)
-    if not marker.exists():
+    expected = "pytest==8.3.5 pytest-cov==7.1.0 coverage==7.17.3\n"
+    if not marker.exists() or marker.read_text(encoding="utf-8") != expected:
         run(
             [
                 str(python),
@@ -74,12 +75,12 @@ def ensure_python_deps() -> Path:
                 "pip",
                 "install",
                 "pytest==8.3.5",
-                "pytest-cov==4.1.0",
+                "pytest-cov==7.1.0",
                 "coverage[toml]==7.17.3",
             ],
             PY_DIR,
         )
-        marker.write_text("pytest==8.3.5 pytest-cov==4.1.0 coverage==7.17.3\n", encoding="utf-8")
+        marker.write_text(expected, encoding="utf-8")
     return python
 
 
@@ -191,6 +192,85 @@ def verify_python() -> dict:
         "combineOutput": combine.stdout.strip() + combine.stderr.strip(),
         "xmlOnlyCombineExitCode": xml_combine.returncode,
     }
+
+
+def verify_python_subprocess(python: Path) -> dict:
+    for old in PY_DIR.glob(".coverage.subprocess*"):
+        old.unlink()
+
+    results: dict[str, dict] = {}
+    for mode in ("off", "on"):
+        data_file = f".coverage.subprocess-{mode}"
+        env = os.environ.copy()
+        env["COVERAGE_FILE"] = data_file
+        run(
+            [
+                str(python),
+                "-m",
+                "coverage",
+                "run",
+                f"--rcfile=coverage-subprocess-{mode}.toml",
+                "-m",
+                "subprocess_demo.parent_jobs",
+            ],
+            PY_DIR,
+            env=env,
+        )
+
+        raw_count = 1
+        if mode == "on":
+            raw_count = len(list(PY_DIR.glob(data_file + ".*")))
+            run(
+                [
+                    str(python),
+                    "-m",
+                    "coverage",
+                    "combine",
+                    f"--data-file={data_file}",
+                ],
+                PY_DIR,
+            )
+
+        report = run(
+            [
+                str(python),
+                "-m",
+                "coverage",
+                "report",
+                "--rcfile=coverage-subprocess-off.toml",
+                f"--data-file={data_file}",
+            ],
+            PY_DIR,
+        )
+        write_text(f"python-subprocess-{mode}-report.txt", report.stdout + report.stderr)
+
+        json_out = LAB / f"python-subprocess-{mode}.json"
+        run(
+            [
+                str(python),
+                "-m",
+                "coverage",
+                "json",
+                "--rcfile=coverage-subprocess-off.toml",
+                f"--data-file={data_file}",
+                "--fail-under=0",
+                "-q",
+                "-o",
+                str(json_out),
+            ],
+            PY_DIR,
+        )
+        data = json.loads(json_out.read_text(encoding="utf-8"))
+        child = next(value for key, value in data["files"].items() if key.endswith("child_jobs.py"))
+        results[mode] = {
+            "rawDataFiles": raw_count,
+            "childJobsPct": round(child["summary"]["percent_covered"], 2),
+            "totalPct": round(data["totals"]["percent_covered"], 2),
+        }
+
+    for old in PY_DIR.glob(".coverage.subprocess*"):
+        old.unlink()
+    return results
 
 
 def npm_command() -> list[str]:
@@ -419,6 +499,7 @@ def main() -> None:
     EVIDENCE.mkdir(exist_ok=True)
 
     python_result = verify_python()
+    python_result["subprocess"] = verify_python_subprocess(python_executable())
     javascript_result = verify_javascript()
     java_result = verify_java()
 
@@ -434,6 +515,7 @@ def main() -> None:
             "os": platform.platform(),
             "python": platform.python_version(),
             "pytest": "8.3.5",
+            "pytestCov": "7.1.0",
             "coveragePy": "7.17.3",
             "node": node_version,
             "c8": "12.0.0",

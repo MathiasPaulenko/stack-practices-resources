@@ -1,0 +1,6 @@
+Name                             Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------
+subprocess_demo\child_jobs.py        6      6      4      0     0%   1-8
+subprocess_demo\parent_jobs.py       8      0      2      1    90%   11->exit
+----------------------------------------------------------------------------
+TOTAL                               14      6      6      1    45%

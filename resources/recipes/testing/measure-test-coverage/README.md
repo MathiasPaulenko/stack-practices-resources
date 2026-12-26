@@ -2,14 +2,14 @@
 
 Companion lab for the [StackPractices recipe](https://stackpractices.com/recipes/measure-test-coverage/). It uses the same shipping-cost fixture in Python, JavaScript, and Java, splits the tests into `standard` and `express` shards, merges the raw coverage data, and only then evaluates the gate.
 
-The measured manifest lives in `evidence/coverage-merge-manifest.json`. The current run was recorded on 2026-12-26 with Python 3.15.2, coverage.py 7.17.3, Node 26.13.1, c8 12.0.0, Java 21.0.13.1, Maven 3.9.11, and JaCoCo 0.8.13.
+The measured manifest lives in `evidence/coverage-merge-manifest.json`. The current run was recorded on 2026-12-26 with Python 3.15.2, pytest 8.3.5, pytest-cov 7.1.0, coverage.py 7.17.3, Node 26.13.1, c8 12.0.0, Java 21.0.13.1, Maven 3.9.11, and JaCoCo 0.8.13.
 
 ## Layout
 
 | Path | What it proves |
 |---|---|
 | `coverage-gate.yml` | GitHub Actions shape: shards upload raw `.coverage.*` data, the gate job combines it, reports XML, and enforces the threshold |
-| `python/` | pytest-cov fixture with branch coverage, relative paths, and an 80% combined gate |
+| `python/` | pytest-cov fixture with branch coverage, relative paths, an 80% combined gate, and a subprocess patch comparison |
 | `javascript/` | c8 fixture; merging raw V8 JSON works, while `--all` exposes `untested.js` and correctly fails the aggregate line gate |
 | `java/` | Maven + JaCoCo fixture with separate LINE and BRANCH rules |
 | `scripts/verify_lab.py` | Re-runs the three stacks and regenerates the evidence excerpts |
@@ -35,6 +35,7 @@ On Windows, use the same variable with the Maven installation path, for example 
 
 - `evidence/python-combined-report.txt` — two 55.56% shards combine into an 88.89% branch-aware report; the gate passes only after `coverage combine`.
 - `evidence/python-xml-merge-failure.txt` — `coverage combine` exits 1 with `No data to combine` when the directory contains only `coverage.xml`.
+- `evidence/python-subprocess-off-report.txt` and `evidence/python-subprocess-on-report.txt` — the child process moves from 0% to 70% file coverage when `patch = ["subprocess"]` is enabled and the two raw files are combined.
 - `evidence/javascript-gate-failure.txt` — c8 merges four raw V8 files, then fails at 72.22% lines because `--all` makes `untested.js` visible.
 - `evidence/java-jacoco-merge-log.txt` and `evidence/java-maven-verify.txt` — two `.exec` files merge before XML generation; the bundle passes LINE ≥ 80% and BRANCH ≥ 60%.
 

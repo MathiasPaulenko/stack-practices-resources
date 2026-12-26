@@ -5,6 +5,7 @@
     "os": "Windows-11-10.0.26300-SP0",
     "python": "3.15.2",
     "pytest": "8.3.5",
+    "pytestCov": "7.1.0",
     "coveragePy": "7.17.3",
     "node": "v26.13.1",
     "c8": "12.0.0",
@@ -36,7 +37,19 @@
         "gate": "pass"
       },
       "combineOutput": "Combined 2 files",
-      "xmlOnlyCombineExitCode": 1
+      "xmlOnlyCombineExitCode": 1,
+      "subprocess": {
+        "off": {
+          "rawDataFiles": 1,
+          "childJobsPct": 0.0,
+          "totalPct": 45.0
+        },
+        "on": {
+          "rawDataFiles": 2,
+          "childJobsPct": 70.0,
+          "totalPct": 80.0
+        }
+      }
     },
     "javascript": {
       "combined": {
