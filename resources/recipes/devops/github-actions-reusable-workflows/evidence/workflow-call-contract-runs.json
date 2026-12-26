@@ -1,6 +1,218 @@
 {
   "methodology": {
-    "status": "pending first public verification runs"
+    "measuredAt": "2026-12-26",
+    "calleeRepository": "MathiasPaulenko/stack-practices-resources",
+    "consumerRepository": "MathiasPaulenko/workflow-call-contract-consumer",
+    "consumerCommit": "1030ad65e32aa8f168b2407adcfd345240c1bc35",
+    "reusableContractSha": "dc8a0564475cb200dd633c0daa60aee433e26aba",
+    "rerunV1Sha": "dc8a0564475cb200dd633c0daa60aee433e26aba",
+    "rerunV2Sha": "876e6790c6d62efd75de389b2f7f235079147636",
+    "runner": "GitHub-hosted ubuntu-26.04, image 20261214.36.1",
+    "trigger": "workflow_dispatch",
+    "byteChecks": [
+      ".github/workflows/contract-node-ci.yml == resources/recipes/devops/github-actions-reusable-workflows/.github/workflows/reusable-node-ci.yml",
+      "harness/caller-workflows/contract-happy-path.yml == .github/workflows/caller-ci.yml"
+    ],
+    "secretPolicy": "Only synthetic high-entropy sentinel secrets were used. The workflow records SHA-256 hashes for classification, never the values."
   },
-  "runs": []
+  "scenarios": [
+    {
+      "id": "happy-path",
+      "title": "Inputs, secret, env boundary, checkout context, and outputs",
+      "runId": 51961466444,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961466444",
+      "conclusion": "success",
+      "callerWorkflow": ".github/workflows/contract-happy-path.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [
+        { "id": 160655509914, "name": "build / build", "conclusion": "success", "durationSeconds": 6 },
+        { "id": 160655583773, "name": "consume", "conclusion": "success", "durationSeconds": 2 }
+      ],
+      "evidence": [
+        "contract token: present",
+        "input app-name: contract-demo",
+        "caller env CONTRACT_MARKER present: no",
+        "github repository: MathiasPaulenko/workflow-call-contract-consumer",
+        "node-version-used=v22.24.0",
+        "artifact-url=https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961466444/artifacts/17917585710"
+      ],
+      "finding": "Explicit inputs and the mapped secret crossed the boundary. The caller workflow-level env value did not. actions/checkout checked out the consumer repository, and artifact-url was the real artifact download URL rather than a hand-built run URL.",
+      "reproduce": "gh workflow run 'Caller CI' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "missing-required-input",
+      "title": "Required input omitted",
+      "runId": 51961738964,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961738964",
+      "conclusion": "startup_failure",
+      "callerWorkflow": ".github/workflows/contract-missing-input.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [],
+      "evidence": [
+        "The workflow is not valid. .github/workflows/contract-missing-input.yml (Line: 8, Col: 11): Input app-name is required, but not provided while calling."
+      ],
+      "finding": "GitHub rejected the caller during workflow validation. No runner job was created.",
+      "reproduce": "gh workflow run 'Contract Missing Input' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "wrong-input-type",
+      "title": "Boolean input received a string",
+      "runId": 51961745875,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961745875",
+      "conclusion": "startup_failure",
+      "callerWorkflow": ".github/workflows/contract-wrong-type.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [],
+      "evidence": [
+        "The workflow is not valid. .github/workflows/contract-wrong-type.yml (Line: 13, Col: 18): Unexpected value 'yes'"
+      ],
+      "finding": "The string yes was rejected before startup even though YAML readers often treat unquoted yes as boolean-like. Typed workflow inputs accept real booleans, not boolean-looking strings.",
+      "reproduce": "gh workflow run 'Contract Wrong Input Type' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "secret-omitted",
+      "title": "Required secret mapping omitted",
+      "runId": 51961753327,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961753327",
+      "conclusion": "startup_failure",
+      "callerWorkflow": ".github/workflows/contract-secret-omitted.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [],
+      "evidence": [
+        "The workflow is not valid. .github/workflows/contract-secret-omitted.yml (Line: 8, Col: 11): Secret CONTRACT_TOKEN is required, but not provided while calling."
+      ],
+      "finding": "A missing mapping for a required secret is a caller-side validation failure, not an empty value inside the callee.",
+      "reproduce": "gh workflow run 'Contract Secret Omitted' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "secret-empty",
+      "title": "Required secret mapped to a missing secret",
+      "runId": 51961761151,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961761151",
+      "conclusion": "failure",
+      "callerWorkflow": ".github/workflows/contract-secret-empty.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-node-ci.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [
+        { "id": 160656401001, "name": "secret-empty / build", "conclusion": "failure", "durationSeconds": 8 }
+      ],
+      "evidence": [
+        "input app-name: contract-demo",
+        "caller env CONTRACT_MARKER present: no",
+        "github repository: MathiasPaulenko/workflow-call-contract-consumer",
+        "contract token: missing",
+        "Process completed with exit code 1."
+      ],
+      "finding": "The mapping itself satisfied workflow validation, but the unresolved secret arrived empty. The failure moved from startup validation into callee runtime logic.",
+      "reproduce": "gh workflow run 'Contract Secret Empty' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "environment-secrets",
+      "title": "Environment precedence and environment-only secrets",
+      "runId": 51961768389,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961768389",
+      "conclusion": "failure",
+      "callerWorkflow": ".github/workflows/contract-environment.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-environment-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [
+        { "id": 160656423719, "name": "probe / without-environment", "conclusion": "failure", "durationSeconds": 6 },
+        { "id": 160656423946, "name": "probe / with-environment", "conclusion": "success", "durationSeconds": 2 }
+      ],
+      "evidence": [
+        "with-environment: boundary-secret source: environment",
+        "with-environment: environment-only-secret source: environment",
+        "without-environment: Error when evaluating 'secrets'. .github/workflows/contract-environment.yml (Line: 8, Col: 11): Secret ENVIRONMENT_ONLY_SECRET is required, but not provided while calling."
+      ],
+      "finding": "With secrets: inherit, the staging environment overrode the repository secret with the same name and supplied the environment-only secret. The job that did not select the environment could not satisfy that required environment-only secret.",
+      "reproduce": "gh workflow run 'Contract Environment Boundary' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "matrix-output-aggregation",
+      "title": "Matrix over a reusable workflow collapses outputs",
+      "runId": 51961776515,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961776515",
+      "conclusion": "success",
+      "callerWorkflow": ".github/workflows/contract-matrix-outputs.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-output-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [
+        { "id": 160656449663, "name": "fanout (fast, 4) / probe", "conclusion": "success", "durationSeconds": 6 },
+        { "id": 160656450055, "name": "fanout (slow, 12) / probe", "conclusion": "success", "durationSeconds": 15 },
+        { "id": 160656450160, "name": "fanout (20) / probe", "conclusion": "success", "durationSeconds": 23 },
+        { "id": 160656628664, "name": "consume", "conclusion": "success", "durationSeconds": 3 }
+      ],
+      "evidence": [
+        "fanout (fast, 4): label fast, sleep-seconds 4",
+        "fanout (slow, 12): label slow, sleep-seconds 12",
+        "fanout (20): label empty, sleep-seconds 20",
+        "aggregated-output=slow"
+      ],
+      "finding": "The empty-label cell finished last but did not erase the earlier non-empty output. The aggregate matrix output was slow, the value from the last completing cell that actually set a non-empty output.",
+      "reproduce": "gh workflow run 'Contract Matrix Outputs' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "permissions-narrowing",
+      "title": "Caller restrictions beat callee permission requests",
+      "runId": 51961783604,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961783604",
+      "conclusion": "startup_failure",
+      "callerWorkflow": ".github/workflows/contract-permissions.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba",
+      "jobs": [],
+      "evidence": [
+        "The workflow is not valid. .github/workflows/contract-permissions.yml (Line: 13, Col: 3): Error calling workflow 'MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@dc8a0564475cb200dd633c0daa60aee433e26aba'. The nested job 'probe' is requesting 'actions: read', but is only allowed 'actions: none'."
+      ],
+      "finding": "The conflict was detected before any job started. Because one caller job granted only contents: read, the callee could not upgrade itself to actions: read.",
+      "reproduce": "gh workflow run 'Contract Permissions Boundary' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "rerun-semantics",
+      "title": "Re-run failed jobs pins the original resolution; re-run all resolves again",
+      "runId": 51962415063,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51962415063",
+      "conclusion": "success",
+      "callerWorkflow": ".github/workflows/contract-rerun.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-rerun-probe.yml@refs/heads/contract-rerun-probe",
+      "jobs": [
+        { "id": 160659190056, "name": "probe / probe", "conclusion": "success", "durationSeconds": 2 }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "jobId": 160658471715,
+          "conclusion": "failure",
+          "resolvedSha": "dc8a0564475cb200dd633c0daa60aee433e26aba",
+          "evidence": [
+            "Uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-rerun-probe.yml@refs/heads/contract-rerun-probe (dc8a0564475cb200dd633c0daa60aee433e26aba)",
+            "rerun probe marker: v1"
+          ]
+        },
+        {
+          "attempt": 2,
+          "jobId": 160658843057,
+          "conclusion": "failure",
+          "resolvedSha": "dc8a0564475cb200dd633c0daa60aee433e26aba",
+          "evidence": [
+            "Uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-rerun-probe.yml@refs/heads/contract-rerun-probe (dc8a0564475cb200dd633c0daa60aee433e26aba)",
+            "rerun probe marker: v1"
+          ]
+        },
+        {
+          "attempt": 3,
+          "jobId": 160659190056,
+          "conclusion": "success",
+          "resolvedSha": "876e6790c6d62efd75de389b2f7f235079147636",
+          "evidence": [
+            "Uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-rerun-probe.yml@refs/heads/contract-rerun-probe (876e6790c6d62efd75de389b2f7f235079147636)",
+            "rerun probe marker: v2"
+          ]
+        }
+      ],
+      "evidence": [
+        "attempt 1: dc8a056, rerun probe marker v1, failure",
+        "attempt 2 after moving the branch: dc8a056, rerun probe marker v1, failure",
+        "attempt 3 after re-run all jobs: 876e679, rerun probe marker v2, success"
+      ],
+      "finding": "Re-running only failed jobs reused the reusable workflow revision resolved in the first attempt. Re-running all jobs resolved the branch again and picked up the new revision.",
+      "reproduce": "gh workflow run 'Contract Rerun Semantics' --repo MathiasPaulenko/workflow-call-contract-consumer; gh run rerun <run-id> --failed; gh run rerun <run-id>"
+    }
+  ]
 }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="566" viewBox="0 0 420 566" role="img" aria-labelledby="title desc">
+<title id="title">Re-run semantics with a moving reusable-workflow branch</title>
+<desc id="desc">Measured 2026-12-26</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#172033">Re-run workflow_call</text>
+<text x="20" y="57" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">run 51962415063 · 2026-12-26</text>
+<rect x="20" y="88" width="380" height="114" rx="9" fill="#fdeceb"/>
+<text x="34" y="113" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#172033">attempt 1 · initial run</text>
+<rect x="286" y="98" width="92" height="23" rx="11.5" fill="#c5221f"/>
+<text x="332" y="114" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="34" y="143" font-family="Consolas, monospace" font-size="15" fill="#172033">SHA dc8a056 · marker v1</text>
+<text x="34" y="172" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">initial run</text>
+<line x1="210" y1="202" x2="210" y2="222" stroke="#8a94a6" stroke-width="2"/>
+<path d="M 210 222 l -5 -8 h 10 z" fill="#8a94a6"/>
+<rect x="20" y="228" width="380" height="114" rx="9" fill="#fdeceb"/>
+<text x="34" y="253" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#172033">attempt 2 · re-run failed jobs</text>
+<rect x="286" y="238" width="92" height="23" rx="11.5" fill="#c5221f"/>
+<text x="332" y="254" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="34" y="283" font-family="Consolas, monospace" font-size="15" fill="#172033">SHA dc8a056 · marker v1</text>
+<text x="34" y="312" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">same resolved SHA</text>
+<line x1="210" y1="342" x2="210" y2="362" stroke="#8a94a6" stroke-width="2"/>
+<path d="M 210 362 l -5 -8 h 10 z" fill="#8a94a6"/>
+<rect x="20" y="368" width="380" height="114" rx="9" fill="#e8f5ec"/>
+<text x="34" y="393" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#172033">attempt 3 · re-run all jobs</text>
+<rect x="286" y="378" width="92" height="23" rx="11.5" fill="#188038"/>
+<text x="332" y="394" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="34" y="423" font-family="Consolas, monospace" font-size="15" fill="#172033">SHA 876e679 · marker v2</text>
+<text x="34" y="452" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">branch resolved again</text>
+<rect x="20" y="498" width="380" height="34" rx="8" fill="#f2f5f9"/>
+<text x="34" y="520" font-family="Arial, sans-serif" font-size="13" fill="#172033">dc8a056 → 876e679</text>
+<text x="20" y="556" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Source: workflow-call-contract-runs.json in this repository</text>
+</svg>

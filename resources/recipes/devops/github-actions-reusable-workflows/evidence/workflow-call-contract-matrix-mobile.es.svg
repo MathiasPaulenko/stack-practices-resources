@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1276" viewBox="0 0 420 1276" role="img" aria-labelledby="title desc">
+<title id="title">Runs verificados del contrato workflow_call</title>
+<desc id="desc">Medido 2026-12-26</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="32" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#172033">Runs verificados del contrato workflow_call</text>
+<text x="20" y="57" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">Medido: 2026-12-26 · ubuntu-26.04</text>
+<rect x="20" y="86" width="380" height="126" rx="8" fill="#e8f5ec"/>
+<text x="34" y="109" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Happy path</text>
+<rect x="292" y="96" width="92" height="23" rx="11.5" fill="#188038"/>
+<text x="338" y="112" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="34" y="129" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961466444</text>
+<text x="34" y="154" font-family="Arial, sans-serif" font-size="14" fill="#172033">Inputs y secret cruzaron; el env del</text>
+<text x="34" y="173" font-family="Arial, sans-serif" font-size="14" fill="#172033">caller no. Checkout usó el repo</text>
+<text x="34" y="192" font-family="Arial, sans-serif" font-size="14" fill="#172033">consumer.</text>
+<rect x="20" y="224" width="380" height="126" rx="8" fill="#fff4df"/>
+<text x="34" y="247" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Input ausente</text>
+<rect x="292" y="234" width="92" height="23" rx="11.5" fill="#b06000"/>
+<text x="338" y="250" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
+<text x="34" y="267" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961738964</text>
+<text x="34" y="292" font-family="Arial, sans-serif" font-size="14" fill="#172033">La validación falló antes de crear</text>
+<text x="34" y="311" font-family="Arial, sans-serif" font-size="14" fill="#172033">jobs: faltaba el input obligatorio app-</text>
+<text x="34" y="330" font-family="Arial, sans-serif" font-size="14" fill="#172033">name.</text>
+<rect x="20" y="362" width="380" height="107" rx="8" fill="#fff4df"/>
+<text x="34" y="385" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Tipo incorrecto</text>
+<rect x="292" y="372" width="92" height="23" rx="11.5" fill="#b06000"/>
+<text x="338" y="388" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
+<text x="34" y="405" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961745875</text>
+<text x="34" y="430" font-family="Arial, sans-serif" font-size="14" fill="#172033">El string &#x27;yes&#x27; fue rechazado para un</text>
+<text x="34" y="449" font-family="Arial, sans-serif" font-size="14" fill="#172033">input boolean antes del startup.</text>
+<rect x="20" y="481" width="380" height="107" rx="8" fill="#fff4df"/>
+<text x="34" y="504" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Secret omitido</text>
+<rect x="292" y="491" width="92" height="23" rx="11.5" fill="#b06000"/>
+<text x="338" y="507" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
+<text x="34" y="524" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961753327</text>
+<text x="34" y="549" font-family="Arial, sans-serif" font-size="14" fill="#172033">Un mapping obligatorio ausente es un</text>
+<text x="34" y="568" font-family="Arial, sans-serif" font-size="14" fill="#172033">fallo de validación del caller.</text>
+<rect x="20" y="600" width="380" height="126" rx="8" fill="#fdeceb"/>
+<text x="34" y="623" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Secret vacío</text>
+<rect x="292" y="610" width="92" height="23" rx="11.5" fill="#c5221f"/>
+<text x="338" y="626" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="34" y="643" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961761151</text>
+<text x="34" y="668" font-family="Arial, sans-serif" font-size="14" fill="#172033">Un secret mapeado pero sin resolver</text>
+<text x="34" y="687" font-family="Arial, sans-serif" font-size="14" fill="#172033">pasó validación y llegó vacío en</text>
+<text x="34" y="706" font-family="Arial, sans-serif" font-size="14" fill="#172033">runtime.</text>
+<rect x="20" y="738" width="380" height="126" rx="8" fill="#fdeceb"/>
+<text x="34" y="761" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Environments</text>
+<rect x="292" y="748" width="92" height="23" rx="11.5" fill="#c5221f"/>
+<text x="338" y="764" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="34" y="781" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961768389</text>
+<text x="34" y="806" font-family="Arial, sans-serif" font-size="14" fill="#172033">staging pisó el secret del repo; el job</text>
+<text x="34" y="825" font-family="Arial, sans-serif" font-size="14" fill="#172033">sin environment no tuvo el secret env-</text>
+<text x="34" y="844" font-family="Arial, sans-serif" font-size="14" fill="#172033">only.</text>
+<rect x="20" y="876" width="380" height="107" rx="8" fill="#e8f5ec"/>
+<text x="34" y="899" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Outputs matrix</text>
+<rect x="292" y="886" width="92" height="23" rx="11.5" fill="#188038"/>
+<text x="338" y="902" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="34" y="919" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961776515</text>
+<text x="34" y="944" font-family="Arial, sans-serif" font-size="14" fill="#172033">La última celda vacía no borró el</text>
+<text x="34" y="963" font-family="Arial, sans-serif" font-size="14" fill="#172033">output agregado no vacío anterior.</text>
+<rect x="20" y="995" width="380" height="107" rx="8" fill="#fff4df"/>
+<text x="34" y="1018" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Permissions</text>
+<rect x="292" y="1005" width="92" height="23" rx="11.5" fill="#b06000"/>
+<text x="338" y="1021" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
+<text x="34" y="1038" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51961783604</text>
+<text x="34" y="1063" font-family="Arial, sans-serif" font-size="14" fill="#172033">El callee no pudo subir de actions:none</text>
+<text x="34" y="1082" font-family="Arial, sans-serif" font-size="14" fill="#172033">a actions:read; falló la validación.</text>
+<rect x="20" y="1114" width="380" height="126" rx="8" fill="#e8f5ec"/>
+<text x="34" y="1137" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#172033">Re-runs</text>
+<rect x="292" y="1124" width="92" height="23" rx="11.5" fill="#188038"/>
+<text x="338" y="1140" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="34" y="1157" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51962415063</text>
+<text x="34" y="1182" font-family="Arial, sans-serif" font-size="14" fill="#172033">Re-run failed conservó el SHA original;</text>
+<text x="34" y="1201" font-family="Arial, sans-serif" font-size="14" fill="#172033">re-run all resolvió otra vez la rama</text>
+<text x="34" y="1220" font-family="Arial, sans-serif" font-size="14" fill="#172033">movida.</text>
+<text x="20" y="1264" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">Fuente: workflow-call-contract-runs.json en este repositorio</text>
+</svg>

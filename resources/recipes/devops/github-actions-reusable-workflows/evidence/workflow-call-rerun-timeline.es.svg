@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="390" viewBox="0 0 980 390" role="img" aria-labelledby="title desc">
+<title id="title">Semántica de re-run con una rama reusable en movimiento</title>
+<desc id="desc">Medido 2026-12-26</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Semántica de re-run con una rama reusable en movimiento</text>
+<text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">run 51962415063 · Medido: 2026-12-26</text>
+<rect x="52" y="112" width="246" height="176" rx="10" fill="#fdeceb"/>
+<text x="70" y="141" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#172033">intento 1 · run inicial</text>
+<rect x="70" y="157" width="74" height="24" rx="12" fill="#c5221f"/>
+<text x="107" y="174" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="70" y="210" font-family="Consolas, monospace" font-size="15" fill="#172033">SHA dc8a056</text>
+<text x="70" y="236" font-family="Consolas, monospace" font-size="15" fill="#172033">marker v1</text>
+<text x="70" y="265" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">run inicial</text>
+<line x1="310" y1="198" x2="354" y2="198" stroke="#8a94a6" stroke-width="2"/>
+<path d="M 354 198 l -8 -5 v 10 z" fill="#8a94a6"/>
+<rect x="367" y="112" width="246" height="176" rx="10" fill="#fdeceb"/>
+<text x="385" y="141" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#172033">intento 2 · re-run failed jobs</text>
+<rect x="385" y="157" width="74" height="24" rx="12" fill="#c5221f"/>
+<text x="422" y="174" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">failure</text>
+<text x="385" y="210" font-family="Consolas, monospace" font-size="15" fill="#172033">SHA dc8a056</text>
+<text x="385" y="236" font-family="Consolas, monospace" font-size="15" fill="#172033">marker v1</text>
+<text x="385" y="265" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">mismo SHA resuelto</text>
+<line x1="625" y1="198" x2="669" y2="198" stroke="#8a94a6" stroke-width="2"/>
+<path d="M 669 198 l -8 -5 v 10 z" fill="#8a94a6"/>
+<rect x="682" y="112" width="246" height="176" rx="10" fill="#e8f5ec"/>
+<text x="700" y="141" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#172033">intento 3 · re-run all jobs</text>
+<rect x="700" y="157" width="74" height="24" rx="12" fill="#188038"/>
+<text x="737" y="174" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="700" y="210" font-family="Consolas, monospace" font-size="15" fill="#172033">SHA 876e679</text>
+<text x="700" y="236" font-family="Consolas, monospace" font-size="15" fill="#172033">marker v2</text>
+<text x="700" y="265" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">rama resuelta otra vez</text>
+<rect x="52" y="310" width="876" height="38" rx="8" fill="#f2f5f9"/>
+<text x="68" y="334" font-family="Arial, sans-serif" font-size="14" fill="#172033">la rama avanzó antes de este intento: dc8a056 → 876e679</text>
+<text x="32" y="372" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">Fuente: workflow-call-contract-runs.json en este repositorio</text>
+</svg>
