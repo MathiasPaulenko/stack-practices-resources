@@ -29,13 +29,14 @@ Files in `harness/` define the caller-side scenarios used to verify behavior tha
 | `contract-environment.yml` | Which secret wins when repository and environment values share a name? |
 | `contract-matrix-outputs.yml` | Which matrix cell writes the single aggregated output? |
 | `contract-permissions.yml` | Can a called workflow widen permissions denied by the caller? |
+| `contract-permissions-allowed.yml` | Does the same permission probe succeed when the caller grants `actions: read`? |
 | `contract-rerun.yml` | Which reusable workflow revision is used by re-run failed jobs and re-run all jobs? |
 
 The callee-side probe workflows live at the repository root because that is the only location GitHub Actions executes. Copies in `harness/` mirror those probe sources; the evidence JSON records the exact pinned revisions and attempts used by the experiment.
 
 ## Evidence
 
-`evidence/workflow-call-contract-runs.json` records the public run IDs, conclusions, relevant log excerpts, commit SHAs, and reproduction commands. The SVG files in the same directory are generated from that JSON rather than drawn by hand.
+`evidence/workflow-call-contract-runs.json` records the public run IDs, conclusions, relevant log excerpts, commit SHAs, and reproduction commands. `evidence/matrix-timing.json` is collected from the public GitHub Actions jobs API by `collect-matrix-timing.py`. The contract matrix SVG files are generated from the first JSON; the timing charts are generated from the second. None of them is drawn by hand.
 
 ## Reproduce
 

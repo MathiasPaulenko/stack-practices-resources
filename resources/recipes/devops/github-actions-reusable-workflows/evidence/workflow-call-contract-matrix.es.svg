@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="666" viewBox="0 0 980 666" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="724" viewBox="0 0 980 724" role="img" aria-labelledby="title desc">
 <title id="title">Runs verificados del contrato workflow_call</title>
-<desc id="desc">Medido 2026-12-26</desc>
+<desc id="desc">Medido 2026-12-26 – 2026-12-27</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="32" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Runs verificados del contrato workflow_call</text>
-<text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">Medido: 2026-12-26 · ubuntu-26.04 · workflow_dispatch</text>
+<text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">Medido: 2026-12-26 – 2026-12-27 · ubuntu-26.04 · workflow_dispatch</text>
 <rect x="32" y="94" width="916" height="48" rx="8" fill="#e8f5ec"/>
 <text x="48" y="114" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Happy path</text>
 <text x="48" y="132" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51966096020</text>
@@ -53,10 +53,16 @@
 <text x="263.0" y="527" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">startup failure</text>
 <text x="335" y="529" font-family="Arial, sans-serif" font-size="14" fill="#172033">El callee no pudo subir de actions:none a actions:read; falló la validación.</text>
 <rect x="32" y="558" width="916" height="48" rx="8" fill="#e8f5ec"/>
-<text x="48" y="578" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Re-runs</text>
-<text x="48" y="596" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51962415063</text>
+<text x="48" y="578" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Control positivo</text>
+<text x="48" y="596" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 52032226742</text>
 <rect x="210" y="568" width="78" height="25" rx="12.5" fill="#188038"/>
 <text x="249.0" y="585" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
-<text x="335" y="587" font-family="Arial, sans-serif" font-size="14" fill="#172033">Re-run failed conservó el SHA original; re-run all resolvió otra vez la rama movida.</text>
-<text x="32" y="646" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">Fuente: workflow-call-contract-runs.json en este repositorio</text>
+<text x="335" y="587" font-family="Arial, sans-serif" font-size="14" fill="#172033">Con actions:read concedido, el mismo probe leyó 10 workflows del caller.</text>
+<rect x="32" y="616" width="916" height="48" rx="8" fill="#e8f5ec"/>
+<text x="48" y="636" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#172033">Re-runs</text>
+<text x="48" y="654" font-family="Consolas, monospace" font-size="12" fill="#5c667a">run 51962415063</text>
+<rect x="210" y="626" width="78" height="25" rx="12.5" fill="#188038"/>
+<text x="249.0" y="643" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">success</text>
+<text x="335" y="645" font-family="Arial, sans-serif" font-size="14" fill="#172033">Re-run failed conservó el SHA original; re-run all resolvió otra vez la rama movida.</text>
+<text x="32" y="704" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">Fuente: workflow-call-contract-runs.json en este repositorio</text>
 </svg>

@@ -1,6 +1,6 @@
 {
   "methodology": {
-    "measuredAt": "2026-12-26",
+    "measuredAt": "2026-12-26 – 2026-12-27",
     "calleeRepository": "MathiasPaulenko/stack-practices-resources",
     "consumerRepository": "MathiasPaulenko/workflow-call-contract-consumer",
     "consumerCommit": "44dfc88e891326ae65b59c842cb8b2a20a9e417c",
@@ -242,6 +242,33 @@
         "es": "El callee no pudo subir de actions:none a actions:read; falló la validación."
       },
       "reproduce": "gh workflow run 'Contract Permissions Boundary' --repo MathiasPaulenko/workflow-call-contract-consumer"
+    },
+    {
+      "id": "permissions-positive-control",
+      "title": "Caller permissions can satisfy the callee contract",
+      "runId": 52032226742,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/52032226742",
+      "conclusion": "success",
+      "callerWorkflow": ".github/workflows/contract-permissions-allowed.yml",
+      "calleeWorkflow": "MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@953671e8509beff883028f569784315f1d9b94b7",
+      "consumerCommit": "7e34aa46790a2953bcedbc38af2269b980051467",
+      "jobs": [
+        {
+          "id": 160881209981,
+          "name": "granted / probe",
+          "conclusion": "success",
+          "durationSeconds": 3
+        }
+      ],
+      "evidence": [
+        "workflow-count=10"
+      ],
+      "finding": "When the caller granted actions: read, the same callee probe completed and read ten workflow definitions through the Actions API. The negative permissions result was therefore a boundary restriction, not a broken probe.",
+      "visual": {
+        "en": "With actions:read granted, the same probe read 10 caller workflows.",
+        "es": "Con actions:read concedido, el mismo probe leyó 10 workflows del caller."
+      },
+      "reproduce": "gh workflow run 'Contract Permissions Allowed' --repo MathiasPaulenko/workflow-call-contract-consumer"
     },
     {
       "id": "rerun-semantics",

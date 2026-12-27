@@ -39,6 +39,7 @@ SCENARIO_NAMES = {
         "environment-secrets": "Environments",
         "matrix-output-aggregation": "Matrix outputs",
         "permissions-narrowing": "Permissions",
+        "permissions-positive-control": "Positive control",
         "rerun-semantics": "Re-runs",
     },
     "es": {
@@ -50,6 +51,7 @@ SCENARIO_NAMES = {
         "environment-secrets": "Environments",
         "matrix-output-aggregation": "Outputs matrix",
         "permissions-narrowing": "Permissions",
+        "permissions-positive-control": "Control positivo",
         "rerun-semantics": "Re-runs",
     },
 }

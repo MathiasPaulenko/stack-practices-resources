@@ -1,0 +1,11 @@
+name: Contract Permissions Allowed
+
+on:
+  workflow_dispatch:
+
+jobs:
+  granted:
+    permissions:
+      actions: read
+      contents: read
+    uses: MathiasPaulenko/stack-practices-resources/.github/workflows/contract-permission-probe.yml@953671e8509beff883028f569784315f1d9b94b7

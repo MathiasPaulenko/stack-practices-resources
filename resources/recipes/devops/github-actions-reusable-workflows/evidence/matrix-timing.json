@@ -1,0 +1,108 @@
+{
+  "source": "GitHub Actions REST API jobs endpoint, public repository metadata",
+  "collectedAt": "2026-12-27T00:38:12Z",
+  "runs": [
+    {
+      "runId": 51961776515,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961776515",
+      "apiUrl": "https://api.github.com/repos/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51961776515/jobs?per_page=100",
+      "observedOutput": "slow",
+      "computedLastNonEmptyOutput": "slow",
+      "observedMatchesComputed": true,
+      "emptyFinishedLast": true,
+      "secondsFromFirstFanoutStart": 26,
+      "jobs": [
+        {
+          "jobId": 160656449663,
+          "name": "fanout (fast, 4) / probe",
+          "lane": "fast",
+          "label": "fast",
+          "sleepSeconds": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-26T14:33:09Z",
+          "completedAt": "2026-12-26T14:33:15Z",
+          "startOffsetSeconds": 0,
+          "endOffsetSeconds": 6,
+          "durationSeconds": 6
+        },
+        {
+          "jobId": 160656450055,
+          "name": "fanout (slow, 12) / probe",
+          "lane": "slow",
+          "label": "slow",
+          "sleepSeconds": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-26T14:33:12Z",
+          "completedAt": "2026-12-26T14:33:27Z",
+          "startOffsetSeconds": 3,
+          "endOffsetSeconds": 18,
+          "durationSeconds": 15
+        },
+        {
+          "jobId": 160656450160,
+          "name": "fanout (20) / probe",
+          "lane": "empty",
+          "label": "",
+          "sleepSeconds": 20,
+          "conclusion": "success",
+          "startedAt": "2026-12-26T14:33:12Z",
+          "completedAt": "2026-12-26T14:33:35Z",
+          "startOffsetSeconds": 3,
+          "endOffsetSeconds": 26,
+          "durationSeconds": 23
+        }
+      ]
+    },
+    {
+      "runId": 51966153730,
+      "url": "https://github.com/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51966153730",
+      "apiUrl": "https://api.github.com/repos/MathiasPaulenko/workflow-call-contract-consumer/actions/runs/51966153730/jobs?per_page=100",
+      "observedOutput": "fast",
+      "computedLastNonEmptyOutput": "fast",
+      "observedMatchesComputed": true,
+      "emptyFinishedLast": true,
+      "secondsFromFirstFanoutStart": 22,
+      "jobs": [
+        {
+          "jobId": 160670259139,
+          "name": "fanout (fast, 4) / probe",
+          "lane": "fast",
+          "label": "fast",
+          "sleepSeconds": 4,
+          "conclusion": "success",
+          "startedAt": "2026-12-26T15:11:08Z",
+          "completedAt": "2026-12-26T15:11:17Z",
+          "startOffsetSeconds": 7,
+          "endOffsetSeconds": 16,
+          "durationSeconds": 9
+        },
+        {
+          "jobId": 160670259252,
+          "name": "fanout (slow, 12) / probe",
+          "lane": "slow",
+          "label": "slow",
+          "sleepSeconds": 12,
+          "conclusion": "success",
+          "startedAt": "2026-12-26T15:11:01Z",
+          "completedAt": "2026-12-26T15:11:15Z",
+          "startOffsetSeconds": 0,
+          "endOffsetSeconds": 14,
+          "durationSeconds": 14
+        },
+        {
+          "jobId": 160670258856,
+          "name": "fanout (20) / probe",
+          "lane": "empty",
+          "label": "",
+          "sleepSeconds": 20,
+          "conclusion": "success",
+          "startedAt": "2026-12-26T15:11:01Z",
+          "completedAt": "2026-12-26T15:11:23Z",
+          "startOffsetSeconds": 0,
+          "endOffsetSeconds": 22,
+          "durationSeconds": 22
+        }
+      ]
+    }
+  ]
+}

@@ -29,13 +29,14 @@ Los archivos de `harness/` definen los escenarios del lado caller usados para ve
 | `contract-environment.yml` | ¿Qué secret gana cuando repository y environment usan el mismo nombre? |
 | `contract-matrix-outputs.yml` | ¿Qué celda de matrix escribe el único output agregado? |
 | `contract-permissions.yml` | ¿Puede un workflow llamado ampliar permissions denegados por el caller? |
+| `contract-permissions-allowed.yml` | ¿El mismo probe de permissions funciona cuando el caller concede `actions: read`? |
 | `contract-rerun.yml` | ¿Qué revisión del reusable usa re-run failed jobs y re-run all jobs? |
 
 Los workflows probe del lado callee viven en la raíz del repositorio porque esa es la única ubicación que GitHub Actions ejecuta. Las copias en `harness/` reflejan esas fuentes; el JSON de evidencia registra las revisiones fijadas y los intentos exactos usados por el experimento.
 
 ## Evidencia
 
-`evidence/workflow-call-contract-runs.json` registra los run IDs públicos, conclusiones, extractos relevantes de logs, SHAs de commit y comandos de reproducción. Los SVG del mismo directorio se generan desde ese JSON, no se dibujan a mano.
+`evidence/workflow-call-contract-runs.json` registra los run IDs públicos, conclusiones, extractos relevantes de logs, SHAs de commit y comandos de reproducción. `evidence/matrix-timing.json` se recolecta desde la API pública de jobs de GitHub Actions con `collect-matrix-timing.py`. Los SVG de la matrix contractual se generan desde el primer JSON; los gráficos temporales se generan desde el segundo. Ninguno se dibuja a mano.
 
 ## Reproducir
 
