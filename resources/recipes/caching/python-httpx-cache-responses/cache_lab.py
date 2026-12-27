@@ -426,7 +426,7 @@ async def _async_smoke_hishel(directory: Path) -> list[dict[str, Any]]:
     transport = AsyncCacheTransport(
         next_transport=httpx.MockTransport(handler),
         storage=storage,
-        rfc=True,
+        rfc=CacheOptions(shared=True),
     )
     client = httpx.AsyncClient(transport=transport)
     try:
@@ -447,6 +447,7 @@ async def _async_smoke_httpx_cache(directory: Path) -> list[dict[str, Any]]:
         httpx.AsyncClient(transport=httpx.MockTransport(handler)),
         cache=cache,
         policy="rfc9111",
+        shared=True,
     )
     try:
         return [

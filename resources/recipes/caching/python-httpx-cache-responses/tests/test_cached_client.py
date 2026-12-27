@@ -202,6 +202,91 @@ def test_async_client_caches_fresh_response(tmp_path: Path) -> None:
     assert call_count == 1
 
 
+def test_response_without_freshness_headers_is_not_reused(tmp_path: Path) -> None:
+    calls: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(200, content=b"no freshness")
+
+    transport = httpx.MockTransport(handler)
+    with build_cache_client(tmp_path / "cache.db", next_transport=transport) as client:
+        first = client.get("https://api.example.test/no-headers")
+        second = client.get("https://api.example.test/no-headers")
+
+    assert cache_status(first)["from_cache"] is False
+    assert cache_status(second)["from_cache"] is False
+    assert len(calls) == 2
+
+
+def test_sqlite_cache_survives_client_restart(tmp_path: Path) -> None:
+    database = tmp_path / "cache.db"
+    first_calls: list[httpx.Request] = []
+    second_calls: list[httpx.Request] = []
+
+    def first_handler(request: httpx.Request) -> httpx.Response:
+        first_calls.append(request)
+        return httpx.Response(200, content=b"persisted", headers={"Cache-Control": "max-age=60"})
+
+    def second_handler(request: httpx.Request) -> httpx.Response:
+        second_calls.append(request)
+        return httpx.Response(200, content=b"persisted", headers={"Cache-Control": "max-age=60"})
+
+    with build_cache_client(database, next_transport=httpx.MockTransport(first_handler)) as client:
+        first = client.get("https://api.example.test/persisted")
+    with build_cache_client(database, next_transport=httpx.MockTransport(second_handler)) as client:
+        second = client.get("https://api.example.test/persisted")
+
+    assert cache_status(first)["from_cache"] is False
+    assert cache_status(second)["from_cache"] is True
+    assert len(first_calls) == 1
+    assert len(second_calls) == 0
+
+
+def test_redirect_chain_is_reused_without_new_origin_requests(tmp_path: Path) -> None:
+    calls: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        if request.url.path == "/redirect":
+            return httpx.Response(
+                301,
+                headers={"Location": "/target", "Cache-Control": "max-age=60"},
+            )
+        return httpx.Response(200, content=b"target", headers={"Cache-Control": "max-age=60"})
+
+    transport = httpx.MockTransport(handler)
+    with build_cache_client(tmp_path / "cache.db", next_transport=transport) as client:
+        first = client.get("https://api.example.test/redirect")
+        second = client.get("https://api.example.test/redirect")
+
+    assert first.status_code == 200
+    assert len(second.history) == 1
+    assert cache_status(second)["from_cache"] is True
+    assert [request.url.path for request in calls] == ["/redirect", "/target"]
+
+
+def test_zero_max_size_prevents_reuse(tmp_path: Path) -> None:
+    calls: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(200, content=b"bounded", headers={"Cache-Control": "max-age=60"})
+
+    transport = httpx.MockTransport(handler)
+    with build_cache_client(
+        tmp_path / "cache.db",
+        next_transport=transport,
+        max_size=0,
+    ) as client:
+        first = client.get("https://api.example.test/bounded")
+        second = client.get("https://api.example.test/bounded")
+
+    assert cache_status(first)["from_cache"] is False
+    assert cache_status(second)["from_cache"] is False
+    assert len(calls) == 2
+
+
 def test_cachecontrol_adapter_is_not_an_httpx_transport() -> None:
     adapter = CacheControlAdapter()
     assert not hasattr(adapter, "handle_request")
