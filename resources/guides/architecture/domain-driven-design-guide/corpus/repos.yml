@@ -1,0 +1,141 @@
+# Corpus of public DDD reference implementations.
+# Selection criteria: repositories that are (a) publicly cited as DDD
+# reference implementations in books, vendor documentation or community
+# canon, (b) actively inspectable at a pinned commit, (c) covering at
+# least three language ecosystems. This is a purposive sample, not a
+# random one — see results/methodology.md for what that means.
+#
+# The qualitative fields were coded by reading the actual source at the
+# pinned commit; the objective counts are computed by analyze.py.
+
+repos:
+  - id: eshop
+    name: dotnet/eShop
+    url: https://github.com/dotnet/eShop
+    commit: f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd
+    clone_dir: eshop
+    language: "C#"
+    architecture: microservices
+    source_globs: ["src/**/*.cs"]
+    domain_globs: ["src/Ordering.Domain/**/*.cs"]
+    test_globs: ["tests/**/*.cs"]
+    domain_test_globs: ["tests/Ordering.UnitTests/Domain/**/*.cs"]
+    invariant_location: aggregate-methods
+    enforcement_style: exception-guards
+    boundary_mechanism: service-per-context
+    invariant_tests: yes
+    notes: >
+      Successor of the archived eShopOnContainers (whose main branch is
+      now just a redirect). Order uses a private collection with
+      IReadOnlyCollection encapsulation; status transitions guard and
+      register domain events inside the aggregate. Some guards are
+      validation attributes ([Required]) rather than behavior.
+
+  - id: modular-monolith
+    name: kgrzybek/modular-monolith-with-ddd
+    url: https://github.com/kgrzybek/modular-monolith-with-ddd
+    commit: 91c8ef24b4cb6ef558c95d8267fa07d68c7059f8
+    clone_dir: modular-monolith-with-ddd
+    language: "C#"
+    architecture: modular-monolith
+    source_globs: ["src/Modules/**/*.cs"]
+    domain_globs: ["src/Modules/*/Domain/**/*.cs"]
+    test_globs: ["src/Modules/*/Tests/**/*.cs", "src/Tests/**/*.cs"]
+    domain_test_globs: ["src/Modules/*/Tests/UnitTests/**/*.cs"]
+    invariant_location: aggregate-methods
+    enforcement_style: explicit-rule-objects
+    boundary_mechanism: project-per-module
+    invariant_tests: yes
+    notes: >
+      The most rigorous enforcement in the corpus: every invariant is a
+      named IBusinessRule class in the ubiquitous language
+      (MeetingCannotBeChangedAfterStartRule), checked via CheckRule()
+      inside aggregate methods. SharedKernel is a physical project.
+      Rule classes make invariants greppable — you can list them.
+
+  - id: dddsample
+    name: citerus/dddsample-core
+    url: https://github.com/citerus/dddsample-core
+    commit: d8b896254ed4e18ba8117dcd5bf9a54708bdeaaf
+    clone_dir: dddsample-core
+    language: Java
+    architecture: layered-monolith
+    source_globs: ["src/main/java/**/*.java"]
+    domain_globs: ["src/main/java/se/citerus/dddsample/domain/**/*.java"]
+    test_globs: ["src/test/java/**/*.java"]
+    domain_test_globs: ["src/test/java/se/citerus/dddsample/domain/**/*.java"]
+    invariant_location: aggregate-methods
+    enforcement_style: exception-guards
+    boundary_mechanism: package-structure
+    invariant_tests: yes
+    notes: >
+      The canonical Evans-era sample (cargo shipping). Cargo mutates
+      little directly; Delivery is a derived value object recomputed
+      from handling history. Enforcement relies on package-private
+      constructors and validation in the domain, but several invariants
+      live in the delivery derivation rather than guards.
+
+  - id: iddd-samples
+    name: VaughnVernon/IDDD_Samples
+    url: https://github.com/VaughnVernon/IDDD_Samples
+    commit: 9b27b11773f62afb5d1b541abf51fb36516a7250
+    clone_dir: IDDD_Samples
+    language: Java
+    architecture: modular-monolith
+    source_globs: ["iddd_agilepm/src/main/java/**/*.java", "iddd_collaboration/src/main/java/**/*.java", "iddd_identityaccess/src/main/java/**/*.java"]
+    domain_globs: ["iddd_agilepm/src/main/java/com/saasovation/agilepm/domain/**/*.java", "iddd_collaboration/src/main/java/com/saasovation/collaboration/domain/**/*.java", "iddd_identityaccess/src/main/java/com/saasovation/identityaccess/domain/**/*.java"]
+    test_globs: ["iddd_agilepm/src/test/java/**/*.java", "iddd_collaboration/src/test/java/**/*.java", "iddd_identityaccess/src/test/java/**/*.java"]
+    domain_test_globs: ["iddd_agilepm/src/test/java/com/saasovation/agilepm/domain/**/*.java", "iddd_collaboration/src/test/java/com/saasovation/collaboration/domain/**/*.java", "iddd_identityaccess/src/test/java/com/saasovation/identityaccess/domain/**/*.java"]
+    invariant_location: aggregate-methods
+    enforcement_style: assertion-concerns
+    boundary_mechanism: gradle-module-per-context
+    invariant_tests: yes
+    notes: >
+      Vernon's own samples for Implementing DDD: one gradle module per
+      bounded context (agilepm, collaboration, identityaccess). Guards
+      are AssertionConcern calls (assertArgumentEquals...) inside the
+      aggregate. Heavy use of domain events as first-class types.
+
+  - id: hexagon
+    name: Sairyss/domain-driven-hexagon
+    url: https://github.com/Sairyss/domain-driven-hexagon
+    commit: 5c2d15a7e2d69e83dfddf28468ee9f30e02c30de
+    clone_dir: domain-driven-hexagon
+    language: TypeScript
+    architecture: hexagonal-modular
+    source_globs: ["src/**/*.ts"]
+    domain_globs: ["src/modules/*/domain/**/*.ts"]
+    test_globs: ["tests/**/*.ts"]
+    domain_test_globs: ["tests/**/domain/**/*.ts"]
+    invariant_location: aggregate-methods
+    enforcement_style: result-types-and-repo-validation
+    boundary_mechanism: folder-modules
+    invariant_tests: partial
+    notes: >
+      Different enforcement philosophy: withdraw() returns a Result
+      type instead of throwing, and validate() is executed by the
+      repository before saving — invariant enforcement partly at the
+      persistence boundary. Tests are mostly API/e2e feature tests;
+      little direct unit testing of domain invariants.
+
+  - id: cosmicpython
+    name: cosmicpython/code
+    url: https://github.com/cosmicpython/code
+    commit: 14c84797ffa77255d53cf1a02fe6aafda2b68aeb
+    clone_dir: code
+    language: Python
+    architecture: layered-monolith
+    source_globs: ["src/**/*.py"]
+    domain_globs: ["src/allocation/domain/**/*.py"]
+    test_globs: ["tests/**/*.py"]
+    domain_test_globs: ["tests/unit/test_batches.py", "tests/unit/test_product.py"]
+    invariant_location: aggregate-methods
+    enforcement_style: exception-guards-and-events
+    boundary_mechanism: single-context
+    invariant_tests: yes
+    notes: >
+      The companion code of 'Architecture Patterns with Python'
+      (Percival & Gregory). Product aggregate collects events; batches
+      are entities inside the aggregate. Notably pragmatic:
+      change_batch_quantity reaches into batch._purchased_quantity —
+      even the canonical teaching example breaks encapsulation once.

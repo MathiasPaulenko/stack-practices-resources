@@ -1,0 +1,123 @@
+Test run transcript — 2026-12-27
+Environment: Windows 11, Python 3.15.2, OpenJDK 21.0.13.1, Node.js v26.13.1, pytest 9.x
+All three suites exercise the same invariants of the same canonical aggregate.
+
+========================================================================
+PYTHON — pytest
+$ python -m pytest test_order_aggregate.py -v
+(exit 0)
+========================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-8.3.5, pluggy-1.7.0 -- C:\Python315\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.15.2', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '8.3.5', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'hypothesis': '6.170.15', 'platformdirs': '4.14.5', 'aiohttp': '1.1.1', 'asyncio': '1.5.0', 'cov': '4.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'timeout': '2.4.0', 'xdist': '3.8.0'}, 'JAVA_HOME': 'C:\\Program Files\\Microsoft\\jdk-21.0.13.103-hotspot\\'}
+rootdir: D:\Proyectos\codigo\stack-practices-resources\resources\guides\architecture\domain-driven-design-guide\python
+plugins: anyio-4.16.0, hypothesis-6.170.15, platformdirs-4.14.5, aiohttp-1.1.1, asyncio-1.5.0, cov-4.1.0, html-4.2.0, metadata-3.1.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+
+test_order_aggregate.py::test_cannot_add_line_to_confirmed_order PASSED  [  6%]
+test_order_aggregate.py::test_cannot_cancel_confirmed_order PASSED       [ 12%]
+test_order_aggregate.py::test_can_cancel_pending_order PASSED            [ 18%]
+test_order_aggregate.py::test_cannot_confirm_empty_order PASSED          [ 25%]
+test_order_aggregate.py::test_confirm_empty_order_publishes_no_event PASSED [ 31%]
+test_order_aggregate.py::test_max_lines_per_order_enforced PASSED        [ 37%]
+test_order_aggregate.py::test_zero_quantity_rejected PASSED              [ 43%]
+test_order_aggregate.py::test_negative_quantity_rejected PASSED          [ 50%]
+test_order_aggregate.py::test_mixed_currency_lines_rejected PASSED       [ 56%]
+test_order_aggregate.py::test_money_add_across_currencies_rejected PASSED [ 62%]
+test_order_aggregate.py::test_money_equality_by_value PASSED             [ 68%]
+test_order_aggregate.py::test_money_is_immutable PASSED                  [ 75%]
+test_order_aggregate.py::test_confirm_publishes_order_confirmed_with_total PASSED [ 81%]
+test_order_aggregate.py::test_pull_events_drains_exactly_once PASSED     [ 87%]
+test_order_aggregate.py::test_total_reflects_lines_and_quantities PASSED [ 93%]
+test_order_aggregate.py::test_empty_order_total_is_zero PASSED           [100%]
+
+============================= 16 passed in 0.15s ==============================
+
+[stderr tail]
+t loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+========================================================================
+JAVA — JUnit 5 console launcher
+$ java -jar "../../../../../../stack-practices-web/scratch/junit/junit-platform-console-standalone.jar" execute -cp out --scan-classpath --details=tree
+(exit 0)
+========================================================================
+
+? [3mThanks for using JUnit![23m[0m Support its development at [4mhttps://junit.org/sponsoring[24m[0m
+
+[36m?[0m
+[36m??[0m [36mJUnit Jupiter[0m [32m?[0m
+[36m?  ??[0m [36mOrderAggregateTest[0m [32m?[0m
+[36m?     ??[0m [34mcanCancelPendingOrder()[0m [32m?[0m
+[36m?     ??[0m [34mconfirmEmptyOrderPublishesNoEvent()[0m [32m?[0m
+[36m?     ??[0m [34mzeroQuantityRejected()[0m [32m?[0m
+[36m?     ??[0m [34mnegativeQuantityRejected()[0m [32m?[0m
+[36m?     ??[0m [34mtotalReflectsLinesAndQuantities()[0m [32m?[0m
+[36m?     ??[0m [34mconfirmPublishesOrderConfirmedWithTotal()[0m [32m?[0m
+[36m?     ??[0m [34mmaxLinesPerOrderEnforced()[0m [32m?[0m
+[36m?     ??[0m [34mcannotAddLineToConfirmedOrder()[0m [32m?[0m
+[36m?     ??[0m [34mmoneyAddAcrossCurrenciesRejected()[0m [32m?[0m
+[36m?     ??[0m [34mpullEventsDrainsExactlyOnce()[0m [32m?[0m
+[36m?     ??[0m [34mcannotConfirmEmptyOrder()[0m [32m?[0m
+[36m?     ??[0m [34mcannotCancelConfirmedOrder()[0m [32m?[0m
+[36m?     ??[0m [34mmixedCurrencyLinesRejected()[0m [32m?[0m
+[36m?     ??[0m [34memptyOrderTotalIsZero()[0m [32m?[0m
+[36m?     ??[0m [34mmoneyEqualityByValue()[0m [32m?[0m
+[36m??[0m [36mJUnit Vintage[0m [32m?[0m
+[36m??[0m [36mJUnit Platform Suite[0m [32m?[0m
+
+Test run finished after 73 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        15 tests found           ]
+[         0 tests skipped         ]
+[        15 tests started         ]
+[         0 tests aborted         ]
+[        15 tests successful      ]
+[         0 tests failed          ]
+
+
+[stderr tail]
+stty: /dev/tty: No such device or address
+
+========================================================================
+JAVASCRIPT — node:test
+$ node --test order-aggregate.test.js
+(exit 0)
+========================================================================
+(node:40168) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/Proyectos/codigo/stack-practices-resources/resources/guides/architecture/domain-driven-design-guide/javascript/order-aggregate.test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\Proyectos\codigo\stack-practices-resources\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cannot add line to confirmed order (1.0485ms)
+✔ cannot cancel confirmed order (0.0859ms)
+✔ can cancel pending order (0.0634ms)
+✔ cannot confirm empty order (0.0466ms)
+✔ confirm empty order publishes no event (0.2601ms)
+✔ max lines per order enforced (0.0934ms)
+✔ zero quantity rejected (0.0596ms)
+✔ negative quantity rejected (0.0488ms)
+✔ mixed currency lines rejected (0.062ms)
+✔ money add across currencies rejected (0.0879ms)
+✔ money equality by value (0.0932ms)
+✔ money is immutable (0.0609ms)
+✔ confirm publishes order confirmed with total (0.0479ms)
+✔ pull events drains exactly once (0.0317ms)
+✔ total reflects lines and quantities (0.4302ms)
+✔ empty order total is zero (0.0616ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.5406

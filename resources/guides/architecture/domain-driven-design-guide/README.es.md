@@ -1,49 +1,94 @@
-# Companion de Domain-Driven Design (DDD)
+# Guía de Domain-Driven Design — repositorio companion de evidencia
 
-Implementaciones de los building blocks de DDD: entidades, value objects, aggregates, repositorios, domain events y anti-corruption layers con tests.
+Este repositorio es el paquete de evidencia detrás de la guía de
+StackPractices *Domain-Driven Design, medido*. Nada aquí es ilustrativo:
+cada número que la guía cita sale de ejecutar los scripts de este repo.
 
-## Archivos
+## Qué contiene
 
-| Archivo | Lenguaje | Descripción |
-|---------|----------|-------------|
-| `python_entities_value_objects.py` | Python | Entidades, value objects (Money, Address), OrderLine, Order con invariantes |
-| `python_aggregate_root.py` | Python | Aggregate root con enforcement de invariantes y domain events |
-| `python_repositories_events.py` | Python | Patrón repository (in-memory), event dispatcher, event handlers |
-| `java_order_aggregate.java` | Java | Order aggregate root con Money value object e invariantes |
-| `java_anti_corruption_layer.java` | Java | Anti-Corruption Layer (ACL) entre contexts de Sales e Inventory |
-| `test_aggregates.py` | Python | Tests pytest para invariantes del aggregate (8 tests) |
-| `test_value_objects.py` | Python | Tests pytest para igualdad e inmutabilidad de value objects (10 tests) |
-| `test_domain_events.py` | Python | Tests pytest para repository y event dispatcher (4 tests) |
+### 1. El agregado canónico, en tres lenguajes
 
-## Inicio Rápido
+Un agregado `Order` deliberadamente ordinario —pedidos, líneas, dinero,
+ciclo confirmar/cancelar— implementado byte a byte igual en Python
+(`python/order_aggregate.py`), Java (`java/OrderAggregate.java`) y
+JavaScript (`javascript/order-aggregate.js`). Cada implementación trae
+una suite de tests que viola a propósito cada invariante documentado:
 
-### Python
+| Suite | Comando | Resultado 2026-12-27 |
+|---|---|---|
+| Python (pytest) | `cd python && python -m pytest test_order_aggregate.py -v` | 16/16 pasados |
+| Java (JUnit 5) | ver abajo | 15/15 pasados |
+| JavaScript (node:test) | `cd javascript && node --test order-aggregate.test.js` | 16/16 pasados |
 
-```bash
-pip install -r requirements.txt
-python python_entities_value_objects.py
-python python_aggregate_root.py
-python python_repositories_events.py
-pytest test_aggregates.py test_value_objects.py test_domain_events.py -v
-```
-
-### Java
+Java no necesita herramienta de build: descarga
+`junit-platform-console-standalone.jar` de Maven Central y luego:
 
 ```bash
-javac java_order_aggregate.java
-java OrderDemo
-
-javac java_anti_corruption_layer.java
-java ACLDemo
+cd java
+mkdir out && javac -d out -cp ruta/al/junit-platform-console-standalone.jar OrderAggregate.java OrderAggregateTest.java
+java -jar ruta/al/junit-platform-console-standalone.jar execute -cp out --scan-classpath
 ```
 
-## Conceptos Clave Demostrados
+Transcripts completos con versiones: `results/test-run-20261227.txt`.
 
-- **Value objects**: Money y Address (inmutables, comparados por valor)
-- **Entidades**: Order y OrderLine (tienen identidad, estado mutable)
-- **Aggregate root**: Order controla todas las modificaciones, enforce invariantes
-- **Domain events**: OrderConfirmed publicado al confirmar
-- **Repository**: Implementación in-memory de OrderRepository
-- **Event dispatcher**: Suscribir y publicar domain events
-- **Anti-Corruption Layer**: Traduce entre bounded contexts
-- **Invariantes**: No modificar orden confirmada, máx 50 items, cantidad positiva
+### 2. Mutation testing de la suite de invariantes
+
+`mutation/run_mutation.py` aplica 15 mutantes escritos a mano sobre el
+agregado Python —cada uno mapeado 1:1 a un invariante documentado— y
+ejecuta la suite contra cada uno. Resultado: **12/15 matados, 80% de
+mutation score, 3 supervivientes** (`results/mutation-20261227.txt`),
+incluido un hallazgo real: el guard de pedido vacío es parcialmente
+redundante con el guard de total positivo, y la suite no distingue qué
+guard disparó.
+
+Por qué mutantes a mano: mutmut 3.x no puede parsear fuentes de Python
+3.15 (su generador basado en parso muere de forma reproducible). El
+harness curado además es pedagógicamente mejor: cada mutante es un
+experimento etiquetado, no una aplicación anónima de operadores.
+
+```bash
+python mutation/run_mutation.py
+```
+
+### 3. El estudio de corpus
+
+`corpus/repos.yml` pinea seis implementaciones de referencia DDD públicas
+(dotnet/eShop, kgrzybek/modular-monolith-with-ddd, citerus/dddsample-core,
+VaughnVernon/IDDD_Samples, Sairyss/domain-driven-hexagon,
+cosmicpython/code) a commits exactos. `corpus/analyze.py` no clona nada
+por sí mismo — clona los seis repos en cualquier carpeta en sus commits
+pineados (usando los nombres de `clone_dir`) y ejecuta:
+
+```bash
+python corpus/analyze.py --repos-root <esa carpeta> --out results/corpus-YYYYMMDD.csv
+```
+
+Produce los números de `results/corpus-20261227.csv`: cuánto de cada
+repo es código de dominio (2,9%–56,0%) y cuánto de su testing ejercita
+la capa de dominio (0%–47,2%). Criterios de selección, reglas de
+codificación y caveats: `results/methodology.md`.
+
+### 4. Figuras
+
+`figures/render_corpus_figures.py` renderiza los gráficos SVG publicados
+en la guía (desktop/móvil, EN/ES) desde el CSV. Requiere matplotlib.
+
+### 5. La checklist de revisión
+
+`checklist/domain-model-review.md` es el artefacto en blanco que la guía
+ofrece para copiar. `checklist/domain-model-review-filled.md` es la misma
+checklist aplicada al agregado de este propio repositorio —incluidas las
+preguntas que no pasa.
+
+### 6. Notas de evidencia
+
+`results/evidence-notes.md` mapea cada fuente externa (arXiv:2607.06471,
+arXiv:2606.23984, el reporte industrial de Springer 2023, el paper de
+Evans sobre legacy) a las afirmaciones concretas de la guía que respalda.
+
+## Requisitos
+
+Python 3.11+ con pytest (ver `requirements.txt`; matplotlib solo para
+las figuras), un JDK 21+ para la suite Java, Node.js 20+ para la suite
+JavaScript. Desarrollado y medido en Windows 11 con Python 3.15.2,
+OpenJDK 21.0.13, Node.js 26.13.1 — nada aquí es específico de plataforma.
