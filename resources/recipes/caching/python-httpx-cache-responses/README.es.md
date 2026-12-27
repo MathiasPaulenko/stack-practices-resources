@@ -37,12 +37,12 @@ python -m venv .venv
 Las líneas finales esperadas son:
 
 ```text
-.................                                                          [100%]
-17 passed in 1.70s
+...................                                                          [100%]
+19 passed in 1.70s
 all steps passed
 ```
 
-La duración de pytest cambia según la máquina; las partes estables son `17 passed` y `all steps passed`.
+La duración de pytest cambia según la máquina; las partes estables son `19 passed` y `all steps passed`.
 
 ## Medición canónica
 

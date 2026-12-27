@@ -26,6 +26,7 @@ def build_cache_client(
     cache_path: str | Path = DEFAULT_CACHE_PATH,
     *,
     default_ttl: int | None = 3600,
+    default_tti: int | None = None,
     max_size: int | None = DEFAULT_MAX_SIZE,
     max_stream_size: int | None = 10 * 1024 * 1024,
     shared: bool = True,
@@ -36,6 +37,7 @@ def build_cache_client(
     storage = SqliteStorage(
         database_path=_database_path(cache_path),
         default_ttl=default_ttl,
+        default_tti=default_tti,
         max_size=max_size,
         max_stream_size=max_stream_size,
     )
@@ -52,6 +54,7 @@ def build_async_cache_client(
     cache_path: str | Path = DEFAULT_CACHE_PATH,
     *,
     default_ttl: int | None = 3600,
+    default_tti: int | None = None,
     max_size: int | None = DEFAULT_MAX_SIZE,
     max_stream_size: int | None = 10 * 1024 * 1024,
     shared: bool = True,
@@ -62,6 +65,7 @@ def build_async_cache_client(
     storage = AsyncSqliteStorage(
         database_path=_database_path(cache_path),
         default_ttl=default_ttl,
+        default_tti=default_tti,
         max_size=max_size,
         max_stream_size=max_stream_size,
     )

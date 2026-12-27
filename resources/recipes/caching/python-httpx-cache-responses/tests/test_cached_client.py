@@ -335,3 +335,42 @@ def test_body_over_stream_cap_is_not_reused(tmp_path: Path) -> None:
     assert cache_status(first)["stored"] is True
     assert cache_status(second)["from_cache"] is False
     assert len(calls) == 2
+
+
+def test_zero_idle_tti_is_not_reused(tmp_path: Path) -> None:
+    calls: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(200, content=b"tti", headers={"Cache-Control": "max-age=60"})
+
+    transport = httpx.MockTransport(handler)
+    with build_cache_client(
+        tmp_path / "cache.db",
+        next_transport=transport,
+        default_tti=0,
+    ) as client:
+        first = client.get("https://api.example.test/tti")
+        second = client.get("https://api.example.test/tti")
+
+    assert cache_status(first)["from_cache"] is False
+    assert cache_status(second)["from_cache"] is False
+    assert len(calls) == 2
+
+
+def test_sqlite_storage_failure_fails_open_to_origin() -> None:
+    calls: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(200, content=b"origin", headers={"Cache-Control": "max-age=60"})
+
+    transport = httpx.MockTransport(handler)
+    with build_cache_client(":memory:", next_transport=transport) as client:
+        first = client.get("https://api.example.test/fail-open")
+        second = client.get("https://api.example.test/fail-open")
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert cache_status(second)["from_cache"] is False
+    assert len(calls) == 2

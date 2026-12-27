@@ -37,6 +37,7 @@ class ControlledOrigin:
             "path": request.url.path,
             "cache_control": request.headers.get("cache-control"),
             "if_none_match": request.headers.get("if-none-match"),
+            "if_modified_since": request.headers.get("if-modified-since"),
             "accept_language": request.headers.get("accept-language"),
             "x_tenant": request.headers.get("x-tenant"),
             "has_authorization": "authorization" in request.headers,
@@ -74,6 +75,12 @@ class ControlledOrigin:
                 ),
                 len(BODY),
             )
+        if path == "/last-modified":
+            validator = "Wed, 01 Jan 2025 00:00:00 GMT"
+            headers = {"Cache-Control": "max-age=0", "Last-Modified": validator}
+            if request.headers.get("if-modified-since") == validator:
+                return httpx.Response(304, headers=headers), 0
+            return httpx.Response(200, content=BODY, headers=headers), len(BODY)
         if path == "/no-store":
             body = b"do not store"
             return (
@@ -246,6 +253,13 @@ def _run_etag_revalidation(client: httpx.Client, library: str) -> list[dict[str,
     ]
 
 
+def _run_last_modified(client: httpx.Client, library: str) -> list[dict[str, Any]]:
+    return [
+        _snapshot(client.get(f"{BASE_URL}/last-modified"), library),
+        _snapshot(client.get(f"{BASE_URL}/last-modified"), library),
+    ]
+
+
 def _run_no_headers(client: httpx.Client, library: str) -> list[dict[str, Any]]:
     return [
         _snapshot(client.get(f"{BASE_URL}/no-headers"), library),
@@ -362,6 +376,7 @@ def _run_custom_key(client: httpx.Client, library: str) -> list[dict[str, Any]]:
 CASES: dict[str, Callable[[httpx.Client, str], list[dict[str, Any]]]] = {
     "fresh-hit": _run_fresh_hit,
     "etag-revalidation": _run_etag_revalidation,
+    "last-modified": _run_last_modified,
     "no-headers": _run_no_headers,
     "no-store": _run_no_store,
     "vary": _run_vary,
@@ -550,6 +565,7 @@ def build_matrix(results: list[dict[str, Any]], async_results: list[dict[str, An
     for library in LIBRARIES:
         fresh = _case(results, library, "fresh-hit")
         etag = _case(results, library, "etag-revalidation")
+        last_modified = _case(results, library, "last-modified")
         no_headers = _case(results, library, "no-headers")
         no_store = _case(results, library, "no-store")
         vary = _case(results, library, "vary")
@@ -574,6 +590,13 @@ def build_matrix(results: list[dict[str, Any]], async_results: list[dict[str, An
                 "second_revalidated": etag["steps"][1]["revalidated"],
                 "sent_if_none_match": etag["origin_events"][1]["if_none_match"],
                 "revalidation_body_bytes": etag["origin_events"][1]["origin_body_bytes"],
+                "body_bytes_not_downloaded": len(BODY),
+            },
+            "last_modified": {
+                "second_from_cache": last_modified["steps"][1]["from_cache"],
+                "second_revalidated": last_modified["steps"][1]["revalidated"],
+                "sent_if_modified_since": last_modified["origin_events"][1].get("if_modified_since"),
+                "revalidation_body_bytes": last_modified["origin_events"][1]["origin_body_bytes"],
                 "body_bytes_not_downloaded": len(BODY),
             },
             "no_headers": {
@@ -662,6 +685,7 @@ def format_run_log(document: dict[str, Any]) -> str:
                 f"{library}:",
                 f"  fresh_hit second_from_cache={data['fresh_hit']['second_from_cache']} origin_requests={data['fresh_hit']['origin_requests']}",
                 f"  etag if_none_match={data['etag_revalidation']['sent_if_none_match']} revalidation_body_bytes={data['etag_revalidation']['revalidation_body_bytes']}",
+                f"  last_modified if_modified_since={data['last_modified']['sent_if_modified_since']} revalidation_body_bytes={data['last_modified']['revalidation_body_bytes']}",
                 f"  no_headers second_from_cache={data['no_headers']['second_from_cache']} origin_requests={data['no_headers']['origin_requests']}",
                 f"  no_store second_from_cache={data['no_store']['second_from_cache']} origin_requests={data['no_store']['origin_requests']}",
                 f"  vary bodies={data['vary']['bodies']} third_from_cache={data['vary']['third_from_cache']}",

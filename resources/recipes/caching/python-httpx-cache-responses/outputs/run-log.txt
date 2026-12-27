@@ -12,6 +12,7 @@ hishel_default_mode_probe:
 hishel:
   fresh_hit second_from_cache=True origin_requests=1
   etag if_none_match="etag-v1" revalidation_body_bytes=0
+  last_modified if_modified_since=Wed, 01 Jan 2025 00:00:00 GMT revalidation_body_bytes=0
   no_headers second_from_cache=False origin_requests=2
   no_store second_from_cache=False origin_requests=2
   vary bodies=['en', 'es', 'en'] third_from_cache=True
@@ -23,6 +24,7 @@ hishel:
 httpx-cache:
   fresh_hit second_from_cache=True origin_requests=1
   etag if_none_match="etag-v1" revalidation_body_bytes=0
+  last_modified if_modified_since=Wed, 01 Jan 2025 00:00:00 GMT revalidation_body_bytes=0
   no_headers second_from_cache=False origin_requests=2
   no_store second_from_cache=False origin_requests=2
   vary bodies=['en', 'es', 'en'] third_from_cache=True

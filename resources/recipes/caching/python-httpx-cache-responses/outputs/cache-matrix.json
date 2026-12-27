@@ -56,6 +56,13 @@
         "origin_requests": 1,
         "second_from_cache": true
       },
+      "last_modified": {
+        "body_bytes_not_downloaded": 8192,
+        "revalidation_body_bytes": 0,
+        "second_from_cache": true,
+        "second_revalidated": true,
+        "sent_if_modified_since": "Wed, 01 Jan 2025 00:00:00 GMT"
+      },
       "no_cache_refresh": {
         "origin_requests": 2,
         "second_from_cache": false,
@@ -126,6 +133,13 @@
       "fresh_hit": {
         "origin_requests": 1,
         "second_from_cache": true
+      },
+      "last_modified": {
+        "body_bytes_not_downloaded": 8192,
+        "revalidation_body_bytes": 0,
+        "second_from_cache": true,
+        "second_revalidated": true,
+        "sent_if_modified_since": "Wed, 01 Jan 2025 00:00:00 GMT"
       },
       "no_cache_refresh": {
         "origin_requests": 2,
