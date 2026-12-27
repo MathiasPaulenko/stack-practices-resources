@@ -1,0 +1,100 @@
+{
+  "matrix": [
+    {
+      "policy": "gather (default)",
+      "first_error_visible": true,
+      "later_errors_visible": false,
+      "siblings_cancelled": false,
+      "partial_results": false,
+      "evidence": "gather-second-error"
+    },
+    {
+      "policy": "gather(return_exceptions=True)",
+      "first_error_visible": true,
+      "later_errors_visible": true,
+      "siblings_cancelled": false,
+      "partial_results": true,
+      "evidence": "gather-return-exceptions"
+    },
+    {
+      "policy": "TaskGroup",
+      "first_error_visible": true,
+      "later_errors_visible": true,
+      "siblings_cancelled": true,
+      "partial_results": false,
+      "evidence": "taskgroup-failure"
+    },
+    {
+      "policy": "wait_for(gather), deadline",
+      "first_error_visible": true,
+      "later_errors_visible": null,
+      "siblings_cancelled": true,
+      "partial_results": false,
+      "elapsed_ms": 200.8,
+      "evidence": "deadline-waitfor-gather"
+    },
+    {
+      "policy": "asyncio.timeout + TaskGroup",
+      "first_error_visible": true,
+      "later_errors_visible": null,
+      "siblings_cancelled": true,
+      "partial_results": true,
+      "elapsed_ms": 202.9,
+      "evidence": "deadline-timeout-taskgroup"
+    }
+  ],
+  "summaries": {
+    "gather-input-order": {
+      "results": [
+        "slow-first-input",
+        "fast-second-input",
+        "mid-third-input"
+      ]
+    },
+    "gather-second-error": {
+      "first_error": "ValueError",
+      "loop_handler_events": [],
+      "second_error_visible": false
+    },
+    "gather-return-exceptions": {
+      "result_kinds": [
+        "str",
+        "KeyError",
+        "str"
+      ]
+    },
+    "taskgroup-failure": {
+      "exception_group": [
+        "ValueError",
+        "KeyError"
+      ],
+      "sibling_cancelled": true
+    },
+    "taskgroup-cleanup-cost": {
+      "failure_at_ms": 61.7,
+      "group_exit_ms": 263.9,
+      "cleanup_waited": true
+    },
+    "taskgroup-cancel-resistant": {
+      "group_exit_ms": 370.9,
+      "resistant_delayed_exit": true
+    },
+    "taskgroup-shield-detaches": {
+      "group_exit_ms": 61.8,
+      "inner_last_event_ms": 309.0,
+      "shielded_work_outlived_group": true
+    },
+    "deadline-waitfor-gather": {
+      "elapsed_ms": 200.8,
+      "partial_results": "lost"
+    },
+    "deadline-timeout-taskgroup": {
+      "elapsed_ms": 202.9,
+      "partial_results": "survive-out-of-band",
+      "completed": [
+        "done-1",
+        "done-2"
+      ]
+    }
+  }
+}

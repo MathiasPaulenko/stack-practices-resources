@@ -1,0 +1,53 @@
+{
+  "methodology": "Each interpreter runs the same probe as a subprocess; missing interpreters are reported as unavailable. Measured with the python.org Windows installers.",
+  "probed": {
+    "3.12": {
+      "available": true,
+      "python": "3.12.10",
+      "sync_iter_yields_original_tasks": false,
+      "sync_iter_yields_coroutines": true,
+      "async_iter": {
+        "available": false,
+        "yields_original_tasks": null
+      },
+      "second_error_loop_events": [],
+      "taskgroup_has_cancel": false
+    },
+    "3.13": {
+      "available": true,
+      "python": "3.13.17",
+      "sync_iter_yields_original_tasks": false,
+      "sync_iter_yields_coroutines": true,
+      "async_iter": {
+        "available": true,
+        "yields_original_tasks": true
+      },
+      "second_error_loop_events": [],
+      "taskgroup_has_cancel": false
+    },
+    "3.14": {
+      "available": true,
+      "python": "3.14.10",
+      "sync_iter_yields_original_tasks": false,
+      "sync_iter_yields_coroutines": true,
+      "async_iter": {
+        "available": true,
+        "yields_original_tasks": true
+      },
+      "second_error_loop_events": [],
+      "taskgroup_has_cancel": false
+    },
+    "3.15": {
+      "available": true,
+      "python": "3.15.2",
+      "sync_iter_yields_original_tasks": false,
+      "sync_iter_yields_coroutines": true,
+      "async_iter": {
+        "available": true,
+        "yields_original_tasks": true
+      },
+      "second_error_loop_events": [],
+      "taskgroup_has_cancel": true
+    }
+  }
+}

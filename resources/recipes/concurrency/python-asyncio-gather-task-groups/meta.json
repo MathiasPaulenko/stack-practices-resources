@@ -1,0 +1,45 @@
+{
+  "title": "asyncio Fan-Out Policies Lab: gather, TaskGroup, as_completed",
+  "title_es": "Laboratorio de políticas de fan-out asyncio: gather, TaskGroup, as_completed",
+  "description": "Copy-paste fan-out policies for asyncio plus a measured harness: second-error erasure in gather, TaskGroup cancellation and cleanup timing, deadline behavior, and the as_completed identity trap probed across Python 3.12, 3.13, 3.14 and 3.15.",
+  "description_es": "Políticas de fan-out copiables para asyncio más un harness medido: borrado del segundo error en gather, cancelación y cleanup de TaskGroup, comportamiento de deadlines y la trampa de identidad de as_completed medida en Python 3.12, 3.13, 3.14 y 3.15.",
+  "type": "recipes",
+  "topic": "concurrency",
+  "slug": "python-asyncio-gather-task-groups",
+  "source_urls": [
+    "https://stackpractices.com/recipes/python-asyncio-gather-task-groups/",
+    "https://stackpractices.com/es/recipes/python-asyncio-gather-task-groups/"
+  ],
+  "language": "python",
+  "tags": [
+    "python",
+    "asyncio",
+    "gather",
+    "taskgroup",
+    "as-completed",
+    "structured-concurrency",
+    "cancellation",
+    "exceptiongroup"
+  ],
+  "files": [
+    "fanout.py",
+    "fanout_lab.py",
+    "example_all_or_nothing.py",
+    "example_independent_batch.py",
+    "example_progressive.py",
+    "example_first_success.py",
+    "example_verify_no_orphans.py",
+    "make_charts.py",
+    "run_all.py",
+    "requirements.txt",
+    "tests/test_fanout.py",
+    "outputs/failure-cancellation.jsonl",
+    "outputs/fanout-matrix.json",
+    "outputs/versions.json",
+    "outputs/run-log.txt",
+    "outputs/charts/asyncio-fanout-failure-timeline-en.svg",
+    "outputs/charts/asyncio-fanout-failure-timeline-en-mobile.svg",
+    "outputs/charts/asyncio-fanout-failure-timeline-es.svg",
+    "outputs/charts/asyncio-fanout-failure-timeline-es-mobile.svg"
+  ]
+}
