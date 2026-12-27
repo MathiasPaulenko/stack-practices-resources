@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 577" width="900" height="577" role="img">
+<title>Where each response came from</title>
+<desc>Request-level evidence from one controlled run: same origin, same RFC-mode clients, no external network.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="16.0" y="28.0" font-size="19" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Where each response came from</text>
+<text x="16.0" y="50.0" font-size="12.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Request-level evidence from one controlled run: same origin, same RFC-mode clients, no external network.</text>
+<rect x="16.0" y="67.0" width="11" height="11" rx="3" fill="#2563eb"/>
+<text x="32.0" y="76.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin contact</text>
+<rect x="136.8" y="67.0" width="11" height="11" rx="3" fill="#059669"/>
+<text x="152.8" y="76.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cache reuse</text>
+<rect x="239.0" y="67.0" width="11" height="11" rx="3" fill="#0891b2"/>
+<text x="255.0" y="76.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">conditional revalidation</text>
+<rect x="421.8" y="67.0" width="11" height="11" rx="3" fill="#ea580c"/>
+<text x="437.8" y="76.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">stale reuse risk</text>
+<text x="16.0" y="103.0" font-size="14.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Three measured RFC behaviors</text>
+<text x="16.0" y="143.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Fresh max-age</text>
+<rect x="185.0" y="125.0" width="145.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="194.0" y="143.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /fresh</text>
+<text x="194.0" y="159.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 8,192 B</text>
+<rect x="355.0" y="125.0" width="145.0" height="49.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="364.0" y="143.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /fresh</text>
+<text x="364.0" y="159.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cache hit</text>
+<line x1="333.0" y1="150.0" x2="346.0" y2="150.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 346.0 146.0 L 351.0 150.0 L 346.0 154.0 Z" fill="#dbe2ea"/>
+<text x="535.0" y="141.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">One origin request total; the second response never</text>
+<text x="535.0" y="155.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">crosses the network boundary.</text>
+<text x="16.0" y="217.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Expired ETag</text>
+<rect x="185.0" y="199.0" width="145.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="194.0" y="217.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /etag</text>
+<text x="194.0" y="233.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 8,192 B</text>
+<rect x="355.0" y="199.0" width="145.0" height="49.0" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.4"/>
+<text x="364.0" y="217.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /etag</text>
+<text x="364.0" y="233.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 304 · 0 B</text>
+<line x1="333.0" y1="224.0" x2="346.0" y2="224.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 346.0 220.0 L 351.0 224.0 L 346.0 228.0 Z" fill="#dbe2ea"/>
+<text x="535.0" y="215.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">The second request still reaches the origin, but</text>
+<text x="535.0" y="229.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">sends If-None-Match: &quot;etag-v1&quot;; the 304 carries 0</text>
+<text x="535.0" y="243.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">body bytes while the client reuses 8,192 bytes.</text>
+<text x="16.0" y="293.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">no-store</text>
+<rect x="185.0" y="275.0" width="145.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="194.0" y="293.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /no-store</text>
+<text x="194.0" y="309.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 12 B</text>
+<rect x="355.0" y="275.0" width="145.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="364.0" y="293.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /no-store</text>
+<text x="364.0" y="309.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 12 B</text>
+<line x1="333.0" y1="300.0" x2="346.0" y2="300.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 346.0 296.0 L 351.0 300.0 L 346.0 304.0 Z" fill="#dbe2ea"/>
+<text x="535.0" y="291.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Both responses come from the origin: 2 requests, no</text>
+<text x="535.0" y="305.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">reusable entry.</text>
+<line x1="16" y1="346.0" x2="884" y2="346.0" stroke="#dbe2ea" stroke-width="1"/>
+<text x="16.0" y="359.0" font-size="14.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">After POST /item — the decisive divergence</text>
+<text x="16.0" y="399.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Hishel</text>
+<rect x="176.0" y="379.0" width="112.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="185.0" y="397.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /item</text>
+<text x="185.0" y="413.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 4 B</text>
+<line x1="290.0" y1="404.0" x2="301.0" y2="404.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 301.0 400.0 L 306.0 404.0 L 301.0 408.0 Z" fill="#dbe2ea"/>
+<rect x="310.0" y="379.0" width="112.0" height="49.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="319.0" y="397.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /item</text>
+<text x="319.0" y="413.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cache hit</text>
+<line x1="424.0" y1="404.0" x2="435.0" y2="404.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 435.0 400.0 L 440.0 404.0 L 435.0 408.0 Z" fill="#dbe2ea"/>
+<rect x="444.0" y="379.0" width="112.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="453.0" y="397.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">POST /item</text>
+<text x="453.0" y="413.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 7 B</text>
+<line x1="558.0" y1="404.0" x2="569.0" y2="404.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 569.0 400.0 L 574.0 404.0 L 569.0 408.0 Z" fill="#dbe2ea"/>
+<rect x="578.0" y="379.0" width="112.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="587.0" y="397.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /item</text>
+<text x="587.0" y="413.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 4 B</text>
+<text x="715.0" y="395.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">RFC invalidation: the</text>
+<text x="715.0" y="409.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">next GET is fetched</text>
+<text x="715.0" y="423.0" font-size="10.8" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">again.</text>
+<text x="16.0" y="475.0" font-size="12" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">httpx-cache</text>
+<rect x="176.0" y="455.0" width="112.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="185.0" y="473.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /item</text>
+<text x="185.0" y="489.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 4 B</text>
+<line x1="290.0" y1="480.0" x2="301.0" y2="480.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 301.0 476.0 L 306.0 480.0 L 301.0 484.0 Z" fill="#dbe2ea"/>
+<rect x="310.0" y="455.0" width="112.0" height="49.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="319.0" y="473.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /item</text>
+<text x="319.0" y="489.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cache hit</text>
+<line x1="424.0" y1="480.0" x2="435.0" y2="480.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 435.0 476.0 L 440.0 480.0 L 435.0 484.0 Z" fill="#dbe2ea"/>
+<rect x="444.0" y="455.0" width="112.0" height="49.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="453.0" y="473.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">POST /item</text>
+<text x="453.0" y="489.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">origin 200 · 7 B</text>
+<line x1="558.0" y1="480.0" x2="569.0" y2="480.0" stroke="#dbe2ea" stroke-width="1.6"/>
+<path d="M 569.0 476.0 L 574.0 480.0 L 569.0 484.0 Z" fill="#dbe2ea"/>
+<rect x="578.0" y="455.0" width="112.0" height="49.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="587.0" y="473.0" font-size="11.5" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">GET /item</text>
+<text x="587.0" y="489.0" font-size="10.4" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cache hit</text>
+<text x="715.0" y="471.0" font-size="10.8" fill="#ea580c" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">old cached GET</text>
+<text x="16.0" y="547.0" font-size="10.6" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Source: cache_lab.py and request-level JSONL, measured 2026-12-27. Order is causal sequence, not elapsed time.</text>
+</svg>

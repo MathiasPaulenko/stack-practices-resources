@@ -14,6 +14,7 @@ Este companion cumple dos funciones:
 
 - `cached_client.py` — factories copiables sync/async con `hishel`, almacenamiento SQLite, modo RFC 9111 y valores seguros para caché compartida.
 - `cache_lab.py` — harness determinista de comparación. Usa `httpx.MockTransport`, así que no necesita ningún servicio externo.
+- `make_charts.py` — genera los SVG localizados desktop/móvil desde los JSONL medidos, sin valores hardcodeados.
 - `example_sync.py` — ejemplo mínimo de hit/miss sync.
 - `example_async.py` — ejemplo mínimo de hit/miss async.
 - `example_overrides.py` — TTL por request y claves de caché por tenant.
@@ -21,8 +22,9 @@ Este companion cumple dos funciones:
 - `example_httpx_cache_delete.py` — borrado explícito de una entrada con httpx-cache.
 - `example_replay.py` — graba una vez con `httpx-cache` y luego reproduce sin tocar el transport upstream.
 - `tests/test_cached_client.py` — tests de regresión del cliente, ejemplos y resultado decisivo de la matriz.
-- `outputs/` — salidas JSON/JSONL/texto generadas por el harness.
-- `run_all.py` — regenera la matriz, ejecuta los ejemplos y después corre los tests.
+- `tests/test_make_charts.py` — tests de contrato y discriminación de datos para los SVG generados.
+- `outputs/` — salidas JSON/JSONL/texto generadas por el harness; `outputs/charts/` contiene los SVG listos para la página.
+- `run_all.py` — regenera la matriz y los SVG, ejecuta los ejemplos y después corre los tests.
 
 ## Ejecutarlo
 
@@ -37,12 +39,12 @@ python -m venv .venv
 Las líneas finales esperadas son:
 
 ```text
-.......................                                                  [100%]
-23 passed in 1.75s
+...........................                                              [100%]
+27 passed in 1.75s
 all steps passed
 ```
 
-La duración de pytest cambia según la máquina; las partes estables son `23 passed` y `all steps passed`.
+La duración de pytest cambia según la máquina; las partes estables son `27 passed` y `all steps passed`.
 
 ## Medición canónica
 
@@ -63,7 +65,7 @@ La diferencia decisiva de este harness es la invalidación por métodos unsafe. 
 - `hishel` pide el siguiente `GET /item` al origen (`get_after_post_from_cache=False`, dos GETs al origen).
 - `httpx-cache` sirve la entrada vieja (`get_after_post_from_cache=True`, un GET al origen).
 
-El resultado completo machine-readable está en `outputs/cache-matrix.json`; la evidencia por request está en `outputs/hishel-cases.jsonl` y `outputs/httpx-cache-cases.jsonl`.
+El resultado completo machine-readable está en `outputs/cache-matrix.json`; la evidencia por request está en `outputs/hishel-cases.jsonl` y `outputs/httpx-cache-cases.jsonl`. Los SVG de `outputs/charts/` se derivan de esa misma corrida.
 
 ## Prueba de CacheControl
 

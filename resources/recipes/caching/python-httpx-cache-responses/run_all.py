@@ -15,6 +15,7 @@ def run(step: str, command: list[str]) -> None:
 
 if __name__ == "__main__":
     run("cache_lab.py (measured matrix)", [sys.executable, "cache_lab.py"])
+    run("make_charts.py (localized SVG evidence)", [sys.executable, "make_charts.py"])
     run("example_sync.py", [sys.executable, "example_sync.py"])
     run("example_async.py", [sys.executable, "example_async.py"])
     run("example_replay.py", [sys.executable, "example_replay.py"])

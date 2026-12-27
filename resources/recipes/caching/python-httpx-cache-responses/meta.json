@@ -24,6 +24,7 @@
   "files": [
     "cached_client.py",
     "cache_lab.py",
+    "make_charts.py",
     "example_sync.py",
     "example_async.py",
     "example_overrides.py",
@@ -33,9 +34,14 @@
     "run_all.py",
     "requirements.txt",
     "tests/test_cached_client.py",
+    "tests/test_make_charts.py",
     "outputs/cache-matrix.json",
     "outputs/hishel-cases.jsonl",
     "outputs/httpx-cache-cases.jsonl",
+    "outputs/charts/httpx-cache-request-flow-en.svg",
+    "outputs/charts/httpx-cache-request-flow-en-mobile.svg",
+    "outputs/charts/httpx-cache-request-flow-es.svg",
+    "outputs/charts/httpx-cache-request-flow-es-mobile.svg",
     "outputs/run-log.txt",
     "README.md",
     "README.es.md"
