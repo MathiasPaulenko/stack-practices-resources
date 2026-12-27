@@ -21,7 +21,7 @@ jobs:
     outputs:
       label: ${{ steps.value.outputs.label }}
     steps:
-      - name: Wait for deterministic matrix completion order
+      - name: Stagger matrix cell completion times
         run: sleep "${{ inputs.sleep-seconds }}"
 
       - id: value

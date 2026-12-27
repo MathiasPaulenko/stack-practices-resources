@@ -31,7 +31,7 @@ Los archivos de `harness/` definen los escenarios del lado caller usados para ve
 | `contract-permissions.yml` | ¿Puede un workflow llamado ampliar permissions denegados por el caller? |
 | `contract-rerun.yml` | ¿Qué revisión del reusable usa re-run failed jobs y re-run all jobs? |
 
-Los workflows probe del lado callee viven en la raíz del repositorio porque esa es la única ubicación que GitHub Actions ejecuta. Las copias en `harness/` documentan las versiones exactas usadas por el experimento.
+Los workflows probe del lado callee viven en la raíz del repositorio porque esa es la única ubicación que GitHub Actions ejecuta. Las copias en `harness/` reflejan esas fuentes; el JSON de evidencia registra las revisiones fijadas y los intentos exactos usados por el experimento.
 
 ## Evidencia
 
@@ -44,5 +44,7 @@ Los workflows probe del lado callee viven en la raíz del repositorio porque esa
 3. Fija la referencia `uses:` a un SHA de commit de `MathiasPaulenko/stack-practices-resources`.
 4. Crea el secret sintético `CONTRACT_TOKEN` para el happy path. Para el probe de environments, crea un environment `staging` y los secrets sentinel de repository/environment descritos en el JSON de evidencia.
 5. Ejecuta el caller con `gh workflow run` e inspecciona el run con `gh run view --log`.
+
+El escenario de re-run también necesita control sobre la ref del callee. Para reproducirlo en vez de inspeccionar el run público, copia el probe a un repositorio que controles, apunta el caller a esa copia, restablece la ref al contenido v1, ejecuta el caller, avanza la ref al contenido v2 y después compara re-run failed jobs con re-run all jobs.
 
 No uses credenciales reales en este laboratorio. Los valores secretos son sentinels cuyos hashes SHA-256 están integrados en el probe de environment.

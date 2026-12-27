@@ -265,7 +265,7 @@
         "attempt 3 after re-run all jobs: 876e679, rerun probe marker v2, success"
       ],
       "finding": "Re-running only failed jobs reused the reusable workflow revision resolved in the first attempt. Re-running all jobs resolved the branch again and picked up the new revision.",
-      "reproduce": "gh workflow run 'Contract Rerun Semantics' --repo MathiasPaulenko/workflow-call-contract-consumer; gh run rerun <run-id> --failed; gh run rerun <run-id>"
+      "reproduce": "Requires control over the callee ref: reset it to the v1 content, dispatch 'Contract Rerun Semantics', move the ref to the v2 content, then run gh run rerun <run-id> --failed --repo MathiasPaulenko/workflow-call-contract-consumer and gh run rerun <run-id> --repo MathiasPaulenko/workflow-call-contract-consumer"
     }
   ]
 }

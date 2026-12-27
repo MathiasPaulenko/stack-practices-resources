@@ -61,6 +61,7 @@ def render(lang: str) -> str:
     data, attempts = load_attempts()
     labels = LABELS[lang]
     scenario = next(item for item in data["scenarios"] if item["id"] == "rerun-semantics")
+    sha_transition = f"{short_sha(attempts[0]['resolvedSha'])} → {short_sha(attempts[-1]['resolvedSha'])}"
     width, height = 980, 390
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
@@ -93,7 +94,7 @@ def render(lang: str) -> str:
             ])
     parts.extend([
         '<rect x="52" y="310" width="876" height="38" rx="8" fill="#f2f5f9"/>',
-        f'<text x="68" y="334" font-family="Arial, sans-serif" font-size="14" fill="#172033">{escape(labels["branch"])}: dc8a056 → 876e679</text>',
+        f'<text x="68" y="334" font-family="Arial, sans-serif" font-size="14" fill="#172033">{escape(labels["branch"])}: {escape(sha_transition)}</text>',
         f'<text x="32" y="{height - 18}" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">{escape(labels["source"])}</text>',
         '</svg>',
     ])
@@ -104,6 +105,7 @@ def render_mobile(lang: str) -> str:
     data, attempts = load_attempts()
     labels = LABELS[lang]
     scenario = next(item for item in data["scenarios"] if item["id"] == "rerun-semantics")
+    sha_transition = f"{short_sha(attempts[0]['resolvedSha'])} → {short_sha(attempts[-1]['resolvedSha'])}"
     width = 420
     y = 88
     cards = []
@@ -135,7 +137,7 @@ def render_mobile(lang: str) -> str:
         f'<text x="20" y="57" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">{escape(labels["run"])} {scenario["runId"]} · {escape(data["methodology"]["measuredAt"])}</text>',
         *cards,
         f'<rect x="20" y="{y - 10}" width="380" height="34" rx="8" fill="#f2f5f9"/>',
-        f'<text x="34" y="{y + 12}" font-family="Arial, sans-serif" font-size="13" fill="#172033">dc8a056 → 876e679</text>',
+        f'<text x="34" y="{y + 12}" font-family="Arial, sans-serif" font-size="13" fill="#172033">{escape(sha_transition)}</text>',
         f'<text x="20" y="{height - 10}" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">{escape(labels["source"])}</text>',
         '</svg>',
     ]

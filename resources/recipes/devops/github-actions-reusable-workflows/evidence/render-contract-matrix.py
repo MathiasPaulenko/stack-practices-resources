@@ -92,9 +92,15 @@ def load() -> dict:
     return json.loads(SOURCE.read_text(encoding="utf-8"))
 
 
+def runner_label(data: dict) -> str:
+    return data["methodology"]["runner"].split(",", 1)[0].removeprefix("GitHub-hosted ")
+
+
 def render(lang: str) -> str:
     data = load()
     labels = LABELS[lang]
+    runner = runner_label(data)
+    trigger = data["methodology"]["trigger"]
     width = 980
     row_height = 58
     top = 94
@@ -105,7 +111,7 @@ def render(lang: str) -> str:
         f'<desc id="desc">{escape(labels["measured"])} {escape(data["methodology"]["measuredAt"])}</desc>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="32" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">{escape(labels["title"])}</text>',
-        f'<text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">{escape(labels["measured"])}: {escape(data["methodology"]["measuredAt"])} · ubuntu-26.04 · workflow_dispatch</text>',
+        f'<text x="32" y="64" font-family="Arial, sans-serif" font-size="14" fill="#5c667a">{escape(labels["measured"])}: {escape(data["methodology"]["measuredAt"])} · {escape(runner)} · {escape(trigger)}</text>',
     ]
     for index, scenario in enumerate(data["scenarios"]):
         y = top + index * row_height
@@ -130,6 +136,7 @@ def render(lang: str) -> str:
 def render_mobile(lang: str) -> str:
     data = load()
     labels = LABELS[lang]
+    runner = runner_label(data)
     width = 420
     y = 86
     cards = []
@@ -158,7 +165,7 @@ def render_mobile(lang: str) -> str:
         f'<desc id="desc">{escape(labels["measured"])} {escape(data["methodology"]["measuredAt"])}</desc>',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="20" y="32" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#172033">{escape(labels["title"])}</text>',
-        f'<text x="20" y="57" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">{escape(labels["measured"])}: {escape(data["methodology"]["measuredAt"])} · ubuntu-26.04</text>',
+        f'<text x="20" y="57" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">{escape(labels["measured"])}: {escape(data["methodology"]["measuredAt"])} · {escape(runner)}</text>',
         *cards,
         f'<text x="20" y="{height - 12}" font-family="Arial, sans-serif" font-size="12" fill="#5c667a">{escape(labels["source"])}</text>',
         '</svg>',
