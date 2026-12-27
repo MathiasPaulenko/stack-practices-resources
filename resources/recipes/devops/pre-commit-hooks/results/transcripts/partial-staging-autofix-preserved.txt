@@ -1,0 +1,50 @@
+$ git commit -m test: partial staging preserved
+
+⋯ Backing up original state…
+✔ Done backing up original state (b7e308a)!
+⋯ Hiding unstaged changes to partially staged files…
+✔ Done hiding unstaged changes to partially staged files!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 1 file
+      ⋯ eslint --fix
+      ⋯ prettier --write
+
+✔ eslint --fix
+✔ prettier --write
+
+✔ Done running tasks for staged files!
+⋯ Staging changes from tasks…
+✔ Done staging changes from tasks!
+⋯ Restoring unstaged changes…
+⋯ Cleaning up temporary files…
+✔ Done cleaning up temporary files!
+[main 2c74987] test: partial staging preserved
+ 1 file changed, 5 insertions(+)
+ create mode 100644 src/format-me.js
+
+[exit 0]
+
+$ git show HEAD:src/format-me.js
+
+const value = 1;
+
+export function getValue() {
+  return value;
+}
+
+[exit 0]
+
+$ git diff -- src/format-me.js
+
+diff --git a/src/format-me.js b/src/format-me.js
+index 9aed5ca..91fe43a 100644
+--- a/src/format-me.js
++++ b/src/format-me.js
+@@ -3,3 +3,5 @@ const value = 1;
+ export function getValue() {
+   return value;
+ }
++
++// local unstaged note
+
+[exit 0]

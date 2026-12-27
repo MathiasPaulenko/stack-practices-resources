@@ -1,65 +1,54 @@
-# Pre-Commit Hooks — Runnable Examples
+# Pre-Commit Hooks — Evidence Lab
 
 Companion code for the StackPractices recipe:  
 https://stackpractices.com/recipes/pre-commit-hooks/
 
-## What's inside
+This repository is not just a set of hook snippets. It contains the disposable-repo harness used to measure how the hooks behave and what they cost.
 
-| File | Purpose |
+## Measured artifacts
+
+| Path | What it contains |
 |---|---|
-| `.pre-commit-config.yaml` | Python `pre-commit` framework with black, flake8, mypy and gitleaks |
-| `package.json` | Node setup for husky, lint-staged, simple-git-hooks and commitlint |
-| `.husky/pre-commit` | Husky v9 pre-commit hook |
-| `.lintstagedrc.js` | lint-staged config for JS/TS and JSON/Markdown/YAML |
-| `commitlint.config.js` | Conventional commit lint rules |
-| `build.gradle` | Java/Gradle Spotless formatting check |
-| `lefthook.yml` | Cross-language hook manager config |
-| `.gitattributes` | LF line endings for shell scripts |
+| Root Node files (`.husky/`, `package.json`, `.lintstagedrc.js`) | Canonical Node setup: husky 9, lint-staged 17, eslint 10, prettier 3 and commitlint 21 |
+| `.pre-commit-config.yaml` | Python pre-commit config with black, flake8, mypy and gitleaks |
+| `.pre-commit-local.yaml` | Local eslint/prettier hooks used to benchmark the pre-commit framework against the Node managers |
+| `examples/python-precommit/` | Minimal Python file used to validate the pre-commit config |
+| `examples/java-maven/` | Maven/Spotless project plus the native Git hook that runs it |
+| `lefthook.yml` / `.simple-git-hooks.json` | Alternative managers used in the benchmark |
+| `.gitattributes` | LF enforcement for shell hook scripts |
 
-## How to use
+## Evidence generated here
 
-### Python
+| Result | Contents |
+|---|---|
+| `results/edge-cases.json` | Machine-readable manifest for 13 reproduced hook scenarios |
+| `results/transcripts/*.txt` | Raw command output for setup, edge cases and artifact validation |
+| `results/benchmark.json` / `.csv` | Fifteen hyperfine rows: no hook plus four managers at 1, 5 and 50 staged files |
+| `results/hook-manager-benchmark-*.svg` | English and Spanish charts derived from `benchmark.json` |
+| `results/example-validation.json` | Pass/fail checks for the Python and Java copy-paste artifacts |
+| `visual/pre-commit-hooks-partial-staging.gif` / `.png` | VHS-generated terminal capture of the non-overlapping partial-staging run |
 
-```bash
-pip install pre-commit
-pre-commit install
-pre-commit run --all-files
-```
+Measured on 2026-12-27 on Windows 11 with Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 and hyperfine 2.0.0. The exact package versions are recorded in the JSON manifests.
 
-### Node with husky
+## Reproduce
 
-```bash
-npm install
-npx husky init
-```
-
-Replace `.husky/pre-commit` with the sample in this repo.
-
-### Node with simple-git-hooks
+Prerequisites: Node.js, Python 3, Docker, hyperfine and VHS. The scripts download pinned npm/Python packages and, for the direct gitleaks probe, the pinned gitleaks v8.30.1 binary.
 
 ```bash
-npm install
-npx simple-git-hooks
+python scripts/run_edge_cases.py
+python scripts/run_benchmark.py
+python scripts/render_benchmark_chart.py
+python scripts/run_example_validation.py
+python scripts/render_visual_evidence.py
 ```
 
-### Java with Gradle
+The benchmark takes several minutes because each manager/file-count pair uses one cold observation, two warmups and seven measured commits. Everything disposable is written under `scratch/`; committed evidence is written under `results/` and `visual/`.
 
-```bash
-./gradlew spotlessCheck
-# To fix formatting:
-# ./gradlew spotlessApply
-```
+## Reading the numbers
 
-### Cross-language with lefthook
+The `no-hook` rows measure plain `git commit` with hooks disabled. The other rows measure the total commit time when the same eslint/prettier workload runs through each manager. Treat the difference as the cost of that exact workload on this machine, not as a universal constant. A different linter, repository size or operating system can move the absolute numbers.
 
-```bash
-lefthook install
-lefthook run pre-commit
-```
-
-## Do not commit directly to `.git/hooks`
-
-The hook scripts themselves live in `.git/hooks/` and are not tracked. The configuration files in this repo are tracked and used by the tools above to install the hooks automatically.
+The AWS-looking key in the gitleaks fixture is synthetic. It exists only to prove that staged secret scanning exits non-zero.
 
 ## License
 

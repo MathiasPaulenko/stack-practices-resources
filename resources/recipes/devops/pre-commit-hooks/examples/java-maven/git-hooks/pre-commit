@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -x ./mvnw ]; then
+  ./mvnw -q spotless:check
+else
+  mvn -q spotless:check
+fi

@@ -1,0 +1,11 @@
+$ npx tsc --noEmit
+
+caller.ts(3,13): error TS2345: Argument of type 'null' is not assignable to parameter of type 'string'.
+
+[exit 2]
+
+$ npx tsc --noEmit caller.ts
+
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+
+[exit 1]

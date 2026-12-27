@@ -1,0 +1,14 @@
+$ docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/crlf-crlf:/work node:20 sh -lc cd /work && git init -q && git config user.email lab@example.com && git config user.name HookLab && chmod +x hooks/pre-commit && git config core.hooksPath hooks && echo x > a.txt && git add a.txt && git commit -m test
+
+fatal: cannot run hooks/pre-commit: No such file or directory
+
+[exit 1]
+
+$ docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/crlf-lf:/work node:20 sh -lc cd /work && git init -q && git config user.email lab@example.com && git config user.name HookLab && chmod +x hooks/pre-commit && git config core.hooksPath hooks && echo x > a.txt && git add a.txt && git commit -m test
+
+hook ran
+[master (root-commit) 9ff5c73] test
+ 1 file changed, 1 insertion(+)
+ create mode 100644 a.txt
+
+[exit 0]

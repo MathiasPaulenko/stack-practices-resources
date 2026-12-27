@@ -1,0 +1,28 @@
+$ git commit -m bad message
+
+⋯ Backing up original state…
+✔ Done backing up original state (3005188)!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 1 file
+      ⋯ eslint --fix
+      ⋯ prettier --write
+
+✔ eslint --fix
+✔ prettier --write
+
+✔ Done running tasks for staged files!
+⋯ Staging changes from tasks…
+✔ Done staging changes from tasks!
+⋯ Cleaning up temporary files…
+✔ Done cleaning up temporary files!
+[90m⧗[39m   --- input ---
+[1mbad message[22m
+[31m✖[39m   subject may not be empty [90m[subject-empty][39m
+[31m✖[39m   type may not be empty [90m[type-empty][39m
+
+[1m[31m✖[39m   found 2 problems, 0 warnings[22m
+ⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint
+
+husky - commit-msg script failed (code 1)
+
+[exit 1]

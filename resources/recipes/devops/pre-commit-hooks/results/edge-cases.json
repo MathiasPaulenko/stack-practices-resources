@@ -1,0 +1,155 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-27",
+    "os": "Windows-11-10.0.26300-SP0",
+    "workspace": "Disposable Git repositories generated under the companion scratch/ directory. Outputs are raw command transcripts; no terminal output was typed by hand.",
+    "gitleaks": "v8.30.1 pinned release binary; the AWS-looking key in the fixture is synthetic and never valid."
+  },
+  "versions": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "git": "2.56.0.windows.4",
+    "python": "3.15.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "typescript": "7.1.2",
+    "commitlintCli": "21.3.0"
+  },
+  "setupTranscript": "node-setup.txt",
+  "scenarios": [
+    {
+      "name": "lint-error-blocks-commit",
+      "transcript": "lint-error-blocks-commit.txt",
+      "checks": {
+        "commit rejected": true,
+        "head unchanged": true,
+        "eslint reported unused variable": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "fixed-file-commit-passes",
+      "transcript": "fixed-file-commit-passes.txt",
+      "checks": {
+        "commit accepted": true,
+        "head advanced": true,
+        "lint-staged staged task fixes": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "partial-staging-autofix-preserved",
+      "transcript": "partial-staging-autofix-preserved.txt",
+      "checks": {
+        "commit accepted": true,
+        "unstaged changes hidden": true,
+        "formatter output committed": true,
+        "unstaged note not committed": true,
+        "unstaged note restored": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "partial-staging-autofix-conflict",
+      "transcript": "partial-staging-autofix-conflict.txt",
+      "checks": {
+        "commit rejected": true,
+        "restore failure shown": true,
+        "head unchanged": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "filename-with-spaces",
+      "transcript": "filename-with-spaces.txt",
+      "checks": {
+        "commit accepted": true,
+        "spaced filename committed": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "no-verify-bypass",
+      "transcript": "no-verify-bypass.txt",
+      "checks": {
+        "commit accepted": true,
+        "lint-staged did not run": true,
+        "bad content committed": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "commitlint-blocks-message",
+      "transcript": "commitlint-blocks-message.txt",
+      "checks": {
+        "commit rejected": true,
+        "head unchanged": true,
+        "commitlint type error": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "production-install-prepare",
+      "transcript": "production-install-prepare.txt",
+      "checks": {
+        "plain production install fails": true,
+        "husky zero does not fix missing binary": true,
+        "ignore scripts succeeds": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "typescript-file-argument-trap",
+      "transcript": "typescript-file-argument-trap.txt",
+      "checks": {
+        "project run catches null": true,
+        "filename form errors before checking": true,
+        "filename form exit nonzero": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "crlf-hook-linux",
+      "transcript": "crlf-hook-linux.txt",
+      "checks": {
+        "crlf hook fails": true,
+        "crlf failure is cannot run": true,
+        "lf hook passes": true,
+        "lf hook output visible": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "gitleaks-staged-secret",
+      "transcript": "gitleaks-staged-secret.txt",
+      "checks": {
+        "scan exit nonzero": true,
+        "leak reported": true,
+        "rule identified": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "lefthook-autofix-not-staged",
+      "transcript": "lefthook-autofix-not-staged.txt",
+      "checks": {
+        "commit accepted": true,
+        "prettier ran": true,
+        "commit kept unformatted text": true,
+        "working tree has formatted fix": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "lefthook-stage-fixed",
+      "transcript": "lefthook-stage-fixed.txt",
+      "checks": {
+        "commit accepted": true,
+        "commit contains formatted fix": true
+      },
+      "status": "passed"
+    }
+  ]
+}

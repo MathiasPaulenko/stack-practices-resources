@@ -1,0 +1,38 @@
+$ npm ci --omit=dev --no-audit --no-fund
+
+
+> pre-commit-hooks-husky-example@1.0.0 prepare
+> husky
+
+"husky" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+npm error code 1
+npm error path D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\prod-install-plain
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c husky
+npm error A complete log of this run can be found in: C:\Users\mathi\AppData\Local\npm-cache\_logs\2026-12-27T13_38_53_829Z-debug-0.log
+
+[exit 1]
+
+$ HUSKY=0 npm ci --omit=dev --no-audit --no-fund
+
+
+> pre-commit-hooks-husky-example@1.0.0 prepare
+> husky
+
+"husky" no se reconoce como un comando interno o externo,
+programa o archivo por lotes ejecutable.
+npm error code 1
+npm error path D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\prod-install-husky-zero
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c husky
+npm error A complete log of this run can be found in: C:\Users\mathi\AppData\Local\npm-cache\_logs\2026-12-27T13_38_54_823Z-debug-0.log
+
+[exit 1]
+
+$ npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+
+up to date in 471ms
+
+[exit 0]

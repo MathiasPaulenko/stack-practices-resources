@@ -1,0 +1,7 @@
+$ git commit --no-verify -m test: bypass hook
+
+[main 5c351de] test: bypass hook
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/bypass.js
+
+[exit 0]

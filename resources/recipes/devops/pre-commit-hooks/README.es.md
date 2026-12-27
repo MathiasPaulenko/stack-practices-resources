@@ -1,65 +1,54 @@
-# Pre-Commit Hooks — Ejemplos Ejecutables
+# Pre-Commit Hooks — Laboratorio de evidencia
 
 Código companion de la receta de StackPractices:  
 https://stackpractices.com/es/recipes/pre-commit-hooks/
 
-## Contenido
+Este repositorio no es solo una colección de snippets. Contiene el harness de repositorios descartables usado para medir cómo se comportan los hooks y cuánto cuestan.
 
-| Archivo | Propósito |
+## Artefactos medidos
+
+| Ruta | Qué contiene |
 |---|---|
-| `.pre-commit-config.yaml` | Framework `pre-commit` de Python con black, flake8, mypy y gitleaks |
-| `package.json` | Configuración Node para husky, lint-staged, simple-git-hooks y commitlint |
-| `.husky/pre-commit` | Hook pre-commit de Husky v9 |
-| `.lintstagedrc.js` | Config de lint-staged para JS/TS y JSON/Markdown/YAML |
-| `commitlint.config.js` | Reglas de conventional commits |
-| `build.gradle` | Verificación de formateo Spotless para Java/Gradle |
-| `lefthook.yml` | Config del gestor de hooks multi-lenguaje |
-| `.gitattributes` | Finales de línea LF para scripts shell |
+| Archivos Node de la raíz (`.husky/`, `package.json`, `.lintstagedrc.js`) | Setup canónico de Node: husky 9, lint-staged 17, eslint 10, prettier 3 y commitlint 21 |
+| `.pre-commit-config.yaml` | Configuración Python de pre-commit con black, flake8, mypy y gitleaks |
+| `.pre-commit-local.yaml` | Hooks locales de eslint/prettier usados para benchmarkar el framework pre-commit contra los gestores Node |
+| `examples/python-precommit/` | Archivo Python mínimo usado para validar la configuración de pre-commit |
+| `examples/java-maven/` | Proyecto Maven/Spotless más el hook nativo de Git que lo ejecuta |
+| `lefthook.yml` / `.simple-git-hooks.json` | Gestores alternativos usados en el benchmark |
+| `.gitattributes` | Imposición de LF para scripts shell de hooks |
 
-## Cómo usar
+## Evidencia generada aquí
 
-### Python
+| Resultado | Contenido |
+|---|---|
+| `results/edge-cases.json` | Manifiesto legible por máquina de 13 escenarios reproducidos |
+| `results/transcripts/*.txt` | Salida cruda de comandos para setup, edge cases y validación de artefactos |
+| `results/benchmark.json` / `.csv` | Quince filas de hyperfine: sin hook más cuatro gestores con 1, 5 y 50 archivos en stage |
+| `results/hook-manager-benchmark-*.svg` | Gráficos en inglés y español derivados de `benchmark.json` |
+| `results/example-validation.json` | Checks de éxito y fallo para los artefactos copiables de Python y Java |
+| `visual/pre-commit-hooks-partial-staging.gif` / `.png` | Captura de terminal generada con VHS para la corrida de partial staging sin solapamiento |
 
-```bash
-pip install pre-commit
-pre-commit install
-pre-commit run --all-files
-```
+Medido el 2026-12-27 en Windows 11 con Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 y hyperfine 2.0.0. Las versiones exactas de los paquetes quedan registradas en los manifiestos JSON.
 
-### Node con husky
+## Reproducir
 
-```bash
-npm install
-npx husky init
-```
-
-Reemplazá `.husky/pre-commit` con el ejemplo de este repo.
-
-### Node con simple-git-hooks
+Prerrequisitos: Node.js, Python 3, Docker, hyperfine y VHS. Los scripts descargan paquetes npm/Python fijados y, para la prueba directa de gitleaks, el binario v8.30.1 también fijado.
 
 ```bash
-npm install
-npx simple-git-hooks
+python scripts/run_edge_cases.py
+python scripts/run_benchmark.py
+python scripts/render_benchmark_chart.py
+python scripts/run_example_validation.py
+python scripts/render_visual_evidence.py
 ```
 
-### Java con Gradle
+El benchmark tarda varios minutos porque usa una observación cold, dos calentamientos y siete commits medidos para cada combinación de gestor y cantidad de archivos. Todo lo descartable se escribe en `scratch/`; la evidencia publicada queda en `results/` y `visual/`.
 
-```bash
-./gradlew spotlessCheck
-# Para corregir el formateo:
-# ./gradlew spotlessApply
-```
+## Cómo leer los números
 
-### Multi-lenguaje con lefthook
+Las filas `no-hook` miden un `git commit` normal con los hooks deshabilitados. Las demás filas miden el tiempo total del commit cuando la misma carga de eslint/prettier pasa por cada gestor. Interpretá la diferencia como el costo de esa carga exacta en esta máquina, no como una constante universal. Otro linter, otro tamaño de repo u otro sistema operativo puede mover los números absolutos.
 
-```bash
-lefthook install
-lefthook run pre-commit
-```
-
-## No hagas commit directamente en `.git/hooks`
-
-Los scripts de hook mismos viven en `.git/hooks/` y no se rastrean. Los archivos de configuración de este repo sí están rastreados y se usan con las herramientas de arriba para instalar los hooks automáticamente.
+La clave parecida a AWS del fixture de gitleaks es sintética. Existe solo para demostrar que el escaneo de secretos en stage termina con código distinto de cero.
 
 ## Licencia
 

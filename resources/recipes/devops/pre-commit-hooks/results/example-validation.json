@@ -1,0 +1,34 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-27",
+    "os": "Windows-11-10.0.26300-SP0",
+    "scope": "Copy-paste artifacts validated in clean scratch copies. Java runs in the pinned Maven/Temurin container already used by the lab; Python pre-commit uses a pinned pre-commit installation and the pinned gitleaks binary."
+  },
+  "validations": [
+    {
+      "name": "python-precommit-run",
+      "transcript": "python-precommit-run.txt",
+      "checks": {
+        "run succeeds": true,
+        "black passed": true,
+        "flake8 passed": true,
+        "mypy passed": true
+      }
+    },
+    {
+      "name": "java-spotless-check-pass",
+      "transcript": "java-spotless-check-pass.txt",
+      "checks": {
+        "formatted example passes": true
+      }
+    },
+    {
+      "name": "java-spotless-check-fail",
+      "transcript": "java-spotless-check-fail.txt",
+      "checks": {
+        "bad formatting fails": true,
+        "spotless reports violation": true
+      }
+    }
+  ]
+}

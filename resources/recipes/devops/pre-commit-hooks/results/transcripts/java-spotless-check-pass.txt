@@ -1,0 +1,5 @@
+$ docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/java-spotless-pass:/work -w /work maven:3.9.11-eclipse-temurin-21 sh -lc mvn -q spotless:check
+
+
+
+[exit 0]

@@ -1,0 +1,30 @@
+$ git commit -m test: filename spaces
+
+⋯ Backing up original state…
+✔ Done backing up original state (e0c265c)!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 1 file
+      ⋯ eslint --fix
+      ⋯ prettier --write
+
+✔ eslint --fix
+✔ prettier --write
+
+✔ Done running tasks for staged files!
+⋯ Staging changes from tasks…
+✔ Done staging changes from tasks!
+⋯ Cleaning up temporary files…
+✔ Done cleaning up temporary files!
+[main 01d21da] test: filename spaces
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/file with spaces.js
+
+[exit 0]
+
+$ git show --name-only --format=%h HEAD
+
+01d21da
+
+src/file with spaces.js
+
+[exit 0]

@@ -1,15 +1,11 @@
 pre-commit:
-  commands:
-    lint-js:
-      glob: "*.{js,ts}"
-      run: npx eslint {staged_files}
-    lint-py:
-      glob: "*.py"
-      run: pre-commit run --files {staged_files}
-    check-secrets:
-      run: gitleaks protect --staged
-
-commit-msg:
-  commands:
-    commitlint:
-      run: npx --no-install commitlint --edit {1}
+  parallel: false
+  jobs:
+    - name: eslint
+      glob: "*.{js,mjs,cjs}"
+      run: npx eslint --fix {staged_files}
+      stage_fixed: true
+    - name: prettier
+      glob: "*.{js,mjs,cjs}"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true

@@ -1,0 +1,45 @@
+$ npm ci --no-audit --no-fund
+
+
+> pre-commit-hooks-husky-example@1.0.0 prepare
+> husky
+
+
+added 155 packages in 4s
+
+[exit 0]
+
+$ git commit -m chore: baseline
+
+⚠ Skipping backup because there’s no initial commit yet. This might result in data loss.
+
+⋯ Preparing lint-staged…
+✔ Done preparing lint-staged!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 3 files
+      ⋯ eslint --fix
+      ⋯ prettier --write
+    *.{json,md,yaml,yml} — 3 files
+      ⋯ prettier --write
+
+✔ prettier --write
+✔ eslint --fix
+✔ prettier --write
+
+✔ Done running tasks for staged files!
+⋯ Staging changes from tasks…
+✔ Done staging changes from tasks!
+[main (root-commit) 91bd397] chore: baseline
+ 10 files changed, 2481 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 .husky/commit-msg
+ create mode 100644 .husky/pre-commit
+ create mode 100644 .lintstagedrc.js
+ create mode 100644 .prettierrc.json
+ create mode 100644 commitlint.config.js
+ create mode 100644 eslint.config.js
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+
+[exit 0]

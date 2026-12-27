@@ -1,0 +1,23 @@
+$ docker run --rm -v D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/java-spotless-fail:/work -w /work maven:3.9.11-eclipse-temurin-21 sh -lc mvn -q spotless:check
+
+[ERROR] Failed to execute goal com.diffplug.spotless:spotless-maven-plugin:3.12.0:check (default-cli) on project precommit-hooks-java-example: The following files had format violations:
+[ERROR]     src/main/java/com/stackpractices/App.java
+[ERROR]         @@ -1,5 +1,7 @@
+[ERROR]          package·com.stackpractices;
+[ERROR]          
+[ERROR]          public·class·App·{
+[ERROR]         -··public·static·void·main(String[]·args)·{System.out.println("bad·format");}
+[ERROR]         +··public·static·void·main(String[]·args)·{
+[ERROR]         +····System.out.println("bad·format");
+[ERROR]         +··}
+[ERROR]          }
+[ERROR] Run 'mvn spotless:apply' to fix these violations.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+
+[exit 1]

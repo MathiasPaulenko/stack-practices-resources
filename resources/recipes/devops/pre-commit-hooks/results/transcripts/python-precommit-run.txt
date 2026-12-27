@@ -1,0 +1,12 @@
+$ D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\example-venv\Scripts\pre-commit.exe run --all-files
+
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...............................................................Passed
+check for added large files..............................................Passed
+black....................................................................Passed
+flake8...................................................................Passed
+mypy.....................................................................Passed
+Detect hardcoded secrets.................................................Passed
+
+[exit 0]

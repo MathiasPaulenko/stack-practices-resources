@@ -1,9 +1,8 @@
-# Sample .pre-commit-config.yaml for Python and JavaScript projects.
 # Install with: pip install pre-commit && pre-commit install
 # Run manually with: pre-commit run --all-files
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -12,24 +11,24 @@ repos:
         args: ["--maxkb=500"]
 
   - repo: https://github.com/psf/black
-    rev: 25.1.0
+    rev: 26.12.0
     hooks:
       - id: black
-        language_version: python3.12
 
   - repo: https://github.com/PyCQA/flake8
-    rev: 7.1.2
+    rev: 7.5.0
     hooks:
       - id: flake8
         args: ["--max-line-length=100"]
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.15.0
+    rev: v2.5.0
     hooks:
       - id: mypy
         additional_dependencies: [types-requests]
 
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.21.2
+    rev: v8.30.1
     hooks:
-      - id: gitleaks
+      - id: gitleaks-system
+        pass_filenames: false
