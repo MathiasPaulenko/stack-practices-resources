@@ -165,10 +165,15 @@ def first_failure(output: str) -> str:
     return "(no failure line captured)"
 
 
+def paint(text: str, code: str, enabled: bool) -> str:
+    return f"[{code}m{text}[0m" if enabled else text
+
+
 def main() -> int:
+    color = sys.stdout.isatty()
     print(f"Targeted mutation run — {len(MUTANTS)} mutants, one per experiment")
-    print(f"Source under mutation: {SOURCE}")
-    print(f"Test suite: {TESTS}")
+    print(f"Source under mutation: python/{SOURCE.name}")
+    print(f"Test suite: python/{TESTS.name}")
     print()
 
     killed, survivors, errors = [], [], []
@@ -181,8 +186,12 @@ def main() -> int:
                 errors.append((mutant, str(exc)))
                 print(f"{mutant.mutant_id}  ERROR    {exc}")
                 continue
-        detail = "" if verdict == "SURVIVOR" else f"  ({first_failure(output)[:70]})"
-        print(f"{mutant.mutant_id}  {verdict:<9} {mutant.description}{detail}")
+        detail = ""
+        if verdict != "SURVIVOR" and "--verbose" in sys.argv:
+            detail = f"  ({first_failure(output)[:70]})"
+        padded = f"{verdict:<9}"
+        colored = paint(padded, "32" if verdict == "KILLED" else "33", color)
+        print(f"{mutant.mutant_id}  {colored} {mutant.description}{detail}")
         rows.append((mutant, verdict))
         (survivors if verdict == "SURVIVOR" else killed).append(mutant)
 

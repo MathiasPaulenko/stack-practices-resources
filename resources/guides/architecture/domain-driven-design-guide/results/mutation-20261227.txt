@@ -2,25 +2,26 @@ Targeted mutation run transcript — 2026-12-27
 Harness: mutation/run_mutation.py (hand-written mutants, one per invariant)
 Note: mutmut 3.x cannot parse Python 3.15 sources — its mutant-generation
 worker dies in parso reproducibly, even with --max-children 1. The curated
-harness maps each mutant 1:1 to a documented invariant instead.
+harness maps each mutant 1:1 to a documented invariant instead. Output lines
+are compact by design; --verbose appends the catching test per mutant.
 
 Targeted mutation run — 15 mutants, one per experiment
-Source under mutation: D:\Proyectos\codigo\stack-practices-resources\resources\guides\architecture\domain-driven-design-guide\python\order_aggregate.py
-Test suite: D:\Proyectos\codigo\stack-practices-resources\resources\guides\architecture\domain-driven-design-guide\python\test_order_aggregate.py
+Source under mutation: python/order_aggregate.py
+Test suite: python/test_order_aggregate.py
 
-M01  KILLED    drop the status guard in add_line  (FAILED test_order_aggregate.py::test_cannot_add_line_to_confirmed_orde)
-M02  KILLED    accept CONFIRMED and reject PENDING (inverted guard)  (FAILED test_order_aggregate.py::test_cannot_add_line_to_confirmed_orde)
-M03  KILLED    invert the max-lines comparison  (FAILED test_order_aggregate.py::test_cannot_add_line_to_confirmed_orde)
-M04  KILLED    accept zero quantity (boundary slipped by one)  (FAILED test_order_aggregate.py::test_zero_quantity_rejected - Failed: )
-M05  KILLED    drop the currency consistency check in add_line  (FAILED test_order_aggregate.py::test_mixed_currency_lines_rejected - F)
-M06  KILLED    drop the currency check in Money.add  (FAILED test_order_aggregate.py::test_money_add_across_currencies_rejec)
+M01  KILLED    drop the status guard in add_line
+M02  KILLED    accept CONFIRMED and reject PENDING (inverted guard)
+M03  KILLED    invert the max-lines comparison
+M04  KILLED    accept zero quantity (boundary slipped by one)
+M05  KILLED    drop the currency consistency check in add_line
+M06  KILLED    drop the currency check in Money.add
 M07  SURVIVOR  drop the empty-order guard
-M08  KILLED    invert the total sign check  (FAILED test_order_aggregate.py::test_cannot_add_line_to_confirmed_orde)
-M09  KILLED    confirm registers the event on a throwaway list  (FAILED test_order_aggregate.py::test_confirm_publishes_order_confirmed)
-M10  KILLED    pull_events returns events without draining  (FAILED test_order_aggregate.py::test_pull_events_drains_exactly_once -)
-M11  KILLED    drop the cancel guard  (FAILED test_order_aggregate.py::test_cannot_cancel_confirmed_order - F)
-M12  KILLED    total() ignores every line after the first  (FAILED test_order_aggregate.py::test_confirm_publishes_order_confirmed)
-M13  KILLED    raise the wrong exception type for confirmed-order modification  (FAILED test_order_aggregate.py::test_cannot_add_line_to_confirmed_orde)
+M08  KILLED    invert the total sign check
+M09  KILLED    confirm registers the event on a throwaway list
+M10  KILLED    pull_events returns events without draining
+M11  KILLED    drop the cancel guard
+M12  KILLED    total() ignores every line after the first
+M13  KILLED    raise the wrong exception type for confirmed-order modification
 M14  SURVIVOR  change only the message text, keep the type
 M15  SURVIVOR  confirmed_at loses its timezone
 
