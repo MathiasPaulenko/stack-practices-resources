@@ -72,7 +72,7 @@ def analyze_repo(root: Path, spec: dict) -> dict:
         "domain_test_files": len(domain_tests),
         "domain_test_share_pct": round(100 * len(domain_tests) / len(tests), 1) if tests else 0,
         "event_files": name_matches(domain, "event"),
-        "rule_files": name_matches(domain, "rule") + in_rules_dir(domain),
+        "rule_files": len([f for f in domain if "rule" in f.stem.lower() or "rules" in [p.lower() for p in f.parent.parts]]),
         "invariant_location": spec["invariant_location"],
         "enforcement_style": spec["enforcement_style"],
         "boundary_mechanism": spec["boundary_mechanism"],

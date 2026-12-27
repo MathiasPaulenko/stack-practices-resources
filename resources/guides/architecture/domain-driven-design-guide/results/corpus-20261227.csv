@@ -1,6 +1,6 @@
 repo,commit,language,architecture,source_files,source_loc,domain_files,domain_loc,domain_share_pct,test_files,domain_test_files,domain_test_share_pct,event_files,rule_files,invariant_location,enforcement_style,boundary_mechanism,invariant_tests
 dotnet/eShop,f75cb1d7f5,C#,microservices,497,23155,22,663,2.9,50,3,6.0,7,0,aggregate-methods,exception-guards,service-per-context,True
-kgrzybek/modular-monolith-with-ddd,91c8ef24b4,C#,modular-monolith,918,32977,214,5965,18.1,136,33,24.3,60,98,aggregate-methods,explicit-rule-objects,project-per-module,True
+kgrzybek/modular-monolith-with-ddd,91c8ef24b4,C#,modular-monolith,918,32977,214,5965,18.1,136,33,24.3,60,49,aggregate-methods,explicit-rule-objects,project-per-module,True
 citerus/dddsample-core,d8b896254e,Java,layered-monolith,94,6083,36,2570,42.2,51,16,31.4,5,0,aggregate-methods,exception-guards,package-structure,True
 VaughnVernon/IDDD_Samples,9b27b11773,Java,modular-monolith,298,27901,172,15629,56.0,72,34,47.2,0,0,aggregate-methods,assertion-concerns,gradle-module-per-context,True
 Sairyss/domain-driven-hexagon,5c2d15a7e2,TypeScript,hexagonal-modular,82,2746,11,314,11.4,10,0,0.0,5,0,aggregate-methods,result-types-and-repo-validation,folder-modules,partial

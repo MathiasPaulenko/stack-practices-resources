@@ -27,11 +27,14 @@ Backs the claims in: "What 2,502 repositories reveal about real DDD".
 
 Backs the claims in: "Where domain models erode".
 
-### Springer industrial DDD refactoring case (2023)
+### Özkan, Babur & van den Brand — "Refactoring with domain-driven design in an industrial context" (Empirical Software Engineering 28(4):94, 2023)
 
-- Industrial report of refactoring a legacy system with DDD patterns;
-  evidence that incremental adoption in brownfield systems is practiced
-  and documented, not just theorized.
+- https://link.springer.com/article/10.1007/s10664-023-10310-1 (open access)
+- Action research inside a real product team: legacy system refactored
+  along DDD principles, maintainability acceptance measured via mTAM
+  (overall score 84 — "acceptable/good" on their scales).
+- Evidence that incremental adoption in brownfield systems is practiced
+  and measured, not just theorized.
 
 Backs the claims in: "Adopting DDD without a rewrite".
 
