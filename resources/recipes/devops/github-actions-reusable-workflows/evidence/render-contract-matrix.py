@@ -54,32 +54,6 @@ SCENARIO_NAMES = {
     },
 }
 
-FINDINGS = {
-    "en": {
-        "happy-path": "Inputs and the secret crossed; caller env did not. Checkout used the consumer repo.",
-        "missing-required-input": "Validation failed before any runner job: required input app-name was absent.",
-        "wrong-input-type": "The string 'yes' was rejected for a boolean input before startup.",
-        "secret-omitted": "A missing required secret mapping is caller-side validation failure.",
-        "secret-empty": "A mapped but unresolved secret passed validation and arrived empty at runtime.",
-        "environment-secrets": "staging overrode the repository secret; the non-environment job missed the env-only secret.",
-        "matrix-output-aggregation": "fast won this run, slow won another; the empty final cell never erased either value.",
-        "permissions-narrowing": "The callee could not upgrade actions:none to actions:read; validation failed.",
-        "rerun-semantics": "Re-run failed kept the original SHA; re-run all resolved the moved branch again.",
-    },
-    "es": {
-        "happy-path": "Inputs y secret cruzaron; el env del caller no. Checkout usó el repo consumer.",
-        "missing-required-input": "La validación falló antes de crear jobs: faltaba el input obligatorio app-name.",
-        "wrong-input-type": "El string 'yes' fue rechazado para un input boolean antes del startup.",
-        "secret-omitted": "Un mapping obligatorio ausente es un fallo de validación del caller.",
-        "secret-empty": "Un secret mapeado pero sin resolver pasó validación y llegó vacío en runtime.",
-        "environment-secrets": "staging pisó el secret del repo; el job sin environment no tuvo el secret env-only.",
-        "matrix-output-aggregation": "fast ganó este run y slow otro; la celda vacía final nunca borró el valor.",
-        "permissions-narrowing": "El callee no pudo subir de actions:none a actions:read; falló la validación.",
-        "rerun-semantics": "Re-run failed conservó el SHA original; re-run all resolvió otra vez la rama movida.",
-    },
-}
-
-
 def color_for(conclusion: str) -> tuple[str, str]:
     if conclusion == "success":
         return "#188038", "#e8f5ec"
@@ -124,7 +98,7 @@ def render(lang: str) -> str:
             f'<text x="48" y="{y + 38}" font-family="Consolas, monospace" font-size="12" fill="#5c667a">{escape(labels["run"])} {scenario["runId"]}</text>',
             f'<rect x="210" y="{y + 10}" width="{status_width}" height="25" rx="12.5" fill="{color}"/>',
             f'<text x="{210 + status_width / 2}" y="{y + 27}" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">{escape(labels[conclusion])}</text>',
-            f'<text x="335" y="{y + 29}" font-family="Arial, sans-serif" font-size="14" fill="#172033">{escape(FINDINGS[lang][scenario["id"]])}</text>',
+            f'<text x="335" y="{y + 29}" font-family="Arial, sans-serif" font-size="14" fill="#172033">{escape(scenario["visual"][lang])}</text>',
         ])
     parts.extend([
         f'<text x="32" y="{height - 20}" font-family="Arial, sans-serif" font-size="13" fill="#5c667a">{escape(labels["source"])}</text>',
@@ -143,7 +117,7 @@ def render_mobile(lang: str) -> str:
     for scenario in data["scenarios"]:
         conclusion = scenario["conclusion"]
         color, soft = color_for(conclusion)
-        lines = textwrap.wrap(FINDINGS[lang][scenario["id"]], width=39) or [""]
+        lines = textwrap.wrap(scenario["visual"][lang], width=39) or [""]
         card_height = 69 + len(lines) * 19
         row = [
             f'<rect x="20" y="{y}" width="380" height="{card_height}" rx="8" fill="{soft}"/>',
