@@ -48,6 +48,17 @@ TEXT = {
         "legend_fail": "failure",
         "legend_success": "success",
         "legend_cancel": "cancellation/cleanup",
+        "legend_zombie": "running after cancel (swallowed)",
+        "legend_orphan": "detached (outlives the group)",
+        "c_title": "Cancellation is a contract — three measurements",
+        "c_subtitle": "Same harness, same measured run on Python {python}. Shared clock across the three panels.",
+        "c_panel_a": "async cleanup is awaited",
+        "c_panel_b": "swallowing the cancel delays the whole group",
+        "c_panel_c": "shield detaches the work instead of saving it",
+        "c_note_a": "failure at {f:.0f} ms, but the caller only leaves at {x:.0f} ms — the group paid 200 ms of cleanup",
+        "c_note_b": "the failure was instant; the exit moved to {x:.0f} ms because bad-citizen ignored the cancel",
+        "c_note_c": "the group exited at {x:.0f} ms — the shielded inner kept running until {i:.0f} ms with no owner",
+        "c_source": "Source: fanout_lab.py scenarios taskgroup-cleanup-cost, taskgroup-cancel-resistant and taskgroup-shield-detaches, measured {date}. Harness and JSONL events in this repository.",
     },
     "es": {
         "title": "Un fallo, dos aftermaths de fan-out muy distintos",
@@ -67,6 +78,17 @@ TEXT = {
         "legend_fail": "fallo",
         "legend_success": "éxito",
         "legend_cancel": "cancelación/cleanup",
+        "legend_zombie": "ejecutando tras cancelar (tragada)",
+        "legend_orphan": "desacoplado (sobrevive al grupo)",
+        "c_title": "La cancelación es un contrato — tres mediciones",
+        "c_subtitle": "Mismo harness, misma corrida medida en Python {python}. Reloj compartido en los tres paneles.",
+        "c_panel_a": "el cleanup asíncrono se espera",
+        "c_panel_b": "tragar la cancelación retrasa al grupo entero",
+        "c_panel_c": "shield desacopla el trabajo en vez de salvarlo",
+        "c_note_a": "fallo a los {f:.0f} ms, pero el caller solo sale a los {x:.0f} ms — el grupo pagó 200 ms de cleanup",
+        "c_note_b": "el fallo fue instantáneo; la salida se movió a {x:.0f} ms porque bad-citizen ignoró la cancelación",
+        "c_note_c": "el grupo salió a los {x:.0f} ms — el inner protegido siguió hasta los {i:.0f} ms sin dueño",
+        "c_source": "Fuente: escenarios taskgroup-cleanup-cost, taskgroup-cancel-resistant y taskgroup-shield-detaches de fanout_lab.py, medido el {date}. Harness y eventos JSONL en este repositorio.",
     },
 }
 
@@ -79,6 +101,11 @@ TASK_LABELS = {
         "fail-a": "fail-a (raises ValueError)",
         "fail-b": "fail-b (raises KeyError)",
         "innocent-slow": "innocent-slow (async cleanup)",
+        "quick-fail": "quick-fail (raises RuntimeError)",
+        "cleanup-child": "cleanup-child (200 ms cleanup)",
+        "bad-citizen": "bad-citizen (swallows cancel)",
+        "shielded-child": "shielded-child",
+        "shielded-inner": "shielded-inner (detached)",
     },
     "es": {
         "fast-fail": "fast-fail (lanza ValueError)",
@@ -88,6 +115,11 @@ TASK_LABELS = {
         "fail-a": "fail-a (lanza ValueError)",
         "fail-b": "fail-b (lanza KeyError)",
         "innocent-slow": "innocent-slow (cleanup asíncrono)",
+        "quick-fail": "quick-fail (lanza RuntimeError)",
+        "cleanup-child": "cleanup-child (cleanup de 200 ms)",
+        "bad-citizen": "bad-citizen (traga la cancelación)",
+        "shielded-child": "shielded-child",
+        "shielded-inner": "shielded-inner (desacoplado)",
     },
 }
 
@@ -333,6 +365,224 @@ def render(lang: str, mobile: bool) -> str:
     )
 
 
+def load_summaries() -> dict:
+    matrix = json.loads((OUTPUT_DIR / "fanout-matrix.json").read_text(encoding="utf-8"))
+    return matrix["scenario_summaries"]
+
+
+def render_cancellation(lang: str, mobile: bool) -> str:
+    """Three-panel figure for the cancellation contract scenarios.
+
+    Exit times for the cleanup-cost and cancel-resistant panels come from
+    scenario_summaries in fanout-matrix.json — measured in the same canonical
+    run as the JSONL events, just recorded by the scenario wrapper rather
+    than as lane events.
+    """
+    t = TEXT[lang]
+    labels = TASK_LABELS[lang]
+    events = load_events()
+    summaries = load_summaries()
+    python, measured_at = load_methodology()
+
+    width = 420 if mobile else 920
+    left_label = 30 if mobile else 210
+    right_pad = 24
+    x0 = left_label + (110 if mobile else 0)
+    x1 = width - right_pad
+    t_max = 420.0
+
+    def sx(ms: float) -> float:
+        return x0 + (ms / t_max) * (x1 - x0)
+
+    parts: list[str] = []
+    y = 26
+    title_size = 15 if mobile else 19
+    parts.append(text(16, y, t["c_title"], size=title_size, weight=700))
+    y += 20
+    subtitle = t["c_subtitle"].format(python=python)
+    if mobile:
+        mid = len(subtitle) // 2
+        split = subtitle.rfind(" ", 0, mid + 20)
+        parts.append(text(16, y, subtitle[:split], size=11, color=COLORS["muted"]))
+        y += 15
+        parts.append(text(16, y, subtitle[split + 1:], size=11, color=COLORS["muted"]))
+        y += 12
+    else:
+        parts.append(text(16, y, subtitle, size=12.5, color=COLORS["muted"]))
+        y += 14
+
+    lane_h = 34 if mobile else 38
+
+    def draw_lane(task: str, lane: list[dict], y: float, orphan: bool = False) -> float:
+        cy = y - lane_h / 2
+        label = labels.get(task, task)
+        if mobile:
+            parts.append(text(16, y - lane_h + 13, label, size=10.5, color=COLORS["muted"]))
+        else:
+            parts.append(text(x0 - 10, cy + 4, label, size=12, color=COLORS["muted"], anchor="end"))
+        start, end = lane_span(lane)
+        fail_events = [e for e in lane if e["event"] == "fail"]
+        success_events = [e for e in lane if e["event"] in ("success", "success-after-cancel")]
+        cancel_events = [e for e in lane if e["event"] == "cancelled"]
+        cleanup_start = next((e for e in lane if e["event"] == "cleanup-start"), None)
+        cleanup_end = next((e for e in lane if e["event"] == "cleanup-end"), None)
+        zombie_ev = next((e for e in lane if e["event"] == "cancel-swallowed"), None)
+
+        dash = f' stroke="{COLORS["gray"]}" stroke-width="1" stroke-dasharray="4 3"' if orphan else ""
+        parts.append(
+            f'<rect x="{sx(start):.1f}" y="{cy - 4:.1f}" width="{max(sx(end) - sx(start), 2):.1f}" height="8" fill="{COLORS["blue"]}" opacity="0.28" rx="3"{dash}/>'
+        )
+        if zombie_ev:
+            zx = sx(zombie_ev["t_ms"])
+            parts.append(
+                f'<rect x="{zx:.1f}" y="{cy - 4:.1f}" width="{max(sx(end) - zx, 2):.1f}" height="8" fill="{COLORS["orange"]}" opacity="0.65" rx="3"/>'
+            )
+        if cleanup_start and cleanup_end:
+            parts.append(
+                f'<rect x="{sx(cleanup_start["t_ms"]):.1f}" y="{cy - 4:.1f}" width="{max(sx(cleanup_end["t_ms"]) - sx(cleanup_start["t_ms"]), 2):.1f}" height="8" fill="{COLORS["purple"]}" opacity="0.75" rx="3"/>'
+            )
+        for event in fail_events:
+            parts.append(f'<circle cx="{sx(event["t_ms"]):.1f}" cy="{cy:.1f}" r="5.5" fill="{COLORS["red"]}"/>')
+        for event in success_events:
+            color = COLORS["gray"] if orphan else COLORS["green"]
+            parts.append(f'<circle cx="{sx(event["t_ms"]):.1f}" cy="{cy:.1f}" r="5.5" fill="{color}"/>')
+        for event in cancel_events:
+            parts.append(f'<circle cx="{sx(event["t_ms"]):.1f}" cy="{cy:.1f}" r="5" fill="{COLORS["orange"]}"/>')
+        return y
+
+    def draw_caller(exit_ms: float, y: float) -> None:
+        cy = y - lane_h / 2
+        label = labels.get("caller", "caller")
+        if mobile:
+            parts.append(text(16, y - lane_h + 13, label, size=10.5, color=COLORS["muted"]))
+        else:
+            parts.append(text(x0 - 10, cy + 4, label, size=12, color=COLORS["muted"], anchor="end"))
+        parts.append(
+            f'<line x1="{sx(exit_ms):.1f}" y1="{cy - 9:.1f}" x2="{sx(exit_ms):.1f}" y2="{cy + 9:.1f}" stroke="{COLORS["caller"]}" stroke-width="2.5"/>'
+        )
+        parts.append(f'<circle cx="{sx(exit_ms):.1f}" cy="{cy:.1f}" r="4.5" fill="{COLORS["caller"]}"/>')
+
+    def note_lines(y: float, note: str, color) -> float:
+        if mobile and len(note) > 52:
+            split = note.rfind(" ", 0, 52)
+            parts.append(text(16, y + 12, note[:split], size=10.5, color=color, weight=600))
+            y += 14
+            parts.append(text(16, y + 12, note[split + 1:], size=10.5, color=color, weight=600))
+            return y + 16
+        parts.append(text(16, y + 12, note, size=11 if not mobile else 10.5, color=color, weight=600))
+        return y + 16
+
+    scenarios = [
+        (
+            "taskgroup-cleanup-cost",
+            t["c_panel_a"],
+            ["quick-fail", "cleanup-child"],
+            summaries["taskgroup-cleanup-cost"]["group_exit_ms"],
+            t["c_note_a"].format(
+                f=summaries["taskgroup-cleanup-cost"]["failure_at_ms"],
+                x=summaries["taskgroup-cleanup-cost"]["group_exit_ms"],
+            ),
+            COLORS["purple"],
+        ),
+        (
+            "taskgroup-cancel-resistant",
+            t["c_panel_b"],
+            ["quick-fail", "bad-citizen"],
+            summaries["taskgroup-cancel-resistant"]["group_exit_ms"],
+            t["c_note_b"].format(x=summaries["taskgroup-cancel-resistant"]["group_exit_ms"]),
+            COLORS["orange"],
+        ),
+        (
+            "taskgroup-shield-detaches",
+            t["c_panel_c"],
+            ["quick-fail", "shielded-child", "shielded-inner"],
+            summaries["taskgroup-shield-detaches"]["group_exit_ms"],
+            t["c_note_c"].format(
+                x=summaries["taskgroup-shield-detaches"]["group_exit_ms"],
+                i=summaries["taskgroup-shield-detaches"]["inner_last_event_ms"],
+            ),
+            COLORS["caller"],
+        ),
+    ]
+
+    for scenario, panel_title, order, exit_ms, note, note_color in scenarios:
+        lanes = scenario_events(events, scenario)
+        y += 22
+        parts.append(text(16, y, panel_title, size=12 if mobile else 14.5, weight=600))
+        y += 10
+        for task in order:
+            y += lane_h
+            lane = lanes.get(task, [])
+            orphan = task == "shielded-inner"
+            y = draw_lane(task, lane, y, orphan=orphan)
+        y += lane_h
+        draw_caller(exit_ms, y)
+        cy_caller = y - lane_h / 2
+        y += 4
+        y = note_lines(y, note, note_color)
+        parts.append(
+            f'<line x1="{sx(exit_ms):.1f}" y1="{cy_caller + 8:.1f}" x2="{sx(exit_ms):.1f}" y2="{y - 6:.1f}" stroke="{COLORS["caller"]}" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>'
+        )
+        y += 2
+
+    # axis
+    y += 14
+    for ms in range(0, int(t_max) + 1, 100):
+        parts.append(
+            f'<line x1="{sx(ms):.1f}" y1="{y:.1f}" x2="{sx(ms):.1f}" y2="{y + 5:.1f}" stroke="{COLORS["muted"]}" stroke-width="1"/>'
+        )
+        parts.append(text(sx(ms), y + 18, f"{ms}", size=10, color=COLORS["muted"], anchor="middle"))
+    parts.append(text(16, y + 18, t["ms"], size=10, color=COLORS["muted"]))
+    y += 30
+
+    # legend
+    legend = [
+        (COLORS["blue"], t["legend_start"], 0.35),
+        (COLORS["red"], t["legend_fail"], 1),
+        (COLORS["purple"], t["legend_cancel"], 0.75),
+        (COLORS["orange"], t["legend_zombie"], 0.65),
+        (COLORS["gray"], t["legend_orphan"], 0.9),
+    ]
+    lx = 16
+    legend_y = y
+    for color, label, opacity in legend:
+        est = 19 + len(label) * (5.4 if mobile else 6.2) + 18
+        if mobile and lx + est > width - 10:
+            lx = 16
+            legend_y += 16
+        parts.append(f'<rect x="{lx}" y="{legend_y - 9}" width="14" height="9" fill="{color}" opacity="{opacity}" rx="2"/>')
+        parts.append(text(lx + 19, legend_y, label, size=10.5, color=COLORS["muted"]))
+        lx += est
+    y = legend_y + 18
+
+    source = t["c_source"].format(date=measured_at or "—")
+    if mobile:
+        # greedy word wrap at ~62 chars so no line overflows the 420px canvas
+        words = source.split()
+        line = ""
+        for word in words:
+            if len(line) + len(word) + 1 > 62:
+                parts.append(text(16, y, line.strip(), size=9.5, color=COLORS["muted"]))
+                y += 13
+                line = ""
+            line += word + " "
+        if line.strip():
+            parts.append(text(16, y, line.strip(), size=9.5, color=COLORS["muted"]))
+            y += 13
+        y += 3
+    else:
+        parts.append(text(16, y, source, size=10, color=COLORS["muted"]))
+    y += 12
+
+    height = int(y + 4)
+    body = "\n".join(parts)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}" role="img">\n'
+        f'<rect width="100%" height="100%" fill="white"/>\n{body}\n</svg>\n'
+    )
+
+
 def main() -> None:
     CHART_DIR.mkdir(exist_ok=True)
     for lang in ("en", "es"):
@@ -340,6 +590,9 @@ def main() -> None:
             suffix = "-mobile" if mobile else ""
             name = f"asyncio-fanout-failure-timeline-{lang}{suffix}.svg"
             (CHART_DIR / name).write_text(render(lang, mobile), encoding="utf-8", newline="\n")
+            print(f"wrote {name}")
+            name = f"asyncio-fanout-cancellation-contract-{lang}{suffix}.svg"
+            (CHART_DIR / name).write_text(render_cancellation(lang, mobile), encoding="utf-8", newline="\n")
             print(f"wrote {name}")
 
 

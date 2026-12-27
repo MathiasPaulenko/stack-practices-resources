@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 782" width="420" height="782" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<text x="16.0" y="26.0" font-size="15" fill="#172033" font-weight="700" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Cancellation is a contract — three measurements</text>
+<text x="16.0" y="46.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Same harness, same measured run on Python 3.15.2. Shared clock</text>
+<text x="16.0" y="61.0" font-size="11" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">across the three panels.</text>
+<text x="16.0" y="95.0" font-size="12" fill="#172033" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">async cleanup is awaited</text>
+<text x="16.0" y="118.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">quick-fail (raises RuntimeError)</text>
+<rect x="140.0" y="118.0" width="37.6" height="8" fill="#2563eb" opacity="0.28" rx="3"/>
+<circle cx="177.6" cy="122.0" r="5.5" fill="#dc2626"/>
+<text x="16.0" y="152.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cleanup-child (200 ms cleanup)</text>
+<rect x="140.0" y="152.0" width="160.9" height="8" fill="#2563eb" opacity="0.28" rx="3"/>
+<rect x="177.6" y="152.0" width="123.2" height="8" fill="#7c3aed" opacity="0.75" rx="3"/>
+<circle cx="177.6" cy="156.0" r="5" fill="#ea580c"/>
+<text x="16.0" y="186.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">caller</text>
+<line x1="300.9" y1="181.0" x2="300.9" y2="199.0" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="300.9" cy="190.0" r="4.5" fill="#0f766e"/>
+<text x="16.0" y="223.0" font-size="10.5" fill="#7c3aed" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">failure at 62 ms, but the caller only leaves at 264</text>
+<text x="16.0" y="237.0" font-size="10.5" fill="#7c3aed" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">ms — the group paid 200 ms of cleanup</text>
+<line x1="300.9" y1="198.0" x2="300.9" y2="235.0" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+<text x="16.0" y="265.0" font-size="12" fill="#172033" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">swallowing the cancel delays the whole group</text>
+<text x="16.0" y="288.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">quick-fail (raises RuntimeError)</text>
+<rect x="140.0" y="288.0" width="37.7" height="8" fill="#2563eb" opacity="0.28" rx="3"/>
+<circle cx="177.7" cy="292.0" r="5.5" fill="#dc2626"/>
+<text x="16.0" y="322.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">bad-citizen (swallows cancel)</text>
+<rect x="140.0" y="322.0" width="226.1" height="8" fill="#2563eb" opacity="0.28" rx="3"/>
+<rect x="177.7" y="322.0" width="188.3" height="8" fill="#ea580c" opacity="0.65" rx="3"/>
+<circle cx="366.1" cy="326.0" r="5.5" fill="#059669"/>
+<circle cx="177.7" cy="326.0" r="5" fill="#ea580c"/>
+<text x="16.0" y="356.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">caller</text>
+<line x1="366.1" y1="351.0" x2="366.1" y2="369.0" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="366.1" cy="360.0" r="4.5" fill="#0f766e"/>
+<text x="16.0" y="393.0" font-size="10.5" fill="#ea580c" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">the failure was instant; the exit moved to 371 ms</text>
+<text x="16.0" y="407.0" font-size="10.5" fill="#ea580c" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">because bad-citizen ignored the cancel</text>
+<line x1="366.1" y1="368.0" x2="366.1" y2="405.0" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+<text x="16.0" y="435.0" font-size="12" fill="#172033" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">shield detaches the work instead of saving it</text>
+<text x="16.0" y="458.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">quick-fail (raises RuntimeError)</text>
+<rect x="140.0" y="458.0" width="37.7" height="8" fill="#2563eb" opacity="0.28" rx="3"/>
+<circle cx="177.7" cy="462.0" r="5.5" fill="#dc2626"/>
+<text x="16.0" y="492.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">shielded-child</text>
+<rect x="140.0" y="492.0" width="37.7" height="8" fill="#2563eb" opacity="0.28" rx="3"/>
+<circle cx="177.7" cy="496.0" r="5" fill="#ea580c"/>
+<text x="16.0" y="526.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">shielded-inner (detached)</text>
+<rect x="140.0" y="526.0" width="188.3" height="8" fill="#2563eb" opacity="0.28" rx="3" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="328.3" cy="530.0" r="5.5" fill="#94a3b8"/>
+<text x="16.0" y="560.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">caller</text>
+<line x1="177.7" y1="555.0" x2="177.7" y2="573.0" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="177.7" cy="564.0" r="4.5" fill="#0f766e"/>
+<text x="16.0" y="597.0" font-size="10.5" fill="#0f766e" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">the group exited at 62 ms — the shielded inner kept</text>
+<text x="16.0" y="611.0" font-size="10.5" fill="#0f766e" font-weight="600" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">running until 309 ms with no owner</text>
+<line x1="177.7" y1="572.0" x2="177.7" y2="609.0" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+<line x1="140.0" y1="631.0" x2="140.0" y2="636.0" stroke="#5f6b7a" stroke-width="1"/>
+<text x="140.0" y="649.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0</text>
+<line x1="201.0" y1="631.0" x2="201.0" y2="636.0" stroke="#5f6b7a" stroke-width="1"/>
+<text x="201.0" y="649.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">100</text>
+<line x1="261.9" y1="631.0" x2="261.9" y2="636.0" stroke="#5f6b7a" stroke-width="1"/>
+<text x="261.9" y="649.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">200</text>
+<line x1="322.9" y1="631.0" x2="322.9" y2="636.0" stroke="#5f6b7a" stroke-width="1"/>
+<text x="322.9" y="649.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">300</text>
+<line x1="383.8" y1="631.0" x2="383.8" y2="636.0" stroke="#5f6b7a" stroke-width="1"/>
+<text x="383.8" y="649.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">400</text>
+<text x="16.0" y="649.0" font-size="10" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">ms</text>
+<rect x="16" y="652" width="14" height="9" fill="#2563eb" opacity="0.35" rx="2"/>
+<text x="35.0" y="661.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">running</text>
+<rect x="90.80000000000001" y="652" width="14" height="9" fill="#dc2626" opacity="1" rx="2"/>
+<text x="109.8" y="661.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">failure</text>
+<rect x="165.60000000000002" y="652" width="14" height="9" fill="#7c3aed" opacity="0.75" rx="2"/>
+<text x="184.6" y="661.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">cancellation/cleanup</text>
+<rect x="16" y="668" width="14" height="9" fill="#ea580c" opacity="0.65" rx="2"/>
+<text x="35.0" y="677.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">running after cancel (swallowed)</text>
+<rect x="16" y="684" width="14" height="9" fill="#94a3b8" opacity="0.9" rx="2"/>
+<text x="35.0" y="693.0" font-size="10.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">detached (outlives the group)</text>
+<text x="16.0" y="711.0" font-size="9.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">Source: fanout_lab.py scenarios taskgroup-cleanup-cost,</text>
+<text x="16.0" y="724.0" font-size="9.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">taskgroup-cancel-resistant and taskgroup-shield-detaches,</text>
+<text x="16.0" y="737.0" font-size="9.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">measured 2026-12-27. Harness and JSONL events in this</text>
+<text x="16.0" y="750.0" font-size="9.5" fill="#5f6b7a" font-weight="400" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">repository.</text>
+</svg>
