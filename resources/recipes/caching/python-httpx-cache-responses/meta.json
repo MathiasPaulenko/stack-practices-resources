@@ -1,8 +1,8 @@
 {
-  "title": "httpx + CacheControl Response Caching — Companion Files",
-  "title_es": "Caché de respuestas con httpx + CacheControl — Archivos complementarios",
-  "description": "Runnable httpx + CacheControl examples: file-based and Redis cache adapters, a CachedHttpClient wrapper with force-refresh and TTL cap, and a demo script against httpbin.org.",
-  "description_es": "Ejemplos ejecutables de httpx + CacheControl: adapters de caché en archivos y Redis, wrapper CachedHttpClient con force-refresh y límite de TTL, y un script demo contra httpbin.org.",
+  "title": "httpx Response Caching — Companion Files",
+  "title_es": "Caché de respuestas con httpx — Archivos complementarios",
+  "description": "Verified httpx response caching clients, a deterministic Hishel vs httpx-cache comparison harness, regression tests, and canonical outputs.",
+  "description_es": "Clientes verificados de caché de respuestas httpx, harness determinista de comparación entre Hishel y httpx-cache, tests de regresión y salidas canónicas.",
   "type": "recipes",
   "topic": "caching",
   "slug": "python-httpx-cache-responses",
@@ -14,16 +14,44 @@
   "tags": [
     "python",
     "httpx",
-    "cachecontrol",
+    "hishel",
+    "httpx-cache",
     "http",
     "caching",
-    "redis",
-    "etag"
+    "etag",
+    "rfc9111"
   ],
   "files": [
-    "client.py",
+    "cached_client.py",
+    "cache_lab.py",
+    "example_sync.py",
+    "example_async.py",
+    "example_overrides.py",
+    "example_memory.py",
+    "example_httpx_cache_delete.py",
+    "example_replay.py",
+    "run_all.py",
     "requirements.txt",
+    "tests/test_cached_client.py",
+    "outputs/cache-matrix.json",
+    "outputs/hishel-cases.jsonl",
+    "outputs/httpx-cache-cases.jsonl",
+    "outputs/run-log.txt",
     "README.md",
     "README.es.md"
-  ]
+  ],
+  "methodology": {
+    "measured_at": "2026-12-27",
+    "python": "3.15.2",
+    "platform": "Windows",
+    "command": "python run_all.py",
+    "network": "none; controlled origin through httpx.MockTransport",
+    "versions": {
+      "httpx": "0.29.0",
+      "hishel": "2.1.0",
+      "httpx-cache": "1.2.0",
+      "cachecontrol": "0.15.0",
+      "pytest": "9.2.0"
+    }
+  }
 }

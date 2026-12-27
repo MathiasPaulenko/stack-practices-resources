@@ -1,0 +1,33 @@
+measured_at=2026-12-27
+python=3.15.2
+platform=Windows
+cachecontrol_probe:
+  cache_dir_error=TypeError: HTTPAdapter.__init__() got an unexpected keyword argument 'cache_dir'
+  mount_error=TypeError: Client.__init__() got an unexpected keyword argument 'mount'. Did you mean 'mounts'?
+  transport_error=AttributeError: 'CacheControlAdapter' object has no attribute 'handle_request'
+hishel_default_mode_probe:
+  no_store second_from_cache=True origin_requests=1
+  auth_private second_from_cache=True origin_requests=1
+  vary bodies=['en', 'en', 'en'] second_from_cache=True origin_requests=1
+hishel:
+  fresh_hit second_from_cache=True origin_requests=1
+  etag if_none_match="etag-v1" revalidation_body_bytes=0
+  no_headers second_from_cache=False origin_requests=2
+  no_store second_from_cache=False origin_requests=2
+  vary bodies=['en', 'es', 'en'] third_from_cache=True
+  auth_private second_from_cache=False origin_requests=2
+  unsafe_invalidation get_after_post_from_cache=False origin_get_requests=2
+  stream second_from_cache=False third_from_cache=True origin_requests=2
+  custom_key bodies=['tenant-a', 'tenant-b', 'tenant-a'] third_from_cache=True
+  async_smoke second_from_cache=True
+httpx-cache:
+  fresh_hit second_from_cache=True origin_requests=1
+  etag if_none_match="etag-v1" revalidation_body_bytes=0
+  no_headers second_from_cache=False origin_requests=2
+  no_store second_from_cache=False origin_requests=2
+  vary bodies=['en', 'es', 'en'] third_from_cache=True
+  auth_private second_from_cache=False origin_requests=2
+  unsafe_invalidation get_after_post_from_cache=True origin_get_requests=1
+  stream second_from_cache=False third_from_cache=True origin_requests=2
+  custom_key bodies=['tenant-a', 'tenant-b', 'tenant-a'] third_from_cache=True
+  async_smoke second_from_cache=True

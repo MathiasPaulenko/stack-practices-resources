@@ -1,0 +1,186 @@
+{
+  "cachecontrol_probe": {
+    "cache_dir_error": "TypeError: HTTPAdapter.__init__() got an unexpected keyword argument 'cache_dir'",
+    "cachecontrol_version": "0.15.0",
+    "has_handle_async_request": false,
+    "has_handle_request": false,
+    "httpx_version": "0.29.0",
+    "mount_error": "TypeError: Client.__init__() got an unexpected keyword argument 'mount'. Did you mean 'mounts'?",
+    "transport_error": "AttributeError: 'CacheControlAdapter' object has no attribute 'handle_request'"
+  },
+  "hishel_default_mode_probe": {
+    "auth_private": {
+      "origin_requests": 1,
+      "second_from_cache": true
+    },
+    "no_store": {
+      "origin_requests": 1,
+      "second_from_cache": true
+    },
+    "vary": {
+      "bodies": [
+        "en",
+        "en",
+        "en"
+      ],
+      "origin_requests": 1,
+      "second_from_cache": true
+    }
+  },
+  "matrix": {
+    "hishel": {
+      "async_smoke": {
+        "second_from_cache": true
+      },
+      "auth_private": {
+        "origin_requests": 2,
+        "second_from_cache": false
+      },
+      "custom_key": {
+        "bodies": [
+          "tenant-a",
+          "tenant-b",
+          "tenant-a"
+        ],
+        "origin_requests": 2,
+        "third_from_cache": true
+      },
+      "etag_revalidation": {
+        "body_bytes_not_downloaded": 8192,
+        "revalidation_body_bytes": 0,
+        "second_from_cache": true,
+        "second_revalidated": true,
+        "sent_if_none_match": "\"etag-v1\""
+      },
+      "fresh_hit": {
+        "origin_requests": 1,
+        "second_from_cache": true
+      },
+      "no_cache_refresh": {
+        "origin_requests": 2,
+        "second_from_cache": false,
+        "second_revalidated": true
+      },
+      "no_headers": {
+        "origin_requests": 2,
+        "second_from_cache": false,
+        "second_revalidated": true
+      },
+      "no_store": {
+        "origin_requests": 2,
+        "second_from_cache": false
+      },
+      "redirect_chain": {
+        "history_length": 1,
+        "origin_requests_after_two_final_responses": 2,
+        "second_final_from_cache": true
+      },
+      "stream_early_close": {
+        "origin_requests": 2,
+        "second_from_cache": false,
+        "third_from_cache": true
+      },
+      "ttl_zero": {
+        "next_normal_from_cache": false,
+        "origin_requests": 2,
+        "override_from_cache": false
+      },
+      "unsafe_invalidation": {
+        "get_after_post_from_cache": false,
+        "origin_get_requests": 2
+      },
+      "vary": {
+        "bodies": [
+          "en",
+          "es",
+          "en"
+        ],
+        "origin_requests": 2,
+        "third_from_cache": true
+      }
+    },
+    "httpx-cache": {
+      "async_smoke": {
+        "second_from_cache": true
+      },
+      "auth_private": {
+        "origin_requests": 2,
+        "second_from_cache": false
+      },
+      "custom_key": {
+        "bodies": [
+          "tenant-a",
+          "tenant-b",
+          "tenant-a"
+        ],
+        "origin_requests": 2,
+        "third_from_cache": true
+      },
+      "etag_revalidation": {
+        "body_bytes_not_downloaded": 8192,
+        "revalidation_body_bytes": 0,
+        "second_from_cache": true,
+        "second_revalidated": true,
+        "sent_if_none_match": "\"etag-v1\""
+      },
+      "fresh_hit": {
+        "origin_requests": 1,
+        "second_from_cache": true
+      },
+      "no_cache_refresh": {
+        "origin_requests": 2,
+        "second_from_cache": false,
+        "second_revalidated": null
+      },
+      "no_headers": {
+        "origin_requests": 2,
+        "second_from_cache": false,
+        "second_revalidated": null
+      },
+      "no_store": {
+        "origin_requests": 2,
+        "second_from_cache": false
+      },
+      "redirect_chain": {
+        "history_length": 1,
+        "origin_requests_after_two_final_responses": 2,
+        "second_final_from_cache": true
+      },
+      "stream_early_close": {
+        "origin_requests": 2,
+        "second_from_cache": false,
+        "third_from_cache": true
+      },
+      "ttl_zero": {
+        "next_normal_from_cache": false,
+        "origin_requests": 2,
+        "override_from_cache": false
+      },
+      "unsafe_invalidation": {
+        "get_after_post_from_cache": true,
+        "origin_get_requests": 1
+      },
+      "vary": {
+        "bodies": [
+          "en",
+          "es",
+          "en"
+        ],
+        "origin_requests": 2,
+        "third_from_cache": true
+      }
+    }
+  },
+  "methodology": {
+    "measured_at": "2026-12-27",
+    "origin": "controlled httpx.MockTransport; no external network",
+    "platform": "Windows",
+    "python": "3.15.2",
+    "versions": {
+      "cachecontrol": "0.15.0",
+      "hishel": "2.1.0",
+      "httpx": "0.29.0",
+      "httpx-cache": "1.2.0"
+    }
+  }
+}
