@@ -380,7 +380,7 @@ def main() -> int:
             "principle": "LSP",
             "language": "python",
             "method": "pytest contract test suite run against every implementation",
-            "result": "caught" if py_lsp["rc"] != 0 else "missed",
+            "result": "caught" if py_lsp["rc"] != 0 else "error",
             "evidence": py_lsp["transcript"],
             "detail": "contract test fails on the violating implementation: 1 failed, 3 passed",
         },
@@ -396,7 +396,7 @@ def main() -> int:
             "principle": "LSP",
             "language": "java",
             "method": "JUnit 5 parameterized contract test",
-            "result": "caught" if java_lsp_result["rc"] != 0 else "missed",
+            "result": "caught" if java_lsp_result["rc"] != 0 else "error",
             "evidence": java_lsp_result["transcript"],
             "detail": "contract test fails on the violating implementation: 1 failed, 3 successful",
         },
@@ -412,7 +412,7 @@ def main() -> int:
             "principle": "LSP",
             "language": "typescript",
             "method": "node:test contract test suite run against every implementation",
-            "result": "caught" if ts_lsp_result["rc"] != 0 else "missed",
+            "result": "caught" if ts_lsp_result["rc"] != 0 else "error",
             "evidence": ts_lsp_result["transcript"],
             "detail": "contract test fails on the violating implementation",
         },
@@ -421,7 +421,12 @@ def main() -> int:
             "principle": "ISP",
             "language": "typescript",
             "method": "tsc error count when the interface gains a method",
-            "result": "partial",
+            "result": (
+                "partial"
+                if ts_isp_result["fat-after"]["compile_errors"] > 0
+                and ts_isp_result["segregated-after"]["compile_errors"] == 0
+                else "error"
+            ),
             "evidence": ts_isp_result["fat-after"]["transcript"],
             "detail": (
                 f"fat interface: {ts_isp_result['fat-after']['compile_errors']} compile errors across all implementers; "
@@ -433,7 +438,12 @@ def main() -> int:
             "principle": "ISP",
             "language": "java",
             "method": "javac error count when the interface gains a method",
-            "result": "partial",
+            "result": (
+                "partial"
+                if java_isp_result["fat"]["compile_errors"] > 0
+                and java_isp_result["segregated"]["compile_errors"] == 0
+                else "error"
+            ),
             "evidence": java_isp_result["fat"]["transcript"],
             "detail": (
                 f"fat interface: {java_isp_result['fat']['compile_errors']} compile errors across all implementers; "
