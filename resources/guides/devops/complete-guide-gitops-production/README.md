@@ -64,7 +64,7 @@ host                                kind network
 
 Both controllers watch the **same git repository**, different paths, identical workloads (3 replicas of a small Python HTTP server). Both are tuned to a 10-second reconcile/poll cadence so the comparison isolates pipeline behavior instead of default intervals. The tunings and the reasons are documented in `methodology.json` — absolute numbers move with the interval, the shape of the difference does not.
 
-Why a custom git server: the controllers must reach the repository from inside the cluster, Docker Desktop does not route host ports into the kind network on Windows, and Flux only accepts `http|https|ssh` remote URLs. `lab/git-http/` is a 60-line smart-HTTP server in front of `git-http-backend`; `lab/app/` is the demo workload with a `/health` endpoint, built in three versions where `1.2.0` fails readiness on purpose.
+Why a custom git server: the controllers must reach the repository from inside the cluster, Docker Desktop does not route host ports into the kind network on Windows, and Flux only accepts `http|https|ssh` remote URLs. `lab/git-http/` is a small smart-HTTP server in front of `git-http-backend`; `lab/app/` is the demo workload with a `/health` endpoint, built in three versions where `1.2.0` fails readiness on purpose.
 
 ## Honest limits
 

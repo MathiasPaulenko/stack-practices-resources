@@ -64,7 +64,7 @@ host                                red kind
 
 Ambos controladores observan el **mismo repositorio git**, paths distintos, cargas de trabajo idénticas (3 réplicas de un pequeño servidor HTTP en Python). Ambos están ajustados a una cadencia de reconcile/poll de 10 segundos para que la comparación aísle el comportamiento del pipeline en vez de los intervalos por defecto. Los ajustes y las razones están documentados en `methodology.json` —los números absolutos se mueven con el intervalo, la forma de la diferencia no.
 
-Por qué un servidor git propio: los controladores deben alcanzar el repositorio desde dentro del cluster, Docker Desktop no enruta puertos del host hacia la red kind en Windows, y Flux solo acepta URLs remotas `http|https|ssh`. `lab/git-http/` es un servidor smart-HTTP de 60 líneas delante de `git-http-backend`; `lab/app/` es la carga de trabajo demo con un endpoint `/health`, construida en tres versiones donde `1.2.0` falla readiness a propósito.
+Por qué un servidor git propio: los controladores deben alcanzar el repositorio desde dentro del cluster, Docker Desktop no enruta puertos del host hacia la red kind en Windows, y Flux solo acepta URLs remotas `http|https|ssh`. `lab/git-http/` es un pequeño servidor smart-HTTP delante de `git-http-backend`; `lab/app/` es la carga de trabajo demo con un endpoint `/health`, construida en tres versiones donde `1.2.0` falla readiness a propósito.
 
 ## Límites honestos
 

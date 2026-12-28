@@ -44,7 +44,7 @@ S = {
         "rb_degraded": "degraded",
         "rb_revert": "revert push",
         "rb_recovered": "recovered",
-        "never": "not within timeout",
+        "never": "never recorded",
         "seconds": "seconds",
     },
     "es": {
@@ -67,7 +67,7 @@ S = {
         "rb_degraded": "degradado",
         "rb_revert": "push revert",
         "rb_recovered": "recuperado",
-        "never": "no dentro del timeout",
+        "never": "no registrado",
         "seconds": "segundos",
     },
 }
