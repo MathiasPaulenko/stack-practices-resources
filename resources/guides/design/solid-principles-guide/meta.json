@@ -1,8 +1,8 @@
 {
   "title": "SOLID Principles Guide — Companion Resources",
   "title_es": "Principios SOLID — Recursos complementarios",
-  "description": "Before/after TypeScript refactor of a payment service applying all five SOLID principles: narrow interfaces, swappable gateways, dependency injection, and a fully mockable composition root.",
-  "description_es": "Refactor antes/después en TypeScript de un servicio de pagos aplicando los cinco principios SOLID: interfaces angostas, gateways intercambiables, inyección de dependencias y un composition root totalmente simulable.",
+  "description": "Two reproducible laboratories in Python, Java and TypeScript: a change-cost experiment comparing coupled vs SOLID-guided checkout services across three change scenarios, and a CI detection matrix showing which SOLID violations import-linter, ArchUnit, dependency-cruiser, compilers and contract tests actually catch. Verbatim transcripts, versioned results, one-command verification.",
+  "description_es": "Dos laboratorios reproducibles en Python, Java y TypeScript: un experimento de coste de cambio comparando servicios de checkout acoplados vs guiados por SOLID en tres escenarios, y una matriz de detección en CI que muestra qué violaciones SOLID atrapan realmente import-linter, ArchUnit, dependency-cruiser, compiladores y contract tests. Transcripts verbatim, resultados versionados, verificación con un comando.",
   "type": "guides",
   "topic": "design",
   "slug": "solid-principles-guide",
@@ -13,17 +13,21 @@
   "language": "bilingual",
   "tags": [
     "solid",
+    "python",
+    "java",
     "typescript",
-    "dependency-injection",
     "design-principles",
-    "refactoring"
+    "architecture",
+    "ci",
+    "measurement"
   ],
   "files": [
-    "before/payment-processor.ts",
-    "after/interfaces.ts",
-    "after/implementations.ts",
-    "after/payment-processor.ts",
-    "after/composition.ts",
+    "verify.py",
+    "change-lab/harness/run_change_lab.py",
+    "change-lab/results/change-cost-matrix.json",
+    "ci-lab/harness/run_ci_lab.py",
+    "ci-lab/results/ci-detection-matrix.json",
+    "viz/render_figures.py",
     "README.md",
     "README.es.md"
   ]

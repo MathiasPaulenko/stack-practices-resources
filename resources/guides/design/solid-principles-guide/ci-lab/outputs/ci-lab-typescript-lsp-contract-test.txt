@@ -1,0 +1,26 @@
+✔ InMemoryOrderRepository: saved order is retrievable (0.5935ms)
+✔ InMemoryOrderRepository: unknown order returns undefined (0.0994ms)
+✖ ReadOnlyReplicaRepository: saved order is retrievable (0.093ms)
+✔ ReadOnlyReplicaRepository: unknown order returns undefined (0.0438ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.2634
+
+✖ failing tests:
+
+test at repository-contract.test.ts:17:3
+✖ ReadOnlyReplicaRepository: saved order is retrievable (0.093ms)
+  Error: replica is read-only
+      at ReadOnlyReplicaRepository.save (file:///D:/Proyectos/codigo/stack-practices-resources/resources/guides/design/solid-principles-guide/ci-lab/typescript/lsp/order-repository.ts:36:11)
+      at TestContext.<anonymous> (file:///D:/Proyectos/codigo/stack-practices-resources/resources/guides/design/solid-principles-guide/ci-lab/typescript/lsp/repository-contract.test.ts:19:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

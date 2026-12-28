@@ -1,0 +1,10 @@
+D:\Proyectos\codigo\stack-practices-resources\resources\guides\design\solid-principles-guide\ci-lab\java\isp\fat\ContractorWorker.java:1: error: ContractorWorker is not abstract and does not override abstract method takeVacation(int) in Worker
+public class ContractorWorker implements Worker {
+       ^
+D:\Proyectos\codigo\stack-practices-resources\resources\guides\design\solid-principles-guide\ci-lab\java\isp\fat\HumanWorker.java:1: error: HumanWorker is not abstract and does not override abstract method takeVacation(int) in Worker
+public class HumanWorker implements Worker {
+       ^
+D:\Proyectos\codigo\stack-practices-resources\resources\guides\design\solid-principles-guide\ci-lab\java\isp\fat\RobotWorker.java:1: error: RobotWorker is not abstract and does not override abstract method takeVacation(int) in Worker
+public class RobotWorker implements Worker {
+       ^
+3 errors

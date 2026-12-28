@@ -1,0 +1,25 @@
+.F..                                                                     [100%]
+================================== FAILURES ===================================
+_________ test_saved_order_is_retrievable[ReadOnlyReplicaRepository] __________
+
+implementation = <class 'read_only_repository.ReadOnlyReplicaRepository'>
+
+    @pytest.mark.parametrize("implementation", IMPLEMENTATIONS)
+    def test_saved_order_is_retrievable(implementation):
+        repo = implementation()
+>       repo.save({"id": 1, "customer": "Ada", "total": 180.0})
+
+test_repository_contract.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <read_only_repository.ReadOnlyReplicaRepository object at 0x000001E9E7E13230>
+order = {'customer': 'Ada', 'id': 1, 'total': 180.0}
+
+    def save(self, order: dict) -> None:
+>       raise RuntimeError("replica is read-only")
+E       RuntimeError: replica is read-only
+
+read_only_repository.py:13: RuntimeError
+=========================== short test summary info ===========================
+FAILED test_repository_contract.py::test_saved_order_is_retrievable[ReadOnlyReplicaRepository]
+1 failed, 3 passed in 0.32s

@@ -1,0 +1,342 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-28",
+    "environment": {
+      "python": "3.15.2",
+      "javac": "21",
+      "node": "26 (native TypeScript type stripping)",
+      "os": "Windows 11"
+    },
+    "metrics": {
+      "lines": "non-empty lines; changed lines counted with difflib opcodes (replace/delete/insert)",
+      "abstractions": "python: @abstractmethod count; java: public interface count; typescript: export interface count",
+      "verify": "scenario verify scripts are copied in after measuring and never count toward the diff"
+    }
+  },
+  "baselines": {
+    "python": {
+      "coupled": {
+        "files": 3,
+        "loc": 35,
+        "abstractions": 0
+      },
+      "solid": {
+        "files": 7,
+        "loc": 105,
+        "abstractions": 3
+      }
+    },
+    "java": {
+      "coupled": {
+        "files": 5,
+        "loc": 58,
+        "abstractions": 0
+      },
+      "solid": {
+        "files": 15,
+        "loc": 155,
+        "abstractions": 3
+      }
+    },
+    "typescript": {
+      "coupled": {
+        "files": 4,
+        "loc": 62,
+        "abstractions": 2
+      },
+      "solid": {
+        "files": 8,
+        "loc": 156,
+        "abstractions": 5
+      }
+    }
+  },
+  "cells": [
+    {
+      "language": "python",
+      "variant": "coupled",
+      "scenario": "add-capped-discount",
+      "files_added": 0,
+      "files_modified": 1,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 6,
+      "added_file_names": [],
+      "modified_file_names": [
+        "checkout_service.py"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-python-coupled-add-capped-discount.txt"
+    },
+    {
+      "language": "python",
+      "variant": "coupled",
+      "scenario": "preview-totals",
+      "files_added": 0,
+      "files_modified": 1,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 9,
+      "added_file_names": [],
+      "modified_file_names": [
+        "checkout_service.py"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-python-coupled-preview-totals.txt"
+    },
+    {
+      "language": "python",
+      "variant": "coupled",
+      "scenario": "add-sms-channel",
+      "files_added": 1,
+      "files_modified": 1,
+      "lines_added_in_new_files": 7,
+      "lines_changed_in_existing_files": 8,
+      "added_file_names": [
+        "sms_gateway.py"
+      ],
+      "modified_file_names": [
+        "checkout_service.py"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-python-coupled-add-sms-channel.txt"
+    },
+    {
+      "language": "python",
+      "variant": "solid",
+      "scenario": "add-capped-discount",
+      "files_added": 1,
+      "files_modified": 1,
+      "lines_added_in_new_files": 10,
+      "lines_changed_in_existing_files": 2,
+      "added_file_names": [
+        "capped_percent.py"
+      ],
+      "modified_file_names": [
+        "composition.py"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-python-solid-add-capped-discount.txt"
+    },
+    {
+      "language": "python",
+      "variant": "solid",
+      "scenario": "preview-totals",
+      "files_added": 0,
+      "files_modified": 0,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 0,
+      "added_file_names": [],
+      "modified_file_names": [],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-python-solid-preview-totals.txt"
+    },
+    {
+      "language": "python",
+      "variant": "solid",
+      "scenario": "add-sms-channel",
+      "files_added": 2,
+      "files_modified": 1,
+      "lines_added_in_new_files": 26,
+      "lines_changed_in_existing_files": 4,
+      "added_file_names": [
+        "sms_gateway.py",
+        "sms_notifier.py"
+      ],
+      "modified_file_names": [
+        "composition.py"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-python-solid-add-sms-channel.txt"
+    },
+    {
+      "language": "java",
+      "variant": "coupled",
+      "scenario": "add-capped-discount",
+      "files_added": 0,
+      "files_modified": 1,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 6,
+      "added_file_names": [],
+      "modified_file_names": [
+        "CheckoutService.java"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-java-coupled-add-capped-discount.txt"
+    },
+    {
+      "language": "java",
+      "variant": "coupled",
+      "scenario": "preview-totals",
+      "files_added": 0,
+      "files_modified": 1,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 14,
+      "added_file_names": [],
+      "modified_file_names": [
+        "CheckoutService.java"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-java-coupled-preview-totals.txt"
+    },
+    {
+      "language": "java",
+      "variant": "coupled",
+      "scenario": "add-sms-channel",
+      "files_added": 1,
+      "files_modified": 1,
+      "lines_added_in_new_files": 10,
+      "lines_changed_in_existing_files": 8,
+      "added_file_names": [
+        "SmsGateway.java"
+      ],
+      "modified_file_names": [
+        "CheckoutService.java"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-java-coupled-add-sms-channel.txt"
+    },
+    {
+      "language": "java",
+      "variant": "solid",
+      "scenario": "add-capped-discount",
+      "files_added": 1,
+      "files_modified": 1,
+      "lines_added_in_new_files": 17,
+      "lines_changed_in_existing_files": 1,
+      "added_file_names": [
+        "CappedPercentOff.java"
+      ],
+      "modified_file_names": [
+        "Composition.java"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-java-solid-add-capped-discount.txt"
+    },
+    {
+      "language": "java",
+      "variant": "solid",
+      "scenario": "preview-totals",
+      "files_added": 0,
+      "files_modified": 0,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 0,
+      "added_file_names": [],
+      "modified_file_names": [],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-java-solid-preview-totals.txt"
+    },
+    {
+      "language": "java",
+      "variant": "solid",
+      "scenario": "add-sms-channel",
+      "files_added": 3,
+      "files_modified": 1,
+      "lines_added_in_new_files": 41,
+      "lines_changed_in_existing_files": 1,
+      "added_file_names": [
+        "ChannelNotifier.java",
+        "SmsGateway.java",
+        "SmsNotifier.java"
+      ],
+      "modified_file_names": [
+        "Composition.java"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-java-solid-add-sms-channel.txt"
+    },
+    {
+      "language": "typescript",
+      "variant": "coupled",
+      "scenario": "add-capped-discount",
+      "files_added": 0,
+      "files_modified": 1,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 6,
+      "added_file_names": [],
+      "modified_file_names": [
+        "checkout-service.ts"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-typescript-coupled-add-capped-discount.txt"
+    },
+    {
+      "language": "typescript",
+      "variant": "coupled",
+      "scenario": "preview-totals",
+      "files_added": 0,
+      "files_modified": 1,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 11,
+      "added_file_names": [],
+      "modified_file_names": [
+        "checkout-service.ts"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-typescript-coupled-preview-totals.txt"
+    },
+    {
+      "language": "typescript",
+      "variant": "coupled",
+      "scenario": "add-sms-channel",
+      "files_added": 1,
+      "files_modified": 1,
+      "lines_added_in_new_files": 8,
+      "lines_changed_in_existing_files": 9,
+      "added_file_names": [
+        "sms-gateway.ts"
+      ],
+      "modified_file_names": [
+        "checkout-service.ts"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-typescript-coupled-add-sms-channel.txt"
+    },
+    {
+      "language": "typescript",
+      "variant": "solid",
+      "scenario": "add-capped-discount",
+      "files_added": 1,
+      "files_modified": 1,
+      "lines_added_in_new_files": 18,
+      "lines_changed_in_existing_files": 2,
+      "added_file_names": [
+        "capped-percent.ts"
+      ],
+      "modified_file_names": [
+        "composition.ts"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-typescript-solid-add-capped-discount.txt"
+    },
+    {
+      "language": "typescript",
+      "variant": "solid",
+      "scenario": "preview-totals",
+      "files_added": 0,
+      "files_modified": 0,
+      "lines_added_in_new_files": 0,
+      "lines_changed_in_existing_files": 0,
+      "added_file_names": [],
+      "modified_file_names": [],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-typescript-solid-preview-totals.txt"
+    },
+    {
+      "language": "typescript",
+      "variant": "solid",
+      "scenario": "add-sms-channel",
+      "files_added": 2,
+      "files_modified": 1,
+      "lines_added_in_new_files": 41,
+      "lines_changed_in_existing_files": 4,
+      "added_file_names": [
+        "sms-gateway.ts",
+        "sms-notifier.ts"
+      ],
+      "modified_file_names": [
+        "composition.ts"
+      ],
+      "verify_passed": true,
+      "verify_output_file": "outputs/change-lab-typescript-solid-add-sms-channel.txt"
+    }
+  ]
+}

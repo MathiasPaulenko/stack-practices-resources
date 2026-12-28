@@ -1,0 +1,22 @@
+import java.util.HashMap;
+import java.util.Map;
+
+/** Composition root: the one place that knows which implementations exist. */
+public final class Composition {
+    private Composition() {
+    }
+
+    public static Map<String, DiscountPolicy> buildPolicies() {
+        Map<String, DiscountPolicy> policies = new HashMap<>();
+        policies.put("percent10", new PercentOff(10));
+        policies.put("flat200", new FlatOffAbove(1000, 200));
+        return policies;
+    }
+
+    public static CheckoutService buildCheckout() {
+        return new CheckoutService(
+                buildPolicies(),
+                new ChannelNotifier(new SmtpClient(), new SmsGateway()),
+                new SqlOrderRepository(new OrderDatabase()));
+    }
+}

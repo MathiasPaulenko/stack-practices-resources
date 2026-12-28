@@ -1,0 +1,45 @@
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+?
+?? JUnit Jupiter ?
+?  ?? RepositoryContractTest ?
+?     ?? savedOrderIsRetrievable(OrderRepository) ?
+?     ?  ?? [1] InMemoryOrderRepository@7ce69770 ?
+?     ?  ?? [2] ReadOnlyReplicaRepository@7d7758be ? replica is read-only
+?     ?? unknownOrderReturnsNull(OrderRepository) ?
+?        ?? [1] InMemoryOrderRepository@4ef74c30 ?
+?        ?? [2] ReadOnlyReplicaRepository@3f1d2e23 ?
+?? JUnit Vintage ?
+?? JUnit Platform Suite ?
+
+Failures (1):
+  JUnit Jupiter:RepositoryContractTest:savedOrderIsRetrievable(OrderRepository):[2] ReadOnlyReplicaRepository@7d7758be
+    MethodSource [className = 'RepositoryContractTest', methodName = 'savedOrderIsRetrievable', methodParameterTypes = 'OrderRepository']
+    => java.lang.IllegalStateException: replica is read-only
+       ReadOnlyReplicaRepository.save(ReadOnlyReplicaRepository.java:14)
+       RepositoryContractTest.savedOrderIsRetrievable(RepositoryContractTest.java:23)
+       java.base/java.lang.reflect.Method.invoke(Method.java:580)
+       java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+       [...]
+
+Test run finished after 77 ms
+[         6 containers found      ]
+[         0 containers skipped    ]
+[         6 containers started    ]
+[         0 containers aborted    ]
+[         6 containers successful ]
+[         0 containers failed     ]
+[         4 tests found           ]
+[         0 tests skipped         ]
+[         4 tests started         ]
+[         0 tests aborted         ]
+[         3 tests successful      ]
+[         1 tests failed          ]
+
+stty: /dev/tty: No such device or address

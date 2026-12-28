@@ -1,0 +1,40 @@
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+∙∙∙ 🧱 Building graph...
+
+
+🧐 Checking contracts                                          0/1
+
+🧐 Checking contracts ---------------------------------------- 1/1
+Checking domain does not depend on infrastructure
+🧐 Checking contracts ---------------------------------------- 1/1
+
+---------
+Contracts
+---------
+
+Analyzed 5 files, 1 dependencies.
+---------------------------------
+
+domain does not depend on infrastructure BROKEN
+
+Contracts: 0 kept, 1 broken.
+
+
+----------------
+Broken contracts
+----------------
+
+domain does not depend on infrastructure
+----------------------------------------
+
+violatingapp.domain is not allowed to import violatingapp.infra:
+
+-   violatingapp.domain.checkout -> violatingapp.infra.smtp (l.3)

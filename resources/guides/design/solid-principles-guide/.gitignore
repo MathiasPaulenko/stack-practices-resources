@@ -1,0 +1,9 @@
+# dependency pinning matters for reproducibility; the repo root ignores
+# package-lock.json globally, so re-include this one
+!ci-lab/typescript/package-lock.json
+
+# javac output recreated by the harness on every run
+ci-lab/java/classes-guard/
+ci-lab/java/lsp/classes/
+ci-lab/java/lsp/test-classes/
+ci-lab/java/samples/*/classes/

@@ -1,22 +1,71 @@
 # Principios SOLID — Recursos complementarios
 
-Código complementario de la guía [Principios SOLID Explicados con Ejemplos](https://stackpractices.com/es/guides/solid-principles-guide/).
+Dos laboratorios reproducibles detrás de la guía
+[Principios SOLID, medidos](https://stackpractices.com/es/guides/solid-principles-guide/)
+([English version](README.md)).
 
-Un refactor antes/después de un servicio de pagos en TypeScript que muestra los cinco principios SOLID aplicados sobre la misma clase.
+Ambos laboratorios ponen a prueba la misma pregunta honesta: ¿los principios
+SOLID realmente reducen el coste del cambio?, ¿y puede un pipeline de CI
+realmente hacerlos cumplir? La respuesta que dan los datos es "a veces sí, a
+veces no" — y los laboratorios existen para que puedas comprobar los números
+por tu cuenta en lugar de creerle a nadie.
 
-## Contenido
+## Qué hay dentro
 
-| Ruta | Qué muestra |
-| --- | --- |
-| `before/payment-processor.ts` | La versión heredada: un método que valida, cobra con un cliente de Stripe fijo, loguea, envía emails y escribe en una conexión MySQL fija. Viola SRP, OCP y DIP. |
-| `after/interfaces.ts` | Los contratos: `PaymentValidator`, `PaymentGateway`, `PaymentRepository`, `NotificationService`, `Logger`. Interfaces angostas (ISP). |
-| `after/implementations.ts` | Implementaciones concretas: `StripeGateway`, `PayPalGateway`, `PostgresPaymentRepository`, `EmailNotificationService`, `WinstonLogger`. Una responsabilidad cada una (SRP); los gateways nuevos extienden sin modificar código existente (OCP). |
-| `after/payment-processor.ts` | La clase refactorizada: depende solo de las interfaces (DIP), así que cualquier `PaymentGateway` puede sustituirse (LSP). |
-| `after/composition.ts` | El composition root que conecta abstracciones con implementaciones, más un procesador totalmente simulado para tests — sin framework de patching. |
+| Directorio | Qué mide | Artefacto de resultados |
+| --- | --- | --- |
+| `change-lab/` | Coste de tres peticiones de cambio realistas en un servicio de checkout acoplado vs uno guiado por SOLID — archivos tocados, líneas modificadas/añadidas — en Python, Java y TypeScript | `change-lab/results/change-cost-matrix.json` |
+| `ci-lab/` | Qué violaciones de principios detecta tooling real de CI (import-linter, ArchUnit, dependency-cruiser, compiladores, contract tests) y cuáles no | `ci-lab/results/ci-detection-matrix.json` |
+| `viz/` | Script que genera las figuras de la guía a partir de los datos | `viz/out/*.svg` |
 
-## Cómo usarlo
+Cada ejecución de herramienta queda capturada verbatim en `change-lab/outputs/`
+y `ci-lab/outputs/` — esos transcripts son la evidencia detrás de la guía.
 
-1. Lee `before/payment-processor.ts` y detecta las violaciones.
-2. Compara con los módulos de `after/` para ver cómo cada principio remodela el código.
-3. Cambia `StripeGateway` por `PayPalGateway` en `after/composition.ts` — nada más tiene que cambiar.
-4. Usa `testProcessor` como punto de partida para tests unitarios con mocks de objetos planos.
+## Requisitos
+
+- Python 3.11+ con `pip install import-linter pytest`
+- Un JDK 17+ (`javac` y `java` en el PATH)
+- Node.js 20+
+
+Las dependencias Java (ArchUnit, JUnit) están commiteadas en `ci-lab/java/lib/`
+así que no hace falta instalar Maven ni Gradle. El tooling de TypeScript se
+instala con `npm ci` dentro de `ci-lab/typescript/`.
+
+## Cómo ejecutar los laboratorios
+
+Un solo comando corre todo y sale con error si alguna celda falla:
+
+```bash
+python verify.py
+```
+
+O ejecuta cada harness por separado:
+
+```bash
+python change-lab/harness/run_change_lab.py
+python ci-lab/harness/run_ci_lab.py
+```
+
+Los harnesses copian cada baseline a un directorio temporal, aplican el overlay
+del escenario (o la muestra violatoria), corren la verificación y miden el diff
+contra el baseline intacto. Nada se mide in-place, así que las fuentes
+commiteadas son siempre el estado "antes".
+
+## La versión corta de lo que muestran los datos
+
+- El coste base es real: la variante guiada por SOLID arranca con 2–3× las
+  líneas no vacías de la acoplada en los tres lenguajes.
+- Algunos cambios son dramáticamente más baratos en la variante SOLID —
+  previsualizar totales sin efectos secundarios cuesta 0 líneas contra 9–14,
+  porque el pricing ya era puro.
+- Algunos cambios son más baratos pero no gratis — añadir un tipo de descuento
+  o un canal de notificación implica editar el composition root más añadir
+  archivos, contra editar una god-class.
+- CI puede hacer cumplir la dirección de dependencias (DIP) de forma fiable en
+  los tres ecosistemas. No puede detectar violaciones de SRP u OCP con las
+  herramientas mainstream probadas. LSP es invisible para los compiladores pero
+  los contract tests lo atrapan barato. ISP es parcialmente visible para los
+  typecheckers estáticos en Java/TypeScript, invisible en Python.
+
+Lee la guía para el análisis completo, incluyendo qué dice la evidencia
+empírica externa y cuándo los principios no valen lo que cuestan.

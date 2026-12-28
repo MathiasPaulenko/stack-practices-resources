@@ -1,0 +1,6 @@
+fat/after.ts(13,14): error TS2420: Class 'HumanWorker' incorrectly implements interface 'Worker'.
+  Property 'takeVacation' is missing in type 'HumanWorker' but required in type 'Worker'.
+fat/after.ts(25,14): error TS2420: Class 'RobotWorker' incorrectly implements interface 'Worker'.
+  Property 'takeVacation' is missing in type 'RobotWorker' but required in type 'Worker'.
+fat/after.ts(37,14): error TS2420: Class 'ContractorWorker' incorrectly implements interface 'Worker'.
+  Property 'takeVacation' is missing in type 'ContractorWorker' but required in type 'Worker'.

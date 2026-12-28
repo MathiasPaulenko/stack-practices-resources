@@ -1,0 +1,8 @@
+[importlinter]
+root_package = violatingapp
+
+[importlinter:contract:1]
+name = domain does not depend on infrastructure
+type = forbidden
+source_modules = violatingapp.domain
+forbidden_modules = violatingapp.infra

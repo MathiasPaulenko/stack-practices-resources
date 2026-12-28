@@ -1,0 +1,2 @@
+ArchUnit: domain does not depend on infrastructure BROKEN
+  - Method <violatingapp.domain.Checkout.checkout(java.lang.String, double)> calls method <violatingapp.infra.Smtp.sendEmail(java.lang.String, java.lang.String)> in (Checkout.java:8)

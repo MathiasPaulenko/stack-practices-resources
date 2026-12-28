@@ -1,0 +1,3 @@
+SMTP -> ada@example.com: Order confirmed: 1750.0
+SMTP -> bo@example.com: Order confirmed: 170.0
+verify add-capped-discount coupled: big=1750.0 small=170.0 OK

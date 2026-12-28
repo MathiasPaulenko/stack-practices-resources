@@ -1,0 +1,8 @@
+[importlinter]
+root_package = fatapp
+
+[importlinter:contract:1]
+name = domain does not depend on infrastructure
+type = forbidden
+source_modules = fatapp
+forbidden_modules = fatapp.infra
