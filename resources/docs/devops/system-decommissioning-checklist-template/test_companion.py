@@ -28,14 +28,15 @@ class ScanDecommissionTests(unittest.TestCase):
         self.assertEqual([], review)
         self.assertEqual(1, len(clean))
 
-    def test_noerror_empty_answer_is_not_a_residual(self) -> None:
+    def test_noerror_empty_answer_needs_other_record_types_checked(self) -> None:
         critical, review, clean = scan_decommission.scan_dns(
             [{"name": "legacy-auth-service.internal", "status": "NOERROR", "answers": []}],
             "legacy-auth-service",
         )
         self.assertEqual([], critical)
-        self.assertEqual([], review)
-        self.assertEqual(1, len(clean))
+        self.assertEqual([], clean)
+        self.assertEqual(1, len(review))
+        self.assertIn("other record types", review[0])
 
     def test_dns_answer_is_critical(self) -> None:
         critical, _, _ = scan_decommission.scan_dns(
@@ -119,6 +120,7 @@ class DocumentationFixtureTests(unittest.TestCase):
     def test_failure_cases_csv_has_four_cited_cases(self) -> None:
         lines = (ROOT / "failure-cases.csv").read_text(encoding="utf-8").strip().splitlines()
         self.assertEqual(5, len(lines))
+        self.assertIn("consulted_at", lines[0])
         self.assertIn("https://raygun.com/blog/taking-down-ingestion-api-postmortem/", lines[1])
         self.assertIn("https://techblog.realtor.com/sunset-legacy-api/", lines[2])
         self.assertIn("linkedin.com/blog/engineering", lines[3])

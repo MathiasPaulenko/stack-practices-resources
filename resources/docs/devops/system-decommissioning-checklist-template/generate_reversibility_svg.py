@@ -26,7 +26,7 @@ COPY = {
         "stages": [
             ("Operating", "normal traffic", "baseline captured"),
             ("Read-only", "writes denied", "write test passes"),
-            ("Access disabled", "route returns 410", "rollback drill passes"),
+            ("Access disabled", "access denied", "rollback drill passes"),
             ("Powered off", "compute stopped", "window complete"),
             ("Destroyed", "resources deleted", "scan passes + sign-off"),
         ],
@@ -40,7 +40,7 @@ COPY = {
         "stages": [
             ("Operando", "tráfico normal", "línea base capturada"),
             ("Solo lectura", "escrituras denegadas", "prueba de escritura superada"),
-            ("Acceso desactivado", "la ruta devuelve 410", "rollback ensayado"),
+            ("Acceso desactivado", "acceso denegado", "rollback ensayado"),
             ("Apagado", "compute detenido", "ventana completa"),
             ("Destruido", "recursos eliminados", "scan limpio + sign-off"),
         ],

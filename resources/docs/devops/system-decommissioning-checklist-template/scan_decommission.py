@@ -53,9 +53,14 @@ def scan_dns(records: list[dict[str, Any]], service: str) -> tuple[list[str], li
 
         if answers:
             critical.append(f"{label} still resolves to {', '.join(answers)}")
-        elif status in {"NXDOMAIN", "NOERROR", "NODATA"}:
+        elif status == "NXDOMAIN":
+            clean.append(f"{label} returns no answer (NXDOMAIN)")
+        elif status in {"NOERROR", "NODATA"}:
             detail = status or "empty answer"
-            clean.append(f"{label} returns no answer ({detail})")
+            review.append(
+                f"{label} has an empty answer ({detail}); "
+                "check other record types before treating DNS as absent"
+            )
         else:
             shown_status = status or "missing status"
             review.append(f"{label} is inconclusive ({shown_status}); rerun the resolver check")
@@ -94,7 +99,7 @@ def scan_resources(resources: list[dict[str, Any]], service: str) -> tuple[list[
             clean.append(f"{label} (state: {state})")
         elif state in ACTIVE_STATES:
             if resource_type in {"iac_reference", "ci_reference", "documentation_reference"}:
-                review.append(f"{label} can recreate or repoint traffic (state: {state})")
+                review.append(f"{label}; it can recreate or repoint traffic (state: {state})")
             else:
                 critical.append(f"{label} (state: {state})")
         else:

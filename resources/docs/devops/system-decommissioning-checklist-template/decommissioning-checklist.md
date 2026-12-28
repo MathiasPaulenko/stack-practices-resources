@@ -19,7 +19,7 @@ Do not continue while any of these are true.
 
 - [ ] No owner can approve the retirement. **Evidence:** `<link>`
 - [ ] The replacement path is not measurable for every remaining workload. **Evidence:** `<link>`
-- [ ] Required records cannot be read without the system being retired. **Evidence:** `<restore test>`
+- [ ] Required records cannot be read after the system is retired. **Evidence:** `<restore test>`
 - [ ] A legal hold, contract, or audit blocks deletion. **Evidence:** `<link>`
 - [ ] Rollback would require rebuilding unknown infrastructure or data. **Evidence:** `<rollback note>`
 

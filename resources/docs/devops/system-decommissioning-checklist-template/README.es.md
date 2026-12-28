@@ -18,8 +18,8 @@ Archivos companion de la [plantilla de checklist de baja de sistemas](https://st
 | `analyze_access_log.py` | Utilidad de agrupación de logs que identifica consumidores por `client_id` o fingerprint estable |
 | `fixtures/decommission-inventory.json` | Inventario normalizado con residuos activos, elementos en revisión, archivo retenido aprobado y comprobaciones limpias |
 | `fixtures/access-log.jsonl` | Log JSONL con consumidores batch, Excel/BI, uptime-check y desconocidos |
-| `scan-output.txt` | Salida byte-determinista del scanner contra el inventario fixture |
-| `access-log-analysis.txt` | Salida byte-determinista de la utilidad de logs contra el fixture |
+| `scan-output.txt` | Salida determinista del scanner contra el inventario fixture |
+| `access-log-analysis.txt` | Salida determinista de la utilidad de logs contra el fixture |
 | `failure-cases.csv` | Cuatro incidentes/casos públicos citados y mapeados a controles de la checklist |
 | `generate_reversibility_svg.py` | Generador de los diagramas de reversibilidad EN/ES usados en la página |
 | `assets/reversibility-*.svg` | Diagramas generados, variantes desktop y móvil |
@@ -55,7 +55,7 @@ python generate_reversibility_svg.py --out assets
 python -m unittest -v test_companion.py
 ```
 
-Los tests comparan ambas salidas CLI byte a byte con los archivos versionados. Si cambias la lógica o los fixtures intencionadamente, regenera las salidas en la misma corrida y actualiza los tests si cambian los conteos esperados.
+Los tests comparan ambas salidas CLI exactamente con los archivos versionados. Si cambias la lógica o los fixtures intencionadamente, regenera las salidas en la misma corrida y actualiza los tests si cambian los conteos esperados.
 
 ## Límites
 

@@ -18,8 +18,8 @@ Companion files for the [System Decommissioning Checklist Template](https://stac
 | `analyze_access_log.py` | Access-log grouping helper that identifies consumers by `client_id` or a stable fingerprint |
 | `fixtures/decommission-inventory.json` | Normalized inventory fixture with active residuals, review items, an approved retained archive, and clean checks |
 | `fixtures/access-log.jsonl` | JSONL access-log fixture with batch, Excel/BI, uptime-check, and unknown consumers |
-| `scan-output.txt` | Byte-deterministic output of the scanner against the inventory fixture |
-| `access-log-analysis.txt` | Byte-deterministic output of the access-log helper against the log fixture |
+| `scan-output.txt` | Deterministic output of the scanner against the inventory fixture |
+| `access-log-analysis.txt` | Deterministic output of the access-log helper against the log fixture |
 | `failure-cases.csv` | Four cited public incidents/case studies mapped to checklist controls |
 | `generate_reversibility_svg.py` | Generator for the EN/ES reversibility diagrams used on the page |
 | `assets/reversibility-*.svg` | Generated diagrams, desktop and mobile variants |
@@ -55,7 +55,7 @@ python generate_reversibility_svg.py --out assets
 python -m unittest -v test_companion.py
 ```
 
-The tests compare both CLI outputs byte-for-byte with the committed text files. If you intentionally change the logic or fixtures, regenerate the outputs in the same run and update the tests if the expected counts change.
+The tests compare both CLI outputs exactly with the committed text files. If you intentionally change the logic or fixtures, regenerate the outputs in the same run and update the tests if the expected counts change.
 
 ## Limits
 
