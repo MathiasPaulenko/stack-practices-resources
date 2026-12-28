@@ -92,7 +92,7 @@ def render(lang: str, mobile: bool) -> str:
     if mobile:
         title_lines = wrap_note(copy["title"], width - 60, 36)
         for offset, line in enumerate(title_lines[:2]):
-            parts.append(text(22, 34 + offset * 22, line, 18, 800))
+            parts.append(text(22, 34 + offset * 22, line, 15, 800))
         subtitle_lines = wrap_note(copy["subtitle"], width - 44, 38)
         for offset, line in enumerate(subtitle_lines[:2]):
             parts.append(text(22, 80 + offset * 16, line, 12, 400, MUTED))
