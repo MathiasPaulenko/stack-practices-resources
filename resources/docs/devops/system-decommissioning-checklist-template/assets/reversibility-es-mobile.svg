@@ -1,42 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="730" viewBox="0 0 430 730" role="img">
-<rect width="430" height="730" fill="#ffffff"/>
-<text x="30" y="34" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#172033" text-anchor="start">El apagado reversible va antes del</text>
-<text x="30" y="56" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#172033" text-anchor="start">borrado irreversible</text>
-<text x="30" y="92" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#5d6b82" text-anchor="start">Avanza solo cuando la puerta de evidencia bajo la etapa es verdadera</text>
-<rect x="47" y="128" width="336" height="72" rx="10" fill="#e8f5ee" stroke="#2f8f5b" stroke-width="1.5"/>
-<text x="61" y="153" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Operando</text>
-<text x="61" y="173" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">tráfico normal</text>
-<text x="61" y="194" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="650" fill="#2f8f5b" text-anchor="start">línea base capturada</text>
-<line x1="215.0" y1="203" x2="215.0" y2="220" stroke="#5d6b82" stroke-width="1.5"/>
-<path d="M211.0,216 L215.0,222 L219.0,216 z" fill="#5d6b82"/>
-<rect x="47" y="220" width="336" height="72" rx="10" fill="#e8f5ee" stroke="#2f8f5b" stroke-width="1.5"/>
-<text x="61" y="245" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Solo lectura</text>
-<text x="61" y="265" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">escrituras denegadas</text>
-<text x="61" y="286" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="650" fill="#2f8f5b" text-anchor="start">prueba de escritura superada</text>
-<line x1="215.0" y1="295" x2="215.0" y2="312" stroke="#5d6b82" stroke-width="1.5"/>
-<path d="M211.0,308 L215.0,314 L219.0,308 z" fill="#5d6b82"/>
-<rect x="47" y="312" width="336" height="72" rx="10" fill="#e8f5ee" stroke="#2f8f5b" stroke-width="1.5"/>
-<text x="61" y="337" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Acceso desactivado</text>
-<text x="61" y="357" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">acceso denegado</text>
-<text x="61" y="378" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="650" fill="#2f8f5b" text-anchor="start">rollback ensayado</text>
-<line x1="215.0" y1="387" x2="215.0" y2="404" stroke="#5d6b82" stroke-width="1.5"/>
-<path d="M211.0,400 L215.0,406 L219.0,400 z" fill="#5d6b82"/>
-<rect x="47" y="404" width="336" height="72" rx="10" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
-<text x="61" y="429" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Apagado</text>
-<text x="61" y="449" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">compute detenido</text>
-<text x="61" y="470" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="650" fill="#b7791f" text-anchor="start">ventana completa</text>
-<line x1="215.0" y1="479" x2="215.0" y2="496" stroke="#5d6b82" stroke-width="1.5"/>
-<path d="M211.0,492 L215.0,498 L219.0,492 z" fill="#5d6b82"/>
-<rect x="47" y="496" width="336" height="72" rx="10" fill="#fbeeee" stroke="#b42323" stroke-width="1.5"/>
-<text x="61" y="521" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Destruido</text>
-<text x="61" y="541" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#5d6b82" text-anchor="start">recursos eliminados</text>
-<text x="61" y="562" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="650" fill="#b42323" text-anchor="start">scan limpio + sign-off</text>
-<rect x="47" y="594" width="336" height="26" rx="7" fill="#e8f5ee"/>
-<text x="215" y="612" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="750" fill="#2f8f5b" text-anchor="middle">reversible mientras exista el paquete de rollback</text>
-<rect x="47" y="626" width="336" height="26" rx="7" fill="#fbeeee"/>
-<text x="215" y="644" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="750" fill="#b42323" text-anchor="middle">punto de no retorno</text>
-<text x="30" y="668" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">No trates «apagado» como prueba: sigue siendo</text>
-<text x="30" y="681" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">reversible. La puerta para destruir es la ventana de</text>
-<text x="30" y="694" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">observación completa, el scan de residuos y el</text>
-<text x="30" y="707" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="start">registro de excepciones firmado.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="730" viewBox="0 0 340 730" role="img">
+<rect width="340" height="730" fill="#ffffff"/>
+<text x="22" y="34" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#172033" text-anchor="start">El apagado reversible va antes del</text>
+<text x="22" y="56" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#172033" text-anchor="start">borrado irreversible</text>
+<text x="22" y="80" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">Avanza solo cuando la puerta de</text>
+<text x="22" y="96" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d6b82" text-anchor="start">evidencia bajo la etapa es verdadera</text>
+<rect x="27" y="128" width="286" height="72" rx="10" fill="#e8f5ee" stroke="#2f8f5b" stroke-width="1.5"/>
+<text x="41" y="153" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Operando</text>
+<text x="41" y="173" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">tráfico normal</text>
+<text x="41" y="194" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#2f8f5b" text-anchor="start">línea base capturada</text>
+<line x1="170.0" y1="203" x2="170.0" y2="220" stroke="#5d6b82" stroke-width="1.5"/>
+<path d="M166.0,216 L170.0,222 L174.0,216 z" fill="#5d6b82"/>
+<rect x="27" y="220" width="286" height="72" rx="10" fill="#e8f5ee" stroke="#2f8f5b" stroke-width="1.5"/>
+<text x="41" y="245" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Solo lectura</text>
+<text x="41" y="265" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">escrituras denegadas</text>
+<text x="41" y="286" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#2f8f5b" text-anchor="start">prueba de escritura superada</text>
+<line x1="170.0" y1="295" x2="170.0" y2="312" stroke="#5d6b82" stroke-width="1.5"/>
+<path d="M166.0,308 L170.0,314 L174.0,308 z" fill="#5d6b82"/>
+<rect x="27" y="312" width="286" height="72" rx="10" fill="#e8f5ee" stroke="#2f8f5b" stroke-width="1.5"/>
+<text x="41" y="337" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Acceso desactivado</text>
+<text x="41" y="357" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">acceso denegado</text>
+<text x="41" y="378" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#2f8f5b" text-anchor="start">rollback ensayado</text>
+<line x1="170.0" y1="387" x2="170.0" y2="404" stroke="#5d6b82" stroke-width="1.5"/>
+<path d="M166.0,400 L170.0,406 L174.0,400 z" fill="#5d6b82"/>
+<rect x="27" y="404" width="286" height="72" rx="10" fill="#fff4d6" stroke="#b7791f" stroke-width="1.5"/>
+<text x="41" y="429" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Apagado</text>
+<text x="41" y="449" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">compute detenido</text>
+<text x="41" y="470" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#b7791f" text-anchor="start">ventana completa</text>
+<line x1="170.0" y1="479" x2="170.0" y2="496" stroke="#5d6b82" stroke-width="1.5"/>
+<path d="M166.0,492 L170.0,498 L174.0,492 z" fill="#5d6b82"/>
+<rect x="27" y="496" width="286" height="72" rx="10" fill="#fbeeee" stroke="#b42323" stroke-width="1.5"/>
+<text x="41" y="521" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#172033" text-anchor="start">Destruido</text>
+<text x="41" y="541" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#5d6b82" text-anchor="start">recursos eliminados</text>
+<text x="41" y="562" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="650" fill="#b42323" text-anchor="start">scan limpio + sign-off</text>
+<rect x="27" y="594" width="286" height="26" rx="7" fill="#e8f5ee"/>
+<text x="170" y="612" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="750" fill="#2f8f5b" text-anchor="middle">reversible mientras exista el paquete de rollback</text>
+<rect x="27" y="626" width="286" height="26" rx="7" fill="#fbeeee"/>
+<text x="170" y="644" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="750" fill="#b42323" text-anchor="middle">punto de no retorno</text>
+<text x="22" y="668" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">No trates «apagado» como prueba: sigue</text>
+<text x="22" y="682" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">siendo reversible. La puerta para destruir</text>
+<text x="22" y="696" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">es la ventana de observación completa, el</text>
+<text x="22" y="710" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">scan de residuos y el registro de</text>
+<text x="22" y="724" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#5d6b82" text-anchor="start">excepciones firmado.</text>
 </svg>

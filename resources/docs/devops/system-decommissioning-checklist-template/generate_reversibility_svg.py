@@ -77,12 +77,12 @@ def wrap_note(note: str, width: int, char_limit: int | None = None) -> list[str]
 
 def render(lang: str, mobile: bool) -> str:
     copy = COPY[lang]
-    width = 430 if mobile else 920
+    width = 340 if mobile else 920
     height = 730 if mobile else 360
-    box_w = 336 if mobile else 156
+    box_w = 286 if mobile else 156
     box_h = 72 if mobile else 112
     gap = 20 if mobile else 22
-    start_x = 47 if mobile else 30
+    start_x = 27 if mobile else 30
     start_y = 128 if mobile else 104
 
     parts = [
@@ -92,8 +92,10 @@ def render(lang: str, mobile: bool) -> str:
     if mobile:
         title_lines = wrap_note(copy["title"], width - 60, 36)
         for offset, line in enumerate(title_lines[:2]):
-            parts.append(text(30, 34 + offset * 22, line, 18, 800))
-        parts.append(text(30, 92, copy["subtitle"], 11, 400, MUTED))
+            parts.append(text(22, 34 + offset * 22, line, 18, 800))
+        subtitle_lines = wrap_note(copy["subtitle"], width - 44, 38)
+        for offset, line in enumerate(subtitle_lines[:2]):
+            parts.append(text(22, 80 + offset * 16, line, 12, 400, MUTED))
     else:
         parts.append(text(30, 40, copy["title"], 23, 800))
         parts.append(text(30, 64, copy["subtitle"], 13, 400, MUTED))
@@ -109,8 +111,8 @@ def render(lang: str, mobile: bool) -> str:
             fill, edge = GREEN, GREEN_EDGE
         parts.append(f'<rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="10" fill="{fill}" stroke="{edge}" stroke-width="1.5"/>')
         parts.append(text(x + 14, y + 25, name, 14, 800))
-        parts.append(text(x + 14, y + 45, state, 11, 600, MUTED))
-        parts.append(text(x + 14, y + 66, gate, 10, 650, edge))
+        parts.append(text(x + 14, y + 45, state, 12 if mobile else 11, 600, MUTED))
+        parts.append(text(x + 14, y + 66, gate, 11 if mobile else 10, 650, edge))
         if index < 4:
             if mobile:
                 cx = x + box_w / 2
@@ -124,10 +126,10 @@ def render(lang: str, mobile: bool) -> str:
                 parts.append(f'<path d="M{x2 - 5},{cy - 4} L{x2 + 1},{cy} L{x2 - 5},{cy + 4} z" fill="{MUTED}"/>')
 
     if mobile:
-        parts.append(f'<rect x="47" y="594" width="336" height="26" rx="7" fill="{GREEN}"/>')
-        parts.append(text(215, 612, copy["reversible"], 10, 750, GREEN_EDGE, "middle"))
-        parts.append(f'<rect x="47" y="626" width="336" height="26" rx="7" fill="{RED}"/>')
-        parts.append(text(215, 644, copy["irreversible"], 10, 750, RED_EDGE, "middle"))
+        parts.append(f'<rect x="27" y="594" width="286" height="26" rx="7" fill="{GREEN}"/>')
+        parts.append(text(170, 612, copy["reversible"], 11, 750, GREEN_EDGE, "middle"))
+        parts.append(f'<rect x="27" y="626" width="286" height="26" rx="7" fill="{RED}"/>')
+        parts.append(text(170, 644, copy["irreversible"], 11, 750, RED_EDGE, "middle"))
     else:
         parts.append(f'<rect x="30" y="252" width="600" height="42" rx="8" fill="{GREEN}"/>')
         parts.append(text(44, 278, copy["reversible"], 12, 750, GREEN_EDGE))
@@ -135,10 +137,10 @@ def render(lang: str, mobile: bool) -> str:
         parts.append(text(770, 278, copy["irreversible"], 12, 750, RED_EDGE, "middle"))
 
     note_y = 668 if mobile else 326
-    for offset, line in enumerate(wrap_note(copy["note"], width - 60)):
+    for offset, line in enumerate(wrap_note(copy["note"], width - 44 if mobile else width - 60)):
         if mobile and note_y + offset * 13 > 724:
             break
-        parts.append(text(30, note_y + offset * (13 if mobile else 15), line, 9 if mobile else 11, 400, MUTED))
+        parts.append(text(22 if mobile else 30, note_y + offset * (14 if mobile else 15), line, 10 if mobile else 11, 400, MUTED))
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
