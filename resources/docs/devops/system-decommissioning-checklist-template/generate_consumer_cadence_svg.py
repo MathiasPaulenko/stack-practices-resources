@@ -174,7 +174,7 @@ def render(lang: str, variant: str, groups: dict[str, list[dict]]) -> str:
         parts.append(text(x_label + 15, y - 9, label, label_size, 750))
         noun = copy["request_many"] if len(entries) != 1 else copy["request_one"]
         count_text = f"{len(entries)} {noun} · {description}"
-        parts.append(text(x_label + 15, y + 9, count_text, small_size, 450, MUTED))
+        parts.append(text(x_label + 15, y + 14, count_text, small_size, 450, MUTED))
         for entry in entries:
             x = x_for(parse_day(entry))
             radius = 5 if variant != "mobile" else 4
