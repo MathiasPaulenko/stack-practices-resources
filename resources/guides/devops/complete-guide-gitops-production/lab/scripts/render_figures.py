@@ -79,6 +79,11 @@ def esc(text):
     return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def fmt(v, locale):
+    s = f"{v:g}"
+    return s.replace(".", ",") if locale == "es" else s
+
+
 def text(x, y, content, size=13, fill=INK, anchor="start", weight="normal", family=FONT):
     return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" '
             f'fill="{fill}" text-anchor="{anchor}" font-weight="{weight}">{esc(content)}</text>')
@@ -122,7 +127,7 @@ def render_drift(locale):
     for tick in [0.1, 1, 10, 100]:
         yy = y(tick)
         svg.append(f'<line x1="70" y1="{yy:.1f}" x2="920" y2="{yy:.1f}" stroke="{GRID}" stroke-width="1"/>')
-        svg.append(text(60, yy + 4, f"{tick:g}s", size=11, fill=MUTED, anchor="end", family=MONO))
+        svg.append(text(60, yy + 4, f"{fmt(tick, locale)}s", size=11, fill=MUTED, anchor="end", family=MONO))
 
     panels = [
         (t["drift_left"], isolated, 100, 460, t["drift_left_note"]),
@@ -150,7 +155,7 @@ def render_drift(locale):
             med, p95 = stats(vals)
             if med is not None:
                 svg.append(f'<line x1="{cx-22}" y1="{y(med):.1f}" x2="{cx+22}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
-                svg.append(text(cx + 28, y(med) + 4, f"{med:g}s", size=11, fill=INK, family=MONO))
+                svg.append(text(cx + 28, y(med) + 4, f"{fmt(med, locale)}s", size=11, fill=INK, family=MONO))
             svg.append(text(cx, 486, label, size=13, anchor="middle", weight="bold", fill=color))
         # wrap the note
         words = note.split()
@@ -210,8 +215,8 @@ def render_commit(locale):
             if vals:
                 med, p95 = stats(vals)
                 svg.append(f'<line x1="{cx-24}" y1="{y(med):.1f}" x2="{cx+24}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
-                svg.append(text(cx + 30, y(med) + 4, f"{t['median']} {med:g}s", size=11, family=MONO))
-                svg.append(text(cx + 30, y(p95) + 4, f"p95 {p95:g}s", size=10, fill=MUTED, family=MONO))
+                svg.append(text(cx + 30, y(med) + 4, f"{t['median']} {fmt(med, locale)}s", size=11, family=MONO))
+                svg.append(text(cx + 30, y(p95) + 4, f"p95 {fmt(p95, locale)}s", size=10, fill=MUTED, family=MONO))
                 svg.append(f'<line x1="{cx-14}" y1="{y(p95):.1f}" x2="{cx+14}" y2="{y(p95):.1f}" stroke="{MUTED}" stroke-width="1.5"/>')
             svg.append(text(cx, 430, label, size=13, anchor="middle", weight="bold", fill=color))
     svg.append(text(40, height - 12, f"kind lab · N=6 pushes per tool · {t['seconds']} from push", size=10.5, fill=MUTED, family=MONO))
@@ -277,7 +282,7 @@ def render_rollback(locale):
                     svg.append(text(x_hi - 5, yy - 8, f"{lab2}: {t['never']}", size=10.5, fill=BAD, anchor="end"))
                     continue
                 svg.append(f'<circle cx="{x(v):.1f}" cy="{yy}" r="5" fill="{c}"/>')
-                svg.append(text(x(v), yy - 10, f"{lab2} {v:g}s", size=10.5, fill=c, anchor="middle"))
+                svg.append(text(x(v), yy - 10, f"{lab2} {fmt(v, locale)}s", size=10.5, fill=c, anchor="middle"))
     for tick in range(0, int(maxv) + 1, 30):
         xx = x(tick)
         svg.append(text(xx, y0 + 2 * row_h - 20, f"{tick}s", size=10, fill=MUTED, anchor="middle", family=MONO))
@@ -326,7 +331,7 @@ def render_drift_mobile(locale):
         for tick in [0.1, 1, 10, 100]:
             yy = y(tick)
             svg.append(f'<line x1="46" y1="{yy:.1f}" x2="410" y2="{yy:.1f}" stroke="{GRID}" stroke-width="1"/>')
-            svg.append(text(40, yy + 3, f"{tick:g}s", size=9, fill=MUTED, anchor="end", family=MONO))
+            svg.append(text(40, yy + 3, f"{fmt(tick, locale)}s", size=9, fill=MUTED, anchor="end", family=MONO))
         for idx, (key, label, color) in enumerate(TOOLS):
             cx = width / 2 - 85 + idx * 170
             vals = []
@@ -346,7 +351,7 @@ def render_drift_mobile(locale):
             med, _ = stats(vals)
             if med is not None:
                 svg.append(f'<line x1="{cx-18}" y1="{y(med):.1f}" x2="{cx+18}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
-                svg.append(text(cx + 22, y(med) + 3, f"{med:g}s", size=9.5, fill=INK, family=MONO))
+                svg.append(text(cx + 22, y(med) + 3, f"{fmt(med, locale)}s", size=9.5, fill=INK, family=MONO))
             svg.append(text(cx, top + 196, label, size=12, anchor="middle", weight="bold", fill=color))
         for li, line in enumerate(wrap(note, 62)[:3]):
             svg.append(text(width / 2, top + 214 + li * 13, line, size=9.5, fill=MUTED, anchor="middle"))
@@ -395,7 +400,7 @@ def render_commit_mobile(locale):
             if vals:
                 med, p95 = stats(vals)
                 svg.append(f'<line x1="{cx-18}" y1="{y(med):.1f}" x2="{cx+18}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
-                svg.append(text(cx + 22, y(med) + 3, f"{med:g}s", size=9.5, family=MONO))
+                svg.append(text(cx + 22, y(med) + 3, f"{fmt(med, locale)}s", size=9.5, family=MONO))
             svg.append(text(cx, top + 178, label, size=12, anchor="middle", weight="bold", fill=color))
 
     svg.append(text(24, height - 10, f"kind lab · N=6 per tool · {t['seconds']}", size=9, fill=MUTED, family=MONO))
@@ -443,7 +448,7 @@ def render_rollback_mobile(locale):
                     svg.append(text(x_hi - 4, yy + 16, f"{lab2}: {t['never']}", size=9, fill=BAD, anchor="end"))
                     continue
                 svg.append(f'<circle cx="{x(v):.1f}" cy="{yy}" r="4.5" fill="{c}"/>')
-                svg.append(text(x(v), yy - 8, f"{v:g}s", size=9.5, fill=c, anchor="middle"))
+                svg.append(text(x(v), yy - 8, f"{fmt(v, locale)}s", size=9.5, fill=c, anchor="middle"))
         for tick in range(0, int(maxv) + 1, 15):
             xx = x(tick)
             svg.append(text(xx, base + 40 + 22, f"{tick}s", size=8.5, fill=MUTED, anchor="middle", family=MONO))

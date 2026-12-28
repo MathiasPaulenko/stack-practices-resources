@@ -3,7 +3,7 @@
 <text x="40" y="42" font-family="Inter,Arial,sans-serif" font-size="20" fill="#172033" text-anchor="start" font-weight="bold">La velocidad de self-healing es de diseño, no de configuración</text>
 <text x="40" y="66" font-family="Inter,Arial,sans-serif" font-size="13" fill="#5d6b82" text-anchor="start" font-weight="normal">Segundos desde kubectl scale hasta spec restaurado (3 réplicas) · 2026-12-28</text>
 <line x1="70" y1="430.7" x2="920" y2="430.7" stroke="#d0d5dd" stroke-width="1"/>
-<text x="60" y="434.7499323342612" font-family="Consolas,Menlo,monospace" font-size="11" fill="#5d6b82" text-anchor="end" font-weight="normal">0.1s</text>
+<text x="60" y="434.7499323342612" font-family="Consolas,Menlo,monospace" font-size="11" fill="#5d6b82" text-anchor="end" font-weight="normal">0,1s</text>
 <line x1="70" y1="333.6" x2="920" y2="333.6" stroke="#d0d5dd" stroke-width="1"/>
 <text x="60" y="337.5833107780871" font-family="Consolas,Menlo,monospace" font-size="11" fill="#5d6b82" text-anchor="end" font-weight="normal">1s</text>
 <line x1="70" y1="236.4" x2="920" y2="236.4" stroke="#d0d5dd" stroke-width="1"/>
@@ -20,7 +20,7 @@
 <circle cx="201.0" cy="430.7" r="5" fill="#175cd3" fill-opacity="0.75"/>
 <circle cx="205.0" cy="426.7" r="5" fill="#175cd3" fill-opacity="0.75"/>
 <line x1="178.0" y1="370.7" x2="222.0" y2="370.7" stroke="#172033" stroke-width="2.5"/>
-<text x="228.0" y="374.69628681752357" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">0.415s</text>
+<text x="228.0" y="374.69628681752357" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">0,415s</text>
 <text x="200.0" y="486" font-family="Inter,Arial,sans-serif" font-size="13" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
 <circle cx="359.0" cy="278.1" r="5" fill="#f79009" fill-opacity="0.75"/>
 <circle cx="363.0" cy="259.0" r="5" fill="#f79009" fill-opacity="0.75"/>
@@ -31,7 +31,7 @@
 <circle cx="361.0" cy="260.7" r="5" fill="#f79009" fill-opacity="0.75"/>
 <circle cx="365.0" cy="260.7" r="5" fill="#f79009" fill-opacity="0.75"/>
 <line x1="338.0" y1="258.1" x2="382.0" y2="258.1" stroke="#172033" stroke-width="2.5"/>
-<text x="388.0" y="262.11388077125275" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">5.98s</text>
+<text x="388.0" y="262.11388077125275" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">5,98s</text>
 <text x="360.0" y="486" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
 <text x="280.0" y="512" font-family="Inter,Arial,sans-serif" font-size="11" fill="#5d6b82" text-anchor="middle" font-weight="normal">Argo CD reacciona por su watch en menos de un segundo.</text>
 <text x="280.0" y="527" font-family="Inter,Arial,sans-serif" font-size="11" fill="#5d6b82" text-anchor="middle" font-weight="normal">Flux espera su reconcile de 10 s.</text>
@@ -45,7 +45,7 @@
 <text x="620.0" y="123.55629349668294" font-family="Inter,Arial,sans-serif" font-size="16" fill="#d92d20" text-anchor="middle" font-weight="bold">×</text>
 <text x="620.0" y="153.55629349668294" font-family="Inter,Arial,sans-serif" font-size="10" fill="#d92d20" text-anchor="middle" font-weight="normal">sin corrección en 120 s</text>
 <line x1="598.0" y1="351.1" x2="642.0" y2="351.1" stroke="#172033" stroke-width="2.5"/>
-<text x="648.0" y="355.11761690080687" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">0.66s</text>
+<text x="648.0" y="355.11761690080687" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">0,66s</text>
 <text x="620.0" y="486" font-family="Inter,Arial,sans-serif" font-size="13" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
 <circle cx="779.0" cy="244.8" r="5" fill="#f79009" fill-opacity="0.75"/>
 <circle cx="783.0" cy="224.9" r="5" fill="#f79009" fill-opacity="0.75"/>
@@ -54,7 +54,7 @@
 <circle cx="784.0" cy="241.7" r="5" fill="#f79009" fill-opacity="0.75"/>
 <circle cx="777.0" cy="236.0" r="5" fill="#f79009" fill-opacity="0.75"/>
 <line x1="758.0" y1="238.7" x2="802.0" y2="238.7" stroke="#172033" stroke-width="2.5"/>
-<text x="808.0" y="242.73696806657017" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">9.465s</text>
+<text x="808.0" y="242.73696806657017" font-family="Consolas,Menlo,monospace" font-size="11" fill="#172033" text-anchor="start" font-weight="normal">9,465s</text>
 <text x="780.0" y="486" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
 <text x="700.0" y="512" font-family="Inter,Arial,sans-serif" font-size="11" fill="#5d6b82" text-anchor="middle" font-weight="normal">Tras mutaciones repetidas Argo CD suprimió los re-sync al</text>
 <text x="700.0" y="527" font-family="Inter,Arial,sans-serif" font-size="11" fill="#5d6b82" text-anchor="middle" font-weight="normal">mismo SHA con backoff creciente; el último no llegó en</text>

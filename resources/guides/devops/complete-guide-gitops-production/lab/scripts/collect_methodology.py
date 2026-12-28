@@ -48,7 +48,13 @@ def main():
                 "source": image_tag("flux-system", "source-controller"),
                 "kustomize": image_tag("flux-system", "kustomize-controller"),
             },
-            "hostPollingResolution": "~0.5-1s per target via kubectl from the host",
+            "measurementNote": (
+                "correction times are observed through kubectl probes from the host "
+                "(POLL=0.4s between rounds); small values are upper bounds - a recorded "
+                "0.1s means 'healed by the time the first probe returned'. The "
+                "quantization is identical for both controllers, so the comparison "
+                "is unaffected"
+            ),
         },
         "controllerTuning": {
             "argocd": {
