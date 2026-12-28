@@ -1,42 +1,37 @@
-#!/bin/bash
-# Verify remaining resources after decommissioning
-# Usage: SERVICE_NAME=legacy-auth-service AWS_REGION=us-east-1 ./verify-remaining-resources.sh
+#!/usr/bin/env bash
+# Verify a normalized inventory for resources left behind by a retired service.
+# Usage: SERVICE_NAME=legacy-auth-service INVENTORY=fixtures/decommission-inventory.json ./verify-remaining-resources.sh
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVICE_NAME="${SERVICE_NAME:-legacy-auth-service}"
-AWS_REGION="${AWS_REGION:-us-east-1}"
+INVENTORY="${INVENTORY:-$SCRIPT_DIR/fixtures/decommission-inventory.json}"
 
-echo "=== Remaining Resource Verification ==="
-echo "Service: $SERVICE_NAME"
-echo "Date: $(date)"
-echo ""
+if [[ ! -f "$INVENTORY" ]]; then
+  echo "error: inventory file not found: $INVENTORY" >&2
+  exit 64
+fi
 
-# Check DNS records
-echo "--- DNS Records ---"
-dig +short "$SERVICE_NAME.internal.example.com" && echo "WARNING: DNS record still exists" || echo "OK: No DNS record"
+PYTHON=""
+if [[ -n "${PYTHON_BIN:-}" ]]; then
+  candidates=("$PYTHON_BIN")
+else
+  candidates=(python3 python py)
+fi
 
-# Check AWS resources
-echo "--- AWS Resources ---"
-aws ec2 describe-instances --region "$AWS_REGION" --filters "Name=tag:Service,Values=$SERVICE_NAME" --query 'Reservations[*].Instances[*].InstanceId' --output text 2>/dev/null | while read -r id; do
-  [ -n "$id" ] && echo "WARNING: EC2 instance found: $id"
+for candidate in "${candidates[@]}"; do
+  if command -v "$candidate" >/dev/null 2>&1 && "$candidate" --version >/dev/null 2>&1; then
+    PYTHON="$candidate"
+    break
+  fi
 done
 
-aws rds describe-db-instances --region "$AWS_REGION" --query 'DBInstances[?DBInstanceIdentifier.contains(@, `'$SERVICE_NAME'`)].DBInstanceIdentifier' --output text 2>/dev/null | while read -r id; do
-  [ -n "$id" ] && echo "WARNING: RDS instance found: $id"
-done
+if [[ -z "$PYTHON" ]]; then
+  echo "error: a working python3, python, or py executable is required" >&2
+  exit 69
+fi
 
-aws s3 ls --region "$AWS_REGION" 2>/dev/null | grep "$SERVICE_NAME" && echo "WARNING: S3 bucket found" || echo "OK: No S3 buckets"
-
-# Check certificates
-echo "--- Certificates ---"
-aws acm list-certificates --region "$AWS_REGION" --query 'CertificateSummaryList[*].DomainName' --output text 2>/dev/null | tr '\t' '\n' | grep -i "$SERVICE_NAME" && echo "WARNING: ACM certificate found" || echo "OK: No certificates"
-
-# Check CloudWatch alarms
-echo "--- CloudWatch Alarms ---"
-aws cloudwatch describe-alarms --region "$AWS_REGION" --query 'MetricAlarms[?AlarmName.contains(@, `'$SERVICE_NAME'`)].AlarmName' --output text 2>/dev/null | while read -r alarm; do
-  [ -n "$alarm" ] && echo "WARNING: CloudWatch alarm found: $alarm"
-done
-
-echo ""
-echo "=== Verification Complete ==="
-echo "Extend this script with your stack: Kubernetes namespaces, Datadog monitors, Vault policies, etc."
+# Cloud collection is intentionally outside this wrapper. Export the account,
+# Kubernetes, DNS, CI/CD, and IaC inventory first; the tested scanner applies
+# the residual-resource decision logic to that normalized evidence.
+"$PYTHON" "$SCRIPT_DIR/scan_decommission.py" --service "$SERVICE_NAME" --inventory "$INVENTORY" "$@"

@@ -1,28 +1,40 @@
-=== Service Decommissioning Notification ===
+=== Final shutdown notice — [SERVICE_NAME] ===
 
-To: engineering@example.com, stakeholders@example.com
-From: platform-team@example.com
+To: [CONSUMERS_AND_OPERATIONS_STAKEHOLDERS]
+From: [RETIREMENT_OWNER]
 Date: [DATE]
-Subject: Decommissioning of [SERVICE_NAME]
+Subject: Final shutdown notice for [SERVICE_NAME]
 
-The service [SERVICE_NAME] will be decommissioned on [SHUTDOWN_DATE].
+This is the execution notice, not the first deprecation announcement. Migration
+and consumer decisions should already be recorded in [EVIDENCE_TICKET].
 
-What does this mean?
-- The service will stop accepting traffic on [SHUTDOWN_DATE]
-- Data will be archived and available for [RETENTION_PERIOD]
-- Endpoints will return 410 Gone after shutdown
-- Upstream dependencies must be updated before [SHUTDOWN_DATE]
+What changes:
+- [SERVICE_NAME] will stop accepting traffic on [SHUTDOWN_DATE].
+- The shutdown will use [READ_ONLY / AUTH_DISABLE / ROUTE_DISABLE / NETWORK_POLICY],
+  so it can be reversed until [ROLLBACK_DEADLINE].
+- Irreversible deletion is not part of this notice. It requires the residual scan,
+  cost closure, credential-revocation proof, and final sign-off in [EVIDENCE_TICKET].
 
-What do you need to do?
-1. Check if your service depends on [SERVICE_NAME]
-2. If it does, migrate to [REPLACEMENT_SERVICE] before [SHUTDOWN_DATE]
-3. Update configurations, environment variables, and documentation
-4. Contact platform-team@example.com if you need migration support
+What does not change:
+- Required records remain available at [ARCHIVE_LOCATION].
+- The restore/retrieval test is recorded at [RESTORE_TEST_LINK].
+- Retained resources and expiry dates are listed at [RETENTION_TABLE_LINK].
 
-Timeline:
-- [TODAY]: Notification sent
-- [T-30]: Service shutdown (stop)
-- [T-60]: Infrastructure deletion
-- [T-90]: Data deletion (per retention policy)
+Consumer impact:
+- Replacement path: [REPLACEMENT_OR_WITHDRAWAL]
+- Known exceptions: [EXCEPTIONS_WITH_OWNERS_OR_NONE]
+- Expected error or behavior after shutdown: [410 / AUTH_FAILURE / CONNECTION_REFUSED / OTHER]
 
-Contact: platform-team@example.com
+Rollback and escalation:
+- Rollback owner during the observation window: [ROLLBACK_OWNER]
+- Restore decision deadline: [ROLLBACK_DEADLINE]
+- Escalation path: [ONCALL_OR_INCIDENT_CHANNEL]
+
+Observation window:
+- Starts: [OBSERVATION_START]
+- Ends: [OBSERVATION_END]
+- Cadence covered: [DAILY / WEEKLY / MONTHLY_CLOSE / QUARTERLY / SIGNED_EXCEPTION]
+
+If your workload still depends on [SERVICE_NAME], contact [ROLLBACK_OWNER] before
+[SHUTDOWN_DATE]. Do not treat silence as approval: unknown consumers remain open
+work in [EVIDENCE_TICKET].

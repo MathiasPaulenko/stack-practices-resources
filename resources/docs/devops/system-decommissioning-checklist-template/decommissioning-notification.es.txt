@@ -1,0 +1,41 @@
+=== Aviso final de apagado — [SERVICE_NAME] ===
+
+Para: [CONSUMIDORES_Y_RESPONSABLES_OPERATIVOS]
+De: [RESPONSABLE_DE_RETIRADA]
+Fecha: [DATE]
+Asunto: Aviso final de apagado de [SERVICE_NAME]
+
+Este es el aviso de ejecución, no el primer anuncio de deprecación. Las decisiones
+de migración y consumidores ya deberían estar registradas en [EVIDENCE_TICKET].
+
+Qué cambia:
+- [SERVICE_NAME] dejará de aceptar tráfico el [SHUTDOWN_DATE].
+- El apagado usará [READ_ONLY / AUTH_DISABLE / ROUTE_DISABLE / NETWORK_POLICY],
+  así que puede revertirse hasta [ROLLBACK_DEADLINE].
+- El borrado irreversible no forma parte de este aviso. Requiere scan de residuos,
+  cierre de costes, prueba de revocación de credenciales y sign-off final en
+  [EVIDENCE_TICKET].
+
+Qué no cambia:
+- Los registros necesarios siguen disponibles en [ARCHIVE_LOCATION].
+- La prueba de restauración o recuperación está registrada en [RESTORE_TEST_LINK].
+- Los recursos retenidos y sus fechas de expiración están en [RETENTION_TABLE_LINK].
+
+Impacto para consumidores:
+- Camino de reemplazo: [REPLACEMENT_OR_WITHDRAWAL]
+- Excepciones conocidas: [EXCEPTIONS_WITH_OWNERS_OR_NONE]
+- Error o comportamiento esperado tras el apagado: [410 / AUTH_FAILURE / CONNECTION_REFUSED / OTHER]
+
+Rollback y escalado:
+- Responsable de rollback durante la observación: [ROLLBACK_OWNER]
+- Fecha límite para decidir restauración: [ROLLBACK_DEADLINE]
+- Ruta de escalado: [ONCALL_OR_INCIDENT_CHANNEL]
+
+Ventana de observación:
+- Empieza: [OBSERVATION_START]
+- Termina: [OBSERVATION_END]
+- Cadencia cubierta: [DAILY / WEEKLY / MONTHLY_CLOSE / QUARTERLY / SIGNED_EXCEPTION]
+
+Si tu carga todavía depende de [SERVICE_NAME], contacta con [ROLLBACK_OWNER] antes
+del [SHUTDOWN_DATE]. No tomes el silencio como aprobación: los consumidores
+desconocidos siguen abiertos en [EVIDENCE_TICKET].

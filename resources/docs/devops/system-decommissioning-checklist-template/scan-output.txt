@@ -1,0 +1,23 @@
+Decommissioning residual scan
+Service: legacy-auth-service
+Inventory: fixtures/decommission-inventory.json
+
+CRITICAL — active residuals (6)
+- dns legacy-auth-service-backup.internal.example.com still resolves to 10.23.4.17
+- ec2 i-0f21a9c44b7c9d001 — last application server (state: running)
+- cloudwatch_alarm legacy-auth-service-high-5xx — alarm still evaluates a dead service metric (state: enabled)
+- acm_certificate arn:aws:acm:us-east-1:123456789012:certificate/legacy-auth-service — legacy-auth-service.example.com (state: issued)
+- iam_role legacy-auth-service-task — service role still assumes secrets access (state: active)
+- kubernetes_cronjob batch/legacy-auth-service-nightly-sync — cronjob not suspended (state: active)
+
+REVIEW — references or inconclusive checks (1)
+- iac_reference terraform/module/legacy-auth-service.tf:42 — Terraform still manages the backup DNS record can recreate or repoint traffic (state: present)
+
+EXPECTED — explicitly retained (1)
+- s3_bucket example-retained-legacy-auth-service-archive — approved evidence archive; retention expires 2031-12-31 (state: present)
+
+CLEAN — verified absent or retired (2)
+- dns legacy-auth-service.internal.example.com returns no answer (NXDOMAIN)
+- route53_health_check legacy-auth-service-health — already removed (state: deleted)
+
+Result: FAIL — 6 active residual(s), 1 item(s) to review

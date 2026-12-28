@@ -1,39 +1,64 @@
-# Plantilla de Checklist de Desmantelamiento de Sistemas
+# Checklist de baja de sistemas — Recursos companion
 
-Kit operativo para retirar un servicio de producción sin romper a los
-consumidores downstream. Acompaña a la guía en
-<https://stackpractices.com/es/docs/system-decommissioning-checklist-template/>.
+Archivos companion de la [plantilla de checklist de baja de sistemas](https://stackpractices.com/es/docs/system-decommissioning-checklist-template/) en StackPractices.com.
 
-## Archivos
+## Qué incluye
 
-| Archivo | Qué es |
-| --- | --- |
-| `decommissioning-checklist.md` | La checklist completa de 7 fases: descubrimiento, manejo de datos, eliminación de dependencias, apagado, limpieza, documentación y verificación. Cópiala en tu wiki o issue tracker y rellena los placeholders. |
-| `decommissioning-notification.txt` | Email de notificación para enviar en T-30 (y reenviar en T-14 / T-3). |
-| `post-decommissioning-audit.md` | La checklist de auditoría a los 30 días — ejecútala un ciclo de facturación completo después del apagado. |
-| `verify-remaining-resources.sh` | Script Bash que comprueba DNS, EC2, RDS, S3, ACM y CloudWatch en busca de restos etiquetados con el nombre del servicio. Extiéndelo para tu stack. |
+| Archivo | Descripción |
+|---|---|
+| `decommissioning-checklist.md` | Checklist en blanco orientada a evidencia: responsable, enlace de evidencia, reversibilidad, criterio de salida y estado por control |
+| `decommissioning-checklist.es.md` | Versión en español de la misma checklist |
+| `example-filled.md` | Ejemplo rellenado para el escenario sintético `legacy-auth-service` |
+| `decommissioning-notification.txt` | Aviso final de apagado en inglés, con responsable de rollback, ticket de evidencia, ventana de observación y cadencia |
+| `decommissioning-notification.es.txt` | Versión en español del aviso final de apagado |
+| `post-decommissioning-audit.md` | Plantilla de auditoría en inglés para el ciclo de facturación/observación posterior al apagado |
+| `post-decommissioning-audit.es.md` | Versión en español de la plantilla de auditoría post-desmantelamiento |
+| `verify-remaining-resources.sh` | Wrapper de conveniencia que ejecuta el scanner testeado contra un export de inventario normalizado |
+| `scan_decommission.py` | Scanner de recursos residuales para un inventario JSON normalizado |
+| `analyze_access_log.py` | Utilidad de agrupación de logs que identifica consumidores por `client_id` o fingerprint estable |
+| `fixtures/decommission-inventory.json` | Inventario normalizado con residuos activos, elementos en revisión, archivo retenido aprobado y comprobaciones limpias |
+| `fixtures/access-log.jsonl` | Log JSONL con consumidores batch, Excel/BI, uptime-check y desconocidos |
+| `scan-output.txt` | Salida byte-determinista del scanner contra el inventario fixture |
+| `access-log-analysis.txt` | Salida byte-determinista de la utilidad de logs contra el fixture |
+| `failure-cases.csv` | Cuatro incidentes/casos públicos citados y mapeados a controles de la checklist |
+| `generate_reversibility_svg.py` | Generador de los diagramas de reversibilidad EN/ES usados en la página |
+| `assets/reversibility-*.svg` | Diagramas generados, variantes desktop y móvil |
+| `test_companion.py` | Suite stdlib `unittest` para lógica del scanner, salidas deterministas, agrupación de fixtures, citas y plantillas |
 
-## Orden sugerido
+## Inicio rápido
 
-1. Rellena `decommissioning-checklist.md` empezando por la sección 1
-   (Descubrimiento). No te la saltes — todo incidente de desmantelamiento
-   empieza con una dependencia sin mapear.
-2. Envía `decommissioning-notification.txt` en T-30, reenvíala en T-14 y T-3.
-3. Para el servicio en staging, vigila 24-48 horas, luego producción.
-4. Durante la ventana de 30 días, ejecuta `verify-remaining-resources.sh`
-   semanalmente:
+```bash
+python scan_decommission.py --service legacy-auth-service --inventory fixtures/decommission-inventory.json
+python analyze_access_log.py fixtures/access-log.jsonl
+python -m unittest -v test_companion.py
+```
 
-   ```bash
-   SERVICE_NAME=mi-servicio AWS_REGION=us-east-1 ./verify-remaining-resources.sh
-   ```
+El scanner sale con código `1` cuando existen residuos activos, `2` cuando no queda nada activo pero hay elementos pendientes de decisión y `0` cuando el inventario está limpio. El fixture versionado sale con `1` a propósito: es un ejemplo negativo de un cierre que todavía no puede firmarse.
 
-5. En T+30, completa `post-decommissioning-audit.md` y archívala como evidencia.
-6. En T+90, purga los artefactos conservados según tu política de retención.
+## Formato de inventario
 
-## Notas
+El scanner no necesita credenciales cloud. Consume un export JSON normalizado con dos arrays:
 
-- Conserva una snapshot restaurable (repo archivado, exportación de config,
-  volcado de datos) durante 90 días — hace barato un reinicio temporal si
-  aparece un consumidor oculto.
-- "Archivar" significa una restauración verificada, no una copia. Prueba un
-  archivo en T-14.
+- `dns`: registros con `name`, `status` del resolver y `answers`.
+- `resources`: objetos con `type`, `id`, `state`, `service` o tags, `disposition` (`retire` o `retain`) y `detail` opcional.
+
+Esa frontera es deliberada: la recolección depende de cada cuenta y muchas organizaciones ya la tienen en CMDB, exports cloud o inventario de plataforma. Lo validado aquí es la lógica de decisión — en particular la regla DNS de que NXDOMAIN o respuesta vacía solo es limpio cuando la lista de respuestas está vacía, no porque el comando del resolver devuelva cero.
+
+## Reproducir la evidencia
+
+Desde este directorio:
+
+```bash
+python scan_decommission.py --service legacy-auth-service --inventory fixtures/decommission-inventory.json > scan-output.txt
+python analyze_access_log.py fixtures/access-log.jsonl > access-log-analysis.txt
+python generate_reversibility_svg.py --out assets
+python -m unittest -v test_companion.py
+```
+
+Los tests comparan ambas salidas CLI byte a byte con los archivos versionados. Si cambias la lógica o los fixtures intencionadamente, regenera las salidas en la misma corrida y actualiza los tests si cambian los conteos esperados.
+
+## Límites
+
+- El fixture es sintético. Demuestra la forma de la evidencia; no es una cuenta real de AWS ni un log de producción.
+- El scanner valida un inventario normalizado. No sustituye el descubrimiento en cuentas cloud, Kubernetes, estado de Terraform o logs.
+- Un scan sin residuos significa «no queda nada que coincida con este servicio en este inventario», no «ya no existe ninguna dependencia en la empresa».

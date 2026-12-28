@@ -1,36 +1,64 @@
-# System Decommissioning Checklist Template
+# System Decommissioning Checklist — Companion Resources
 
-Operational kit for retiring a production service without breaking downstream
-consumers. Companion to the guide at
-<https://stackpractices.com/docs/system-decommissioning-checklist-template/>.
+Companion files for the [System Decommissioning Checklist Template](https://stackpractices.com/docs/system-decommissioning-checklist-template/) on StackPractices.com.
 
-## Files
+## What's included
 
-| File | What it is |
-| --- | --- |
-| `decommissioning-checklist.md` | The full 7-phase checklist: discovery, data handling, dependency removal, shutdown, cleanup, documentation, verification. Copy it into your wiki or issue tracker and fill in the placeholders. |
-| `decommissioning-notification.txt` | Notification email to send at T-30 (and resend at T-14 / T-3). |
-| `post-decommissioning-audit.md` | The 30-day audit checklist — run it one full billing cycle after shutdown. |
-| `verify-remaining-resources.sh` | Bash script that checks DNS, EC2, RDS, S3, ACM, and CloudWatch for leftovers tagged with the service name. Extend it for your stack. |
+| File | Description |
+|---|---|
+| `decommissioning-checklist.md` | Blank evidence-first checklist: owner, evidence link, reversibility, exit criterion, and status for every control |
+| `decommissioning-checklist.es.md` | Spanish version of the same checklist |
+| `example-filled.md` | Filled example for the synthetic `legacy-auth-service` scenario |
+| `decommissioning-notification.txt` | Final shutdown execution notice with rollback owner, evidence ticket, observation window, and cadence |
+| `decommissioning-notification.es.txt` | Spanish version of the final shutdown notice |
+| `post-decommissioning-audit.md` | Evidence-first audit template for the post-shutdown billing/observation cycle |
+| `post-decommissioning-audit.es.md` | Spanish version of the post-decommissioning audit template |
+| `verify-remaining-resources.sh` | Convenience wrapper that runs the tested scanner against a normalized inventory export |
+| `scan_decommission.py` | Residual-resource scanner for a normalized inventory JSON file |
+| `analyze_access_log.py` | Access-log grouping helper that identifies consumers by `client_id` or a stable fingerprint |
+| `fixtures/decommission-inventory.json` | Normalized inventory fixture with active residuals, review items, an approved retained archive, and clean checks |
+| `fixtures/access-log.jsonl` | JSONL access-log fixture with batch, Excel/BI, uptime-check, and unknown consumers |
+| `scan-output.txt` | Byte-deterministic output of the scanner against the inventory fixture |
+| `access-log-analysis.txt` | Byte-deterministic output of the access-log helper against the log fixture |
+| `failure-cases.csv` | Four cited public incidents/case studies mapped to checklist controls |
+| `generate_reversibility_svg.py` | Generator for the EN/ES reversibility diagrams used on the page |
+| `assets/reversibility-*.svg` | Generated diagrams, desktop and mobile variants |
+| `test_companion.py` | Stdlib `unittest` suite covering scanner logic, deterministic outputs, fixture grouping, citations, and templates |
 
-## Suggested order
+## Quick start
 
-1. Fill in `decommissioning-checklist.md` starting with section 1 (Discovery).
-   Do not skip it — every decommissioning incident starts with an unmapped
-   dependency.
-2. Send `decommissioning-notification.txt` at T-30, resend at T-14 and T-3.
-3. Stop the service in staging, watch 24-48 hours, then production.
-4. During the 30-day window, run `verify-remaining-resources.sh` weekly:
+```bash
+python scan_decommission.py --service legacy-auth-service --inventory fixtures/decommission-inventory.json
+python analyze_access_log.py fixtures/access-log.jsonl
+python -m unittest -v test_companion.py
+```
 
-   ```bash
-   SERVICE_NAME=my-service AWS_REGION=us-east-1 ./verify-remaining-resources.sh
-   ```
+The scanner exits `1` when active residuals exist, `2` when nothing active remains but review items need a decision, and `0` when the inventory is clean. The committed fixture intentionally exits `1`: it is a negative example showing what a failed closeout looks like.
 
-5. At T+30, complete `post-decommissioning-audit.md` and file it as evidence.
-6. At T+90, purge retained artifacts per your retention policy.
+## Inventory format
 
-## Notes
+The scanner does not need cloud credentials. It consumes a normalized JSON export with two arrays:
 
-- Keep a restorable snapshot (repo archive, config export, data dump) for 90
-  days — it makes a temporary restart cheap if a hidden consumer surfaces.
-- "Archive" means a verified restore, not a copy. Test one file at T-14.
+- `dns`: records with `name`, resolver `status`, and `answers`.
+- `resources`: objects with `type`, `id`, `state`, `service` or tags, `disposition` (`retire` or `retain`), and optional `detail`.
+
+That boundary is deliberate: inventory collection is account-specific and often already exists in a CMDB, cloud export, or platform inventory. The validated part here is the decision logic — especially the DNS rule that an empty answer or NXDOMAIN is clean only when the answer list is empty, not because a resolver command happened to exit zero.
+
+## Reproducing the evidence
+
+From this directory:
+
+```bash
+python scan_decommission.py --service legacy-auth-service --inventory fixtures/decommission-inventory.json > scan-output.txt
+python analyze_access_log.py fixtures/access-log.jsonl > access-log-analysis.txt
+python generate_reversibility_svg.py --out assets
+python -m unittest -v test_companion.py
+```
+
+The tests compare both CLI outputs byte-for-byte with the committed text files. If you intentionally change the logic or fixtures, regenerate the outputs in the same run and update the tests if the expected counts change.
+
+## Limits
+
+- The fixture is synthetic. It demonstrates the evidence shape; it is not a real AWS account or production log.
+- The scanner validates a normalized inventory. It does not replace discovery in cloud accounts, Kubernetes, Terraform state, or logs.
+- A passing scan means "nothing matching this service remains in this inventory", not "every dependency in the company is gone".
