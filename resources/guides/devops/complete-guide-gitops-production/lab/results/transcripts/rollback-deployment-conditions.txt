@@ -1,0 +1,6 @@
+# deployment conditions during stalled rollout
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    message: ReplicaSet "gitops-demo-56fd687b9c" has timed out progressing.
+    reason: ProgressDeadlineExceeded
+    type: Progressing

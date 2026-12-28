@@ -1,0 +1,125 @@
+# argocd-application-controller log excerpt - repeated-mutation drift drill
+# window: mutations every 15-20s for six iterations, then no further mutations
+# observe: sub-second self-heal at first, then 'already attempted sync' suppression
+# with growing backoff, ending in natural recovery after mutations stopped
+
+2026-12-28T13:50:47Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:50:57Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:51:07Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:51:17Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:51:27Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:51:37Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:51:47Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:51:55Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:07Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:17Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:28Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:52:28Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:52:28Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:52:28Z  Sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:52:28Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:28Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:52:28Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:38Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:42Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:53Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:52:53Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:52:53Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:52:53Z  Skipping auto-sync: another operation is in progress
+2026-12-28T13:52:53Z  Partial sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:52:53Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:52:53Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1.478076012s)
+2026-12-28T13:52:53Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:53Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:52:55Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:52:58Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:07Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:08Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:53:08Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:53:08Z  Partial sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:53:08Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:53:08Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 5.838740941s)
+2026-12-28T13:53:08Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:08Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:53:13Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:14Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:27Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:27Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:53:27Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:53:27Z  Partial sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:53:27Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:53:27Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 17.036608184s)
+2026-12-28T13:53:28Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:28Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:53:31Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:37Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:45Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:47Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:53:47Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:53:47Z  Partial sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:53:47Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:53:47Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 53.541958055s)
+2026-12-28T13:53:47Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:47Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:53:53Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:53:57Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:54:02Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 38.69701756s)
+2026-12-28T13:54:02Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:54:07Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:54:07Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 33.366694304s)
+2026-12-28T13:54:17Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:54:17Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 23.430496349s)
+2026-12-28T13:54:27Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:54:27Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 13.297292686s)
+2026-12-28T13:54:37Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:54:37Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 3.36492791s)
+2026-12-28T13:54:41Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:54:41Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:54:41Z  Partial sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:54:41Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:54:41Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:54:41Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:54:45Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:54:47Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 2m35.897269988s)
+2026-12-28T13:54:47Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:54:57Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:54:57Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 2m25.299099082s)
+2026-12-28T13:55:07Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:55:07Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 2m15.361987881s)
+2026-12-28T13:55:17Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:55:17Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 2m5.639494407s)
+2026-12-28T13:55:27Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:55:27Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1m55.302025187s)
+2026-12-28T13:55:37Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:55:37Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1m45.360953025s)
+2026-12-28T13:55:47Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:55:47Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1m35.306613707s)
+2026-12-28T13:55:57Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:55:57Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1m25.357327829s)
+2026-12-28T13:56:07Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:56:07Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1m15.302296057s)
+2026-12-28T13:56:17Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:56:17Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 1m5.358179109s)
+2026-12-28T13:56:27Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:56:27Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 55.299048711s)
+2026-12-28T13:56:37Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:56:37Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 45.356872734s)
+2026-12-28T13:56:47Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:56:47Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 35.302058351s)
+2026-12-28T13:56:57Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:56:57Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 25.355625248s)
+2026-12-28T13:57:07Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:57:07Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 15.301251444s)
+2026-12-28T13:57:17Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:57:17Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 5.354832627s)
+2026-12-28T13:57:23Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:57:23Z  Initiated automated sync to '5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f'
+2026-12-28T13:57:23Z  Partial sync operation to 5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f succeeded
+2026-12-28T13:57:23Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]
+2026-12-28T13:57:23Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 4m59.77252353s)
+2026-12-28T13:57:23Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:57:23Z  Updated sync status: OutOfSync -> Synced
+2026-12-28T13:57:28Z  Skipping auto-sync: application status is Synced
+2026-12-28T13:57:30Z  Skipping auto-sync: already attempted sync to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f] with timeout 0s (retrying in 4m52.09643681s)
+2026-12-28T13:57:30Z  Updated sync status: Synced -> OutOfSync
+2026-12-28T13:57:37Z  Already attempted sync: comparing synced revisions to [5fa62c1c50355dc6a37d9e5c2bd84a88f05a647f]

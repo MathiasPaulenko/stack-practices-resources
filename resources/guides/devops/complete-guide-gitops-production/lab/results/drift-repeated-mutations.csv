@@ -1,0 +1,13 @@
+tool,iteration,seconds,note
+argocd,1,0.66,
+flux,1,8.2,
+argocd,2,0.66,
+flux,2,13.15,
+argocd,3,0.13,
+flux,3,13.08,
+argocd,4,0.09,
+flux,4,8.56,
+argocd,5,39.01,same-SHA suppression kicking in
+flux,5,8.83,
+argocd,6,,"no correction within 120s; natural recovery at 14:03:15Z, ~7min after mutation"
+flux,6,10.1,

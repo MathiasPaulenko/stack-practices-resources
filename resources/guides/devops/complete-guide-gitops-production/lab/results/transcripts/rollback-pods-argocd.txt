@@ -1,0 +1,6 @@
+# pod state after bad release applied (tool=argocd)
+NAME                           READY   STATUS    RESTARTS   AGE     IP             NODE                                  NOMINATED NODE   READINESS GATES
+gitops-demo-56fd687b9c-qtdc6   0/1     Running   0          4m45s   10.244.0.137   gitops-production-lab-control-plane   <none>           <none>
+gitops-demo-8c4cc75b6-2289z    1/1     Running   0          5m10s   10.244.0.134   gitops-production-lab-control-plane   <none>           <none>
+gitops-demo-8c4cc75b6-jmdw5    1/1     Running   0          5m6s    10.244.0.135   gitops-production-lab-control-plane   <none>           <none>
+gitops-demo-8c4cc75b6-r85bb    1/1     Running   0          5m15s   10.244.0.133   gitops-production-lab-control-plane   <none>           <none>

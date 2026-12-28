@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="520" viewBox="0 0 430 520" role="img">
+<rect width="430" height="520" fill="white"/>
+<text x="24" y="34" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">Una release mala, dos cronologías de</text>
+<text x="24" y="54" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">recuperación</text>
+<text x="24" y="80" font-family="Inter,Arial,sans-serif" font-size="10" fill="#5d6b82" text-anchor="start" font-weight="normal">Release 1.2.0 con readiness rota, luego git revert · 2026-12-28</text>
+<text x="215.0" y="102" font-family="Inter,Arial,sans-serif" font-size="13" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
+<text x="88" y="119" font-family="Inter,Arial,sans-serif" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">push malo</text>
+<line x1="96" y1="116" x2="400" y2="116" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="96.0" cy="116" r="3.5" fill="#172033"/>
+<circle cx="175.1" cy="116" r="4.5" fill="#175cd3"/>
+<text x="175.08729472774417" y="108" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#175cd3" text-anchor="middle" font-weight="normal">15.05s</text>
+<circle cx="339.2" cy="116" r="4.5" fill="#d92d20"/>
+<text x="339.20000000000005" y="108" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#d92d20" text-anchor="middle" font-weight="normal">46.28s</text>
+<text x="88" y="159" font-family="Inter,Arial,sans-serif" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">push revert</text>
+<line x1="96" y1="156" x2="400" y2="156" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="96.0" cy="156" r="3.5" fill="#172033"/>
+<circle cx="128.0" cy="156" r="4.5" fill="#12b76a"/>
+<text x="127.95021607605878" y="148" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#12b76a" text-anchor="middle" font-weight="normal">6.08s</text>
+<text x="96.0" y="178" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">0s</text>
+<text x="174.82454624027656" y="178" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">15s</text>
+<text x="253.64909248055315" y="178" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">30s</text>
+<text x="332.47363872082974" y="178" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">45s</text>
+<text x="215.0" y="288" font-family="Inter,Arial,sans-serif" font-size="13" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
+<text x="88" y="305" font-family="Inter,Arial,sans-serif" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">push malo</text>
+<line x1="96" y1="302" x2="400" y2="302" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="96.0" cy="302" r="3.5" fill="#172033"/>
+<text x="396" y="318" font-family="Inter,Arial,sans-serif" font-size="9" fill="#d92d20" text-anchor="end" font-weight="normal">aplicada: no dentro del timeout</text>
+<circle cx="292.9" cy="302" r="4.5" fill="#d92d20"/>
+<text x="292.85116681071736" y="294" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#d92d20" text-anchor="middle" font-weight="normal">37.46s</text>
+<text x="88" y="345" font-family="Inter,Arial,sans-serif" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">push revert</text>
+<line x1="96" y1="342" x2="400" y2="342" stroke="#d0d5dd" stroke-width="1.5"/>
+<circle cx="96.0" cy="342" r="3.5" fill="#172033"/>
+<circle cx="166.4" cy="342" r="4.5" fill="#12b76a"/>
+<text x="166.41659464131374" y="334" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#12b76a" text-anchor="middle" font-weight="normal">13.4s</text>
+<text x="96.0" y="364" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">0s</text>
+<text x="174.82454624027656" y="364" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">15s</text>
+<text x="253.64909248055315" y="364" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">30s</text>
+<text x="332.47363872082974" y="364" font-family="Consolas,Menlo,monospace" font-size="8.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">45s</text>
+<text x="24" y="510" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="start" font-weight="normal">kind lab · progressDeadlineSeconds=30 · segundos</text>
+</svg>

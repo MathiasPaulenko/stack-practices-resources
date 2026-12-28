@@ -1,0 +1,6 @@
+# pod state after bad release applied (tool=flux)
+NAME                           READY   STATUS    RESTARTS   AGE     IP             NODE                                  NOMINATED NODE   READINESS GATES
+gitops-demo-56fd687b9c-db6mv   0/1     Running   0          4m54s   10.244.0.136   gitops-production-lab-control-plane   <none>           <none>
+gitops-demo-8c4cc75b6-8mxcj    1/1     Running   0          5m24s   10.244.0.130   gitops-production-lab-control-plane   <none>           <none>
+gitops-demo-8c4cc75b6-dsjqx    1/1     Running   0          5m16s   10.244.0.132   gitops-production-lab-control-plane   <none>           <none>
+gitops-demo-8c4cc75b6-tjc5r    1/1     Running   0          5m20s   10.244.0.131   gitops-production-lab-control-plane   <none>           <none>

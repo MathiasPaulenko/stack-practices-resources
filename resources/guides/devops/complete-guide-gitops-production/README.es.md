@@ -1,37 +1,89 @@
-# GitOps en Producción — Companion
+# GitOps en producción, medido: laboratorio Argo CD vs Flux
 
-Manifiestos de Kubernetes y config de pipeline para la guía de StackPractices
-[Guía Completa de GitOps en Producción](https://stackpractices.com/es/guides/complete-guide-gitops-production/).
+Repositorio companion de la guía de StackPractices *GitOps en producción: Argo CD vs Flux, medidos*.
 
-## Archivos
+Esto no es una colección de YAML de ejemplo. Es el laboratorio reproducible detrás de cada número de la guía: un cluster kind local donde Argo CD y Flux gestionan cargas de trabajo idénticas lado a lado, más el harness que muta, commitea, cronometra y registra lo que cada controlador hace realmente.
 
-| Archivo | Descripción |
-|---------|-------------|
-| `argocd/application.yaml` | Application de ArgoCD con sync automatizado, prune, self-heal y retry |
-| `argocd/appproject-production.yaml` | AppProject con listas de repos/destinos permitidos, whitelist/blacklist de recursos y RBAC por equipo |
-| `argocd/applicationset-multi-cluster.yaml` | ApplicationSet que genera un Application por cluster de producción |
-| `flux/gitrepository.yaml` | Source GitRepository con referencia a deploy-key |
-| `flux/kustomization.yaml` | Kustomization con prune, wait, health checks y sustitución post-build |
-| `flux/kustomization-sops.yaml` | Kustomization con descifrado SOPS/age |
-| `flux/helmrelease-redis.yaml` | HelmRelease fijado a un rango de versión mayor del chart |
-| `progressive-delivery/rollout-canary.yaml` | Canary de Argo Rollouts con traffic routing nginx y análisis |
-| `progressive-delivery/analysis-template.yaml` | AnalysisTemplate basado en Prometheus (gate de tasa de éxito) |
-| `progressive-delivery/flagger-canary.yaml` | Canary de Flagger con checks de métricas y webhook de load-test |
-| `secrets/api-secrets.sops.yaml` | Ejemplo de Secret cifrado con SOPS (age) |
-| `ci/deploy-workflow.yaml` | Workflow de GitHub Actions que construye la imagen y actualiza el repo GitOps |
+## Qué puedes reproducir aquí
+
+| Drill | Script | Pregunta que responde |
+| --- | --- | --- |
+| Drift / self-heal | `run_drills.py` | ¿Cuántos segundos hasta que un `kubectl scale` manual se revierte? |
+| Mutaciones repetidas | dataset en `lab/results/drift-repeated-mutations.csv` | ¿Qué pasa cuando alguien sigue peleando con el controlador? |
+| Commit-to-converge | `run_drills.py` | Segundos desde `git push` hasta la nueva versión corriendo |
+| Rollback | `run_drills.py` | Qué hace una release con readiness rota y qué tan rápido recupera `git revert` |
+| Secretos | `run_secrets_drill.py` | Desencriptado SOPS de Flux de punta a punta, y dónde vive el plaintext en Argo CD |
+
+El dataset medido está versionado en [`lab/results/`](lab/results/): CSV/JSON crudos, transcripts de logs de los controladores, metodología y versiones. Nada en la guía es una afirmación sin un archivo detrás.
+
+## Requisitos
+
+- Docker (Desktop o Engine) corriendo
+- CLIs `kubectl`, `kind` y `flux` en PATH —o suelta los binarios en `lab/.work/bin/`
+- Python 3.11+
+- Unos GB libres para imágenes; el cluster es local y efímero
+
+Todo está pineado: kind v0.33.0, `kindest/node:v1.37.0`, Argo CD v3.6.7, Flux v2.10.x. Consulta [`lab/results/methodology.json`](lab/results/methodology.json) para las versiones exactas y el tuning de controladores usado en las mediciones publicadas.
 
 ## Inicio rápido
 
 ```bash
-# ArgoCD
-kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-kubectl apply -f argocd/
+cd lab/scripts
 
-# Flux
-flux bootstrap github --owner=myorg --repository=fleet-infra \
-  --branch=main --path=clusters/production --personal=false
-kubectl apply -f flux/
+# 1. construir el laboratorio (idempotente, ~5-10 min la primera vez)
+python setup_lab.py
+
+# 2. correr los drills medidos (~20 min, escribe lab/results/*.csv|json)
+python run_drills.py
+
+# 3. drill de secretos: encriptado sops/age para flux, inspección de redis para argocd
+python run_secrets_drill.py
+
+# 4. regenerar las figuras SVG desde el dataset
+python render_figures.py
+
+# 5. derribar todo
+python teardown_lab.py
 ```
 
-Adaptá `repoURL`, las URLs de los clusters, los namespaces y las referencias a secretos a tu entorno antes de aplicar.
+## Cómo está cableado el laboratorio
+
+```
+host                                red kind
+┌─────────────────┐                 ┌──────────────────────────────────┐
+│ lab/.work/      │   bind mount    │  contenedor gitops-state-githttp │
+│  state-repo.git ├────────────────►│  servidor git smart-HTTP (python)│
+└─────────────────┘                 └──────────────▲───────────────────┘
+                                                   │ git fetch cada 10s
+              ┌────────────────────────────────────┴─────────────────┐
+              │ cluster kind (kubernetes v1.37)                      │
+              │  namespace argocd     ──► apps/argocd ──► gitops-argo│
+              │  namespace flux-system ─► apps/flux   ──► gitops-flux│
+              └──────────────────────────────────────────────────────┘
+```
+
+Ambos controladores observan el **mismo repositorio git**, paths distintos, cargas de trabajo idénticas (3 réplicas de un pequeño servidor HTTP en Python). Ambos están ajustados a una cadencia de reconcile/poll de 10 segundos para que la comparación aísle el comportamiento del pipeline en vez de los intervalos por defecto. Los ajustes y las razones están documentados en `methodology.json` —los números absolutos se mueven con el intervalo, la forma de la diferencia no.
+
+Por qué un servidor git propio: los controladores deben alcanzar el repositorio desde dentro del cluster, Docker Desktop no enruta puertos del host hacia la red kind en Windows, y Flux solo acepta URLs remotas `http|https|ssh`. `lab/git-http/` es un servidor smart-HTTP de 60 líneas delante de `git-http-backend`; `lab/app/` es la carga de trabajo demo con un endpoint `/health`, construida en tres versiones donde `1.2.0` falla readiness a propósito.
+
+## Límites honestos
+
+kind no es producción. Sin networking de nube, sin cadena de admission de Kubernetes gestionado, sin escala, sin vecinos ruidosos, los fetches de git son rápidos de LAN. La guía trata estos números como *evidencia de mecanismo* —qué está diseñado para hacer cada controlador— no como promesas de latencia para tu entorno. Si re-ejecutas el laboratorio y obtienes números absolutos distintos con la misma forma, ese es el resultado esperado.
+
+## Estructura
+
+```
+lab/
+  app/                 carga de trabajo demo (3 versiones, una con readiness rota)
+  git-http/            servidor git smart-HTTP usado dentro de la red docker
+  sops-tools/          imagen de tooling age+sops para el drill de secretos
+  desired-state/       contenido inicial del repositorio gitops (ambos controladores)
+  controllers/         plantillas argocd Application / flux GitRepository+Kustomization
+  scripts/             setup / run_drills / run_secrets_drill / render_figures / teardown
+  results/             dataset medido, transcripts, metodología (versionado)
+  .work/               generado: clon del repo de estado, binarios (gitignored)
+```
+
+## Nota de licencia
+
+Los valores de secretos canario son falsos por diseño (`canary-*`). No aparece ninguna credencial real en este repositorio —la clave age que generas durante el drill de secretos es descartable y vive solo en tu cluster local.
