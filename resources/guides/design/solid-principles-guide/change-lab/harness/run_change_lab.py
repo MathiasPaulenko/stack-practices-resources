@@ -39,6 +39,7 @@ LAB_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = LAB_ROOT / "results"
 OUTPUTS_DIR = LAB_ROOT / "outputs"
 RESULTS_FILE = RESULTS_DIR / "change-cost-matrix.json"
+DIFFS_DIR = RESULTS_DIR / "diffs"
 
 LANGUAGES = ["python", "java", "typescript"]
 VARIANTS = ["coupled", "solid"]
@@ -202,6 +203,24 @@ def run_cell(language: str, variant: str, scenario: str) -> dict:
         copy_sources(baseline_dir, workspace, skip_verify=True)
         copy_sources(scenario_dir, workspace, skip_verify=True)
         metrics = diff_metrics(baseline_dir, workspace)
+        # Publish the unified diff of every modified existing file — the
+        # evidence behind the line counts is the diff itself.
+        DIFFS_DIR.mkdir(exist_ok=True)
+        for name in metrics["modified_file_names"]:
+            before = (baseline_dir / name).read_text(encoding="utf-8").splitlines()
+            after = (workspace / name).read_text(encoding="utf-8").splitlines()
+            diff_text = "\n".join(
+                difflib.unified_diff(
+                    before,
+                    after,
+                    fromfile=f"a/{name}",
+                    tofile=f"b/{name}",
+                    lineterm="",
+                    n=3,
+                )
+            )
+            diff_name = f"{language}-{variant}-{scenario}-{name}.diff"
+            (DIFFS_DIR / diff_name).write_text(diff_text + "\n", encoding="utf-8")
         # Verify scripts arrive after measuring so they never count.
         copy_sources(scenario_dir, workspace, skip_verify=False)
         passed, output = run_verify(language, workspace)

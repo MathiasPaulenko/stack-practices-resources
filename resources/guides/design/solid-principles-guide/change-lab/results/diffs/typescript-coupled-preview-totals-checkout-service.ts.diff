@@ -1,0 +1,37 @@
+--- a/checkout-service.ts
++++ b/checkout-service.ts
+@@ -4,14 +4,14 @@
+ import { SmtpClient } from "./smtp-client.ts";
+ 
+ /**
+- * Coupled baseline: one service computes prices, notifies and persists.
+- * Every change axis lands in this file.
++ * Coupled baseline + preview: a dryRun flag threaded through the method
++ * that still owns pricing, persistence and notification.
+  */
+ export class CheckoutService {
+   private readonly smtp = new SmtpClient();
+   private readonly db = new OrderDatabase();
+ 
+-  checkout(customer: Customer, items: Item[]): number {
++  checkout(customer: Customer, items: Item[], dryRun = false): number {
+     const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+     const coupon = customer.coupon;
+     let total: number;
+@@ -22,8 +22,14 @@
+     } else {
+       total = round2(subtotal);
+     }
+-    this.db.insert(`${customer.name}|${total}`);
+-    this.smtp.send(customer.email!, `Order confirmed: ${total}`);
++    if (!dryRun) {
++      this.db.insert(`${customer.name}|${total}`);
++      this.smtp.send(customer.email!, `Order confirmed: ${total}`);
++    }
+     return total;
+   }
++
++  preview(customer: Customer, items: Item[]): number {
++    return this.checkout(customer, items, true);
++  }
+ }

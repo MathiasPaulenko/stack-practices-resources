@@ -19,6 +19,8 @@ check the numbers yourself instead of taking anyone's word for it.
 
 Every tool run is captured verbatim in `change-lab/outputs/` and
 `ci-lab/outputs/` — those transcripts are the evidence behind the guide.
+The unified diff of every file a scenario modifies is published per cell in
+`change-lab/results/diffs/`, so the line counts can be audited line by line.
 
 ## Requirements
 

@@ -1,0 +1,17 @@
+--- a/composition.py
++++ b/composition.py
+@@ -1,5 +1,6 @@
+ """Composition root: the one place that knows which implementations exist."""
+ 
++from capped_percent import CappedPercentOff
+ from checkout import CheckoutService
+ from notify import EmailNotifier
+ from order_database import OrderDatabase
+@@ -12,6 +13,7 @@
+     return {
+         "percent10": PercentOff(10),
+         "flat200": FlatOffAbove(1000, 200),
++        "vip15": CappedPercentOff(15, 250),
+     }
+ 
+ 

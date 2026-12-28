@@ -43,6 +43,13 @@ COPY = {
         "base_sub": "Non-empty lines of code in the baseline, per language · measured {date}",
         "base_source": "Source: change-lab/results/change-cost-matrix.json · baselines",
         "languages": {"python": "Python", "java": "Java", "typescript": "TypeScript"},
+        "sms_title": "Where the SMS-channel cost actually sits",
+        "sms_sub": "Lines written to add the SMS channel, split by where they land · measured {date}",
+        "sms_sub_short": "Lines written for the SMS change by destination · measured {date}",
+        "sms_source": "Source: change-lab/results/change-cost-matrix.json · add-sms-channel cells",
+        "sms_existing": "modified in existing files",
+        "sms_new": "added in new files",
+        "sms_total": "total",
     },
     "es": {
         "cost_title": "Lo que cuesta un cambio en cada arquitectura",
@@ -60,6 +67,13 @@ COPY = {
         "base_sub": "Líneas no vacías del baseline, por lenguaje · medido {date}",
         "base_source": "Fuente: change-lab/results/change-cost-matrix.json · baselines",
         "languages": {"python": "Python", "java": "Java", "typescript": "TypeScript"},
+        "sms_title": "Dónde se concentra realmente el coste del canal SMS",
+        "sms_sub": "Líneas escritas para añadir el canal SMS, separadas por dónde caen · medido {date}",
+        "sms_sub_short": "Líneas del cambio SMS según dónde caen · medido {date}",
+        "sms_source": "Fuente: change-lab/results/change-cost-matrix.json · celdas add-sms-channel",
+        "sms_existing": "modificadas en archivos existentes",
+        "sms_new": "añadidas en archivos nuevos",
+        "sms_total": "total",
     },
 }
 
@@ -195,6 +209,84 @@ def render_baseline(data, lang, mobile):
     return "\n".join(p for p in parts if p)
 
 
+def sms_split(data):
+    """Per language x variant: lines changed in existing files vs added in new files."""
+    out = {}
+    for language in LANGS:
+        out[language] = {}
+        for variant in ["coupled", "solid"]:
+            cell = next(
+                c for c in data["cells"]
+                if c["scenario"] == "add-sms-channel"
+                and c["language"] == language
+                and c["variant"] == variant
+            )
+            out[language][variant] = {
+                "existing": cell["lines_changed_in_existing_files"],
+                "new": cell["lines_added_in_new_files"],
+            }
+    return out
+
+
+def render_sms(data, lang, mobile):
+    copy = COPY[lang]
+    split = sms_split(data)
+    measured = data["methodology"]["measuredAt"]
+    width = 420 if mobile else 760
+    row_h = 30 if mobile else 34
+    group_gap = 24 if mobile else 30
+    top = 96
+    height = top + len(LANGS) * (row_h * 2 + group_gap) + 78
+    label_w = 0 if mobile else 96
+    chart_x = 24 + label_w
+    chart_w = width - chart_x - 116
+    max_val = max(v["existing"] + v["new"] for per_lang in split.values() for v in per_lang.values())
+    scale = chart_w / (max_val * 1.05)
+    variant_labels = {"coupled": copy["coupled"], "solid": copy["solid"]}
+
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">']
+    parts.append(f'<rect width="{width}" height="{height}" fill="#ffffff"/>')
+    parts.append(text(24, 34, copy["sms_title"], size=17 if not mobile else 14, weight=700))
+    sub_key = "sms_sub_short" if mobile else "sms_sub"
+    parts.append(text(24, 56, copy[sub_key].format(date=measured), size=12 if not mobile else 10.5, fill=MUTED))
+
+    y = top
+    for language in LANGS:
+        if mobile:
+            parts.append(text(24, y - 6, copy["languages"][language], size=12, weight=600))
+        else:
+            parts.append(text(24, y + row_h + 4, copy["languages"][language], size=13, weight=600))
+        for i, variant in enumerate(["coupled", "solid"]):
+            entry = split[language][variant]
+            total = entry["existing"] + entry["new"]
+            bar_y = y + i * row_h + (6 if mobile else 0)
+            w_existing = max(entry["existing"] * scale, 0)
+            w_new = max(entry["new"] * scale, 0)
+            tag_x = chart_x if mobile else chart_x + 0
+            if mobile:
+                parts.append(text(chart_x, bar_y + 10, variant_labels[variant], size=10, fill=MUTED))
+                seg_y = bar_y + 13
+            else:
+                parts.append(text(chart_x - 8, bar_y + row_h - 12, variant_labels[variant], size=10, fill=MUTED, anchor="end"))
+                seg_y = bar_y + 5
+            seg_h = row_h - 18 if mobile else row_h - 13
+            if w_existing:
+                parts.append(bar(tag_x, seg_y, w_existing, seg_h, AMBER))
+            if w_new:
+                parts.append(bar(tag_x + w_existing, seg_y, w_new, seg_h, BLUE))
+            parts.append(text(tag_x + w_existing + w_new + 8, seg_y + seg_h - 4, f"{entry['existing']} + {entry['new']} = {total}", size=11))
+        y += row_h * 2 + group_gap + (10 if mobile else 0)
+
+    legend_y = y - 2
+    parts.append(bar(24, legend_y - 10, 12, 12, AMBER))
+    parts.append(text(42, legend_y, copy["sms_existing"], size=11, fill=MUTED))
+    parts.append(bar(24, legend_y + 12, 12, 12, BLUE))
+    parts.append(text(42, legend_y + 22, copy["sms_new"], size=11, fill=MUTED))
+    parts.append(text(24, height - 12, copy["sms_source"], size=10, fill=MUTED))
+    parts.append("</svg>")
+    return "\n".join(p for p in parts if p)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     data = load()
@@ -205,9 +297,11 @@ def main():
             es = ".es" if lang == "es" else ""
             cost = OUT / f"solid-principles-guide-change-cost{suffix}{es}.svg"
             base = OUT / f"solid-principles-guide-abstraction-cost{suffix}{es}.svg"
+            sms = OUT / f"solid-principles-guide-sms-cost-split{suffix}{es}.svg"
             cost.write_text(render_cost(data, lang, mobile), encoding="utf-8")
             base.write_text(render_baseline(data, lang, mobile), encoding="utf-8")
-            written += [cost, base]
+            sms.write_text(render_sms(data, lang, mobile), encoding="utf-8")
+            written += [cost, base, sms]
     for path in written:
         print(f"wrote {path.name}")
 

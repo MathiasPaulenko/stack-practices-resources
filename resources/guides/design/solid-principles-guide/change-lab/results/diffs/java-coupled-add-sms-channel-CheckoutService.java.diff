@@ -1,0 +1,30 @@
+--- a/CheckoutService.java
++++ b/CheckoutService.java
+@@ -1,11 +1,12 @@
+ import java.util.List;
+ 
+ /**
+- * Coupled baseline: one service computes prices, notifies and persists.
+- * Every change axis lands in this file.
++ * Coupled baseline + SMS: channel selection and a second transport
++ * both land inside the service that already owned everything else.
+  */
+ public class CheckoutService {
+     private final SmtpClient smtp = new SmtpClient();
++    private final SmsGateway sms = new SmsGateway();
+     private final OrderDatabase db = new OrderDatabase();
+ 
+     public double checkout(Customer customer, List<Item> items) {
+@@ -20,7 +21,11 @@
+             total = round2(subtotal);
+         }
+         db.insert(customer.name() + "|" + total);
+-        smtp.send(customer.email(), "Order confirmed: " + total);
++        if (customer.email() != null) {
++            smtp.send(customer.email(), "Order confirmed: " + total);
++        } else {
++            sms.send(customer.phone(), "Order confirmed: " + total);
++        }
+         return total;
+     }
+ 

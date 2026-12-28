@@ -1,0 +1,34 @@
+--- a/checkout-service.ts
++++ b/checkout-service.ts
+@@ -1,14 +1,16 @@
+ import type { Customer, Item } from "./domain.ts";
+ import { round2 } from "./domain.ts";
+ import { OrderDatabase } from "./order-database.ts";
++import { SmsGateway } from "./sms-gateway.ts";
+ import { SmtpClient } from "./smtp-client.ts";
+ 
+ /**
+- * Coupled baseline: one service computes prices, notifies and persists.
+- * Every change axis lands in this file.
++ * Coupled baseline + SMS: channel selection and a second transport
++ * both land inside the service that already owned everything else.
+  */
+ export class CheckoutService {
+   private readonly smtp = new SmtpClient();
++  private readonly sms = new SmsGateway();
+   private readonly db = new OrderDatabase();
+ 
+   checkout(customer: Customer, items: Item[]): number {
+@@ -23,7 +25,11 @@
+       total = round2(subtotal);
+     }
+     this.db.insert(`${customer.name}|${total}`);
+-    this.smtp.send(customer.email!, `Order confirmed: ${total}`);
++    if (customer.email) {
++      this.smtp.send(customer.email, `Order confirmed: ${total}`);
++    } else {
++      this.sms.send(customer.phone!, `Order confirmed: ${total}`);
++    }
+     return total;
+   }
+ }

@@ -1,0 +1,24 @@
+--- a/checkout-service.ts
++++ b/checkout-service.ts
+@@ -4,8 +4,8 @@
+ import { SmtpClient } from "./smtp-client.ts";
+ 
+ /**
+- * Coupled baseline: one service computes prices, notifies and persists.
+- * Every change axis lands in this file.
++ * Coupled baseline + capped-percent coupon: the new rule lands inside
++ * the same method that persists and notifies.
+  */
+ export class CheckoutService {
+   private readonly smtp = new SmtpClient();
+@@ -19,6 +19,10 @@
+       total = round2(subtotal * 0.9);
+     } else if (coupon === "flat200" && subtotal >= 1000) {
+       total = round2(subtotal - 200);
++    } else if (coupon === "vip15" && subtotal * 0.15 > 250) {
++      total = round2(subtotal - 250);
++    } else if (coupon === "vip15") {
++      total = round2(subtotal * 0.85);
+     } else {
+       total = round2(subtotal);
+     }

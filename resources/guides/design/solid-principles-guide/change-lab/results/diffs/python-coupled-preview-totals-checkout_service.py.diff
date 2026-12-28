@@ -1,0 +1,32 @@
+--- a/checkout_service.py
++++ b/checkout_service.py
+@@ -1,5 +1,5 @@
+-"""Coupled baseline: one service computes prices, notifies and persists.
+-Every change axis lands in this file."""
++"""Coupled baseline + preview: a dry_run flag threaded through the method
++that still owns pricing, persistence and notification."""
+ 
+ from order_database import OrderDatabase
+ from smtp_client import SmtpClient
+@@ -10,7 +10,7 @@
+         self.smtp = SmtpClient()
+         self.db = OrderDatabase()
+ 
+-    def checkout(self, customer: dict, items: list[dict]) -> float:
++    def checkout(self, customer: dict, items: list[dict], dry_run: bool = False) -> float:
+         subtotal = sum(i["price"] * i["qty"] for i in items)
+         coupon = customer.get("coupon")
+         if coupon == "percent10":
+@@ -19,6 +19,10 @@
+             total = round(subtotal - 200, 2)
+         else:
+             total = round(subtotal, 2)
+-        self.db.insert({"customer": customer["name"], "total": total})
+-        self.smtp.send(customer["email"], f"Order confirmed: {total}")
++        if not dry_run:
++            self.db.insert({"customer": customer["name"], "total": total})
++            self.smtp.send(customer["email"], f"Order confirmed: {total}")
+         return total
++
++    def preview(self, customer: dict, items: list[dict]) -> float:
++        return self.checkout(customer, items, dry_run=True)

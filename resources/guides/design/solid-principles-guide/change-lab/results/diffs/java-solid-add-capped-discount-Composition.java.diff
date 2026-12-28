@@ -1,0 +1,10 @@
+--- a/Composition.java
++++ b/Composition.java
+@@ -10,6 +10,7 @@
+         Map<String, DiscountPolicy> policies = new HashMap<>();
+         policies.put("percent10", new PercentOff(10));
+         policies.put("flat200", new FlatOffAbove(1000, 200));
++        policies.put("vip15", new CappedPercentOff(15, 250));
+         return policies;
+     }
+ 

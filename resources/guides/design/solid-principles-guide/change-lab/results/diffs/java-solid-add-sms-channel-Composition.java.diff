@@ -1,0 +1,11 @@
+--- a/Composition.java
++++ b/Composition.java
+@@ -16,7 +16,7 @@
+     public static CheckoutService buildCheckout() {
+         return new CheckoutService(
+                 buildPolicies(),
+-                new EmailNotifier(new SmtpClient()),
++                new ChannelNotifier(new SmtpClient(), new SmsGateway()),
+                 new SqlOrderRepository(new OrderDatabase()));
+     }
+ }

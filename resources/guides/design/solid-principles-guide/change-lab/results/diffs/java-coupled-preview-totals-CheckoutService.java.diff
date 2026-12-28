@@ -1,0 +1,41 @@
+--- a/CheckoutService.java
++++ b/CheckoutService.java
+@@ -1,14 +1,18 @@
+ import java.util.List;
+ 
+ /**
+- * Coupled baseline: one service computes prices, notifies and persists.
+- * Every change axis lands in this file.
++ * Coupled baseline + preview: a dryRun flag threaded through the method
++ * that still owns pricing, persistence and notification.
+  */
+ public class CheckoutService {
+     private final SmtpClient smtp = new SmtpClient();
+     private final OrderDatabase db = new OrderDatabase();
+ 
+     public double checkout(Customer customer, List<Item> items) {
++        return checkout(customer, items, false);
++    }
++
++    public double checkout(Customer customer, List<Item> items, boolean dryRun) {
+         double subtotal = items.stream().mapToDouble(i -> i.price() * i.qty()).sum();
+         String coupon = customer.coupon();
+         double total;
+@@ -19,9 +23,15 @@
+         } else {
+             total = round2(subtotal);
+         }
+-        db.insert(customer.name() + "|" + total);
+-        smtp.send(customer.email(), "Order confirmed: " + total);
++        if (!dryRun) {
++            db.insert(customer.name() + "|" + total);
++            smtp.send(customer.email(), "Order confirmed: " + total);
++        }
+         return total;
++    }
++
++    public double preview(Customer customer, List<Item> items) {
++        return checkout(customer, items, true);
+     }
+ 
+     static double round2(double value) {

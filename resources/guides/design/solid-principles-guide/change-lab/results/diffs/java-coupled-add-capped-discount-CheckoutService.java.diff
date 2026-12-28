@@ -1,0 +1,24 @@
+--- a/CheckoutService.java
++++ b/CheckoutService.java
+@@ -1,8 +1,8 @@
+ import java.util.List;
+ 
+ /**
+- * Coupled baseline: one service computes prices, notifies and persists.
+- * Every change axis lands in this file.
++ * Coupled baseline + capped-percent coupon: the new rule lands inside
++ * the same method that persists and notifies.
+  */
+ public class CheckoutService {
+     private final SmtpClient smtp = new SmtpClient();
+@@ -16,6 +16,10 @@
+             total = round2(subtotal * 0.9);
+         } else if ("flat200".equals(coupon) && subtotal >= 1000) {
+             total = round2(subtotal - 200);
++        } else if ("vip15".equals(coupon) && subtotal * 0.15 > 250) {
++            total = round2(subtotal - 250);
++        } else if ("vip15".equals(coupon)) {
++            total = round2(subtotal * 0.85);
+         } else {
+             total = round2(subtotal);
+         }

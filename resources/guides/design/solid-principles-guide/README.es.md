@@ -20,6 +20,8 @@ por tu cuenta en lugar de creerle a nadie.
 
 Cada ejecución de herramienta queda capturada verbatim en `change-lab/outputs/`
 y `ci-lab/outputs/` — esos transcripts son la evidencia detrás de la guía.
+El diff unificado de cada archivo que un escenario modifica se publica por celda en
+`change-lab/results/diffs/`, para poder auditar los recuentos línea a línea.
 
 ## Requisitos
 
