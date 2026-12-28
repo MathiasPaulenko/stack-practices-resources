@@ -1,0 +1,15 @@
+# Throwaway Prometheus for the measurement lab. Not for readers — for
+# regenerating the lab data in lab/data/ and lab/out/.
+services:
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    container_name: stackp-prom-lab
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.lab.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=1h"

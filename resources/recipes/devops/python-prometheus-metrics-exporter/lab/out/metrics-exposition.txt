@@ -1,0 +1,21 @@
+# HELP app_http_requests_total Total HTTP requests
+# TYPE app_http_requests_total counter
+app_http_requests_total{endpoint="/api/users",method="GET",status="200"} 9.0
+app_http_requests_total{endpoint="/api/orders",method="POST",status="201"} 3.0
+app_http_requests_total{endpoint="/api/orders",method="POST",status="500"} 1.0
+# HELP app_request_duration_seconds HTTP request latency in seconds
+# TYPE app_request_duration_seconds histogram
+app_request_duration_seconds_bucket{endpoint="/api/users",le="0.01"} 0.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="0.05"} 2.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="0.1"} 3.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="0.25"} 4.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="0.5"} 4.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="1.0"} 5.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="2.5"} 5.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="5.0"} 5.0
+app_request_duration_seconds_bucket{endpoint="/api/users",le="+Inf"} 5.0
+app_request_duration_seconds_count{endpoint="/api/users"} 5.0
+app_request_duration_seconds_sum{endpoint="/api/users"} 0.8959999999999999
+# HELP app_queue_depth Items in the processing queue
+# TYPE app_queue_depth gauge
+app_queue_depth{queue_name="email"} 37.0

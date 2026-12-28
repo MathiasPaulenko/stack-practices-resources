@@ -1,0 +1,13 @@
+=== Phase 1: plain registry, 3 workers ===
+worker_pid  hits
+      7 7
+      1 8
+      4 9
+
+app_requests_total reported by 6 consecutive scrapes:
+1.0
+7.0
+4.0
+4.0
+1.0
+4.0

@@ -1,0 +1,50 @@
+Raw series around the restart (Prometheus query_range, step=3s):
+  16:41:09  2
+  16:41:12  8
+  16:41:15  14
+  16:41:18  5
+  16:41:21  11
+  16:41:24  17
+  16:41:27  23
+  16:41:30  14
+  16:41:33  20
+  16:41:36  26
+  16:41:39  17
+  16:41:42  23
+  16:41:45  29
+  16:41:48  20
+  16:41:51  26
+  16:41:54  32
+  16:42:09  6
+  16:42:12  12
+  16:42:15  18
+  16:42:18  9
+  16:42:21  15
+  16:42:24  21
+  16:42:27  12
+  16:42:30  18
+  16:42:33  24
+  16:42:36  15
+  16:42:39  21
+  16:42:42  27
+  16:42:45  33
+  16:42:48  24
+  16:42:51  30
+  16:42:54  36
+delta(lab_requests[20s]) evaluated ~14s after the restart — no reset
+correction, so the raw drop surfaces as a negative delta:
+  -22.22222222222222
+
+resets() over the whole run — the restart plus every legitimate
+-15 decrement, each counted as a counter reset:
+  lab_requests (gauge):              12
+  lab_requests_true_total (counter): 1
+
+increase() over the whole run — identical traffic, two metric types.
+The gauge reports more than double: each -15 drop is swallowed as a
+reset and the recovery is re-counted as new increments:
+  lab_requests (gauge):              440.47
+  lab_requests_true_total (counter): 197
+
+rate(lab_requests[45s]) right after the second leg — positive and
+plausible (3.36 req/s). The restart is invisible to rate()/increase().

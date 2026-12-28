@@ -1,0 +1,13 @@
+=== Phase 2: multiprocess collector, 3 workers ===
+worker_pid  hits
+      5 10
+      5 11
+      2 9
+
+app_requests_total reported by 6 consecutive scrapes:
+12.0
+12.0
+12.0
+12.0
+12.0
+12.0
