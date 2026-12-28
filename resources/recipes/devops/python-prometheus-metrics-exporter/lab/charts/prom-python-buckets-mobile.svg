@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="480" viewBox="0 0 430 480" role="img" aria-labelledby="title desc">
+<title id="title">40 observations, two layouts</title>
+<desc id="desc">0.4–1.9ms observations · default vs tuned. Default buckets pile all 40 observations into le ≤ 5ms; tuned buckets resolve 8/16/16.</desc>
+<rect width="430" height="480" fill="#ffffff"/>
+<text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">40 observations, two layouts</text>
+<text x="28.0" y="70.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">0.4–1.9ms observations · default vs tuned</text>
+<line x1="48" y1="350.0" x2="404" y2="350.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40.0" y="354.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0</text>
+<line x1="48" y1="299.5" x2="404" y2="299.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40.0" y="303.5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">10</text>
+<line x1="48" y1="249.0" x2="404" y2="249.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40.0" y="253.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">20</text>
+<line x1="48" y1="198.5" x2="404" y2="198.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40.0" y="202.5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">30</text>
+<line x1="48" y1="148.0" x2="404" y2="148.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40.0" y="152.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">40</text>
+<text x="48.0" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">0ms</text>
+<text x="119.2" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">1ms</text>
+<text x="190.4" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">2ms</text>
+<text x="261.6" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">3ms</text>
+<text x="332.8" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">4ms</text>
+<text x="404.0" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">5ms</text>
+<text x="404.0" y="392.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">observation latency</text>
+<rect x="48.0" y="148.0" width="356.0" height="202.0" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="226.0" y="138.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#dc2626" text-anchor="middle">40 obs in one bucket → p99 ≈ 5ms</text>
+<rect x="51.0" y="309.6" width="29.6" height="40.4" rx="4" fill="#2563eb"/>
+<text x="65.8" y="301.6" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">8</text>
+<rect x="86.6" y="269.2" width="29.6" height="80.8" rx="4" fill="#2563eb"/>
+<text x="101.4" y="261.2" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">16</text>
+<rect x="122.2" y="269.2" width="100.8" height="80.8" rx="4" fill="#2563eb"/>
+<text x="172.6" y="261.2" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">16</text>
+<rect x="48" y="103" width="14" height="14" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="68.0" y="114.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="start">default buckets</text>
+<rect x="190.0" y="103" width="14" height="14" rx="4" fill="#2563eb"/>
+<text x="210.0" y="114.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="start">SLO-matched buckets</text>
+<text x="28.0" y="416.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">Default buckets pile all 40 observations into le</text>
+<text x="28.0" y="434.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">≤ 5ms; tuned buckets resolve 8/16/16.</text>
+<text x="28.0" y="462.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">Source: lab/out/bucket-misalignment.txt</text>
+</svg>

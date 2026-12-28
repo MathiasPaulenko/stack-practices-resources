@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="480" viewBox="0 0 430 480" role="img" aria-labelledby="title desc">
+<title id="title">Gauge scraped as a counter</title>
+<desc id="desc">lab_requests Gauge · −15 every 10s · restart mid-run. resets() = 12 vs 1 for a real counter; increase() says 440 requests, the run served 197.</desc>
+<rect width="430" height="480" fill="#ffffff"/>
+<text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">Gauge scraped as a counter</text>
+<text x="28.0" y="70.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">lab_requests Gauge · −15 every 10s · restart mid-run</text>
+<line x1="46" y1="330.0" x2="404" y2="330.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="38.0" y="334.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0</text>
+<line x1="46" y1="281.9" x2="404" y2="281.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="38.0" y="285.9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">10</text>
+<line x1="46" y1="233.8" x2="404" y2="233.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="38.0" y="237.8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">20</text>
+<line x1="46" y1="185.7" x2="404" y2="185.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="38.0" y="189.7" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">30</text>
+<line x1="46" y1="137.6" x2="404" y2="137.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="38.0" y="141.6" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">40</text>
+<rect x="199.4" y="128" width="51.1" height="202" fill="#fee2e2"/>
+<text x="225.0" y="116.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#dc2626" text-anchor="middle">restart 32 → 6</text>
+<text x="46.0" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">16:41:09</text>
+<text x="199.4" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">16:41:54</text>
+<text x="404.0" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="middle">16:42:54</text>
+<text x="404.0" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">clock time</text>
+<polyline points="46.0,320.4 56.2,291.5 66.5,262.7 76.7,306.0 86.9,277.1 97.1,248.2 107.4,219.4 117.6,262.7 127.8,233.8 138.1,205.0 148.3,248.2 158.5,219.4 168.7,190.5 179.0,233.8 189.2,205.0 199.4,176.1" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="46.0" cy="320.4" r="3.5" fill="#dc2626"/>
+<circle cx="56.2" cy="291.5" r="3.5" fill="#dc2626"/>
+<circle cx="66.5" cy="262.7" r="3.5" fill="#dc2626"/>
+<circle cx="76.7" cy="306.0" r="3.5" fill="#dc2626"/>
+<circle cx="86.9" cy="277.1" r="3.5" fill="#dc2626"/>
+<circle cx="97.1" cy="248.2" r="3.5" fill="#dc2626"/>
+<circle cx="107.4" cy="219.4" r="3.5" fill="#dc2626"/>
+<circle cx="117.6" cy="262.7" r="3.5" fill="#dc2626"/>
+<circle cx="127.8" cy="233.8" r="3.5" fill="#dc2626"/>
+<circle cx="138.1" cy="205.0" r="3.5" fill="#dc2626"/>
+<circle cx="148.3" cy="248.2" r="3.5" fill="#dc2626"/>
+<circle cx="158.5" cy="219.4" r="3.5" fill="#dc2626"/>
+<circle cx="168.7" cy="190.5" r="3.5" fill="#dc2626"/>
+<circle cx="179.0" cy="233.8" r="3.5" fill="#dc2626"/>
+<circle cx="189.2" cy="205.0" r="3.5" fill="#dc2626"/>
+<circle cx="199.4" cy="176.1" r="3.5" fill="#dc2626"/>
+<polyline points="250.6,301.1 260.8,272.3 271.0,243.4 281.3,286.7 291.5,257.9 301.7,229.0 311.9,272.3 322.2,243.4 332.4,214.6 342.6,257.9 352.9,229.0 363.1,200.1 373.3,171.3 383.5,214.6 393.8,185.7 404.0,156.9" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="250.6" cy="301.1" r="3.5" fill="#dc2626"/>
+<circle cx="260.8" cy="272.3" r="3.5" fill="#dc2626"/>
+<circle cx="271.0" cy="243.4" r="3.5" fill="#dc2626"/>
+<circle cx="281.3" cy="286.7" r="3.5" fill="#dc2626"/>
+<circle cx="291.5" cy="257.9" r="3.5" fill="#dc2626"/>
+<circle cx="301.7" cy="229.0" r="3.5" fill="#dc2626"/>
+<circle cx="311.9" cy="272.3" r="3.5" fill="#dc2626"/>
+<circle cx="322.2" cy="243.4" r="3.5" fill="#dc2626"/>
+<circle cx="332.4" cy="214.6" r="3.5" fill="#dc2626"/>
+<circle cx="342.6" cy="257.9" r="3.5" fill="#dc2626"/>
+<circle cx="352.9" cy="229.0" r="3.5" fill="#dc2626"/>
+<circle cx="363.1" cy="200.1" r="3.5" fill="#dc2626"/>
+<circle cx="373.3" cy="171.3" r="3.5" fill="#dc2626"/>
+<circle cx="383.5" cy="214.6" r="3.5" fill="#dc2626"/>
+<circle cx="393.8" cy="185.7" r="3.5" fill="#dc2626"/>
+<circle cx="404.0" cy="156.9" r="3.5" fill="#dc2626"/>
+<text x="121.0" y="310.8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">−15 corrections</text>
+<text x="28.0" y="396.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">resets() = 12 vs 1 for a real counter;</text>
+<text x="28.0" y="414.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">increase() says 440 requests, the run served</text>
+<text x="28.0" y="432.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">197.</text>
+<text x="28.0" y="460.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">Source: lab/out/gauge-counter-rate.txt</text>
+</svg>

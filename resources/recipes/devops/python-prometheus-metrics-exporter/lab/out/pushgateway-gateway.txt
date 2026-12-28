@@ -1,0 +1,8 @@
+# python src/pushgateway_job.py   (push_to_gateway localhost:9091)
+# curl -s http://localhost:9091/metrics — what Prometheus will scrape
+
+job_last_success_timestamp{instance="",job="nightly-etl"} 1.7984494257688878e+09
+jobs_processed_created{instance="",job="nightly-etl"}     1.7984494257688878e+09
+jobs_processed_total{instance="",job="nightly-etl"}       1
+push_failure_time_seconds{instance="",job="nightly-etl"}  0
+push_time_seconds{instance="",job="nightly-etl"}          1.7984494258215983e+09

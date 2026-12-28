@@ -41,11 +41,15 @@ The page's numbers come from these reproducible experiments — not from memory.
 | `lab/data/cardinality.csv` | series/scrape cost of one label at N=10..50k | `docker compose -f lab/compose.lab.yml up -d`, then `python lab/cardinality_experiment.py` |
 | `lab/out/gauge-counter-rate.txt` | resets()/delta()/increase() on a gauge-as-counter vs control Counter | same compose, then `python lab/gauge_counter_experiment.py` |
 | `lab/out/multiproc-plain.txt`, `multiproc-aggregated.txt` | 3-worker split-brain vs MultiProcessCollector | `bash lab/multiproc_experiment.sh` (builds a Docker image) |
-| `lab/charts/*.svg` | the two figures on the page (EN/ES, desktop/mobile) | `python lab/build_charts.py` |
+| `lab/out/tsdb-status.txt` | `/api/v1/status/tsdb` after the cardinality run — 50k series still resident in head | captured via `curl localhost:9090/api/v1/status/tsdb` while the lab stack is up |
+| `lab/out/pushgateway-gateway.txt` | what the Pushgateway serves after `src/pushgateway_job.py` pushes | `docker compose -f lab/compose.lab.yml up -d pushgateway`, then `bash lab/pushgateway_capture.sh` |
+| `lab/charts/*.svg` | the four figures on the page (EN/ES, desktop/mobile) | `python lab/build_charts.py` |
 
 The lab Prometheus is a throwaway container (`prom/prometheus:v3.0.1`, 1h
 retention, 3s scrape interval) defined in `lab/compose.lab.yml` — it never
-replaces the reader-facing `docker-compose.yml`.
+replaces the reader-facing `docker-compose.yml`. The same compose file also
+carries a `pushgateway` service (`prom/pushgateway:v1.11.0`) for the
+pushgateway capture.
 
 Note: scrape timings and RSS deltas in `cardinality.csv` depend on the host;
 regenerating on another machine will produce different but directionally

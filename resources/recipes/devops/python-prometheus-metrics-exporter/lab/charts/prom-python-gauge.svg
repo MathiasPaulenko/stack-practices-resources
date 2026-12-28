@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" role="img" aria-labelledby="title desc">
+<title id="title">A gauge posing as a counter, scraped</title>
+<desc id="desc">lab_requests (Gauge, −15 correction every 10s) · query_range every 3s · restart at ~16:42. resets() counts each dip plus the restart (12 vs 1 for a real counter); increase() reports 440 requests for a run that served 197.</desc>
+<rect width="980" height="460" fill="#ffffff"/>
+<text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="start">A gauge posing as a counter, scraped</text>
+<text x="28.0" y="70.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="start">lab_requests (Gauge, −15 correction every 10s) · query_range every 3s · restart at ~16:42</text>
+<line x1="60" y1="330.0" x2="940" y2="330.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52.0" y="334.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0</text>
+<line x1="60" y1="282.4" x2="940" y2="282.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52.0" y="286.4" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">10</text>
+<line x1="60" y1="234.8" x2="940" y2="234.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52.0" y="238.8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">20</text>
+<line x1="60" y1="187.1" x2="940" y2="187.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52.0" y="191.1" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">30</text>
+<line x1="60" y1="139.5" x2="940" y2="139.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="52.0" y="143.5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">40</text>
+<rect x="437.1" y="130" width="125.7" height="200" fill="#fee2e2"/>
+<text x="500.0" y="118.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#dc2626" text-anchor="middle">restart: 15s gap, raw value drops 32 → 6</text>
+<text x="60.0" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">16:41:09</text>
+<text x="311.4" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">16:41:39</text>
+<text x="562.9" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">16:42:09</text>
+<text x="814.3" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">16:42:39</text>
+<text x="940.0" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">16:42:54</text>
+<text x="940.0" y="372.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">clock time</text>
+<polyline points="60.0,320.5 85.1,291.9 110.3,263.3 135.4,306.2 160.6,277.6 185.7,249.0 210.9,220.5 236.0,263.3 261.1,234.8 286.3,206.2 311.4,249.0 336.6,220.5 361.7,191.9 386.9,234.8 412.0,206.2 437.1,177.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="60.0" cy="320.5" r="3.5" fill="#dc2626"/>
+<circle cx="85.1" cy="291.9" r="3.5" fill="#dc2626"/>
+<circle cx="110.3" cy="263.3" r="3.5" fill="#dc2626"/>
+<circle cx="135.4" cy="306.2" r="3.5" fill="#dc2626"/>
+<circle cx="160.6" cy="277.6" r="3.5" fill="#dc2626"/>
+<circle cx="185.7" cy="249.0" r="3.5" fill="#dc2626"/>
+<circle cx="210.9" cy="220.5" r="3.5" fill="#dc2626"/>
+<circle cx="236.0" cy="263.3" r="3.5" fill="#dc2626"/>
+<circle cx="261.1" cy="234.8" r="3.5" fill="#dc2626"/>
+<circle cx="286.3" cy="206.2" r="3.5" fill="#dc2626"/>
+<circle cx="311.4" cy="249.0" r="3.5" fill="#dc2626"/>
+<circle cx="336.6" cy="220.5" r="3.5" fill="#dc2626"/>
+<circle cx="361.7" cy="191.9" r="3.5" fill="#dc2626"/>
+<circle cx="386.9" cy="234.8" r="3.5" fill="#dc2626"/>
+<circle cx="412.0" cy="206.2" r="3.5" fill="#dc2626"/>
+<circle cx="437.1" cy="177.6" r="3.5" fill="#dc2626"/>
+<polyline points="562.9,301.4 588.0,272.9 613.1,244.3 638.3,287.1 663.4,258.6 688.6,230.0 713.7,272.9 738.9,244.3 764.0,215.7 789.1,258.6 814.3,230.0 839.4,201.4 864.6,172.9 889.7,215.7 914.9,187.1 940.0,158.6" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="562.9" cy="301.4" r="3.5" fill="#dc2626"/>
+<circle cx="588.0" cy="272.9" r="3.5" fill="#dc2626"/>
+<circle cx="613.1" cy="244.3" r="3.5" fill="#dc2626"/>
+<circle cx="638.3" cy="287.1" r="3.5" fill="#dc2626"/>
+<circle cx="663.4" cy="258.6" r="3.5" fill="#dc2626"/>
+<circle cx="688.6" cy="230.0" r="3.5" fill="#dc2626"/>
+<circle cx="713.7" cy="272.9" r="3.5" fill="#dc2626"/>
+<circle cx="738.9" cy="244.3" r="3.5" fill="#dc2626"/>
+<circle cx="764.0" cy="215.7" r="3.5" fill="#dc2626"/>
+<circle cx="789.1" cy="258.6" r="3.5" fill="#dc2626"/>
+<circle cx="814.3" cy="230.0" r="3.5" fill="#dc2626"/>
+<circle cx="839.4" cy="201.4" r="3.5" fill="#dc2626"/>
+<circle cx="864.6" cy="172.9" r="3.5" fill="#dc2626"/>
+<circle cx="889.7" cy="215.7" r="3.5" fill="#dc2626"/>
+<circle cx="914.9" cy="187.1" r="3.5" fill="#dc2626"/>
+<circle cx="940.0" cy="158.6" r="3.5" fill="#dc2626"/>
+<text x="244.4" y="311.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">−15 corrections show as sawtooth dips</text>
+<text x="28.0" y="396.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">resets() counts each dip plus the restart (12 vs 1 for a real counter); increase() reports 440</text>
+<text x="28.0" y="414.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">requests for a run that served 197.</text>
+<text x="28.0" y="442.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">Source: lab/out/gauge-counter-rate.txt</text>
+</svg>

@@ -1,0 +1,26 @@
+GET /api/v1/status/tsdb — captured after the cardinality run,
+with the exporter already stopped (up == 0). The 50k series stay
+resident in the TSDB head and keep costing memory until they age out.
+
+headStats:
+  numSeries:        50,746
+  numLabelPairs:    50,493
+  chunkCount:       52,804
+
+seriesCountByMetricName (top):
+  lab_active_users                                      50,000
+  prometheus_http_request_duration_seconds_bucket           60
+  prometheus_http_requests_total                            56
+  prometheus_http_response_size_bytes_bucket                54
+
+labelValueCountByLabelName (top):
+  user_id                         50,000 distinct values
+  __name__                           287 distinct values
+  le                                  79 distinct values
+  handler                             56 distinct values
+
+seriesCountByLabelValuePair (top):
+  job=cardinality                             50,016
+  instance=host.docker.internal:8010          50,016
+  __name__=lab_active_users                   50,000
+  instance=localhost:9090                        712
