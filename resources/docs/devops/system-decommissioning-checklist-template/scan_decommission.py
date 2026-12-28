@@ -37,15 +37,35 @@ def normalized_state(resource: dict[str, Any]) -> str:
     return str(resource.get("state", "present")).strip().lower()
 
 
+def dns_references_service(record: dict[str, Any], service: str) -> bool:
+    return service.lower() in str(record.get("name", "")).lower()
+
+
+def resource_references_service(resource: dict[str, Any], service: str) -> bool:
+    haystack = {
+        "id": resource.get("id", ""),
+        "service": resource.get("service", ""),
+        "tags": resource.get("tags", {}),
+    }
+    return contains_service(haystack, service)
+
+
+def inventory_mentions_service(inventory: dict[str, Any], service: str) -> bool:
+    dns_matches = any(dns_references_service(record, service) for record in inventory.get("dns", []))
+    resource_matches = any(
+        resource_references_service(resource, service) for resource in inventory.get("resources", [])
+    )
+    return dns_matches or resource_matches
+
+
 def scan_dns(records: list[dict[str, Any]], service: str) -> tuple[list[str], list[str], list[str]]:
     critical: list[str] = []
     review: list[str] = []
     clean: list[str] = []
-    needle = service.lower()
 
     for record in records:
         name = str(record.get("name", ""))
-        if needle not in name.lower():
+        if not dns_references_service(record, service):
             continue
         status = str(record.get("status", "")).strip().upper()
         answers = [str(answer) for answer in record.get("answers", []) if str(answer).strip()]
@@ -75,12 +95,7 @@ def scan_resources(resources: list[dict[str, Any]], service: str) -> tuple[list[
     clean: list[str] = []
 
     for resource in resources:
-        haystack = {
-            "id": resource.get("id", ""),
-            "service": resource.get("service", ""),
-            "tags": resource.get("tags", {}),
-        }
-        if not contains_service(haystack, service):
+        if not resource_references_service(resource, service):
             continue
 
         resource_type = str(resource.get("type", "resource"))
@@ -111,9 +126,14 @@ def scan_resources(resources: list[dict[str, Any]], service: str) -> tuple[list[
 def scan_inventory(inventory: dict[str, Any], service: str) -> dict[str, list[str]]:
     dns_critical, dns_review, dns_clean = scan_dns(inventory.get("dns", []), service)
     res_critical, res_review, retained, res_clean = scan_resources(inventory.get("resources", []), service)
+    review = dns_review + res_review
+    if not inventory_mentions_service(inventory, service):
+        review.append(
+            f"service {service} appears nowhere in this inventory — check for typos or wrong export"
+        )
     return {
         "critical": dns_critical + res_critical,
-        "review": dns_review + res_review,
+        "review": review,
         "retained": retained,
         "clean": dns_clean + res_clean,
     }
@@ -175,6 +195,16 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, json.JSONDecodeError) as exc:
         print(f"error: cannot read inventory JSON: {exc}", file=sys.stderr)
         return 64
+
+    if "service" in inventory:
+        inventory_service = str(inventory.get("service", ""))
+        if inventory_service != args.service:
+            print(
+                f"error: --service '{args.service}' does not match inventory service "
+                f"'{inventory_service}'; check for a typo or scan the correct export",
+                file=sys.stderr,
+            )
+            return 3
 
     findings = scan_inventory(inventory, args.service)
     print(render_report(args.service, args.inventory, findings))

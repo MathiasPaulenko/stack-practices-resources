@@ -37,7 +37,7 @@ python analyze_access_log.py fixtures/access-log.jsonl
 python -m unittest -v test_companion.py
 ```
 
-The scanner exits `1` when active residuals exist, `2` when nothing active remains but review items need a decision, and `0` when the inventory is clean. The main fixture intentionally exits `1`: it is a negative example showing what a failed closeout looks like. The remediated fixture exits `0` while keeping the approved evidence archive, showing that retention with an owner and expiry is not a failure.
+The scanner exits `1` when active residuals exist, `2` when nothing active remains but review items need a decision, `3` when `--service` contradicts the inventory's declared `service` field, and `0` when the inventory is clean. It also forces a review (`2`) when the service appears nowhere in the DNS or resource entries: zero active residuals is success, but zero total mentions usually means a typo or the wrong export. The main fixture intentionally exits `1`: it is a negative example showing what a failed closeout looks like. The remediated fixture exits `0` while keeping the approved evidence archive, showing that retention with an owner and expiry is not a failure.
 
 ## Inventory format
 
@@ -45,6 +45,8 @@ The scanner does not need cloud credentials. It consumes a normalized JSON expor
 
 - `dns`: records with `name`, resolver `status`, and `answers`.
 - `resources`: objects with `type`, `id`, `state`, `service` or tags, `disposition` (`retire` or `retain`), and optional `detail`.
+
+A top-level `service` field is optional but recommended. When present, it must match `--service` exactly; otherwise the scanner stops with exit `3` before classifying anything. Without that declared field, the scanner still guards the other false negative: if no DNS record or resource mentions the service at all, the report marks the scan as review instead of passing an inventory that never mentions the service.
 
 That boundary is deliberate: inventory collection is account-specific and often already exists in a CMDB, cloud export, or platform inventory. The validated part here is the decision logic — especially the DNS rule that an empty answer or NXDOMAIN is clean only when the answer list is empty, not because a resolver command happened to exit zero.
 

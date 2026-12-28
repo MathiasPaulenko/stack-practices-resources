@@ -37,7 +37,7 @@ python analyze_access_log.py fixtures/access-log.jsonl
 python -m unittest -v test_companion.py
 ```
 
-El scanner sale con código `1` cuando existen residuos activos, `2` cuando no queda nada activo pero hay elementos pendientes de decisión y `0` cuando el inventario está limpio. El fixture principal sale con `1` a propósito: es un ejemplo negativo de un cierre que todavía no puede firmarse. El fixture remediado sale con `0` manteniendo el archivo de evidencia aprobado, porque retener con responsable y caducidad no es un fallo.
+El scanner sale con código `1` cuando existen residuos activos, `2` cuando no queda nada activo pero hay elementos pendientes de decisión, `3` cuando `--service` contradice el campo `service` declarado en el inventario y `0` cuando el inventario está limpio. También fuerza una revisión (`2`) cuando el servicio no aparece en ninguna entrada DNS o de recursos: cero residuos activos es el resultado correcto, pero cero menciones totales suele significar un error de tipeo o un export equivocado. El fixture principal sale con `1` a propósito: es un ejemplo negativo de un cierre que todavía no puede firmarse. El fixture remediado sale con `0` manteniendo el archivo de evidencia aprobado, porque retener con responsable y caducidad no es un fallo.
 
 ## Formato de inventario
 
@@ -45,6 +45,8 @@ El scanner no necesita credenciales cloud. Consume un export JSON normalizado co
 
 - `dns`: registros con `name`, `status` del resolver y `answers`.
 - `resources`: objetos con `type`, `id`, `state`, `service` o tags, `disposition` (`retire` o `retain`) y `detail` opcional.
+
+El campo `service` de primer nivel es opcional pero recomendable. Cuando existe, debe coincidir exactamente con `--service`; si no, el scanner se detiene con exit `3` antes de clasificar nada. Sin ese campo declarado, el scanner cubre el otro falso negativo: si ningún registro DNS ni recurso menciona el servicio, el informe queda en revisión en vez de aprobar un inventario que nunca menciona el servicio.
 
 Esa frontera es deliberada: la recolección depende de cada cuenta y muchas organizaciones ya la tienen en CMDB, exports cloud o inventario de plataforma. Lo validado aquí es la lógica de decisión — en particular la regla DNS de que NXDOMAIN o respuesta vacía solo es limpio cuando la lista de respuestas está vacía, no porque el comando del resolver devuelva cero.
 

@@ -74,6 +74,56 @@ class ScanDecommissionTests(unittest.TestCase):
         self.assertEqual(9, len(findings["clean"]))
         self.assertEqual(0, scan_decommission.exit_code(findings))
 
+    def test_inventory_service_mismatch_exits_3_with_both_names(self) -> None:
+        result = subprocess.run(
+            [
+                sys.executable,
+                "scan_decommission.py",
+                "--service",
+                "legacy-auth-servcie",
+                "--inventory",
+                "fixtures/decommission-inventory.json",
+            ],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(3, result.returncode)
+        self.assertIn("legacy-auth-servcie", result.stderr)
+        self.assertIn("legacy-auth-service", result.stderr)
+        self.assertIn("does not match", result.stderr)
+
+    def test_service_absent_from_inventory_is_review_not_pass(self) -> None:
+        inventory = {
+            "schemaVersion": 1,
+            "dns": [
+                {"name": "unrelated-service.internal.example.com", "status": "NXDOMAIN", "answers": []},
+            ],
+            "resources": [
+                {
+                    "type": "ec2",
+                    "id": "i-unrelated",
+                    "state": "terminated",
+                    "service": "unrelated-service",
+                    "disposition": "retire",
+                },
+            ],
+        }
+        findings = scan_decommission.scan_inventory(inventory, "legacy-auth-service")
+        self.assertEqual([], findings["critical"])
+        self.assertEqual([], findings["retained"])
+        self.assertEqual([], findings["clean"])
+        self.assertEqual(1, len(findings["review"]))
+        self.assertIn(
+            "service legacy-auth-service appears nowhere in this inventory",
+            findings["review"][0],
+        )
+        self.assertIn("check for typos or wrong export", findings["review"][0])
+        self.assertEqual(2, scan_decommission.exit_code(findings))
+        report = scan_decommission.render_report("legacy-auth-service", Path("inventory.json"), findings)
+        self.assertIn("service legacy-auth-service appears nowhere in this inventory", report)
+
     def test_cli_output_is_deterministic(self) -> None:
         expected = (ROOT / "scan-output.txt").read_text(encoding="utf-8").strip()
         result = subprocess.run(
