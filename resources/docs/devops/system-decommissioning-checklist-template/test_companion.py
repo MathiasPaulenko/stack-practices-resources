@@ -15,6 +15,7 @@ import scan_decommission
 
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT / "fixtures" / "decommission-inventory.json"
+CLEAN_FIXTURE = ROOT / "fixtures" / "decommission-inventory-clean.json"
 LOG_FIXTURE = ROOT / "fixtures" / "access-log.jsonl"
 
 
@@ -64,6 +65,15 @@ class ScanDecommissionTests(unittest.TestCase):
         self.assertEqual(2, len(findings["clean"]))
         self.assertEqual(1, scan_decommission.exit_code(findings))
 
+    def test_clean_fixture_passes_closeout(self) -> None:
+        inventory = json.loads(CLEAN_FIXTURE.read_text(encoding="utf-8"))
+        findings = scan_decommission.scan_inventory(inventory, "legacy-auth-service")
+        self.assertEqual([], findings["critical"])
+        self.assertEqual([], findings["review"])
+        self.assertEqual(1, len(findings["retained"]))
+        self.assertEqual(9, len(findings["clean"]))
+        self.assertEqual(0, scan_decommission.exit_code(findings))
+
     def test_cli_output_is_deterministic(self) -> None:
         expected = (ROOT / "scan-output.txt").read_text(encoding="utf-8").strip()
         result = subprocess.run(
@@ -81,6 +91,25 @@ class ScanDecommissionTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(1, result.returncode)
+        self.assertEqual(expected, result.stdout.strip())
+
+    def test_clean_cli_output_is_deterministic(self) -> None:
+        expected = (ROOT / "scan-output-clean.txt").read_text(encoding="utf-8").strip()
+        result = subprocess.run(
+            [
+                sys.executable,
+                "scan_decommission.py",
+                "--service",
+                "legacy-auth-service",
+                "--inventory",
+                "fixtures/decommission-inventory-clean.json",
+            ],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(0, result.returncode)
         self.assertEqual(expected, result.stdout.strip())
 
 
@@ -163,12 +192,39 @@ class AssetAndTemplateTests(unittest.TestCase):
                 self.assertIn(f"## {block}", text)
             self.assertIn("Evidence", text) if name.endswith("checklist.md") else self.assertIn("Evidencia", text)
 
-    def test_reversibility_svgs_are_valid_xml(self) -> None:
+    def test_svgs_are_valid_xml(self) -> None:
         import xml.etree.ElementTree as ET
 
-        for path in (ROOT / "assets").glob("reversibility-*.svg"):
+        paths = sorted((ROOT / "assets").glob("reversibility-*.svg"))
+        paths += sorted((ROOT / "assets").glob("consumer-cadence-*.svg"))
+        self.assertEqual(10, len(paths))
+        for path in paths:
             root = ET.parse(path).getroot()
             self.assertTrue(root.tag.endswith("svg"))
+
+    def test_consumer_cadence_svgs_regenerate_exactly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, "generate_consumer_cadence_svg.py", "--out", tmp],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+            for expected_path in sorted((ROOT / "assets").glob("consumer-cadence-*.svg")):
+                generated_path = Path(tmp) / expected_path.name
+                expected = expected_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                generated = generated_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                self.assertEqual(expected, generated, expected_path.name)
+
+    def test_consumer_cadence_svgs_keep_fixture_counts_visible(self) -> None:
+        en = (ROOT / "assets" / "consumer-cadence-en.svg").read_text(encoding="utf-8")
+        es = (ROOT / "assets" / "consumer-cadence-es.svg").read_text(encoding="utf-8")
+        for expected in ("3 requests", "5 requests", "4 requests", "1 request"):
+            self.assertIn(expected, en)
+        for expected in ("3 peticiones", "5 peticiones", "4 peticiones", "1 petición"):
+            self.assertIn(expected, es)
 
 
 if __name__ == "__main__":

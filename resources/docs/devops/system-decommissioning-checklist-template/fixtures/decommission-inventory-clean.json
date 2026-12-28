@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "service": "legacy-auth-service",
+  "exportedFrom": "synthetic remediated inventory fixture; not a live cloud account",
+  "dns": [
+    {
+      "name": "legacy-auth-service.internal.example.com",
+      "status": "NXDOMAIN",
+      "answers": []
+    },
+    {
+      "name": "legacy-auth-service-backup.internal.example.com",
+      "status": "NXDOMAIN",
+      "answers": []
+    }
+  ],
+  "resources": [
+    {
+      "type": "ec2",
+      "id": "i-0f21a9c44b7c9d001",
+      "state": "terminated",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "terminated after snapshot approval"
+    },
+    {
+      "type": "cloudwatch_alarm",
+      "id": "legacy-auth-service-high-5xx",
+      "state": "deleted",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "alarm removed after cleanup"
+    },
+    {
+      "type": "acm_certificate",
+      "id": "arn:aws:acm:us-east-1:123456789012:certificate/legacy-auth-service",
+      "state": "deleted",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "certificate deleted after DNS removal"
+    },
+    {
+      "type": "iam_role",
+      "id": "legacy-auth-service-task",
+      "state": "deleted",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "role deleted after failed-auth verification"
+    },
+    {
+      "type": "kubernetes_cronjob",
+      "id": "batch/legacy-auth-service-nightly-sync",
+      "state": "deleted",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "cronjob removed from the batch namespace"
+    },
+    {
+      "type": "iac_reference",
+      "id": "terraform/module/legacy-auth-service.tf:42",
+      "state": "deleted",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "Terraform reference removed before DNS deletion"
+    },
+    {
+      "type": "s3_bucket",
+      "id": "example-retained-legacy-auth-service-archive",
+      "state": "present",
+      "service": "legacy-auth-service",
+      "disposition": "retain",
+      "detail": "approved evidence archive; retention expires 2031-12-31"
+    },
+    {
+      "type": "route53_health_check",
+      "id": "legacy-auth-service-health",
+      "state": "deleted",
+      "service": "legacy-auth-service",
+      "disposition": "retire",
+      "detail": "already removed"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Decommissioning residual scan
+Service: legacy-auth-service
+Inventory: fixtures/decommission-inventory-clean.json
+
+EXPECTED — explicitly retained (1)
+- s3_bucket example-retained-legacy-auth-service-archive — approved evidence archive; retention expires 2031-12-31 (state: present)
+
+CLEAN — verified absent or retired (9)
+- dns legacy-auth-service.internal.example.com returns no answer (NXDOMAIN)
+- dns legacy-auth-service-backup.internal.example.com returns no answer (NXDOMAIN)
+- ec2 i-0f21a9c44b7c9d001 — terminated after snapshot approval (state: terminated)
+- cloudwatch_alarm legacy-auth-service-high-5xx — alarm removed after cleanup (state: deleted)
+- acm_certificate arn:aws:acm:us-east-1:123456789012:certificate/legacy-auth-service — certificate deleted after DNS removal (state: deleted)
+- iam_role legacy-auth-service-task — role deleted after failed-auth verification (state: deleted)
+- kubernetes_cronjob batch/legacy-auth-service-nightly-sync — cronjob removed from the batch namespace (state: deleted)
+- iac_reference terraform/module/legacy-auth-service.tf:42 — Terraform reference removed before DNS deletion (state: deleted)
+- route53_health_check legacy-auth-service-health — already removed (state: deleted)
+
+Result: PASS — no active residuals in this inventory

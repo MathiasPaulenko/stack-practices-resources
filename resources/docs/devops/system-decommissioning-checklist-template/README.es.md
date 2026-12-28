@@ -17,12 +17,16 @@ Archivos companion de la [plantilla de checklist de baja de sistemas](https://st
 | `scan_decommission.py` | Scanner de recursos residuales para un inventario JSON normalizado |
 | `analyze_access_log.py` | Utilidad de agrupación de logs que identifica consumidores por `client_id` o fingerprint estable |
 | `fixtures/decommission-inventory.json` | Inventario normalizado con residuos activos, elementos en revisión, archivo retenido aprobado y comprobaciones limpias |
+| `fixtures/decommission-inventory-clean.json` | Inventario remediado cuyo scan pasa manteniendo el archivo de evidencia aprobado |
 | `fixtures/access-log.jsonl` | Log JSONL con consumidores batch, Excel/BI, uptime-check y desconocidos |
-| `scan-output.txt` | Salida determinista del scanner contra el inventario fixture |
+| `scan-output.txt` | Salida determinista fallida del scanner contra el inventario fixture |
+| `scan-output-clean.txt` | Salida determinista aprobada del scanner contra el inventario remediado |
 | `access-log-analysis.txt` | Salida determinista de la utilidad de logs contra el fixture |
 | `failure-cases.csv` | Cuatro incidentes/casos públicos citados y mapeados a controles de la checklist |
 | `generate_reversibility_svg.py` | Generador de los diagramas de reversibilidad EN/ES usados en la página |
-| `assets/reversibility-*.svg` | Diagramas generados, variantes desktop y móvil |
+| `generate_consumer_cadence_svg.py` | Generador de las líneas temporales EN/ES de cadencia de consumidores derivadas del fixture de logs |
+| `assets/reversibility-*.svg` | Diagramas de reversibilidad generados, variantes desktop y móvil |
+| `assets/consumer-cadence-*.svg` | Líneas temporales de cadencia generadas, variantes desktop, tablet y móvil |
 | `test_companion.py` | Suite stdlib `unittest` para lógica del scanner, salidas deterministas, agrupación de fixtures, citas y plantillas |
 
 ## Inicio rápido
@@ -33,7 +37,7 @@ python analyze_access_log.py fixtures/access-log.jsonl
 python -m unittest -v test_companion.py
 ```
 
-El scanner sale con código `1` cuando existen residuos activos, `2` cuando no queda nada activo pero hay elementos pendientes de decisión y `0` cuando el inventario está limpio. El fixture versionado sale con `1` a propósito: es un ejemplo negativo de un cierre que todavía no puede firmarse.
+El scanner sale con código `1` cuando existen residuos activos, `2` cuando no queda nada activo pero hay elementos pendientes de decisión y `0` cuando el inventario está limpio. El fixture principal sale con `1` a propósito: es un ejemplo negativo de un cierre que todavía no puede firmarse. El fixture remediado sale con `0` manteniendo el archivo de evidencia aprobado, porque retener con responsable y caducidad no es un fallo.
 
 ## Formato de inventario
 
@@ -50,12 +54,14 @@ Desde este directorio:
 
 ```bash
 python scan_decommission.py --service legacy-auth-service --inventory fixtures/decommission-inventory.json > scan-output.txt
+python scan_decommission.py --service legacy-auth-service --inventory fixtures/decommission-inventory-clean.json > scan-output-clean.txt
 python analyze_access_log.py fixtures/access-log.jsonl > access-log-analysis.txt
 python generate_reversibility_svg.py --out assets
+python generate_consumer_cadence_svg.py --out assets
 python -m unittest -v test_companion.py
 ```
 
-Los tests comparan ambas salidas CLI exactamente con los archivos versionados. Si cambias la lógica o los fixtures intencionadamente, regenera las salidas en la misma corrida y actualiza los tests si cambian los conteos esperados.
+Los tests comparan todas las salidas CLI exactamente con los archivos versionados y regeneran los SVG de cadencia byte a byte tras normalizar saltos de línea. Si cambias la lógica o los fixtures intencionadamente, regenera las salidas en la misma corrida y actualiza los tests si cambian los conteos esperados.
 
 ## Límites
 
