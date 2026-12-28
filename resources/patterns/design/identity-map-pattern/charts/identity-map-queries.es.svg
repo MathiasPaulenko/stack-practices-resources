@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480" role="img" aria-labelledby="title desc">
+<title id="title">Cada find repetido es un round-trip — salvo que responda el mapa</title>
+<desc id="desc">find_by_id(1) N veces sobre una tabla sqlite de 2 filas · SELECTs contadas por CountingConnection. El conteo es determinista: el mapa sirve la instancia en memoria, así que solo el primer find llega a sqlite. La velocidad es un efecto secundario — la garantía misma-instancia es lo importante.</desc>
+<rect width="980" height="480" fill="#ffffff"/>
+<text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="27" font-weight="700" fill="#0f172a" text-anchor="start">Cada find repetido es un round-trip — salvo que responda el mapa</text>
+<text x="28.0" y="70.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="start">find_by_id(1) N veces sobre una tabla sqlite de 2 filas · SELECTs contadas por CountingConnection</text>
+<line x1="72" y1="330.0" x2="940" y2="330.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="334.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0</text>
+<line x1="72" y1="277.0" x2="940" y2="277.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="281.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">25</text>
+<line x1="72" y1="224.0" x2="940" y2="224.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="228.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">50</text>
+<line x1="72" y1="171.0" x2="940" y2="171.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="175.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">75</text>
+<line x1="72" y1="118.0" x2="940" y2="118.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">100</text>
+<text x="940.0" y="108.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="end">SELECTs emitidas</text>
+<text x="80.7" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">1</text>
+<text x="89.4" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">2</text>
+<text x="115.4" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">5</text>
+<text x="158.8" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">10</text>
+<text x="245.6" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">20</text>
+<text x="506.0" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">50</text>
+<text x="940.0" y="352.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">100</text>
+<text x="506.0" y="374.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle">llamadas a find_by_id</text>
+<polyline points="80.7,327.9 89.4,325.8 115.4,319.4 158.8,308.8 245.6,287.6 506.0,224.0 940.0,118.0" fill="none" stroke="#dc2626" stroke-width="2.5"/><circle cx="80.7" cy="327.9" r="4" fill="#dc2626"/><circle cx="89.4" cy="325.8" r="4" fill="#dc2626"/><circle cx="115.4" cy="319.4" r="4" fill="#dc2626"/><circle cx="158.8" cy="308.8" r="4" fill="#dc2626"/><circle cx="245.6" cy="287.6" r="4" fill="#dc2626"/><circle cx="506.0" cy="224.0" r="4" fill="#dc2626"/><circle cx="940.0" cy="118.0" r="4" fill="#dc2626"/>
+<polyline points="80.7,327.9 89.4,327.9 115.4,327.9 158.8,327.9 245.6,327.9 506.0,327.9 940.0,327.9" fill="none" stroke="#2563eb" stroke-width="2.5"/><circle cx="80.7" cy="327.9" r="4" fill="#2563eb"/><circle cx="89.4" cy="327.9" r="4" fill="#2563eb"/><circle cx="115.4" cy="327.9" r="4" fill="#2563eb"/><circle cx="158.8" cy="327.9" r="4" fill="#2563eb"/><circle cx="245.6" cy="327.9" r="4" fill="#2563eb"/><circle cx="506.0" cy="327.9" r="4" fill="#2563eb"/><circle cx="940.0" cy="327.9" r="4" fill="#2563eb"/>
+<text x="930.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#dc2626" text-anchor="end">100</text>
+<text x="936.0" y="317.9" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563eb" text-anchor="end">1</text>
+<rect x="72" y="87" width="14" height="14" rx="4" fill="#dc2626"/>
+<text x="92.0" y="98.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="start">sin el mapa</text>
+<rect x="199.4" y="87" width="14" height="14" rx="4" fill="#2563eb"/>
+<text x="219.4" y="98.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="start">con IdentityMap</text>
+<text x="332.4" y="317.3" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563eb" text-anchor="start">el mapa responde tras la primera carga</text>
+<text x="28.0" y="404.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">El conteo es determinista: el mapa sirve la instancia en memoria, así que solo el primer find llega</text>
+<text x="28.0" y="422.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">a sqlite. La velocidad es un efecto secundario — la garantía misma-instancia es lo importante.</text>
+<text x="28.0" y="450.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="400" fill="#64748b" text-anchor="start">Fuente: data/query_scaling.json (queries_dataset.py)</text>
+</svg>

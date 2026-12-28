@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-28T10:40:27+00:00",
+  "environment": {
+    "python": "3.15.2",
+    "sqlite": "3.53.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "scenario": "find_by_id(1) N times on a 2-row table; SELECTs counted by CountingConnection",
+  "points": [
+    {
+      "find_calls": 1,
+      "selects_with_map": 1,
+      "selects_without_map": 1
+    },
+    {
+      "find_calls": 2,
+      "selects_with_map": 1,
+      "selects_without_map": 2
+    },
+    {
+      "find_calls": 5,
+      "selects_with_map": 1,
+      "selects_without_map": 5
+    },
+    {
+      "find_calls": 10,
+      "selects_with_map": 1,
+      "selects_without_map": 10
+    },
+    {
+      "find_calls": 20,
+      "selects_with_map": 1,
+      "selects_without_map": 20
+    },
+    {
+      "find_calls": 50,
+      "selects_with_map": 1,
+      "selects_without_map": 50
+    },
+    {
+      "find_calls": 100,
+      "selects_with_map": 1,
+      "selects_without_map": 100
+    }
+  ]
+}

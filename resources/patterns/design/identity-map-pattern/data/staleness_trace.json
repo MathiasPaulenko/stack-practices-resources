@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-28T10:42:16+00:00",
+  "environment": {
+    "python": "3.15.2",
+    "sqlite": "3.53.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "scenario": "conn A's long-lived map keeps serving user 1 while conn B commits an update; a fresh map sees the new state",
+  "events": [
+    {
+      "actor": "conn_a",
+      "action": "find_by_id(1)",
+      "result": "SELECT + map store",
+      "value": "name='Alice'",
+      "step": 1
+    },
+    {
+      "actor": "conn_b",
+      "action": "UPDATE + COMMIT",
+      "result": "external write",
+      "value": "name='Alice Updated'",
+      "step": 2
+    },
+    {
+      "actor": "conn_a",
+      "action": "find_by_id(1)",
+      "result": "map hit, 0 SELECT",
+      "value": "name='Alice'",
+      "step": 3
+    },
+    {
+      "actor": "conn_a",
+      "action": "is same object",
+      "result": "identity check",
+      "value": "True",
+      "step": 4
+    },
+    {
+      "actor": "db",
+      "action": "ground truth",
+      "result": "SELECT outside the map",
+      "value": "name='Alice Updated'",
+      "step": 5
+    },
+    {
+      "actor": "conn_a",
+      "action": "find_by_id(1)",
+      "result": "fresh map, SELECT + store",
+      "value": "name='Alice Updated'",
+      "step": 6
+    }
+  ]
+}

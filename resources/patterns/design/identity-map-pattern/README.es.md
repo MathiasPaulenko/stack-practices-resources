@@ -16,6 +16,9 @@ demostración cuyos outputs el artículo cita verbatim. Fuente:
 | `staleness_demo.py` | Python | Una segunda conexión confirma un cambio mientras el mapa vive: sigue sirviendo el objeto viejo |
 | `composite_key.py` | Python | `OrderLine` indexado por la tupla `(order_id, line_no)`, y qué se rompe cuando la clave no es única |
 | `weak_refs.py` | Python | Mapa con `WeakValueDictionary`: las entradas viven exactamente lo que su última referencia fuerte |
+| `queries_dataset.py` | Python | Recorre `find_by_id` de 1 a 100 llamadas y escribe `data/query_scaling.json` — los conteos de SELECT detrás del gráfico de la página |
+| `staleness_trace.py` | Python | El mismo escenario de dos escritores que `staleness_demo.py`, grabado como traza de eventos ordenada en `data/staleness_trace.json` |
+| `build_charts.py` | Python | Renderiza los SVG del sitio (EN/ES, desktop/móvil) desde los dos datasets hacia `charts/` |
 
 ## Ejecutar
 
@@ -29,6 +32,10 @@ python query_counter.py
 python staleness_demo.py
 python composite_key.py
 python weak_refs.py
+
+python queries_dataset.py   # escribe data/query_scaling.json
+python staleness_trace.py   # escribe data/staleness_trace.json
+python build_charts.py      # renderiza charts/*.svg desde los datasets
 ```
 
 Cada implementación carga `User(id=1)` dos veces e imprime `true`: la segunda

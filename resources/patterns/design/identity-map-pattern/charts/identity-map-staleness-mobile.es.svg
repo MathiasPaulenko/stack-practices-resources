@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="540" viewBox="0 0 430 540" role="img" aria-labelledby="title desc">
+<title id="title">La lectura obsoleta, evento a evento</title>
+<desc id="desc">staleness_trace.py · dos conexiones reales. El paso 3 es la lectura obsoleta: el mapa sirve &#x27;Alice&#x27; mientras la fila dice &#x27;Alice Updated&#x27;. Un mapa fresco ve el estado nuevo.</desc>
+<rect width="430" height="540" fill="#ffffff"/>
+<text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">La lectura obsoleta, evento a evento</text>
+<text x="28.0" y="68.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">staleness_trace.py · dos conexiones reales</text>
+<rect x="20" y="102" width="390" height="58" rx="8" fill="#f8fafc"/>
+<circle cx="40" cy="128" r="11" fill="#2563eb"/>
+<text x="40.0" y="132.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="60.0" y="120.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#334155" text-anchor="start">find_by_id(1)</text>
+<text x="400.0" y="120.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#64748b" text-anchor="end">conn A</text>
+<text x="60.0" y="136.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="start">SELECT + map store</text>
+<text x="60.0" y="152.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#059669" text-anchor="start">name=&#x27;Alice&#x27;</text>
+<rect x="20" y="164" width="390" height="58" rx="8" fill="#f8fafc"/>
+<circle cx="40" cy="190" r="11" fill="#2563eb"/>
+<text x="40.0" y="194.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="60.0" y="182.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#334155" text-anchor="start">UPDATE + COMMIT</text>
+<text x="400.0" y="182.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#64748b" text-anchor="end">conn B</text>
+<text x="60.0" y="198.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="start">external write</text>
+<text x="60.0" y="214.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#059669" text-anchor="start">name=&#x27;Alice Updated&#x27;</text>
+<rect x="20" y="226" width="390" height="58" rx="8" fill="#fef2f2"/>
+<circle cx="40" cy="252" r="11" fill="#dc2626"/>
+<text x="40.0" y="256.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="60.0" y="244.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#334155" text-anchor="start">find_by_id(1)</text>
+<text x="400.0" y="244.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#64748b" text-anchor="end">conn A</text>
+<text x="60.0" y="260.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#dc2626" text-anchor="start">acierto del mapa — nunca llega a la bd</text>
+<text x="60.0" y="276.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#dc2626" text-anchor="start">name=&#x27;Alice&#x27;</text>
+<rect x="20" y="288" width="390" height="58" rx="8" fill="#f8fafc"/>
+<circle cx="40" cy="314" r="11" fill="#2563eb"/>
+<text x="40.0" y="318.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="60.0" y="306.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#334155" text-anchor="start">is same object</text>
+<text x="400.0" y="306.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#64748b" text-anchor="end">conn A</text>
+<text x="60.0" y="322.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="start">identity check</text>
+<text x="60.0" y="338.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#059669" text-anchor="start">True</text>
+<rect x="20" y="350" width="390" height="58" rx="8" fill="#f8fafc"/>
+<circle cx="40" cy="376" r="11" fill="#2563eb"/>
+<text x="40.0" y="380.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="60.0" y="368.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#334155" text-anchor="start">ground truth</text>
+<text x="400.0" y="368.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#64748b" text-anchor="end">db</text>
+<text x="60.0" y="384.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="start">SELECT outside the map</text>
+<text x="60.0" y="400.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#059669" text-anchor="start">name=&#x27;Alice Updated&#x27;</text>
+<rect x="20" y="412" width="390" height="58" rx="8" fill="#f8fafc"/>
+<circle cx="40" cy="438" r="11" fill="#2563eb"/>
+<text x="40.0" y="442.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="60.0" y="430.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#334155" text-anchor="start">find_by_id(1)</text>
+<text x="400.0" y="430.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#64748b" text-anchor="end">conn A</text>
+<text x="60.0" y="446.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="start">fresh map, SELECT + store</text>
+<text x="60.0" y="462.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="650" fill="#059669" text-anchor="start">name=&#x27;Alice Updated&#x27;</text>
+<text x="28.0" y="508.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">El paso 3 es la lectura obsoleta: el mapa sirve</text>
+<text x="28.0" y="524.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">&#x27;Alice&#x27; mientras la fila dice &#x27;Alice Updated&#x27;. Un</text>
+<text x="28.0" y="540.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">mapa fresco ve el estado nuevo.</text>
+<text x="28.0" y="568.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="400" fill="#64748b" text-anchor="start">Fuente: data/staleness_trace.json (staleness_trace.py)</text>
+</svg>

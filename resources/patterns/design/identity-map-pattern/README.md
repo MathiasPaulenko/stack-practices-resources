@@ -16,6 +16,9 @@ article quotes verbatim. Source:
 | `staleness_demo.py` | Python | A second connection commits an update while the map lives: it keeps serving the pre-commit object |
 | `composite_key.py` | Python | `OrderLine` keyed by the tuple `(order_id, line_no)`, plus what breaks when the key isn't unique |
 | `weak_refs.py` | Python | `WeakValueDictionary` map: entries live exactly as long as their last strong reference |
+| `queries_dataset.py` | Python | Sweeps `find_by_id` from 1 to 100 calls and writes `data/query_scaling.json` — the SELECT counts behind the page chart |
+| `staleness_trace.py` | Python | Same two-writer scenario as `staleness_demo.py`, recorded as an ordered event trace in `data/staleness_trace.json` |
+| `build_charts.py` | Python | Renders the site SVGs (EN/ES, desktop/mobile) from the two datasets into `charts/` |
 
 ## Run
 
@@ -29,6 +32,10 @@ python query_counter.py
 python staleness_demo.py
 python composite_key.py
 python weak_refs.py
+
+python queries_dataset.py   # writes data/query_scaling.json
+python staleness_trace.py   # writes data/staleness_trace.json
+python build_charts.py      # renders charts/*.svg from the datasets
 ```
 
 Each implementation loads `User(id=1)` twice and prints `true`: the second
