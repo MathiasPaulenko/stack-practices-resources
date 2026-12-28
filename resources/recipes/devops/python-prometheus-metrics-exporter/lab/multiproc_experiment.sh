@@ -47,7 +47,7 @@ scrape_totals() {  # $1 = scrapes, prints each scrape's app_requests_total
 
 echo "=== Phase 1: plain registry, 3 workers ===" | tee "$OUT/multiproc-plain.txt"
 run_container "$IMAGE"
-echo "worker_pid  hits" | tee -a "$OUT/multiproc-plain.txt"
+echo "hits  worker_pid" | tee -a "$OUT/multiproc-plain.txt"
 hit_work 12 | tee -a "$OUT/multiproc-plain.txt"
 echo "" | tee -a "$OUT/multiproc-plain.txt"
 echo "app_requests_total reported by 6 consecutive scrapes:" | tee -a "$OUT/multiproc-plain.txt"
@@ -60,7 +60,7 @@ echo "=== Phase 2: multiprocess collector, 3 workers ===" | tee "$OUT/multiproc-
 MSYS_NO_PATHCONV=1 run_container -e PROMETHEUS_MULTIPROC_DIR=/tmp/prom \
   --entrypoint sh "$IMAGE" -c \
   'rm -rf /tmp/prom && mkdir -p /tmp/prom && exec gunicorn -b 0.0.0.0:8000 -c gunicorn.conf.py multiproc_metrics:app'
-echo "worker_pid  hits" | tee -a "$OUT/multiproc-aggregated.txt"
+echo "hits  worker_pid" | tee -a "$OUT/multiproc-aggregated.txt"
 hit_work 12 | tee -a "$OUT/multiproc-aggregated.txt"
 echo "" | tee -a "$OUT/multiproc-aggregated.txt"
 echo "app_requests_total reported by 6 consecutive scrapes:" | tee -a "$OUT/multiproc-aggregated.txt"

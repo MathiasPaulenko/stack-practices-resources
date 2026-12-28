@@ -6,7 +6,7 @@ lab_requests_true is a Counter fed the same traffic, as the control.
 
 Two measured failures against the lab Prometheus (compose.lab.yml):
 
-  1. Restart: the gauge drops from ~90 to 0 and rate()/increase() stay positive
+  1. Restart: the gauge drops to near zero and rate()/increase() stay positive
      and plausible — Prometheus silently absorbs the drop as a counter reset.
      Only resets()/delta() reveal what happened.
   2. Every legitimate decrement is also swallowed as a "reset": increase()

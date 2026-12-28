@@ -101,9 +101,9 @@ def test_celery_task_metrics_registered():
     pytest.importorskip("celery")
     import celery_tasks
 
-    names = {m.name for m in celery_tasks.TASK_COUNT._metrics.values()} or set()
+    celery_tasks.process_order.run("order-1")
     payload = generate_latest()
-    assert b"celery_tasks_total" in payload or names == set()
+    assert b'celery_tasks_total{status="success",task_name="process_order"} 1.0' in payload
 
 
 def test_exposition_capture_is_deterministic():
