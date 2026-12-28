@@ -8,9 +8,8 @@ import java.util.*;
  * Run: javac IdentityMapDemo.java && java IdentityMapDemo
  * Expected output: true / true (same instance returned, collection queries reuse the map)
  *
- * The article version of UserMapper talks JDBC (java.sql). This file swaps the
- * database for an in-memory table so it compiles and runs with plain javac —
- * the IdentityMap part is identical either way.
+ * This demo swaps JDBC for an in-memory table so it compiles and runs with
+ * plain javac — the IdentityMap part is identical either way.
  */
 public class IdentityMapDemo {
 
