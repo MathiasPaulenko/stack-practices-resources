@@ -1,0 +1,10 @@
+$ D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\example-venv\Scripts\pre-commit.exe run --all-files -c .pre-commit-local.yaml --verbose
+
+list python files........................................................Failed
+- hook id: list-python-files
+- duration: 0.05s
+- exit code: 1
+
+FILES=scripts/list_files.py,tracked.py
+
+[exit 1]

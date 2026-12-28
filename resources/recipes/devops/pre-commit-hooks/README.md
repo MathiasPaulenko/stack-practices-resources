@@ -21,14 +21,16 @@ This repository is not just a set of hook snippets. It contains the disposable-r
 
 | Result | Contents |
 |---|---|
-| `results/edge-cases.json` | Machine-readable manifest for 13 reproduced hook scenarios |
+| `results/edge-cases.json` | Machine-readable manifest for 15 reproduced hook scenarios |
 | `results/transcripts/*.txt` | Raw command output for setup, edge cases and artifact validation |
-| `results/benchmark.json` / `.csv` | Fifteen hyperfine rows: no hook plus four managers at 1, 5 and 50 staged files |
-| `results/hook-manager-benchmark-*.svg` | English and Spanish charts derived from `benchmark.json` |
+| `results/benchmark.json` / `.csv` | Fifteen hyperfine rows with raw per-run times: no hook plus four managers at 1, 5 and 50 staged files |
+| `results/hook-manager-benchmark-*.svg` | English and Spanish median/distribution charts derived from `benchmark.json` |
+| `results/lefthook-parallel-benchmark.json` / `.csv` / `*.svg` | Separate serial-versus-parallel lefthook benchmark using read-only checks |
 | `results/example-validation.json` | Pass/fail checks for the Python and Java copy-paste artifacts |
 | `visual/pre-commit-hooks-partial-staging.gif` / `.png` | VHS-generated terminal capture of the non-overlapping partial-staging run |
+| `visual/pre-commit-hooks-lint-fail-fix-pass.gif` / `.png` | VHS-generated capture of a real eslint fail→fix→pass sequence |
 
-Measured on 2026-12-27 on Windows 11 with Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 and hyperfine 2.0.0. The exact package versions are recorded in the JSON manifests.
+The original manager benchmark was measured on 2026-12-27; the extended scenarios and parallel benchmark were measured on 2026-12-28. Windows 11, Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 and hyperfine 2.0.0. The exact package versions are recorded in the JSON manifests.
 
 ## Reproduce
 
@@ -38,11 +40,14 @@ Prerequisites: Node.js, Python 3, Docker, hyperfine and VHS. The scripts downloa
 python scripts/run_edge_cases.py
 python scripts/run_benchmark.py
 python scripts/render_benchmark_chart.py
+python scripts/render_benchmark_distribution.py
+python scripts/run_lefthook_parallel_benchmark.py
+python scripts/render_lefthook_parallel_chart.py
 python scripts/run_example_validation.py
 python scripts/render_visual_evidence.py
 ```
 
-The benchmark takes several minutes because each manager/file-count pair uses one cold observation, two warmups and seven measured commits. Everything disposable is written under `scratch/`; committed evidence is written under `results/` and `visual/`.
+The benchmarks take several minutes because each manager-or-mode/file-count pair uses one cold observation, two warmups and seven measured commits. Everything disposable is written under `scratch/`; committed evidence is written under `results/` and `visual/`.
 
 ## Reading the numbers
 

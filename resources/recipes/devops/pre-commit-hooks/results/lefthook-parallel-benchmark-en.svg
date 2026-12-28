@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Parallel lefthook with read-only checks">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-family="Inter,Arial,sans-serif" font-size="20" fill="#172033" font-weight="700">Parallel lefthook with read-only checks</text>
+<text x="24" y="56" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#44536a">Median git commit · eslint without --fix + prettier --check · measured 2026-12-28</text>
+<rect x="660" y="23" width="10" height="10" rx="2" fill="#6941c6"/>
+<text x="675" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="#44536a">serial</text>
+<rect x="765" y="23" width="10" height="10" rx="2" fill="#0e9384"/>
+<text x="780" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="#44536a">parallel</text>
+<line x1="190.0" y1="94" x2="190.0" y2="298" stroke="#e6ebf2"/>
+<text x="190.0" y="318" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085" text-anchor="middle">0.00</text>
+<line x1="354.5" y1="94" x2="354.5" y2="298" stroke="#e6ebf2"/>
+<text x="354.5" y="318" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085" text-anchor="middle">0.62</text>
+<line x1="519.0" y1="94" x2="519.0" y2="298" stroke="#e6ebf2"/>
+<text x="519.0" y="318" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085" text-anchor="middle">1.25</text>
+<line x1="683.5" y1="94" x2="683.5" y2="298" stroke="#e6ebf2"/>
+<text x="683.5" y="318" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085" text-anchor="middle">1.88</text>
+<line x1="848.0" y1="94" x2="848.0" y2="298" stroke="#e6ebf2"/>
+<text x="848.0" y="318" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085" text-anchor="middle">2.50</text>
+<text x="24" y="137" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#24314a" font-weight="700">1 file</text>
+<text x="24" y="155" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#0e9384" font-weight="650">−33% vs serial</text>
+<line x1="693.6" y1="120" x2="734.3" y2="120" stroke="#6941c6" stroke-width="2" opacity="0.36"/>
+<rect x="190" y="112" width="525.5" height="16" rx="4" fill="#6941c6" opacity="0.9"/>
+<text x="723.4519535999999" y="124" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#24314a" font-weight="650">2.00</text>
+<line x1="523.8" y1="144" x2="581.1" y2="144" stroke="#0e9384" stroke-width="2" opacity="0.36"/>
+<rect x="190" y="136" width="353.4" height="16" rx="4" fill="#0e9384" opacity="0.9"/>
+<text x="551.3628448" y="148" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#24314a" font-weight="650">1.34</text>
+<text x="24" y="210" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#24314a" font-weight="700">5 files</text>
+<text x="24" y="228" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#0e9384" font-weight="650">−35% vs serial</text>
+<line x1="709.5" y1="193" x2="739.1" y2="193" stroke="#6941c6" stroke-width="2" opacity="0.36"/>
+<rect x="190" y="185" width="527.2" height="16" rx="4" fill="#6941c6" opacity="0.9"/>
+<text x="725.2298696" y="197" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#24314a" font-weight="650">2.00</text>
+<line x1="523.2" y1="217" x2="553.5" y2="217" stroke="#0e9384" stroke-width="2" opacity="0.36"/>
+<rect x="190" y="209" width="340.3" height="16" rx="4" fill="#0e9384" opacity="0.9"/>
+<text x="538.3289176" y="221" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#24314a" font-weight="650">1.29</text>
+<text x="24" y="283" font-family="Inter,Arial,sans-serif" font-size="12.5" fill="#24314a" font-weight="700">50 files</text>
+<text x="24" y="301" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#0e9384" font-weight="650">−34% vs serial</text>
+<line x1="735.0" y1="266" x2="772.2" y2="266" stroke="#6941c6" stroke-width="2" opacity="0.36"/>
+<rect x="190" y="258" width="557.9" height="16" rx="4" fill="#6941c6" opacity="0.9"/>
+<text x="755.9089879999999" y="270" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#24314a" font-weight="650">2.12</text>
+<line x1="508.8" y1="290" x2="605.0" y2="290" stroke="#0e9384" stroke-width="2" opacity="0.36"/>
+<rect x="190" y="282" width="369.4" height="16" rx="4" fill="#0e9384" opacity="0.9"/>
+<text x="567.3898824" y="294" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#24314a" font-weight="650">1.40</text>
+<text x="848" y="338" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085" text-anchor="end">seconds</text>
+<text x="24" y="338" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#667085">n=7 per cell · prepare/reset excluded</text>
+</svg>

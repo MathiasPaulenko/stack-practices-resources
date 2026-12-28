@@ -1,0 +1,49 @@
+$ git commit -m test: framework autofix
+
+ensure newline...........................................................Failed
+- hook id: ensure-newline
+- files were modified by this hook
+
+[exit 1]
+
+$ git diff --cached -- bad.py
+
+diff --git a/bad.py b/bad.py
+new file mode 100644
+index 0000000..67328da
+--- /dev/null
++++ b/bad.py
+@@ -0,0 +1 @@
++print('missing newline')
+\ No newline at end of file
+
+[exit 0]
+
+$ git diff -- bad.py
+
+warning: in the working copy of 'bad.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/bad.py b/bad.py
+index 67328da..c2f62b4 100644
+--- a/bad.py
++++ b/bad.py
+@@ -1 +1 @@
+-print('missing newline')
+\ No newline at end of file
++print('missing newline')
+
+[exit 0]
+
+$ git commit -m test: framework autofix
+
+ensure newline...........................................................Passed
+[main 5f4d757] test: framework autofix
+ 1 file changed, 1 insertion(+)
+ create mode 100644 bad.py
+
+[exit 0]
+
+$ git show HEAD:bad.py
+
+print('missing newline')
+
+[exit 0]

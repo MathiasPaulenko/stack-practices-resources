@@ -26,6 +26,7 @@ from lab_common import (
     baseline_node_repo,
     copy_node_template,
 )
+from precommit_semantics import run_precommit_semantics
 
 
 def head(repo):
@@ -264,7 +265,10 @@ def main():
     except Exception as exc:
         scenarios.append({"name": "gitleaks-staged-secret", "status": "failed", "reason": str(exc)})
 
-    # 12. lefthook only rewrites the working tree by default; stage_fixed controls whether fixes enter the commit.
+    # 12-13. The pre-commit framework has different autofix and tracked-file semantics.
+    scenarios.extend(run_precommit_semantics())
+
+    # 14-15. lefthook only rewrites the working tree by default; stage_fixed controls whether fixes enter the commit.
     try:
         install = run("npm install --no-save --no-audit --no-fund lefthook@2.3.3", repo, timeout=180)
         if install["exitCode"] != 0:

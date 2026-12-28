@@ -1,0 +1,151 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-28",
+    "os": "Windows-11-10.0.26300-SP0",
+    "workload": "Warm git commit runs over the same generated JavaScript fixture as the hook-manager benchmark. Both lefthook jobs are read-only: eslint without --fix and prettier --check. That is the case where parallel execution is safe because neither job writes the files the other job reads.",
+    "runs": 7,
+    "warmups": 2,
+    "reset": "Each hyperfine prepare writes the mode-specific lefthook.yml, mutates and stages the target files; preparation and reset time are excluded from measurement."
+  },
+  "versions": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "git": "2.56.0.windows.4",
+    "python": "3.15.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "typescript": "7.1.2",
+    "commitlintCli": "21.3.0",
+    "lefthook": "2.3.3"
+  },
+  "rows": [
+    {
+      "mode": "serial",
+      "files": 1,
+      "coldSeconds": 2.055632,
+      "meanSeconds": 1.991746,
+      "medianSeconds": 1.996398,
+      "stddevSeconds": 0.065426,
+      "minSeconds": 1.913555,
+      "maxSeconds": 2.068163,
+      "times": [
+        2.047586,
+        1.996398,
+        1.913555,
+        2.051295,
+        2.068163,
+        1.937626,
+        1.927599
+      ],
+      "runs": 7,
+      "command": "git commit -m \"bench: lefthook read-only\""
+    },
+    {
+      "mode": "serial",
+      "files": 5,
+      "coldSeconds": 2.111873,
+      "meanSeconds": 2.021752,
+      "medianSeconds": 2.003153,
+      "stddevSeconds": 0.045473,
+      "minSeconds": 1.973814,
+      "maxSeconds": 2.086162,
+      "times": [
+        1.973814,
+        2.028234,
+        2.003153,
+        1.993982,
+        1.985885,
+        2.086162,
+        2.081034
+      ],
+      "runs": 7,
+      "command": "git commit -m \"bench: lefthook read-only\""
+    },
+    {
+      "mode": "serial",
+      "files": 50,
+      "coldSeconds": 2.052699,
+      "meanSeconds": 2.134059,
+      "medianSeconds": 2.119715,
+      "stddevSeconds": 0.059242,
+      "minSeconds": 2.070795,
+      "maxSeconds": 2.21202,
+      "times": [
+        2.119715,
+        2.070795,
+        2.090271,
+        2.166166,
+        2.202011,
+        2.077434,
+        2.21202
+      ],
+      "runs": 7,
+      "command": "git commit -m \"bench: lefthook read-only\""
+    },
+    {
+      "mode": "parallel",
+      "files": 1,
+      "coldSeconds": 1.266949,
+      "meanSeconds": 1.357114,
+      "medianSeconds": 1.342564,
+      "stddevSeconds": 0.083177,
+      "minSeconds": 1.268275,
+      "maxSeconds": 1.485876,
+      "times": [
+        1.442531,
+        1.485876,
+        1.292997,
+        1.268275,
+        1.287245,
+        1.342564,
+        1.380312
+      ],
+      "runs": 7,
+      "command": "git commit -m \"bench: lefthook read-only\""
+    },
+    {
+      "mode": "parallel",
+      "files": 5,
+      "coldSeconds": 1.289402,
+      "meanSeconds": 1.305999,
+      "medianSeconds": 1.293043,
+      "stddevSeconds": 0.038871,
+      "minSeconds": 1.265774,
+      "maxSeconds": 1.381152,
+      "times": [
+        1.381152,
+        1.265774,
+        1.293043,
+        1.283088,
+        1.279151,
+        1.319642,
+        1.32014
+      ],
+      "runs": 7,
+      "command": "git commit -m \"bench: lefthook read-only\""
+    },
+    {
+      "mode": "parallel",
+      "files": 50,
+      "coldSeconds": 1.268974,
+      "meanSeconds": 1.392075,
+      "medianSeconds": 1.403457,
+      "stddevSeconds": 0.140395,
+      "minSeconds": 1.211105,
+      "maxSeconds": 1.576646,
+      "times": [
+        1.298183,
+        1.211105,
+        1.254968,
+        1.403457,
+        1.513736,
+        1.486428,
+        1.576646
+      ],
+      "runs": 7,
+      "command": "git commit -m \"bench: lefthook read-only\""
+    }
+  ]
+}

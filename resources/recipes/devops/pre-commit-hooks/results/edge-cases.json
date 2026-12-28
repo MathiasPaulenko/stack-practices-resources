@@ -1,6 +1,6 @@
 {
   "methodology": {
-    "measuredAt": "2026-12-27",
+    "measuredAt": "2026-12-28",
     "os": "Windows-11-10.0.26300-SP0",
     "workspace": "Disposable Git repositories generated under the companion scratch/ directory. Outputs are raw command transcripts; no terminal output was typed by hand.",
     "gitleaks": "v8.30.1 pinned release binary; the AWS-looking key in the fixture is synthetic and never valid."
@@ -128,6 +128,30 @@
         "scan exit nonzero": true,
         "leak reported": true,
         "rule identified": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "precommit-autofix-requires-restaging",
+      "transcript": "precommit-autofix-requires-restaging.txt",
+      "checks": {
+        "first commit rejected": true,
+        "framework reports files modified": true,
+        "cached snapshot kept missing newline": true,
+        "working tree received fix": true,
+        "restaged commit accepted": true,
+        "final commit contains newline": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "precommit-all-files-skips-untracked",
+      "transcript": "precommit-all-files-skips-untracked.txt",
+      "checks": {
+        "hook exposes file list": true,
+        "tracked file included": true,
+        "untracked file excluded": true,
+        "intentional hook failure visible": true
       },
       "status": "passed"
     },

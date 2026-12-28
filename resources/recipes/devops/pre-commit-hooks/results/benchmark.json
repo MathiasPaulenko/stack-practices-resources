@@ -35,7 +35,16 @@
       "stddevSeconds": 0.012448,
       "minSeconds": 0.037815,
       "maxSeconds": 0.070889,
-      "runs": 7
+      "runs": 7,
+      "times": [
+        0.070889,
+        0.059978,
+        0.037815,
+        0.043684,
+        0.059774,
+        0.05116,
+        0.038645
+      ]
     },
     {
       "manager": "no-hook",
@@ -46,7 +55,16 @@
       "stddevSeconds": 0.009249,
       "minSeconds": 0.044666,
       "maxSeconds": 0.070208,
-      "runs": 7
+      "runs": 7,
+      "times": [
+        0.068177,
+        0.070208,
+        0.064015,
+        0.052086,
+        0.059462,
+        0.054015,
+        0.044666
+      ]
     },
     {
       "manager": "no-hook",
@@ -57,7 +75,16 @@
       "stddevSeconds": 0.016054,
       "minSeconds": 0.042563,
       "maxSeconds": 0.080364,
-      "runs": 7
+      "runs": 7,
+      "times": [
+        0.080364,
+        0.04813,
+        0.076525,
+        0.069787,
+        0.042563,
+        0.043567,
+        0.052683
+      ]
     },
     {
       "manager": "husky-lint-staged",
@@ -69,7 +96,16 @@
       "minSeconds": 2.2528661,
       "maxSeconds": 2.5912243,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.322453,
+        2.330998,
+        2.591224,
+        2.252866,
+        2.346981,
+        2.419224,
+        2.420806
+      ]
     },
     {
       "manager": "husky-lint-staged",
@@ -81,7 +117,16 @@
       "minSeconds": 2.2464744,
       "maxSeconds": 2.6159758,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.580255,
+        2.246474,
+        2.33366,
+        2.413732,
+        2.615976,
+        2.443597,
+        2.367821
+      ]
     },
     {
       "manager": "husky-lint-staged",
@@ -93,7 +138,16 @@
       "minSeconds": 2.898689,
       "maxSeconds": 3.1464629,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        3.097773,
+        2.976107,
+        3.146463,
+        3.113839,
+        2.979169,
+        2.898689,
+        3.007025
+      ]
     },
     {
       "manager": "simple-git-hooks",
@@ -105,7 +159,16 @@
       "minSeconds": 1.7410788,
       "maxSeconds": 2.0282609,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.021265,
+        1.896151,
+        2.017526,
+        2.028261,
+        1.866111,
+        1.741079,
+        1.81209
+      ]
     },
     {
       "manager": "simple-git-hooks",
@@ -117,7 +180,16 @@
       "minSeconds": 1.667057,
       "maxSeconds": 1.8424954,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        1.680574,
+        1.747688,
+        1.842495,
+        1.740239,
+        1.704572,
+        1.713382,
+        1.667057
+      ]
     },
     {
       "manager": "simple-git-hooks",
@@ -129,7 +201,16 @@
       "minSeconds": 2.1771961,
       "maxSeconds": 2.461181,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.461181,
+        2.207885,
+        2.177196,
+        2.193329,
+        2.284973,
+        2.335672,
+        2.209615
+      ]
     },
     {
       "manager": "lefthook",
@@ -141,7 +222,16 @@
       "minSeconds": 2.0718842,
       "maxSeconds": 2.1806192,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.118018,
+        2.180619,
+        2.140966,
+        2.08694,
+        2.110053,
+        2.130722,
+        2.071884
+      ]
     },
     {
       "manager": "lefthook",
@@ -153,7 +243,16 @@
       "minSeconds": 2.0682246,
       "maxSeconds": 2.3044474,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.208588,
+        2.304447,
+        2.138358,
+        2.122079,
+        2.29287,
+        2.15682,
+        2.068225
+      ]
     },
     {
       "manager": "lefthook",
@@ -165,7 +264,16 @@
       "minSeconds": 2.1757661,
       "maxSeconds": 2.4022655,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.394746,
+        2.225232,
+        2.22749,
+        2.175766,
+        2.329202,
+        2.351605,
+        2.402265
+      ]
     },
     {
       "manager": "pre-commit-framework",
@@ -177,7 +285,16 @@
       "minSeconds": 2.0703506,
       "maxSeconds": 2.251218,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.129542,
+        2.234563,
+        2.251218,
+        2.118716,
+        2.070351,
+        2.081462,
+        2.234148
+      ]
     },
     {
       "manager": "pre-commit-framework",
@@ -189,7 +306,16 @@
       "minSeconds": 2.1669717,
       "maxSeconds": 2.3000485,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        2.264279,
+        2.260531,
+        2.300048,
+        2.218571,
+        2.201771,
+        2.203142,
+        2.166972
+      ]
     },
     {
       "manager": "pre-commit-framework",
@@ -201,7 +327,16 @@
       "minSeconds": 3.4490756,
       "maxSeconds": 3.6695294,
       "runs": 7,
-      "command": "git commit -m \"bench: measure\""
+      "command": "git commit -m \"bench: measure\"",
+      "times": [
+        3.547192,
+        3.536579,
+        3.543482,
+        3.669529,
+        3.647483,
+        3.449076,
+        3.619769
+      ]
     }
   ]
 }

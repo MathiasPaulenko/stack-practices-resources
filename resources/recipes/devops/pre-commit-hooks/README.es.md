@@ -21,14 +21,16 @@ Este repositorio no es solo una colección de snippets. Contiene el harness de r
 
 | Resultado | Contenido |
 |---|---|
-| `results/edge-cases.json` | Manifiesto legible por máquina de 13 escenarios reproducidos |
+| `results/edge-cases.json` | Manifiesto legible por máquina de 15 escenarios reproducidos |
 | `results/transcripts/*.txt` | Salida cruda de comandos para setup, edge cases y validación de artefactos |
-| `results/benchmark.json` / `.csv` | Quince filas de hyperfine: sin hook más cuatro gestores con 1, 5 y 50 archivos en stage |
-| `results/hook-manager-benchmark-*.svg` | Gráficos en inglés y español derivados de `benchmark.json` |
+| `results/benchmark.json` / `.csv` | Quince filas de hyperfine con tiempos crudos por corrida: sin hook más cuatro gestores con 1, 5 y 50 archivos en stage |
+| `results/hook-manager-benchmark-*.svg` | Gráficos de medianas y distribución en inglés y español derivados de `benchmark.json` |
+| `results/lefthook-parallel-benchmark.json` / `.csv` / `*.svg` | Benchmark separado de lefthook serial contra paralelo con checks de solo lectura |
 | `results/example-validation.json` | Checks de éxito y fallo para los artefactos copiables de Python y Java |
 | `visual/pre-commit-hooks-partial-staging.gif` / `.png` | Captura de terminal generada con VHS para la corrida de partial staging sin solapamiento |
+| `visual/pre-commit-hooks-lint-fail-fix-pass.gif` / `.png` | Captura VHS de una secuencia real fail→fix→pass de eslint |
 
-Medido el 2026-12-27 en Windows 11 con Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 y hyperfine 2.0.0. Las versiones exactas de los paquetes quedan registradas en los manifiestos JSON.
+El benchmark original de gestores se midió el 2026-12-27; los escenarios extendidos y el benchmark paralelo se midieron el 2026-12-28. Windows 11, Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 y hyperfine 2.0.0. Las versiones exactas de los paquetes quedan registradas en los manifiestos JSON.
 
 ## Reproducir
 
@@ -38,11 +40,14 @@ Prerrequisitos: Node.js, Python 3, Docker, hyperfine y VHS. Los scripts descarga
 python scripts/run_edge_cases.py
 python scripts/run_benchmark.py
 python scripts/render_benchmark_chart.py
+python scripts/render_benchmark_distribution.py
+python scripts/run_lefthook_parallel_benchmark.py
+python scripts/render_lefthook_parallel_chart.py
 python scripts/run_example_validation.py
 python scripts/render_visual_evidence.py
 ```
 
-El benchmark tarda varios minutos porque usa una observación cold, dos calentamientos y siete commits medidos para cada combinación de gestor y cantidad de archivos. Todo lo descartable se escribe en `scratch/`; la evidencia publicada queda en `results/` y `visual/`.
+Los benchmarks tardan varios minutos porque usan una observación cold, dos calentamientos y siete commits medidos para cada combinación de gestor/modo y cantidad de archivos. Todo lo descartable se escribe en `scratch/`; la evidencia publicada queda en `results/` y `visual/`.
 
 ## Cómo leer los números
 

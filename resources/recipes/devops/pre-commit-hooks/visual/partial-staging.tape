@@ -7,7 +7,8 @@ Set CursorBlink false
 Set TypingSpeed 35ms
 
 Hide
-Type "cd scratch/visual-node" Enter
+Type "cd '__VISUAL_REPO_POSIX__' || exit 1" Enter
+Sleep 700ms
 Type "git reset --hard HEAD >/dev/null 2>&1; git clean -fd >/dev/null 2>&1" Enter
 Type "git config core.hooksPath .husky/_" Enter
 Type "mkdir -p src" Enter

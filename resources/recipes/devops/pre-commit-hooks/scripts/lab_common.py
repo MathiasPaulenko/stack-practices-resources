@@ -145,14 +145,6 @@ def baseline_node_repo(repo):
 
 
 def measured_at():
-    path = RESULTS / "edge-cases.json"
-    if path.exists():
-        try:
-            prior = json.loads(path.read_text(encoding="utf-8")).get("methodology", {})
-        except json.JSONDecodeError:
-            prior = {}
-        if prior.get("measuredAt"):
-            return prior["measuredAt"]
     return date.today().isoformat()
 
 

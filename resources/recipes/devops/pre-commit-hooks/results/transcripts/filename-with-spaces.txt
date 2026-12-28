@@ -1,7 +1,7 @@
 $ git commit -m test: filename spaces
 
 ⋯ Backing up original state…
-✔ Done backing up original state (e0c265c)!
+✔ Done backing up original state (60eb51b)!
 ⋯ Running tasks for staged files…
     *.{js,mjs,cjs} — 1 file
       ⋯ eslint --fix
@@ -15,7 +15,7 @@ $ git commit -m test: filename spaces
 ✔ Done staging changes from tasks!
 ⋯ Cleaning up temporary files…
 ✔ Done cleaning up temporary files!
-[main 01d21da] test: filename spaces
+[main e94b4d4] test: filename spaces
  1 file changed, 1 insertion(+)
  create mode 100644 src/file with spaces.js
 
@@ -23,7 +23,7 @@ $ git commit -m test: filename spaces
 
 $ git show --name-only --format=%h HEAD
 
-01d21da
+e94b4d4
 
 src/file with spaces.js
 

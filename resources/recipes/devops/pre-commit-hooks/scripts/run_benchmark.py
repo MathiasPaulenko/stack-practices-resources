@@ -194,6 +194,7 @@ def baseline_row(count, cold, stats):
         "stddevSeconds": round(stats["stddev"], 6),
         "minSeconds": round(stats["min"], 6),
         "maxSeconds": round(stats["max"], 6),
+        "times": [round(value, 6) for value in stats.get("times", [])],
         "runs": len(stats.get("times", [])) or RUNS,
     }
 
@@ -257,6 +258,7 @@ def main():
                     "stddevSeconds": stats.get("stddev"),
                     "minSeconds": stats["min"],
                     "maxSeconds": stats["max"],
+                    "times": [round(value, 6) for value in stats.get("times", [])],
                     "runs": len(stats.get("times", [])),
                     "command": stats["command"],
                 }
