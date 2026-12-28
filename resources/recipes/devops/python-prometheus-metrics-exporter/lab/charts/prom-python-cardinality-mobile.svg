@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="560" viewBox="0 0 430 560" role="img" aria-labelledby="title desc">
 <title id="title">Cost of one unbounded label</title>
-<desc id="desc">Flask exporter + Prometheus 3.0.1. RSS stays high while stale series remain in the TSDB head.</desc>
+<desc id="desc">prometheus_client exporter + Prometheus 3.0.1. RSS stays high while stale series remain in the TSDB head.</desc>
 <rect width="430" height="560" fill="#ffffff"/>
 <text x="28.0" y="44.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">Cost of one unbounded label</text>
-<text x="28.0" y="70.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Flask exporter + Prometheus 3.0.1</text>
+<text x="28.0" y="70.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">prometheus_client exporter + Prometheus 3.0.1</text>
 <text x="86.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#64748b" text-anchor="start">series exposed</text>
-<text x="312.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#64748b" text-anchor="start">scrape</text>
-<text x="400.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#64748b" text-anchor="end">Prometheus RSS</text>
+<text x="240.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#64748b" text-anchor="start">scrape</text>
+<text x="400.0" y="122.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#64748b" text-anchor="end">RSS</text>
 <rect x="20" y="132" width="390" height="48" rx="6" fill="#fbfdff"/>
 <text x="74.0" y="154.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="end">10 values</text>
 <rect x="86" y="140" width="134" height="20" rx="4" fill="#f8fafc"/>
 <rect x="86" y="140" width="2.0" height="20" rx="4" fill="#2563eb"/>
 <text x="92.0" y="154.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#334155" text-anchor="start">21</text>
-<text x="312.0" y="154.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">5ms</text>
+<text x="240.0" y="154.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">5ms</text>
 <text x="400.0" y="154.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="end">79 MB</text>
 <text x="74.0" y="210.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="end">100 values</text>
 <rect x="86" y="196" width="134" height="20" rx="4" fill="#f8fafc"/>
 <rect x="86" y="196" width="2.0" height="20" rx="4" fill="#2563eb"/>
 <text x="92.0" y="210.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#334155" text-anchor="start">111</text>
-<text x="312.0" y="210.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">5ms</text>
+<text x="240.0" y="210.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">5ms</text>
 <text x="400.0" y="210.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="end">+5 MB</text>
 <rect x="20" y="244" width="390" height="48" rx="6" fill="#fbfdff"/>
 <text x="74.0" y="266.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="end">1,000 values</text>
 <rect x="86" y="252" width="134" height="20" rx="4" fill="#f8fafc"/>
 <rect x="86" y="252" width="2.7" height="20" rx="4" fill="#2563eb"/>
 <text x="92.0" y="266.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#334155" text-anchor="start">1,011</text>
-<text x="312.0" y="266.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">12ms</text>
+<text x="240.0" y="266.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">12ms</text>
 <text x="400.0" y="266.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="end">+7 MB</text>
 <text x="74.0" y="322.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="end">10,000 values</text>
 <rect x="86" y="308" width="134" height="20" rx="4" fill="#f8fafc"/>
 <rect x="86" y="308" width="26.8" height="20" rx="4" fill="#2563eb"/>
 <text x="92.0" y="322.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#334155" text-anchor="start">10,011</text>
-<text x="312.0" y="322.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">79ms</text>
+<text x="240.0" y="322.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="start">79ms</text>
 <text x="400.0" y="322.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#334155" text-anchor="end">+19 MB</text>
 <rect x="20" y="356" width="390" height="48" rx="6" fill="#fbfdff"/>
 <text x="74.0" y="378.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="end">50,000 values</text>
 <rect x="86" y="364" width="134" height="20" rx="4" fill="#f8fafc"/>
 <rect x="86" y="364" width="134.0" height="20" rx="4" fill="#dc2626"/>
 <text x="92.0" y="378.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="650" fill="#ffffff" text-anchor="start">50,011</text>
-<text x="312.0" y="378.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#dc2626" text-anchor="start">2.17s</text>
+<text x="240.0" y="378.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#dc2626" text-anchor="start">2.17s</text>
 <text x="400.0" y="378.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="650" fill="#dc2626" text-anchor="end">+94 MB</text>
 <text x="28.0" y="456.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">RSS stays high while stale series remain in</text>
 <text x="28.0" y="474.0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">the TSDB head.</text>

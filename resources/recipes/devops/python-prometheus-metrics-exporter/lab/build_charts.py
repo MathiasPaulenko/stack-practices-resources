@@ -36,11 +36,12 @@ LABELS = {
     "en": {
         "card_title": "What one unbounded label costs",
         "card_mobile_title": "Cost of one unbounded label",
-        "card_subtitle": "Flask exporter scraped by Prometheus 3.0.1 · distinct user_id values",
-        "card_mobile_subtitle": "Flask exporter + Prometheus 3.0.1",
+        "card_subtitle": "prometheus_client exporter scraped by Prometheus 3.0.1 · distinct user_id values",
+        "card_mobile_subtitle": "prometheus_client exporter + Prometheus 3.0.1",
         "card_col_series": "series exposed",
         "card_col_scrape": "scrape",
         "card_col_rss": "Prometheus RSS",
+        "card_col_rss_mobile": "RSS",
         "card_caveat": "RSS grows with head series still warm in the TSDB; a real server keeps paying until they age out.",
         "card_mobile_caveat": "RSS stays high while stale series remain in the TSDB head.",
         "card_source": "Source: lab/data/cardinality.csv",
@@ -60,11 +61,12 @@ LABELS = {
     "es": {
         "card_title": "Lo que cuesta una etiqueta sin límite",
         "card_mobile_title": "Costo de una etiqueta sin límite",
-        "card_subtitle": "Exporter Flask scrapeado por Prometheus 3.0.1 · valores distintos de user_id",
-        "card_mobile_subtitle": "Exporter Flask + Prometheus 3.0.1",
+        "card_subtitle": "Exporter prometheus_client scrapeado por Prometheus 3.0.1 · valores distintos de user_id",
+        "card_mobile_subtitle": "Exporter prometheus_client + Prometheus 3.0.1",
         "card_col_series": "series expuestas",
         "card_col_scrape": "scrape",
         "card_col_rss": "RSS de Prometheus",
+        "card_col_rss_mobile": "RSS",
         "card_caveat": "El RSS crece con las series aún calientes en el TSDB; un servidor real las paga hasta que expiran.",
         "card_mobile_caveat": "El RSS se mantiene alto mientras las series obsoletas siguen en el head del TSDB.",
         "card_source": "Fuente: lab/data/cardinality.csv",
@@ -175,8 +177,8 @@ def render_cardinality(rows: list[dict[str, float]], lang: str, mobile: bool) ->
 
     header_y = top - 26
     parts.append(text(left, header_y, labels["card_col_series"], 11, COLORS["muted"], 650))
-    parts.append(text(width - 118, header_y, labels["card_col_scrape"], 11, COLORS["muted"], 650))
-    parts.append(text(width - 30, header_y, labels["card_col_rss"], 11, COLORS["muted"], 650, anchor="end"))
+    parts.append(text(width - 190, header_y, labels["card_col_scrape"], 11, COLORS["muted"], 650))
+    parts.append(text(width - 30, header_y, labels["card_col_rss_mobile" if mobile else "card_col_rss"], 11, COLORS["muted"], 650, anchor="end"))
 
     for index, row in enumerate(rows):
         y = top + index * row_height
@@ -196,7 +198,7 @@ def render_cardinality(rows: list[dict[str, float]], lang: str, mobile: bool) ->
         parts.append(text(left + 6, y + 6, fmt_series(row["series"]), 10 if mobile else 11, "#ffffff" if bar_w > 90 else COLORS["text"], 650))
 
         scrape_color = COLORS["warn"] if hot else COLORS["text"]
-        parts.append(text(width - 118, y + 6, fmt_ms(row["scrape_ms"]), 11 if mobile else 12, scrape_color, 650))
+        parts.append(text(width - 190, y + 6, fmt_ms(row["scrape_ms"]), 11 if mobile else 12, scrape_color, 650))
         delta = row["rss_mb"] - baseline_rss
         rss_label = f"+{delta:.0f} MB" if delta >= 1 else f"{row['rss_mb']:.0f} MB"
         parts.append(text(width - 30, y + 6, rss_label, 11 if mobile else 12, COLORS["warn"] if delta > 50 else COLORS["text"], 650, anchor="end"))
@@ -214,11 +216,11 @@ def render_cardinality(rows: list[dict[str, float]], lang: str, mobile: bool) ->
 def render_multiproc(plain: list[float], aggregated: list[float], lang: str, mobile: bool) -> str:
     labels = LABELS[lang]
     width = 430 if mobile else 980
-    height = 480 if mobile else 500
+    height = 500 if mobile else 500
     left = 56 if mobile else 72
     right = 30 if mobile else 40
     top = 128 if mobile else 130
-    bottom = 108 if mobile else 130
+    bottom = 140 if mobile else 130
     plot_w = width - left - right
     plot_h = height - top - bottom
     n = len(plain)
