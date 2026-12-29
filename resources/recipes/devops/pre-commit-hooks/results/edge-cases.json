@@ -1,6 +1,6 @@
 {
   "methodology": {
-    "measuredAt": "2026-12-28",
+    "measuredAt": "2026-12-29",
     "os": "Windows-11-10.0.26300-SP0",
     "workspace": "Disposable Git repositories generated under the companion scratch/ directory. Outputs are raw command transcripts; no terminal output was typed by hand.",
     "gitleaks": "v8.30.1 pinned release binary; the AWS-looking key in the fixture is synthetic and never valid."
@@ -13,9 +13,7 @@
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "husky": "9.1.7",
-    "lint-staged": "17.7.1",
-    "typescript": "7.1.2",
-    "commitlintCli": "21.3.0"
+    "lint-staged": "17.7.1"
   },
   "setupTranscript": "node-setup.txt",
   "scenarios": [
@@ -111,6 +109,17 @@
       "status": "passed"
     },
     {
+      "name": "esm-cjs-configs",
+      "transcript": "esm-cjs-configs.txt",
+      "checks": {
+        "js config form fails in type module": true,
+        "lintstaged js config alone is invalid": true,
+        "cjs config form passes": true,
+        "formatted file committed": true
+      },
+      "status": "passed"
+    },
+    {
       "name": "crlf-hook-linux",
       "transcript": "crlf-hook-linux.txt",
       "checks": {
@@ -172,6 +181,27 @@
       "checks": {
         "commit accepted": true,
         "commit contains formatted fix": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "simple-git-hooks-fresh-clone",
+      "transcript": "simple-git-hooks-fresh-clone.txt",
+      "checks": {
+        "fresh clone install succeeds": true,
+        "prepare runs simple git hooks": true,
+        "hook file exists in clone": true,
+        "cloned hook blocks lint error": true
+      },
+      "status": "passed"
+    },
+    {
+      "name": "simple-git-hooks-config-change",
+      "transcript": "simple-git-hooks-config-change.txt",
+      "checks": {
+        "stale hook does not use new command": true,
+        "manual cli rerun succeeds": true,
+        "rerun installs updated command": true
       },
       "status": "passed"
     }

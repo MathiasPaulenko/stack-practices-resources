@@ -1,3 +1,10 @@
+$ npm install --no-save --no-audit --no-fund typescript@7.1.2
+
+
+added 2 packages, and removed 69 packages in 4s
+
+[exit 0]
+
 $ npx tsc --noEmit
 
 caller.ts(3,13): error TS2345: Argument of type 'null' is not assignable to parameter of type 'string'.

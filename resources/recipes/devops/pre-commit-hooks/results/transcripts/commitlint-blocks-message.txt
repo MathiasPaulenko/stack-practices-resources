@@ -1,7 +1,14 @@
+$ npm install --no-save --no-audit --no-fund @commitlint/cli@21.3.0 @commitlint/config-conventional@21.3.0
+
+
+added 69 packages in 11s
+
+[exit 0]
+
 $ git commit -m bad message
 
 ⋯ Backing up original state…
-✔ Done backing up original state (6b59eeb)!
+✔ Done backing up original state (31cda63)!
 ⋯ Running tasks for staged files…
     *.{js,mjs,cjs} — 1 file
       ⋯ eslint --fix

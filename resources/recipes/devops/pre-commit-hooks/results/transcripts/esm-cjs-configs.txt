@@ -1,0 +1,79 @@
+$ git commit -m test: js configs in esm repo
+
+✖ Failed to read config from file "D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/edge-esm-node/.lintstagedrc.js".
+⋯ Backing up original state…
+✔ Done backing up original state (32df720)!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 1 file
+      ⋯ eslint --fix
+      ⋯ prettier --write
+
+✖ eslint --fix
+↓ prettier --write
+
+✖ Failed to run tasks for staged files!
+↓ Skipped staging changes from tasks…
+⋯ Reverting to original state because of errors…
+✔ Done reverting to original state!
+⋯ Cleaning up temporary files…
+✔ Done cleaning up temporary files!
+
+✖ eslint --fix:
+
+Oops! Something went wrong! :(
+
+ESLint: 10.17.0
+
+ReferenceError: module is not defined in ES module scope
+This file is being treated as an ES module because it has a '.js' file extension and '\\?\D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+    at file:///D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/edge-esm-node/eslint.config.js?mtime=1798510642934:1:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async dynamicImportConfig (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\node_modules\eslint\lib\config\config-loader.js:185:17)
+    at async loadConfigFile (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\node_modules\eslint\lib\config\config-loader.js:275:9)
+    at async ConfigLoader.calculateConfigArray (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\node_modules\eslint\lib\config\config-loader.js:594:23)
+    at async #calculateConfigArray (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\node_modules\eslint\lib\config\config-loader.js:369:19)
+    at async Promise.all (index 0)
+    at async findFiles (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\node_modules\eslint\lib\eslint\eslint-helpers.js:639:25)
+    at async ESLint.lintFiles (D:\Proyectos\codigo\stack-practices-resources\resources\recipes\devops\pre-commit-hooks\scratch\edge-esm-node\node_modules\eslint\lib\eslint\eslint.js:1074:21)
+husky - pre-commit script failed (code 1)
+
+[exit 1]
+
+$ git commit -m test: isolated lintstaged js config
+
+✖ Failed to read config from file "D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/edge-esm-node/.lintstagedrc.cjs".
+✖ Failed to read config from file "D:/Proyectos/codigo/stack-practices-resources/resources/recipes/devops/pre-commit-hooks/scratch/edge-esm-node/.lintstagedrc.js".
+✖ lint-staged could not find any valid configuration.
+husky - pre-commit script failed (code 1)
+
+[exit 1]
+
+$ git commit -m test: cjs configs in esm repo
+
+⋯ Backing up original state…
+✔ Done backing up original state (d3dbe7f)!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 1 file
+      ⋯ eslint --fix
+      ⋯ prettier --write
+
+✔ eslint --fix
+✔ prettier --write
+
+✔ Done running tasks for staged files!
+⋯ Staging changes from tasks…
+✔ Done staging changes from tasks!
+⋯ Cleaning up temporary files…
+✔ Done cleaning up temporary files!
+[main 6f56459] test: cjs configs in esm repo
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/esm-config.js
+
+[exit 0]
+
+$ git show HEAD:src/esm-config.js
+
+export const esmConfig = 1;
+
+[exit 0]

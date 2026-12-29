@@ -4,13 +4,13 @@ $ git commit -m test: lefthook with stage fixed
 
 │ eslint
 │ prettier
-  src/lefthook-stage.js 10ms
+  src/lefthook-stage.js 12ms
   
 [38;2;56;56;56m────────────────────────────────────[m
-✓ 2 passed · 2.17s
-  ✓ eslint    · 1.26s
-  ✓ prettier  · 880ms
-[main 18e957b] test: lefthook with stage fixed
+✓ 2 passed · 2.09s
+  ✓ eslint    · 1.14s
+  ✓ prettier  · 919ms
+[main 8de2661] test: lefthook with stage fixed
  1 file changed, 1 insertion(+)
  create mode 100644 src/lefthook-stage.js
 

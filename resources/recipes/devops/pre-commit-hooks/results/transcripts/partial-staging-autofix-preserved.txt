@@ -1,7 +1,7 @@
 $ git commit -m test: partial staging preserved
 
 ⋯ Backing up original state…
-✔ Done backing up original state (97709ad)!
+✔ Done backing up original state (50cf33b)!
 ⋯ Hiding unstaged changes to partially staged files…
 ✔ Done hiding unstaged changes to partially staged files!
 ⋯ Running tasks for staged files…
@@ -18,7 +18,7 @@ $ git commit -m test: partial staging preserved
 ⋯ Restoring unstaged changes…
 ⋯ Cleaning up temporary files…
 ✔ Done cleaning up temporary files!
-[main 66052a5] test: partial staging preserved
+[main 22ab32b] test: partial staging preserved
  1 file changed, 5 insertions(+)
  create mode 100644 src/format-me.js
 

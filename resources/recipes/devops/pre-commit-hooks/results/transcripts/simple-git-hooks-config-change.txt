@@ -1,0 +1,46 @@
+$ node -e "process.stdout.write(require('fs').readFileSync('.simple-git-hooks.json','utf8'))"
+
+{
+  "pre-commit": "node -e \"console.log('updated-hook')\""
+}
+
+[exit 0]
+
+$ git commit -m test: config change before cli rerun
+
+⋯ Backing up original state…
+✔ Done backing up original state (f4d817c)!
+⋯ Running tasks for staged files…
+    *.{js,mjs,cjs} — 1 file
+      ⋯ eslint --fix
+      ⋯ prettier --write
+
+✔ eslint --fix
+✔ prettier --write
+
+✔ Done running tasks for staged files!
+⋯ Staging changes from tasks…
+✔ Done staging changes from tasks!
+⋯ Cleaning up temporary files…
+✔ Done cleaning up temporary files!
+[main d4e9840] test: config change before cli rerun
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/simple-valid-before.js
+
+[exit 0]
+
+$ npx simple-git-hooks
+
+[INFO] Successfully set the pre-commit with command: node -e "console.log('updated-hook')"
+[INFO] Successfully set all git hooks
+
+[exit 0]
+
+$ git commit -m test: config change after cli rerun
+
+updated-hook
+[main 48c30f2] test: config change after cli rerun
+ 1 file changed, 1 insertion(+)
+ create mode 100644 src/simple-valid-after.js
+
+[exit 0]

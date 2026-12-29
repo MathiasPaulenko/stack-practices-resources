@@ -158,11 +158,20 @@ def main():
     scenarios.append(scenario_record("no-verify-bypass", transcript, checks))
     reset_repo(repo)
 
-    # 7. commitlint rejects a message that does not follow the configured convention.
+    # 7. commitlint is an optional layer: install it explicitly, then reject a bad message.
+    commitlint_install = run(
+        "npm install --no-save --no-audit --no-fund @commitlint/cli@21.3.0 @commitlint/config-conventional@21.3.0",
+        repo,
+        timeout=180,
+    )
+    if commitlint_install["exitCode"] != 0:
+        raise RuntimeError("commitlint install failed:\n" + commitlint_install["output"])
+    write_lf(repo / ".husky/commit-msg", 'npx --no -- commitlint --edit "$1"\n')
+    (repo / ".husky/commit-msg").chmod(0o755)
     before = head(repo)
     write_lf(repo / "src/commitlint-check.js", "export const commitlintCheck = 1;\n")
     result = add_and_commit(repo, "src/commitlint-check.js", "bad message")
-    transcript = transcript_sections("commitlint-blocks-message", [result])
+    transcript = transcript_sections("commitlint-blocks-message", [commitlint_install, result])
     checks = {
         "commit rejected": result["exitCode"] != 0,
         "head unchanged": head(repo) == before,
@@ -195,7 +204,10 @@ def main():
     }
     scenarios.append(scenario_record("production-install-prepare", transcript, checks))
 
-    # 9. TypeScript 7 rejects the filename form when a tsconfig is present.
+    # 9. TypeScript is another optional layer; install the pinned compiler before probing the filename trap.
+    typescript_install = run("npm install --no-save --no-audit --no-fund typescript@7.1.2", repo, timeout=180)
+    if typescript_install["exitCode"] != 0:
+        raise RuntimeError("typescript install failed:\n" + typescript_install["output"])
     trap = repo / "ts-trap"
     write_lf(
         trap / "tsconfig.json",
@@ -205,7 +217,7 @@ def main():
     write_lf(trap / "caller.ts", "import { expectsText } from './api.js';\n\nexpectsText(null);\n")
     project = run("npx tsc --noEmit", trap, timeout=60)
     file_form = run("npx tsc --noEmit caller.ts", trap, timeout=60)
-    transcript = transcript_sections("typescript-file-argument-trap", [project, file_form])
+    transcript = transcript_sections("typescript-file-argument-trap", [typescript_install, project, file_form])
     checks = {
         "project run catches null": "TS2345" in project["output"],
         "filename form errors before checking": "TS5112" in file_form["output"],
@@ -213,7 +225,50 @@ def main():
     }
     scenarios.append(scenario_record("typescript-file-argument-trap", transcript, checks))
 
-    # 10. CRLF hook scripts fail on Linux; LF works.
+    # 10. Explicit .cjs config files keep the hook working in a type:module repository.
+    esm_repo = SCRATCH / "edge-esm-node"
+    copy_node_template(esm_repo)
+    esm_package_path = esm_repo / "package.json"
+    esm_package = json.loads(esm_package_path.read_text(encoding="utf-8"))
+    esm_package["type"] = "module"
+    esm_package_path.write_text(json.dumps(esm_package, indent=2) + "\n", encoding="utf-8")
+    init_git_repo(esm_repo)
+    esm_install = run("npm ci --no-audit --no-fund", esm_repo, timeout=180)
+    if esm_install["exitCode"] != 0:
+        raise RuntimeError("esm npm ci failed:\n" + esm_install["output"])
+    esm_baseline = commit_all(esm_repo, "chore: esm baseline")
+    if esm_baseline["exitCode"] != 0:
+        raise RuntimeError("esm baseline commit failed:\n" + esm_baseline["output"])
+
+    lintstaged_cjs = (esm_repo / ".lintstagedrc.cjs").read_text(encoding="utf-8")
+    write_lf(esm_repo / ".lintstagedrc.js", lintstaged_cjs)
+    write_lf(esm_repo / "eslint.config.js", (esm_repo / "eslint.config.cjs").read_text(encoding="utf-8"))
+    write_lf(esm_repo / "src/esm-config.js", "export const esmConfig=1\n")
+    git(esm_repo, "add", "src/esm-config.js")
+    js_config_commit = git(esm_repo, "commit", "-m", "test: js configs in esm repo")
+
+    (esm_repo / ".lintstagedrc.cjs").unlink()
+    (esm_repo / "eslint.config.js").unlink()
+    isolated_lintstaged_commit = git(esm_repo, "commit", "-m", "test: isolated lintstaged js config")
+
+    write_lf(esm_repo / ".lintstagedrc.cjs", lintstaged_cjs)
+    (esm_repo / ".lintstagedrc.js").unlink()
+    git(esm_repo, "add", "src/esm-config.js")
+    cjs_config_commit = git(esm_repo, "commit", "-m", "test: cjs configs in esm repo")
+    cjs_config_show = git(esm_repo, "show", "HEAD:src/esm-config.js")
+    transcript = transcript_sections(
+        "esm-cjs-configs",
+        [js_config_commit, isolated_lintstaged_commit, cjs_config_commit, cjs_config_show],
+    )
+    checks = {
+        "js config form fails in type module": js_config_commit["exitCode"] != 0 and '.cjs' in js_config_commit["output"],
+        "lintstaged js config alone is invalid": isolated_lintstaged_commit["exitCode"] != 0 and "could not find any valid configuration" in isolated_lintstaged_commit["output"],
+        "cjs config form passes": cjs_config_commit["exitCode"] == 0,
+        "formatted file committed": "export const esmConfig = 1;" in cjs_config_show["stdout"],
+    }
+    scenarios.append(scenario_record("esm-cjs-configs", transcript, checks))
+
+    # 11. CRLF hook scripts fail on Linux; LF works.
     if docker_available():
         crlf_sections = []
         crlf_checks = {}
@@ -318,6 +373,94 @@ def main():
         reset_repo(repo)
     except Exception as exc:
         scenarios.append({"name": "lefthook-stage-fixed-behavior", "status": "failed", "reason": str(exc)})
+
+    # 16-17. simple-git-hooks needs prepare for fresh clones and a CLI rerun after config changes.
+    try:
+        simple_source = SCRATCH / "simple-hooks-source"
+        simple_clone = SCRATCH / "simple-hooks-clone"
+        for target in (simple_source, simple_clone):
+            if target.exists():
+                remove_tree(target)
+        simple_source.mkdir(parents=True)
+        simple_package = {
+            "name": "simple-git-hooks-installation-probe",
+            "version": "1.0.0",
+            "private": True,
+            "scripts": {"prepare": "simple-git-hooks"},
+            "devDependencies": {
+                "eslint": "10.17.0",
+                "lint-staged": "17.7.1",
+                "prettier": "3.10.3",
+                "simple-git-hooks": "2.14.0",
+            },
+        }
+        write_lf(simple_source / "package.json", json.dumps(simple_package, indent=2) + "\n")
+        write_lf(simple_source / ".simple-git-hooks.json", '{\n  "pre-commit": "npx lint-staged"\n}\n')
+        for config_name in (".lintstagedrc.cjs", "eslint.config.cjs", ".prettierrc.json", ".gitattributes"):
+            shutil.copy2(ROOT / config_name, simple_source / config_name)
+        write_lf(simple_source / ".gitignore", "node_modules/\n")
+        init_git_repo(simple_source)
+        source_install = run("npm install --no-audit --no-fund", simple_source, timeout=180)
+        if source_install["exitCode"] != 0:
+            raise RuntimeError("simple-git-hooks source install failed:\n" + source_install["output"])
+        source_baseline = commit_all(simple_source, "chore: simple hooks baseline")
+        if source_baseline["exitCode"] != 0:
+            raise RuntimeError("simple-git-hooks baseline failed:\n" + source_baseline["output"])
+
+        clone_result = run(["git", "clone", str(simple_source), str(simple_clone)], SCRATCH, timeout=60)
+        if clone_result["exitCode"] != 0:
+            raise RuntimeError("simple-git-hooks clone failed:\n" + clone_result["output"])
+        git(simple_clone, "config", "user.email", "lab@example.com")
+        git(simple_clone, "config", "user.name", "Hook Lab")
+        clone_install = run("npm ci --no-audit --no-fund", simple_clone, timeout=180)
+        hook_check = run(
+            "node -e \"const fs=require('fs'); console.log(fs.existsSync('.git/hooks/pre-commit') ? 'pre-commit hook present' : 'pre-commit hook missing')\"",
+            simple_clone,
+            timeout=30,
+        )
+        write_lf(simple_clone / "src/simple-bad.js", "const simpleUnused = 1;\n")
+        git(simple_clone, "add", "src/simple-bad.js")
+        bad_commit = git(simple_clone, "commit", "-m", "test: cloned hook blocks lint")
+        transcript = transcript_sections(
+            "simple-git-hooks-fresh-clone",
+            [clone_install, hook_check, bad_commit],
+        )
+        checks = {
+            "fresh clone install succeeds": clone_install["exitCode"] == 0,
+            "prepare runs simple git hooks": "simple-git-hooks" in clone_install["output"],
+            "hook file exists in clone": "pre-commit hook present" in hook_check["output"],
+            "cloned hook blocks lint error": bad_commit["exitCode"] != 0 and "no-unused-vars" in bad_commit["output"],
+        }
+        scenarios.append(scenario_record("simple-git-hooks-fresh-clone", transcript, checks))
+
+        git(simple_clone, "restore", "--staged", "src/simple-bad.js", check=True)
+        (simple_clone / "src/simple-bad.js").unlink()
+        updated_config = {"pre-commit": "node -e \"console.log('updated-hook')\""}
+        write_lf(simple_clone / ".simple-git-hooks.json", json.dumps(updated_config, indent=2) + "\n")
+        show_config = run(
+            "node -e \"process.stdout.write(require('fs').readFileSync('.simple-git-hooks.json','utf8'))\"",
+            simple_clone,
+            timeout=30,
+        )
+        write_lf(simple_clone / "src/simple-valid-before.js", "export const simpleBefore = 1;\n")
+        git(simple_clone, "add", "src/simple-valid-before.js")
+        before_update_commit = git(simple_clone, "commit", "-m", "test: config change before cli rerun")
+        rerun = run("npx simple-git-hooks", simple_clone, timeout=60)
+        write_lf(simple_clone / "src/simple-valid-after.js", "export const simpleAfter = 1;\n")
+        git(simple_clone, "add", "src/simple-valid-after.js")
+        after_update_commit = git(simple_clone, "commit", "-m", "test: config change after cli rerun")
+        transcript = transcript_sections(
+            "simple-git-hooks-config-change",
+            [show_config, before_update_commit, rerun, after_update_commit],
+        )
+        checks = {
+            "stale hook does not use new command": before_update_commit["exitCode"] == 0 and "updated-hook" not in before_update_commit["output"],
+            "manual cli rerun succeeds": rerun["exitCode"] == 0,
+            "rerun installs updated command": after_update_commit["exitCode"] == 0 and "updated-hook" in after_update_commit["output"],
+        }
+        scenarios.append(scenario_record("simple-git-hooks-config-change", transcript, checks))
+    except Exception as exc:
+        scenarios.append({"name": "simple-git-hooks-installation-behavior", "status": "failed", "reason": str(exc)})
 
     manifest = {
         "methodology": {

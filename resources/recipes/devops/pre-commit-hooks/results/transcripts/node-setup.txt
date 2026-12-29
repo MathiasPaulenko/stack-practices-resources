@@ -5,7 +5,7 @@ $ npm ci --no-audit --no-fund
 > husky
 
 
-added 155 packages in 4s
+added 84 packages in 2s
 
 [exit 0]
 
@@ -29,16 +29,15 @@ $ git commit -m chore: baseline
 ✔ Done running tasks for staged files!
 ⋯ Staging changes from tasks…
 ✔ Done staging changes from tasks!
-[main (root-commit) 2fd80c1] chore: baseline
- 10 files changed, 2481 insertions(+)
+[main (root-commit) e6539a1] chore: baseline
+ 9 files changed, 1147 insertions(+)
  create mode 100644 .gitattributes
  create mode 100644 .gitignore
- create mode 100644 .husky/commit-msg
  create mode 100644 .husky/pre-commit
- create mode 100644 .lintstagedrc.js
+ create mode 100644 .lintstagedrc.cjs
  create mode 100644 .prettierrc.json
- create mode 100644 commitlint.config.js
- create mode 100644 eslint.config.js
+ create mode 100644 commitlint.config.cjs
+ create mode 100644 eslint.config.cjs
  create mode 100644 package-lock.json
  create mode 100644 package.json
 

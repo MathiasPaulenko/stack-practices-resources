@@ -17,10 +17,10 @@ TRANSCRIPTS = RESULTS / "transcripts"
 NODE_FILES = [
     "package.json",
     "package-lock.json",
-    "eslint.config.js",
+    "eslint.config.cjs",
     ".prettierrc.json",
-    ".lintstagedrc.js",
-    "commitlint.config.js",
+    ".lintstagedrc.cjs",
+    "commitlint.config.cjs",
     ".gitattributes",
 ]
 
@@ -157,7 +157,7 @@ def node_versions():
     node = run(["node", "--version"], ROOT)["stdout"].strip().lstrip("v")
     npm = run("npm --version", ROOT)["stdout"].strip()
     git_version = run(["git", "--version"], ROOT)["stdout"].strip().replace("git version ", "")
-    return {
+    versions = {
         "node": node,
         "npm": npm,
         "git": git_version,
@@ -166,9 +166,13 @@ def node_versions():
         "prettier": package_version("prettier"),
         "husky": package_version("husky"),
         "lint-staged": package_version("lint-staged"),
+    }
+    optional_versions = {
         "typescript": package_version("typescript"),
         "commitlintCli": package_version("@commitlint/cli"),
     }
+    versions.update({key: value for key, value in optional_versions.items() if value != "unknown"})
+    return versions
 
 
 def docker_available():

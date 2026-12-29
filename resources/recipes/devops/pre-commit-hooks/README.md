@@ -9,7 +9,7 @@ This repository is not just a set of hook snippets. It contains the disposable-r
 
 | Path | What it contains |
 |---|---|
-| Root Node files (`.husky/`, `package.json`, `.lintstagedrc.js`) | Canonical Node setup: husky 9, lint-staged 17, eslint 10, prettier 3 and commitlint 21 |
+| Root Node files (`.husky/`, `package.json`, `package-lock.json`, `.lintstagedrc.cjs`) | Canonical Node setup: husky 9, lint-staged 17, eslint 10 and prettier 3; commitlint and TypeScript are optional probes installed explicitly |
 | `.pre-commit-config.yaml` | Python pre-commit config with black, flake8, mypy and gitleaks |
 | `.pre-commit-local.yaml` | Local eslint/prettier hooks used to benchmark the pre-commit framework against the Node managers |
 | `examples/python-precommit/` | Minimal Python file used to validate the pre-commit config |
@@ -21,7 +21,7 @@ This repository is not just a set of hook snippets. It contains the disposable-r
 
 | Result | Contents |
 |---|---|
-| `results/edge-cases.json` | Machine-readable manifest for 15 reproduced hook scenarios |
+| `results/edge-cases.json` | Machine-readable manifest for 18 reproduced hook scenarios |
 | `results/transcripts/*.txt` | Raw command output for setup, edge cases and artifact validation |
 | `results/benchmark.json` / `.csv` | Fifteen hyperfine rows with raw per-run times: no hook plus four managers at 1, 5 and 50 staged files |
 | `results/hook-manager-benchmark-*.svg` | English and Spanish median/distribution charts derived from `benchmark.json` |
@@ -30,7 +30,9 @@ This repository is not just a set of hook snippets. It contains the disposable-r
 | `visual/pre-commit-hooks-partial-staging.gif` / `.png` | VHS-generated terminal capture of the non-overlapping partial-staging run |
 | `visual/pre-commit-hooks-lint-fail-fix-pass.gif` / `.png` | VHS-generated capture of a real eslint fail→fix→pass sequence |
 
-The original manager benchmark was measured on 2026-12-27; the extended scenarios and parallel benchmark were measured on 2026-12-28. Windows 11, Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 and hyperfine 2.0.0. The exact package versions are recorded in the JSON manifests.
+The original manager benchmark was measured on 2026-12-27; the parallel benchmark was measured on 2026-12-28; the edge-case suite was last regenerated on 2026-12-29. Windows 11, Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 and hyperfine 2.0.0. The exact package versions are recorded in the JSON manifests.
+
+The newest probes cover two copy-paste traps: CommonJS `.js` config files in `type: module` repositories, and the lifecycle of simple-git-hooks in a fresh clone and after a config edit.
 
 ## Reproduce
 
