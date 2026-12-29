@@ -1,0 +1,41 @@
+{
+  "title": "Monolith to Microservices: choosing the first seam with evidence",
+  "title_es": "De monolito a microservicios: elegir el primer seam con evidencia",
+  "description": "Evidence package for the monolith-to-microservices migration guide: a reproducible seam analysis of NetBox at a pinned commit, raw import/data coupling datasets, sensitivity analysis, SVG figures, validation notes and a copyable extraction scorecard.",
+  "description_es": "Paquete de evidencia para la guía de migración de monolito a microservicios: análisis reproducible de seams en NetBox en un commit pineado, datasets crudos de acoplamiento de imports/datos, análisis de sensibilidad, figuras SVG, notas de validación y una scorecard de extracción copiable.",
+  "type": "guides",
+  "topic": "architecture",
+  "slug": "monolith-to-microservices-migration-guide",
+  "source_urls": [
+    "https://github.com/netbox-community/netbox",
+    "https://cargurus.dev/2023/02/27/decomposition-journey-at-cargurus-from-monolith-to-microservices/",
+    "https://developers.soundcloud.com/blog/building-products-at-soundcloud-part-2-breaking-the-monolith/",
+    "https://developers.soundcloud.com/blog/end-of-the-strangler/",
+    "https://www.influxdata.com/blog/rust-monolith-migration-influxdb/",
+    "https://doi.org/10.5381/jot.2021.20.2.a3"
+  ],
+  "language": ["python"],
+  "tags": ["architecture", "microservices", "modular-monolith", "migration", "strangler-fig", "static-analysis", "django", "netbox"],
+  "files": [
+    "analysis/netbox-modules.yml",
+    "analysis/analyze_netbox_seams.py",
+    "analysis/render_figures.py",
+    "worksheets/extraction-seam-scorecard.md",
+    "worksheets/netbox-scorecard-filled.md",
+    "results/netbox-import-edges.csv",
+    "results/netbox-data-edges.csv",
+    "results/netbox-seam-metrics.csv",
+    "results/netbox-seam-metrics.json",
+    "results/netbox-sensitivity.csv",
+    "results/validation-sample.csv",
+    "results/analysis-run-20261229.txt",
+    "results/methodology.md",
+    "results/validation-notes.md",
+    "results/evidence-notes.md",
+    "results/figures/monolith-microservices-extraction-landscape.svg",
+    "results/figures/monolith-microservices-dependency-edges.svg",
+    "requirements.txt",
+    "README.md",
+    "README.es.md"
+  ]
+}

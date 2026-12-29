@@ -1,0 +1,15 @@
+NetBox seam analysis
+commit: d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1
+window: 2025-12-29 through 2026-12-29
+total commits in window: 1628
+import edges: 583
+data edges: 83
+
+module           score  rank  churn  imports out/in  data out/in  cohesion
+circuits         58.6     1     66       41/18        9/0       0.59
+virtualization   52.6     2     83       86/51       10/4       0.40
+ipam             52.5     3    142       71/75       11/19      0.68
+wireless         48.7     4     45       49/27        7/2       0.50
+dcim             45.2     5    362      138/136      26/22      0.67
+vpn              45.1     6     44       40/15        5/0       0.57
+tenancy          23.9     7     34       17/90        0/30      0.75

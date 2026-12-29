@@ -1,0 +1,53 @@
+measurement:
+  repository: https://github.com/netbox-community/netbox.git
+  commit: d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1
+  since: "2025-12-29"
+  measured_at: "2026-12-29"
+
+# Roles are qualitative coding. They decide whether a module is eligible for
+# extraction scoring; they do not alter the objective edge or churn counts.
+modules:
+  account:
+    role: platform
+    extraction_candidate: false
+    rationale: "Account/session user interface; too small and too tied to the web shell to be a business service candidate."
+  core:
+    role: platform
+    extraction_candidate: false
+    rationale: "Change logging, background jobs, search and other application-platform services used by the rest of NetBox."
+  circuits:
+    role: domain
+    extraction_candidate: true
+    rationale: "Network circuit domain: providers, circuit types, circuits and terminations."
+  dcim:
+    role: domain
+    extraction_candidate: true
+    rationale: "Physical infrastructure domain: devices, racks, sites, cables and components."
+  extras:
+    role: platform
+    extraction_candidate: false
+    rationale: "Cross-cutting extension machinery: custom fields, tags, scripts, event rules, webhooks and reporting."
+  ipam:
+    role: domain
+    extraction_candidate: true
+    rationale: "IP address management domain: prefixes, addresses, ranges, VLANs and VRFs."
+  tenancy:
+    role: domain
+    extraction_candidate: true
+    rationale: "Tenant ownership domain; small in code but referenced by most other domains."
+  users:
+    role: platform
+    extraction_candidate: false
+    rationale: "Identity, authentication, permissions and API tokens; cross-cutting platform capability rather than a NetBox business domain."
+  virtualization:
+    role: domain
+    extraction_candidate: true
+    rationale: "Virtual infrastructure domain: clusters, virtual machines and virtual interfaces."
+  vpn:
+    role: domain
+    extraction_candidate: true
+    rationale: "VPN domain: IKE policies, IPSec profiles and tunnels."
+  wireless:
+    role: domain
+    extraction_candidate: true
+    rationale: "Wireless LAN domain: wireless LANs, links and related network state."
