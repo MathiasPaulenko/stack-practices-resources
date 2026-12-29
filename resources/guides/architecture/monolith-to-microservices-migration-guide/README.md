@@ -28,8 +28,11 @@ does **not** claim that NetBox should adopt microservices.
 Reproduce it:
 
 ```bash
-git clone --depth 1 https://github.com/MathiasPaulenko/stack-practices-resources.git
-cd stack-practices-resources/resources/guides/architecture/monolith-to-microservices-migration-guide
+git clone --depth 1 --filter=blob:none --sparse \
+  https://github.com/MathiasPaulenko/stack-practices-resources.git
+cd stack-practices-resources
+git sparse-checkout set resources/guides/architecture/monolith-to-microservices-migration-guide
+cd resources/guides/architecture/monolith-to-microservices-migration-guide
 python -m pip install -r requirements.txt
 git clone --filter=blob:none --single-branch --branch main \
   https://github.com/netbox-community/netbox.git .cache/netbox
