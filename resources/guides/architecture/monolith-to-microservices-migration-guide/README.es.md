@@ -28,6 +28,9 @@ sujeto de medición porque sus límites de apps son explícitos. El análisis
 Para reproducirlo:
 
 ```bash
+git clone --depth 1 https://github.com/MathiasPaulenko/stack-practices-resources.git
+cd stack-practices-resources/resources/guides/architecture/monolith-to-microservices-migration-guide
+python -m pip install -r requirements.txt
 git clone --filter=blob:none --single-branch --branch main \
   https://github.com/netbox-community/netbox.git .cache/netbox
 git -C .cache/netbox checkout f0c1444a0e4d820a9e6805bbb766aed3d6fcda20
