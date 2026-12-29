@@ -37,7 +37,7 @@ The measured matrix lives in `outputs/mutation-matrix.json` and `outputs/mutatio
 
 ## Reproduce
 
-Requires Python 3.12+, pytest 8.3+, coverage.py 7+, Node.js 18+, and a JDK 17+. The measurement environment used Python 3.15.2, pytest 8.3.5, coverage.py 7.17.3, Node.js 26.13.1, and OpenJDK 21.0.13.
+Requires Python 3.12+, pytest 8.3+, coverage.py 7+, Node.js 18+, and a JDK 17+. The measurement environment used Python 3.15.2, pytest 8.3.5, coverage.py 7.17.3, Node.js 26.13.1, and OpenJDK 21.0.13.1.
 
 ```bash
 python generate_corpus.py --check
