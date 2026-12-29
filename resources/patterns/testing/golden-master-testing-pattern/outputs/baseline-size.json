@@ -1,0 +1,16 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-29",
+    "caseCount": 240,
+    "note": "Sizes are UTF-8 JSON payloads with the same inputs and indentation; only the oracle representation changes."
+  },
+  "fullOutputBytes": 123961,
+  "hashOnlyBytes": 58698,
+  "scrubbedOutputBytes": 84057,
+  "businessProjectionBytes": 97366,
+  "businessHashBytes": 58698,
+  "hashVsFullReductionPct": 52.65,
+  "businessVsFullReductionPct": 21.45,
+  "businessHashVsFullReductionPct": 52.65,
+  "sha256": "1da7737110b1a8024790e100192075968841e1d146c6d8f37eeb092f4263eeab"
+}

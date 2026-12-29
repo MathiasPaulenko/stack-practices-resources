@@ -1,61 +1,75 @@
-# Golden Master Testing — Recursos Complementarios
+# Golden Master Testing — Laboratorio complementario
 
-Código complementario para el [Patrón Golden Master Testing](https://stackpractices.com/es/patterns/golden-master-testing-pattern/) en StackPractices.
+Evidencia ejecutable del [patrón Golden Master Testing](https://stackpractices.com/es/patterns/golden-master-testing-pattern/) en StackPractices.
 
-## Archivos
+Este repositorio no es una demo de calculadora. Es un laboratorio pequeño de caracterización legacy: un informe de facturas con ramas, un corpus fijo de 240 casos, tres implementaciones de oráculo y mutaciones de código fuente que muestran lo que un golden master puede y no puede demostrar.
 
-| Archivo | Lenguaje | Descripción |
-| --- | --- | --- |
-| `legacy_calculator.py` | Python 3.12+ | El sistema legacy que queremos refactorizar (sin tests, comportamiento poco claro) |
-| `refactored_calculator.py` | Python 3.12+ | La versión refactorizada usando tabla de dispatch |
-| `generate_golden_master.py` | Python 3.12+ | Genera 258 inputs de prueba, corre el sistema legacy, guarda el golden master |
-| `test_golden_master.py` | Python 3.12+ + pytest 8.3 | Verifica que el código refactorizado coincide con el golden master (258 casos) |
-| `test_inputs.json` | JSON | 3 inputs de muestra para pruebas rápidas |
-| `golden_master.json` | JSON | 258 outputs capturados con hashes SHA-256 |
-| `normalize_output.py` | Python 3.12+ | Normaliza valores no deterministas (timestamps, UUIDs, IDs) |
+## Qué mide el laboratorio
 
-## Inicio rápido
+- `corpus.json` es reproducible desde la semilla `20261229`: 180 casos aleatorios sembrados más 60 casos frontera dirigidos a ramas de redondeo, validación, límite VIP y umbral de revisión.
+- `golden_master.json` guarda stdout completo para esos 240 casos, capturado con metadatos fijos el 2026-12-29.
+- El corpus alcanza todas las líneas no excluidas de `refactored_report.py` y 13 de las 14 ramas medidas. La rama no tomada es la sobrescritura explícita de metadatos, no una regla de negocio.
+- Con el código sin cambiar pero con `trace_id`/`generated_at` distintos, el oráculo raw cambia el 100% de los casos; los oráculos depurado y de negocio cambian 0%.
+- Las mutaciones semánticas son detectadas por los dos oráculos útiles. Las mutaciones de formato y orden cambian el 98,75% de los casos con texto depurado, pero 0% con la proyección de negocio: ese es exactamente el punto ciego que crea un printer canónico.
 
-### Generar el golden master (antes de refactorizar)
+La matriz medida está en `outputs/mutation-matrix.json` y `outputs/mutation-matrix.md`. Los SVG localizados los genera `scripts/render_oracle_chart.py`.
 
-```bash
-python generate_golden_master.py golden_master.json
-# Output: Golden master generated with 258 cases -> golden_master.json
-```
+## Estructura
 
-### Correr los tests del golden master (después de refactorizar)
+| Ruta | Propósito |
+| --- | --- |
+| `legacy_report.py` | Implementación anterior al refactor, con ramas, conservada como objetivo de caracterización |
+| `refactored_report.py` | Implementación más limpia con el mismo comportamiento observado |
+| `generate_corpus.py` | Genera o verifica el corpus determinista |
+| `corpus.json` | Inputs fijos y metodología de generación |
+| `golden_master.py` | Harness de captura/verificación de stdout completo para el CLI de facturas |
+| `golden_master.json` | Línea base capturada: input, stdout y SHA-256 de 240 casos |
+| `oracle.py` | Modos de comparación raw, texto depurado y proyección de negocio |
+| `run_mutation_matrix.py` | Aplica mutaciones de una línea y mide la sensibilidad de cada oráculo |
+| `measure_coverage.py` | Mide el alcance del corpus con coverage.py en modo branch |
+| `measure_baseline_size.py` | Compara tamaños de línea base completa, depurada, hash-only y proyección |
+| `demonstrate_scrubber.py` | Produce un diff estable que muestra el ruido de metadatos volátiles |
+| `examples/golden_master.py` | Harness mínimo con hash en Python, embebido verbatim en el artículo |
+| `examples/golden-master.js` | Harness mínimo con hash en JavaScript, embebido verbatim en el artículo |
+| `examples/GoldenMaster.java` | Harness mínimo con hash en Java, embebido verbatim en el artículo |
+| `tests/` | Suite pytest para corpus, oráculos, mutaciones y los tres ejemplos |
+| `outputs/` | Mediciones, gráficos y salida de tests versionados |
 
-```bash
-python -m pytest test_golden_master.py -v
-# Output: 258 passed
-```
+## Reproducir
 
-### Verificar un solo input
-
-```bash
-echo '{"operation":"add","a":1,"b":2}' | python legacy_calculator.py
-echo '{"operation":"add","a":1,"b":2}' | python refactored_calculator.py
-# Ambos deben producir output idéntico
-```
-
-## Cómo funciona
-
-1. `generate_golden_master.py` crea 258 inputs diversos (casos normales, límite, frontera) y los corre por `legacy_calculator.py`.
-2. Para cada input, captura el output y calcula un hash SHA-256.
-3. Todos los inputs, outputs y hashes se guardan en `golden_master.json`.
-4. `test_golden_master.py` corre los mismos inputs por `refactored_calculator.py` y compara los hashes.
-5. Si los 258 hashes coinciden, el refactor preservó el comportamiento.
-
-## Flujo de trabajo
+Requiere Python 3.12+, pytest 8.3+, coverage.py 7+, Node.js 18+ y un JDK 17+. El entorno de medición usó Python 3.15.2, pytest 8.3.5, coverage.py 7.17.3, Node.js 26.13.1 y OpenJDK 21.0.13.
 
 ```bash
-# Paso 1: Generar golden master (antes de cualquier cambio)
-python generate_golden_master.py
-
-# Paso 2: Refactorizar legacy_calculator.py -> refactored_calculator.py
-
-# Paso 3: Correr los tests del golden master
-python -m pytest test_golden_master.py -v
-
-# Paso 4: Si todos pasan, el refactor es seguro. Borra el golden master cuando tengas unit tests propios.
+python generate_corpus.py --check
+python -m pytest -q tests
+python run_mutation_matrix.py
+python measure_coverage.py
+python measure_baseline_size.py
+python demonstrate_scrubber.py
+python scripts/render_oracle_chart.py
 ```
+
+La ejecución de tests ejercita los harness de Python, JavaScript y Java. Compila `examples/GoldenMaster.java` en un directorio temporal dentro de este recurso y lo borra después.
+
+## Recrear la línea base
+
+La línea base ya está commiteada; no hace falta recapturarla. Para demostrar que la ruta de captura es ejecutable:
+
+```bash
+python golden_master.py capture \
+  --env REPORT_TRACE_ID=baseline-capture-2026-12-29 \
+  --env REPORT_GENERATED_AT=2026-12-29T00:00:00+00:00
+python golden_master.py verify --oracle business \
+  --env REPORT_TRACE_ID=different-verification-run \
+  --env REPORT_GENERATED_AT=2026-12-29T04:00:00+00:00
+```
+
+El primer comando reescribe `golden_master.json`. El segundo debería pasar aunque los metadatos sean distintos, porque el oráculo de negocio ignora los campos volátiles. Una comparación raw con metadatos distintos debería fallar; ese fallo es justamente lo que demuestra el ejercicio del scrubber.
+
+## Cómo leer los oráculos
+
+- **Igualdad raw** solo sirve cuando controlas todos los bytes de salida. Si no, los metadatos runtime hacen fallar un sistema que no cambió.
+- **Igualdad depurada** elimina campos volátiles conocidos, pero sigue tratando cada byte restante como contrato.
+- **Proyección de negocio** convierte el informe en valores canónicos. Sobrevive a reordenamientos y ruido de formato numérico, pero no puede detectar esos cambios. Úsala solo cuando esos bytes no forman parte del contrato.
+
+Ese trade-off es la razón por la que un golden master es una herramienta de caracterización, no una prueba de corrección.

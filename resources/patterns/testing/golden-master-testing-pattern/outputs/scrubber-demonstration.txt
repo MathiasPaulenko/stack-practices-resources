@@ -1,0 +1,29 @@
+Controlled metadata demonstration, measured 2026-12-29
+Same input, same implementation; only trace_id and generated_at change.
+
+Raw unified diff:
+--- captured
++++ rerun
+@@ -1,6 +1,6 @@
+ INVOICE REPORT
+-trace_id=capture-6f0f0a
+-generated_at=2026-12-29T00:00:00+00:00
++trace_id=verify-91c42d
++generated_at=2026-12-29T01:00:00+00:00
+ customer_type=vip
+ region=latam
+ subtotal=1200.73
+
+After scrub_metadata():
+INVOICE REPORT
+trace_id=<scrubbed>
+generated_at=<scrubbed>
+customer_type=vip
+region=latam
+subtotal=1200.73
+discount=216.13
+tax=157.54
+total=1142.14
+status=review
+
+scrubbed outputs equal: true

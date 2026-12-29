@@ -1,0 +1,348 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-29",
+    "caseCount": 240,
+    "oracleModes": {
+      "raw": "Byte-for-byte stdout equality.",
+      "scrubbed": "Stdout equality after masking trace_id and generated_at.",
+      "business": "Canonical key/value projection that ignores metadata, line order, and numeric formatting but preserves values."
+    },
+    "mutantExecution": "Each mutant is a single-line source transformation of refactored_report.py, imported once and run over the fixed corpus."
+  },
+  "rows": [
+    {
+      "mutation": "baseline-no-mutation",
+      "kind": "control",
+      "description": "Unmodified implementation with the same injected metadata.",
+      "oracles": {
+        "raw": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        },
+        "scrubbed": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        },
+        "business": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        }
+      }
+    },
+    {
+      "mutation": "uncontrolled-metadata-no-mutation",
+      "kind": "noise-control",
+      "description": "Unmodified implementation, but trace_id and generated_at differ between capture and verification.",
+      "oracles": {
+        "raw": {
+          "changedCases": 240,
+          "changedPct": 100.0,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-004",
+            "random-005"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        },
+        "business": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        }
+      }
+    },
+    {
+      "mutation": "rounding-half-even",
+      "kind": "mutation",
+      "description": "Changes half-cent rounding from half-up to Python's half-even rule.",
+      "oracles": {
+        "raw": {
+          "changedCases": 10,
+          "changedPct": 4.17,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-021",
+            "random-101",
+            "rounding-001",
+            "rounding-004",
+            "rounding-005"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 10,
+          "changedPct": 4.17,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-021",
+            "random-101",
+            "rounding-001",
+            "rounding-004",
+            "rounding-005"
+          ]
+        },
+        "business": {
+          "changedCases": 10,
+          "changedPct": 4.17,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-021",
+            "random-101",
+            "rounding-001",
+            "rounding-004",
+            "rounding-005"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "tax-before-discount",
+      "kind": "mutation",
+      "description": "Calculates tax on the subtotal instead of the discounted amount.",
+      "oracles": {
+        "raw": {
+          "changedCases": 118,
+          "changedPct": 49.17,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-005",
+            "random-006"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 118,
+          "changedPct": 49.17,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-005",
+            "random-006"
+          ]
+        },
+        "business": {
+          "changedCases": 118,
+          "changedPct": 49.17,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-005",
+            "random-006"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "vip-discount-cap-removed",
+      "kind": "mutation",
+      "description": "Removes the 18 percent ceiling on VIP discounts.",
+      "oracles": {
+        "raw": {
+          "changedCases": 56,
+          "changedPct": 23.33,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-003",
+            "random-005",
+            "random-006",
+            "random-013"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 56,
+          "changedPct": 23.33,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-003",
+            "random-005",
+            "random-006",
+            "random-013"
+          ]
+        },
+        "business": {
+          "changedCases": 56,
+          "changedPct": 23.33,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-003",
+            "random-005",
+            "random-006",
+            "random-013"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "status-threshold-lowered",
+      "kind": "mutation",
+      "description": "Moves the review threshold from $1,000 to $900.",
+      "oracles": {
+        "raw": {
+          "changedCases": 21,
+          "changedPct": 8.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-006",
+            "random-011",
+            "random-013",
+            "random-025",
+            "random-052"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 21,
+          "changedPct": 8.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-006",
+            "random-011",
+            "random-013",
+            "random-025",
+            "random-052"
+          ]
+        },
+        "business": {
+          "changedCases": 21,
+          "changedPct": 8.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-006",
+            "random-011",
+            "random-013",
+            "random-025",
+            "random-052"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "money-format-three-decimals",
+      "kind": "mutation",
+      "description": "Prints three decimals while preserving the numeric amount.",
+      "oracles": {
+        "raw": {
+          "changedCases": 237,
+          "changedPct": 98.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-004",
+            "random-005"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 237,
+          "changedPct": 98.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-004",
+            "random-005"
+          ]
+        },
+        "business": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        }
+      }
+    },
+    {
+      "mutation": "tax-total-line-order-swapped",
+      "kind": "mutation",
+      "description": "Swaps two output lines without changing their values.",
+      "oracles": {
+        "raw": {
+          "changedCases": 237,
+          "changedPct": 98.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-004",
+            "random-005"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 237,
+          "changedPct": 98.75,
+          "suiteDetected": true,
+          "firstChanged": [
+            "random-001",
+            "random-002",
+            "random-003",
+            "random-004",
+            "random-005"
+          ]
+        },
+        "business": {
+          "changedCases": 0,
+          "changedPct": 0.0,
+          "suiteDetected": false,
+          "firstChanged": []
+        }
+      }
+    },
+    {
+      "mutation": "unknown-customer-copy",
+      "kind": "mutation",
+      "description": "Changes validation copy for an unsupported customer type.",
+      "oracles": {
+        "raw": {
+          "changedCases": 1,
+          "changedPct": 0.42,
+          "suiteDetected": true,
+          "firstChanged": [
+            "edge-unknown-customer"
+          ]
+        },
+        "scrubbed": {
+          "changedCases": 1,
+          "changedPct": 0.42,
+          "suiteDetected": true,
+          "firstChanged": [
+            "edge-unknown-customer"
+          ]
+        },
+        "business": {
+          "changedCases": 1,
+          "changedPct": 0.42,
+          "suiteDetected": true,
+          "firstChanged": [
+            "edge-unknown-customer"
+          ]
+        }
+      }
+    }
+  ],
+  "sha256": "1b867f53de04ab62b8ec06223c19672bc9a76f1298c4c350f26aded24959ceca"
+}

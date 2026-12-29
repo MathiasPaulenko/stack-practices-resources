@@ -1,0 +1,2410 @@
+{
+  "methodology": {
+    "seed": 20261229,
+    "measuredAt": "2026-12-29",
+    "caseCount": 240,
+    "strata": "180 seeded random cases plus 60 boundary cases aimed at rounding, status, cap, and validation branches"
+  },
+  "cases": [
+    {
+      "id": "random-001",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1200.73,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-002",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 991.24,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-003",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1476.65,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-004",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 737.18,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-005",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1479.36,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-006",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1011.83,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-007",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 808.12,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-008",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 911.49,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-009",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 832.62,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-010",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1084.61,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-011",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 802.84,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-012",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 749.77,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-013",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 969.64,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-014",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 604.19,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-015",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 380.65,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-016",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 888.81,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-017",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1255.76,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-018",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 989.81,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-019",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 84.93,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-020",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 898.01,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-021",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 996.25,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-022",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1151.9,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-023",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1268.22,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-024",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 335.92,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-025",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 991.49,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-026",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 378.68,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-027",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 604.76,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-028",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 613.82,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-029",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1207.39,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-030",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1203.62,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-031",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1209.1,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-032",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1026.23,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-033",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 912.36,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-034",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 769.31,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-035",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 619.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-036",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 171.75,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-037",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 440.07,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-038",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 245.09,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-039",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1316.67,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-040",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 639.21,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-041",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 19.8,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-042",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 124.16,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-043",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 1450.14,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-044",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1368.03,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-045",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 884.78,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-046",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1020.27,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-047",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 623.29,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-048",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 133.6,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-049",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 864.34,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-050",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 1036.79,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-051",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 421.09,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-052",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 840.97,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-053",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 370.37,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-054",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 454.43,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-055",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 88.57,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-056",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 728.42,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-057",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 1478.46,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-058",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 258.53,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-059",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 256.61,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-060",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 13.48,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-061",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 577.82,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-062",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 486.11,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-063",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 1059.55,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-064",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 444.37,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-065",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1250.29,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-066",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 932.6,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-067",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 156.01,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-068",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1320.57,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-069",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 475.63,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-070",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 232.36,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-071",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 357.88,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-072",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 423.41,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-073",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 571.8,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-074",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 1030.81,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-075",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 359.99,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-076",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 874.09,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-077",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 300.53,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-078",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1245.78,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-079",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 446.64,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-080",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 546.54,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-081",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1317.42,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-082",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 564.92,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-083",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 947.8,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-084",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 515.19,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-085",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 226.5,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-086",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 27.35,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-087",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 294.73,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-088",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 811.33,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-089",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 471.23,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-090",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 1151.69,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-091",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 884.32,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-092",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 219.59,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-093",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1412.97,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-094",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 114.67,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-095",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 211.23,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-096",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 951.31,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-097",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 1108.02,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-098",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 1063.42,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-099",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1100.06,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-100",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 234.24,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-101",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 1352.1,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-102",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 902.87,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-103",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 165.22,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-104",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 497.33,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-105",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 321.92,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-106",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 658.07,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-107",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 1326.57,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-108",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 258.88,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-109",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 615.54,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-110",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 634.0,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-111",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 365.15,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-112",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 830.27,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-113",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 461.16,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-114",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 558.03,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-115",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 528.84,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-116",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1344.23,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-117",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1060.28,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-118",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1440.31,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-119",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 907.37,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-120",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 454.42,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-121",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 574.98,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-122",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 4.09,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-123",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 23.46,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-124",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 744.41,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-125",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 95.62,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-126",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 598.63,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-127",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 340.94,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-128",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 1089.11,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-129",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1375.66,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-130",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 68.08,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-131",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 974.58,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-132",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 930.62,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-133",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 1311.36,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-134",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 288.48,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-135",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1399.51,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-136",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 988.19,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-137",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 442.96,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-138",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 607.51,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-139",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 526.11,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-140",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1105.27,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-141",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 891.78,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-142",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 825.84,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-143",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 976.1,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-144",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 212.25,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-145",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 914.06,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-146",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 590.09,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-147",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 527.12,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-148",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 715.46,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-149",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 648.91,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-150",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 211.96,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-151",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 458.96,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-152",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 344.22,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-153",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 691.23,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-154",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 552.46,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-155",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 876.55,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-156",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 134.95,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-157",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1062.75,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-158",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1396.7,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-159",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 370.26,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-160",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 317.79,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-161",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 173.29,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-162",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1090.16,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-163",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 235.23,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-164",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 540.39,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-165",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1067.05,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-166",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 731.47,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-167",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 1003.53,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-168",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 603.61,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-169",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "eu",
+        "subtotal": 90.33,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-170",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1313.13,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-171",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 62.72,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-172",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 1274.31,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-173",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "latam",
+        "subtotal": 1260.74,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-174",
+      "stratum": "random",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 810.08,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-175",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 710.22,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-176",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 796.77,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-177",
+      "stratum": "random",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 694.84,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-178",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 158.6,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "random-179",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 699.39,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "random-180",
+      "stratum": "random",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 1010.19,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-001",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 100.1,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "rounding-002",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 100.1,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "rounding-003",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 200.3,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-004",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 200.3,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-005",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 40.1,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-006",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 40.1,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-007",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 60.3,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "rounding-008",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 60.3,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "rounding-009",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 80.5,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-010",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 80.5,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-011",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "premium",
+        "region": "eu",
+        "subtotal": 120.7,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "rounding-012",
+      "stratum": "rounding",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 120.7,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-013",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 890.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-014",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 890.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-015",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 900.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-016",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 900.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-017",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 920.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-018",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 920.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-019",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 950.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-020",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 950.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-021",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 980.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-022",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 980.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-023",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 1000.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-024",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 1000.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-025",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 1010.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "threshold-026",
+      "stratum": "status-threshold",
+      "input": {
+        "customer_type": "premium",
+        "region": "us",
+        "subtotal": 1010.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-027",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 500.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-028",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 500.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-029",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 500.0,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "vip-cap-030",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 750.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-031",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 750.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-032",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 750.0,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "vip-cap-033",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "us",
+        "subtotal": 1200.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-034",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "eu",
+        "subtotal": 1200.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "vip-cap-035",
+      "stratum": "vip-discount-cap",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 1200.0,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "edge-zero",
+      "stratum": "edge",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 0.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "edge-negative",
+      "stratum": "edge",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": -1.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "edge-unknown-customer",
+      "stratum": "edge",
+      "input": {
+        "customer_type": "enterprise",
+        "region": "us",
+        "subtotal": 100.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "edge-unknown-region",
+      "stratum": "edge",
+      "input": {
+        "customer_type": "standard",
+        "region": "apac",
+        "subtotal": 100.0,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "edge-cent-half-up",
+      "stratum": "edge",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 0.005,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "edge-cent-half-down",
+      "stratum": "edge",
+      "input": {
+        "customer_type": "standard",
+        "region": "us",
+        "subtotal": 0.004,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-042",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 633.14,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-043",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 636.31,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-044",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 639.48,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "boundary-045",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 642.65,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-046",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 645.8199999999999,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-047",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 648.99,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-048",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 652.16,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "boundary-049",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 655.3299999999999,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-050",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 658.5,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-051",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 661.67,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-052",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 664.84,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "boundary-053",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 668.01,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-054",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 671.1800000000001,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-055",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 674.35,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-056",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 677.52,
+        "tax_exempt": true
+      }
+    },
+    {
+      "id": "boundary-057",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 680.69,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-058",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 683.86,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-059",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "vip",
+        "region": "latam",
+        "subtotal": 687.03,
+        "tax_exempt": false
+      }
+    },
+    {
+      "id": "boundary-060",
+      "stratum": "boundary-fill",
+      "input": {
+        "customer_type": "premium",
+        "region": "latam",
+        "subtotal": 690.2,
+        "tax_exempt": true
+      }
+    }
+  ]
+}

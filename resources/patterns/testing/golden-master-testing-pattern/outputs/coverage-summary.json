@@ -1,0 +1,33 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-29",
+    "coverageVersion": "7.17.3",
+    "caseCount": 240,
+    "scope": "refactored_report.py exercised through render_report for every corpus case; branch coverage enabled"
+  },
+  "linePct": 100.0,
+  "branchPct": 92.85714285714286,
+  "coveredLines": 50,
+  "missingLines": 0,
+  "coveredBranches": 13,
+  "missingBranches": 1,
+  "missingLineNumbers": [],
+  "missingBranchLines": [
+    [
+      69,
+      74
+    ]
+  ],
+  "functionBranches": {
+    "calculate_cents": {
+      "coveredBranches": 10,
+      "missingBranches": 0,
+      "branchPct": 100.0
+    },
+    "render_report": {
+      "coveredBranches": 3,
+      "missingBranches": 1,
+      "branchPct": 75.0
+    }
+  }
+}
