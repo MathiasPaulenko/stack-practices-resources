@@ -13,6 +13,7 @@ This is not a collection of example YAML. It is the reproducible laboratory behi
 | Commit-to-converge | `run_drills.py` | Seconds from `git push` to the new version running |
 | Rollback | `run_drills.py` | What a readiness-broken release does, and how fast `git revert` recovers |
 | Secrets | `run_secrets_drill.py` | Flux SOPS decryption end to end, and where plaintext lives in Argo CD |
+| Evidence capture | `capture_secret_transcripts.py`, `capture_argocd_ui.py` | The plaintext canary visible in Redis, and the UI during same-SHA suppression |
 
 The measured dataset is versioned in [`lab/results/`](lab/results/): raw CSV/JSON, controller log transcripts, methodology and versions. Nothing in the guide is a claim without a file behind it.
 
@@ -79,8 +80,8 @@ lab/
   sops-tools/          age+sops tooling image for the secrets drill
   desired-state/       initial gitops repository content (both controllers)
   controllers/         argocd Application / flux GitRepository+Kustomization templates
-  scripts/             setup / run_drills / run_secrets_drill / render_figures / teardown
-  results/             measured dataset, transcripts, methodology (versioned)
+  scripts/             setup / drills / capture / render_figures / teardown
+  results/             measured dataset, transcripts, UI captures, methodology (versioned)
   .work/               generated: state repo clone, binaries (gitignored)
 ```
 

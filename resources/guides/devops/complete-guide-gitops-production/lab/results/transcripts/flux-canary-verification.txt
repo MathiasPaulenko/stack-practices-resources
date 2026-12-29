@@ -1,0 +1,11 @@
+# flux side: ciphertext in git, plaintext in the cluster - end to end
+# captured 2026-12-29 by capture_secret_transcripts.py against the live lab
+
+$ kubectl get secret api-canary -n gitops-flux -o jsonpath={.data.token}
+Y2FuYXJ5LWZsdXgtc29wcy1sYWItdmFsdWU=
+
+# base64-decoded:
+canary-flux-sops-lab-value
+
+# matches the canary encrypted in git: True
+# the encrypted file as committed is versioned in flux-secret-encrypted.yaml

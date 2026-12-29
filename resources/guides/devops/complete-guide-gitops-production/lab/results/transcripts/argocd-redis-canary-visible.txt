@@ -1,0 +1,15 @@
+# argocd-redis manifest cache, decompressed - plaintext canary visible
+# captured 2026-12-29 by capture_secret_transcripts.py against the live lab
+# context: the redis pod had restarted minutes earlier with the Docker host;
+# the repo-server re-generated the manifest cache from git on its own,
+# canary included - eviction is not a mitigation
+
+keys scanned in redis: 6
+manifest cache entries containing the plaintext canary: 1
+
+key: mfst|annotation:app.kubernetes.io/instance|gitops-demo|1069a89b3722645fb4e80a317be5d9b14446e79d|gitops-argo|2005791593|nil|1.8.3.gz
+stored size: 765 bytes, gzip-compressed: True
+
+decompressed payload, excerpt around the canary:
+
+.io/tracking-id\":\"gitops-demo:/Secret:gitops-argo/api-canary\"},\"name\":\"api-canary\",\"namespace\":\"gitops-argo\"},\"stringData\":{\"note\":\"plaintext in git - the anti-pattern, committed on purpose\",\"token\":\"canary-argocd-plaintext-lab-value\"}}","{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{\"arg

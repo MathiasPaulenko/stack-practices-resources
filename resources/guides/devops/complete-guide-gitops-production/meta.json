@@ -31,6 +31,7 @@
     "lab/scripts/run_secrets_drill.py",
     "lab/scripts/render_figures.py",
     "lab/scripts/teardown_lab.py",
+    "lab/scripts/collect_methodology.py",
     "lab/scripts/lab_common.py",
     "lab/controllers/argocd-application.tpl.yaml",
     "lab/controllers/flux-objects.tpl.yaml",
@@ -41,6 +42,8 @@
     "lab/results/drift-repeated-mutations.csv",
     "lab/results/commit-to-converge.csv",
     "lab/results/rollback-timeline.json",
-    "lab/results/secrets-evidence.json"
+    "lab/results/secrets-evidence.json",
+    "lab/scripts/capture_secret_transcripts.py",
+    "lab/scripts/capture_argocd_ui.py"
   ]
 }
