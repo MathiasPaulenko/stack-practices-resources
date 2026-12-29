@@ -89,11 +89,17 @@ def compare_outputs(baseline_cases: list[dict], candidate_outputs: dict[str, str
             for case in baseline_cases
             if not outputs_match(case["output"], candidate_outputs[case["id"]], mode)
         ]
+        changed_set = set(changed)
+        strata = {}
+        for case in baseline_cases:
+            if case["id"] in changed_set:
+                strata[case["stratum"]] = strata.get(case["stratum"], 0) + 1
         result[mode] = {
             "changedCases": len(changed),
             "changedPct": round(len(changed) / len(baseline_cases) * 100, 2),
             "suiteDetected": bool(changed),
             "firstChanged": changed[:5],
+            "changedByStratum": strata,
         }
     return result
 

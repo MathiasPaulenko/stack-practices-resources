@@ -65,3 +65,10 @@ def test_mutation_matrix_control_rows_match_expected_oracle_behavior():
     formatting = rows["money-format-three-decimals"]["oracles"]
     assert formatting["scrubbed"]["changedPct"] == 98.75
     assert formatting["business"]["changedCases"] == 0
+
+    threshold = rows["status-threshold-lowered"]["oracles"]
+    assert threshold["business"]["changedByStratum"] == {
+        "random": 12,
+        "status-threshold": 8,
+        "vip-discount-cap": 1,
+    }

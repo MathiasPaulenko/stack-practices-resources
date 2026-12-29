@@ -19,19 +19,22 @@
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         },
         "scrubbed": {
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         },
         "business": {
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         }
       }
     },
@@ -50,19 +53,29 @@
             "random-003",
             "random-004",
             "random-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 180,
+            "rounding": 12,
+            "status-threshold": 14,
+            "vip-discount-cap": 9,
+            "edge": 6,
+            "boundary-fill": 19
+          }
         },
         "scrubbed": {
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         },
         "business": {
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         }
       }
     },
@@ -81,7 +94,13 @@
             "rounding-001",
             "rounding-004",
             "rounding-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 2,
+            "rounding": 6,
+            "edge": 1,
+            "boundary-fill": 1
+          }
         },
         "scrubbed": {
           "changedCases": 10,
@@ -93,7 +112,13 @@
             "rounding-001",
             "rounding-004",
             "rounding-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 2,
+            "rounding": 6,
+            "edge": 1,
+            "boundary-fill": 1
+          }
         },
         "business": {
           "changedCases": 10,
@@ -105,7 +130,13 @@
             "rounding-001",
             "rounding-004",
             "rounding-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 2,
+            "rounding": 6,
+            "edge": 1,
+            "boundary-fill": 1
+          }
         }
       }
     },
@@ -124,7 +155,14 @@
             "random-003",
             "random-005",
             "random-006"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 83,
+            "rounding": 8,
+            "status-threshold": 7,
+            "vip-discount-cap": 6,
+            "boundary-fill": 14
+          }
         },
         "scrubbed": {
           "changedCases": 118,
@@ -136,7 +174,14 @@
             "random-003",
             "random-005",
             "random-006"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 83,
+            "rounding": 8,
+            "status-threshold": 7,
+            "vip-discount-cap": 6,
+            "boundary-fill": 14
+          }
         },
         "business": {
           "changedCases": 118,
@@ -148,7 +193,14 @@
             "random-003",
             "random-005",
             "random-006"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 83,
+            "rounding": 8,
+            "status-threshold": 7,
+            "vip-discount-cap": 6,
+            "boundary-fill": 14
+          }
         }
       }
     },
@@ -167,7 +219,12 @@
             "random-005",
             "random-006",
             "random-013"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 38,
+            "vip-discount-cap": 9,
+            "boundary-fill": 9
+          }
         },
         "scrubbed": {
           "changedCases": 56,
@@ -179,7 +236,12 @@
             "random-005",
             "random-006",
             "random-013"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 38,
+            "vip-discount-cap": 9,
+            "boundary-fill": 9
+          }
         },
         "business": {
           "changedCases": 56,
@@ -191,7 +253,12 @@
             "random-005",
             "random-006",
             "random-013"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 38,
+            "vip-discount-cap": 9,
+            "boundary-fill": 9
+          }
         }
       }
     },
@@ -210,7 +277,12 @@
             "random-013",
             "random-025",
             "random-052"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 12,
+            "status-threshold": 8,
+            "vip-discount-cap": 1
+          }
         },
         "scrubbed": {
           "changedCases": 21,
@@ -222,7 +294,12 @@
             "random-013",
             "random-025",
             "random-052"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 12,
+            "status-threshold": 8,
+            "vip-discount-cap": 1
+          }
         },
         "business": {
           "changedCases": 21,
@@ -234,7 +311,12 @@
             "random-013",
             "random-025",
             "random-052"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 12,
+            "status-threshold": 8,
+            "vip-discount-cap": 1
+          }
         }
       }
     },
@@ -253,7 +335,15 @@
             "random-003",
             "random-004",
             "random-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 180,
+            "rounding": 12,
+            "status-threshold": 14,
+            "vip-discount-cap": 9,
+            "edge": 3,
+            "boundary-fill": 19
+          }
         },
         "scrubbed": {
           "changedCases": 237,
@@ -265,13 +355,22 @@
             "random-003",
             "random-004",
             "random-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 180,
+            "rounding": 12,
+            "status-threshold": 14,
+            "vip-discount-cap": 9,
+            "edge": 3,
+            "boundary-fill": 19
+          }
         },
         "business": {
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         }
       }
     },
@@ -290,7 +389,15 @@
             "random-003",
             "random-004",
             "random-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 180,
+            "rounding": 12,
+            "status-threshold": 14,
+            "vip-discount-cap": 9,
+            "edge": 3,
+            "boundary-fill": 19
+          }
         },
         "scrubbed": {
           "changedCases": 237,
@@ -302,13 +409,22 @@
             "random-003",
             "random-004",
             "random-005"
-          ]
+          ],
+          "changedByStratum": {
+            "random": 180,
+            "rounding": 12,
+            "status-threshold": 14,
+            "vip-discount-cap": 9,
+            "edge": 3,
+            "boundary-fill": 19
+          }
         },
         "business": {
           "changedCases": 0,
           "changedPct": 0.0,
           "suiteDetected": false,
-          "firstChanged": []
+          "firstChanged": [],
+          "changedByStratum": {}
         }
       }
     },
@@ -323,7 +439,10 @@
           "suiteDetected": true,
           "firstChanged": [
             "edge-unknown-customer"
-          ]
+          ],
+          "changedByStratum": {
+            "edge": 1
+          }
         },
         "scrubbed": {
           "changedCases": 1,
@@ -331,7 +450,10 @@
           "suiteDetected": true,
           "firstChanged": [
             "edge-unknown-customer"
-          ]
+          ],
+          "changedByStratum": {
+            "edge": 1
+          }
         },
         "business": {
           "changedCases": 1,
@@ -339,10 +461,13 @@
           "suiteDetected": true,
           "firstChanged": [
             "edge-unknown-customer"
-          ]
+          ],
+          "changedByStratum": {
+            "edge": 1
+          }
         }
       }
     }
   ],
-  "sha256": "1b867f53de04ab62b8ec06223c19672bc9a76f1298c4c350f26aded24959ceca"
+  "sha256": "7932c757aeb64df7bd9e2fa647039e84fd86abe8e0c916868d5ce9d499640316"
 }
