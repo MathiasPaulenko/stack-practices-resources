@@ -29,8 +29,8 @@ Para reproducirlo:
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse \
-  https://github.com/MathiasPaulenko/stack-practices-resources.git
-cd stack-practices-resources
+  https://github.com/MathiasPaulenko/stack-practices-resources.git companion
+cd companion
 git sparse-checkout set resources/guides/architecture/monolith-to-microservices-migration-guide
 cd resources/guides/architecture/monolith-to-microservices-migration-guide
 python -m pip install -r requirements.txt
