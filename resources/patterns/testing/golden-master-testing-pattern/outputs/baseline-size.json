@@ -2,15 +2,16 @@
   "methodology": {
     "measuredAt": "2026-12-29",
     "caseCount": 240,
-    "note": "Sizes are UTF-8 JSON payloads with the same inputs and indentation; only the oracle representation changes."
+    "note": "Sizes are UTF-8 JSON payloads with identical case metadata and indentation; only the oracle representation changes."
   },
-  "fullOutputBytes": 123961,
-  "hashOnlyBytes": 58698,
-  "scrubbedOutputBytes": 84057,
-  "businessProjectionBytes": 97366,
-  "businessHashBytes": 58698,
-  "hashVsFullReductionPct": 52.65,
-  "businessVsFullReductionPct": 21.45,
-  "businessHashVsFullReductionPct": 52.65,
-  "sha256": "1da7737110b1a8024790e100192075968841e1d146c6d8f37eeb092f4263eeab"
+  "fullOutputBytes": 103577,
+  "hashOnlyBytes": 70538,
+  "scrubbedOutputBytes": 95897,
+  "businessProjectionBytes": 113490,
+  "businessHashBytes": 70538,
+  "hashVsFullReductionPct": 31.9,
+  "scrubbedVsFullReductionPct": 7.41,
+  "businessVsFullReductionPct": -9.57,
+  "businessHashVsFullReductionPct": 31.9,
+  "sha256": "045371671724c8e46c5101e616dabf3b130591301f073d02038d00a7eddc42b1"
 }
