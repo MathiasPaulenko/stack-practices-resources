@@ -1,0 +1,10 @@
+golden-master$ python golden_master.py capture inputs.txt baseline.tsv -- python original.py
+captured 3 cases
+golden-master$ python golden_master.py verify inputs.txt baseline.tsv -- python original.py
+verified 3 cases
+golden-master$ python golden_master.py verify inputs.txt baseline.tsv -- python mutant.py
+invoice subtotal 100.10: expected 391e287bdd6714e4e9ae894fb3584b55d0b0d81ff4639b49dc7197f07b24ea60, got 171a72d840ff50d78d26cdd3ed9d5163f62d361c0b44d4e013362e1aeb3558b4
+vip customer in eu: expected 2f1422af6c49a75740aeb184153d9b804419ba66cee3905491064406baf40d89, got 3ccff75fc896d70a1599274e1554a3b8648fbfa480c6b76f25c5dce001970a01
+zero discount edge case: expected 10bc9ad8ec9d1e6260fd02cd0a7f571832b5c2e6ac28e02d81033e6d2ef1ebd7, got 6082f1315dfdfa965cc4304ef7fd9a237a3f57f93bc5af41f9eafe20740be0fa
+golden-master$ echo verify_exit=$?
+verify_exit=1

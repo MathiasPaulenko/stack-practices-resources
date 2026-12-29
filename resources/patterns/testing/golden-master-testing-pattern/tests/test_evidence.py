@@ -35,24 +35,20 @@ def test_stratum_heatmap_svgs_are_localized_and_parseable():
         assert "9/9" in path.read_text(encoding="utf-8")
 
 
-def test_capture_verify_video_source_and_outputs_exist():
-    tape = (ROOT / "scripts" / "capture-verify-demo.tape").read_text(encoding="utf-8")
-    assert "python golden_master.py capture inputs.txt baseline.tsv -- python original.py" in tape
-    assert "python golden_master.py verify inputs.txt baseline.tsv -- python mutant.py" in tape
-    assert "expected 391e" not in tape
-
-    video = ROOT / "outputs" / "golden-master-capture-verify.mp4"
-    poster = ROOT / "outputs" / "golden-master-capture-verify-poster.webp"
-    screenshot = ROOT / "outputs" / "golden-master-capture-verify.png"
-    assert video.stat().st_size > 20_000
-    assert poster.stat().st_size > 5_000
-    assert screenshot.stat().st_size > 5_000
+def test_capture_verify_transcript_is_real_terminal_evidence():
+    transcript = (ROOT / "outputs" / "capture-verify-transcript.txt").read_text(encoding="utf-8")
+    assert "python golden_master.py capture inputs.txt baseline.tsv -- python original.py" in transcript
+    assert "python golden_master.py verify inputs.txt baseline.tsv -- python mutant.py" in transcript
+    assert "captured 3 cases" in transcript
+    assert "verified 3 cases" in transcript
+    assert transcript.count("expected ") == 3
+    assert transcript.endswith("verify_exit=1\n")
 
 
-def test_capture_verify_visual_scenario_still_discriminates():
+def test_capture_verify_transcript_scenario_still_discriminates():
     spec = importlib.util.spec_from_file_location(
-        "render_capture_verify_demo",
-        ROOT / "scripts" / "render_capture_verify_demo.py",
+        "demonstrate_capture_verify",
+        ROOT / "demonstrate_capture_verify.py",
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -60,4 +56,4 @@ def test_capture_verify_visual_scenario_still_discriminates():
         module.prepare_workdir()
         module.validate_scenario()
     finally:
-        shutil.rmtree(ROOT / ".visual-work", ignore_errors=True)
+        shutil.rmtree(ROOT / ".capture-verify-work", ignore_errors=True)

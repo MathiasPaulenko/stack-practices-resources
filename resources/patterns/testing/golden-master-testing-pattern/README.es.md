@@ -12,7 +12,7 @@ Este repositorio no es una demo de calculadora. Es un laboratorio pequeño de ca
 - Con el código sin cambiar pero con `trace_id`/`generated_at` distintos, el oráculo raw cambia el 100% de los casos; los oráculos depurado y de negocio cambian 0%.
 - Las mutaciones semánticas son detectadas por los dos oráculos útiles. Las mutaciones de formato y orden cambian el 98,75% de los casos con texto depurado, pero 0% con la proyección de negocio: ese es exactamente el punto ciego que crea un printer canónico.
 - `outputs/stratum-detection.json` proyecta las detecciones del oráculo de negocio sobre los estratos de entrada, así la tabla del corpus se contrasta con impactos medidos y no con buenas intenciones.
-- `outputs/golden-master-capture-verify.mp4` graba el harness mínimo verbatim capturando tres casos, pasando con el objetivo intacto y fallando contra el objetivo mutado con exit 1.
+- `outputs/capture-verify-transcript.txt` registra el harness mínimo verbatim capturando tres casos, pasando con el objetivo intacto y fallando contra el objetivo mutado con exit 1.
 
 La matriz medida está en `outputs/mutation-matrix.json` y `outputs/mutation-matrix.md`. Los SVG de oráculos los genera `scripts/render_oracle_chart.py`; los heatmaps por estrato y el JSON de celdas los genera `scripts/render_stratum_heatmap.py`.
 
@@ -31,14 +31,13 @@ La matriz medida está en `outputs/mutation-matrix.json` y `outputs/mutation-mat
 | `measure_coverage.py` | Mide el alcance del corpus con coverage.py en modo branch |
 | `measure_baseline_size.py` | Compara tamaños de línea base completa, depurada, hash-only y proyección |
 | `demonstrate_scrubber.py` | Produce un diff estable que muestra el ruido de metadatos volátiles |
+| `demonstrate_capture_verify.py` | Ejecuta el harness mínimo contra un mutante desechable y escribe la transcripción estática de terminal |
 | `examples/golden_master.py` | Harness mínimo con hash en Python, embebido verbatim en el artículo |
 | `examples/golden-master.js` | Harness mínimo con hash en JavaScript, embebido verbatim en el artículo |
 | `examples/GoldenMaster.java` | Harness mínimo con hash en Java, embebido verbatim en el artículo |
 | `scripts/render_oracle_chart.py` | Renderiza los SVG de sensibilidad del oráculo desde la matriz medida |
 | `scripts/render_stratum_heatmap.py` | Deriva los datos de detección por estrato y renderiza los heatmaps localizados |
-| `scripts/capture-verify-demo.tape` | Guión VHS de la grabación real captura/acierto/fallo en terminal |
-| `scripts/render_capture_verify_demo.py` | Prepara la mutación desechable del objetivo, renderiza el vídeo VHS y valida el resultado |
-| `tests/` | Suite pytest para corpus, oráculos, mutaciones, ejemplos y evidencia visual |
+| `tests/` | Suite pytest para corpus, oráculos, mutaciones, ejemplos y evidencia generada |
 | `outputs/` | Mediciones, gráficos, evidencia de terminal y salida de tests versionados |
 
 ## Reproducir
@@ -52,11 +51,12 @@ python run_mutation_matrix.py
 python measure_coverage.py
 python measure_baseline_size.py
 python demonstrate_scrubber.py
+python demonstrate_capture_verify.py
 python scripts/render_oracle_chart.py
 python scripts/render_stratum_heatmap.py
 ```
 
-La ejecución de tests ejercita los harness de Python, JavaScript y Java. Compila `examples/GoldenMaster.java` en un directorio temporal dentro de este recurso y lo borra después. Para regenerar también la evidencia de terminal, instala VHS 2+ y ffmpeg, y ejecuta `python scripts/render_capture_verify_demo.py`.
+La ejecución de tests ejercita los harness de Python, JavaScript y Java. Compila `examples/GoldenMaster.java` en un directorio temporal dentro de este recurso y lo borra después.
 
 ## Recrear la línea base
 
