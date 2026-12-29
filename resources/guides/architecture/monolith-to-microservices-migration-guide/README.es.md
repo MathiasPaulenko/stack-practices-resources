@@ -11,10 +11,10 @@ un monolito open source real.
 ### 1. Un análisis de seams reproducible sobre NetBox
 
 `analysis/analyze_netbox_seams.py` lee NetBox en el commit pineado
-`d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1` y mide la ventana de doce meses
+`f0c1444a0e4d820a9e6805bbb766aed3d6fcda20` y mide la ventana de doce meses
 que termina el 2026-12-29:
 
-- 1.628 commits en la ventana del repositorio completo;
+- 1.630 commits en la ventana del repositorio completo;
 - 583 edges contados de imports estáticos entre módulos;
 - 83 edges contados de relaciones de modelos Django entre módulos;
 - siete módulos de dominio puntuados como candidatos de extracción;
@@ -30,7 +30,7 @@ Para reproducirlo:
 ```bash
 git clone --filter=blob:none --single-branch --branch main \
   https://github.com/netbox-community/netbox.git .cache/netbox
-git -C .cache/netbox checkout d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1
+git -C .cache/netbox checkout f0c1444a0e4d820a9e6805bbb766aed3d6fcda20
 python analysis/analyze_netbox_seams.py --repo .cache/netbox --out results
 python analysis/render_figures.py
 ```

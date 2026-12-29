@@ -236,6 +236,7 @@ def read_churn(repo: Path, since: str, modules: set[str]) -> tuple[dict[str, Cou
         errors="replace",
     )
     stats = {module: Counter() for module in modules}
+    distinct_files = {module: set() for module in modules}
     current_hash: str | None = None
     current_files: set[str] = set()
     total_commits = 0
@@ -256,7 +257,7 @@ def read_churn(repo: Path, since: str, modules: set[str]) -> tuple[dict[str, Cou
             touched[module].add(file_name)
         for module, files in touched.items():
             stats[module]["churn_commits_12m"] += 1
-            stats[module]["churn_files_12m"] += len(files)
+            distinct_files[module].update(files)
 
     for line in output.splitlines():
         if line.startswith("--COMMIT--"):
@@ -266,6 +267,8 @@ def read_churn(repo: Path, since: str, modules: set[str]) -> tuple[dict[str, Cou
         elif line.strip():
             current_files.add(line.strip())
     flush()
+    for module, files in distinct_files.items():
+        stats[module]["churn_files_12m"] = len(files)
     return stats, total_commits
 
 

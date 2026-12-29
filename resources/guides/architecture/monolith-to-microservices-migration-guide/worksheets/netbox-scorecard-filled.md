@@ -8,13 +8,13 @@ NetBox project should split itself into services.
 
 | Module | Business capability | Owner team | Change pressure evidence | Data owner today | Known consumers |
 |---|---|---|---|---|---|
-| circuits | network providers, circuits, terminations | not applicable — public project | 66 commits / 141 files in window | circuits models | dcim, ipam, tenancy-dependent UI/filter flows |
-| dcim | physical devices, racks, sites, cables | not applicable — public project | 362 / 1096 | dcim models | nearly every infrastructure-facing module |
-| ipam | prefixes, addresses, ranges, VLANs, VRFs | not applicable — public project | 142 / 383 | ipam models | dcim, virtualization, circuits, vpn |
-| tenancy | tenant ownership | not applicable — public project | 34 / 81 | tenancy models | broad incoming use across domains |
-| virtualization | clusters, virtual machines, interfaces | not applicable — public project | 83 / 201 | virtualization models | dcim, ipam, tenancy |
-| vpn | IKE/IPSec, tunnels, L2VPN | not applicable — public project | 44 / 82 | vpn models | ipam, tenancy, dcim |
-| wireless | wireless LANs and links | not applicable — public project | 45 / 80 | wireless models | dcim, tenancy |
+| circuits | network providers, circuits, terminations | not applicable — public project | 66 commits / 38 files in window | circuits models | dcim, ipam, tenancy-dependent UI/filter flows |
+| dcim | physical devices, racks, sites, cables | not applicable — public project | 362 / 97 | dcim models | nearly every infrastructure-facing module |
+| ipam | prefixes, addresses, ranges, VLANs, VRFs | not applicable — public project | 142 / 72 | ipam models | dcim, virtualization, circuits, vpn |
+| tenancy | tenant ownership | not applicable — public project | 34 / 32 | tenancy models | broad incoming use across domains |
+| virtualization | clusters, virtual machines, interfaces | not applicable — public project | 83 / 36 | virtualization models | dcim, ipam, tenancy |
+| vpn | IKE/IPSec, tunnels, L2VPN | not applicable — public project | 44 / 30 | vpn models | ipam, tenancy, dcim |
+| wireless | wireless LANs and links | not applicable — public project | 45 / 30 | wireless models | dcim, tenancy |
 
 ## Measured signals
 

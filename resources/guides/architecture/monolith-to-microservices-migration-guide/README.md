@@ -11,10 +11,10 @@ open-source monolith.
 ### 1. A reproducible seam analysis of NetBox
 
 `analysis/analyze_netbox_seams.py` reads NetBox at pinned commit
-`d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1` and measures the twelve-month
+`f0c1444a0e4d820a9e6805bbb766aed3d6fcda20` and measures the twelve-month
 window ending 2026-12-29:
 
-- 1,628 commits in the repository-wide window;
+- 1,630 commits in the repository-wide window;
 - 583 counted cross-module static import edges;
 - 83 counted cross-module Django model relationship edges;
 - seven domain modules scored as extraction candidates;
@@ -30,7 +30,7 @@ Reproduce it:
 ```bash
 git clone --filter=blob:none --single-branch --branch main \
   https://github.com/netbox-community/netbox.git .cache/netbox
-git -C .cache/netbox checkout d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1
+git -C .cache/netbox checkout f0c1444a0e4d820a9e6805bbb766aed3d6fcda20
 python analysis/analyze_netbox_seams.py --repo .cache/netbox --out results
 python analysis/render_figures.py
 ```

@@ -6,7 +6,7 @@
 cross-module import edges and 10 cross-module data edges. The sample covers
 the whole measured module graph, including platform modules; it is not
 limited to candidate-to-candidate pairs. The sample was reviewed manually
-against NetBox commit `d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1`.
+against NetBox commit `f0c1444a0e4d820a9e6805bbb766aed3d6fcda20`.
 
 Result:
 

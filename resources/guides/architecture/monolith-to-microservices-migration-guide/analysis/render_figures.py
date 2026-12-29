@@ -44,6 +44,7 @@ plt.rcParams.update({
     "ytick.color": MUTED,
     "figure.facecolor": "white",
     "axes.facecolor": CARD,
+    "svg.hashsalt": "netbox-seams-20261229",
 })
 
 LABELS = {
@@ -310,7 +311,7 @@ def main():
                 mobile_suffix = "-mobile" if mobile else ""
                 lang_suffix = ".es" if lang == "es" else ""
                 name = f"{figure_id}{mobile_suffix}{lang_suffix}.svg"
-                fig.savefig(FIGURES / name, format="svg", bbox_inches="tight")
+                fig.savefig(FIGURES / name, format="svg", bbox_inches="tight", metadata={"Date": None})
                 plt.close(fig)
                 written.append(name)
     print("\n".join(written))

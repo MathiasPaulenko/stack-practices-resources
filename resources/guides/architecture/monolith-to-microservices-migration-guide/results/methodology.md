@@ -4,8 +4,8 @@
 
 The dataset is a static and historical reading of
 [`netbox-community/netbox`](https://github.com/netbox-community/netbox)
-at commit `d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1` (HEAD commit date:
-2026-12-24). The measurement window is 2025-12-29 through 2026-12-29.
+at commit `f0c1444a0e4d820a9e6805bbb766aed3d6fcda20` (HEAD commit date:
+2026-12-29). The measurement window is 2025-12-29 through 2026-12-29.
 Because the commit and cutoff are pinned, re-running the scripts reproduces
 this historical measurement instead of moving it forward.
 
@@ -18,7 +18,7 @@ not evidence that NetBox itself should be decomposed.
 ```bash
 git clone --filter=blob:none --single-branch --branch main \
   https://github.com/netbox-community/netbox.git .cache/netbox
-git -C .cache/netbox checkout d0ccb7fe26ce1ce9397ea8c2a02857287a751dd1
+git -C .cache/netbox checkout f0c1444a0e4d820a9e6805bbb766aed3d6fcda20
 python analysis/analyze_netbox_seams.py --repo .cache/netbox --out results
 python analysis/render_figures.py
 ```
