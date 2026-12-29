@@ -48,7 +48,9 @@ Blocking examples:
 ## 4. Score the debate
 
 Within one codebase, convert each measured signal to a percentile across the
-candidate set.
+candidate set. Use the midrank percentile for ties: items with the same value
+share the average zero-based rank, then calculate `(mean rank + 1) / (number
+of candidates + 1)`.
 
 ```text
 friction = 0.50 × data-coupling percentile

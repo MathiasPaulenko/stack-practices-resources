@@ -117,10 +117,11 @@ Only the seven domain candidates receive scores.
   percentile + 0.20 × (1 - cohesion ratio)`.
 - **Priority**: `100 × sqrt(pressure × (1 - friction))`.
 
-The geometric mean is intentional: a candidate with high churn but severe
-coupling, or low coupling but little operational pain, should not outrank a
-balanced candidate by accident. The output is a screening aid for a design
-discussion, not an oracle.
+Percentiles use midrank so ties reproduce exactly: items with the same value
+share the average zero-based rank, and the percentile is
+`(mean rank + 1) / (number of candidates + 1)`. The geometric mean is
+intentional: priority falls toward zero when either pressure or ease is low.
+The output is a screening aid for a design discussion, not an oracle.
 
 `netbox-sensitivity.csv` reruns the score with each friction weight raised
 20% and renormalized, plus equal weights. Circuits stays first in all five
