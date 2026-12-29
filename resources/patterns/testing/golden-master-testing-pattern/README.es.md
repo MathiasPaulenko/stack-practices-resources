@@ -25,7 +25,7 @@ La matriz medida está en `outputs/mutation-matrix.json` y `outputs/mutation-mat
 | `golden_master.py` | Harness de captura/verificación de stdout completo para el CLI de facturas |
 | `golden_master.json` | Línea base capturada: input, stdout y SHA-256 de 240 casos |
 | `oracle.py` | Modos de comparación raw, texto depurado y proyección de negocio |
-| `run_mutation_matrix.py` | Aplica mutaciones de una línea y mide la sensibilidad de cada oráculo |
+| `run_mutation_matrix.py` | Aplica mutaciones pequeñas y localizadas, y mide la sensibilidad de cada oráculo |
 | `measure_coverage.py` | Mide el alcance del corpus con coverage.py en modo branch |
 | `measure_baseline_size.py` | Compara tamaños de línea base completa, depurada, hash-only y proyección |
 | `demonstrate_scrubber.py` | Produce un diff estable que muestra el ruido de metadatos volátiles |

@@ -167,7 +167,7 @@ def payload(rows: list[dict]) -> dict:
                 "scrubbed": "Stdout equality after masking trace_id and generated_at.",
                 "business": "Canonical key/value projection that ignores metadata, line order, and numeric formatting but preserves values.",
             },
-            "mutantExecution": "Each mutant is a single-line source transformation of refactored_report.py, imported once and run over the fixed corpus.",
+            "mutantExecution": "Each mutant is a small localized source transformation of refactored_report.py, imported once and run over the fixed corpus.",
         },
         "rows": rows,
         "sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),

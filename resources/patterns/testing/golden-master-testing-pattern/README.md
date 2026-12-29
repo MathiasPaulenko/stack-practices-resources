@@ -25,7 +25,7 @@ The measured matrix lives in `outputs/mutation-matrix.json` and `outputs/mutatio
 | `golden_master.py` | Full-output capture/verification harness for the invoice CLI |
 | `golden_master.json` | Captured baseline: input, stdout, and SHA-256 for 240 cases |
 | `oracle.py` | Raw, scrubbed-text, and business-projection comparison modes |
-| `run_mutation_matrix.py` | Applies single-line mutations and measures oracle sensitivity |
+| `run_mutation_matrix.py` | Applies small localized mutations and measures oracle sensitivity |
 | `measure_coverage.py` | Measures corpus reach with coverage.py branch mode |
 | `measure_baseline_size.py` | Compares full-output, scrubbed, hash-only, and projection baseline sizes |
 | `demonstrate_scrubber.py` | Produces a stable diff showing volatile metadata noise |
