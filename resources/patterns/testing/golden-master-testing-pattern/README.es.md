@@ -36,7 +36,7 @@ La matriz medida está en `outputs/mutation-matrix.json` y `outputs/mutation-mat
 | `examples/GoldenMaster.java` | Harness mínimo con hash en Java, embebido verbatim en el artículo |
 | `scripts/render_oracle_chart.py` | Renderiza los SVG de sensibilidad del oráculo desde la matriz medida |
 | `scripts/render_stratum_heatmap.py` | Deriva los datos de detección por estrato y renderiza los heatmaps localizados |
-| `scripts/capture-verify-demo.tape` | Guión VHS de la grabación real captura/verde/fallo en terminal |
+| `scripts/capture-verify-demo.tape` | Guión VHS de la grabación real captura/acierto/fallo en terminal |
 | `scripts/render_capture_verify_demo.py` | Prepara la mutación desechable del objetivo, renderiza el vídeo VHS y valida el resultado |
 | `tests/` | Suite pytest para corpus, oráculos, mutaciones, ejemplos y evidencia visual |
 | `outputs/` | Mediciones, gráficos, evidencia de terminal y salida de tests versionados |
