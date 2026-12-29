@@ -9,51 +9,51 @@
 <text x="42.0" y="94.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="620" fill="#5d6b82" text-anchor="start">texto depurado</text>
 <circle cx="150" cy="90" r="5" fill="#d97706"/>
 <text x="162.0" y="94.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="620" fill="#5d6b82" text-anchor="start">proyección de negocio</text>
-<line x1="54.0" y1="118" x2="54.0" y2="515" stroke="#d8e0ea" stroke-width="1"/>
-<text x="54.0" y="110.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0%</text>
-<line x1="129.5" y1="118" x2="129.5" y2="515" stroke="#d8e0ea" stroke-width="1"/>
-<text x="129.5" y="110.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">25%</text>
-<line x1="205.0" y1="118" x2="205.0" y2="515" stroke="#d8e0ea" stroke-width="1"/>
-<text x="205.0" y="110.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">50%</text>
-<line x1="280.5" y1="118" x2="280.5" y2="515" stroke="#d8e0ea" stroke-width="1"/>
-<text x="280.5" y="110.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">75%</text>
-<line x1="356.0" y1="118" x2="356.0" y2="515" stroke="#d8e0ea" stroke-width="1"/>
-<text x="356.0" y="110.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">100%</text>
-<text x="24.0" y="129.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">redondeo de medio centavo</text>
-<circle cx="66.6" cy="151.0" r="5.5" fill="#0f766e"/>
-<circle cx="66.6" cy="158.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
-<text x="76.6" y="158.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">4,17 %</text>
-<text x="24.0" y="187.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">impuesto antes del descuento</text>
-<circle cx="202.5" cy="209.0" r="5.5" fill="#0f766e"/>
-<circle cx="202.5" cy="216.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
-<text x="212.5" y="216.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">49,17 %</text>
-<text x="24.0" y="245.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">límite VIP eliminado</text>
-<circle cx="124.5" cy="267.0" r="5.5" fill="#0f766e"/>
-<circle cx="124.5" cy="274.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
-<text x="134.5" y="274.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">23,33 %</text>
-<text x="24.0" y="303.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">umbral de revisión menor</text>
-<circle cx="80.4" cy="325.0" r="5.5" fill="#0f766e"/>
-<circle cx="80.4" cy="332.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
-<text x="90.4" y="332.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">8,75 %</text>
+<line x1="54.0" y1="126" x2="54.0" y2="511" stroke="#d8e0ea" stroke-width="1"/>
+<text x="54.0" y="118.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0%</text>
+<line x1="129.5" y1="126" x2="129.5" y2="511" stroke="#d8e0ea" stroke-width="1"/>
+<text x="129.5" y="118.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">25%</text>
+<line x1="205.0" y1="126" x2="205.0" y2="511" stroke="#d8e0ea" stroke-width="1"/>
+<text x="205.0" y="118.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">50%</text>
+<line x1="280.5" y1="126" x2="280.5" y2="511" stroke="#d8e0ea" stroke-width="1"/>
+<text x="280.5" y="118.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">75%</text>
+<line x1="356.0" y1="126" x2="356.0" y2="511" stroke="#d8e0ea" stroke-width="1"/>
+<text x="356.0" y="118.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">100%</text>
+<text x="24.0" y="137.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">redondeo de medio centavo</text>
+<circle cx="66.6" cy="159.0" r="5.5" fill="#0f766e"/>
+<circle cx="66.6" cy="166.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
+<text x="76.6" y="166.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">4,17 %</text>
+<text x="24.0" y="193.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">impuesto antes del descuento</text>
+<circle cx="202.5" cy="215.0" r="5.5" fill="#0f766e"/>
+<circle cx="202.5" cy="222.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
+<text x="212.5" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">49,17 %</text>
+<text x="24.0" y="249.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">límite VIP eliminado</text>
+<circle cx="124.5" cy="271.0" r="5.5" fill="#0f766e"/>
+<circle cx="124.5" cy="278.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
+<text x="134.5" y="278.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">23,33 %</text>
+<text x="24.0" y="305.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">umbral de revisión menor</text>
+<circle cx="80.4" cy="327.0" r="5.5" fill="#0f766e"/>
+<circle cx="80.4" cy="334.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
+<text x="90.4" y="334.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">8,75 %</text>
 <text x="24.0" y="361.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">salida con tres decimales</text>
 <line x1="352.2" y1="386.0" x2="54.0" y2="386.0" stroke="#d8e0ea" stroke-width="5" stroke-linecap="round"/>
 <circle cx="352.2" cy="386.0" r="6" fill="#0f766e"/>
 <circle cx="54.0" cy="386.0" r="6" fill="#d97706"/>
 <text x="342.2" y="390.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="end">98,75 % / 0 %</text>
-<text x="24.0" y="419.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">orden tax/total</text>
-<line x1="352.2" y1="444.0" x2="54.0" y2="444.0" stroke="#d8e0ea" stroke-width="5" stroke-linecap="round"/>
-<circle cx="352.2" cy="444.0" r="6" fill="#0f766e"/>
-<circle cx="54.0" cy="444.0" r="6" fill="#d97706"/>
-<text x="342.2" y="448.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="end">98,75 % / 0 %</text>
-<text x="24.0" y="477.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">texto de validación</text>
-<circle cx="55.3" cy="499.0" r="5.5" fill="#0f766e"/>
-<circle cx="55.3" cy="506.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
-<text x="65.3" y="506.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">0,42 %</text>
-<rect x="20" y="538" width="350" height="108" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
-<text x="32.0" y="558.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">La proyección de negocio ignora a propósito el</text>
-<text x="32.0" y="574.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">orden de líneas y el formato numérico. Así</text>
-<text x="32.0" y="590.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">elimina fallos frágiles, pero también deja</text>
-<text x="32.0" y="606.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">sobrevivir esos dos mutantes cuando los bytes</text>
-<text x="32.0" y="622.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">forman parte del contrato.</text>
+<text x="24.0" y="417.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">orden tax/total</text>
+<line x1="352.2" y1="442.0" x2="54.0" y2="442.0" stroke="#d8e0ea" stroke-width="5" stroke-linecap="round"/>
+<circle cx="352.2" cy="442.0" r="6" fill="#0f766e"/>
+<circle cx="54.0" cy="442.0" r="6" fill="#d97706"/>
+<text x="342.2" y="446.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="end">98,75 % / 0 %</text>
+<text x="24.0" y="473.0" font-family="Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#172033" text-anchor="start">texto de validación</text>
+<circle cx="55.3" cy="495.0" r="5.5" fill="#0f766e"/>
+<circle cx="55.3" cy="502.0" r="5.5" fill="#d97706" fill-opacity="0.82"/>
+<text x="65.3" y="502.0" font-family="Inter, Arial, sans-serif" font-size="10.8" font-weight="560" fill="#5d6b82" text-anchor="start">0,42 %</text>
+<rect x="20" y="532" width="350" height="108" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32.0" y="552.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">La proyección de negocio ignora a propósito el</text>
+<text x="32.0" y="568.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">orden de líneas y el formato numérico. Así</text>
+<text x="32.0" y="584.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">elimina fallos frágiles, pero también deja</text>
+<text x="32.0" y="600.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">sobrevivir esos dos mutantes cuando los bytes</text>
+<text x="32.0" y="616.0" font-family="Inter, Arial, sans-serif" font-size="12.2" font-weight="500" fill="#5d6b82" text-anchor="start">forman parte del contrato.</text>
 <text x="195.0" y="686.0" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="450" fill="#5d6b82" text-anchor="middle">Laboratorio de mutaciones golden master · medido el 2026-12-29</text>
 </svg>

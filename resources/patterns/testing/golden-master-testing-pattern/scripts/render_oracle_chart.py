@@ -107,8 +107,8 @@ def render(rows: list[dict], lang: str, mobile: bool, measured_at: str) -> str:
     height = 700 if mobile else 500
     chart_left = 54 if mobile else 220
     chart_width = width - chart_left - 34
-    first_y = 142 if mobile else 124
-    row_gap = 58 if mobile else 39
+    first_y = 150 if mobile else 132
+    row_gap = 56 if mobile else 37
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
