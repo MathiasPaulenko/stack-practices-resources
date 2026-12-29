@@ -199,8 +199,10 @@
       "name": "simple-git-hooks-config-change",
       "transcript": "simple-git-hooks-config-change.txt",
       "checks": {
+        "stale hook file keeps old command": true,
         "stale hook does not use new command": true,
         "manual cli rerun succeeds": true,
+        "rerun rewrites hook file": true,
         "rerun installs updated command": true
       },
       "status": "passed"

@@ -1,8 +1,8 @@
 {
   "title": "Set Up Pre-Commit Hooks with husky and lint-staged",
   "title_es": "Configura pre-commit hooks con husky y lint-staged",
-  "description": "Runnable pre-commit hook examples plus a measured evidence lab: edge-case transcripts, artifact validation, raw benchmark variance and serial-versus-parallel lefthook measurements.",
-  "description_es": "Ejemplos ejecutables de pre-commit hooks más un laboratorio de evidencia medida: transcripts de edge cases, validación de artefactos, varianza cruda de benchmarks y mediciones de lefthook en serie contra paralelo.",
+  "description": "Runnable pre-commit hook examples plus a measured evidence lab: edge-case transcripts, artifact validation, raw benchmark variance, serial-versus-parallel lefthook measurements and reproducible terminal videos.",
+  "description_es": "Ejemplos ejecutables de pre-commit hooks más un laboratorio de evidencia medida: transcripts de edge cases, validación de artefactos, varianza cruda de benchmarks, mediciones de lefthook en serie contra paralelo y vídeos de terminal reproducibles.",
   "type": "recipes",
   "topic": "devops",
   "slug": "pre-commit-hooks",
@@ -79,7 +79,6 @@
     "scripts/run_edge_cases.py",
     "scripts/run_example_validation.py",
     "visual/partial-staging.tape",
-    "visual/pre-commit-hooks-partial-staging.gif",
     "visual/pre-commit-hooks-partial-staging.png",
     "results/hook-manager-benchmark-distribution-en-mobile.svg",
     "results/hook-manager-benchmark-distribution-en.svg",
@@ -100,7 +99,18 @@
     "scripts/render_lefthook_parallel_chart.py",
     "scripts/run_lefthook_parallel_benchmark.py",
     "visual/lint-fail-fix-pass.tape",
-    "visual/pre-commit-hooks-lint-fail-fix-pass.gif",
-    "visual/pre-commit-hooks-lint-fail-fix-pass.png"
+    "visual/pre-commit-hooks-lint-fail-fix-pass.png",
+    "visual/partial-staging-conflict.tape",
+    "visual/simple-git-hooks-stale.tape",
+    "visual/pre-commit-hooks-lint-fail-fix-pass.mp4",
+    "visual/pre-commit-hooks-lint-fail-fix-pass-poster.webp",
+    "visual/pre-commit-hooks-partial-staging.mp4",
+    "visual/pre-commit-hooks-partial-staging-poster.webp",
+    "visual/pre-commit-hooks-partial-staging-conflict.mp4",
+    "visual/pre-commit-hooks-partial-staging-conflict-poster.webp",
+    "visual/pre-commit-hooks-simple-git-hooks-stale.mp4",
+    "visual/pre-commit-hooks-simple-git-hooks-stale-poster.webp",
+    "visual/pre-commit-hooks-partial-staging-conflict.png",
+    "visual/pre-commit-hooks-simple-git-hooks-stale.png"
   ]
 }

@@ -27,8 +27,8 @@ This repository is not just a set of hook snippets. It contains the disposable-r
 | `results/hook-manager-benchmark-*.svg` | English and Spanish median/distribution charts derived from `benchmark.json` |
 | `results/lefthook-parallel-benchmark.json` / `.csv` / `*.svg` | Separate serial-versus-parallel lefthook benchmark using read-only checks |
 | `results/example-validation.json` | Pass/fail checks for the Python and Java copy-paste artifacts |
-| `visual/pre-commit-hooks-partial-staging.gif` / `.png` | VHS-generated terminal capture of the non-overlapping partial-staging run |
-| `visual/pre-commit-hooks-lint-fail-fix-pass.gif` / `.png` | VHS-generated capture of a real eslint fail→fix→pass sequence |
+| `visual/*.tape` | Versioned VHS screenplays for the terminal evidence; the render script also validates the resulting repository state |
+| `visual/pre-commit-hooks-*.mp4` / `*-poster.webp` | Recordings of real terminal runs for eslint fail→fix→pass, partial staging with and without overlap, and the stale-install lifecycle of simple-git-hooks |
 
 The original manager benchmark was measured on 2026-12-27; the parallel benchmark was measured on 2026-12-28; the edge-case suite was last regenerated on 2026-12-29. Windows 11, Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 and hyperfine 2.0.0. The exact package versions are recorded in the JSON manifests.
 
@@ -36,7 +36,7 @@ The newest probes cover two copy-paste traps: CommonJS `.js` config files in `ty
 
 ## Reproduce
 
-Prerequisites: Node.js, Python 3, Docker, hyperfine and VHS. The scripts download pinned npm/Python packages and, for the direct gitleaks probe, the pinned gitleaks v8.30.1 binary.
+Prerequisites: Node.js, Python 3, Docker, hyperfine, VHS and ffmpeg with ffprobe. The scripts download pinned npm/Python packages and, for the direct gitleaks probe, the pinned gitleaks v8.30.1 binary.
 
 ```bash
 python scripts/run_edge_cases.py

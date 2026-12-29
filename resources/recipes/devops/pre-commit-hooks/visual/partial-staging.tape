@@ -1,4 +1,4 @@
-Output visual/pre-commit-hooks-partial-staging.gif
+Output visual/pre-commit-hooks-partial-staging.mp4
 Set Shell "bash"
 Set FontSize 18
 Set Padding 24
@@ -7,6 +7,8 @@ Set CursorBlink false
 Set TypingSpeed 35ms
 
 Hide
+Sleep 1200ms
+Type "true" Enter
 Type "cd '__VISUAL_REPO_POSIX__' || exit 1" Enter
 Sleep 700ms
 Type "git reset --hard HEAD >/dev/null 2>&1; git clean -fd >/dev/null 2>&1" Enter

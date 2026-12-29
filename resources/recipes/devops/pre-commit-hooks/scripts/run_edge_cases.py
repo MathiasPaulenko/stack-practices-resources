@@ -435,10 +435,15 @@ def main():
 
         git(simple_clone, "restore", "--staged", "src/simple-bad.js", check=True)
         (simple_clone / "src/simple-bad.js").unlink()
-        updated_config = {"pre-commit": "node -e \"console.log('updated-hook')\""}
+        updated_config = {"pre-commit": "echo updated-hook"}
         write_lf(simple_clone / ".simple-git-hooks.json", json.dumps(updated_config, indent=2) + "\n")
         show_config = run(
             "node -e \"process.stdout.write(require('fs').readFileSync('.simple-git-hooks.json','utf8'))\"",
+            simple_clone,
+            timeout=30,
+        )
+        hook_before = run(
+            "node -e \"const fs=require('fs');const s=fs.readFileSync('.git/hooks/pre-commit','utf8');console.log('hook command: '+s.trim().split(/\\r?\\n/).pop())\"",
             simple_clone,
             timeout=30,
         )
@@ -448,14 +453,21 @@ def main():
         rerun = run("npx simple-git-hooks", simple_clone, timeout=60)
         write_lf(simple_clone / "src/simple-valid-after.js", "export const simpleAfter = 1;\n")
         git(simple_clone, "add", "src/simple-valid-after.js")
+        hook_after = run(
+            "node -e \"const fs=require('fs');const s=fs.readFileSync('.git/hooks/pre-commit','utf8');console.log('hook command: '+s.trim().split(/\\r?\\n/).pop())\"",
+            simple_clone,
+            timeout=30,
+        )
         after_update_commit = git(simple_clone, "commit", "-m", "test: config change after cli rerun")
         transcript = transcript_sections(
             "simple-git-hooks-config-change",
-            [show_config, before_update_commit, rerun, after_update_commit],
+            [show_config, hook_before, before_update_commit, rerun, hook_after, after_update_commit],
         )
         checks = {
+            "stale hook file keeps old command": "hook command: npx lint-staged" in hook_before["output"],
             "stale hook does not use new command": before_update_commit["exitCode"] == 0 and "updated-hook" not in before_update_commit["output"],
             "manual cli rerun succeeds": rerun["exitCode"] == 0,
+            "rerun rewrites hook file": "hook command: echo updated-hook" in hook_after["output"],
             "rerun installs updated command": after_update_commit["exitCode"] == 0 and "updated-hook" in after_update_commit["output"],
         }
         scenarios.append(scenario_record("simple-git-hooks-config-change", transcript, checks))

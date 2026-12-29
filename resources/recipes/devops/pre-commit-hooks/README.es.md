@@ -27,8 +27,8 @@ Este repositorio no es solo una colección de snippets. Contiene el harness de r
 | `results/hook-manager-benchmark-*.svg` | Gráficos de medianas y distribución en inglés y español derivados de `benchmark.json` |
 | `results/lefthook-parallel-benchmark.json` / `.csv` / `*.svg` | Benchmark separado de lefthook serial contra paralelo con checks de solo lectura |
 | `results/example-validation.json` | Checks de éxito y fallo para los artefactos copiables de Python y Java |
-| `visual/pre-commit-hooks-partial-staging.gif` / `.png` | Captura de terminal generada con VHS para la corrida de partial staging sin solapamiento |
-| `visual/pre-commit-hooks-lint-fail-fix-pass.gif` / `.png` | Captura VHS de una secuencia real fail→fix→pass de eslint |
+| `visual/*.tape` | Guiones VHS versionados de la evidencia de terminal; el script de render también valida el estado final del repositorio |
+| `visual/pre-commit-hooks-*.mp4` / `*-poster.webp` | Grabaciones de corridas reales de terminal para eslint fail→fix→pass, partial staging con y sin solapamiento, y el ciclo de vida de una instalación desactualizada de simple-git-hooks |
 
 El benchmark original de gestores se midió el 2026-12-27; el benchmark paralelo se midió el 2026-12-28; la suite de edge cases se regeneró por última vez el 2026-12-29. Windows 11, Node 26.13.1, npm 11.20.0, Git 2.56.0.windows.4, Python 3.15.2 y hyperfine 2.0.0. Las versiones exactas de los paquetes quedan registradas en los manifiestos JSON.
 
@@ -36,7 +36,7 @@ Las pruebas nuevas cubren dos trampas de copy-paste: configs CommonJS `.js` en r
 
 ## Reproducir
 
-Prerrequisitos: Node.js, Python 3, Docker, hyperfine y VHS. Los scripts descargan paquetes npm/Python fijados y, para la prueba directa de gitleaks, el binario v8.30.1 también fijado.
+Prerrequisitos: Node.js, Python 3, Docker, hyperfine, VHS y ffmpeg con ffprobe. Los scripts descargan paquetes npm/Python fijados y, para la prueba directa de gitleaks, el binario v8.30.1 también fijado.
 
 ```bash
 python scripts/run_edge_cases.py
