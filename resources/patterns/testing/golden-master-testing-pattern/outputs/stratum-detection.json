@@ -1,0 +1,213 @@
+{
+  "methodology": {
+    "measuredAt": "2026-12-29",
+    "oracle": "business",
+    "unit": "changed cases within each stratum",
+    "caseCount": 240,
+    "source": "outputs/mutation-matrix.json plus corpus.json stratum totals"
+  },
+  "strata": [
+    {
+      "id": "random",
+      "cases": 180
+    },
+    {
+      "id": "rounding",
+      "cases": 12
+    },
+    {
+      "id": "status-threshold",
+      "cases": 14
+    },
+    {
+      "id": "vip-discount-cap",
+      "cases": 9
+    },
+    {
+      "id": "edge",
+      "cases": 6
+    },
+    {
+      "id": "boundary-fill",
+      "cases": 19
+    }
+  ],
+  "rows": [
+    {
+      "mutation": "rounding-half-even",
+      "cells": {
+        "random": {
+          "changed": 2,
+          "total": 180,
+          "pct": 1.11
+        },
+        "rounding": {
+          "changed": 6,
+          "total": 12,
+          "pct": 50.0
+        },
+        "status-threshold": {
+          "changed": 0,
+          "total": 14,
+          "pct": 0.0
+        },
+        "vip-discount-cap": {
+          "changed": 0,
+          "total": 9,
+          "pct": 0.0
+        },
+        "edge": {
+          "changed": 1,
+          "total": 6,
+          "pct": 16.67
+        },
+        "boundary-fill": {
+          "changed": 1,
+          "total": 19,
+          "pct": 5.26
+        }
+      }
+    },
+    {
+      "mutation": "tax-before-discount",
+      "cells": {
+        "random": {
+          "changed": 83,
+          "total": 180,
+          "pct": 46.11
+        },
+        "rounding": {
+          "changed": 8,
+          "total": 12,
+          "pct": 66.67
+        },
+        "status-threshold": {
+          "changed": 7,
+          "total": 14,
+          "pct": 50.0
+        },
+        "vip-discount-cap": {
+          "changed": 6,
+          "total": 9,
+          "pct": 66.67
+        },
+        "edge": {
+          "changed": 0,
+          "total": 6,
+          "pct": 0.0
+        },
+        "boundary-fill": {
+          "changed": 14,
+          "total": 19,
+          "pct": 73.68
+        }
+      }
+    },
+    {
+      "mutation": "vip-discount-cap-removed",
+      "cells": {
+        "random": {
+          "changed": 38,
+          "total": 180,
+          "pct": 21.11
+        },
+        "rounding": {
+          "changed": 0,
+          "total": 12,
+          "pct": 0.0
+        },
+        "status-threshold": {
+          "changed": 0,
+          "total": 14,
+          "pct": 0.0
+        },
+        "vip-discount-cap": {
+          "changed": 9,
+          "total": 9,
+          "pct": 100.0
+        },
+        "edge": {
+          "changed": 0,
+          "total": 6,
+          "pct": 0.0
+        },
+        "boundary-fill": {
+          "changed": 9,
+          "total": 19,
+          "pct": 47.37
+        }
+      }
+    },
+    {
+      "mutation": "status-threshold-lowered",
+      "cells": {
+        "random": {
+          "changed": 12,
+          "total": 180,
+          "pct": 6.67
+        },
+        "rounding": {
+          "changed": 0,
+          "total": 12,
+          "pct": 0.0
+        },
+        "status-threshold": {
+          "changed": 8,
+          "total": 14,
+          "pct": 57.14
+        },
+        "vip-discount-cap": {
+          "changed": 1,
+          "total": 9,
+          "pct": 11.11
+        },
+        "edge": {
+          "changed": 0,
+          "total": 6,
+          "pct": 0.0
+        },
+        "boundary-fill": {
+          "changed": 0,
+          "total": 19,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "mutation": "unknown-customer-copy",
+      "cells": {
+        "random": {
+          "changed": 0,
+          "total": 180,
+          "pct": 0.0
+        },
+        "rounding": {
+          "changed": 0,
+          "total": 12,
+          "pct": 0.0
+        },
+        "status-threshold": {
+          "changed": 0,
+          "total": 14,
+          "pct": 0.0
+        },
+        "vip-discount-cap": {
+          "changed": 0,
+          "total": 9,
+          "pct": 0.0
+        },
+        "edge": {
+          "changed": 1,
+          "total": 6,
+          "pct": 16.67
+        },
+        "boundary-fill": {
+          "changed": 0,
+          "total": 19,
+          "pct": 0.0
+        }
+      }
+    }
+  ],
+  "sha256": "aaefd76e81ac79a9117982922153efa52a36440488075b521048a45f16bdea2e"
+}

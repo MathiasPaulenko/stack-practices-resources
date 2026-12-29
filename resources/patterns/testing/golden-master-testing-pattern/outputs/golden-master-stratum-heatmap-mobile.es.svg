@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="680" viewBox="0 0 390 680" role="img" aria-labelledby="title desc">
+<title id="title">Dónde rentan los inputs de frontera</title>
+<desc id="desc">Detecciones del oráculo de negocio dentro de cada estrato</desc>
+<rect width="390" height="680" rx="16" fill="#ffffff"/>
+<text x="24.0" y="36.0" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" fill="#172033" text-anchor="start">Dónde rentan los inputs de frontera</text>
+<text x="24.0" y="58.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="450" fill="#5d6b82" text-anchor="start">Detecciones del oráculo de negocio dentro</text>
+<text x="24.0" y="74.0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="450" fill="#5d6b82" text-anchor="start">de cada estrato</text>
+<rect x="24" y="100" width="22" height="10" rx="2" fill="#eef2f6"/>
+<rect x="48" y="100" width="22" height="10" rx="2" fill="#aed2cd"/>
+<rect x="72" y="100" width="22" height="10" rx="2" fill="#74b0ab"/>
+<rect x="96" y="100" width="22" height="10" rx="2" fill="#3a8f88"/>
+<rect x="120" y="100" width="22" height="10" rx="2" fill="#0f766e"/>
+<text x="150.0" y="109.0" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="520" fill="#5d6b82" text-anchor="start">más oscuro = mayor proporción del estrato</text>
+<text x="133.0" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#5d6b82" text-anchor="middle">Alea</text>
+<text x="133.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#5d6b82" text-anchor="middle">n=180</text>
+<text x="175.0" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#5d6b82" text-anchor="middle">Red.</text>
+<text x="175.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#5d6b82" text-anchor="middle">n=12</text>
+<text x="217.0" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#5d6b82" text-anchor="middle">Est.</text>
+<text x="217.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#5d6b82" text-anchor="middle">n=14</text>
+<text x="259.0" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#5d6b82" text-anchor="middle">VIP</text>
+<text x="259.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#5d6b82" text-anchor="middle">n=9</text>
+<text x="301.0" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#5d6b82" text-anchor="middle">Borde</text>
+<text x="301.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#5d6b82" text-anchor="middle">n=6</text>
+<text x="343.0" y="156.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="650" fill="#5d6b82" text-anchor="middle">Rell.</text>
+<text x="343.0" y="171.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#5d6b82" text-anchor="middle">n=19</text>
+<text x="102.0" y="208.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">Redondeo</text>
+<text x="102.0" y="221.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">half-even</text>
+<rect x="114" y="186" width="38" height="48" rx="7" fill="#e5f1ee" stroke="#d8e0ea" stroke-width="1"/>
+<text x="133.0" y="206.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">1,1 %</text>
+<text x="133.0" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">2/180</text>
+<rect x="156" y="186" width="38" height="48" rx="7" fill="#57a099" stroke="#d8e0ea" stroke-width="1"/>
+<text x="175.0" y="206.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">50 %</text>
+<text x="175.0" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">6/12</text>
+<rect x="198" y="186" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="217.0" y="206.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="217.0" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/14</text>
+<rect x="240" y="186" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="259.0" y="206.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="259.0" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/9</text>
+<rect x="282" y="186" width="38" height="48" rx="7" fill="#b8d7d3" stroke="#d8e0ea" stroke-width="1"/>
+<text x="301.0" y="206.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">16,7 %</text>
+<text x="301.0" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">1/6</text>
+<rect x="324" y="186" width="38" height="48" rx="7" fill="#d9eae7" stroke="#d8e0ea" stroke-width="1"/>
+<text x="343.0" y="206.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">5,3 %</text>
+<text x="343.0" y="222.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">1/19</text>
+<text x="102.0" y="270.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">Impuesto antes</text>
+<text x="102.0" y="283.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">del descuento</text>
+<rect x="114" y="248" width="38" height="48" rx="7" fill="#63a6a0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="133.0" y="268.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">46,1 %</text>
+<text x="133.0" y="284.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">83/180</text>
+<rect x="156" y="248" width="38" height="48" rx="7" fill="#27847c" stroke="#d8e0ea" stroke-width="1"/>
+<text x="175.0" y="268.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">66,7 %</text>
+<text x="175.0" y="284.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">8/12</text>
+<rect x="198" y="248" width="38" height="48" rx="7" fill="#57a099" stroke="#d8e0ea" stroke-width="1"/>
+<text x="217.0" y="268.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">50 %</text>
+<text x="217.0" y="284.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">7/14</text>
+<rect x="240" y="248" width="38" height="48" rx="7" fill="#27847c" stroke="#d8e0ea" stroke-width="1"/>
+<text x="259.0" y="268.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">66,7 %</text>
+<text x="259.0" y="284.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">6/9</text>
+<rect x="282" y="248" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="301.0" y="268.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="301.0" y="284.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/6</text>
+<rect x="324" y="248" width="38" height="48" rx="7" fill="#137870" stroke="#d8e0ea" stroke-width="1"/>
+<text x="343.0" y="268.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">73,7 %</text>
+<text x="343.0" y="284.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">14/19</text>
+<text x="102.0" y="332.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">Límite VIP</text>
+<text x="102.0" y="345.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">eliminado</text>
+<rect x="114" y="310" width="38" height="48" rx="7" fill="#abd0cb" stroke="#d8e0ea" stroke-width="1"/>
+<text x="133.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">21,1 %</text>
+<text x="133.0" y="346.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">38/180</text>
+<rect x="156" y="310" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="175.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="175.0" y="346.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/12</text>
+<rect x="198" y="310" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="217.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="217.0" y="346.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/14</text>
+<rect x="240" y="310" width="38" height="48" rx="7" fill="#0f766e" stroke="#d8e0ea" stroke-width="1"/>
+<text x="259.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">100 %</text>
+<text x="259.0" y="346.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">9/9</text>
+<rect x="282" y="310" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="301.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="301.0" y="346.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/6</text>
+<rect x="324" y="310" width="38" height="48" rx="7" fill="#5fa49e" stroke="#d8e0ea" stroke-width="1"/>
+<text x="343.0" y="330.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">47,4 %</text>
+<text x="343.0" y="346.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">9/19</text>
+<text x="102.0" y="394.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">Umbral de</text>
+<text x="102.0" y="407.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">revisión menor</text>
+<rect x="114" y="372" width="38" height="48" rx="7" fill="#d5e8e4" stroke="#d8e0ea" stroke-width="1"/>
+<text x="133.0" y="392.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">6,7 %</text>
+<text x="133.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">12/180</text>
+<rect x="156" y="372" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="175.0" y="392.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="175.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/12</text>
+<rect x="198" y="372" width="38" height="48" rx="7" fill="#43948d" stroke="#d8e0ea" stroke-width="1"/>
+<text x="217.0" y="392.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#ffffff" text-anchor="middle">57,1 %</text>
+<text x="217.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#ffffff" text-anchor="middle">8/14</text>
+<rect x="240" y="372" width="38" height="48" rx="7" fill="#c8e0dd" stroke="#d8e0ea" stroke-width="1"/>
+<text x="259.0" y="392.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">11,1 %</text>
+<text x="259.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">1/9</text>
+<rect x="282" y="372" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="301.0" y="392.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="301.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/6</text>
+<rect x="324" y="372" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="343.0" y="392.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="343.0" y="408.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/19</text>
+<text x="102.0" y="456.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">Texto de</text>
+<text x="102.0" y="469.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#172033" text-anchor="end">validación</text>
+<rect x="114" y="434" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="133.0" y="454.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="133.0" y="470.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/180</text>
+<rect x="156" y="434" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="175.0" y="454.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="175.0" y="470.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/12</text>
+<rect x="198" y="434" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="217.0" y="454.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="217.0" y="470.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/14</text>
+<rect x="240" y="434" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="259.0" y="454.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="259.0" y="470.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/9</text>
+<rect x="282" y="434" width="38" height="48" rx="7" fill="#b8d7d3" stroke="#d8e0ea" stroke-width="1"/>
+<text x="301.0" y="454.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">16,7 %</text>
+<text x="301.0" y="470.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">1/6</text>
+<rect x="324" y="434" width="38" height="48" rx="7" fill="#eef2f6" stroke="#d8e0ea" stroke-width="1"/>
+<text x="343.0" y="454.0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="760" fill="#172033" text-anchor="middle">0 %</text>
+<text x="343.0" y="470.0" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="520" fill="#5d6b82" text-anchor="middle">0/19</text>
+<rect x="20" y="506" width="350" height="124" rx="10" fill="#f7f9fc" stroke="#d8e0ea"/>
+<text x="32.0" y="528.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">Lee cada celda como alterados/total dentro de</text>
+<text x="32.0" y="544.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">la columna. Los inputs aleatorios atrapan</text>
+<text x="32.0" y="560.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">mutaciones semánticas amplias, pero los</text>
+<text x="32.0" y="576.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">estratos deliberados concentran las estrechas;</text>
+<text x="32.0" y="592.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">el texto de validación sigue teniendo un solo</text>
+<text x="32.0" y="608.0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#5d6b82" text-anchor="start">input representativo.</text>
+<text x="195.0" y="666.0" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="450" fill="#5d6b82" text-anchor="middle">Laboratorio de mutaciones golden master · medido el 2026-12-29</text>
+</svg>

@@ -1,8 +1,8 @@
 {
   "title": "Golden Master Testing — Oracle Sensitivity Laboratory",
   "title_es": "Golden Master Testing — Laboratorio de Sensibilidad del Oráculo",
-  "description": "Runnable companion for the Golden Master Testing pattern: a deterministic 240-case legacy corpus, full-output baselines, Python/JavaScript/Java harnesses, coverage measurement, mutation results, oracle-size measurements and reproducible SVG evidence.",
-  "description_es": "Companion ejecutable del patrón Golden Master Testing: corpus legacy determinista de 240 casos, líneas base con stdout completo, harnesses en Python/JavaScript/Java, medición de cobertura, resultados de mutaciones, mediciones de tamaño del oráculo y evidencia SVG reproducible.",
+  "description": "Runnable companion for the Golden Master Testing pattern: a deterministic 240-case legacy corpus, full-output baselines, Python/JavaScript/Java harnesses, coverage measurement, mutation results, stratum-level detection evidence, oracle-size measurements, terminal capture/verify video evidence, and reproducible SVG evidence.",
+  "description_es": "Companion ejecutable del patrón Golden Master Testing: corpus legacy determinista de 240 casos, líneas base con stdout completo, harnesses en Python/JavaScript/Java, medición de cobertura, resultados de mutaciones, evidencia de detección por estrato, mediciones de tamaño del oráculo, vídeo real de captura/verificación en terminal y evidencia SVG reproducible.",
   "type": "patterns",
   "topic": "testing",
   "slug": "golden-master-testing-pattern",
@@ -55,6 +55,18 @@
     "outputs/golden-master-oracle-matrix-mobile.es.svg",
     "scripts/render_oracle_chart.py",
     "README.md",
-    "README.es.md"
+    "README.es.md",
+    "scripts/render_stratum_heatmap.py",
+    "scripts/capture-verify-demo.tape",
+    "scripts/render_capture_verify_demo.py",
+    "tests/test_visual_evidence.py",
+    "outputs/stratum-detection.json",
+    "outputs/golden-master-stratum-heatmap.svg",
+    "outputs/golden-master-stratum-heatmap.es.svg",
+    "outputs/golden-master-stratum-heatmap-mobile.svg",
+    "outputs/golden-master-stratum-heatmap-mobile.es.svg",
+    "outputs/golden-master-capture-verify.mp4",
+    "outputs/golden-master-capture-verify.png",
+    "outputs/golden-master-capture-verify-poster.webp"
   ]
 }
