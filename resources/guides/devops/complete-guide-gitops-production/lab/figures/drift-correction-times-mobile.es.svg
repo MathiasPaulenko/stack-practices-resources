@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="640" viewBox="0 0 430 640" role="img">
 <rect width="430" height="640" fill="white"/>
-<text x="24" y="34" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">La velocidad de self-healing es de</text>
-<text x="24" y="54" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">diseño, no de configuración</text>
-<text x="24" y="80" font-family="Inter,Arial,sans-serif" font-size="10" fill="#5d6b82" text-anchor="start" font-weight="normal">Segundos desde kubectl scale hasta spec restaurado (3 réplicas) · 2026-12-28</text>
+<text x="24" y="34" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">El self-healing rápido tiene coste</text>
+<text x="24" y="54" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">de backoff</text>
+<text x="24" y="80" font-family="Inter,Arial,sans-serif" font-size="10" fill="#5d6b82" text-anchor="start" font-weight="normal">Segundos desde kubectl scale hasta spec restaurado (3 réplicas) · 2026-12-29</text>
 <text x="215.0" y="96" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">mutación aislada, revisión en reposo</text>
 <line x1="46" y1="258.8" x2="410" y2="258.8" stroke="#d0d5dd" stroke-width="1"/>
 <text x="40" y="261.7956837394665" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0,1s</text>
@@ -12,31 +12,31 @@
 <text x="40" y="174.06810542017786" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
 <line x1="46" y1="127.2" x2="410" y2="127.2" stroke="#d0d5dd" stroke-width="1"/>
 <text x="40" y="130.20431626053352" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">100s</text>
-<circle cx="129.0" cy="173.7" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="133.0" cy="219.9" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="126.0" cy="257.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="130.0" cy="255.3" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="134.0" cy="185.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="127.0" cy="221.5" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="131.0" cy="258.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="135.0" cy="257.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<line x1="112.0" y1="231.7" x2="148.0" y2="231.7" stroke="#172033" stroke-width="2.5"/>
-<text x="152.0" y="234.68575233476778" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">0,415s</text>
+<circle cx="117.5" cy="222.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="122.5" cy="222.6" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="127.5" cy="223.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="132.5" cy="176.3" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="137.5" cy="222.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="142.5" cy="258.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="147.5" cy="263.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="152.5" cy="222.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<line x1="112.0" y1="222.7" x2="148.0" y2="222.7" stroke="#172033" stroke-width="2.5"/>
+<text x="152.0" y="225.70360857389946" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">0,665s</text>
 <text x="130.0" y="292" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
-<circle cx="299.0" cy="189.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="303.0" cy="181.3" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="296.0" cy="180.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="300.0" cy="180.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="304.0" cy="177.2" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="297.0" cy="177.3" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="301.0" cy="182.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="305.0" cy="182.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<line x1="282.0" y1="180.9" x2="318.0" y2="180.9" stroke="#172033" stroke-width="2.5"/>
-<text x="322.0" y="183.86283760530839" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">5,98s</text>
+<circle cx="287.5" cy="182.2" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="292.5" cy="199.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="297.5" cy="188.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="302.5" cy="187.8" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="307.5" cy="175.2" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="312.5" cy="171.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="317.5" cy="171.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="322.5" cy="219.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<line x1="282.0" y1="184.8" x2="318.0" y2="184.8" stroke="#172033" stroke-width="2.5"/>
+<text x="322.0" y="187.77426918395417" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">4,87s</text>
 <text x="300.0" y="292" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
-<text x="215.0" y="310" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">Argo CD reacciona por su watch en menos de un segundo. Flux</text>
-<text x="215.0" y="323" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">espera su reconcile de 10 s.</text>
-<text x="215.0" y="358" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">mutaciones cada 15-20 s</text>
+<text x="215.0" y="310" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">Argo CD suele estar por debajo del segundo, con outliers; Flux</text>
+<text x="215.0" y="323" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">se mantiene cerca de su reconcile de 10 s.</text>
+<text x="215.0" y="358" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">mutaciones cada 13 s, solapadas</text>
 <line x1="46" y1="520.8" x2="410" y2="520.8" stroke="#d0d5dd" stroke-width="1"/>
 <text x="40" y="523.7956837394665" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0,1s</text>
 <line x1="46" y1="476.9" x2="410" y2="476.9" stroke="#d0d5dd" stroke-width="1"/>
@@ -45,28 +45,25 @@
 <text x="40" y="436.06810542017786" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
 <line x1="46" y1="389.2" x2="410" y2="389.2" stroke="#d0d5dd" stroke-width="1"/>
 <text x="40" y="392.2043162605335" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">100s</text>
-<circle cx="129.0" cy="484.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="133.0" cy="484.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="126.0" cy="515.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="130.0" cy="522.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="134.0" cy="407.1" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<line x1="119.0" y1="385.7" x2="141.0" y2="385.7" stroke="#d92d20" stroke-width="3"/>
-<text x="130.0" y="378.7311267785026" font-family="Inter,Arial,sans-serif" font-size="14" fill="#d92d20" text-anchor="middle" font-weight="bold">×</text>
-<text x="130.0" y="403.7311267785026" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="#d92d20" text-anchor="middle" font-weight="normal">sin corrección en 120 s</text>
-<line x1="112.0" y1="484.8" x2="148.0" y2="484.8" stroke="#172033" stroke-width="2.5"/>
-<text x="152.0" y="487.8473813437928" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">0,66s</text>
+<circle cx="117.5" cy="534.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="122.5" cy="486.3" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="127.5" cy="487.6" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="132.5" cy="448.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="137.5" cy="404.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="142.5" cy="411.1" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<line x1="112.0" y1="458.8" x2="148.0" y2="458.8" stroke="#172033" stroke-width="2.5"/>
+<text x="152.0" y="461.80300086843135" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">2,59s</text>
 <text x="130.0" y="554" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
-<circle cx="299.0" cy="436.8" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="303.0" cy="427.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="296.0" cy="428.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="300.0" cy="436.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="304.0" cy="435.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="297.0" cy="432.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<line x1="282.0" y1="434.1" x2="318.0" y2="434.1" stroke="#172033" stroke-width="2.5"/>
-<text x="322.0" y="437.1155455843374" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">9,465s</text>
+<circle cx="287.5" cy="435.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="292.5" cy="432.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="297.5" cy="429.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="302.5" cy="426.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="307.5" cy="485.1" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="312.5" cy="463.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<line x1="282.0" y1="433.9" x2="318.0" y2="433.9" stroke="#172033" stroke-width="2.5"/>
+<text x="322.0" y="436.90538015700054" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">9,57s</text>
 <text x="300.0" y="554" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
-<text x="215.0" y="572" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">Tras mutaciones repetidas Argo CD suprimió los re-sync al mismo</text>
-<text x="215.0" y="585" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">SHA con backoff creciente; el último no llegó en 120 s. Flux no</text>
-<text x="215.0" y="598" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">se degradó.</text>
-<text x="24" y="630" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="start" font-weight="normal">kind lab · N=8/6 per tool · 2026-12-28</text>
+<text x="215.0" y="572" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">Las mutaciones repetidas disparan el backoff same-SHA de Argo</text>
+<text x="215.0" y="585" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="#5d6b82" text-anchor="middle" font-weight="normal">CD (configurable); Flux no se degrada en este drill.</text>
+<text x="24" y="630" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="start" font-weight="normal">kind lab · N=8/6 per tool · 2026-12-29</text>
 </svg>

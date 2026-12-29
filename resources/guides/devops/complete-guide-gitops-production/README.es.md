@@ -9,7 +9,7 @@ Esto no es una colección de YAML de ejemplo. Es el laboratorio reproducible det
 | Drill | Script | Pregunta que responde |
 | --- | --- | --- |
 | Drift / self-heal | `run_drills.py` | ¿Cuántos segundos hasta que un `kubectl scale` manual se revierte? |
-| Mutaciones repetidas | dataset en `lab/results/drift-repeated-mutations.csv` | ¿Qué pasa cuando alguien sigue peleando con el controlador? |
+| Mutaciones repetidas | `run_drills.py` | ¿Qué pasa cuando alguien sigue peleando con el controlador: la escalera de backoff por mismo SHA |
 | Commit-to-converge | `run_drills.py` | Segundos desde `git push` hasta la nueva versión corriendo |
 | Rollback | `run_drills.py` | Qué hace una release con readiness rota y qué tan rápido recupera `git revert` |
 | Secretos | `run_secrets_drill.py` | Desencriptado SOPS de Flux de punta a punta, y dónde vive el plaintext en Argo CD |
@@ -39,8 +39,10 @@ python run_drills.py
 
 # 3. drill de secretos: encriptado sops/age para flux, inspección de redis para argocd
 python run_secrets_drill.py
+python capture_secret_transcripts.py
 
-# 4. regenerar las figuras SVG desde el dataset
+# 4. manifiesto de metodología + regenerar las figuras SVG desde el dataset
+python collect_methodology.py
 python render_figures.py
 
 # 5. derribar todo

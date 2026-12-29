@@ -76,9 +76,8 @@ def main():
     lines = [
         "# argocd-redis manifest cache, decompressed - plaintext canary visible",
         f"# captured {today} by capture_secret_transcripts.py against the live lab",
-        "# context: the redis pod had restarted minutes earlier with the Docker host;",
-        "# the repo-server re-generated the manifest cache from git on its own,",
-        "# canary included - eviction is not a mitigation",
+        "# context: the plaintext canary was committed in git for this drill;",
+        "# this proves cache persistence/rehydration, not the separate plugin-injection path",
         "",
         f"keys scanned in redis: {len(keys)}",
         f"manifest cache entries containing the plaintext canary: {len(hits)}",

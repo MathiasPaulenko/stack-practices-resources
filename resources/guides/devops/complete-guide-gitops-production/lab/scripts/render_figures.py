@@ -25,17 +25,18 @@ OK = "#12b76a"
 
 S = {
     "en": {
-        "drift_title": "Self-healing speed is a design difference, not a setting",
+        "drift_title": "Fast self-healing has a backoff cost",
         "drift_sub": "Seconds from kubectl scale to spec restored (3 replicas) · {date}",
         "drift_left": "isolated mutation, quiet revision",
-        "drift_right": "mutations every 15-20 s",
-        "drift_left_note": "Argo CD reacts through its watch in well under a second. Flux waits for its 10 s reconcile.",
-        "drift_right_note": "After repeated mutations Argo CD suppressed same-SHA re-syncs with growing backoff; the last one never fired within 120 s. Flux did not degrade.",
+        "drift_right": "mutations every 13 s, overlapping",
+        "drift_left_note": "Argo CD is usually sub-second, with outliers; Flux stays close to its 10 s reconcile.",
+        "drift_right_note": "Repeated mutations trigger Argo CD same-SHA backoff (tunable); Flux does not degrade in this drill.",
         "suppressed": "no correction within 120 s",
         "median": "median",
-        "commit_title": "Commit-to-converge: Flux pays for its two-stage pipeline",
-        "commit_sub": "Seconds from git push to revision detected, and to new version ready · {date}",
-        "detected": "detected",
+        "commit_title": "Commit-to-converge: status visibility is not readiness",
+        "commit_sub": "Seconds from git push to controller-visible revision, live image update and ready workload · {date}",
+        "revision_visible": "revision visible",
+        "image_updated": "image updated",
         "ready": "ready",
         "rollback_title": "One bad release, two recovery timelines",
         "rollback_sub": "Readiness-failing release 1.2.0, then git revert · {date}",
@@ -48,17 +49,18 @@ S = {
         "seconds": "seconds",
     },
     "es": {
-        "drift_title": "La velocidad de self-healing es de diseño, no de configuración",
+        "drift_title": "El self-healing rápido tiene coste de backoff",
         "drift_sub": "Segundos desde kubectl scale hasta spec restaurado (3 réplicas) · {date}",
         "drift_left": "mutación aislada, revisión en reposo",
-        "drift_right": "mutaciones cada 15-20 s",
-        "drift_left_note": "Argo CD reacciona por su watch en menos de un segundo. Flux espera su reconcile de 10 s.",
-        "drift_right_note": "Tras mutaciones repetidas Argo CD suprimió los re-sync al mismo SHA con backoff creciente; el último no llegó en 120 s. Flux no se degradó.",
+        "drift_right": "mutaciones cada 13 s, solapadas",
+        "drift_left_note": "Argo CD suele estar por debajo del segundo, con outliers; Flux se mantiene cerca de su reconcile de 10 s.",
+        "drift_right_note": "Las mutaciones repetidas disparan el backoff same-SHA de Argo CD (configurable); Flux no se degrada en este drill.",
         "suppressed": "sin corrección en 120 s",
         "median": "mediana",
-        "commit_title": "Commit-to-converge: Flux paga su pipeline de dos etapas",
-        "commit_sub": "Segundos desde git push a revisión detectada y a nueva versión lista · {date}",
-        "detected": "detectado",
+        "commit_title": "Commit-to-converge: visibilidad de estado no es readiness",
+        "commit_sub": "Segundos desde git push a revisión visible, imagen actualizada y workload listo · {date}",
+        "revision_visible": "revisión visible",
+        "image_updated": "imagen actualizada",
         "ready": "lista",
         "rollback_title": "Una release mala, dos cronologías de recuperación",
         "rollback_sub": "Release 1.2.0 con readiness rota, luego git revert · {date}",
@@ -150,7 +152,7 @@ def render_drift(locale):
                     continue
                 v = float(sec)
                 vals.append(v)
-                jitter = ((int(row["iteration"]) * 37) % 11) - 5
+                jitter = (int(row["iteration"]) - 3.5) * 5
                 svg.append(f'<circle cx="{cx + jitter}" cy="{y(v):.1f}" r="5" fill="{color}" fill-opacity="0.75"/>')
             med, p95 = stats(vals)
             if med is not None:
@@ -175,24 +177,36 @@ def render_drift(locale):
     return "\n".join(svg)
 
 
+def commit_series(rows):
+    data = {}
+    fields = {
+        "argocd": ("sync_revision_seconds", "live_image_seconds", "converged_seconds"),
+        "flux": ("artifact_revision_seconds", "live_image_seconds", "converged_seconds"),
+    }
+    for key, _, _ in TOOLS:
+        selected = []
+        for field in fields[key]:
+            selected.append([
+                float(r[field]) for r in rows
+                if r["tool"] == key and r.get(field) not in ("", None)
+            ])
+        data[key] = selected
+    return data
+
+
 def render_commit(locale):
     t = S[locale]
     date = methodology_date()
     rows = read_csv("commit-to-converge.csv")
-    width, height = 960, 480
+    width, height = 960, 520
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
            f'<rect width="{width}" height="{height}" fill="white"/>']
     svg.append(text(40, 42, t["commit_title"], size=20, weight="bold"))
     svg.append(text(40, 66, t["commit_sub"].format(date=date), size=13, fill=MUTED))
 
-    data = {}
-    for key, label, color in TOOLS:
-        det = [float(r["detected_seconds"]) for r in rows if r["tool"] == key and r["detected_seconds"] not in ("", None)]
-        conv = [float(r["converged_seconds"]) for r in rows if r["tool"] == key and r["converged_seconds"] not in ("", None)]
-        data[key] = (det, conv)
-
-    maxv = max(max(d + c) for d, c in data.values() if d and c) * 1.15
-    plot_lo, plot_hi = 100, 400
+    data = commit_series(rows)
+    maxv = max(max(values) for selected in data.values() for values in selected if values) * 1.15
+    plot_lo, plot_hi = 105, 415
 
     def y(v):
         return plot_hi - v / maxv * (plot_hi - plot_lo)
@@ -202,27 +216,25 @@ def render_commit(locale):
         svg.append(f'<line x1="70" y1="{yy:.1f}" x2="920" y2="{yy:.1f}" stroke="{GRID}"/>')
         svg.append(text(60, yy + 4, f"{tick}s", size=11, fill=MUTED, anchor="end", family=MONO))
 
-    groups = [(t["detected"], 0), (t["ready"], 1)]
+    groups = [(t["revision_visible"], 0), (t["image_updated"], 1), (t["ready"], 2)]
     for gi, (glabel, stage) in enumerate(groups):
-        gx = 200 + gi * 400
-        svg.append(text(gx + 120, 100, glabel, size=14, weight="bold", anchor="middle"))
+        gx = 100 + gi * 290
+        svg.append(text(gx + 115, 100, glabel, size=14, weight="bold", anchor="middle"))
         for idx, (key, label, color) in enumerate(TOOLS):
             vals = data[key][stage]
-            cx = gx + idx * 130
+            cx = gx + 60 + idx * 110
             for vi, v in enumerate(vals):
                 jitter = ((vi * 37) % 13) - 6
                 svg.append(f'<circle cx="{cx + jitter}" cy="{y(v):.1f}" r="5" fill="{color}" fill-opacity="0.75"/>')
             if vals:
                 med, p95 = stats(vals)
-                svg.append(f'<line x1="{cx-24}" y1="{y(med):.1f}" x2="{cx+24}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
-                svg.append(text(cx + 30, y(med) + 4, f"{t['median']} {fmt(med, locale)}s", size=11, family=MONO))
-                svg.append(text(cx + 30, y(p95) + 4, f"p95 {fmt(p95, locale)}s", size=10, fill=MUTED, family=MONO))
-                svg.append(f'<line x1="{cx-14}" y1="{y(p95):.1f}" x2="{cx+14}" y2="{y(p95):.1f}" stroke="{MUTED}" stroke-width="1.5"/>')
-            svg.append(text(cx, 430, label, size=13, anchor="middle", weight="bold", fill=color))
+                svg.append(f'<line x1="{cx-22}" y1="{y(med):.1f}" x2="{cx+22}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
+                svg.append(text(cx + 27, y(med) + 4, f"{fmt(med, locale)}s", size=11, family=MONO))
+                svg.append(f'<line x1="{cx-13}" y1="{y(p95):.1f}" x2="{cx+13}" y2="{y(p95):.1f}" stroke="{MUTED}" stroke-width="1.5"/>')
+            svg.append(text(cx, 448, label, size=13, anchor="middle", weight="bold", fill=color))
     svg.append(text(40, height - 12, f"kind lab · N=6 pushes per tool · {t['seconds']} from push", size=10.5, fill=MUTED, family=MONO))
     svg.append("</svg>")
     return "\n".join(svg)
-
 
 def render_rollback(locale):
     t = S[locale]
@@ -346,7 +358,7 @@ def render_drift_mobile(locale):
                     continue
                 v = float(sec)
                 vals.append(v)
-                jitter = ((int(row["iteration"]) * 37) % 11) - 5
+                jitter = (int(row["iteration"]) - 3.5) * 5
                 svg.append(f'<circle cx="{cx + jitter}" cy="{y(v):.1f}" r="4.5" fill="{color}" fill-opacity="0.75"/>')
             med, _ = stats(vals)
             if med is not None:
@@ -356,7 +368,7 @@ def render_drift_mobile(locale):
         for li, line in enumerate(wrap(note, 62)[:3]):
             svg.append(text(width / 2, top + 214 + li * 13, line, size=9.5, fill=MUTED, anchor="middle"))
 
-    svg.append(text(24, height - 10, "kind lab · N=8/6 per tool · 2026-12-28", size=9, fill=MUTED, family=MONO))
+    svg.append(text(24, height - 10, f"kind lab · N=8/6 per tool · {date}", size=9, fill=MUTED, family=MONO))
     svg.append("</svg>")
     return "\n".join(svg)
 
@@ -365,23 +377,18 @@ def render_commit_mobile(locale):
     t = S[locale]
     date = methodology_date()
     rows = read_csv("commit-to-converge.csv")
-    width, height = 430, 560
+    width, height = 430, 760
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
            f'<rect width="{width}" height="{height}" fill="white"/>']
     for li, line in enumerate(wrap(t["commit_title"], 36)):
         svg.append(text(24, 34 + li * 20, line, size=16, weight="bold"))
     svg.append(text(24, 34 + 2 * 20 + 6, t["commit_sub"].format(date=date), size=10, fill=MUTED))
 
-    data = {}
-    for key, label, color in TOOLS:
-        det = [float(r["detected_seconds"]) for r in rows if r["tool"] == key and r["detected_seconds"] not in ("", None)]
-        conv = [float(r["converged_seconds"]) for r in rows if r["tool"] == key and r["converged_seconds"] not in ("", None)]
-        data[key] = (det, conv)
-    maxv = max(max(d + c) for d, c in data.values() if d and c) * 1.15
-
-    groups = [(t["detected"], 0, 100), (t["ready"], 1, 100 + 214)]
+    data = commit_series(rows)
+    maxv = max(max(values) for selected in data.values() for values in selected if values) * 1.15
+    groups = [(t["revision_visible"], 0, 104), (t["image_updated"], 1, 104 + 206), (t["ready"], 2, 104 + 412)]
     for glabel, stage, top in groups:
-        plot_lo, plot_hi = top + 12, top + 160
+        plot_lo, plot_hi = top + 12, top + 148
 
         def y(v, plo=plot_lo, phi=plot_hi):
             return phi - v / maxv * (phi - plo)
@@ -398,15 +405,14 @@ def render_commit_mobile(locale):
                 jitter = ((vi * 37) % 13) - 6
                 svg.append(f'<circle cx="{cx + jitter}" cy="{y(v):.1f}" r="4.5" fill="{color}" fill-opacity="0.75"/>')
             if vals:
-                med, p95 = stats(vals)
+                med, _ = stats(vals)
                 svg.append(f'<line x1="{cx-18}" y1="{y(med):.1f}" x2="{cx+18}" y2="{y(med):.1f}" stroke="{INK}" stroke-width="2.5"/>')
                 svg.append(text(cx + 22, y(med) + 3, f"{fmt(med, locale)}s", size=9.5, family=MONO))
-            svg.append(text(cx, top + 178, label, size=12, anchor="middle", weight="bold", fill=color))
+            svg.append(text(cx, top + 168, label, size=12, anchor="middle", weight="bold", fill=color))
 
     svg.append(text(24, height - 10, f"kind lab · N=6 per tool · {t['seconds']}", size=9, fill=MUTED, family=MONO))
     svg.append("</svg>")
     return "\n".join(svg)
-
 
 def render_rollback_mobile(locale):
     t = S[locale]

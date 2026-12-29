@@ -1,0 +1,37 @@
+# argocd-application-controller log excerpt - repeated mutations, cumulative backoff observation
+# context: this SHA had already been self-heal-synced earlier the same day during a separate
+# reproduction round. the first skip is already near the 300s cap, hours later - evidence that
+# the per-SHA backoff count does not decay with quiet time in v3.6.x (the cooldown key is deprecated).
+# drill started: 2026-12-29T05:17:23.583398+00:00
+# mutations: 6, spacing 13s, final observation window 120s
+# lines are filtered to the gitops-demo application and formatted from the controller's JSON logs
+# the backoff values are operational evidence, not constants: controller.self.heal.backoff.* configures them
+
+2026-12-29T05:17:23Z  Initiated automated sync to '1069a89b3722645fb4e80a317be5d9b14446e79d'
+2026-12-29T05:17:23Z  Initiated automated sync to '1069a89b3722645fb4e80a317be5d9b14446e79d'
+2026-12-29T05:17:23Z  Updated sync status: Synced -> OutOfSync
+2026-12-29T05:17:23Z  Partial sync operation to 1069a89b3722645fb4e80a317be5d9b14446e79d succeeded
+2026-12-29T05:17:23Z  Skipping auto-sync: application status is Synced
+2026-12-29T05:17:23Z  Updated sync status: OutOfSync -> Synced
+2026-12-29T05:17:23Z  Skipping auto-sync: application status is Synced
+2026-12-29T05:17:29Z  Skipping auto-sync: application status is Synced
+2026-12-29T05:17:34Z  Skipping auto-sync: application status is Synced
+2026-12-29T05:17:37Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 4m45.671756448s)
+2026-12-29T05:17:37Z  Updated sync status: Synced -> OutOfSync
+2026-12-29T05:17:44Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 4m38.441874942s)
+2026-12-29T05:17:54Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 4m28.898771445s)
+2026-12-29T05:18:04Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 4m18.38432158s)
+2026-12-29T05:18:14Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 4m8.438919509s)
+2026-12-29T05:18:24Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 3m58.378119063s)
+2026-12-29T05:18:34Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 3m48.439923034s)
+2026-12-29T05:18:44Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 3m38.382803535s)
+2026-12-29T05:18:54Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 3m28.437984525s)
+2026-12-29T05:19:04Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 3m18.378732864s)
+2026-12-29T05:19:14Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 3m8.437447478s)
+2026-12-29T05:19:24Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 2m58.373884869s)
+2026-12-29T05:19:34Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 2m48.436611288s)
+2026-12-29T05:19:44Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 2m38.37888198s)
+2026-12-29T05:19:54Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 2m28.431377291s)
+2026-12-29T05:20:04Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 2m18.380873893s)
+2026-12-29T05:20:14Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 2m8.433643028s)
+2026-12-29T05:20:24Z  Skipping auto-sync: already attempted sync to [1069a89b3722645fb4e80a317be5d9b14446e79d] with timeout 0s (retrying in 1m58.370378891s)

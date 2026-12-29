@@ -1,11 +1,15 @@
 """Secrets drill: Flux SOPS end-to-end decryption vs Argo CD plaintext cache.
 
-Part A (Flux): generate an age key pair, encrypt a canary secret with SOPS,
-commit the encrypted file, and verify Flux decrypts it inside the cluster.
+Part A (Flux): generate a post-quantum hybrid age key pair (the age-keygen
+v1.4+ default), encrypt a canary secret with SOPS, commit the encrypted file,
+and verify Flux decrypts it inside the cluster. The key is mounted with the
+documented .agekey suffix.
 
 Part B (Argo CD): commit a plaintext secret, then inspect the argocd-redis
-cache and check whether the canary value is retrievable there - the behavior
-the Argo CD docs warn about for secrets rendered during manifest generation.
+cache and check whether the canary value is retrievable there. This measures
+cache persistence/rehydration for plaintext already present in git; it is a
+weaker case than plugin-injected secrets, which Argo CD documents as the more
+dangerous version of the same cache exposure.
 
 Writes results/secrets-evidence.json plus transcripts. Run after run_drills.py
 (it commits to the same state repo).
@@ -16,6 +20,7 @@ import subprocess
 import sys
 import time
 import zlib
+from datetime import datetime, timezone
 
 from lab_common import (
     LAB_ROOT, RESULTS, WORK, commit_all, jsonpath, kubectl, push, run,
@@ -38,7 +43,7 @@ def build_tools_image():
 def generate_age_key():
     proc = subprocess.run(
         ["docker", "run", "--rm", "-i", TOOLS_IMAGE, "-c",
-         "age-keygen -pq=false -o /tmp/key.txt 2>/dev/null; cat /tmp/key.txt"],
+         "age-keygen -o /tmp/key.txt 2>/dev/null; cat /tmp/key.txt"],
         capture_output=True, text=True, check=True,
     )
     secret = public = ""
@@ -75,7 +80,18 @@ def main():
 
     log("generating age key pair")
     age_secret, age_public = generate_age_key()
+    versions = subprocess.run(
+        ["docker", "run", "--rm", "-i", TOOLS_IMAGE, "-c",
+         "printf 'age='; age-keygen --version 2>/dev/null; printf 'sops='; sops --version 2>/dev/null | head -1"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    evidence["sops_tools_versions"] = versions
     evidence["age_public_key"] = age_public
+    evidence["age_key_is_post_quantum_hybrid"] = age_public.startswith("age1pq")
+    evidence["redis_test_scope"] = (
+        "plaintext canary was committed in git; redis inspection proves cache persistence/rehydration, "
+        "not the separate plugin-injection path"
+    )
 
     proc = kubectl("create", "secret", "generic", "sops-age-keys",
                    f"--from-literal=age.agekey={age_secret}",
@@ -94,6 +110,7 @@ metadata:
 stringData:
   token: "{FLUX_CANARY}"
   note: "encrypted at rest in git, decrypted by the kustomize-controller"
+  drillNonce: "{datetime.now(timezone.utc).isoformat()}"
 """
     target = work_repo / "apps" / "flux" / "secret.sops.yaml"
     target.write_text(secret_yaml, encoding="utf-8")
@@ -142,6 +159,7 @@ metadata:
 stringData:
   token: "{ARGO_CANARY}"
   note: "plaintext in git - the anti-pattern, committed on purpose"
+  drillNonce: "{datetime.now(timezone.utc).isoformat()}"
 """
     plain_target = work_repo / "apps" / "argocd" / "secret-plaintext.yaml"
     plain_target.write_text(plain_yaml, encoding="utf-8")

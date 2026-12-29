@@ -1,61 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="560" viewBox="0 0 430 560" role="img">
-<rect width="430" height="560" fill="white"/>
-<text x="24" y="34" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">Commit-to-converge: Flux pays for its</text>
-<text x="24" y="54" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">two-stage pipeline</text>
-<text x="24" y="80" font-family="Inter,Arial,sans-serif" font-size="10" fill="#5d6b82" text-anchor="start" font-weight="normal">Seconds from git push to revision detected, and to new version ready · 2026-12-28</text>
-<text x="215.0" y="100" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">detected</text>
-<line x1="46" y1="260.0" x2="410" y2="260.0" stroke="#d0d5dd"/>
-<text x="40" y="263.0" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0s</text>
-<line x1="46" y1="218.9" x2="410" y2="218.9" stroke="#d0d5dd"/>
-<text x="40" y="221.90943417180299" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
-<line x1="46" y1="177.8" x2="410" y2="177.8" stroke="#d0d5dd"/>
-<text x="40" y="180.81886834360597" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">20s</text>
-<line x1="46" y1="136.7" x2="410" y2="136.7" stroke="#d0d5dd"/>
-<text x="40" y="139.72830251540896" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">30s</text>
-<circle cx="124.0" cy="226.6" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="135.0" cy="201.9" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="133.0" cy="208.3" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="131.0" cy="194.7" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="129.0" cy="193.9" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="127.0" cy="208.3" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<line x1="112.0" y1="205.1" x2="148.0" y2="205.1" stroke="#172033" stroke-width="2.5"/>
-<text x="152.0" y="208.0824587706147" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">13.365s</text>
-<text x="130.0" y="278" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
-<circle cx="294.0" cy="170.7" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="305.0" cy="180.2" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="303.0" cy="187.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="301.0" cy="174.1" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="299.0" cy="172.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="297.0" cy="180.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<line x1="282.0" y1="177.2" x2="318.0" y2="177.2" stroke="#172033" stroke-width="2.5"/>
-<text x="322.0" y="180.16141929035481" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">20.16s</text>
-<text x="300.0" y="278" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
-<text x="215.0" y="314" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">ready</text>
-<line x1="46" y1="474.0" x2="410" y2="474.0" stroke="#d0d5dd"/>
-<text x="40" y="477.0" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0s</text>
-<line x1="46" y1="432.9" x2="410" y2="432.9" stroke="#d0d5dd"/>
-<text x="40" y="435.909434171803" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
-<line x1="46" y1="391.8" x2="410" y2="391.8" stroke="#d0d5dd"/>
-<text x="40" y="394.81886834360597" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">20s</text>
-<line x1="46" y1="350.7" x2="410" y2="350.7" stroke="#d0d5dd"/>
-<text x="40" y="353.7283025154089" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">30s</text>
-<circle cx="124.0" cy="390.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="135.0" cy="348.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="133.0" cy="368.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="131.0" cy="354.7" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="129.0" cy="345.3" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<circle cx="127.0" cy="364.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
-<line x1="112.0" y1="359.8" x2="148.0" y2="359.8" stroke="#172033" stroke-width="2.5"/>
-<text x="152.0" y="362.7682269976123" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">27.8s</text>
-<text x="130.0" y="492" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
-<circle cx="294.0" cy="382.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="305.0" cy="389.2" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="303.0" cy="396.6" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="301.0" cy="383.3" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="299.0" cy="381.2" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<circle cx="297.0" cy="389.7" r="4.5" fill="#f79009" fill-opacity="0.75"/>
-<line x1="282.0" y1="386.3" x2="318.0" y2="386.3" stroke="#172033" stroke-width="2.5"/>
-<text x="322.0" y="389.2716419567994" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">21.35s</text>
-<text x="300.0" y="492" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
-<text x="24" y="550" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="start" font-weight="normal">kind lab · N=6 per tool · seconds</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="760" viewBox="0 0 430 760" role="img">
+<rect width="430" height="760" fill="white"/>
+<text x="24" y="34" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">Commit-to-converge: status visibility</text>
+<text x="24" y="54" font-family="Inter,Arial,sans-serif" font-size="16" fill="#172033" text-anchor="start" font-weight="bold">is not readiness</text>
+<text x="24" y="80" font-family="Inter,Arial,sans-serif" font-size="10" fill="#5d6b82" text-anchor="start" font-weight="normal">Seconds from git push to controller-visible revision, live image update and ready workload · 2026-12-29</text>
+<text x="215.0" y="104" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">revision visible</text>
+<line x1="46" y1="252.0" x2="410" y2="252.0" stroke="#d0d5dd"/>
+<text x="40" y="255.0" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0s</text>
+<line x1="46" y1="212.7" x2="410" y2="212.7" stroke="#d0d5dd"/>
+<text x="40" y="215.6583933582111" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
+<line x1="46" y1="173.3" x2="410" y2="173.3" stroke="#d0d5dd"/>
+<text x="40" y="176.3167867164222" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">20s</text>
+<line x1="46" y1="134.0" x2="410" y2="134.0" stroke="#d0d5dd"/>
+<text x="40" y="136.97518007463333" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">30s</text>
+<circle cx="124.0" cy="216.1" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="135.0" cy="192.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="133.0" cy="199.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="131.0" cy="196.5" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="129.0" cy="196.5" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="127.0" cy="186.2" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<line x1="112.0" y1="196.5" x2="148.0" y2="196.5" stroke="#172033" stroke-width="2.5"/>
+<text x="152.0" y="199.50866383175676" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">14.105s</text>
+<text x="130.0" y="272" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
+<circle cx="294.0" cy="225.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="305.0" cy="240.3" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="303.0" cy="240.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="301.0" cy="239.3" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="299.0" cy="238.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="297.0" cy="226.6" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<line x1="282.0" y1="238.6" x2="318.0" y2="238.6" stroke="#172033" stroke-width="2.5"/>
+<text x="322.0" y="241.64352454511268" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">3.395s</text>
+<text x="300.0" y="272" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
+<text x="215.0" y="310" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">image updated</text>
+<line x1="46" y1="458.0" x2="410" y2="458.0" stroke="#d0d5dd"/>
+<text x="40" y="461.0" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0s</text>
+<line x1="46" y1="418.7" x2="410" y2="418.7" stroke="#d0d5dd"/>
+<text x="40" y="421.65839335821113" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
+<line x1="46" y1="379.3" x2="410" y2="379.3" stroke="#d0d5dd"/>
+<text x="40" y="382.3167867164222" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">20s</text>
+<line x1="46" y1="340.0" x2="410" y2="340.0" stroke="#d0d5dd"/>
+<text x="40" y="342.97518007463333" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">30s</text>
+<circle cx="124.0" cy="422.5" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="135.0" cy="398.7" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="133.0" cy="405.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="131.0" cy="402.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="129.0" cy="402.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="127.0" cy="392.5" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<line x1="112.0" y1="402.8" x2="148.0" y2="402.8" stroke="#172033" stroke-width="2.5"/>
+<text x="152.0" y="405.82339668489107" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">14.025s</text>
+<text x="130.0" y="478" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
+<circle cx="294.0" cy="439.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="305.0" cy="440.0" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="303.0" cy="439.6" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="301.0" cy="437.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="299.0" cy="436.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="297.0" cy="425.8" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<line x1="282.0" y1="438.8" x2="318.0" y2="438.8" stroke="#172033" stroke-width="2.5"/>
+<text x="322.0" y="441.7619543521652" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">4.89s</text>
+<text x="300.0" y="478" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
+<text x="215.0" y="516" font-family="Inter,Arial,sans-serif" font-size="13" fill="#172033" text-anchor="middle" font-weight="bold">ready</text>
+<line x1="46" y1="664.0" x2="410" y2="664.0" stroke="#d0d5dd"/>
+<text x="40" y="667.0" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">0s</text>
+<line x1="46" y1="624.7" x2="410" y2="624.7" stroke="#d0d5dd"/>
+<text x="40" y="627.6583933582111" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">10s</text>
+<line x1="46" y1="585.3" x2="410" y2="585.3" stroke="#d0d5dd"/>
+<text x="40" y="588.3167867164223" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">20s</text>
+<line x1="46" y1="546.0" x2="410" y2="546.0" stroke="#d0d5dd"/>
+<text x="40" y="548.9751800746333" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="end" font-weight="normal">30s</text>
+<circle cx="124.0" cy="580.4" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="135.0" cy="545.7" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="133.0" cy="551.0" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="131.0" cy="549.1" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="129.0" cy="560.8" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<circle cx="127.0" cy="548.2" r="4.5" fill="#175cd3" fill-opacity="0.75"/>
+<line x1="112.0" y1="550.0" x2="148.0" y2="550.0" stroke="#172033" stroke-width="2.5"/>
+<text x="152.0" y="553.0470363620585" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">28.965s</text>
+<text x="130.0" y="684" font-family="Inter,Arial,sans-serif" font-size="12" fill="#175cd3" text-anchor="middle" font-weight="bold">Argo CD</text>
+<circle cx="294.0" cy="582.3" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="305.0" cy="588.9" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="303.0" cy="656.5" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="301.0" cy="591.4" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="299.0" cy="584.6" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<circle cx="297.0" cy="574.7" r="4.5" fill="#f79009" fill-opacity="0.75"/>
+<line x1="282.0" y1="586.8" x2="318.0" y2="586.8" stroke="#172033" stroke-width="2.5"/>
+<text x="322.0" y="589.7527553588475" font-family="Consolas,Menlo,monospace" font-size="9.5" fill="#172033" text-anchor="start" font-weight="normal">19.635s</text>
+<text x="300.0" y="684" font-family="Inter,Arial,sans-serif" font-size="12" fill="#f79009" text-anchor="middle" font-weight="bold">Flux</text>
+<text x="24" y="750" font-family="Consolas,Menlo,monospace" font-size="9" fill="#5d6b82" text-anchor="start" font-weight="normal">kind lab · N=6 per tool · seconds</text>
 </svg>

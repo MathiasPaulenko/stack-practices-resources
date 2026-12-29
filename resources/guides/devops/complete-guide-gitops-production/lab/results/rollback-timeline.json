@@ -1,28 +1,28 @@
 {
-  "bad_commit_sha": "afac450ccfbf3580b59ce84e544c0b5f7d766067",
-  "pushed_at": "2026-12-28T14:11:53.343594+00:00",
+  "bad_commit_sha": "7d5a1a79ecc03c4f5a5c4fc887c123eaa9c8525c",
+  "pushed_at": "2026-12-29T05:27:39.167403+00:00",
   "phases": {
     "bad_release": {
       "argocd": {
-        "applied": 15.05,
-        "degraded": 46.28
+        "applied": 16.2,
+        "degraded": 47.26
       },
       "flux": {
-        "degraded": 37.46,
-        "applied": null
+        "applied": 7.0,
+        "degraded": 37.58
       }
     },
     "revert": {
       "argocd": {
-        "detected": 4.3,
-        "recovered": 6.08
+        "revision_visible": 18.33,
+        "recovered": 19.66
       },
       "flux": {
-        "recovered": 13.4,
-        "detected": 13.68
+        "revision_visible": 10.65,
+        "recovered": 16.46
       }
     }
   },
-  "revert_commit_sha": "6b809b5bfc2d4afe4e4530cf817f16f5dc061194",
-  "reverted_at": "2026-12-28T14:16:53.926040+00:00"
+  "revert_commit_sha": "6b8d9b061d58657888360ef09b0639e938ea9611",
+  "reverted_at": "2026-12-29T05:28:26.893356+00:00"
 }

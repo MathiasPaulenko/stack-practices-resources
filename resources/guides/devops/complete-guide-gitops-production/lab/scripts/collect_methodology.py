@@ -6,6 +6,7 @@ regenerated.
 """
 import json
 import re
+import sys
 from datetime import datetime, timezone
 
 from lab_common import (
@@ -35,9 +36,10 @@ def main():
     node = kubectl("get", "nodes", "-o",
                    "jsonpath={.items[0].status.nodeInfo.kubeletVersion}").stdout.strip()
 
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    keep_existing_date = existing.get("measuredAt") and "--new-measurement" not in sys.argv
     data = {
-        "measuredAt": existing.get(
-            "measuredAt", datetime.now(timezone.utc).strftime("%Y-%m-%d")),
+        "measuredAt": existing.get("measuredAt") if keep_existing_date else today,
         "environment": {
             "cluster": "kind (Kubernetes-in-Docker), single control-plane node, Docker Desktop on Windows 11",
             "kubernetes": node,
@@ -61,6 +63,13 @@ def main():
                 "timeout.reconciliation": ARGOCD_RECONCILE,
                 "timeout.reconciliation.jitter": ARGOCD_JITTER,
                 "defaults": "120s + up to 60s jitter",
+                "selfHeal": {
+                    "controller.self.heal.timeout.seconds": "0 (v3.6 default)",
+                    "controller.self.heal.backoff.timeout.seconds": "2 (v3.6 default)",
+                    "controller.self.heal.backoff.factor": "3 (v3.6 default)",
+                    "controller.self.heal.backoff.cap.seconds": "300 (v3.6 default)",
+                    "note": "the lab did not tune self-heal backoff; the repeated-mutation drill observes these defaults"
+                }
             },
             "flux": {
                 "gitRepository.interval": FLUX_INTERVAL,
@@ -86,7 +95,9 @@ def main():
             "kind does not reproduce cloud networking, admission webhooks of managed Kubernetes, or real scale",
             "a single small cluster; no controller CPU/memory pressure",
             "the in-cluster git server is close to the controllers, so fetch latency is lower than against GitHub/GitLab",
-            "drill iterations share one cluster; the repeated-mutation drill intentionally violates iteration independence to expose the same-SHA suppression",
+            "drill iterations share one cluster; running both controllers side by side shares conditions but can also share API-server/host noise",
+            "the repeated-mutation drill intentionally violates iteration independence to expose same-SHA suppression; corrections can overlap and rows mark that explicitly",
+            "the redis secrets drill uses plaintext already committed in git; it does not reproduce the plugin-injection path, which is a stronger exposure documented by Argo CD",
         ],
     }
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
