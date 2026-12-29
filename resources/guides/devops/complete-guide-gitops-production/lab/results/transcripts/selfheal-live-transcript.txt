@@ -1,0 +1,10 @@
+$ kubectl scale deployment gitops-demo --replicas=1 -n gitops-argo
+deployment.apps/gitops-demo scaled
+$ kubectl scale deployment gitops-demo --replicas=1 -n gitops-flux
+deployment.apps/gitops-demo scaled
+  git says replicas: 3 - both live deployments scaled down to 1
++0.9s  [argocd] spec.replicas back to 3 - controller reconciling
++6.4s  [argocd] 3/3 replicas ready - drift healed
++7.1s  [flux] spec.replicas back to 3 - controller reconciling
++13.0s  [flux] 3/3 replicas ready - drift healed
+  same mutation, same instant: argocd healed in 6.4s, flux in 13.0s

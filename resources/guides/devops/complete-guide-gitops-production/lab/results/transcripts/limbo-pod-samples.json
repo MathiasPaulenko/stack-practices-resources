@@ -1,0 +1,1918 @@
+{
+  "captured_at": "2026-12-29T07:41:29.258100+00:00",
+  "namespace": "gitops-argo",
+  "baseline_tag": "1.1.0",
+  "bad_commit_sha": "392ac61de560ae0eb5b7df3eb8c6dfe85abca838",
+  "bad_image_live_at": 4.3,
+  "revert_pushed_at": 50.8,
+  "recovered_at": 64.5,
+  "samples": [
+    {
+      "t": 0.1,
+      "at": "2026-12-29T07:40:12.735176+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 1.4,
+      "at": "2026-12-29T07:40:14.045885+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 2.7,
+      "at": "2026-12-29T07:40:15.348454+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 4.0,
+      "at": "2026-12-29T07:40:16.707503+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Pending",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 4.4,
+      "at": "2026-12-29T07:40:17.045346+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Pending",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 5.7,
+      "at": "2026-12-29T07:40:18.403134+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 7.1,
+      "at": "2026-12-29T07:40:19.735747+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 8.4,
+      "at": "2026-12-29T07:40:21.042822+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 9.7,
+      "at": "2026-12-29T07:40:22.363776+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 11.0,
+      "at": "2026-12-29T07:40:23.687006+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 12.5,
+      "at": "2026-12-29T07:40:25.131100+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 13.9,
+      "at": "2026-12-29T07:40:26.575576+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 15.4,
+      "at": "2026-12-29T07:40:28.023909+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 17.3,
+      "at": "2026-12-29T07:40:29.970295+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 20.7,
+      "at": "2026-12-29T07:40:33.386045+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 22.2,
+      "at": "2026-12-29T07:40:34.864914+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 23.6,
+      "at": "2026-12-29T07:40:36.304716+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 25.0,
+      "at": "2026-12-29T07:40:37.657772+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 26.4,
+      "at": "2026-12-29T07:40:39.050294+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 27.8,
+      "at": "2026-12-29T07:40:40.412726+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 29.1,
+      "at": "2026-12-29T07:40:41.780816+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 30.5,
+      "at": "2026-12-29T07:40:43.177255+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 31.9,
+      "at": "2026-12-29T07:40:44.535876+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 33.2,
+      "at": "2026-12-29T07:40:45.871127+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 34.6,
+      "at": "2026-12-29T07:40:47.247813+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 35.9,
+      "at": "2026-12-29T07:40:48.564532+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 37.2,
+      "at": "2026-12-29T07:40:49.907985+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 38.6,
+      "at": "2026-12-29T07:40:51.242864+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 39.9,
+      "at": "2026-12-29T07:40:52.573059+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 41.2,
+      "at": "2026-12-29T07:40:53.893445+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 42.5,
+      "at": "2026-12-29T07:40:55.207248+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 43.9,
+      "at": "2026-12-29T07:40:56.516335+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 45.2,
+      "at": "2026-12-29T07:40:57.822952+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 46.5,
+      "at": "2026-12-29T07:40:59.138046+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 47.8,
+      "at": "2026-12-29T07:41:00.443718+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 49.1,
+      "at": "2026-12-29T07:41:01.767550+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 50.4,
+      "at": "2026-12-29T07:41:03.058290+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 50.9,
+      "at": "2026-12-29T07:41:03.545466+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 52.5,
+      "at": "2026-12-29T07:41:05.158279+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 54.1,
+      "at": "2026-12-29T07:41:06.740332+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 55.7,
+      "at": "2026-12-29T07:41:08.337495+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 57.3,
+      "at": "2026-12-29T07:41:09.912000+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 58.9,
+      "at": "2026-12-29T07:41:11.540120+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 60.5,
+      "at": "2026-12-29T07:41:13.184580+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 62.3,
+      "at": "2026-12-29T07:41:14.950690+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.2.0",
+        "ready": "3",
+        "updated": "1"
+      }
+    },
+    {
+      "t": 63.9,
+      "at": "2026-12-29T07:41:16.602011+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 64.6,
+      "at": "2026-12-29T07:41:17.234842+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 65.9,
+      "at": "2026-12-29T07:41:18.574801+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 67.3,
+      "at": "2026-12-29T07:41:19.969893+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 68.6,
+      "at": "2026-12-29T07:41:21.276788+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 70.0,
+      "at": "2026-12-29T07:41:22.618106+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 71.3,
+      "at": "2026-12-29T07:41:23.919990+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 72.6,
+      "at": "2026-12-29T07:41:25.240163+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 73.9,
+      "at": "2026-12-29T07:41:26.607419+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    },
+    {
+      "t": 75.3,
+      "at": "2026-12-29T07:41:27.939807+00:00",
+      "pods": [
+        {
+          "pod": "gitops-demo-56fd687b9c-qbqk6",
+          "ready": false,
+          "phase": "Running",
+          "image": "1.2.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-p5sf6",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rgbpn",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        },
+        {
+          "pod": "gitops-demo-8c4cc75b6-rvn66",
+          "ready": true,
+          "phase": "Running",
+          "image": "1.1.0"
+        }
+      ],
+      "deploy": {
+        "image": "1.1.0",
+        "ready": "3",
+        "updated": "3"
+      }
+    }
+  ]
+}

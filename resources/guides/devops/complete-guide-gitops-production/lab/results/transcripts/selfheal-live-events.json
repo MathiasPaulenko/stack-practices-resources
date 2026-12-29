@@ -1,0 +1,76 @@
+{
+  "captured_at": "2026-12-29T06:53:03.037134+00:00",
+  "fresh_sha": "06f5b8efee6ff243770d7c6884c9399e8b24c9d1",
+  "healed_seconds": {
+    "argocd": 6.37,
+    "flux": 13.04
+  },
+  "events": [
+    {
+      "t": 0.4,
+      "tool": "argocd",
+      "kind": "spec",
+      "value": "1"
+    },
+    {
+      "t": 0.4,
+      "tool": "argocd",
+      "kind": "ready",
+      "value": "1"
+    },
+    {
+      "t": 0.56,
+      "tool": "flux",
+      "kind": "spec",
+      "value": "1"
+    },
+    {
+      "t": 0.56,
+      "tool": "flux",
+      "kind": "ready",
+      "value": "1"
+    },
+    {
+      "t": 0.86,
+      "tool": "argocd",
+      "kind": "spec",
+      "value": "3"
+    },
+    {
+      "t": 5.87,
+      "tool": "argocd",
+      "kind": "ready",
+      "value": "2"
+    },
+    {
+      "t": 6.37,
+      "tool": "argocd",
+      "kind": "ready",
+      "value": "3"
+    },
+    {
+      "t": 7.12,
+      "tool": "flux",
+      "kind": "spec",
+      "value": "3"
+    },
+    {
+      "t": 13.04,
+      "tool": "flux",
+      "kind": "ready",
+      "value": "3"
+    }
+  ],
+  "terminal_lines": [
+    "$ kubectl scale deployment gitops-demo --replicas=1 -n gitops-argo",
+    "deployment.apps/gitops-demo scaled",
+    "$ kubectl scale deployment gitops-demo --replicas=1 -n gitops-flux",
+    "deployment.apps/gitops-demo scaled",
+    "  git says replicas: 3 - both live deployments scaled down to 1",
+    "+0.9s  [argocd] spec.replicas back to 3 - controller reconciling",
+    "+6.4s  [argocd] 3/3 replicas ready - drift healed",
+    "+7.1s  [flux] spec.replicas back to 3 - controller reconciling",
+    "+13.0s  [flux] 3/3 replicas ready - drift healed",
+    "  same mutation, same instant: argocd healed in 6.4s, flux in 13.0s"
+  ]
+}
