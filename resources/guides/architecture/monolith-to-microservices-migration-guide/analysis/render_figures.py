@@ -20,6 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.ticker import FuncFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
@@ -116,6 +117,11 @@ def load_data():
     return candidates, pairs, measured_at, commit
 
 
+def localized_number(value: float, lang: str, digits: int = 1) -> str:
+    rendered = f"{value:.{digits}f}"
+    return rendered.replace(".", ",") if lang == "es" else rendered
+
+
 def friction_color(value: float) -> str:
     if value < 0.40:
         return GREEN
@@ -164,7 +170,7 @@ def render_landscape(rows, date, commit, lang, mobile):
         dx, dy = offsets.get(row["module"], (8, 4))
         ha = "right" if dx < 0 else "left"
         ax.annotate(
-            f"{row['module']} · {float(row['priority_score']):.1f}",
+            f"{row['module']} · {localized_number(float(row['priority_score']), lang)}",
             (x, y),
             xytext=(dx, dy),
             textcoords="offset points",
@@ -186,6 +192,10 @@ def render_landscape(rows, date, commit, lang, mobile):
     ax.set_ylabel(labels["pressure"], fontsize=9.6 if mobile else 9)
     if mobile:
         ax.tick_params(labelsize=8.6)
+    if lang == "es":
+        formatter = FuncFormatter(lambda value, _position: localized_number(value, lang))
+        ax.xaxis.set_major_formatter(formatter)
+        ax.yaxis.set_major_formatter(formatter)
     style_ax(ax)
 
     fig.suptitle(labels["landscape_title"], fontsize=12.8 if mobile else 13, fontweight="bold", x=0.02, ha="left")
@@ -251,7 +261,7 @@ def render_edges(rows, pairs, date, commit, lang, mobile):
         ax.scatter(x, y, s=1550, color=color, edgecolor="white", linewidth=2.0, zorder=4)
         font_size = 5.7 if module == "virtualization" else 8.4
         ax.text(x, y, module, color="white", fontsize=font_size, fontweight="bold", ha="center", va="center", zorder=5)
-        ax.text(x, y - 0.15, f"score {float(row['priority_score']):.1f}", color=INK, fontsize=7.2,
+        ax.text(x, y - 0.15, f"score {localized_number(float(row['priority_score']), lang)}", color=INK, fontsize=7.2,
                 ha="center", va="top", zorder=5,
                 bbox={"boxstyle": "round,pad=0.12", "facecolor": "white", "edgecolor": "none", "alpha": 0.72})
 
