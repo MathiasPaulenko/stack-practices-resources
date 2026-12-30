@@ -47,7 +47,7 @@ npm run verify        # verifica los oráculos de medición
 | `app-none` | 4100 | GraphQL sin cache del lado servidor |
 | `app-dataloader` | 4101 | GraphQL con DataLoader por request |
 | `app-redis` | 4102 | GraphQL con DataLoader más Redis |
-| `edge` | 8080 | Cache HTTP nginx delante de la variante Redis |
+| `edge` | 8080, 8081 | Cache HTTP nginx delante de la variante Redis; 8081 es el server block idéntico sin `proxy_cache_lock` |
 | `redis` | interno | Cache compartido y estado de invalidación |
 
 ## Dataset y workload deterministas
@@ -57,6 +57,8 @@ El dataset seed contiene seis productos, seis categorías y dos usuarios en tena
 El workload de seguridad consulta `viewer` como dos usuarios. El modo vulnerable limita la key solo por operación. El modo corregido incluye tenant y alcance de identidad privada.
 
 El workload de invalidación cambia el producto `1` de precio 79 a 101 y luego muestrea el cache del servidor y el edge cada 100 ms durante 5,2 segundos. Fresco significa que el precio del primer producto es 101.
+
+El workload de stampede lanza doce GETs idénticos con persisted query de forma concurrente contra la key fría de `first=6`, `locale=es`, una vez a través del servidor edge con `proxy_cache_lock on` y otra a través de un server block de nginx idéntico con el lock eliminado y su propia zona de cache. Hay una instrumentación deliberada que debe leerse como parte de la metodología: la query de lista de productos del catálogo lleva un delay deliberado de 50 ms durante este experimento (`catalogDelayMs`). Sin ese delay, una lectura fría resuelve en unos dos milisegundos y doce requests en loopback apenas llegan a solaparse, así que la ventana del stampede sería invisible sin importar la configuración del proxy. El delay se aplica solo a los misses de cache, nunca a los hits, y el harness lo resetea junto con el resto del estado del laboratorio.
 
 ## Artefactos generados
 
@@ -68,7 +70,7 @@ Todos los outputs se escriben en `results/`:
 | `invalidation-timeline.json` / `.csv` | Muestras fresh/stale de los caches de servidor y edge después de una mutación |
 | `security-isolation.json` | Resultados de aislamiento con keys vulnerables y corregidas |
 | `redis-keyspace.json` | Snapshot de `SCAN` en Redis con la cardinalidad de keys de resultados de operación y entidades de categoría |
-| `stampede-collapse.json` | Estados de GETs concurrentes contra una key fría, conteo de hits/misses del edge y operaciones de base de datos del origen |
+| `stampede-collapse.json` | Estados de GETs concurrentes contra una key fría, conteo de hits/misses del edge y operaciones de base de datos del origen para los brazos con y sin lock |
 | `edge-http-transcript.json` / `.txt` | Observaciones HTTP reales del edge para un GET persisted-query frío, su repetición y un POST viewer con credenciales |
 | `request-log.csv` | Observaciones sanitizadas de estado del cache HTTP; sin cookies, tokens ni payloads de usuario |
 | `manifest.json` | Timestamp de medición, propiedades del host, runtime, versiones de dependencias, imágenes y comandos de reproducción |

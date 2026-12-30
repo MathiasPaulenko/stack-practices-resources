@@ -35,6 +35,9 @@ export function evaluateEvidence({ matrix, edgeTranscript, invalidation, stamped
   const ttl = strategy(invalidation, 'ttl');
   const event = strategy(invalidation, 'event');
   const versioned = strategy(invalidation, 'versioned');
+  const lockOn = stampede.arms?.find((candidate) => candidate.id === 'lock-on');
+  const lockOff = stampede.arms?.find((candidate) => candidate.id === 'lock-off');
+  const lockOffNonHit = (lockOff?.transportCache?.miss ?? 0) + (lockOff?.transportCache?.expired ?? 0) + (lockOff?.transportCache?.other ?? 0);
   const cadence = [ttl, event, versioned].map((candidate) => hasDocumentedSampleCadence(candidate, invalidation.methodology));
   const sampleCounts = [ttl, event, versioned].map((candidate) => candidate?.samples?.length ?? 0);
 
@@ -87,11 +90,15 @@ export function evaluateEvidence({ matrix, edgeTranscript, invalidation, stamped
     ),
     check(
       'stampede-collapse',
-      stampede?.dbQueriesDelta === 2
-        && stampede?.transportCache?.miss === 1
-        && stampede?.transportCache?.hit === 11
-        && stampede?.errors?.length === 0,
-      `expected 1 MISS + 11 HIT and 2 origin DB queries, got ${stampede?.transportCache?.miss}/${stampede?.transportCache?.hit}/${stampede?.dbQueriesDelta}`,
+      lockOn?.dbQueriesDelta === 2
+        && lockOn?.transportCache?.miss === 1
+        && lockOn?.transportCache?.hit === 11
+        && lockOffNonHit >= 6
+        && lockOff?.dbQueriesDelta >= 2 * (lockOn?.dbQueriesDelta ?? Number.POSITIVE_INFINITY)
+        && stampede?.errors?.length === 0
+        && lockOn?.errors?.length === 0
+        && lockOff?.errors?.length === 0,
+      `lock-on ${lockOn?.transportCache?.miss} MISS + ${lockOn?.transportCache?.hit} HIT with ${lockOn?.dbQueriesDelta} DB queries; lock-off ${lockOffNonHit} non-hit with ${lockOff?.dbQueriesDelta} DB queries`,
     ),
     check(
       'keyspace-cardinality',

@@ -100,14 +100,14 @@ function percentile(values, percentileRank) {
   return Number(sorted[index].toFixed(2));
 }
 
-export async function prepareLab(baseUrl, { invalidationMode = 'event', operationCacheMode = 'off' } = {}) {
+export async function prepareLab(baseUrl, { invalidationMode = 'event', operationCacheMode = 'off', catalogDelayMs = 0 } = {}) {
   await mutate(baseUrl, 'mutation { flushLabCache }');
   await mutate(baseUrl, 'mutation { resetLab }');
   await mutate(baseUrl, `
-    mutation Configure($invalidationMode: String!, $operationCacheMode: String!) {
-      configureLab(invalidationMode: $invalidationMode, operationCacheMode: $operationCacheMode)
+    mutation Configure($invalidationMode: String!, $operationCacheMode: String!, $catalogDelayMs: Int) {
+      configureLab(invalidationMode: $invalidationMode, operationCacheMode: $operationCacheMode, catalogDelayMs: $catalogDelayMs)
     }
-  `, { invalidationMode, operationCacheMode });
+  `, { invalidationMode, operationCacheMode, catalogDelayMs });
 }
 
 export async function measureDirectArm({ id, baseUrl }) {
@@ -318,17 +318,7 @@ export async function measureInvalidationExperiment({
   return { strategies, errors };
 }
 
-export async function measureStampedeExperiment({
-  originUrl,
-  edgeUrl,
-  concurrency = 12,
-  variables = { first: 6, locale: 'es' },
-}) {
-  await prepareLab(originUrl, { invalidationMode: 'event', operationCacheMode: 'off' });
-  await registerPersistedQuery(edgeUrl, CATALOG_QUERY, variables);
-  await mutate(originUrl, 'mutation { flushLabCache }');
-  await mutate(originUrl, 'mutation { resetLab }');
-
+async function measureStampedeBurst({ originUrl, edgeUrl, concurrency, variables }) {
   const persistedQueryHash = sha256Query(CATALOG_QUERY);
   const before = await getStats(originUrl);
   const started = performance.now();
@@ -350,7 +340,6 @@ export async function measureStampedeExperiment({
   });
 
   return {
-    id: 'stampede-collapse',
     variables,
     concurrency,
     durationMs,
@@ -358,6 +347,39 @@ export async function measureStampedeExperiment({
     transportCache,
     requests,
     errors: requests.flatMap((request) => request.errors),
+  };
+}
+
+export async function measureStampedeExperiment({
+  originUrl,
+  edgeUrl,
+  edgeNolockUrl,
+  concurrency = 12,
+  catalogDelayMs = 50,
+}) {
+  const variables = { first: 6, locale: 'es' };
+  const specs = [
+    { id: 'lock-on', url: edgeUrl },
+    { id: 'lock-off', url: edgeNolockUrl ?? edgeUrl },
+  ];
+  const arms = [];
+  for (const spec of specs) {
+    await registerPersistedQuery(spec.url, CATALOG_QUERY, variables);
+    await prepareLab(originUrl, { invalidationMode: 'event', operationCacheMode: 'off', catalogDelayMs });
+    const burst = await measureStampedeBurst({
+      originUrl,
+      edgeUrl: spec.url,
+      concurrency,
+      variables,
+    });
+    arms.push({ id: spec.id, ...burst });
+  }
+
+  return {
+    id: 'stampede-collapse',
+    concurrency,
+    arms,
+    errors: arms.flatMap((arm) => arm.errors),
   };
 }
 

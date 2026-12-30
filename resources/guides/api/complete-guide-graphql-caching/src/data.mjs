@@ -32,8 +32,11 @@ export function createCatalogData(state) {
   };
 
   return {
-    listProducts({ first = 5, locale = 'en' }) {
+    async listProducts({ first = 5, locale = 'en' }) {
       record('products.list');
+      if (state.catalogDelayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, state.catalogDelayMs));
+      }
       return products.slice(0, first).map((product) => ({
         id: product.id,
         categoryId: product.categoryId,
@@ -81,6 +84,7 @@ export function createLabState() {
     dataVersion: 1,
     invalidationMode: 'ttl',
     operationCacheMode: 'off',
+    catalogDelayMs: 0,
     redisKeys: new Set(),
     operationKeys: new Set(),
   };

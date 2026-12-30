@@ -303,3 +303,249 @@ export function renderCacheKeyContractSvg(contract, lang = 'en', mobile = false)
 
   return svg(width, height, copy.title, body);
 }
+
+const sequenceCopy = {
+  en: {
+    title: 'Cost of every read in the sequence',
+    subtitle: '12 catalog reads in order · cell number = DB queries for that request · measured {date}',
+    mobileSubtitle: '12 reads in order · cell = DB queries · measured {date}',
+    firstSightings: 'first sighting of each variant',
+    repeats: 'repeats',
+    noWork: 'no origin work',
+    labels: {
+      'no-cache': 'No cache',
+      dataloader: 'DataLoader',
+      redis: 'Redis',
+      'edge-apq': 'Edge',
+    },
+    note: 'Redis and the edge stop paying once each variant has been seen. Without a shared keyspace, cost never drops.',
+    mobileNote: 'Redis and edge stop paying once each variant is seen; without a shared keyspace cost never drops.',
+  },
+  es: {
+    title: 'Coste de cada lectura de la secuencia',
+    subtitle: '12 lecturas de catálogo en orden · el número de la celda es las queries DB de esa request · medido el {date}',
+    mobileSubtitle: '12 lecturas en orden · celda = queries DB · medido el {date}',
+    firstSightings: 'primera aparición de cada variante',
+    repeats: 'repeticiones',
+    noWork: 'sin trabajo de origen',
+    labels: {
+      'no-cache': 'Sin cache',
+      dataloader: 'DataLoader',
+      redis: 'Redis',
+      'edge-apq': 'Edge',
+    },
+    note: 'Redis y el edge dejan de pagar cuando la variante ya se vio. Sin keyspace compartido, el coste nunca baja.',
+    mobileNote: 'Redis y edge dejan de pagar al ver la variante; sin keyspace compartido el coste nunca baja.',
+  },
+};
+
+function costStyle(cost, maxCost) {
+  if (cost === 0) return { fill: '#dcf2e4', ink: COLORS.green };
+  const ratio = cost / Math.max(1, maxCost);
+  if (ratio <= 0.35) return { fill: '#fde8cd', ink: COLORS.ink };
+  if (ratio <= 0.7) return { fill: '#f5b369', ink: COLORS.ink };
+  return { fill: COLORS.red, ink: '#ffffff' };
+}
+
+function variantLabel(variables) {
+  return `${variables.locale}·${variables.first}`;
+}
+
+export function renderRequestSequenceSvg(matrix, lang = 'en', mobile = false) {
+  const copy = sequenceCopy[lang] ?? sequenceCopy.en;
+  const arms = matrix.arms;
+  const requestCount = Math.max(...arms.map((arm) => arm.requests.length));
+  const maxCost = Math.max(...arms.flatMap((arm) => arm.requests.map((request) => request.dbQueries)));
+  const width = mobile ? 390 : 920;
+  const measured = (mobile ? copy.mobileSubtitle : copy.subtitle).replace('{date}', dateOf(matrix));
+
+  if (mobile) {
+    const height = 606;
+    const gridX = 62;
+    const colW = 76;
+    const colGap = 6;
+    const rowH = 23;
+    const rowGap = 6;
+    const headY = 118;
+    const gridY = 152;
+    let body = text(20, 36, copy.title, { size: 16, weight: 760 });
+    body += text(20, 58, measured, { size: 10.5, fill: COLORS.muted });
+    wrapText(copy.mobileNote, 54).slice(0, 2).forEach((line, index) => {
+      body += text(20, 82 + index * 14, line, { size: 9.6, fill: COLORS.muted });
+    });
+    arms.forEach((arm, colIndex) => {
+      const x = gridX + colIndex * (colW + colGap);
+      body += text(x + colW / 2, headY, copy.labels[arm.id] ?? arm.id, { size: 10.5, weight: 700, anchor: 'middle' });
+    });
+    for (let row = 0; row < requestCount; row += 1) {
+      const y = gridY + row * (rowH + rowGap);
+      const variables = arms[0].requests[row].variables;
+      body += text(gridX - 8, y + rowH - 7, variantLabel(variables), { size: 9.5, fill: COLORS.muted, anchor: 'end' });
+      arms.forEach((arm, colIndex) => {
+        const x = gridX + colIndex * (colW + colGap);
+        const request = arm.requests[row];
+        const style = costStyle(request.dbQueries, maxCost);
+        body += `<rect x="${x}" y="${y}" width="${colW}" height="${rowH}" rx="5" fill="${style.fill}"/>`;
+        body += text(x + colW / 2, y + rowH - 7, request.dbQueries, { size: 11.5, weight: 760, fill: style.ink, anchor: 'middle' });
+        if (arm.id === 'edge-apq' && request.edgeCache) {
+          body += text(x + colW - 6, y + 10, request.edgeCache === 'HIT' ? 'H' : 'M', { size: 7, fill: style.ink, anchor: 'end' });
+        }
+      });
+      if (row === 3) {
+        const dividerY = y + rowH + rowGap / 2;
+        body += `<line x1="${gridX - 8}" y1="${dividerY}" x2="${gridX + 4 * colW + 3 * colGap}" y2="${dividerY}" stroke="${COLORS.muted}" stroke-dasharray="4 4" opacity="0.65"/>`;
+      }
+    }
+    const footY = gridY + requestCount * (rowH + rowGap) + 16;
+    body += text(20, footY, `1-4: ${copy.firstSightings}`, { size: 9.5, fill: COLORS.muted });
+    body += text(20, footY + 15, `5-12: ${copy.repeats} · 0 = ${copy.noWork}`, { size: 9.5, fill: COLORS.muted });
+    return svg(width, height, copy.title, body);
+  }
+
+  const height = 402;
+  const gridX = 200;
+  const cellW = 55;
+  const cellH = 30;
+  const cellGap = 4;
+  const rowGap = 14;
+  const gridY = 142;
+  let body = text(24, 38, copy.title, { size: 21, weight: 760 });
+  body += text(24, 63, measured, { size: 12.5, fill: COLORS.muted });
+  body += `<rect x="${width - 190}" y="30" width="12" height="12" rx="3" fill="#dcf2e4"/>`;
+  body += text(width - 172, 40, `0 = ${copy.noWork}`, { size: 10.5, fill: COLORS.muted });
+
+  for (let col = 0; col < requestCount; col += 1) {
+    const x = gridX + col * (cellW + cellGap);
+    const variables = arms[0].requests[col].variables;
+    body += text(x + cellW / 2, gridY - 22, variables.locale, { size: 9.5, fill: COLORS.muted, anchor: 'middle' });
+    body += text(x + cellW / 2, gridY - 9, `first=${variables.first}`, { size: 9.5, fill: COLORS.muted, anchor: 'middle' });
+  }
+  const dividerX = gridX + 4 * (cellW + cellGap) - cellGap / 2;
+  body += `<line x1="${dividerX}" y1="${gridY - 32}" x2="${dividerX}" y2="${gridY + 4 * (cellH + rowGap) - rowGap + 8}" stroke="${COLORS.muted}" stroke-dasharray="4 4" opacity="0.65"/>`;
+  body += text(gridX + 2 * (cellW + cellGap), gridY - 40, copy.firstSightings, { size: 9.5, fill: COLORS.muted, anchor: 'middle' });
+  body += text(dividerX + 4 * (cellW + cellGap), gridY - 40, copy.repeats, { size: 9.5, fill: COLORS.muted, anchor: 'middle' });
+
+  arms.forEach((arm, row) => {
+    const y = gridY + row * (cellH + rowGap);
+    body += text(gridX - 12, y + cellH - 9, copy.labels[arm.id] ?? arm.id, { size: 12.5, weight: 700, anchor: 'end' });
+    arm.requests.forEach((request, col) => {
+      const x = gridX + col * (cellW + cellGap);
+      const style = costStyle(request.dbQueries, maxCost);
+      body += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="6" fill="${style.fill}"/>`;
+      body += text(x + cellW / 2, y + cellH - 9, request.dbQueries, { size: 12.5, weight: 760, fill: style.ink, anchor: 'middle' });
+      if (arm.id === 'edge-apq' && request.edgeCache) {
+        body += text(x + cellW - 5, y + 10, request.edgeCache === 'HIT' ? 'H' : 'M', { size: 7, fill: style.ink, anchor: 'end' });
+      }
+    });
+  });
+
+  body += `<rect x="18" y="${height - 46}" width="${width - 36}" height="1" fill="${COLORS.grid}"/>`;
+  body += text(width / 2, height - 13, copy.note, { size: 10.8, fill: COLORS.muted, anchor: 'middle' });
+  return svg(width, height, copy.title, body);
+}
+
+const stampedeCopy = {
+  en: {
+    title: 'The lock absorbs the cold-key burst',
+    subtitle: '12 concurrent identical persisted-query GETs, fired at t=0 · measured {date}',
+    mobileSubtitle: '12 concurrent GETs at t=0 · measured {date}',
+    lockOn: 'proxy_cache_lock on',
+    lockOff: 'proxy_cache_lock off',
+    miss: 'MISS/EXPIRED',
+    hit: 'HIT',
+    dbWork: 'DB queries at origin',
+    note: 'The lock protects the origin — one miss, two queries — but followers release on the nginx lock poll, not when the leader finishes.',
+    mobileNote: 'The lock protects the origin; followers release on the nginx lock poll.',
+  },
+  es: {
+    title: 'El lock absorbe la ráfaga de key fría',
+    subtitle: '12 GET persisted-query idénticos y concurrentes, lanzados en t=0 · medido el {date}',
+    mobileSubtitle: '12 GETs concurrentes en t=0 · medido el {date}',
+    lockOn: 'proxy_cache_lock activado',
+    lockOff: 'proxy_cache_lock desactivado',
+    miss: 'MISS/EXPIRED',
+    hit: 'HIT',
+    dbWork: 'queries DB en origen',
+    note: 'El lock protege el origen —un miss, dos queries— pero los seguidores se liberan en el poll del lock de nginx, no cuando acaba el líder.',
+    mobileNote: 'El lock protege el origen; los seguidores se liberan en el poll del lock.',
+  },
+};
+
+function edgeStatusColor(status) {
+  const normalized = (status ?? '').toUpperCase();
+  if (normalized === 'HIT') return COLORS.green;
+  if (normalized === 'MISS') return COLORS.red;
+  return COLORS.orange;
+}
+
+export function renderStampedeSvg(stampede, lang = 'en', mobile = false) {
+  const copy = stampedeCopy[lang] ?? stampedeCopy.en;
+  const width = mobile ? 390 : 920;
+  const height = mobile ? 552 : 560;
+  const lanesX = mobile ? 40 : 96;
+  const lanesWidth = width - lanesX - (mobile ? 18 : 40);
+  const laneH = mobile ? 9 : 10;
+  const laneGap = 4;
+  const panelRows = 12 * (laneH + laneGap) - laneGap;
+  const firstLabelY = mobile ? 112 : 100;
+  const firstPanelY = firstLabelY + (mobile ? 14 : 14);
+  const secondLabelY = firstPanelY + panelRows + (mobile ? 26 : 28);
+  const secondPanelY = secondLabelY + 14;
+  const rowsEnd = secondPanelY + panelRows;
+  const axisY = rowsEnd + 14;
+  const maxMs = Math.max(
+    8,
+    ...stampede.arms.flatMap((arm) => arm.requests.map((request) => request.latencyMs)),
+  );
+  const scale = lanesWidth / maxMs;
+  const tickStep = maxMs > 200 ? 100 : maxMs > 100 ? 50 : maxMs > 30 ? 10 : maxMs > 14 ? 5 : maxMs > 7 ? 2 : 1;
+
+  let body = text(mobile ? 20 : 24, 38, copy.title, { size: mobile ? 16.5 : 21, weight: 760 });
+  body += text(mobile ? 20 : 24, 62, (mobile ? copy.mobileSubtitle : copy.subtitle).replace('{date}', dateOf(stampede)), { size: mobile ? 10.5 : 12.5, fill: COLORS.muted });
+  const legendY = mobile ? 74 : 28;
+  const legendTextY = legendY + 9;
+  body += `<rect x="${width - (mobile ? 168 : 196)}" y="${legendY}" width="10" height="10" rx="2" fill="${COLORS.red}"/>`;
+  body += text(width - (mobile ? 153 : 181), legendTextY, copy.miss, { size: 10.5, fill: COLORS.muted });
+  body += `<rect x="${width - (mobile ? 62 : 68)}" y="${legendY}" width="10" height="10" rx="2" fill="${COLORS.green}"/>`;
+  body += text(width - (mobile ? 47 : 53), legendTextY, copy.hit, { size: 10.5, fill: COLORS.muted });
+
+  for (let tick = 0; tick <= maxMs; tick += tickStep) {
+    const x = lanesX + tick * scale;
+    body += `<line x1="${x}" y1="${firstLabelY - 12}" x2="${x}" y2="${axisY - 8}" stroke="${COLORS.grid}"/>`;
+    body += text(x, axisY + 4, `${decimal(tick, lang, 0)} ms`, { size: mobile ? 9 : 10.5, fill: COLORS.muted, anchor: 'middle' });
+  }
+
+  const median = (values) => {
+    const sorted = [...values].sort((a, b) => a - b);
+    return sorted[Math.floor(sorted.length / 2)];
+  };
+
+  stampede.arms.forEach((arm, armIndex) => {
+    const labelY = armIndex === 0 ? firstLabelY : secondLabelY;
+    const panelY = armIndex === 0 ? firstPanelY : secondPanelY;
+    const label = arm.id === 'lock-on' ? copy.lockOn : copy.lockOff;
+    const nonHit = arm.transportCache.miss + arm.transportCache.expired + arm.transportCache.other;
+    const p50 = Math.round(median(arm.requests.map((request) => request.latencyMs)));
+    const summary = mobile
+      ? `${arm.dbQueriesDelta} ${copy.dbWork} · ${nonHit} ${copy.miss} · ${arm.transportCache.hit} ${copy.hit}`
+      : `${arm.dbQueriesDelta} ${copy.dbWork} · ${nonHit} ${copy.miss} · ${arm.transportCache.hit} ${copy.hit} · p50 ${p50} ms`;
+    body += text(20, labelY, label, { size: mobile ? 12 : 13, weight: 760 });
+    body += text(width - (mobile ? 20 : 30), labelY, summary, { size: mobile ? 9.2 : 11, fill: COLORS.muted, anchor: 'end' });
+    arm.requests.forEach((request) => {
+      const y = panelY + (request.index - 1) * (laneH + laneGap);
+      const barWidth = Math.max(2, request.latencyMs * scale);
+      body += text(lanesX - 8, y + laneH - 2, `${request.index}`, { size: mobile ? 8 : 8.5, fill: COLORS.muted, anchor: 'end' });
+      body += `<rect x="${lanesX}" y="${y}" width="${barWidth}" height="${laneH}" rx="2.5" fill="${edgeStatusColor(request.edgeCache)}" opacity="0.92"/>`;
+    });
+  });
+
+  body += `<rect x="18" y="${axisY + 24}" width="${width - 36}" height="1" fill="${COLORS.grid}"/>`;
+  if (mobile) {
+    wrapText(copy.mobileNote, 52).slice(0, 2).forEach((line, index) => {
+      body += text(width / 2, axisY + 44 + index * 13, line, { size: 9.6, fill: COLORS.muted, anchor: 'middle' });
+    });
+  } else {
+    body += text(width / 2, axisY + 44, copy.note, { size: 10.8, fill: COLORS.muted, anchor: 'middle' });
+  }
+  return svg(width, height, copy.title, body);
+}

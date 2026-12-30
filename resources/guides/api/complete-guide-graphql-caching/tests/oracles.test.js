@@ -31,9 +31,11 @@ function evidenceFixture() {
       ],
     },
     stampede: {
-      dbQueriesDelta: 2,
-      transportCache: { hit: 11, miss: 1, expired: 0, other: 0 },
       errors: [],
+      arms: [
+        { id: 'lock-on', dbQueriesDelta: 2, transportCache: { hit: 11, miss: 1, expired: 0, other: 0 }, errors: [] },
+        { id: 'lock-off', dbQueriesDelta: 14, transportCache: { hit: 0, miss: 12, expired: 0, other: 0 }, errors: [] },
+      ],
     },
     keyspace: {
       counts: { operationResult: 4, categoryEntity: 5, total: 9 },
@@ -125,8 +127,17 @@ describe('evidence oracles', () => {
 
   it('fails when concurrent cold GETs stop collapsing at the edge', () => {
     const broken = evidenceFixture();
-    broken.stampede.dbQueriesDelta = 12;
-    broken.stampede.transportCache.hit = 2;
+    broken.stampede.arms[0].dbQueriesDelta = 12;
+    broken.stampede.arms[0].transportCache.hit = 2;
+
+    const checks = evaluateEvidence(broken);
+    expect(checks.find((check) => check.id === 'stampede-collapse').passed).toBe(false);
+  });
+
+  it('fails when the lock-off control arm stops fanning out to the origin', () => {
+    const broken = evidenceFixture();
+    broken.stampede.arms[1].transportCache = { hit: 11, miss: 1, expired: 0, other: 0 };
+    broken.stampede.arms[1].dbQueriesDelta = 2;
 
     const checks = evaluateEvidence(broken);
     expect(checks.find((check) => check.id === 'stampede-collapse').passed).toBe(false);

@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-30T12:30:53.448Z",
+  "measuredAt": "2026-12-30T13:49:43.731Z",
   "methodology": {
     "sequence": "12 catalog reads across four locale/first cache-key variants",
     "requestCounts": {
@@ -21,7 +21,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 5.76,
+          "latencyMs": 4.26,
           "dbQueries": 6,
           "errors": []
         },
@@ -31,7 +31,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 2.49,
+          "latencyMs": 1.31,
           "dbQueries": 6,
           "errors": []
         },
@@ -41,7 +41,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.43,
+          "latencyMs": 1.29,
           "dbQueries": 4,
           "errors": []
         },
@@ -49,79 +49,29 @@
           "variables": {
             "locale": "es",
             "first": 3
-          },
-          "status": 200,
-          "latencyMs": 1.21,
-          "dbQueries": 4,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "en",
-            "first": 5
-          },
-          "status": 200,
-          "latencyMs": 0.91,
-          "dbQueries": 6,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "es",
-            "first": 5
-          },
-          "status": 200,
-          "latencyMs": 1.04,
-          "dbQueries": 6,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "en",
-            "first": 3
-          },
-          "status": 200,
-          "latencyMs": 1.14,
-          "dbQueries": 4,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "es",
-            "first": 3
-          },
-          "status": 200,
-          "latencyMs": 1.18,
-          "dbQueries": 4,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "en",
-            "first": 5
-          },
-          "status": 200,
-          "latencyMs": 1.81,
-          "dbQueries": 6,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "es",
-            "first": 5
-          },
-          "status": 200,
-          "latencyMs": 1.69,
-          "dbQueries": 6,
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "en",
-            "first": 5
           },
           "status": 200,
           "latencyMs": 1.06,
+          "dbQueries": 4,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "en",
+            "first": 5
+          },
+          "status": 200,
+          "latencyMs": 0.85,
+          "dbQueries": 6,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "es",
+            "first": 5
+          },
+          "status": 200,
+          "latencyMs": 1.4,
           "dbQueries": 6,
           "errors": []
         },
@@ -131,7 +81,57 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 0.94,
+          "latencyMs": 1.17,
+          "dbQueries": 4,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "es",
+            "first": 3
+          },
+          "status": 200,
+          "latencyMs": 1.27,
+          "dbQueries": 4,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "en",
+            "first": 5
+          },
+          "status": 200,
+          "latencyMs": 0.9,
+          "dbQueries": 6,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "es",
+            "first": 5
+          },
+          "status": 200,
+          "latencyMs": 0.78,
+          "dbQueries": 6,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "en",
+            "first": 5
+          },
+          "status": 200,
+          "latencyMs": 0.83,
+          "dbQueries": 6,
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "en",
+            "first": 3
+          },
+          "status": 200,
+          "latencyMs": 0.78,
           "dbQueries": 4,
           "errors": []
         }
@@ -143,8 +143,8 @@
       "originFreeResponses": 0,
       "cacheKeyVariants": 4,
       "latencyMs": {
-        "p50": 1.18,
-        "p95": 5.76
+        "p50": 1.06,
+        "p95": 4.26
       },
       "errors": []
     },
@@ -158,7 +158,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 3.85,
+          "latencyMs": 3.11,
           "dbQueries": 2,
           "errors": []
         },
@@ -168,7 +168,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 2.97,
+          "latencyMs": 1.97,
           "dbQueries": 2,
           "errors": []
         },
@@ -178,7 +178,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.84,
+          "latencyMs": 1.05,
           "dbQueries": 2,
           "errors": []
         },
@@ -188,7 +188,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.73,
+          "latencyMs": 1,
           "dbQueries": 2,
           "errors": []
         },
@@ -198,7 +198,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.88,
+          "latencyMs": 0.83,
           "dbQueries": 2,
           "errors": []
         },
@@ -208,7 +208,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.92,
+          "latencyMs": 0.87,
           "dbQueries": 2,
           "errors": []
         },
@@ -218,7 +218,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 0.95,
+          "latencyMs": 1.49,
           "dbQueries": 2,
           "errors": []
         },
@@ -228,7 +228,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.21,
+          "latencyMs": 0.86,
           "dbQueries": 2,
           "errors": []
         },
@@ -238,7 +238,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.99,
+          "latencyMs": 1,
           "dbQueries": 2,
           "errors": []
         },
@@ -248,7 +248,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.92,
+          "latencyMs": 0.82,
           "dbQueries": 2,
           "errors": []
         },
@@ -258,7 +258,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 1.01,
+          "latencyMs": 0.8,
           "dbQueries": 2,
           "errors": []
         },
@@ -268,7 +268,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.35,
+          "latencyMs": 1.05,
           "dbQueries": 2,
           "errors": []
         }
@@ -280,8 +280,8 @@
       "originFreeResponses": 0,
       "cacheKeyVariants": 4,
       "latencyMs": {
-        "p50": 1.01,
-        "p95": 3.85
+        "p50": 1,
+        "p95": 3.11
       },
       "errors": []
     },
@@ -295,7 +295,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 6.69,
+          "latencyMs": 5.34,
           "dbQueries": 2,
           "errors": []
         },
@@ -305,7 +305,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 3.6,
+          "latencyMs": 2.51,
           "dbQueries": 1,
           "errors": []
         },
@@ -315,7 +315,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 3.99,
+          "latencyMs": 2.23,
           "dbQueries": 1,
           "errors": []
         },
@@ -325,7 +325,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 2.93,
+          "latencyMs": 1.92,
           "dbQueries": 1,
           "errors": []
         },
@@ -335,7 +335,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 2.61,
+          "latencyMs": 1.5,
           "dbQueries": 0,
           "errors": []
         },
@@ -345,7 +345,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 2.36,
+          "latencyMs": 3.24,
           "dbQueries": 0,
           "errors": []
         },
@@ -355,7 +355,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.95,
+          "latencyMs": 1.59,
           "dbQueries": 0,
           "errors": []
         },
@@ -365,7 +365,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 2.22,
+          "latencyMs": 1.5,
           "dbQueries": 0,
           "errors": []
         },
@@ -375,7 +375,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 2.79,
+          "latencyMs": 1.44,
           "dbQueries": 0,
           "errors": []
         },
@@ -385,7 +385,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 4.83,
+          "latencyMs": 1.36,
           "dbQueries": 0,
           "errors": []
         },
@@ -395,7 +395,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 2.09,
+          "latencyMs": 1.38,
           "dbQueries": 0,
           "errors": []
         },
@@ -405,7 +405,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 1.68,
+          "latencyMs": 1.23,
           "dbQueries": 0,
           "errors": []
         }
@@ -417,8 +417,8 @@
       "originFreeResponses": 8,
       "cacheKeyVariants": 4,
       "latencyMs": {
-        "p50": 2.61,
-        "p95": 6.69
+        "p50": 1.5,
+        "p95": 5.34
       },
       "errors": []
     },
@@ -434,7 +434,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 4.29,
+          "latencyMs": 3.16,
           "dbQueries": 2,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D",
           "cacheControl": "max-age=2, public",
@@ -448,7 +448,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 3.83,
+          "latencyMs": 2.62,
           "dbQueries": 1,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22es%22%2C%22first%22%3A5%7D",
           "cacheControl": "max-age=2, public",
@@ -462,7 +462,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 3.4,
+          "latencyMs": 2.48,
           "dbQueries": 1,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A3%7D",
           "cacheControl": "max-age=2, public",
@@ -476,7 +476,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 3,
+          "latencyMs": 2.17,
           "dbQueries": 1,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22es%22%2C%22first%22%3A3%7D",
           "cacheControl": "max-age=2, public",
@@ -490,7 +490,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.48,
+          "latencyMs": 0.45,
           "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D",
           "cacheControl": "max-age=2, public",
@@ -502,24 +502,24 @@
           "variables": {
             "locale": "es",
             "first": 5
+          },
+          "status": 200,
+          "latencyMs": 0.45,
+          "dbQueries": 0,
+          "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22es%22%2C%22first%22%3A5%7D",
+          "cacheControl": "max-age=2, public",
+          "vary": "",
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "variables": {
+            "locale": "en",
+            "first": 3
           },
           "status": 200,
           "latencyMs": 0.5,
           "dbQueries": 0,
-          "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22es%22%2C%22first%22%3A5%7D",
-          "cacheControl": "max-age=2, public",
-          "vary": "",
-          "edgeCache": "HIT",
-          "errors": []
-        },
-        {
-          "variables": {
-            "locale": "en",
-            "first": 3
-          },
-          "status": 200,
-          "latencyMs": 0.47,
-          "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A3%7D",
           "cacheControl": "max-age=2, public",
           "vary": "",
@@ -532,7 +532,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 0.41,
+          "latencyMs": 0.43,
           "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22es%22%2C%22first%22%3A3%7D",
           "cacheControl": "max-age=2, public",
@@ -546,7 +546,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.55,
+          "latencyMs": 0.52,
           "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D",
           "cacheControl": "max-age=2, public",
@@ -560,7 +560,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.41,
+          "latencyMs": 0.4,
           "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22es%22%2C%22first%22%3A5%7D",
           "cacheControl": "max-age=2, public",
@@ -574,7 +574,7 @@
             "first": 5
           },
           "status": 200,
-          "latencyMs": 0.62,
+          "latencyMs": 0.44,
           "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D",
           "cacheControl": "max-age=2, public",
@@ -588,7 +588,7 @@
             "first": 3
           },
           "status": 200,
-          "latencyMs": 0.56,
+          "latencyMs": 0.38,
           "dbQueries": 0,
           "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A3%7D",
           "cacheControl": "max-age=2, public",
@@ -610,8 +610,8 @@
       "originFreeResponses": 8,
       "cacheKeyVariants": 4,
       "latencyMs": {
-        "p50": 0.55,
-        "p95": 4.29
+        "p50": 0.45,
+        "p95": 3.16
       },
       "errors": []
     }

@@ -1,110 +1,234 @@
 {
-  "measuredAt": "2026-12-30T12:30:53.448Z",
+  "measuredAt": "2026-12-30T13:49:43.731Z",
   "methodology": {
     "concurrency": 12,
-    "variables": {
-      "first": 6,
-      "locale": "es"
-    },
-    "scenario": "concurrent identical persisted-query GETs against a cold nginx key with proxy_cache_lock enabled"
+    "scenario": "twelve concurrent identical persisted-query GETs against cold nginx keys, measured once through the proxy_cache_lock server and once through an identical server with the lock disabled",
+    "catalogDelayMs": 50,
+    "delayNote": "the catalog list resolver sleeps a deliberate 50 ms per database call in this scenario so the concurrency window is observable at loopback speed; cache hits never touch the database and skip the delay",
+    "arms": {
+      "lock-on": {
+        "variables": {
+          "first": 6,
+          "locale": "es"
+        },
+        "proxyCacheLock": "on"
+      },
+      "lock-off": {
+        "variables": {
+          "first": 6,
+          "locale": "en"
+        },
+        "proxyCacheLock": "off"
+      }
+    }
   },
   "id": "stampede-collapse",
-  "variables": {
-    "first": 6,
-    "locale": "es"
-  },
   "concurrency": 12,
-  "durationMs": 9.5,
-  "dbQueriesDelta": 2,
-  "transportCache": {
-    "hit": 11,
-    "miss": 1,
-    "expired": 0,
-    "other": 0
-  },
-  "requests": [
+  "arms": [
     {
-      "index": 1,
-      "status": 200,
-      "latencyMs": 4.48,
-      "edgeCache": "MISS",
+      "id": "lock-on",
+      "variables": {
+        "first": 6,
+        "locale": "es"
+      },
+      "concurrency": 12,
+      "durationMs": 508.32,
+      "dbQueriesDelta": 2,
+      "transportCache": {
+        "hit": 11,
+        "miss": 1,
+        "expired": 0,
+        "other": 0
+      },
+      "requests": [
+        {
+          "index": 1,
+          "status": 200,
+          "latencyMs": 54.5,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 2,
+          "status": 200,
+          "latencyMs": 502.16,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 3,
+          "status": 200,
+          "latencyMs": 504.13,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 4,
+          "status": 200,
+          "latencyMs": 504.59,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 5,
+          "status": 200,
+          "latencyMs": 504.83,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 6,
+          "status": 200,
+          "latencyMs": 504.96,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 7,
+          "status": 200,
+          "latencyMs": 505.1,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 8,
+          "status": 200,
+          "latencyMs": 505.24,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 9,
+          "status": 200,
+          "latencyMs": 505.35,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 10,
+          "status": 200,
+          "latencyMs": 505.74,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 11,
+          "status": 200,
+          "latencyMs": 505.97,
+          "edgeCache": "HIT",
+          "errors": []
+        },
+        {
+          "index": 12,
+          "status": 200,
+          "latencyMs": 506.16,
+          "edgeCache": "HIT",
+          "errors": []
+        }
+      ],
       "errors": []
     },
     {
-      "index": 2,
-      "status": 200,
-      "latencyMs": 5.81,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 3,
-      "status": 200,
-      "latencyMs": 5.78,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 4,
-      "status": 200,
-      "latencyMs": 5.76,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 5,
-      "status": 200,
-      "latencyMs": 5.78,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 6,
-      "status": 200,
-      "latencyMs": 5.87,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 7,
-      "status": 200,
-      "latencyMs": 5.85,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 8,
-      "status": 200,
-      "latencyMs": 6.42,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 9,
-      "status": 200,
-      "latencyMs": 7.14,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 10,
-      "status": 200,
-      "latencyMs": 7.18,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 11,
-      "status": 200,
-      "latencyMs": 6.93,
-      "edgeCache": "HIT",
-      "errors": []
-    },
-    {
-      "index": 12,
-      "status": 200,
-      "latencyMs": 4.89,
-      "edgeCache": "HIT",
+      "id": "lock-off",
+      "variables": {
+        "first": 6,
+        "locale": "es"
+      },
+      "concurrency": 12,
+      "durationMs": 62.43,
+      "dbQueriesDelta": 13,
+      "transportCache": {
+        "hit": 0,
+        "miss": 12,
+        "expired": 0,
+        "other": 0
+      },
+      "requests": [
+        {
+          "index": 1,
+          "status": 200,
+          "latencyMs": 55.2,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 2,
+          "status": 200,
+          "latencyMs": 56.57,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 3,
+          "status": 200,
+          "latencyMs": 56.77,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 4,
+          "status": 200,
+          "latencyMs": 58.54,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 5,
+          "status": 200,
+          "latencyMs": 58.78,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 6,
+          "status": 200,
+          "latencyMs": 58.95,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 7,
+          "status": 200,
+          "latencyMs": 59.15,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 8,
+          "status": 200,
+          "latencyMs": 59.49,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 9,
+          "status": 200,
+          "latencyMs": 59.71,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 10,
+          "status": 200,
+          "latencyMs": 59.82,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 11,
+          "status": 200,
+          "latencyMs": 59.8,
+          "edgeCache": "MISS",
+          "errors": []
+        },
+        {
+          "index": 12,
+          "status": 200,
+          "latencyMs": 60.1,
+          "edgeCache": "MISS",
+          "errors": []
+        }
+      ],
       "errors": []
     }
   ],

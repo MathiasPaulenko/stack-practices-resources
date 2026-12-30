@@ -1,12 +1,12 @@
 {
-  "measuredAt": "2026-12-30T12:30:53.448Z",
+  "measuredAt": "2026-12-30T13:49:43.731Z",
   "coldGet": {
     "variables": {
       "locale": "en",
       "first": 5
     },
     "status": 200,
-    "latencyMs": 4.29,
+    "latencyMs": 3.16,
     "dbQueries": 2,
     "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D",
     "cacheControl": "max-age=2, public",
@@ -20,7 +20,7 @@
       "first": 5
     },
     "status": 200,
-    "latencyMs": 0.48,
+    "latencyMs": 0.45,
     "dbQueries": 0,
     "url": "http://edge/?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D",
     "cacheControl": "max-age=2, public",

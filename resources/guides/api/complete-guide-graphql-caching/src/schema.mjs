@@ -50,7 +50,7 @@ export const typeDefs = `
 
   type Mutation {
     updateProductPrice(id: ID!, price: Float!): Product! @cacheControl(maxAge: 0, scope: PRIVATE)
-    configureLab(invalidationMode: String!, operationCacheMode: String!): Boolean! @cacheControl(maxAge: 0, scope: PRIVATE)
+    configureLab(invalidationMode: String!, operationCacheMode: String!, catalogDelayMs: Int): Boolean! @cacheControl(maxAge: 0, scope: PRIVATE)
     resetLab: Boolean! @cacheControl(maxAge: 0, scope: PRIVATE)
     flushLabCache: Boolean! @cacheControl(maxAge: 0, scope: PRIVATE)
   }

@@ -5,6 +5,8 @@ import {
   renderCacheKeyContractSvg,
   renderCacheMatrixSvg,
   renderInvalidationTimelineSvg,
+  renderRequestSequenceSvg,
+  renderStampedeSvg,
 } from '../src/charts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +19,7 @@ async function readJson(name) {
 const matrix = await readJson('cache-matrix.json');
 const invalidation = await readJson('invalidation-timeline.json');
 const contract = await readJson('cache-key-contract.json');
+const stampede = await readJson('stampede-collapse.json');
 
 const outputs = [];
 for (const lang of ['en', 'es']) {
@@ -34,6 +37,14 @@ for (const lang of ['en', 'es']) {
     outputs.push([
       `graphql-cache-key-contract${mobilePart}${suffix}.svg`,
       renderCacheKeyContractSvg(contract, lang, mobile),
+    ]);
+    outputs.push([
+      `graphql-cache-request-sequence${mobilePart}${suffix}.svg`,
+      renderRequestSequenceSvg(matrix, lang, mobile),
+    ]);
+    outputs.push([
+      `graphql-cache-stampede${mobilePart}${suffix}.svg`,
+      renderStampedeSvg(stampede, lang, mobile),
     ]);
   }
 }

@@ -1,8 +1,8 @@
 {
   "title": "Complete Guide to GraphQL Caching",
-  "title_es": "Guía completa de caching en GraphQL",
+  "title_es": "Gu\u00eda completa de caching en GraphQL",
   "description": "Runnable GraphQL caching lab with Docker, Redis, nginx edge cache, persisted queries, measured invalidation timelines, and cache-key isolation oracles.",
-  "description_es": "Laboratorio ejecutable de caching GraphQL con Docker, Redis, cache edge nginx, persisted queries, timelines de invalidación medidos y oráculos de aislamiento de cache keys.",
+  "description_es": "Laboratorio ejecutable de caching GraphQL con Docker, Redis, cache edge nginx, persisted queries, timelines de invalidaci\u00f3n medidos y or\u00e1culos de aislamiento de cache keys.",
   "type": "guides",
   "topic": "api",
   "slug": "complete-guide-graphql-caching",
@@ -82,6 +82,14 @@
     "results/graphql-invalidation-timeline.es.svg",
     "results/graphql-invalidation-timeline-mobile.svg",
     "results/graphql-invalidation-timeline-mobile.es.svg",
+    "results/graphql-cache-request-sequence.svg",
+    "results/graphql-cache-request-sequence.es.svg",
+    "results/graphql-cache-request-sequence-mobile.svg",
+    "results/graphql-cache-request-sequence-mobile.es.svg",
+    "results/graphql-cache-stampede.svg",
+    "results/graphql-cache-stampede.es.svg",
+    "results/graphql-cache-stampede-mobile.svg",
+    "results/graphql-cache-stampede-mobile.es.svg",
     "README.md",
     "README.es.md"
   ]

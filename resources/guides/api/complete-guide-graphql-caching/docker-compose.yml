@@ -61,6 +61,7 @@ services:
       - edge-cache:/var/cache/nginx/graphql
     ports:
       - "8080:80"
+      - "8081:81"
     depends_on:
       app-redis:
         condition: service_healthy
@@ -74,6 +75,7 @@ services:
       DATALOADER_URL: http://app-dataloader:4000/
       REDIS_APP_URL: http://app-redis:4000/
       EDGE_URL: http://edge/
+      EDGE_NOLOCK_URL: http://edge:81/
       REDIS_SCAN_URL: redis://redis:6379
     volumes:
       - ./results:/app/results

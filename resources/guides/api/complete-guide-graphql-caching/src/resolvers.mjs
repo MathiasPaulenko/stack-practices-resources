@@ -146,7 +146,7 @@ export function createResolvers({ db, cache, state, cacheMode }) {
         await invalidateCatalog({ cache, state });
         return product;
       },
-      configureLab: async (_parent, { invalidationMode, operationCacheMode }) => {
+      configureLab: async (_parent, { invalidationMode, operationCacheMode, catalogDelayMs }) => {
         if (!['ttl', 'event', 'versioned'].includes(invalidationMode)) {
           throw new Error(`Unknown invalidation mode ${invalidationMode}`);
         }
@@ -155,6 +155,7 @@ export function createResolvers({ db, cache, state, cacheMode }) {
         }
         state.invalidationMode = invalidationMode;
         state.operationCacheMode = operationCacheMode;
+        state.catalogDelayMs = catalogDelayMs ?? 0;
         return true;
       },
       resetLab: async () => {
@@ -163,6 +164,7 @@ export function createResolvers({ db, cache, state, cacheMode }) {
         state.cacheHits = 0;
         state.cacheMisses = 0;
         state.dataVersion = 1;
+        state.catalogDelayMs = 0;
         state.operationKeys.clear();
         db.reset();
         return true;

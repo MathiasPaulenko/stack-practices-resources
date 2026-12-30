@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-30T12:30:53.448Z",
+  "measuredAt": "2026-12-30T13:49:43.731Z",
   "passed": true,
   "checks": [
     {
@@ -20,12 +20,12 @@
     {
       "id": "invalidation-strategies",
       "passed": true,
-      "detail": "server freshAt ttl/event/versioned: 1999/2/1; edge event/versioned: 3000/2800; cadence ok=true/true/true, samples=53/53/53"
+      "detail": "server freshAt ttl/event/versioned: 1999/2/1; edge event/versioned: 2200/3000; cadence ok=true/true/true, samples=53/53/53"
     },
     {
       "id": "stampede-collapse",
       "passed": true,
-      "detail": "expected 1 MISS + 11 HIT and 2 origin DB queries, got 1/11/2"
+      "detail": "lock-on 1 MISS + 11 HIT with 2 DB queries; lock-off 12 non-hit with 13 DB queries"
     },
     {
       "id": "keyspace-cardinality",

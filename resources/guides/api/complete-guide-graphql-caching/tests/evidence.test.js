@@ -120,9 +120,14 @@ describe('evidence harness', () => {
       concurrency: 6,
     });
 
-    expect(result.requests).toHaveLength(6);
+    expect(result.arms).toHaveLength(2);
+    expect(result.arms.map((arm) => arm.id)).toEqual(['lock-on', 'lock-off']);
+    for (const arm of result.arms) {
+      expect(arm.requests).toHaveLength(6);
+      expect(arm.dbQueriesDelta).toBeGreaterThanOrEqual(2);
+      expect(arm.errors).toEqual([]);
+    }
     expect(result.concurrency).toBe(6);
-    expect(result.dbQueriesDelta).toBeGreaterThanOrEqual(2);
     expect(result.errors).toEqual([]);
   }, 20000);
 

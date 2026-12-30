@@ -3,6 +3,8 @@ import {
   renderCacheKeyContractSvg,
   renderCacheMatrixSvg,
   renderInvalidationTimelineSvg,
+  renderRequestSequenceSvg,
+  renderStampedeSvg,
 } from '../src/charts.mjs';
 
 const matrix = {
@@ -64,6 +66,61 @@ describe('evidence charts', () => {
     expect(svg).toContain('server');
     expect(svg).toContain('edge');
     expect(svg).toContain('2.0s');
+  });
+
+  it('renders the per-request cost sequence with localized variants', () => {
+    const sequenceMatrix = {
+      measuredAt: '2026-12-30T12:00:00.000Z',
+      arms: [
+        { id: 'no-cache', requests: [{ variables: { locale: 'en', first: 5 }, dbQueries: 6 }, { variables: { locale: 'es', first: 5 }, dbQueries: 6 }] },
+        { id: 'dataloader', requests: [{ variables: { locale: 'en', first: 5 }, dbQueries: 2 }, { variables: { locale: 'es', first: 5 }, dbQueries: 2 }] },
+        { id: 'redis', requests: [{ variables: { locale: 'en', first: 5 }, dbQueries: 2 }, { variables: { locale: 'es', first: 5 }, dbQueries: 0 }] },
+        { id: 'edge-apq', requests: [{ variables: { locale: 'en', first: 5 }, dbQueries: 2, edgeCache: 'MISS' }, { variables: { locale: 'es', first: 5 }, dbQueries: 0, edgeCache: 'HIT' }] },
+      ],
+    };
+    const desktop = renderRequestSequenceSvg(sequenceMatrix, 'en', false);
+    expect(desktop).toContain('Cost of every read in the sequence');
+    expect(desktop).toContain('first sighting of each variant');
+    expect(desktop).toContain('width="920"');
+    const mobile = renderRequestSequenceSvg(sequenceMatrix, 'es', true);
+    expect(mobile).toContain('Coste de cada lectura de la secuencia');
+    expect(mobile).toContain('width="390"');
+    expect(mobile).toContain('primera aparición');
+  });
+
+  it('renders the stampede lock comparison with both arms', () => {
+    const stampede = {
+      measuredAt: '2026-12-30T12:00:00.000Z',
+      arms: [
+        {
+          id: 'lock-on',
+          dbQueriesDelta: 2,
+          transportCache: { hit: 11, miss: 1, expired: 0, other: 0 },
+          requests: [
+            { index: 1, latencyMs: 4.5, edgeCache: 'MISS' },
+            { index: 2, latencyMs: 5.8, edgeCache: 'HIT' },
+          ],
+        },
+        {
+          id: 'lock-off',
+          dbQueriesDelta: 16,
+          transportCache: { hit: 0, miss: 12, expired: 0, other: 0 },
+          requests: [
+            { index: 1, latencyMs: 8.2, edgeCache: 'MISS' },
+            { index: 2, latencyMs: 9.1, edgeCache: 'MISS' },
+          ],
+        },
+      ],
+    };
+    const desktop = renderStampedeSvg(stampede, 'en', false);
+    expect(desktop).toContain('The lock absorbs the cold-key burst');
+    expect(desktop).toContain('proxy_cache_lock on');
+    expect(desktop).toContain('proxy_cache_lock off');
+    expect(desktop).toContain('width="920"');
+    const mobile = renderStampedeSvg(stampede, 'es', true);
+    expect(mobile).toContain('El lock absorbe la ráfaga de key fría');
+    expect(mobile).toContain('proxy_cache_lock desactivado');
+    expect(mobile).toContain('width="390"');
   });
 
   it('renders the cache-key contract from measured dimensions', () => {

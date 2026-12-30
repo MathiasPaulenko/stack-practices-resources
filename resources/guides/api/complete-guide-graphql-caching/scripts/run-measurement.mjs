@@ -25,6 +25,7 @@ const urls = {
   dataloader: process.env.DATALOADER_URL ?? 'http://localhost:4101/',
   redis: process.env.REDIS_APP_URL ?? 'http://localhost:4102/',
   edge: process.env.EDGE_URL ?? 'http://localhost:8080/',
+  edgeNolock: process.env.EDGE_NOLOCK_URL ?? 'http://localhost:8081/',
 };
 
 const packageJson = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
@@ -88,10 +89,15 @@ const stampede = {
   measuredAt,
   methodology: {
     concurrency: 12,
-    variables: { first: 6, locale: 'es' },
-    scenario: 'concurrent identical persisted-query GETs against a cold nginx key with proxy_cache_lock enabled',
+    scenario: 'twelve concurrent identical persisted-query GETs against cold nginx keys, measured once through the proxy_cache_lock server and once through an identical server with the lock disabled',
+    catalogDelayMs: 50,
+    delayNote: 'the catalog list resolver sleeps a deliberate 50 ms per database call in this scenario so the concurrency window is observable at loopback speed; cache hits never touch the database and skip the delay',
+    arms: {
+      'lock-on': { variables: { first: 6, locale: 'es' }, proxyCacheLock: 'on' },
+      'lock-off': { variables: { first: 6, locale: 'en' }, proxyCacheLock: 'off' },
+    },
   },
-  ...await measureStampedeExperiment({ originUrl: urls.redis, edgeUrl: urls.edge }),
+  ...await measureStampedeExperiment({ originUrl: urls.redis, edgeUrl: urls.edge, edgeNolockUrl: urls.edgeNolock }),
 };
 
 const invalidation = {
