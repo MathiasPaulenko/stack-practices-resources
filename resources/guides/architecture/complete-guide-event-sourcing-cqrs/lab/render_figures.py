@@ -25,6 +25,7 @@ STRINGS = {
         "replay_title": "Snapshots turn replay into a tail problem",
         "replay_title_mobile": ["Snapshots turn replay", "into a tail problem"],
         "replay_sub": "Median warm load time, log/log scale · measured {date}",
+        "replay_sub_mobile": "Median warm load time, log/log · measured {date}",
         "events_in_stream": "events in stream",
         "milliseconds": "ms",
         "no_snapshot": "no snapshot",
@@ -32,6 +33,8 @@ STRINGS = {
         "small_payload": "256 B events",
         "medium_payload": "2 KiB events",
         "replay_source": "Source: replay-latency.csv · five timed reads per cell after one warm-up · measured {date}",
+        "replay_source_mobile_1": "Source: replay-latency.csv · five timed reads per cell",
+        "replay_source_mobile_2": "after one warm-up · measured {date}",
         "lag_title": "Projections fall behind fast, then drain predictably",
         "lag_title_mobile": ["Projections fall behind fast,", "then drain predictably"],
         "lag_sub": "{events}-event burst, batch size {batch} · measured {date}",
@@ -43,11 +46,14 @@ STRINGS = {
         "writer_finished": "writer finished at {seconds}s",
         "catchup": "caught up in {seconds}s",
         "lag_source": "Source: projection-lag.csv + rebuild-times.csv · PostgreSQL projection harness · measured {date}",
+        "lag_source_mobile_1": "Source: projection-lag.csv + rebuild-times.csv",
+        "lag_source_mobile_2": "PostgreSQL projection harness · measured {date}",
     },
     "es": {
         "replay_title": "Los snapshots convierten el replay en un problema de cola",
         "replay_title_mobile": ["Los snapshots convierten el replay", "en un problema de cola"],
         "replay_sub": "Tiempo mediano de carga en caliente, escala log/log · medido el {date}",
+        "replay_sub_mobile": "Mediana de carga en caliente, log/log · medido el {date}",
         "events_in_stream": "eventos en el stream",
         "milliseconds": "ms",
         "no_snapshot": "sin snapshot",
@@ -55,6 +61,8 @@ STRINGS = {
         "small_payload": "eventos de 256 B",
         "medium_payload": "eventos de 2 KiB",
         "replay_source": "Fuente: replay-latency.csv · cinco lecturas medidas por celda tras un warm-up · medido el {date}",
+        "replay_source_mobile_1": "Fuente: replay-latency.csv · cinco lecturas por celda",
+        "replay_source_mobile_2": "tras un warm-up · medido el {date}",
         "lag_title": "Las proyecciones se atrasan rápido y luego drenan de forma predecible",
         "lag_title_mobile": ["Las proyecciones se atrasan rápido", "y drenan de forma predecible"],
         "lag_sub": "Ráfaga de {events} eventos, batch de {batch} · medido el {date}",
@@ -66,6 +74,8 @@ STRINGS = {
         "writer_finished": "writer terminó a los {seconds}s",
         "catchup": "alcanzó el tail en {seconds}s",
         "lag_source": "Fuente: projection-lag.csv + rebuild-times.csv · harness de proyección PostgreSQL · medido el {date}",
+        "lag_source_mobile_1": "Fuente: projection-lag.csv + rebuild-times.csv",
+        "lag_source_mobile_2": "harness de proyección PostgreSQL · medido el {date}",
     },
 }
 
@@ -144,12 +154,12 @@ def add_header(body: list[str], strings: dict[str, str], key: str, subtitle: str
     if mobile:
         y = 30
         for title_line in strings.get(f"{key}_mobile", [strings[key]]):
-            body.append(text(28, y, title_line, 18, weight=700))
-            y += 20
-        body.append(text(28, y + 4, subtitle, 11, fill=MUTED))
+            body.append(text(28, y, title_line, 20, weight=700))
+            y += 22
+        body.append(text(28, y + 5, subtitle, 14, fill=MUTED))
     else:
-        body.append(text(28, 38, strings[key], 22, weight=700))
-        body.append(text(28, 61, subtitle, 12, fill=MUTED))
+        body.append(text(28, 40, strings[key], 24, weight=700))
+        body.append(text(28, 66, subtitle, 16, fill=MUTED))
 
 
 def replay_index(rows: list[dict[str, str]]) -> dict[tuple[str, str, int, int], float]:
@@ -176,6 +186,7 @@ def render_replay_panel(
     height: float,
     locale: str,
     show_x_label: bool,
+    mobile: bool,
 ) -> None:
     values = [
         rows[(backend, payload_class, length, cadence)]
@@ -204,11 +215,12 @@ def render_replay_panel(
         y = y_pos(tick)
         if top - 1 <= y <= top + height + 1:
             body.append(line(left, y, left + width, y))
-            body.append(text(left - 6, y + 3, format_number(tick, locale), 8, fill=MUTED, anchor="end"))
+            body.append(text(left - 7, y + 4, format_number(tick, locale), 13 if mobile else 15, fill=MUTED, anchor="end"))
     for length in STREAM_LENGTHS:
         x = x_pos(length)
         body.append(line(x, top, x, top + height, stroke="#e7eaf0", width=0.7))
-        body.append(text(x, top + height + 13, format_integer(length, locale), 8, fill=MUTED, anchor="middle"))
+        if show_x_label:
+            body.append(text(x, top + height + 16, format_integer(length, locale), 13 if mobile else 15, fill=MUTED, anchor="middle"))
     body.append(line(left, top + height, left + width, top + height, stroke=INK, width=0.8))
     body.append(line(left, top, left, top + height, stroke=INK, width=0.8))
 
@@ -227,9 +239,9 @@ def render_replay_panel(
 
     backend_label = "PostgreSQL" if backend == "postgresql" else "KurrentDB"
     payload_label = STRINGS[locale][f"{payload_class}_payload"]
-    body.append(text(left, top - 8, f"{backend_label} · {payload_label}", 10, weight=650))
+    body.append(text(left, top - 10, f"{backend_label} · {payload_label}", 15 if mobile else 17, weight=650))
     if show_x_label:
-        body.append(text(left + width / 2, top + height + 28, STRINGS[locale]["events_in_stream"], 9, fill=MUTED, anchor="middle"))
+        body.append(text(left + width / 2, top + height + 36, STRINGS[locale]["events_in_stream"], 14 if mobile else 16, fill=MUTED, anchor="middle"))
 
 
 def render_replay_chart(data_dir: Path, locale: str, mobile: bool) -> str:
@@ -238,7 +250,8 @@ def render_replay_chart(data_dir: Path, locale: str, mobile: bool) -> str:
     rows = replay_index(read_csv(data_dir / "replay-latency.csv"))
     width, height = (430, 900) if mobile else (1120, 560)
     body = [rect(0, 0, width, height, "#ffffff")]
-    add_header(body, strings, "replay_title", strings["replay_sub"].format(date=measured), mobile)
+    subtitle_key = "replay_sub_mobile" if mobile else "replay_sub"
+    add_header(body, strings, "replay_title", strings[subtitle_key].format(date=measured), mobile)
 
     if mobile:
         panel_width = 350
@@ -275,6 +288,7 @@ def render_replay_chart(data_dir: Path, locale: str, mobile: bool) -> str:
                 panel_height,
                 locale,
                 show_x,
+                mobile,
             )
 
     legend_y = height - 42 if not mobile else height - 64
@@ -282,14 +296,16 @@ def render_replay_chart(data_dir: Path, locale: str, mobile: bool) -> str:
     for cadence in [0, 20, 100, 500]:
         label = strings["no_snapshot"] if cadence == 0 else strings["every"].format(count=cadence)
         body.append(line(legend_x, legend_y - 4, legend_x + 22, legend_y - 4, stroke=CADENCE_COLORS[cadence], width=2.5))
-        body.append(text(legend_x + 28, legend_y, label, 10, fill=MUTED))
+        body.append(text(legend_x + 28, legend_y, label, 14 if mobile else 16, fill=MUTED))
         legend_x += 122 if mobile else 150
         if mobile and cadence == 100:
             legend_x = 30
             legend_y += 18
-    source_key = "replay_source"
-    source_y = height - 12 if not mobile else height - 8
-    body.append(text(28, source_y, strings[source_key].format(date=measured), 7 if mobile else 9, fill=MUTED, family=MONO))
+    if mobile:
+        body.append(text(28, height - 28, strings["replay_source_mobile_1"], 11, fill=MUTED, family=MONO))
+        body.append(text(28, height - 8, strings["replay_source_mobile_2"].format(date=measured), 11, fill=MUTED, family=MONO))
+    else:
+        body.append(text(28, height - 12, strings["replay_source"].format(date=measured), 13, fill=MUTED, family=MONO))
     return svg_doc(width, height, strings["replay_title"], strings["replay_title"], body)
 
 
@@ -322,6 +338,7 @@ def render_lag_panel(
     width: float,
     height: float,
     locale: str,
+    mobile: bool,
 ) -> None:
     strings = STRINGS[locale]
     rows = downsample(rows)
@@ -338,11 +355,11 @@ def render_lag_panel(
         y = top + height - fraction * height
         lag_value = max_y * fraction
         body.append(line(left, y, left + width, y))
-        body.append(text(left - 7, y + 3, format_integer(lag_value, locale), 8, fill=MUTED, anchor="end"))
+        body.append(text(left - 8, y + 4, format_integer(lag_value, locale), 13 if mobile else 15, fill=MUTED, anchor="end"))
     for fraction in [0, 0.25, 0.5, 0.75, 1]:
         x = left + fraction * width
         seconds = (max_x * fraction) / 1000
-        body.append(text(x, top + height + 14, format_number(seconds, locale), 8, fill=MUTED, anchor="middle"))
+        body.append(text(x, top + height + 17, format_number(seconds, locale), 13 if mobile else 15, fill=MUTED, anchor="middle"))
     points = " ".join(
         f"{x_pos(float(row['elapsed_ms'])):.1f},{y_pos(float(row['lag_events'])):.1f}" for row in rows
     )
@@ -351,15 +368,15 @@ def render_lag_panel(
     if writer_ms:
         x = x_pos(writer_ms)
         body.append(line(x, top, x, top + height, stroke="#f79009", width=1.6, dash="4 4"))
-        body.append(text(min(x + 5, left + width - 110), top + 14, strings["writer_finished"].format(seconds=format_number(writer_ms / 1000, locale)), 9, fill="#9a6700"))
+        body.append(text(min(x + 5, left + width - 170), top + 16, strings["writer_finished"].format(seconds=format_number(writer_ms / 1000, locale)), 12 if mobile else 13, fill="#9a6700"))
     catchup_ms = float(meta.get("catchupMs", 0))
-    body.append(text(left, top - 8, strings["lag_panel"], 10, weight=650))
-    body.append(text(left + width, top - 8, strings["catchup"].format(seconds=format_number(catchup_ms / 1000, locale)), 9, fill=MUTED, anchor="end"))
-    body.append(text(left + width / 2, top + height + 30, strings["elapsed_seconds"], 9, fill=MUTED, anchor="middle"))
-    label_x = left - 48
+    body.append(text(left, top - 10, strings["lag_panel"], 15 if mobile else 17, weight=650))
+    body.append(text(left + width, top - 10, strings["catchup"].format(seconds=format_number(catchup_ms / 1000, locale)), 12 if mobile else 13, fill=MUTED, anchor="end"))
+    body.append(text(left + width / 2, top + height + 38, strings["elapsed_seconds"], 14 if mobile else 16, fill=MUTED, anchor="middle"))
+    label_x = left - 52
     label_y = top + height / 2
     body.append(
-        f'<text x="{label_x:.1f}" y="{label_y:.1f}" font-family="{FONT}" font-size="9" fill="{MUTED}" '
+        f'<text x="{label_x:.1f}" y="{label_y:.1f}" font-family="{FONT}" font-size="{14 if mobile else 16}" fill="{MUTED}" '
         f'text-anchor="middle" transform="rotate(-90 {label_x:.1f} {label_y:.1f})">{esc(strings["lag_events"])}</text>'
     )
 
@@ -372,20 +389,21 @@ def render_rebuild_panel(
     width: float,
     height: float,
     locale: str,
+    mobile: bool,
 ) -> None:
     strings = STRINGS[locale]
     max_ms = max((row[1] for row in rows), default=1)
     bar_height = min(42, height / max(len(rows), 1) - 16)
     gap = (height - len(rows) * bar_height) / max(len(rows) - 1, 1) if len(rows) > 1 else 0
-    body.append(text(left, top - 8, strings["rebuild_panel"], 10, weight=650))
+    body.append(text(left, top - 10, strings["rebuild_panel"], 15 if mobile else 17, weight=650))
     for index, (size, elapsed_ms, throughput) in enumerate(rows):
         y = top + index * (bar_height + gap)
-        bar_width = (elapsed_ms / max_ms) * (width - 170)
-        body.append(text(left, y + bar_height * 0.62, format_integer(size, locale), 10, fill=MUTED))
+        bar_width = (elapsed_ms / max_ms) * (width - 200)
+        body.append(text(left, y + bar_height * 0.62, format_integer(size, locale), 14 if mobile else 16, fill=MUTED))
         body.append(rect(left + 72, y, bar_width, bar_height, "#12b76a", radius=4, opacity=0.88))
         label = f"{format_number(elapsed_ms / 1000, locale, digits=2)}s · {format_integer(throughput, locale)} ev/s"
-        body.append(text(left + 78 + bar_width, y + bar_height * 0.62, label, 10, fill=INK))
-    body.append(text(left, top + height + 30, strings["backlog"], 9, fill=MUTED))
+        body.append(text(left + 82 + bar_width, y + bar_height * 0.62, label, 12 if mobile else 13, fill=INK))
+    body.append(text(left, top + height + 38, strings["backlog"], 14 if mobile else 16, fill=MUTED))
 
 
 def render_lag_chart(data_dir: Path, locale: str, mobile: bool) -> str:
@@ -400,12 +418,16 @@ def render_lag_chart(data_dir: Path, locale: str, mobile: bool) -> str:
     subtitle = strings["lag_sub"].format(events=total_events, batch=meta.get("batchSize", "?"), date=measured)
     add_header(body, strings, "lag_title", subtitle, mobile)
     if mobile:
-        render_lag_panel(body, lag_rows, meta, 64, 122, 330, 220, locale)
-        render_rebuild_panel(body, rebuild_rows, 34, 440, 350, 180, locale)
+        render_lag_panel(body, lag_rows, meta, 64, 128, 330, 210, locale, mobile=True)
+        render_rebuild_panel(body, rebuild_rows, 34, 452, 350, 170, locale, mobile=True)
     else:
-        render_lag_panel(body, lag_rows, meta, 78, 118, 620, 290, locale)
-        render_rebuild_panel(body, rebuild_rows, 780, 128, 300, 230, locale)
-    body.append(text(28, height - 16, strings["lag_source"].format(date=measured), 7 if mobile else 9, fill=MUTED, family=MONO))
+        render_lag_panel(body, lag_rows, meta, 88, 126, 610, 282, locale, mobile=False)
+        render_rebuild_panel(body, rebuild_rows, 780, 136, 300, 220, locale, mobile=False)
+    if mobile:
+        body.append(text(28, height - 32, strings["lag_source_mobile_1"], 11, fill=MUTED, family=MONO))
+        body.append(text(28, height - 12, strings["lag_source_mobile_2"].format(date=measured), 11, fill=MUTED, family=MONO))
+    else:
+        body.append(text(28, height - 16, strings["lag_source"].format(date=measured), 13, fill=MUTED, family=MONO))
     return svg_doc(width, height, strings["lag_title"], strings["lag_title"], body)
 
 
