@@ -1,0 +1,112 @@
+{
+  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "methodology": {
+    "concurrency": 12,
+    "variables": {
+      "first": 6,
+      "locale": "es"
+    },
+    "scenario": "concurrent identical persisted-query GETs against a cold nginx key with proxy_cache_lock enabled"
+  },
+  "id": "stampede-collapse",
+  "variables": {
+    "first": 6,
+    "locale": "es"
+  },
+  "concurrency": 12,
+  "durationMs": 8.71,
+  "dbQueriesDelta": 2,
+  "transportCache": {
+    "hit": 11,
+    "miss": 1,
+    "expired": 0,
+    "other": 0
+  },
+  "requests": [
+    {
+      "index": 1,
+      "status": 200,
+      "latencyMs": 3.67,
+      "edgeCache": "MISS",
+      "errors": []
+    },
+    {
+      "index": 2,
+      "status": 200,
+      "latencyMs": 4.84,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 3,
+      "status": 200,
+      "latencyMs": 4.64,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 4,
+      "status": 200,
+      "latencyMs": 4.61,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 5,
+      "status": 200,
+      "latencyMs": 4.7,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 6,
+      "status": 200,
+      "latencyMs": 5.55,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 7,
+      "status": 200,
+      "latencyMs": 5.72,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 8,
+      "status": 200,
+      "latencyMs": 6.38,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 9,
+      "status": 200,
+      "latencyMs": 6.42,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 10,
+      "status": 200,
+      "latencyMs": 6.54,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 11,
+      "status": 200,
+      "latencyMs": 4.11,
+      "edgeCache": "HIT",
+      "errors": []
+    },
+    {
+      "index": 12,
+      "status": 200,
+      "latencyMs": 4.21,
+      "edgeCache": "HIT",
+      "errors": []
+    }
+  ],
+  "errors": []
+}

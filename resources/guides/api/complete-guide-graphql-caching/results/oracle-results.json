@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "passed": true,
+  "checks": [
+    {
+      "id": "matrix-amplification",
+      "passed": true,
+      "detail": "expected DB query counts 62/24/5 with four variants, got 62/24/5 and variants 4/4/4/4"
+    },
+    {
+      "id": "matrix-edge-transport",
+      "passed": true,
+      "detail": "expected at least 8 edge hits, got 8"
+    },
+    {
+      "id": "edge-http-transcript",
+      "passed": true,
+      "detail": "expected public GET MISS/HIT with 2/0 DB queries and viewer no-store+Vary, got MISS/HIT/no-store"
+    },
+    {
+      "id": "invalidation-strategies",
+      "passed": true,
+      "detail": "server freshAt ttl/event/versioned: 2000/2/1; edge event/versioned: 2300/2100"
+    },
+    {
+      "id": "stampede-collapse",
+      "passed": true,
+      "detail": "expected 1 MISS + 11 HIT and 2 origin DB queries, got 1/11/2"
+    },
+    {
+      "id": "keyspace-cardinality",
+      "passed": true,
+      "detail": "expected keyspace split 4 operation + 5 category entity = 9, got 4/5/9"
+    },
+    {
+      "id": "security-isolation",
+      "passed": true,
+      "detail": "vulnerable keys=1, corrected keys=2"
+    }
+  ]
+}

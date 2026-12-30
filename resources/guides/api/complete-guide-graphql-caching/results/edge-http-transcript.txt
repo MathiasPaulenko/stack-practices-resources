@@ -1,0 +1,24 @@
+# GraphQL edge HTTP transcript · measured 2026-12-30T11:36:09.260Z
+
+# persisted-query GET, first=5 locale=en, cold edge
+GET /?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D
+HTTP 200
+cache-control: max-age=2, public
+vary: absent
+x-graphql-edge-cache: MISS
+origin DB queries attributed to this request: 2
+
+# same persisted-query URL repeated
+GET /?extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22fe21621126eb526c434f080d1ea2108ad3d50a0d5e15b917489cd5544484d15d%22%7D%7D&variables=%7B%22locale%22%3A%22en%22%2C%22first%22%3A5%7D
+HTTP 200
+cache-control: max-age=2, public
+vary: absent
+x-graphql-edge-cache: HIT
+origin DB queries attributed to this request: 0
+
+# credentialed viewer POST through the same edge
+POST /
+HTTP 200
+cache-control: no-store
+vary: Authorization
+x-graphql-edge-cache: absent

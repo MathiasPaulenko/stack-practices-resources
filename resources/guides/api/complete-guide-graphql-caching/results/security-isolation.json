@@ -1,0 +1,30 @@
+{
+  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "methodology": {
+    "operation": "viewer query with bearer tokens for user-alice and user-bob",
+    "vulnerableMode": "operation result key excludes identity and tenant",
+    "correctedMode": "operation result key includes opaque user id, tenant, and locale"
+  },
+  "vulnerable": {
+    "firstUserSaw": "Alice",
+    "secondUserSaw": "Alice",
+    "keys": [
+      "op:v1:0510d9f2f30a04680c100a47621613f1c20e52b6253f6ed82f223b856f13efa0"
+    ],
+    "firstStatus": 200,
+    "secondStatus": 200,
+    "crossUserLeak": true
+  },
+  "correct": {
+    "firstUserSaw": "Alice",
+    "secondUserSaw": "Bob",
+    "keys": [
+      "op:v1:b3e1b083376e7e20e32c16170f7b684afc6854f552ead97dd4e3a4621be3ef22",
+      "op:v1:8a004c6cedf8f4ffeeb9afded6c065daa8cd68b84966e5f998f13395dde33626"
+    ],
+    "firstStatus": 200,
+    "secondStatus": 200,
+    "correctedIsolation": true
+  },
+  "correctedKeyShape": "op:v1:b3e1b083376e7e20e32c16170f7b684afc6854f552ead97dd4e3a4621be3ef22"
+}

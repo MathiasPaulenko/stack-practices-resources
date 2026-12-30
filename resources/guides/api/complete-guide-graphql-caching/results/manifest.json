@@ -1,0 +1,30 @@
+{
+  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "host": {
+    "platform": "linux",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x64",
+    "cpus": 32,
+    "memoryGb": 30
+  },
+  "runtime": {
+    "node": "v22.18.0",
+    "npmDependencies": {
+      "@apollo/server": "6.0.0",
+      "@graphql-tools/schema": "11.0.10",
+      "dataloader": "2.2.3",
+      "graphql": "17.1.0",
+      "redis": "5.11.0"
+    }
+  },
+  "dockerImages": {
+    "node": "node:22.18.0-alpine",
+    "redis": "redis:7.4.2-alpine",
+    "nginx": "nginx:1.28.0-alpine"
+  },
+  "commands": {
+    "reproduce": "npm run evidence",
+    "measure": "npm run measure",
+    "verify": "npm run verify"
+  }
+}

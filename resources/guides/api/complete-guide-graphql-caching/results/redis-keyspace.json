@@ -1,0 +1,20 @@
+{
+  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "source": "Redis SCAN catalog:* immediately after the edge workload",
+  "keys": [
+    "catalog:entity:category:c1",
+    "catalog:entity:category:c2",
+    "catalog:entity:category:c3",
+    "catalog:entity:category:c4",
+    "catalog:entity:category:c5",
+    "catalog:event:en:3",
+    "catalog:event:en:5",
+    "catalog:event:es:3",
+    "catalog:event:es:5"
+  ],
+  "counts": {
+    "operationResult": 4,
+    "categoryEntity": 5,
+    "total": 9
+  }
+}

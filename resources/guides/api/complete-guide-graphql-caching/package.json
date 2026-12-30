@@ -1,5 +1,27 @@
 {
+  "name": "graphql-caching-companion",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "node --test"
-  }
+    "test": "vitest run",
+    "start": "node src/start.mjs",
+    "evidence": "node scripts/run-docker-evidence.mjs",
+    "measure": "node scripts/run-measurement.mjs",
+    "build:charts": "node scripts/render-charts.mjs",
+    "verify": "node scripts/verify-results.mjs"
+  },
+  "dependencies": {
+    "@apollo/server": "6.0.0",
+    "@graphql-tools/schema": "11.0.10",
+    "dataloader": "2.2.3",
+    "graphql": "17.1.0",
+    "redis": "5.11.0"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "version": "1.0.0"
 }

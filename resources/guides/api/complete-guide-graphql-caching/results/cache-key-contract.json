@@ -1,0 +1,19 @@
+{
+  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "included": [
+    "operation hash",
+    "sorted variables",
+    "operation name",
+    "tenant",
+    "locale",
+    "private identity",
+    "data version"
+  ],
+  "excluded": [
+    "passwords",
+    "session tokens",
+    "free-text search input",
+    "wall-clock timestamps",
+    "process or container identity"
+  ]
+}

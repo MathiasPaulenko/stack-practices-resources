@@ -1,0 +1,91 @@
+services:
+  redis:
+    image: redis:7.4.2-alpine@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952
+    command: redis-server --appendonly no --save ""
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  app-none:
+    build: .
+    image: graphql-cache-lab:local
+    environment:
+      CACHE_MODE: none
+      PORT: 4000
+    ports:
+      - "4100:4000"
+    healthcheck:
+      test: ["CMD", "node", "src/healthcheck.mjs"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  app-dataloader:
+    build: .
+    image: graphql-cache-lab:local
+    environment:
+      CACHE_MODE: dataloader
+      PORT: 4000
+    ports:
+      - "4101:4000"
+    healthcheck:
+      test: ["CMD", "node", "src/healthcheck.mjs"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  app-redis:
+    build: .
+    image: graphql-cache-lab:local
+    environment:
+      CACHE_MODE: redis
+      PORT: 4000
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4102:4000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "src/healthcheck.mjs"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  edge:
+    image: nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - edge-cache:/var/cache/nginx/graphql
+    ports:
+      - "8080:80"
+    depends_on:
+      app-redis:
+        condition: service_healthy
+
+  bench:
+    build: .
+    image: graphql-cache-lab:local
+    command: sh -c "npm run measure && npm run build:charts && npm run verify"
+    environment:
+      NO_CACHE_URL: http://app-none:4000/
+      DATALOADER_URL: http://app-dataloader:4000/
+      REDIS_APP_URL: http://app-redis:4000/
+      EDGE_URL: http://edge/
+      REDIS_SCAN_URL: redis://redis:6379
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      app-none:
+        condition: service_healthy
+      app-dataloader:
+        condition: service_healthy
+      app-redis:
+        condition: service_healthy
+      edge:
+        condition: service_started
+
+volumes:
+  edge-cache:
