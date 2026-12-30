@@ -60,7 +60,8 @@ def is_test(path: Path) -> bool:
 
 
 def production_python(path: Path) -> bool:
-    return path.suffix == ".py" and not is_generated(path) and not is_test(path)
+    test_file = path.name == "tests.py" or path.name.startswith("test_")
+    return path.suffix == ".py" and not test_file and not is_generated(path) and not is_test(path)
 
 
 def maintenance_python(path: Path) -> bool:
@@ -141,6 +142,41 @@ def relation_target(node: ast.Call) -> str | None:
 
 def is_model_file(path: Path) -> bool:
     return path.name == "models.py" or "models" in path.parts
+
+
+def imported_layer(imported_module: str) -> str:
+    parts = imported_module.split(".")
+    return parts[1] if len(parts) > 1 else "root"
+
+
+def imported_layer_group(imported_module: str) -> str:
+    layer = imported_layer(imported_module)
+    if layer == "models":
+        return "model"
+    if layer in {"api", "graphql"}:
+        return "api/graphql"
+    if layer in {"forms", "filtersets", "tables", "ui", "views"}:
+        return "form/filter/ui"
+    return "other"
+
+
+def summarize_edge_layers(import_edges: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    counts: Counter[tuple[str, str, str, str]] = Counter()
+    for edge in import_edges:
+        layer = imported_layer(edge["import_module"])
+        group = imported_layer_group(edge["import_module"])
+        counts[(edge["source_module"], "outgoing", layer, group)] += 1
+        counts[(edge["target_module"], "incoming", layer, group)] += 1
+    return [
+        {
+            "module": module,
+            "direction": direction,
+            "target_layer": layer,
+            "target_layer_group": group,
+            "edge_touchpoints": count,
+        }
+        for (module, direction, layer, group), count in sorted(counts.items())
+    ]
 
 
 def percentile(values: list[float]) -> list[float]:
@@ -327,6 +363,8 @@ def analyze(repo: Path, out_dir: Path) -> dict[str, Any]:
                     "file": rel_file,
                     "line": line_number,
                     "import_module": imported_module,
+                    "target_layer": imported_layer(imported_module),
+                    "target_layer_group": imported_layer_group(imported_module),
                 })
 
         if is_model_file(path):
@@ -391,11 +429,26 @@ def analyze(repo: Path, out_dir: Path) -> dict[str, Any]:
     rows, sensitivity = score_rows(rows)
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    edge_fields = ["source_module", "target_module", "file", "line", "import_module"]
+    edge_fields = [
+        "source_module",
+        "target_module",
+        "file",
+        "line",
+        "import_module",
+        "target_layer",
+        "target_layer_group",
+    ]
     with (out_dir / "netbox-import-edges.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=edge_fields)
         writer.writeheader()
         writer.writerows(import_edges)
+
+    edge_layer_rows = summarize_edge_layers(import_edges)
+    edge_layer_fields = ["module", "direction", "target_layer", "target_layer_group", "edge_touchpoints"]
+    with (out_dir / "netbox-edge-layers.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=edge_layer_fields)
+        writer.writeheader()
+        writer.writerows(edge_layer_rows)
 
     data_fields = ["source_module", "target_module", "file", "line", "target_model", "field_type"]
     with (out_dir / "netbox-data-edges.csv").open("w", newline="", encoding="utf-8") as fh:
@@ -457,7 +510,7 @@ def analyze(repo: Path, out_dir: Path) -> dict[str, Any]:
             "module_scope": "NetBox app modules listed in analysis/netbox-modules.yml; netbox/ and utilities/ are shared framework code and are not scored as extraction candidates",
             "generated_code_excluded": "migrations/ and data/ directories are excluded from edge and churn measurements",
             "test_policy": "test files count toward maintenance surface and churn; they are not import-edge sources",
-            "import_policy": "static import statements in production Python files; star imports count once; dynamic imports are not visible",
+            "import_policy": "static import statements in production Python files; star imports count once; dynamic imports are not visible; each edge records the first package below the imported module as its target layer",
             "data_policy": "current Django ForeignKey, OneToOneField and ManyToManyField declarations in model files with string app.Model targets; migrations are excluded",
             "total_commits_in_window": total_commits,
         },

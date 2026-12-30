@@ -26,7 +26,9 @@ python analysis/render_figures.py
 The scripts write:
 
 - `netbox-import-edges.csv` — every counted cross-app static import edge,
-  with file and line.
+  with file, line and the surface layer of the imported module.
+- `netbox-edge-layers.csv` — incoming and outgoing import-edge touchpoints
+  per module, aggregated by imported surface layer.
 - `netbox-data-edges.csv` — every counted cross-app Django model
   relationship edge, with file and line.
 - `netbox-seam-metrics.csv` / `.json` — raw metrics, qualitative module
@@ -43,8 +45,9 @@ The scripts write:
 
 A cross-app import edge is one static Python import statement in production
 code whose resolved module belongs to a different NetBox app module.
-Relative imports are resolved into the project namespace. Test files,
-migration files and generated data modules are not edge sources.
+Relative imports are resolved into the project namespace. Files under a
+`tests/` directory, files named `tests.py` or `test_*.py`, migration files
+and generated data modules are not edge sources.
 
 Examples of counted edges:
 
@@ -56,6 +59,22 @@ from wireless.choices import *
 A star import counts as one edge because the static analyzer cannot know how
 many imported names are actually used. Dynamic imports, runtime service
 location and imports hidden behind conditional logic are not visible.
+
+Each import edge also records a coarse target surface:
+
+- `model` — the imported module starts with `<module>.models`.
+- `api/graphql` — it starts with `<module>.api` or `<module>.graphql`.
+- `form/filter/ui` — it starts with `<module>.forms`, `filtersets`,
+  `tables`, `ui` or `views`.
+- `other` — choices, utilities, constants, signals, root imports and other
+  module surfaces.
+
+`netbox-edge-layers.csv` counts edge touchpoints, not unique edges. An edge
+from one shown candidate to another appears once in the source module's
+outgoing count and once in the target module's incoming count. Edges involving
+platform modules appear only on the side of the module being aggregated. The
+classification is mechanical: it says which surface is imported, not whether
+that import is on a runtime hot path.
 
 ### Data edges
 

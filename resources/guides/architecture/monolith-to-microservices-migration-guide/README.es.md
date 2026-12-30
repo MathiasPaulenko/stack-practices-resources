@@ -15,7 +15,7 @@ un monolito open source real.
 que termina el 2026-12-29:
 
 - 1.630 commits en la ventana del repositorio completo;
-- 583 edges contados de imports estáticos entre módulos;
+- 582 edges contados de imports estáticos entre módulos;
 - 83 edges contados de relaciones de modelos Django entre módulos;
 - siete módulos de dominio puntuados como candidatos de extracción;
 - cuatro módulos de plataforma medidos pero excluidos deliberadamente del
@@ -51,7 +51,8 @@ scoring y los caveats están en `results/methodology.md`.
 
 | Artefacto | Qué contiene |
 |---|---|
-| `netbox-import-edges.csv` | cada edge de import entre módulos, con archivo y línea |
+| `netbox-import-edges.csv` | cada edge de import entre módulos, con archivo, línea y superficie importada |
+| `netbox-edge-layers.csv` | contactos de imports entrantes y salientes por módulo y superficie |
 | `netbox-data-edges.csv` | cada edge de relación de modelos Django, con archivo y línea |
 | `netbox-seam-metrics.csv` / `.json` | métricas crudas por módulo, decisiones de rol, scores y procedencia |
 | `netbox-sensitivity.csv` | rankings bajo cinco esquemas de pesos de fricción |
@@ -96,6 +97,8 @@ inglés y español en `results/figures/`:
   frente a fricción de acoplamiento.
 - `monolith-microservices-dependency-edges*.svg` — mayores puentes de
   dependencia no dirigidos entre módulos candidatos.
+- `monolith-microservices-edge-layers*.svg` — composición de contactos de
+  imports salientes y entrantes por superficie importada.
 
 ### 5. Worksheets
 
@@ -109,9 +112,15 @@ no basta para decidir.
 
 La muestra determinista contiene 20 edges de imports y 10 edges de datos.
 Cada fila muestreada se revisó manualmente contra el fuente pineado de
-NetBox el 2026-12-29: 20/20 filas de imports y 10/10 filas de datos
+NetBox el 2026-12-30: 20/20 filas de imports y 10/10 filas de datos
 coincidieron con el archivo, la línea y el target registrados. Ver
-`results/validation-notes.md` para ejemplos y límites.
+`results/validation-notes.md` para ejemplos y límites. La exclusión de
+archivos de test y la clasificación por superficie tienen una pequeña suite
+de tests de stdlib:
+
+```bash
+python -m unittest analysis/test_analyze_netbox_seams.py
+```
 
 ## Requisitos
 

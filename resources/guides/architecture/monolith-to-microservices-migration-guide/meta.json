@@ -19,10 +19,12 @@
   "files": [
     "analysis/netbox-modules.yml",
     "analysis/analyze_netbox_seams.py",
+    "analysis/test_analyze_netbox_seams.py",
     "analysis/render_figures.py",
     "worksheets/extraction-seam-scorecard.md",
     "worksheets/netbox-scorecard-filled.md",
     "results/netbox-import-edges.csv",
+    "results/netbox-edge-layers.csv",
     "results/netbox-data-edges.csv",
     "results/netbox-seam-metrics.csv",
     "results/netbox-seam-metrics.json",
@@ -34,6 +36,7 @@
     "results/evidence-notes.md",
     "results/figures/monolith-microservices-extraction-landscape.svg",
     "results/figures/monolith-microservices-dependency-edges.svg",
+    "results/figures/monolith-microservices-edge-layers.svg",
     "requirements.txt",
     "README.md",
     "README.es.md"

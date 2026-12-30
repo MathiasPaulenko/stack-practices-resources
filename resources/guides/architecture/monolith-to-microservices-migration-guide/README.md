@@ -15,7 +15,7 @@ open-source monolith.
 window ending 2026-12-29:
 
 - 1,630 commits in the repository-wide window;
-- 583 counted cross-module static import edges;
+- 582 counted cross-module static import edges;
 - 83 counted cross-module Django model relationship edges;
 - seven domain modules scored as extraction candidates;
 - four platform modules measured but deliberately excluded from the
@@ -51,7 +51,8 @@ and caveats live in `results/methodology.md`.
 
 | Artifact | What it contains |
 |---|---|
-| `netbox-import-edges.csv` | every counted cross-module import edge, with file and line |
+| `netbox-import-edges.csv` | every counted cross-module import edge, with file, line and imported surface layer |
+| `netbox-edge-layers.csv` | incoming and outgoing import-edge touchpoints per module and surface |
 | `netbox-data-edges.csv` | every counted Django model relationship edge, with file and line |
 | `netbox-seam-metrics.csv` / `.json` | raw module metrics, role decisions, scores and provenance |
 | `netbox-sensitivity.csv` | ranks under five friction-weighting schemes |
@@ -96,6 +97,8 @@ and Spanish to `results/figures/`:
   versus coupling friction.
 - `monolith-microservices-dependency-edges*.svg` — largest undirected
   dependency bridges between candidate modules.
+- `monolith-microservices-edge-layers*.svg` — composition of outgoing and
+  incoming import touchpoints by imported surface.
 
 ### 5. Worksheets
 
@@ -109,9 +112,14 @@ enough to decide.
 
 The deterministic sample contains 20 import edges and 10 data edges. Every
 sampled row was checked manually against the pinned NetBox source on
-2026-12-29: 20/20 import rows and 10/10 data rows matched the recorded
+2026-12-30: 20/20 import rows and 10/10 data rows matched the recorded
 file, line and target. See `results/validation-notes.md` for examples and
-limits.
+limits. The analyzer's test-file exclusion and surface classification have
+a small stdlib test suite:
+
+```bash
+python -m unittest analysis/test_analyze_netbox_seams.py
+```
 
 ## Requirements
 

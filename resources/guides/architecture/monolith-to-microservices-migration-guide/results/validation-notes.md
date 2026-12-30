@@ -1,4 +1,4 @@
-# Validation notes — measured 2026-12-29
+# Validation notes — measured 2026-12-29, reviewed 2026-12-30
 
 ## Deterministic edge sample
 
@@ -19,21 +19,25 @@ This is a syntactic precision check: the extractor found real statements
 where it said it found them. It is not a claim that every counted edge has
 the same architectural cost.
 
+The 2026-12-30 review reran the analysis after tightening the test-file
+exclusion to cover `tests.py` and `test_*.py` as well as `tests/`
+directories. That removed one platform-module test edge and changed the
+sample ordering. The measured production total is now **582 import edges**.
+
 ## Example reading of the sample
 
 The sample deliberately includes edges of different architectural weight:
 
-- `netbox/dcim/api/views.py:24` imports `virtualization.models.VirtualMachine`.
-  This is an API-layer dependency.
-- `netbox/dcim/forms/connections.py:5` imports `circuits.models`.
-  This is form composition, not automatically a runtime domain dependency.
-- `netbox/ipam/filtersets.py:10` imports `circuits.models.Provider`.
-  This affects query/filter behavior.
-- `netbox/virtualization/views.py:17` imports `ipam.ui.panels`.
-  This is UI composition and should usually be treated differently from
-  database ownership.
-- `netbox/wireless/forms/bulk_import.py:5` imports `dcim.models`.
-  This is bulk-import validation reaching into another domain.
+- `netbox/circuits/graphql/filters.py:10` imports
+  `dcim.graphql.filter_mixins`. This is GraphQL filter composition.
+- `netbox/dcim/filtersets.py:10` imports `circuits.models`. The target is a
+  model surface even though the importing file belongs to the filter layer.
+- `netbox/extras/api/serializers_/configcontexts.py:4` imports
+  `dcim.api.serializers_.devicetypes`. This is API-layer composition.
+- `netbox/ipam/views.py:31` imports `virtualization.forms`. This is view
+  and form composition, not automatically data ownership.
+- `netbox/wireless/forms/bulk_import.py:6` imports `ipam.models`. This is
+  bulk-import validation reaching into another domain.
 
 That variety is why the guide presents the ranking as a screening aid, not
 as an automated migration plan.
@@ -59,6 +63,9 @@ own objects are extensions or overlays of shared physical/IP inventory.
   available. Example: `netbox/dcim/models/device_components.py:33` imports
   `wireless.choices` with a star import.
 - The extractor treats a typed import the same as a hot-path import.
+- Target-layer classification is mechanical. `dcim.models` can be imported
+  for a runtime domain rule, a serializer, a form or a type reference; the
+  layer alone does not establish criticality.
 - Model inheritance, mixin reuse, generic relations and queries that join by
   convention are outside the measured edge set.
 - Incoming and outgoing counts measure dependency direction. They do not

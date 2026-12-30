@@ -20,6 +20,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +36,21 @@ AMBER = "#d97706"
 RED = "#dc2626"
 BLUE = "#2563eb"
 PURPLE = "#7c3aed"
+SLATE = "#64748b"
+
+LAYER_GROUP_ORDER = ["model", "api/graphql", "form/filter/ui", "other"]
+LAYER_GROUP_COLORS = {
+    "model": RED,
+    "api/graphql": BLUE,
+    "form/filter/ui": PURPLE,
+    "other": SLATE,
+}
+LAYER_LABEL_KEYS = {
+    "model": "model",
+    "api/graphql": "api_graphql",
+    "form/filter/ui": "form_filter_ui",
+    "other": "other",
+}
 
 plt.rcParams.update({
     "font.family": "Segoe UI",
@@ -68,6 +84,20 @@ LABELS = {
         "landscape_sub_mobile": "12-month churn percentile vs measured coupling friction\nmeasured {date}",
         "imports": "imports",
         "data": "data relationships",
+        "edge_layers_title": "What NetBox coupling is made of",
+        "edge_layers_sub": "Cross-module import edge touchpoints by imported surface — measured {date}",
+        "edge_layers_sub_mobile": "Import edge touchpoints by imported surface\nmeasured {date}",
+        "outgoing_panel": "Outgoing: surfaces each candidate imports",
+        "incoming_panel": "Incoming: candidate surfaces others import",
+        "outgoing_panel_mobile": "Outgoing: surfaces imported",
+        "incoming_panel_mobile": "Incoming: surfaces used by others",
+        "model": "model",
+        "api_graphql": "API/GraphQL",
+        "form_filter_ui": "forms/filters/UI",
+        "other": "other",
+        "touchpoints": "edge touchpoints",
+        "touchpoint_note": "counts are touchpoints per shown module; a candidate-to-candidate import appears once in each panel",
+        "touchpoint_note_mobile": "candidate-to-candidate imports appear in both panels",
         "footer": "Source: NetBox {commit} · scripts, CSV, JSON and methodology in the companion repository",
         "footer_mobile": "Source: NetBox {commit} · companion repository",
     },
@@ -90,6 +120,20 @@ LABELS = {
         "landscape_sub_mobile": "Percentil de commits en 12 meses vs fricción medida\nmedido {date}",
         "imports": "imports",
         "data": "relaciones de datos",
+        "edge_layers_title": "De qué está hecho el acoplamiento de NetBox",
+        "edge_layers_sub": "Imports entre módulos por superficie importada — medido {date}",
+        "edge_layers_sub_mobile": "Imports entre módulos por superficie importada\nmedido {date}",
+        "outgoing_panel": "Salientes: superficies que importa cada candidato",
+        "incoming_panel": "Entrantes: superficies del candidato que otros importan",
+        "outgoing_panel_mobile": "Salientes: superficies importadas",
+        "incoming_panel_mobile": "Entrantes: superficies usadas por otros",
+        "model": "modelo",
+        "api_graphql": "API/GraphQL",
+        "form_filter_ui": "formularios/filtros/UI",
+        "other": "otras",
+        "touchpoints": "puntos de contacto",
+        "touchpoint_note": "los contactos se cuentan por módulo mostrado; un import entre candidatos aparece una vez en cada panel",
+        "touchpoint_note_mobile": "los imports entre candidatos aparecen en ambos paneles",
         "footer": "Fuente: NetBox {commit} · scripts, CSV, JSON y metodología en el repositorio companion",
         "footer_mobile": "Fuente: NetBox {commit} · repositorio companion",
     },
@@ -112,9 +156,15 @@ def load_data():
             if row["source_module"] in candidate_names and row["target_module"] in candidate_names:
                 key = tuple(sorted((row["source_module"], row["target_module"])))
                 pairs[key]["data"] += 1
+    edge_layers: dict[tuple[str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    with (RESULTS / "netbox-edge-layers.csv").open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row["module"] in candidate_names:
+                key = (row["module"], row["direction"])
+                edge_layers[key][row["target_layer_group"]] += int(row["edge_touchpoints"])
     measured_at = manifest["methodology"]["measuredAt"]
     commit = manifest["methodology"]["commit"][:10]
-    return candidates, pairs, measured_at, commit
+    return candidates, pairs, edge_layers, measured_at, commit
 
 
 def localized_number(value: float, lang: str, digits: int = 1) -> str:
@@ -307,13 +357,106 @@ def render_edges_mobile(rows, pairs, date, commit, lang):
     return fig
 
 
+def render_edge_layers(rows, edge_layers, date, commit, lang, mobile):
+    labels = LABELS[lang]
+    ordered_rows = sorted(rows, key=lambda row: row["priority_rank"])
+    order = [row["module"] for row in ordered_rows]
+    totals_by_direction = {}
+    for direction in ("outgoing", "incoming"):
+        totals_by_direction[direction] = [
+            sum(edge_layers[(module, direction)].get(group, 0) for group in LAYER_GROUP_ORDER)
+            for module in order
+        ]
+    max_total = max(total for totals in totals_by_direction.values() for total in totals)
+
+    if mobile:
+        fig, axes = plt.subplots(2, 1, figsize=(3.9, 7.15), sharex=True)
+    else:
+        fig, axes = plt.subplots(1, 2, figsize=(9.4, 5.45))
+
+    def draw_panel(ax, direction):
+        y_positions = list(range(len(order)))
+        running = [0] * len(order)
+        for group in LAYER_GROUP_ORDER:
+            values = [edge_layers[(module, direction)].get(group, 0) for module in order]
+            ax.barh(
+                y_positions,
+                values,
+                left=running,
+                color=LAYER_GROUP_COLORS[group],
+                height=0.62,
+                label=labels[LAYER_LABEL_KEYS[group]],
+            )
+            for index, value in enumerate(values):
+                if value >= 8:
+                    ax.text(
+                        running[index] + value / 2,
+                        index,
+                        str(value),
+                        ha="center",
+                        va="center",
+                        color="white",
+                        fontsize=7.4 if mobile else 7.2,
+                        fontweight="bold",
+                    )
+            running = [left + value for left, value in zip(running, values)]
+
+        for index, total in enumerate(running):
+            ax.text(
+                total + max_total * 0.018,
+                index,
+                str(total),
+                va="center",
+                fontsize=8.3 if mobile else 8.0,
+                color=INK,
+            )
+        ax.set_yticks(y_positions)
+        ax.set_yticklabels(order, fontsize=8.6 if mobile else 8.2)
+        ax.invert_yaxis()
+        ax.set_xlim(0, max_total * 1.13)
+        panel_key = f"{direction}_panel_mobile" if mobile else f"{direction}_panel"
+        ax.set_title(labels[panel_key], fontsize=8.8 if mobile else 9.0, color=INK, loc="left", pad=7)
+        ax.set_xlabel(labels["touchpoints"], fontsize=8.4 if mobile else 8.0)
+        ax.tick_params(axis="x", labelsize=7.8 if mobile else 7.6)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+
+    for ax, direction in zip(axes, ("outgoing", "incoming")):
+        draw_panel(ax, direction)
+
+    legend_handles = [
+        Patch(facecolor=LAYER_GROUP_COLORS[group], label=labels[LAYER_LABEL_KEYS[group]])
+        for group in LAYER_GROUP_ORDER
+    ]
+    fig.suptitle(labels["edge_layers_title"], fontsize=12.4 if mobile else 13, fontweight="bold", x=0.02, ha="left")
+    subtitle_key = "edge_layers_sub_mobile" if mobile else "edge_layers_sub"
+    note_key = "touchpoint_note_mobile" if mobile else "touchpoint_note"
+    footer_key = "footer_mobile" if mobile else "footer"
+    fig.text(0.02, 0.928 if mobile else 0.918, labels[subtitle_key].format(date=date), fontsize=8.6 if mobile else 9.0, color=MUTED)
+    fig.legend(
+        handles=legend_handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.070 if mobile else 0.060),
+        ncol=2 if mobile else 4,
+        fontsize=8.0 if mobile else 8.0,
+        frameon=False,
+    )
+    fig.text(0.02, 0.030 if mobile else 0.027, labels[note_key], fontsize=7.7 if mobile else 7.6, color=MUTED)
+    fig.text(0.02, 0.006, labels[footer_key].format(commit=commit), fontsize=7.1, color=MUTED)
+    fig.tight_layout(rect=(0, 0.105 if mobile else 0.095, 1, 0.95 if mobile else 0.91))
+    return fig
+
+
 def main():
-    rows, pairs, date, commit = load_data()
+    rows, pairs, edge_layers, date, commit = load_data()
     FIGURES.mkdir(parents=True, exist_ok=True)
     written = []
     for figure_id, renderer in (
         ("monolith-microservices-extraction-landscape", lambda lang, mobile: render_landscape(rows, date, commit, lang, mobile)),
         ("monolith-microservices-dependency-edges", lambda lang, mobile: render_edges(rows, pairs, date, commit, lang, mobile)),
+        ("monolith-microservices-edge-layers", lambda lang, mobile: render_edge_layers(rows, edge_layers, date, commit, lang, mobile)),
     ):
         for lang in ("en", "es"):
             for mobile in (False, True):
