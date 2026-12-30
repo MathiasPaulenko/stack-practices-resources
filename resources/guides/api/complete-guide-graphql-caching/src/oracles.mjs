@@ -6,6 +6,23 @@ function strategy(invalidation, id) {
   return invalidation.strategies.find((candidate) => candidate.id === id);
 }
 
+function hasDocumentedSampleCadence(strategy, methodology) {
+  const intervalMs = methodology?.sampleIntervalMs ?? 100;
+  const durationMs = methodology?.durationMs ?? 5200;
+  const expectedCount = Math.floor(durationMs / intervalMs) + 1;
+  const samples = strategy?.samples;
+  if (!Array.isArray(samples) || samples.length !== expectedCount) {
+    return false;
+  }
+  return samples.every((sample, index) => {
+    if (index === 0) {
+      return sample.elapsedMs >= 0 && sample.elapsedMs < intervalMs;
+    }
+    const gap = sample.elapsedMs - samples[index - 1].elapsedMs;
+    return gap >= intervalMs - 15 && gap <= intervalMs + 15;
+  });
+}
+
 function check(id, passed, detail) {
   return { id, passed, detail };
 }
@@ -18,6 +35,8 @@ export function evaluateEvidence({ matrix, edgeTranscript, invalidation, stamped
   const ttl = strategy(invalidation, 'ttl');
   const event = strategy(invalidation, 'event');
   const versioned = strategy(invalidation, 'versioned');
+  const cadence = [ttl, event, versioned].map((candidate) => hasDocumentedSampleCadence(candidate, invalidation.methodology));
+  const sampleCounts = [ttl, event, versioned].map((candidate) => candidate?.samples?.length ?? 0);
 
   return [
     check(
@@ -57,13 +76,14 @@ export function evaluateEvidence({ matrix, edgeTranscript, invalidation, stamped
     check(
       'invalidation-strategies',
       invalidation.errors.length === 0
+        && cadence.every(Boolean)
         && ttl?.summary.server.freshAtMs >= 1800
         && ttl?.summary.edge.freshAtMs >= 1800
         && event?.summary.server.freshAtMs <= 150
         && versioned?.summary.server.freshAtMs <= 150
         && event?.summary.edge.freshAtMs >= 1800
         && versioned?.summary.edge.freshAtMs >= 1800,
-      `server freshAt ttl/event/versioned: ${ttl?.summary.server.freshAtMs}/${event?.summary.server.freshAtMs}/${versioned?.summary.server.freshAtMs}; edge event/versioned: ${event?.summary.edge.freshAtMs}/${versioned?.summary.edge.freshAtMs}`,
+      `server freshAt ttl/event/versioned: ${ttl?.summary.server.freshAtMs}/${event?.summary.server.freshAtMs}/${versioned?.summary.server.freshAtMs}; edge event/versioned: ${event?.summary.edge.freshAtMs}/${versioned?.summary.edge.freshAtMs}; cadence ok=${cadence.join('/')}, samples=${sampleCounts.join('/')}`,
     ),
     check(
       'stampede-collapse',

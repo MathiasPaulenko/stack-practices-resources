@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateEvidence } from '../src/oracles.mjs';
 
+function regularSamples(durationMs = 5200, intervalMs = 100) {
+  const count = Math.floor(durationMs / intervalMs) + 1;
+  return Array.from({ length: count }, (_, index) => ({ elapsedMs: index * intervalMs }));
+}
+
 function evidenceFixture() {
   return {
     matrix: {
@@ -18,10 +23,11 @@ function evidenceFixture() {
     },
     invalidation: {
       errors: [],
+      methodology: { sampleIntervalMs: 100, durationMs: 5200 },
       strategies: [
-        { id: 'ttl', summary: { server: { freshAtMs: 2000 }, edge: { freshAtMs: 2000 } } },
-        { id: 'event', summary: { server: { freshAtMs: 0 }, edge: { freshAtMs: 2000 } } },
-        { id: 'versioned', summary: { server: { freshAtMs: 0 }, edge: { freshAtMs: 2000 } } },
+        { id: 'ttl', samples: regularSamples(), summary: { server: { freshAtMs: 2000 }, edge: { freshAtMs: 2000 } } },
+        { id: 'event', samples: regularSamples(), summary: { server: { freshAtMs: 0 }, edge: { freshAtMs: 2000 } } },
+        { id: 'versioned', samples: regularSamples(), summary: { server: { freshAtMs: 0 }, edge: { freshAtMs: 2000 } } },
       ],
     },
     stampede: {
@@ -95,6 +101,15 @@ describe('evidence oracles', () => {
   it('fails when the TTL edge layer stops being independent', () => {
     const broken = evidenceFixture();
     broken.invalidation.strategies[0].summary.edge.freshAtMs = 0;
+
+    const checks = evaluateEvidence(broken);
+    expect(checks.find((check) => check.id === 'invalidation-strategies').passed).toBe(false);
+  });
+
+
+  it('fails when invalidation samples no longer arrive at the documented cadence', () => {
+    const broken = evidenceFixture();
+    broken.invalidation.strategies[0].samples.push({ elapsedMs: 5101 }, { elapsedMs: 5102 });
 
     const checks = evaluateEvidence(broken);
     expect(checks.find((check) => check.id === 'invalidation-strategies').passed).toBe(false);

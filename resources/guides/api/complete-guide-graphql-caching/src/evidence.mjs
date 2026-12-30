@@ -264,6 +264,11 @@ async function readDirectCatalog(originUrl, variables) {
   };
 }
 
+export function invalidationSampleTicks(durationMs, intervalMs) {
+  const count = Math.floor(durationMs / intervalMs) + 1;
+  return Array.from({ length: count }, (_, index) => index * intervalMs);
+}
+
 export async function measureInvalidationExperiment({
   originUrl,
   edgeUrl,
@@ -290,19 +295,16 @@ export async function measureInvalidationExperiment({
     await mutate(originUrl, 'mutation { updateProductPrice(id: "1", price: 101) { id price } }');
     const samples = [];
 
-    while (performance.now() - started < durationMs) {
+    for (const tick of invalidationSampleTicks(durationMs, intervalMs)) {
+      const waitMs = started + tick - performance.now();
+      if (waitMs > 0) {
+        await sleep(waitMs);
+      }
       const elapsedMs = Math.round(performance.now() - started);
       const server = await readDirectCatalog(originUrl, variables);
       const edge = await readEdgeCatalog(edgeUrl, persistedQueryHash, variables);
       samples.push({ elapsedMs, server, edge });
       errors.push(...server.errors, ...edge.errors);
-
-      const elapsedAfterReads = performance.now() - started;
-      const nextTick = Math.ceil((elapsedAfterReads + 1) / intervalMs) * intervalMs;
-      const waitMs = nextTick - elapsedAfterReads;
-      if (waitMs > 0 && elapsedAfterReads + waitMs < durationMs) {
-        await sleep(waitMs);
-      }
     }
 
     strategies.push({

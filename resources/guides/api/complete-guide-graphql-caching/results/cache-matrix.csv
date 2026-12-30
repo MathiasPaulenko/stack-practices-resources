@@ -1,5 +1,5 @@
 arm,db_queries,origin_free_responses,cache_key_variants,p50_ms,p95_ms,edge_hits,edge_misses,edge_expired
-no-cache,62,0,4,0.99,4.99,,,
-dataloader,24,0,4,0.95,3.47,,,
-redis,5,8,4,2.03,6.1,,,
-edge-apq,5,8,4,0.47,4.61,8,4,0
+no-cache,62,0,4,1.18,5.76,,,
+dataloader,24,0,4,1.01,3.85,,,
+redis,5,8,4,2.61,6.69,,,
+edge-apq,5,8,4,0.55,4.29,8,4,0

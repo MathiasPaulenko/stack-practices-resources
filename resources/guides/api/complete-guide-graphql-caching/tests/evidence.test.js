@@ -92,6 +92,11 @@ describe('evidence harness', () => {
     expect(result.strategies[1].summary.server.freshAtMs).toBeLessThanOrEqual(50);
     expect(result.strategies[2].summary.server.freshAtMs).toBeLessThanOrEqual(50);
     expect(result.strategies[1].samples[0]).toHaveProperty('server.price');
+    for (const strategy of result.strategies) {
+      expect(strategy.samples).toHaveLength(8);
+      const gaps = strategy.samples.slice(1).map((sample, index) => sample.elapsedMs - strategy.samples[index].elapsedMs);
+      expect(Math.min(...gaps)).toBeGreaterThanOrEqual(40);
+    }
     expect(result.errors).toEqual([]);
   }, 20000);
 

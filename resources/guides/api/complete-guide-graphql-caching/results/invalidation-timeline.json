@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "measuredAt": "2026-12-30T12:30:53.448Z",
   "methodology": {
     "mutation": "updateProductPrice(id: 1, price: 101)",
     "sampleIntervalMs": 100,
@@ -147,7 +147,7 @@
           }
         },
         {
-          "elapsedMs": 799,
+          "elapsedMs": 800,
           "server": {
             "price": 79,
             "fresh": false,
@@ -179,7 +179,7 @@
           }
         },
         {
-          "elapsedMs": 1000,
+          "elapsedMs": 999,
           "server": {
             "price": 79,
             "fresh": false,
@@ -195,7 +195,7 @@
           }
         },
         {
-          "elapsedMs": 1099,
+          "elapsedMs": 1100,
           "server": {
             "price": 79,
             "fresh": false,
@@ -243,7 +243,7 @@
           }
         },
         {
-          "elapsedMs": 1400,
+          "elapsedMs": 1399,
           "server": {
             "price": 79,
             "fresh": false,
@@ -323,7 +323,7 @@
           }
         },
         {
-          "elapsedMs": 1899,
+          "elapsedMs": 1900,
           "server": {
             "price": 79,
             "fresh": false,
@@ -339,7 +339,7 @@
           }
         },
         {
-          "elapsedMs": 2000,
+          "elapsedMs": 1999,
           "server": {
             "price": 101,
             "fresh": true,
@@ -395,10 +395,10 @@
             "errors": []
           },
           "edge": {
-            "price": 79,
-            "fresh": false,
+            "price": 101,
+            "fresh": true,
             "status": 200,
-            "edgeCache": "HIT",
+            "edgeCache": "EXPIRED",
             "errors": []
           }
         },
@@ -411,8 +411,8 @@
             "errors": []
           },
           "edge": {
-            "price": 79,
-            "fresh": false,
+            "price": 101,
+            "fresh": true,
             "status": 200,
             "edgeCache": "HIT",
             "errors": []
@@ -430,1451 +430,6 @@
             "price": 101,
             "fresh": true,
             "status": 200,
-            "edgeCache": "EXPIRED",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2699,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2899,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3099,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3199,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3300,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3399,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3499,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3699,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3899,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4199,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4299,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4399,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4700,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4900,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5104,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5107,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5109,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5111,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5114,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5116,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5119,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5121,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5123,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5127,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5129,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5132,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5134,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5136,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5139,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5141,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5143,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5148,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5154,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5158,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5161,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5163,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5167,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5169,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5172,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5174,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5177,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5179,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5181,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5183,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5185,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5188,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5190,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5193,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5194,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5196,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5199,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        }
-      ],
-      "summary": {
-        "server": {
-          "freshAtMs": 2000,
-          "staleSamples": 20,
-          "samples": 89
-        },
-        "edge": {
-          "freshAtMs": 2499,
-          "staleSamples": 25,
-          "samples": 89
-        }
-      }
-    },
-    {
-      "id": "event",
-      "variables": {
-        "first": 5,
-        "locale": "es"
-      },
-      "samples": [
-        {
-          "elapsedMs": 2,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 99,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 300,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 599,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 700,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 899,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1099,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1300,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1599,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1699,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1900,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2300,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "EXPIRED",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
             "edgeCache": "HIT",
             "errors": []
           }
@@ -1944,1739 +499,6 @@
           }
         },
         {
-          "elapsedMs": 2999,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3101,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3199,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3300,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3499,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3701,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 3900,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4099,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4299,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4499,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4699,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 4900,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5104,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5105,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5107,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5109,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5111,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5113,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5114,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5116,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5117,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5119,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5121,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5123,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5125,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5127,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5129,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5131,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5132,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5134,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5135,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5137,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5139,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5140,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5142,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5144,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5146,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5148,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5149,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5151,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5152,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5154,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5156,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5157,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5159,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5161,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5163,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5165,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5166,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5168,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5170,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5172,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5173,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5175,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5177,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5179,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5180,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5182,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5184,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5186,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5188,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5190,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5192,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5194,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5196,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5198,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        }
-      ],
-      "summary": {
-        "server": {
-          "freshAtMs": 2,
-          "staleSamples": 0,
-          "samples": 107
-        },
-        "edge": {
-          "freshAtMs": 2300,
-          "staleSamples": 23,
-          "samples": 107
-        }
-      }
-    },
-    {
-      "id": "versioned",
-      "variables": {
-        "first": 3,
-        "locale": "en"
-      },
-      "samples": [
-        {
-          "elapsedMs": 1,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 299,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 700,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 800,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 899,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1299,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1699,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1799,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 1900,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2000,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 79,
-            "fresh": false,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2100,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "EXPIRED",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2200,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2300,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2400,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2500,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2600,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2699,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2799,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 2900,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
           "elapsedMs": 3000,
           "server": {
             "price": 101,
@@ -3693,7 +515,7 @@
           }
         },
         {
-          "elapsedMs": 3099,
+          "elapsedMs": 3100,
           "server": {
             "price": 101,
             "fresh": true,
@@ -3869,6 +691,875 @@
           }
         },
         {
+          "elapsedMs": 4199,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4399,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4599,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4699,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4899,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 5000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 5100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 5200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        }
+      ],
+      "summary": {
+        "server": {
+          "freshAtMs": 1999,
+          "staleSamples": 20,
+          "samples": 53
+        },
+        "edge": {
+          "freshAtMs": 2300,
+          "staleSamples": 23,
+          "samples": 53
+        }
+      }
+    },
+    {
+      "id": "event",
+      "variables": {
+        "first": 5,
+        "locale": "es"
+      },
+      "samples": [
+        {
+          "elapsedMs": 2,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 98,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 598,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1198,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1600,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2599,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "EXPIRED",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3099,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3499,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3601,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3798,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
           "elapsedMs": 4200,
           "server": {
             "price": 101,
@@ -3965,6 +1656,875 @@
           }
         },
         {
+          "elapsedMs": 4800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 5000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 5100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 5200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        }
+      ],
+      "summary": {
+        "server": {
+          "freshAtMs": 2,
+          "staleSamples": 0,
+          "samples": 53
+        },
+        "edge": {
+          "freshAtMs": 3000,
+          "staleSamples": 30,
+          "samples": 53
+        }
+      }
+    },
+    {
+      "id": "versioned",
+      "variables": {
+        "first": 3,
+        "locale": "en"
+      },
+      "samples": [
+        {
+          "elapsedMs": 1,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 600,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 699,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1099,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1299,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1399,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1600,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 1899,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2099,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2600,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 79,
+            "fresh": false,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "EXPIRED",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2900,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 2999,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3101,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3200,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3500,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3600,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3800,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 3899,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4000,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4100,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4199,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4300,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4400,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4499,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4600,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
+          "elapsedMs": 4700,
+          "server": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "errors": []
+          },
+          "edge": {
+            "price": 101,
+            "fresh": true,
+            "status": 200,
+            "edgeCache": "HIT",
+            "errors": []
+          }
+        },
+        {
           "elapsedMs": 4799,
           "server": {
             "price": 101,
@@ -3997,7 +2557,7 @@
           }
         },
         {
-          "elapsedMs": 5000,
+          "elapsedMs": 4999,
           "server": {
             "price": 101,
             "fresh": true,
@@ -4013,23 +2573,7 @@
           }
         },
         {
-          "elapsedMs": 5099,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "EXPIRED",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5106,
+          "elapsedMs": 5100,
           "server": {
             "price": 101,
             "fresh": true,
@@ -4045,631 +2589,7 @@
           }
         },
         {
-          "elapsedMs": 5108,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5110,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5112,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5114,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5117,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5119,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5121,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5123,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5125,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5127,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5129,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5131,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5133,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5136,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5137,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5139,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5141,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5143,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5147,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5150,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5152,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5154,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5156,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5158,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5159,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5161,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5163,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5165,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5167,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5169,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5172,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5175,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5181,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5185,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5187,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5189,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5192,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5194,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5197,
-          "server": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "errors": []
-          },
-          "edge": {
-            "price": 101,
-            "fresh": true,
-            "status": 200,
-            "edgeCache": "HIT",
-            "errors": []
-          }
-        },
-        {
-          "elapsedMs": 5199,
+          "elapsedMs": 5200,
           "server": {
             "price": 101,
             "fresh": true,
@@ -4689,12 +2609,12 @@
         "server": {
           "freshAtMs": 1,
           "staleSamples": 0,
-          "samples": 93
+          "samples": 53
         },
         "edge": {
-          "freshAtMs": 2100,
-          "staleSamples": 21,
-          "samples": 93
+          "freshAtMs": 2800,
+          "staleSamples": 28,
+          "samples": 53
         }
       }
     }

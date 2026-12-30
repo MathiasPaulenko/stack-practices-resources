@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-30T11:36:09.260Z",
+  "measuredAt": "2026-12-30T12:30:53.448Z",
   "methodology": {
     "concurrency": 12,
     "variables": {
@@ -14,7 +14,7 @@
     "locale": "es"
   },
   "concurrency": 12,
-  "durationMs": 8.71,
+  "durationMs": 9.5,
   "dbQueriesDelta": 2,
   "transportCache": {
     "hit": 11,
@@ -26,84 +26,84 @@
     {
       "index": 1,
       "status": 200,
-      "latencyMs": 3.67,
+      "latencyMs": 4.48,
       "edgeCache": "MISS",
       "errors": []
     },
     {
       "index": 2,
       "status": 200,
-      "latencyMs": 4.84,
+      "latencyMs": 5.81,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 3,
       "status": 200,
-      "latencyMs": 4.64,
+      "latencyMs": 5.78,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 4,
       "status": 200,
-      "latencyMs": 4.61,
+      "latencyMs": 5.76,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 5,
       "status": 200,
-      "latencyMs": 4.7,
+      "latencyMs": 5.78,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 6,
       "status": 200,
-      "latencyMs": 5.55,
+      "latencyMs": 5.87,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 7,
       "status": 200,
-      "latencyMs": 5.72,
+      "latencyMs": 5.85,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 8,
       "status": 200,
-      "latencyMs": 6.38,
+      "latencyMs": 6.42,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 9,
       "status": 200,
-      "latencyMs": 6.42,
+      "latencyMs": 7.14,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 10,
       "status": 200,
-      "latencyMs": 6.54,
+      "latencyMs": 7.18,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 11,
       "status": 200,
-      "latencyMs": 4.11,
+      "latencyMs": 6.93,
       "edgeCache": "HIT",
       "errors": []
     },
     {
       "index": 12,
       "status": 200,
-      "latencyMs": 4.21,
+      "latencyMs": 4.89,
       "edgeCache": "HIT",
       "errors": []
     }
