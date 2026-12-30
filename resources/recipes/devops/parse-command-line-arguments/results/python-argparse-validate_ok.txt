@@ -1,0 +1,5 @@
+$ python examples/filex_argparse.py validate fixtures/sample.txt --strict
+exit=0
+--- stdout ---
+valid=true lines=2
+--- stderr ---

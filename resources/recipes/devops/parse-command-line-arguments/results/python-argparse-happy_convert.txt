@@ -1,0 +1,9 @@
+$ python examples/filex_argparse.py convert fixtures/sample.txt --output - --count 2 --uppercase --verbose
+exit=0
+--- stdout ---
+ALPHA
+BETA
+ALPHA
+BETA
+--- stderr ---
+read=fixtures/sample.txt write=- bytes=22

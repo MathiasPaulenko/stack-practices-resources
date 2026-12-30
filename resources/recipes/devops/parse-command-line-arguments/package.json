@@ -1,0 +1,12 @@
+{
+  "name": "filex-commander-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable Commander example for the CLI argument parsing recipe",
+  "dependencies": {
+    "commander": "12.1.0"
+  },
+  "scripts": {
+    "test": "python scripts/test-evidence.py"
+  }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="630" viewBox="0 0 360 630" role="img" aria-label="Precedencia medida de configuración">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="29" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#172033">Precedencia medida de configuración</text>
+<text x="20" y="51" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#5d6b82">12 procesos · 3 runtimes · 2026-12-30</text>
+<text x="20" y="78" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#667085">prioridad: de arriba abajo</text>
+<rect x="20" y="92" width="320" height="40" rx="7" fill="#f8fafc" stroke="#175cd3" stroke-width="1.4"/>
+<rect x="20" y="92" width="4" height="40" rx="2" fill="#175cd3"/>
+<text x="33" y="108" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#24314a">1 CLI flag</text>
+<text x="33" y="124" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="400" fill="#667085">--output cli-output.txt</text>
+<rect x="20" y="142" width="320" height="40" rx="7" fill="#f8fafc" stroke="#6941c6" stroke-width="1.4"/>
+<rect x="20" y="142" width="4" height="40" rx="2" fill="#6941c6"/>
+<text x="33" y="158" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#24314a">2 entorno</text>
+<text x="33" y="174" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="400" fill="#667085">FILEX_OUTPUT=env-output.txt</text>
+<rect x="20" y="192" width="320" height="40" rx="7" fill="#f8fafc" stroke="#b54708" stroke-width="1.4"/>
+<rect x="20" y="192" width="4" height="40" rx="2" fill="#b54708"/>
+<text x="33" y="208" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#24314a">3 config</text>
+<text x="33" y="224" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="400" fill="#667085">output=build/report.txt</text>
+<rect x="20" y="242" width="320" height="40" rx="7" fill="#f8fafc" stroke="#667085" stroke-width="1.4"/>
+<rect x="20" y="242" width="4" height="40" rx="2" fill="#667085"/>
+<text x="33" y="258" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#24314a">4 default</text>
+<text x="33" y="274" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="10.5" font-weight="400" fill="#667085">output=-</text>
+<path d="M 340 112 L 340 262" stroke="#98a2b3" stroke-width="1.2"/>
+<path d="M 336 256 L 340 264 L 344 256 Z" fill="#98a2b3"/>
+<text x="20" y="310" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#667085">resultados medidos</text>
+<rect x="20" y="324" width="320" height="58" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="34" y="342" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085">sin overrides</text>
+<text x="34" y="366" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="11.5" font-weight="700" fill="#24314a">output=-</text>
+<rect x="220" y="334" width="104" height="23" rx="11.5" fill="#667085"/>
+<text x="272.0" y="349" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">default</text>
+<text x="278" y="375" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#16803c">3/3 iguales</text>
+<rect x="20" y="392" width="320" height="58" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="34" y="410" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085">solo config</text>
+<text x="34" y="434" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="11.5" font-weight="700" fill="#24314a">output=build/report.txt</text>
+<rect x="220" y="402" width="104" height="23" rx="11.5" fill="#b54708"/>
+<text x="272.0" y="417" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">configuración</text>
+<text x="278" y="443" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#16803c">3/3 iguales</text>
+<rect x="20" y="460" width="320" height="58" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="34" y="478" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085">config + entorno</text>
+<text x="34" y="502" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="11.5" font-weight="700" fill="#24314a">output=env-output.txt</text>
+<rect x="236" y="470" width="88" height="23" rx="11.5" fill="#6941c6"/>
+<text x="280.0" y="485" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">entorno</text>
+<text x="278" y="511" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#16803c">3/3 iguales</text>
+<rect x="20" y="528" width="320" height="58" rx="8" fill="#ffffff" stroke="#d0d5dd"/>
+<text x="34" y="546" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="#667085">config + entorno + flag</text>
+<text x="34" y="570" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="11.5" font-weight="700" fill="#24314a">output=cli-output.txt</text>
+<rect x="236" y="538" width="88" height="23" rx="11.5" fill="#175cd3"/>
+<text x="280.0" y="553" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">flag CLI</text>
+<text x="278" y="579" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#16803c">3/3 iguales</text>
+<text x="20" y="610" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="10.8" font-weight="400" fill="#667085">Los tres runtimes devolvieron el mismo output</text>
+<text x="20" y="624" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="10.8" font-weight="400" fill="#667085">y el mismo origen en los cuatro escenarios.</text>
+</svg>

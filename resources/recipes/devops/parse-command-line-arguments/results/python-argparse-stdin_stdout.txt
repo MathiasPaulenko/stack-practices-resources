@@ -1,0 +1,5 @@
+$ python examples/filex_argparse.py convert - --output - --uppercase
+exit=0
+--- stdout ---
+STDIN PAYLOAD
+--- stderr ---

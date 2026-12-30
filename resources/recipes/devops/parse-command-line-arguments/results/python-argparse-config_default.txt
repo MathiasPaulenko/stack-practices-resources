@@ -1,0 +1,5 @@
+$ python examples/config_probe_argparse.py --config fixtures/missing.properties
+exit=0
+--- stdout ---
+output=- source=default
+--- stderr ---

@@ -1,0 +1,5 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar FilexCli validate fixtures/sample.txt --strict
+exit=0
+--- stdout ---
+valid=true lines=2
+--- stderr ---

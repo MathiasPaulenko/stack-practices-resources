@@ -1,0 +1,12 @@
+Usage: filex [options] [command]
+
+Transform and validate UTF-8 text files.
+
+Options:
+  --version                   print the version
+  -h, --help                  display help for command
+
+Commands:
+  convert [options] <input>   copy text while applying simple transformations
+  validate [options] <input>  check text shape
+  help [command]              display help for command

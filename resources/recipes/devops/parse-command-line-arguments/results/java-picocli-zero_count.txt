@@ -1,0 +1,14 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar FilexCli convert fixtures/sample.txt --count 0
+exit=2
+--- stdout ---
+--- stderr ---
+Invalid value for option '--count': invalid positive integer: 0
+Usage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT
+copy text while applying simple transformations
+      INPUT           input file, or '-' for stdin
+      --count=N       repeat the input N times
+  -h, --help          Show this help message and exit.
+  -o, --output=PATH   output file, or '-' for stdout
+      --uppercase     uppercase the text
+  -V, --version       Print version information and exit.
+      --verbose       write diagnostics to stderr

@@ -1,0 +1,5 @@
+$ node examples/filex_commander.js convert fixtures/missing.txt --output -
+exit=3
+--- stdout ---
+--- stderr ---
+filex: error: cannot read fixtures/missing.txt: no such file or directory

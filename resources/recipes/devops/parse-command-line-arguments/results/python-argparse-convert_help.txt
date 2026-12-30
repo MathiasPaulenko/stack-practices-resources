@@ -1,0 +1,16 @@
+$ python examples/filex_argparse.py convert --help
+exit=0
+--- stdout ---
+usage: filex convert [-h] [-o PATH] [--count N] [--uppercase] [--verbose]
+                     INPUT
+
+positional arguments:
+  INPUT              input file, or '-' for stdin
+
+options:
+  -h, --help         show this help message and exit
+  -o, --output PATH  output file, or '-' for stdout
+  --count N          repeat the input N times
+  --uppercase        uppercase the text
+  --verbose          write diagnostics to stderr
+--- stderr ---

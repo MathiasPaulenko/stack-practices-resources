@@ -1,0 +1,5 @@
+$ node examples/filex_commander.js convert --output - -- --input.txt
+exit=0
+--- stdout ---
+dash file
+--- stderr ---

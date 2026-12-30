@@ -1,0 +1,5 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar ConfigProbe --config fixtures/filex.properties
+exit=0
+--- stdout ---
+output=build/report.txt source=config
+--- stderr ---

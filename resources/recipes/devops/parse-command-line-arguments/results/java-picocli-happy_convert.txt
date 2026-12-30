@@ -1,0 +1,9 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar FilexCli convert fixtures/sample.txt --output - --count 2 --uppercase --verbose
+exit=0
+--- stdout ---
+ALPHA
+BETA
+ALPHA
+BETA
+--- stderr ---
+read=fixtures/sample.txt write=- bytes=22

@@ -1,0 +1,7 @@
+$ python examples/filex_argparse.py convert fixtures/sample.txt --count 0
+exit=2
+--- stdout ---
+--- stderr ---
+usage: filex convert [-h] [-o PATH] [--count N] [--uppercase] [--verbose]
+                     INPUT
+filex convert: error: argument --count: invalid positive integer: '0'

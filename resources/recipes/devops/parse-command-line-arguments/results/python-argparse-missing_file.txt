@@ -1,0 +1,5 @@
+$ python examples/filex_argparse.py convert fixtures/missing.txt --output -
+exit=3
+--- stdout ---
+--- stderr ---
+filex: error: cannot read fixtures/missing.txt: No such file or directory

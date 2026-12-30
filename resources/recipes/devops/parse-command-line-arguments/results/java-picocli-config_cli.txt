@@ -1,0 +1,5 @@
+$ FILEX_OUTPUT=env-output.txt java -cp target/classes:target/dependency/picocli-4.7.6.jar ConfigProbe --config fixtures/filex.properties --output cli-output.txt
+exit=0
+--- stdout ---
+output=cli-output.txt source=cli
+--- stderr ---

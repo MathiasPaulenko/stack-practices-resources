@@ -1,0 +1,76 @@
+{
+  "generatedFrom": "results/runs.json",
+  "runCount": 42,
+  "versions": {
+    "python": "Python 3.15.2",
+    "node": "v26.13.1",
+    "commander": "12.1.0",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "picocli": "4.7.6"
+  },
+  "rows": {
+    "java-picocli": {
+      "label": "Java picocli",
+      "happyExit": 0,
+      "stdinStdoutExit": 0,
+      "doubleDashExit": 0,
+      "helpExit": 0,
+      "versionExit": 0,
+      "usageErrorExitCodes": {
+        "invalid_count": 2,
+        "zero_count": 2,
+        "unknown_option": 2,
+        "missing_input": 2,
+        "extra_operand": 2
+      },
+      "parseErrorsKeepStdoutEmpty": true,
+      "usageErrorsShowUsage": true,
+      "typedErrorNamesBadValue": true,
+      "businessErrorExit": 3,
+      "missingFileExit": 3,
+      "strictRejectionUsesStderr": true
+    },
+    "node-commander": {
+      "label": "Node.js Commander",
+      "happyExit": 0,
+      "stdinStdoutExit": 0,
+      "doubleDashExit": 0,
+      "helpExit": 0,
+      "versionExit": 0,
+      "usageErrorExitCodes": {
+        "invalid_count": 1,
+        "zero_count": 1,
+        "unknown_option": 1,
+        "missing_input": 1,
+        "extra_operand": 1
+      },
+      "parseErrorsKeepStdoutEmpty": true,
+      "usageErrorsShowUsage": true,
+      "typedErrorNamesBadValue": true,
+      "businessErrorExit": 3,
+      "missingFileExit": 3,
+      "strictRejectionUsesStderr": true
+    },
+    "python-argparse": {
+      "label": "Python argparse",
+      "happyExit": 0,
+      "stdinStdoutExit": 0,
+      "doubleDashExit": 0,
+      "helpExit": 0,
+      "versionExit": 0,
+      "usageErrorExitCodes": {
+        "invalid_count": 2,
+        "zero_count": 2,
+        "unknown_option": 2,
+        "missing_input": 2,
+        "extra_operand": 2
+      },
+      "parseErrorsKeepStdoutEmpty": true,
+      "usageErrorsShowUsage": true,
+      "typedErrorNamesBadValue": true,
+      "businessErrorExit": 3,
+      "missingFileExit": 3,
+      "strictRejectionUsesStderr": true
+    }
+  }
+}

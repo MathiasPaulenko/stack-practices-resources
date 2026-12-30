@@ -1,0 +1,6 @@
+$ python examples/filex_argparse.py convert fixtures/sample.txt extra
+exit=2
+--- stdout ---
+--- stderr ---
+usage: filex [-h] [--version] {convert,validate} ...
+filex: error: unrecognized arguments: extra

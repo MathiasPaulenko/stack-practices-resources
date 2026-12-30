@@ -1,0 +1,5 @@
+$ node examples/config_probe_commander.js --config fixtures/missing.properties
+exit=0
+--- stdout ---
+output=- source=default
+--- stderr ---

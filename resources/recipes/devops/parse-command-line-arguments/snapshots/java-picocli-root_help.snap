@@ -1,0 +1,7 @@
+Usage: filex [-hV] [COMMAND]
+Transform and validate UTF-8 text files.
+  -h, --help      Show this help message and exit.
+  -V, --version   Print version information and exit.
+Commands:
+  convert   copy text while applying simple transformations
+  validate  check text shape

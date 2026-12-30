@@ -1,0 +1,19 @@
+$ node examples/filex_commander.js convert fixtures/sample.txt --count 0
+exit=1
+--- stdout ---
+--- stderr ---
+error: option '--count <n>' argument '0' is invalid. invalid positive integer: 0
+
+Usage: filex convert [options] <input>
+
+copy text while applying simple transformations
+
+Arguments:
+  input                input file, or '-' for stdin
+
+Options:
+  -o, --output <path>  output file, or '-' for stdout (default: "-")
+  --count <n>          repeat the input N times (default: 1)
+  --uppercase          uppercase the text (default: false)
+  --verbose            write diagnostics to stderr (default: false)
+  -h, --help           display help for command

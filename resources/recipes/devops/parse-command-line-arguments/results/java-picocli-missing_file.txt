@@ -1,0 +1,5 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar FilexCli convert fixtures/missing.txt --output -
+exit=3
+--- stdout ---
+--- stderr ---
+filex: error: cannot read fixtures/missing.txt: fixtures\missing.txt

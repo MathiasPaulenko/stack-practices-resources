@@ -1,0 +1,130 @@
+{
+  "generatedFrom": "results/runs.json",
+  "generatedAt": "2026-12-30T14:40:27.699157+00:00",
+  "measurementCount": 12,
+  "versions": {
+    "python": "Python 3.15.2",
+    "node": "v26.13.1",
+    "commander": "12.1.0",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "picocli": "4.7.6"
+  },
+  "scenarios": [
+    {
+      "id": "config_default",
+      "inputs": {
+        "flag": null,
+        "environment": null,
+        "config": null
+      },
+      "results": {
+        "java-picocli": {
+          "output": "-",
+          "source": "default",
+          "exitCode": 0,
+          "transcript": "results/java-picocli-config_default.txt"
+        },
+        "node-commander": {
+          "output": "-",
+          "source": "default",
+          "exitCode": 0,
+          "transcript": "results/node-commander-config_default.txt"
+        },
+        "python-argparse": {
+          "output": "-",
+          "source": "default",
+          "exitCode": 0,
+          "transcript": "results/python-argparse-config_default.txt"
+        }
+      },
+      "consistent": true
+    },
+    {
+      "id": "config_file",
+      "inputs": {
+        "flag": null,
+        "environment": null,
+        "config": "build/report.txt"
+      },
+      "results": {
+        "java-picocli": {
+          "output": "build/report.txt",
+          "source": "config",
+          "exitCode": 0,
+          "transcript": "results/java-picocli-config_file.txt"
+        },
+        "node-commander": {
+          "output": "build/report.txt",
+          "source": "config",
+          "exitCode": 0,
+          "transcript": "results/node-commander-config_file.txt"
+        },
+        "python-argparse": {
+          "output": "build/report.txt",
+          "source": "config",
+          "exitCode": 0,
+          "transcript": "results/python-argparse-config_file.txt"
+        }
+      },
+      "consistent": true
+    },
+    {
+      "id": "config_env",
+      "inputs": {
+        "flag": null,
+        "environment": "env-output.txt",
+        "config": "build/report.txt"
+      },
+      "results": {
+        "java-picocli": {
+          "output": "env-output.txt",
+          "source": "env",
+          "exitCode": 0,
+          "transcript": "results/java-picocli-config_env.txt"
+        },
+        "node-commander": {
+          "output": "env-output.txt",
+          "source": "env",
+          "exitCode": 0,
+          "transcript": "results/node-commander-config_env.txt"
+        },
+        "python-argparse": {
+          "output": "env-output.txt",
+          "source": "env",
+          "exitCode": 0,
+          "transcript": "results/python-argparse-config_env.txt"
+        }
+      },
+      "consistent": true
+    },
+    {
+      "id": "config_cli",
+      "inputs": {
+        "flag": "cli-output.txt",
+        "environment": "env-output.txt",
+        "config": "build/report.txt"
+      },
+      "results": {
+        "java-picocli": {
+          "output": "cli-output.txt",
+          "source": "cli",
+          "exitCode": 0,
+          "transcript": "results/java-picocli-config_cli.txt"
+        },
+        "node-commander": {
+          "output": "cli-output.txt",
+          "source": "cli",
+          "exitCode": 0,
+          "transcript": "results/node-commander-config_cli.txt"
+        },
+        "python-argparse": {
+          "output": "cli-output.txt",
+          "source": "cli",
+          "exitCode": 0,
+          "transcript": "results/python-argparse-config_cli.txt"
+        }
+      },
+      "consistent": true
+    }
+  ]
+}

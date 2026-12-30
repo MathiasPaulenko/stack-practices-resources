@@ -1,0 +1,5 @@
+$ python examples/config_probe_argparse.py --config fixtures/filex.properties
+exit=0
+--- stdout ---
+output=build/report.txt source=config
+--- stderr ---

@@ -1,0 +1,899 @@
+{
+  "generatedAt": "2026-12-30T14:40:27.699157+00:00",
+  "newlineNormalization": "CRLF was normalized to LF for storage; bytes are otherwise captured process output",
+  "versions": {
+    "python": "Python 3.15.2",
+    "node": "v26.13.1",
+    "commander": "12.1.0",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "picocli": "4.7.6"
+  },
+  "runCount": 54,
+  "runs": [
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "happy_convert",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--output",
+        "-",
+        "--count",
+        "2",
+        "--uppercase",
+        "--verbose"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "ALPHA\nBETA\nALPHA\nBETA\n",
+      "stderr": "read=fixtures/sample.txt write=- bytes=22\n",
+      "transcript": "results/python-argparse-happy_convert.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "stdin_stdout",
+      "argv": [
+        "convert",
+        "-",
+        "--output",
+        "-",
+        "--uppercase"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "STDIN PAYLOAD\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-stdin_stdout.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "validate_ok",
+      "argv": [
+        "validate",
+        "fixtures/sample.txt",
+        "--strict"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "valid=true lines=2\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-validate_ok.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "strict_reject",
+      "argv": [
+        "validate",
+        "fixtures/strict-bad.txt",
+        "--strict"
+      ],
+      "env": {},
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "filex: error: trailing whitespace in strict mode\n",
+      "transcript": "results/python-argparse-strict_reject.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "invalid_count",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--count",
+        "nope"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "usage: filex convert [-h] [-o PATH] [--count N] [--uppercase] [--verbose]\n                     INPUT\nfilex convert: error: argument --count: invalid positive integer: 'nope'\n",
+      "transcript": "results/python-argparse-invalid_count.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "zero_count",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--count",
+        "0"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "usage: filex convert [-h] [-o PATH] [--count N] [--uppercase] [--verbose]\n                     INPUT\nfilex convert: error: argument --count: invalid positive integer: '0'\n",
+      "transcript": "results/python-argparse-zero_count.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "unknown_option",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--bogus"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "usage: filex [-h] [--version] {convert,validate} ...\nfilex: error: unrecognized arguments: --bogus\n",
+      "transcript": "results/python-argparse-unknown_option.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "missing_input",
+      "argv": [
+        "convert"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "usage: filex convert [-h] [-o PATH] [--count N] [--uppercase] [--verbose]\n                     INPUT\nfilex convert: error: the following arguments are required: INPUT\n",
+      "transcript": "results/python-argparse-missing_input.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "extra_operand",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "extra"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "usage: filex [-h] [--version] {convert,validate} ...\nfilex: error: unrecognized arguments: extra\n",
+      "transcript": "results/python-argparse-extra_operand.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "double_dash",
+      "argv": [
+        "convert",
+        "--output",
+        "-",
+        "--",
+        "--input.txt"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "dash file\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-double_dash.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "missing_file",
+      "argv": [
+        "convert",
+        "fixtures/missing.txt",
+        "--output",
+        "-"
+      ],
+      "env": {},
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "filex: error: cannot read fixtures/missing.txt: No such file or directory\n",
+      "transcript": "results/python-argparse-missing_file.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "root_help",
+      "argv": [
+        "--help"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "usage: filex [-h] [--version] {convert,validate} ...\n\nTransform and validate UTF-8 text files.\n\npositional arguments:\n  {convert,validate}\n    convert           copy text while applying simple transformations\n    validate          check text shape\n\noptions:\n  -h, --help          show this help message and exit\n  --version           show program's version number and exit\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-root_help.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "convert_help",
+      "argv": [
+        "convert",
+        "--help"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "usage: filex convert [-h] [-o PATH] [--count N] [--uppercase] [--verbose]\n                     INPUT\n\npositional arguments:\n  INPUT              input file, or '-' for stdin\n\noptions:\n  -h, --help         show this help message and exit\n  -o, --output PATH  output file, or '-' for stdout\n  --count N          repeat the input N times\n  --uppercase        uppercase the text\n  --verbose          write diagnostics to stderr\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-convert_help.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "cli-behavior",
+      "case": "version",
+      "argv": [
+        "--version"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "filex 1.0.0\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-version.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "config-precedence",
+      "case": "config_default",
+      "argv": [
+        "--config",
+        "fixtures/missing.properties"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "output=- source=default\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-config_default.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "config-precedence",
+      "case": "config_file",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "output=build/report.txt source=config\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-config_file.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "config-precedence",
+      "case": "config_env",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties"
+      ],
+      "env": {
+        "FILEX_OUTPUT": "env-output.txt"
+      },
+      "exitCode": 0,
+      "stdout": "output=env-output.txt source=env\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-config_env.txt"
+    },
+    {
+      "runtime": "python-argparse",
+      "runtimeLabel": "Python argparse",
+      "kind": "config-precedence",
+      "case": "config_cli",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties",
+        "--output",
+        "cli-output.txt"
+      ],
+      "env": {
+        "FILEX_OUTPUT": "env-output.txt"
+      },
+      "exitCode": 0,
+      "stdout": "output=cli-output.txt source=cli\n",
+      "stderr": "",
+      "transcript": "results/python-argparse-config_cli.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "happy_convert",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--output",
+        "-",
+        "--count",
+        "2",
+        "--uppercase",
+        "--verbose"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "ALPHA\nBETA\nALPHA\nBETA\n",
+      "stderr": "read=fixtures/sample.txt write=- bytes=22\n",
+      "transcript": "results/node-commander-happy_convert.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "stdin_stdout",
+      "argv": [
+        "convert",
+        "-",
+        "--output",
+        "-",
+        "--uppercase"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "STDIN PAYLOAD\n",
+      "stderr": "",
+      "transcript": "results/node-commander-stdin_stdout.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "validate_ok",
+      "argv": [
+        "validate",
+        "fixtures/sample.txt",
+        "--strict"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "valid=true lines=2\n",
+      "stderr": "",
+      "transcript": "results/node-commander-validate_ok.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "strict_reject",
+      "argv": [
+        "validate",
+        "fixtures/strict-bad.txt",
+        "--strict"
+      ],
+      "env": {},
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "filex: error: trailing whitespace in strict mode\n",
+      "transcript": "results/node-commander-strict_reject.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "invalid_count",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--count",
+        "nope"
+      ],
+      "env": {},
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "error: option '--count <n>' argument 'nope' is invalid. invalid positive integer: nope\n\nUsage: filex convert [options] <input>\n\ncopy text while applying simple transformations\n\nArguments:\n  input                input file, or '-' for stdin\n\nOptions:\n  -o, --output <path>  output file, or '-' for stdout (default: \"-\")\n  --count <n>          repeat the input N times (default: 1)\n  --uppercase          uppercase the text (default: false)\n  --verbose            write diagnostics to stderr (default: false)\n  -h, --help           display help for command\n",
+      "transcript": "results/node-commander-invalid_count.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "zero_count",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--count",
+        "0"
+      ],
+      "env": {},
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "error: option '--count <n>' argument '0' is invalid. invalid positive integer: 0\n\nUsage: filex convert [options] <input>\n\ncopy text while applying simple transformations\n\nArguments:\n  input                input file, or '-' for stdin\n\nOptions:\n  -o, --output <path>  output file, or '-' for stdout (default: \"-\")\n  --count <n>          repeat the input N times (default: 1)\n  --uppercase          uppercase the text (default: false)\n  --verbose            write diagnostics to stderr (default: false)\n  -h, --help           display help for command\n",
+      "transcript": "results/node-commander-zero_count.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "unknown_option",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--bogus"
+      ],
+      "env": {},
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "error: unknown option '--bogus'\n\nUsage: filex convert [options] <input>\n\ncopy text while applying simple transformations\n\nArguments:\n  input                input file, or '-' for stdin\n\nOptions:\n  -o, --output <path>  output file, or '-' for stdout (default: \"-\")\n  --count <n>          repeat the input N times (default: 1)\n  --uppercase          uppercase the text (default: false)\n  --verbose            write diagnostics to stderr (default: false)\n  -h, --help           display help for command\n",
+      "transcript": "results/node-commander-unknown_option.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "missing_input",
+      "argv": [
+        "convert"
+      ],
+      "env": {},
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "error: missing required argument 'input'\n\nUsage: filex convert [options] <input>\n\ncopy text while applying simple transformations\n\nArguments:\n  input                input file, or '-' for stdin\n\nOptions:\n  -o, --output <path>  output file, or '-' for stdout (default: \"-\")\n  --count <n>          repeat the input N times (default: 1)\n  --uppercase          uppercase the text (default: false)\n  --verbose            write diagnostics to stderr (default: false)\n  -h, --help           display help for command\n",
+      "transcript": "results/node-commander-missing_input.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "extra_operand",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "extra"
+      ],
+      "env": {},
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "error: too many arguments for 'convert'. Expected 1 argument but got 2.\n\nUsage: filex convert [options] <input>\n\ncopy text while applying simple transformations\n\nArguments:\n  input                input file, or '-' for stdin\n\nOptions:\n  -o, --output <path>  output file, or '-' for stdout (default: \"-\")\n  --count <n>          repeat the input N times (default: 1)\n  --uppercase          uppercase the text (default: false)\n  --verbose            write diagnostics to stderr (default: false)\n  -h, --help           display help for command\n",
+      "transcript": "results/node-commander-extra_operand.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "double_dash",
+      "argv": [
+        "convert",
+        "--output",
+        "-",
+        "--",
+        "--input.txt"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "dash file\n",
+      "stderr": "",
+      "transcript": "results/node-commander-double_dash.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "missing_file",
+      "argv": [
+        "convert",
+        "fixtures/missing.txt",
+        "--output",
+        "-"
+      ],
+      "env": {},
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "filex: error: cannot read fixtures/missing.txt: no such file or directory\n",
+      "transcript": "results/node-commander-missing_file.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "root_help",
+      "argv": [
+        "--help"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "Usage: filex [options] [command]\n\nTransform and validate UTF-8 text files.\n\nOptions:\n  --version                   print the version\n  -h, --help                  display help for command\n\nCommands:\n  convert [options] <input>   copy text while applying simple transformations\n  validate [options] <input>  check text shape\n  help [command]              display help for command\n",
+      "stderr": "",
+      "transcript": "results/node-commander-root_help.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "convert_help",
+      "argv": [
+        "convert",
+        "--help"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "Usage: filex convert [options] <input>\n\ncopy text while applying simple transformations\n\nArguments:\n  input                input file, or '-' for stdin\n\nOptions:\n  -o, --output <path>  output file, or '-' for stdout (default: \"-\")\n  --count <n>          repeat the input N times (default: 1)\n  --uppercase          uppercase the text (default: false)\n  --verbose            write diagnostics to stderr (default: false)\n  -h, --help           display help for command\n",
+      "stderr": "",
+      "transcript": "results/node-commander-convert_help.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "cli-behavior",
+      "case": "version",
+      "argv": [
+        "--version"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "filex 1.0.0\n",
+      "stderr": "",
+      "transcript": "results/node-commander-version.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "config-precedence",
+      "case": "config_default",
+      "argv": [
+        "--config",
+        "fixtures/missing.properties"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "output=- source=default\n",
+      "stderr": "",
+      "transcript": "results/node-commander-config_default.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "config-precedence",
+      "case": "config_file",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "output=build/report.txt source=config\n",
+      "stderr": "",
+      "transcript": "results/node-commander-config_file.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "config-precedence",
+      "case": "config_env",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties"
+      ],
+      "env": {
+        "FILEX_OUTPUT": "env-output.txt"
+      },
+      "exitCode": 0,
+      "stdout": "output=env-output.txt source=env\n",
+      "stderr": "",
+      "transcript": "results/node-commander-config_env.txt"
+    },
+    {
+      "runtime": "node-commander",
+      "runtimeLabel": "Node.js Commander",
+      "kind": "config-precedence",
+      "case": "config_cli",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties",
+        "--output",
+        "cli-output.txt"
+      ],
+      "env": {
+        "FILEX_OUTPUT": "env-output.txt"
+      },
+      "exitCode": 0,
+      "stdout": "output=cli-output.txt source=cli\n",
+      "stderr": "",
+      "transcript": "results/node-commander-config_cli.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "happy_convert",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--output",
+        "-",
+        "--count",
+        "2",
+        "--uppercase",
+        "--verbose"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "ALPHA\nBETA\nALPHA\nBETA\n",
+      "stderr": "read=fixtures/sample.txt write=- bytes=22\n",
+      "transcript": "results/java-picocli-happy_convert.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "stdin_stdout",
+      "argv": [
+        "convert",
+        "-",
+        "--output",
+        "-",
+        "--uppercase"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "STDIN PAYLOAD\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-stdin_stdout.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "validate_ok",
+      "argv": [
+        "validate",
+        "fixtures/sample.txt",
+        "--strict"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "valid=true lines=2\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-validate_ok.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "strict_reject",
+      "argv": [
+        "validate",
+        "fixtures/strict-bad.txt",
+        "--strict"
+      ],
+      "env": {},
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "filex: error: trailing whitespace in strict mode\n",
+      "transcript": "results/java-picocli-strict_reject.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "invalid_count",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--count",
+        "nope"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "Invalid value for option '--count': invalid positive integer: nope\nUsage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT\ncopy text while applying simple transformations\n      INPUT           input file, or '-' for stdin\n      --count=N       repeat the input N times\n  -h, --help          Show this help message and exit.\n  -o, --output=PATH   output file, or '-' for stdout\n      --uppercase     uppercase the text\n  -V, --version       Print version information and exit.\n      --verbose       write diagnostics to stderr\n",
+      "transcript": "results/java-picocli-invalid_count.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "zero_count",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--count",
+        "0"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "Invalid value for option '--count': invalid positive integer: 0\nUsage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT\ncopy text while applying simple transformations\n      INPUT           input file, or '-' for stdin\n      --count=N       repeat the input N times\n  -h, --help          Show this help message and exit.\n  -o, --output=PATH   output file, or '-' for stdout\n      --uppercase     uppercase the text\n  -V, --version       Print version information and exit.\n      --verbose       write diagnostics to stderr\n",
+      "transcript": "results/java-picocli-zero_count.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "unknown_option",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "--bogus"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "Unknown option: '--bogus'\nUsage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT\ncopy text while applying simple transformations\n      INPUT           input file, or '-' for stdin\n      --count=N       repeat the input N times\n  -h, --help          Show this help message and exit.\n  -o, --output=PATH   output file, or '-' for stdout\n      --uppercase     uppercase the text\n  -V, --version       Print version information and exit.\n      --verbose       write diagnostics to stderr\n",
+      "transcript": "results/java-picocli-unknown_option.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "missing_input",
+      "argv": [
+        "convert"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "Missing required parameter: 'INPUT'\nUsage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT\ncopy text while applying simple transformations\n      INPUT           input file, or '-' for stdin\n      --count=N       repeat the input N times\n  -h, --help          Show this help message and exit.\n  -o, --output=PATH   output file, or '-' for stdout\n      --uppercase     uppercase the text\n  -V, --version       Print version information and exit.\n      --verbose       write diagnostics to stderr\n",
+      "transcript": "results/java-picocli-missing_input.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "extra_operand",
+      "argv": [
+        "convert",
+        "fixtures/sample.txt",
+        "extra"
+      ],
+      "env": {},
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "Unmatched argument at index 2: 'extra'\nUsage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT\ncopy text while applying simple transformations\n      INPUT           input file, or '-' for stdin\n      --count=N       repeat the input N times\n  -h, --help          Show this help message and exit.\n  -o, --output=PATH   output file, or '-' for stdout\n      --uppercase     uppercase the text\n  -V, --version       Print version information and exit.\n      --verbose       write diagnostics to stderr\n",
+      "transcript": "results/java-picocli-extra_operand.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "double_dash",
+      "argv": [
+        "convert",
+        "--output",
+        "-",
+        "--",
+        "--input.txt"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "dash file\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-double_dash.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "missing_file",
+      "argv": [
+        "convert",
+        "fixtures/missing.txt",
+        "--output",
+        "-"
+      ],
+      "env": {},
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "filex: error: cannot read fixtures/missing.txt: fixtures\\missing.txt\n",
+      "transcript": "results/java-picocli-missing_file.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "root_help",
+      "argv": [
+        "--help"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "Usage: filex [-hV] [COMMAND]\nTransform and validate UTF-8 text files.\n  -h, --help      Show this help message and exit.\n  -V, --version   Print version information and exit.\nCommands:\n  convert   copy text while applying simple transformations\n  validate  check text shape\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-root_help.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "convert_help",
+      "argv": [
+        "convert",
+        "--help"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "Usage: filex convert [-hV] [--uppercase] [--verbose] [--count=N] [-o=PATH] INPUT\ncopy text while applying simple transformations\n      INPUT           input file, or '-' for stdin\n      --count=N       repeat the input N times\n  -h, --help          Show this help message and exit.\n  -o, --output=PATH   output file, or '-' for stdout\n      --uppercase     uppercase the text\n  -V, --version       Print version information and exit.\n      --verbose       write diagnostics to stderr\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-convert_help.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "cli-behavior",
+      "case": "version",
+      "argv": [
+        "--version"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "filex 1.0.0\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-version.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "config-precedence",
+      "case": "config_default",
+      "argv": [
+        "--config",
+        "fixtures/missing.properties"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "output=- source=default\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-config_default.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "config-precedence",
+      "case": "config_file",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties"
+      ],
+      "env": {},
+      "exitCode": 0,
+      "stdout": "output=build/report.txt source=config\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-config_file.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "config-precedence",
+      "case": "config_env",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties"
+      ],
+      "env": {
+        "FILEX_OUTPUT": "env-output.txt"
+      },
+      "exitCode": 0,
+      "stdout": "output=env-output.txt source=env\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-config_env.txt"
+    },
+    {
+      "runtime": "java-picocli",
+      "runtimeLabel": "Java picocli",
+      "kind": "config-precedence",
+      "case": "config_cli",
+      "argv": [
+        "--config",
+        "fixtures/filex.properties",
+        "--output",
+        "cli-output.txt"
+      ],
+      "env": {
+        "FILEX_OUTPUT": "env-output.txt"
+      },
+      "exitCode": 0,
+      "stdout": "output=cli-output.txt source=cli\n",
+      "stderr": "",
+      "transcript": "results/java-picocli-config_cli.txt"
+    }
+  ]
+}

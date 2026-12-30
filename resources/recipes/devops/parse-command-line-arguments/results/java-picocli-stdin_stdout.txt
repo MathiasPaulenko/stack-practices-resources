@@ -1,0 +1,5 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar FilexCli convert - --output - --uppercase
+exit=0
+--- stdout ---
+STDIN PAYLOAD
+--- stderr ---

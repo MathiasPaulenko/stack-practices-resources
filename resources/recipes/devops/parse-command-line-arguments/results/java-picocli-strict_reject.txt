@@ -1,0 +1,5 @@
+$ java -cp target/classes:target/dependency/picocli-4.7.6.jar FilexCli validate fixtures/strict-bad.txt --strict
+exit=3
+--- stdout ---
+--- stderr ---
+filex: error: trailing whitespace in strict mode

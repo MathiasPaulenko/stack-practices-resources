@@ -1,0 +1,5 @@
+$ node examples/filex_commander.js convert - --output - --uppercase
+exit=0
+--- stdout ---
+STDIN PAYLOAD
+--- stderr ---

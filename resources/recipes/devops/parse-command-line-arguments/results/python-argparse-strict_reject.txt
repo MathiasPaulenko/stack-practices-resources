@@ -1,0 +1,5 @@
+$ python examples/filex_argparse.py validate fixtures/strict-bad.txt --strict
+exit=3
+--- stdout ---
+--- stderr ---
+filex: error: trailing whitespace in strict mode

@@ -1,0 +1,5 @@
+$ FILEX_OUTPUT=env-output.txt python examples/config_probe_argparse.py --config fixtures/filex.properties
+exit=0
+--- stdout ---
+output=env-output.txt source=env
+--- stderr ---

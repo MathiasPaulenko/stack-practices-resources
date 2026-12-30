@@ -1,0 +1,12 @@
+usage: filex [-h] [--version] {convert,validate} ...
+
+Transform and validate UTF-8 text files.
+
+positional arguments:
+  {convert,validate}
+    convert           copy text while applying simple transformations
+    validate          check text shape
+
+options:
+  -h, --help          show this help message and exit
+  --version           show program's version number and exit
