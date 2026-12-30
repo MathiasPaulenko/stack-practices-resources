@@ -74,6 +74,6 @@ bridges before committing to the order.
 | virtualization | modularize first | low cohesion and many outgoing imports mean the module is not a clean seam yet | separate UI composition from domain runtime calls | extraction would require coordinated dcim/ipam changes | — |
 | ipam | modularize first | high pressure plus high incoming coupling | inventory consumers before changing ownership | consumers cannot tolerate contract freezes | — |
 | wireless | extract later | lower friction but also lower pressure; static edges still reach dcim heavily | classify dcim bridge edges | no operational pain case | — |
-| dcim | do not extract as first service | hottest module, but also the central dependency hub | modularize internals and contracts first | any extraction creates a distributed monolith | — |
+| dcim | do not extract as first service | hottest module, but also the central dependency hub | modularize internals and contracts first | extraction before reducing incoming coupling creates distributed-monolith risk | — |
 | vpn | extract later | low friction but low pressure | document concrete runtime dependencies | no business case | — |
 | tenancy | do not extract as first service | cohesive but broadly depended on; extracting it first moves shared dependency risk to the network | treat as shared kernel or ownership API inside the monolith | incoming data references remain broad | — |
