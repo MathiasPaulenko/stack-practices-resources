@@ -15,11 +15,15 @@ This is not a copy-paste event-store implementation. It is a controlled harness 
 | `lab/projection.py` | Checkpointed projection, idempotent consumer, crash simulation, and rebuild logic |
 | `lab/measure.py` | Benchmark matrix, concurrency experiment, lag capture, transcripts, and datasets |
 | `lab/render_figures.py` | Localized SVG evidence charts used by the guide |
+| `lab/visual_crash_demo.py` | Progressive crash-recovery demo with a built-in correctness oracle |
+| `scripts/event-sourcing-crash-terminal.tape` | Versioned VHS screenplay for the terminal capture |
+| `scripts/render_crash_capture.py` | Capture pipeline: compose health check, fast oracle run, VHS render, MP4 optimization, poster extraction |
 | `run_lab.py` | One-command reproduction entry point |
 | `data/` | Measured CSV/JSON artifacts |
 | `figures/` | Generated EN/ES desktop/mobile SVGs |
+| `captures/` | Optimized terminal MP4 and poster frame for the crash experiment |
 | `transcripts/` | Text transcript of the naive-versus-idempotent crash experiment |
-| `tests/` | Unit tests for deterministic payloads, folding, cadence math, and statistics |
+| `tests/` | Unit tests for deterministic payloads, folding, cadence math, statistics, figures, and the visual crash oracle |
 
 ## Quick start
 
@@ -38,6 +42,14 @@ Use the full matrix for the published dataset:
 ```bash
 python run_lab.py
 ```
+
+Regenerate the terminal evidence capture with the services healthy and VHS/ffmpeg on PATH:
+
+```bash
+python scripts/render_crash_capture.py
+```
+
+On Windows, run it from Git Bash so the tape's `Set Shell "bash"` resolves to Git Bash rather than another bash launcher.
 
 For a clean reproduction from empty databases, recreate the compose volumes first:
 

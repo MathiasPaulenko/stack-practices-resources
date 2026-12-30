@@ -15,11 +15,15 @@ No es una implementación copiable de un event store. Es un harness controlado p
 | `lab/projection.py` | Proyección con checkpoint, consumidor idempotente, simulación de crash y rebuild |
 | `lab/measure.py` | Matriz de benchmark, experimento de concurrencia, captura de lag, transcripciones y datasets |
 | `lab/render_figures.py` | Figuras SVG localizadas usadas por la guía |
+| `lab/visual_crash_demo.py` | Demo progresiva de recuperación de crash con oráculo de corrección integrado |
+| `scripts/event-sourcing-crash-terminal.tape` | Guión VHS versionado de la captura de terminal |
+| `scripts/render_crash_capture.py` | Pipeline de captura: health check de compose, corrida rápida del oráculo, render VHS, optimización MP4 y extracción del poster |
 | `run_lab.py` | Entrada de reproducción con un comando |
 | `data/` | Artefactos CSV/JSON medidos |
 | `figures/` | SVGs EN/ES desktop/mobile generados |
+| `captures/` | MP4 de terminal optimizado y frame poster del experimento de crash |
 | `transcripts/` | Transcripción textual del experimento de crash naive frente a idempotente |
-| `tests/` | Tests unitarios de payloads deterministas, folding, cadencia y estadística |
+| `tests/` | Tests unitarios de payloads deterministas, folding, cadencia, estadística, figuras y oráculo visual de crash |
 
 ## Inicio rápido
 
@@ -38,6 +42,14 @@ Usa la matriz completa para el dataset publicado:
 ```bash
 python run_lab.py
 ```
+
+Regenera la captura de terminal con los servicios sanos y VHS/ffmpeg en PATH:
+
+```bash
+python scripts/render_crash_capture.py
+```
+
+En Windows, ejecútalo desde Git Bash para que `Set Shell "bash"` de la cinta resuelva a Git Bash y no a otro launcher de bash.
 
 Para una reproducción limpia desde bases vacías, recrea primero los volúmenes de compose:
 

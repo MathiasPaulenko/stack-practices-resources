@@ -35,6 +35,17 @@ STRINGS = {
         "replay_source": "Source: replay-latency.csv · five timed reads per cell after one warm-up · measured {date}",
         "replay_source_mobile_1": "Source: replay-latency.csv · five timed reads per cell",
         "replay_source_mobile_2": "after one warm-up · measured {date}",
+        "budget_title": "Snapshot cadence decides which replay budgets are reachable",
+        "budget_title_mobile": ["Snapshot cadence decides which", "replay budgets are reachable"],
+        "budget_sub": "p95 warm load time by stream length, cadence, backend, and payload · measured {date}",
+        "budget_sub_mobile": "p95 warm load time · measured {date}",
+        "stream_events": "{count} events",
+        "snapshot_cadence": "snapshot cadence",
+        "no_snapshot_short": "none",
+        "compact_backend_note": "PG = PostgreSQL · KDB = KurrentDB",
+        "budget_source": "Source: snapshot-sensitivity.csv · local warm-cache p95, five timed reads per cell · measured {date}",
+        "budget_source_mobile_1": "Source: snapshot-sensitivity.csv · local warm-cache p95",
+        "budget_source_mobile_2": "five timed reads per cell · measured {date}",
         "lag_title": "Projections fall behind fast, then drain predictably",
         "lag_title_mobile": ["Projections fall behind fast,", "then drain predictably"],
         "lag_sub": "{events}-event burst, batch size {batch} · measured {date}",
@@ -63,6 +74,17 @@ STRINGS = {
         "replay_source": "Fuente: replay-latency.csv · cinco lecturas medidas por celda tras un warm-up · medido el {date}",
         "replay_source_mobile_1": "Fuente: replay-latency.csv · cinco lecturas por celda",
         "replay_source_mobile_2": "tras un warm-up · medido el {date}",
+        "budget_title": "La cadencia de snapshots decide qué presupuestos de replay son alcanzables",
+        "budget_title_mobile": ["La cadencia de snapshots decide qué", "presupuestos de replay son alcanzables"],
+        "budget_sub": "Tiempo p95 de carga en caliente por longitud, cadencia, backend y payload · medido el {date}",
+        "budget_sub_mobile": "Tiempo p95 de carga en caliente · medido el {date}",
+        "stream_events": "{count} eventos",
+        "snapshot_cadence": "cadencia de snapshot",
+        "no_snapshot_short": "sin",
+        "compact_backend_note": "PG = PostgreSQL · KDB = KurrentDB",
+        "budget_source": "Fuente: snapshot-sensitivity.csv · p95 local en caliente, cinco lecturas medidas por celda · medido el {date}",
+        "budget_source_mobile_1": "Fuente: snapshot-sensitivity.csv · p95 local en caliente",
+        "budget_source_mobile_2": "cinco lecturas por celda · medido el {date}",
         "lag_title": "Las proyecciones se atrasan rápido y luego drenan de forma predecible",
         "lag_title_mobile": ["Las proyecciones se atrasan rápido", "y drenan de forma predecible"],
         "lag_sub": "Ráfaga de {events} eventos, batch de {batch} · medido el {date}",
@@ -141,7 +163,9 @@ def measured_date(data_dir: Path) -> str:
 
 
 def format_number(value: float, locale: str, digits: int = 1) -> str:
-    formatted = f"{value:.{digits}f}".rstrip("0").rstrip(".")
+    formatted = f"{value:.{digits}f}"
+    if digits > 0:
+        formatted = formatted.rstrip("0").rstrip(".")
     return formatted.replace(".", ",") if locale == "es" else formatted
 
 
@@ -431,6 +455,206 @@ def render_lag_chart(data_dir: Path, locale: str, mobile: bool) -> str:
     return svg_doc(width, height, strings["lag_title"], strings["lag_title"], body)
 
 
+def budget_fill(p95_ms: float) -> str:
+    if p95_ms <= 10:
+        return "#dcfae6"
+    if p95_ms <= 25:
+        return "#ecfccb"
+    if p95_ms <= 50:
+        return "#fef0c7"
+    if p95_ms <= 100:
+        return "#fee4e2"
+    return "#fecdca"
+
+
+def budget_border(p95_ms: float) -> str:
+    if p95_ms <= 10:
+        return "#12b76a"
+    if p95_ms <= 25:
+        return "#84cc16"
+    if p95_ms <= 50:
+        return "#f79009"
+    if p95_ms <= 100:
+        return "#f04438"
+    return "#b42318"
+
+
+def compact_ms(value: float, locale: str) -> str:
+    if value >= 100:
+        return format_number(value, locale, digits=0)
+    return format_number(value, locale, digits=1)
+
+
+def backend_payload_rows() -> list[tuple[str, str, str, str]]:
+    return [
+        ("postgresql", "small", "PostgreSQL · 256 B", "PG 256 B"),
+        ("postgresql", "medium", "PostgreSQL · 2 KiB", "PG 2 KiB"),
+        ("kurrentdb", "small", "KurrentDB · 256 B", "KDB 256 B"),
+        ("kurrentdb", "medium", "KurrentDB · 2 KiB", "KDB 2 KiB"),
+    ]
+
+
+def sensitivity_index(rows: list[dict[str, str]]) -> dict[tuple[str, str, int, int], float]:
+    return {
+        (row["backend"], row["payload_class"], int(row["stream_length"]), int(row["snapshot_cadence"])): float(row["p95_ms"])
+        for row in rows
+    }
+
+
+def budget_cell(
+    body: list[str],
+    x: float,
+    y: float,
+    width: float,
+    height: float,
+    value: float,
+    locale: str,
+    mobile: bool,
+) -> None:
+    fill = budget_fill(value)
+    stroke = budget_border(value)
+    cell = rect(x + 2, y + 2, width - 4, height - 4, fill, radius=6)
+    cell = cell.replace("/>", f' stroke="{stroke}" stroke-width="1" data-budget-cell="true"/>')
+    body.append(cell)
+    body.append(
+        text(
+            x + width / 2,
+            y + height / 2 + (4 if mobile else 5),
+            compact_ms(value, locale),
+            11 if mobile else 13,
+            fill=INK,
+            weight=650,
+            family=MONO,
+            anchor="middle",
+        )
+    )
+
+
+def add_budget_legend(body: list[str], x: float, y: float, mobile: bool) -> None:
+    entries = [
+        ("≤10 ms", "#dcfae6", "#12b76a"),
+        ("≤25 ms", "#ecfccb", "#84cc16"),
+        ("≤50 ms", "#fef0c7", "#f79009"),
+        ("≤100 ms", "#fee4e2", "#f04438"),
+        (">100 ms", "#fecdca", "#b42318"),
+    ]
+    cursor_x = x
+    cursor_y = y
+    for index, (label, fill, stroke) in enumerate(entries):
+        body.append(rect(cursor_x, cursor_y - 12, 18, 14, fill, radius=3))
+        body[-1] = body[-1].replace("/>", f' stroke="{stroke}" stroke-width="1"/>')
+        body.append(text(cursor_x + 24, cursor_y, label, 12 if mobile else 13, fill=MUTED, family=MONO))
+        cursor_x += 88 if mobile else 102
+        if mobile and index == 2:
+            cursor_x = x
+            cursor_y += 22
+
+
+def render_snapshot_budget_desktop(
+    body: list[str],
+    rows: dict[tuple[str, str, int, int], float],
+    strings: dict[str, str],
+    locale: str,
+) -> None:
+    cell_w = 54
+    row_h = 72
+    left = 165
+    top = 150
+    cadences = [0, 20, 100, 500]
+
+    add_budget_legend(body, 30, 100, mobile=False)
+    for stream_index, length in enumerate(STREAM_LENGTHS):
+        group_x = left + stream_index * len(cadences) * cell_w
+        body.append(
+            text(
+                group_x + len(cadences) * cell_w / 2,
+                119,
+                strings["stream_events"].format(count=format_integer(length, locale)),
+                14,
+                weight=650,
+                anchor="middle",
+            )
+        )
+        for cadence_index, cadence in enumerate(cadences):
+            x = group_x + cadence_index * cell_w
+            label = strings["no_snapshot_short"] if cadence == 0 else str(cadence)
+            body.append(text(x + cell_w / 2, 139, label, 12, fill=MUTED, family=MONO, anchor="middle"))
+
+    for row_index, (backend, payload_class, label, _) in enumerate(backend_payload_rows()):
+        row_y = top + row_index * row_h
+        body.append(text(30, row_y + row_h / 2 + 5, label, 14, weight=650))
+        for stream_index, length in enumerate(STREAM_LENGTHS):
+            for cadence_index, cadence in enumerate(cadences):
+                x = left + (stream_index * len(cadences) + cadence_index) * cell_w
+                value = rows[(backend, payload_class, length, cadence)]
+                budget_cell(body, x, row_y + 4, cell_w, 62, value, locale, mobile=False)
+        if row_index == 1:
+            body.append(line(28, row_y + row_h, 1020, row_y + row_h, stroke="#e7eaf0", width=1))
+
+    body.append(text(left + len(cadences) * len(STREAM_LENGTHS) * cell_w / 2, 474, strings["snapshot_cadence"], 14, fill=MUTED, anchor="middle"))
+
+
+def render_snapshot_budget_mobile(
+    body: list[str],
+    rows: dict[tuple[str, str, int, int], float],
+    strings: dict[str, str],
+    locale: str,
+) -> None:
+    cadences = [0, 20, 100, 500]
+    cell_w = 76
+    row_h = 39
+    panel_left = 28
+    cells_left = 104
+    panel_top = 164
+    panel_step = 200
+
+    add_budget_legend(body, 28, 112, mobile=True)
+    body.append(text(28, 145, strings["compact_backend_note"], 11, fill=MUTED, family=MONO))
+
+    for stream_index, length in enumerate(STREAM_LENGTHS):
+        top = panel_top + stream_index * panel_step
+        body.append(
+            text(
+                panel_left,
+                top,
+                strings["stream_events"].format(count=format_integer(length, locale)),
+                15,
+                weight=700,
+            )
+        )
+        for cadence_index, cadence in enumerate(cadences):
+            x = cells_left + cadence_index * cell_w
+            label = strings["no_snapshot_short"] if cadence == 0 else str(cadence)
+            body.append(text(x + cell_w / 2, top + 18, label, 11, fill=MUTED, family=MONO, anchor="middle"))
+        for row_index, (backend, payload_class, _, compact_label) in enumerate(backend_payload_rows()):
+            row_y = top + 28 + row_index * row_h
+            body.append(text(panel_left, row_y + 22, compact_label, 11, weight=650))
+            for cadence_index, cadence in enumerate(cadences):
+                x = cells_left + cadence_index * cell_w
+                value = rows[(backend, payload_class, length, cadence)]
+                budget_cell(body, x, row_y, cell_w, 34, value, locale, mobile=True)
+
+
+def render_snapshot_budget_chart(data_dir: Path, locale: str, mobile: bool) -> str:
+    strings = STRINGS[locale]
+    measured = measured_date(data_dir)
+    rows = sensitivity_index(read_csv(data_dir / "snapshot-sensitivity.csv"))
+    width, height = (430, 990) if mobile else (1120, 540)
+    body = [rect(0, 0, width, height, "#ffffff")]
+    subtitle_key = "budget_sub_mobile" if mobile else "budget_sub"
+    add_header(body, strings, "budget_title", strings[subtitle_key].format(date=measured), mobile)
+    if mobile:
+        render_snapshot_budget_mobile(body, rows, strings, locale)
+    else:
+        render_snapshot_budget_desktop(body, rows, strings, locale)
+    if mobile:
+        body.append(text(28, height - 28, strings["budget_source_mobile_1"], 11, fill=MUTED, family=MONO))
+        body.append(text(28, height - 8, strings["budget_source_mobile_2"].format(date=measured), 11, fill=MUTED, family=MONO))
+    else:
+        body.append(text(28, height - 14, strings["budget_source"].format(date=measured), 13, fill=MUTED, family=MONO))
+    return svg_doc(width, height, strings["budget_title"], strings["budget_title"], body)
+
+
 def render_all(root: Path) -> None:
     data_dir = root / "data"
     figures_dir = root / "figures"
@@ -441,5 +665,15 @@ def render_all(root: Path) -> None:
             mobile_suffix = "-mobile" if mobile else ""
             replay = render_replay_chart(data_dir, locale, mobile)
             lag = render_lag_chart(data_dir, locale, mobile)
+            budget = render_snapshot_budget_chart(data_dir, locale, mobile)
             (figures_dir / f"event-sourcing-replay-cost{mobile_suffix}{suffix}.svg").write_text(replay, encoding="utf-8")
             (figures_dir / f"event-sourcing-projection-catchup{mobile_suffix}{suffix}.svg").write_text(lag, encoding="utf-8")
+            (figures_dir / f"event-sourcing-snapshot-budget{mobile_suffix}{suffix}.svg").write_text(budget, encoding="utf-8")
+
+
+def main(root: Path | None = None) -> None:
+    render_all(root or Path(__file__).resolve().parents[1])
+
+
+if __name__ == "__main__":
+    main()
