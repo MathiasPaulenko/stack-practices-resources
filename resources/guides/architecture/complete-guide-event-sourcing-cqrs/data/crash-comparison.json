@@ -1,0 +1,46 @@
+{
+  "idempotent": {
+    "afterRestart": [
+      16500,
+      6
+    ],
+    "beforeRestart": [
+      16500,
+      6
+    ],
+    "checkpoint": 6,
+    "crashedPositions": [
+      4,
+      5,
+      6
+    ],
+    "firstApplied": 3,
+    "firstSeen": 3,
+    "mode": "idempotent",
+    "processedRows": 6,
+    "restartApplied": 0,
+    "restartSeen": 3
+  },
+  "naive": {
+    "afterRestart": [
+      24500,
+      9
+    ],
+    "beforeRestart": [
+      16500,
+      6
+    ],
+    "checkpoint": 6,
+    "crashedPositions": [
+      4,
+      5,
+      6
+    ],
+    "firstApplied": 3,
+    "firstSeen": 3,
+    "mode": "naive",
+    "processedRows": 0,
+    "restartApplied": 3,
+    "restartSeen": 3
+  }
+}

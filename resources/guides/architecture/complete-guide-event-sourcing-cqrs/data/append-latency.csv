@@ -1,0 +1,5 @@
+backend,operation,payload_bytes,attempts,median_ms,p95_ms,mean_ms
+kurrentdb,cold_create,256,20,54.482,59.506,54.402
+kurrentdb,hot_append,256,80,53.981,58.847,54.643
+postgresql,cold_create,256,20,46.686,51.219,47.504
+postgresql,hot_append,256,80,48.064,52.894,49.111

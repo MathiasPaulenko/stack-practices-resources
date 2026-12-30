@@ -1,0 +1,15 @@
+{
+  "cache": "Benchmark streams are warmed once before timed replay measurements; append and concurrency runs use fresh streams.",
+  "dockerServer": "29.10.1",
+  "kurrentdbImage": "docker.kurrent.io/kurrent-lts/kurrentdb:26.0.4",
+  "kurrentdbclient": "1.3.6",
+  "logicalCpus": 32,
+  "machine": "AMD64",
+  "measuredAt": "2026-12-30",
+  "notes": "Single-node local containers on one developer machine. Use shapes and ratios, not absolute production capacity promises.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "postgresImage": "postgres:16.16-alpine",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "psycopg": "3.3.9",
+  "python": "3.15.2"
+}

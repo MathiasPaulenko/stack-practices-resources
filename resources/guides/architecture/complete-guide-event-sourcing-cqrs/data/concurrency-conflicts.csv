@@ -1,0 +1,13 @@
+backend,writers,repetition,first_write_successes,conflicts,retry_attempts,final_version,elapsed_ms
+postgresql,2,0,1,1,1,2,113.284
+postgresql,2,1,1,1,1,2,137.143
+postgresql,2,2,1,1,1,2,133.324
+postgresql,8,0,1,28,28,8,420.195
+postgresql,8,1,1,28,28,8,433.322
+postgresql,8,2,1,28,28,8,433.459
+kurrentdb,2,0,1,1,1,2,119.216
+kurrentdb,2,1,1,1,1,2,107.096
+kurrentdb,2,2,1,1,1,2,115.963
+kurrentdb,8,0,1,28,28,8,461.368
+kurrentdb,8,1,1,28,28,8,454.907
+kurrentdb,8,2,1,28,28,8,459.132

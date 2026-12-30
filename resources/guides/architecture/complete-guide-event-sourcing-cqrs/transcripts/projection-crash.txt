@@ -1,0 +1,19 @@
+$ python -m lab.crash_demo
+seeded acct-crash with six entries: +$100.00, -$40.00, +$25.00, +$30.00, -$10.00, +$60.00
+expected final balance: $165.00
+
+[naive] first batch: positions 1-3 applied; checkpoint advanced to 3
+[naive] crash window: positions 4, 5, 6 applied, checkpoint still 3
+[naive] balance before restart: $165.00
+[naive] restart reread 3 events and applied 3
+[naive] balance after restart: $245.00
+[naive] delta vs expected: +$80.00 (positions 4-6 were applied twice)
+
+[idempotent] first batch: positions 1-3 applied; checkpoint advanced to 3
+[idempotent] crash window: positions 4, 5, 6 applied, checkpoint still 3
+[idempotent] balance before restart: $165.00
+[idempotent] restart reread 3 events and applied 0
+[idempotent] balance after restart: $165.00
+[idempotent] processed_events already contained the events at positions 4-6, so the retry changed only the checkpoint
+
+final checkpoints: naive=6, idempotent=6
