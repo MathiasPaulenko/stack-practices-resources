@@ -1,10 +1,18 @@
+import ast
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from analyze_netbox_seams import imported_layer, imported_layer_group, production_python, summarize_edge_layers
+from analyze_netbox_seams import (
+    import_nodes,
+    imported_layer,
+    imported_layer_group,
+    production_python,
+    summarize_edge_layers,
+)
 
 
 class ProductionPythonTests(unittest.TestCase):
@@ -31,7 +39,42 @@ class ImportedLayerTests(unittest.TestCase):
         self.assertEqual(imported_layer_group("tenancy.graphql.types"), "api/graphql")
         self.assertEqual(imported_layer_group("tenancy.ui.panels"), "form/filter/ui")
         self.assertEqual(imported_layer_group("ipam.filtersets"), "form/filter/ui")
+        self.assertEqual(imported_layer_group("dcim.base_filtersets"), "form/filter/ui")
+        self.assertEqual(imported_layer_group("users.filterset_mixins"), "form/filter/ui")
+        self.assertEqual(imported_layer_group("ipam.formfields"), "form/filter/ui")
+        self.assertEqual(imported_layer_group("core.object_actions"), "form/filter/ui")
         self.assertEqual(imported_layer_group("ipam.choices"), "other")
+
+
+class ImportNodesTests(unittest.TestCase):
+    def test_from_root_import_of_submodule_uses_the_submodule_surface(self):
+        cache = Path(__file__).resolve().parent.parent / ".cache"
+        cache.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+            netbox_root = Path(tmp) / "netbox"
+            (netbox_root / "users" / "forms").mkdir(parents=True)
+            (netbox_root / "account").mkdir(parents=True)
+            source = netbox_root / "account" / "views.py"
+            source.write_text("from users import forms", encoding="utf-8")
+
+            tree = ast.parse(source.read_text(encoding="utf-8"))
+
+            self.assertEqual(list(import_nodes(tree, source, netbox_root)), [(1, "users.forms")])
+
+    def test_model_class_import_does_not_match_a_lowercase_module_on_windows(self):
+        cache = Path(__file__).resolve().parent.parent / ".cache"
+        cache.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+            netbox_root = Path(tmp) / "netbox"
+            (netbox_root / "vpn" / "models").mkdir(parents=True)
+            (netbox_root / "vpn" / "models" / "l2vpn.py").write_text("", encoding="utf-8")
+            (netbox_root / "dcim").mkdir(parents=True)
+            source = netbox_root / "dcim" / "filtersets.py"
+            source.write_text("from vpn.models import L2VPN", encoding="utf-8")
+
+            tree = ast.parse(source.read_text(encoding="utf-8"))
+
+            self.assertEqual(list(import_nodes(tree, source, netbox_root)), [(1, "vpn.models")])
 
 
 class EdgeLayerSummaryTests(unittest.TestCase):

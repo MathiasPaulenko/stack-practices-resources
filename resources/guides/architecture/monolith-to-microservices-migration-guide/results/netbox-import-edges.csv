@@ -4,7 +4,7 @@ account,core,netbox/account/views.py,23,core.models,models,model
 account,core,netbox/account/views.py,24,core.tables,tables,form/filter/ui
 account,extras,netbox/account/views.py,25,extras.models,models,model
 account,extras,netbox/account/views.py,26,extras.tables,tables,form/filter/ui
-account,users,netbox/account/views.py,32,users,root,other
+account,users,netbox/account/views.py,32,users.forms,forms,form/filter/ui
 account,users,netbox/account/views.py,33,users.models,models,model
 account,users,netbox/account/views.py,34,users.tables,tables,form/filter/ui
 account,users,netbox/account/views.py,35,users.ui.panels,ui,form/filter/ui
@@ -93,7 +93,7 @@ dcim,ipam,netbox/dcim/filtersets.py,13,ipam.filtersets,filtersets,form/filter/ui
 dcim,ipam,netbox/dcim/filtersets.py,14,ipam.models,models,model
 dcim,tenancy,netbox/dcim/filtersets.py,25,tenancy.filtersets,filtersets,form/filter/ui
 dcim,tenancy,netbox/dcim/filtersets.py,26,tenancy.models,models,model
-dcim,users,netbox/dcim/filtersets.py,27,users.filterset_mixins,filterset_mixins,other
+dcim,users,netbox/dcim/filtersets.py,27,users.filterset_mixins,filterset_mixins,form/filter/ui
 dcim,users,netbox/dcim/filtersets.py,28,users.models,models,model
 dcim,virtualization,netbox/dcim/filtersets.py,41,virtualization.models,models,model
 dcim,vpn,netbox/dcim/filtersets.py,42,vpn.models,models,model
@@ -246,7 +246,7 @@ extras,core,netbox/extras/events.py,9,core.models,models,model
 extras,core,netbox/extras/filtersets.py,6,core.models,models,model
 extras,dcim,netbox/extras/filtersets.py,7,dcim.models,models,model
 extras,tenancy,netbox/extras/filtersets.py,10,tenancy.models,models,model
-extras,users,netbox/extras/filtersets.py,11,users.filterset_mixins,filterset_mixins,other
+extras,users,netbox/extras/filtersets.py,11,users.filterset_mixins,filterset_mixins,form/filter/ui
 extras,users,netbox/extras/filtersets.py,12,users.models,models,model
 extras,virtualization,netbox/extras/filtersets.py,21,virtualization.models,models,model
 extras,core,netbox/extras/forms/bulk_import.py,8,core.models,models,model
@@ -289,7 +289,7 @@ extras,core,netbox/extras/models/scripts.py,12,core.choices,choices,other
 extras,core,netbox/extras/models/scripts.py,13,core.models,models,model
 extras,core,netbox/extras/models/scripts.py,126,core.models,models,model
 extras,core,netbox/extras/scripts.py,16,core.choices,choices,other
-extras,ipam,netbox/extras/scripts.py,20,ipam.formfields,formfields,other
+extras,ipam,netbox/extras/scripts.py,20,ipam.formfields,formfields,form/filter/ui
 extras,ipam,netbox/extras/scripts.py,21,ipam.validators,validators,other
 extras,core,netbox/extras/signals.py,5,core.events,events,other
 extras,core,netbox/extras/signals.py,6,core.signals,signals,other
@@ -304,7 +304,7 @@ extras,core,netbox/extras/tables/tables.py,9,core.tables,tables,form/filter/ui
 extras,core,netbox/extras/templatetags/custom_links.py,5,core.models,models,model
 extras,core,netbox/extras/views.py,20,core.choices,choices,other
 extras,core,netbox/extras/views.py,21,core.models,models,model
-extras,core,netbox/extras/views.py,22,core.object_actions,object_actions,other
+extras,core,netbox/extras/views.py,22,core.object_actions,object_actions,form/filter/ui
 extras,dcim,netbox/extras/views.py,23,dcim.models,models,model
 extras,virtualization,netbox/extras/views.py,51,virtualization.models,models,model
 ipam,dcim,netbox/ipam/api/serializers_/asns.py,5,dcim.models,models,model
@@ -318,7 +318,7 @@ ipam,tenancy,netbox/ipam/api/serializers_/vrfs.py,4,tenancy.api.serializers_.ten
 ipam,dcim,netbox/ipam/api/views.py,16,dcim.models,models,model
 ipam,virtualization,netbox/ipam/api/views.py,25,virtualization.models,models,model
 ipam,circuits,netbox/ipam/filtersets.py,10,circuits.models,models,model
-ipam,dcim,netbox/ipam/filtersets.py,11,dcim.base_filtersets,base_filtersets,other
+ipam,dcim,netbox/ipam/filtersets.py,11,dcim.base_filtersets,base_filtersets,form/filter/ui
 ipam,dcim,netbox/ipam/filtersets.py,12,dcim.models,models,model
 ipam,tenancy,netbox/ipam/filtersets.py,19,tenancy.filtersets,filtersets,form/filter/ui
 ipam,virtualization,netbox/ipam/filtersets.py,29,virtualization.models,models,model
@@ -398,10 +398,10 @@ tenancy,extras,netbox/tenancy/views.py,5,extras.ui.panels,ui,form/filter/ui
 users,core,netbox/users/api/serializers_/permissions.py,1,core.models,models,model
 users,core,netbox/users/filtersets.py,5,core.models,models,model
 users,extras,netbox/users/filtersets.py,6,extras.models,models,model
-users,ipam,netbox/users/forms/bulk_edit.py,5,ipam.formfields,formfields,other
+users,ipam,netbox/users/forms/bulk_edit.py,5,ipam.formfields,formfields,form/filter/ui
 users,ipam,netbox/users/forms/bulk_edit.py,6,ipam.validators,validators,other
 users,core,netbox/users/forms/model_forms.py,12,core.models,models,model
-users,ipam,netbox/users/forms/model_forms.py,13,ipam.formfields,formfields,other
+users,ipam,netbox/users/forms/model_forms.py,13,ipam.formfields,formfields,form/filter/ui
 users,ipam,netbox/users/forms/model_forms.py,14,ipam.validators,validators,other
 users,ipam,netbox/users/models/tokens.py,17,ipam.fields,fields,other
 users,core,netbox/users/views.py,5,core.models,models,model
@@ -423,14 +423,14 @@ virtualization,tenancy,netbox/virtualization/api/serializers_/virtualmachines.py
 virtualization,users,netbox/virtualization/api/serializers_/virtualmachines.py,20,users.api.serializers_.mixins,api,api/graphql
 virtualization,vpn,netbox/virtualization/api/serializers_/virtualmachines.py,21,vpn.api.serializers_.l2vpn,api,api/graphql
 virtualization,extras,netbox/virtualization/api/views.py,4,extras.api.mixins,api,api/graphql
-virtualization,dcim,netbox/virtualization/filtersets.py,7,dcim.base_filtersets,base_filtersets,other
+virtualization,dcim,netbox/virtualization/filtersets.py,7,dcim.base_filtersets,base_filtersets,form/filter/ui
 virtualization,dcim,netbox/virtualization/filtersets.py,8,dcim.filtersets,filtersets,form/filter/ui
 virtualization,dcim,netbox/virtualization/filtersets.py,9,dcim.models,models,model
 virtualization,extras,netbox/virtualization/filtersets.py,10,extras.filtersets,filtersets,form/filter/ui
 virtualization,extras,netbox/virtualization/filtersets.py,11,extras.models,models,model
 virtualization,ipam,netbox/virtualization/filtersets.py,12,ipam.filtersets,filtersets,form/filter/ui
 virtualization,tenancy,netbox/virtualization/filtersets.py,14,tenancy.filtersets,filtersets,form/filter/ui
-virtualization,users,netbox/virtualization/filtersets.py,15,users.filterset_mixins,filterset_mixins,other
+virtualization,users,netbox/virtualization/filtersets.py,15,users.filterset_mixins,filterset_mixins,form/filter/ui
 virtualization,dcim,netbox/virtualization/forms/bulk_edit.py,5,dcim.choices,choices,other
 virtualization,dcim,netbox/virtualization/forms/bulk_edit.py,6,dcim.constants,constants,other
 virtualization,dcim,netbox/virtualization/forms/bulk_edit.py,7,dcim.forms.mixins,forms,form/filter/ui
@@ -538,7 +538,7 @@ wireless,tenancy,netbox/wireless/api/serializers_/wirelesslans.py,9,tenancy.api.
 wireless,dcim,netbox/wireless/api/serializers_/wirelesslinks.py,1,dcim.api.serializers_.device_components,api,api/graphql
 wireless,dcim,netbox/wireless/api/serializers_/wirelesslinks.py,2,dcim.choices,choices,other
 wireless,tenancy,netbox/wireless/api/serializers_/wirelesslinks.py,6,tenancy.api.serializers_.tenants,api,api/graphql
-wireless,dcim,netbox/wireless/filtersets.py,4,dcim.base_filtersets,base_filtersets,other
+wireless,dcim,netbox/wireless/filtersets.py,4,dcim.base_filtersets,base_filtersets,form/filter/ui
 wireless,dcim,netbox/wireless/filtersets.py,5,dcim.choices,choices,other
 wireless,dcim,netbox/wireless/filtersets.py,6,dcim.models,models,model
 wireless,ipam,netbox/wireless/filtersets.py,7,ipam.models,models,model

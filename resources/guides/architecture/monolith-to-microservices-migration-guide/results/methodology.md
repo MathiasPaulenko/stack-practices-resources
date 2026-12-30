@@ -60,14 +60,20 @@ A star import counts as one edge because the static analyzer cannot know how
 many imported names are actually used. Dynamic imports, runtime service
 location and imports hidden behind conditional logic are not visible.
 
+When a root-level statement such as `from users import forms` imports a real
+submodule, the analyzer records that submodule (`users.forms`) rather than the
+module root. Case-sensitive module-file lookup is used so class names do not
+become accidental submodules on Windows.
+
 Each import edge also records a coarse target surface:
 
 - `model` — the imported module starts with `<module>.models`.
 - `api/graphql` — it starts with `<module>.api` or `<module>.graphql`.
-- `form/filter/ui` — it starts with `<module>.forms`, `filtersets`,
-  `tables`, `ui` or `views`.
-- `other` — choices, utilities, constants, signals, root imports and other
-  module surfaces.
+- `form/filter/ui` — it starts with `<module>.forms`, `formfields`,
+  `filtersets`, `base_filtersets`, `filterset_mixins`, `tables`, `ui`,
+  `views` or `object_actions`.
+- `other` — choices, utilities, constants, signals and other module
+  surfaces.
 
 `netbox-edge-layers.csv` counts edge touchpoints, not unique edges. An edge
 from one shown candidate to another appears once in the source module's

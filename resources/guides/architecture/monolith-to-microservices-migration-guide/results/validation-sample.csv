@@ -9,8 +9,8 @@ field_type,file,import_module,kind,line,source_module,target_layer,target_layer_
 ,netbox/extras/api/serializers_/configcontexts.py,dcim.api.serializers_.devicetypes,import,4,extras,api,api/graphql,,dcim
 ,netbox/extras/api/serializers_/scripts.py,core.choices,import,10,extras,choices,other,,core
 ,netbox/extras/forms/model_forms.py,users.models,import,20,extras,models,model,,users
-,netbox/extras/scripts.py,ipam.formfields,import,20,extras,formfields,other,,ipam
-,netbox/ipam/filtersets.py,dcim.base_filtersets,import,11,ipam,base_filtersets,other,,dcim
+,netbox/extras/scripts.py,ipam.formfields,import,20,extras,formfields,form/filter/ui,,ipam
+,netbox/ipam/filtersets.py,dcim.base_filtersets,import,11,ipam,base_filtersets,form/filter/ui,,dcim
 ,netbox/ipam/graphql/types.py,dcim.graphql.types,import,8,ipam,graphql,api/graphql,,dcim
 ,netbox/ipam/views.py,virtualization.forms,import,31,ipam,forms,form/filter/ui,,virtualization
 ,netbox/users/views.py,core.tables,import,6,users,tables,form/filter/ui,,core

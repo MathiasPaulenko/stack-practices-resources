@@ -103,6 +103,25 @@ def resolve_import_from(path: Path, netbox_root: Path, level: int, module: str |
     return ".".join(resolved) if resolved else None
 
 
+def module_implementation_exists(netbox_root: Path, dotted_module: str) -> bool:
+    parts = dotted_module.split(".")
+    parent = netbox_root.joinpath(*parts[:-1])
+    if not parent.is_dir():
+        return False
+    entries = {entry.name for entry in parent.iterdir()}
+    name = parts[-1]
+    return name in entries or f"{name}.py" in entries
+
+
+def refine_import_from(module: str, aliases: list[ast.alias], netbox_root: Path) -> str:
+    if len(aliases) != 1:
+        return module
+    candidate = f"{module}.{aliases[0].name}"
+    if module_implementation_exists(netbox_root, candidate):
+        return candidate
+    return module
+
+
 def import_nodes(tree: ast.AST, path: Path, netbox_root: Path):
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -114,7 +133,7 @@ def import_nodes(tree: ast.AST, path: Path, netbox_root: Path):
                 if resolved:
                     yield node.lineno, resolved
             elif node.module:
-                yield node.lineno, node.module
+                yield node.lineno, refine_import_from(node.module, node.names, netbox_root)
 
 
 def called_field_type(node: ast.Call) -> str | None:
@@ -155,7 +174,17 @@ def imported_layer_group(imported_module: str) -> str:
         return "model"
     if layer in {"api", "graphql"}:
         return "api/graphql"
-    if layer in {"forms", "filtersets", "tables", "ui", "views"}:
+    if layer in {
+        "forms",
+        "formfields",
+        "filtersets",
+        "base_filtersets",
+        "filterset_mixins",
+        "tables",
+        "ui",
+        "views",
+        "object_actions",
+    }:
         return "form/filter/ui"
     return "other"
 
