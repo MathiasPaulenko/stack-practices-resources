@@ -1,0 +1,209 @@
+{
+  "osqueryVersion": "5.24.1",
+  "specSource": "github.com/osquery/osquery, specs/ tree at tag 5.24.1, pinned in specs/osquery-5.24.1/",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "controls": [
+    {
+      "control": "Full-disk encryption",
+      "verification": {
+        "windows": {
+          "method": "osquery",
+          "table": "bitlocker_info",
+          "available": true,
+          "notes": "conversion_status=1 and protection_status=1 means encrypted and protected. Requires elevated osquery \u2014 the BitLocker WMI provider refuses unprivileged queries and returns zero rows."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "disk_encryption",
+          "available": true,
+          "notes": "Join to mounts on de.name = m.device_alias to attribute rows to filesystems. filevault_status is macOS-only."
+        },
+        "linux": {
+          "method": "osquery",
+          "table": "disk_encryption",
+          "available": true,
+          "notes": "Same table as macOS; LUKS/dm-crypt state. Join to mounts for attribution."
+        }
+      }
+    },
+    {
+      "control": "Host firewall enabled",
+      "verification": {
+        "windows": {
+          "method": null,
+          "available": false,
+          "notes": "windows_firewall_rules lists rules but not whether the firewall profile is enabled. Verify through the MDM/Defender compliance report instead."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "alf",
+          "available": true,
+          "notes": "global_state: 0 off, 1 on with exceptions, 2 block all inbound. allow_signed_enabled, firewall_unload and logging_option are not supported on macOS 15+."
+        },
+        "linux": {
+          "method": "osquery",
+          "table": "iptables",
+          "available": true,
+          "notes": "Rules are visible; whether they are the enforced policy depends on the distro firewall layer (ufw, firewalld, nftables). Treat as partial verification."
+        }
+      }
+    },
+    {
+      "control": "EDR/AV agent running",
+      "verification": {
+        "windows": {
+          "method": "osquery",
+          "table": "processes",
+          "available": true,
+          "notes": "Match process names per vendor: MsMpEng (Defender), csagent (CrowdStrike), SentinelAgent (SentinelOne). Presence of the process is necessary, not sufficient \u2014 pair with the vendor console."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "processes",
+          "available": true,
+          "notes": "Same query, vendor-specific names."
+        },
+        "linux": {
+          "method": "osquery",
+          "table": "processes",
+          "available": true,
+          "notes": "Same query, vendor-specific names."
+        }
+      }
+    },
+    {
+      "control": "Supported, patched OS",
+      "verification": {
+        "windows": {
+          "method": "osquery",
+          "table": "os_version",
+          "available": true,
+          "notes": "name/version/build per host. Patch level itself is not in osquery core \u2014 use the MDM or patch tooling report."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "os_version",
+          "available": true,
+          "notes": "Same."
+        },
+        "linux": {
+          "method": "osquery",
+          "table": "os_version",
+          "available": true,
+          "notes": "Same."
+        }
+      }
+    },
+    {
+      "control": "Removable media control",
+      "verification": {
+        "windows": {
+          "method": null,
+          "available": false,
+          "notes": "usb_devices does not exist on Windows and osquery core has no equivalent. Use EDR or device-control tooling."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "usb_devices",
+          "available": true,
+          "notes": "Currently attached devices only \u2014 no history. Columns are model and serial (not product/serial_number)."
+        },
+        "linux": {
+          "method": "osquery",
+          "table": "usb_devices",
+          "available": true,
+          "notes": "Same as macOS."
+        }
+      }
+    },
+    {
+      "control": "Approved software only",
+      "verification": {
+        "windows": {
+          "method": "osquery",
+          "table": "programs",
+          "available": true,
+          "notes": "Installed programs inventory; diff against the approved list."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "apps",
+          "available": true,
+          "notes": "Installed applications inventory; diff against the approved list."
+        },
+        "linux": {
+          "method": null,
+          "available": false,
+          "notes": "No single osquery core table covers all Linux package managers and manual installs. Use the distro package inventory (deb/rpm tables exist per-family) or fleet tooling."
+        }
+      }
+    },
+    {
+      "control": "Local admin rights restricted",
+      "verification": {
+        "windows": {
+          "method": "osquery",
+          "table": "users",
+          "available": true,
+          "notes": "Local accounts inventory. Group membership needs a join or a privileged agent \u2014 treat as partial and pair with the MDM report."
+        },
+        "macos": {
+          "method": "osquery",
+          "table": "users",
+          "available": true,
+          "notes": "Same caveat."
+        },
+        "linux": {
+          "method": "osquery",
+          "table": "users",
+          "available": true,
+          "notes": "Same caveat; sudoers is not an osquery core table."
+        }
+      }
+    },
+    {
+      "control": "Screen lock / session locking",
+      "verification": {
+        "windows": {
+          "method": null,
+          "available": false,
+          "notes": "No osquery core table for lock timeout policy. Enforce and report through the MDM profile."
+        },
+        "macos": {
+          "method": null,
+          "available": false,
+          "notes": "Same \u2014 MDM profile territory."
+        },
+        "linux": {
+          "method": null,
+          "available": false,
+          "notes": "Same \u2014 desktop-environment dependent."
+        }
+      }
+    },
+    {
+      "control": "Remote wipe capability",
+      "verification": {
+        "windows": {
+          "method": null,
+          "available": false,
+          "notes": "Management-plane capability, not endpoint state. Verify in the MDM console with a drill."
+        },
+        "macos": {
+          "method": null,
+          "available": false,
+          "notes": "Same."
+        },
+        "linux": {
+          "method": null,
+          "available": false,
+          "notes": "Same."
+        }
+      }
+    }
+  ]
+}

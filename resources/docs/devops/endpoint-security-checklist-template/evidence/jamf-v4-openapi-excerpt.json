@@ -1,0 +1,95 @@
+{
+  "source": "https://developer.jamf.com/jamf-pro/reference/get_v4-computers-inventory (OpenAPI definition embedded in the page)",
+  "apiVersion": "11.35.0",
+  "operation": {
+    "path": "/v4/computers-inventory",
+    "method": "get",
+    "summary": "Return paginated Computer Inventory records",
+    "sectionParameterEnum": [
+      "GENERAL",
+      "DISK_ENCRYPTION",
+      "PURCHASING",
+      "APPLICATIONS",
+      "STORAGE",
+      "USER_AND_LOCATION",
+      "CONFIGURATION_PROFILES",
+      "PRINTERS",
+      "SERVICES",
+      "HARDWARE",
+      "LOCAL_USER_ACCOUNTS",
+      "CERTIFICATES",
+      "ATTACHMENTS",
+      "PACKAGE_RECEIPTS",
+      "SECURITY",
+      "OPERATING_SYSTEM",
+      "LICENSED_SOFTWARE",
+      "IBEACONS",
+      "SOFTWARE_UPDATES",
+      "EXTENSION_ATTRIBUTES",
+      "CONTENT_CACHING",
+      "GROUP_MEMBERSHIPS"
+    ]
+  },
+  "schemas": {
+    "ComputerInventorySearchResultsV4": {
+      "type": "object",
+      "properties": {
+        "totalCount": {
+          "minimum": 0,
+          "type": "integer",
+          "example": 3
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ComputerInventoryV4"
+          }
+        }
+      }
+    },
+    "ComputerDiskEncryption": {
+      "type": "object",
+      "properties": {
+        "bootPartitionEncryptionDetails": {
+          "$ref": "#/components/schemas/ComputerPartitionEncryption"
+        },
+        "individualRecoveryKeyValidityStatus": {
+          "type": "string",
+          "example": "VALID",
+          "enum": [
+            "VALID",
+            "INVALID",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "institutionalRecoveryKeyPresent": {
+          "type": "boolean",
+          "example": true
+        },
+        "diskEncryptionConfigurationName": {
+          "type": "string",
+          "example": "Test configuration"
+        },
+        "fileVault2Enabled": {
+          "type": "boolean",
+          "readOnly": true,
+          "example": true
+        },
+        "fileVault2EnabledUserNames": {
+          "type": "array",
+          "example": [
+            "admin"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileVault2EligibilityMessage": {
+          "type": "string",
+          "example": "Not a boot partition"
+        }
+      }
+    }
+  }
+}

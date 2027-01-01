@@ -1,26 +1,60 @@
-# Endpoint Security Checklist — Companion Files
+# Endpoint Device Security Checklist Template — Companion
 
-Assets from the StackPractices template:
-[Endpoint Device Security Checklist Template](https://stackpractices.com/docs/endpoint-security-checklist-template/)
+Runnable artifacts for the StackPractices
+[endpoint security checklist](https://stackpractices.com/docs/endpoint-security-checklist-template/):
+osquery compliance queries validated against pinned schemas, the validator that
+catches the errors the old copies carried, the platform verification matrix
+dataset, and the fleet-manager scripts.
 
-## Files
+The point of this repository: most endpoint checklists ship osquery queries
+that fail the moment you run them. The legacy versions are preserved here as a
+fixture (`queries/legacy-queries-2026.sql`) along with proof of how they fail,
+and the corrected set ships with proof that it runs.
 
-| File | Purpose |
-| --- | --- |
-| `checklist.md` | Standalone copy-paste version of the 5-category checklist |
-| `endpoint-compliance.sql` | osquery fleet-scan queries (encryption, firewall, EDR presence, USB) |
-| `ssh-passphrase-audit.sh` | Bash audit for SSH keys without passphrase + credential file permissions |
-| `intune-compliance.ps1` | Microsoft Graph PowerShell to pull per-device compliance/encryption state |
+## Layout
 
-## Run
+```
+checklist.md                      — the standalone copy-paste checklist
+queries/
+  endpoint-compliance.sql         — corrected queries, platform-tagged, schema-validated
+  legacy-queries-2026.sql         — the broken originals, kept as a validator fixture
+validate_queries.py               — schema validator (stdlib python, no dependencies)
+build_platform_matrix.py          — generates the verification matrix from the specs
+run_osquery_file.py               — executes a query file through osqueryi, transcripts
+run-evidence.sh                   — regenerates every evidence file in one session
+osquery-endpoint-matrix.json      — generated dataset: which controls verify where
+specs/osquery-5.24.1/             — pinned osquery 5.24.1 table specifications
+intune-compliance.ps1             — Intune/Graph compliance pull (parser-checked)
+jamf-filevault-inventory.sh       — Jamf Pro API v4 FileVault inventory
+ssh-passphrase-audit.sh           — finds SSH private keys without a passphrase
+evidence/                         — real capture transcripts + methodology (see evidence/README.md)
+```
+
+## Quick start
 
 ```bash
-# osquery fleet scan (works on Linux/macOS/Windows)
-osqueryi --json < endpoint-compliance.sql
+# 1. Validate the corrected queries against the pinned osquery specs
+python validate_queries.py queries/endpoint-compliance.sql
+# PASS: all statements valid against pinned specs
 
-# SSH key audit
-bash ssh-passphrase-audit.sh
+# 2. Watch the validator catch the legacy copies (8 errors)
+python validate_queries.py queries/legacy-queries-2026.sql --claim-platforms=windows,macos,linux
 
-# Intune compliance report
-pwsh intune-compliance.ps1
+# 3. Run the queries on this host — download osquery 5.24.1 first
+#    (https://github.com/osquery/osquery/releases/tag/5.24.1)
+python run_osquery_file.py queries/endpoint-compliance.sql --osqueryi=/path/to/osqueryi
+
+# 4. Regenerate all evidence transcripts in one session
+bash run-evidence.sh /path/to/osqueryi
 ```
+
+## Verification status, honestly
+
+| Artifact | Status |
+| --- | --- |
+| osquery queries | Executed on osqueryi 5.24.1 / Windows 11 (transcripts in `evidence/`); macOS/Linux-only queries schema-validated, not executed here |
+| ssh-passphrase-audit.sh | Executed against fixture keys — flags exactly the unprotected one |
+| intune-compliance.ps1 | PowerShell parser clean; validated against the Graph v1.0 managedDevice reference; not run against a live tenant |
+| jamf-filevault-inventory.sh | Validated against the Jamf Pro API v4 OpenAPI definition (excerpt pinned in `evidence/`); not run against a live server |
+
+See `evidence/README.md` for the capture methodology and environment.

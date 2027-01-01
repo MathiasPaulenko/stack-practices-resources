@@ -1,0 +1,8 @@
+# ssh-passphrase-audit.sh run against a fixture HOME with two keys:
+#   id_no_passphrase   — no passphrase (must be flagged)
+#   id_with_passphrase — has a passphrase (must NOT be flagged)
+
+== SSH keys without passphrase ==
+WARNING: .fixture-home/.ssh/id_no_passphrase has no passphrase
+== Locking down credential files ==
+Done.

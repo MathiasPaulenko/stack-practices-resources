@@ -1,0 +1,38 @@
+# validator report
+# legacy file validated with the cross-platform claim it makes in prose:
+
+Loaded 295 table specs from osquery-5.24.1/
+Validating queries\legacy-queries-2026.sql
+
+statement 1 [cli-claim]: 1 error(s)
+  - statement 1: table `disk_encryption` does not exist on ['windows'] (spec `posix\disk_encryption.table` builds only for ['linux', 'macos'])
+statement 2 [cli-claim]: 2 error(s)
+  - statement 2: table `alf` does not exist on ['linux', 'windows'] (spec `darwin\alf.table` builds only for ['macos'])
+  - statement 2: column `uuid` does not exist in `alf` (qualified as alf.uuid)
+statement 3 [cli-claim]: 1 error(s)
+  - statement 3: column `uuid` does not exist in `processes` (qualified as p.uuid)
+statement 4 [cli-claim]: 4 error(s)
+  - statement 4: table `usb_devices` does not exist on ['windows'] (spec `posix\usb_devices.table` builds only for ['linux', 'macos'])
+  - statement 4: column `product` does not exist in `usb_devices` (qualified as u.product)
+  - statement 4: column `serial_number` does not exist in `usb_devices` (qualified as u.serial_number)
+  - statement 4: column `uuid` does not exist in `usb_devices` (qualified as u.uuid)
+
+FAIL: 8 error(s) found
+
+exit code: 1
+
+# corrected file:
+
+Loaded 295 table specs from osquery-5.24.1/
+Validating queries\endpoint-compliance.sql
+
+statement 1 [windows]: ok
+statement 2 [macos+linux]: ok
+statement 3 [macos]: ok
+statement 4 [all]: ok
+statement 5 [macos+linux]: ok
+statement 6 [all]: ok
+
+PASS: all statements valid against pinned specs
+
+exit code: 0

@@ -1,0 +1,31 @@
+# osquery run transcript
+# file: legacy-queries-2026.sql
+# binary: osqueryi.exe version 5.24.1
+# host platform: Windows 11 (AMD64)
+# captured: 2027-01-01 08:39 UTC
+
+## statement 1 [untagged] — SELECT...
+[
+
+]
+Error: no such table: disk_encryption
+
+## statement 2 [untagged] — SELECT...
+[
+
+]
+Error: no such table: alf
+
+## statement 3 [untagged] — SELECT DISTINCT si.hostname...
+[
+
+]
+Error: no such column: p.uuid
+
+## statement 4 [untagged] — SELECT...
+[
+
+]
+Error: no such table: usb_devices
+
+# done: 4 statements, 4 with errors
