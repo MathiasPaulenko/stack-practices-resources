@@ -1,50 +1,35 @@
-# Historia de Usuario: [Título Corto]
+# Historia de Usuario: [título corto del comportamiento]
 
 ## Historia
-Como [tipo de usuario],
-quiero [algún objetivo],
-para poder [alguna razón / beneficio].
+
+Como [rol de usuario específico],
+quiero [resultado observable],
+para [beneficio de usuario o negocio].
 
 ## Criterios de Aceptación
 
-### Escenario 1: Camino feliz
-Dado [contexto]
-Cuando [acción]
-Entonces [resultado esperado]
+- Dado [contexto], cuando [acción], entonces [resultado observable].
+- Dado [entrada inválida, falta de permiso o condición de fallo], cuando [acción], entonces [manejo observable].
+- Dado [caso límite o de borde], cuando [acción], entonces [manejo observable].
 
-### Escenario 2: Caso de error
-Dado [contexto]
-Cuando [acción inválida]
-Entonces [error esperado / mensaje de validación]
+## Restricciones y Notas No Funcionales
 
-### Escenario 3: Caso borde
-Dado [contexto borde]
-Cuando [acción]
-Entonces [manejo esperado]
+- [Solo restricciones que cambian la aceptación: rendimiento, accesibilidad, seguridad, privacidad, compatibilidad. Si no hay, escribe: Ninguna fuera de los estándares del equipo.]
 
-## Definition of Done
-- [ ] Código revisado y mergeado
-- [ ] Tests unitarios pasan (> 80% cobertura)
-- [ ] Tests de integración pasan
-- [ ] Documentación actualizada
-- [ ] Desplegado en staging y verificado
-- [ ] Aceptado por el product owner
+## Fuera de Alcance
 
-## Notas Técnicas
-- **Cambios de API:** [enlace a la spec]
-- **Cambios de base de datos:** [migración requerida / ninguna]
-- **Dependencias:** [bloqueada por / bloquea]
-- **Esfuerzo estimado:** [story points u horas]
+- [Comportamiento explícitamente excluido de este corte, o: Ninguno — es suficientemente pequeño como está escrito.]
 
-## UI/UX
-- **Mockups:** [enlace a Figma]
-- **Accesibilidad:** [navegación por teclado / lector de pantalla / contraste]
-- **Responsive:** [móvil / tablet / escritorio]
+## Preguntas Abiertas
 
-## Checklist INVEST
-- [ ] Independent — ¿podría deployarse sola?
-- [ ] Negotiable — ¿la solución admite debate?
-- [ ] Valuable — ¿le sirve a un usuario real?
-- [ ] Estimable — ¿el equipo puede ponerle número?
-- [ ] Small — ¿entra en un sprint?
-- [ ] Testable — ¿cada criterio se puede comprobar?
+- [Pregunta — responsable — decisión necesaria antes de implementar, o: Ninguna.]
+
+## Checklist de Preparación
+
+- [ ] El rol es lo bastante concreto para entrevistarlo u observarlo.
+- [ ] El beneficio explica por qué importa el resultado.
+- [ ] Cada criterio de aceptación puede verificarse sin leer la implementación.
+- [ ] Al menos un camino negativo, de permisos, de fallo o de borde está cubierto.
+- [ ] Las exclusiones de alcance son explícitas.
+- [ ] El corte puede entregar valor visible para usuarios o consumidores sin esperar al resto de la épica.
+- [ ] Las decisiones de implementación están enlazadas como notas, no dentro del enunciado de la historia.

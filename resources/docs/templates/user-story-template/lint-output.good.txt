@@ -1,0 +1,15 @@
+filled-example-push-notifications.md: PASS (10/10)
+role: mobile app customer
+goal: I want to know immediately when my order status changes
+benefit: that I can track delivery without repeatedly opening the app.
+[ok] role_is_specific: The role names a concrete user or consumer
+[ok] goal_is_outcome: The goal is an outcome, not an implementation task
+[ok] benefit_is_explicit: The story explains why the outcome matters
+[ok] confirmation_present: Acceptance criteria or confirmation is present
+[ok] criterion_is_testable: At least one criterion is observable or measurable
+[ok] negative_or_edge_path_present: A negative, error, boundary, or permission path is considered
+[ok] nonfunctional_constraint_addressed: Relevant non-functional constraints are stated or marked absent
+[ok] scope_boundary_present: The story has an explicit scope boundary
+[ok] placeholders_replaced: Template placeholders have been replaced
+[ok] implementation_details_stay_out: Implementation details stay out of the story statement
+

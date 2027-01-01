@@ -1,55 +1,39 @@
-=== Story: Push notifications for orders ===
+# User Story: Order status alerts
 
-Title: As a customer, I want push notifications when my order status changes
-ID: PROJ-456
-Sprint: 2026-S28
-Estimate: 5 points
-Priority: High
-Owner: alice@company.com
+## Story
 
-Story:
-  As a mobile app customer
-  I want to receive push notifications when my order status changes
-  So I can track my order without opening the app
+As a mobile app customer,
+I want to know immediately when my order status changes,
+so that I can track delivery without repeatedly opening the app.
 
-Acceptance Criteria:
-  Given I have an order in progress
-  When the status changes to "shipped"
-  Then I receive a push notification with the new status and tracking number
+## Acceptance Criteria
 
-  Given I have an order in progress
-  When the status changes to "delivered"
-  Then I receive a push notification and a confirmation email
+- Given a customer with an order in progress and notifications enabled, when the order status changes to shipped, then the customer receives a notification with the order number and new status.
+- Given a customer with an order in progress and notifications enabled, when the order status changes to delivered, then the customer receives a notification with the order number and new status.
+- Given a customer who has disabled order notifications, when the order status changes, then no order notification is sent.
+- Given the same status change is received twice, when the second event is processed, then the customer does not receive a duplicate notification.
 
-  Given I have push notifications disabled
-  When my order status changes
-  Then I do not receive push notifications but I do receive an email
+## Constraints and Non-Functional Notes
 
-  Given the app is in the foreground
-  When a push notification arrives
-  Then an in-app banner is shown instead of a system notification
+- A notification is sent within 30 seconds of the status change for 95% of events.
+- Notifications expose only the order number and status; they do not expose the full delivery address or payment data.
 
-Technical Notes:
-  - Use Firebase Cloud Messaging (FCM) for Android
-  - Use APNs for iOS
-  - Create notification_log table for audit
-  - Rate limit: max 1 notification per order per status change
-  - Tracking number comes from carrier API
+## Out of Scope
 
-Dependencies:
-  - Carrier API integration (PROJ-450)
-  - FCM setup (ops task)
-  - APNs setup (ops task)
+- Email or SMS delivery.
+- Notification quiet hours.
+- Marketing or promotional notifications.
 
-Risks:
-  - APNs may have high latency during peak hours
-  - FCM tokens can expire; handle re-registration
-  - Duplicate notifications if carrier webhook is resent
+## Open Questions
 
-Definition of Done:
-  [ ] Code reviewed and approved
-  [ ] Unit and integration tests pass
-  [ ] E2E tests pass in staging
-  [ ] API documentation updated
-  [ ] Monitoring and alerts configured
-  [ ] Deployed to production
+- None.
+
+## Readiness Check
+
+- [x] The role is concrete enough to interview or observe.
+- [x] The benefit explains why the outcome matters.
+- [x] Every acceptance criterion can be verified without reading the implementation.
+- [x] At least one negative, permission, failure, or boundary path is covered.
+- [x] Scope exclusions are explicit.
+- [x] The slice can ship user-visible or consumer-visible value without waiting for the rest of the epic.
+- [x] Implementation choices are linked as notes, not embedded in the story statement.

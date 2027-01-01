@@ -1,0 +1,60 @@
+name: User story
+description: Propose a thin user-visible or consumer-visible slice of value
+title: "Story: "
+labels: ["user-story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: Use the canonical three lines. Keep implementation choices out of this statement.
+      placeholder: |
+        As a [specific user role],
+        I want [observable outcome],
+        so that [user or business benefit].
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Include the happy path plus at least one negative, permission, failure, or boundary path.
+      placeholder: |
+        - Given [context], when [action], then [observable result].
+        - Given [failure condition], when [action], then [observable handling].
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and non-functional notes
+      description: Only constraints that change acceptance. Write "None beyond existing team standards" if there are none.
+    validations:
+      required: false
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Name what this slice deliberately does not include.
+    validations:
+      required: true
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+      description: Questions that must be answered before implementation. Write "None" if there are none.
+    validations:
+      required: false
+  - type: checkboxes
+    id: readiness
+    attributes:
+      label: Readiness check
+      options:
+        - label: The role is concrete enough to interview or observe.
+          required: true
+        - label: Each acceptance criterion can be verified without reading the implementation.
+          required: true
+        - label: The slice has an explicit scope boundary.
+          required: true
+        - label: Implementation choices are linked as notes, not embedded in the story statement.
+          required: true

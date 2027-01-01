@@ -1,0 +1,15 @@
+user-story-template.es.md: FAIL (9/10)
+role: [rol de usuario específico]
+goal: quiero [resultado observable]
+benefit: [beneficio de usuario o negocio].
+[ok] role_is_specific: El rol nombra un usuario o consumidor concreto
+[ok] goal_is_outcome: El objetivo es un resultado, no una tarea de implementación
+[ok] benefit_is_explicit: La historia explica por qué importa el resultado
+[ok] confirmation_present: Hay criterios de aceptación o confirmación
+[ok] criterion_is_testable: Al menos un criterio es observable o medible
+[ok] negative_or_edge_path_present: Se considera un camino negativo, de error, límite o permisos
+[ok] nonfunctional_constraint_addressed: Las restricciones no funcionales relevantes están declaradas o marcadas como ausentes
+[ok] scope_boundary_present: La historia tiene un límite de alcance explícito
+[missing] placeholders_replaced: Los placeholders de la plantilla fueron reemplazados (blocking)
+[ok] implementation_details_stay_out: Los detalles de implementación no están dentro del enunciado
+

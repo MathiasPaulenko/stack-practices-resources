@@ -1,0 +1,134 @@
+{
+  "extracted_at": "2027-01-01",
+  "sample_size": 40,
+  "method_note": "Fixed public GitHub repositories and creation windows. Rows are evenly spaced matches after scanning repository issues newest-first. Field booleans are transparent heuristics, not human truth labels.",
+  "field_rates": {
+    "role_is_specific": 0.85,
+    "goal_is_outcome": 0.9,
+    "benefit_is_explicit": 0.975,
+    "confirmation_present": 0.75,
+    "criterion_is_testable": 0.575,
+    "negative_or_edge_path_present": 0.2,
+    "nonfunctional_constraint_addressed": 0.3,
+    "scope_boundary_present": 0.0,
+    "placeholders_replaced": 0.825,
+    "implementation_details_stay_out": 0.9
+  },
+  "failure_rates": {
+    "generic_or_missing_role": 0.15,
+    "implementation_or_missing_statement": 0.1,
+    "missing_acceptance_criteria": 0.25,
+    "missing_testable_criterion": 0.425,
+    "missing_negative_or_edge_path": 0.8,
+    "missing_scope_boundary": 1.0,
+    "missing_nonfunctional_constraint": 0.7
+  },
+  "repos": {
+    "18F/cic-site": {
+      "count": 10,
+      "window": {
+        "since": "2018-01-01",
+        "until": "2019-12-31"
+      },
+      "context": "public-sector acquisition content product",
+      "field_rates": {
+        "role_is_specific": 0.9,
+        "goal_is_outcome": 0.7,
+        "benefit_is_explicit": 1.0,
+        "confirmation_present": 0.7,
+        "criterion_is_testable": 0.7,
+        "negative_or_edge_path_present": 0.0,
+        "nonfunctional_constraint_addressed": 0.0,
+        "scope_boundary_present": 0.0,
+        "placeholders_replaced": 0.6,
+        "implementation_details_stay_out": 1.0
+      },
+      "median_story_score": 6
+    },
+    "18F/dol-whd-14c": {
+      "count": 10,
+      "window": {
+        "since": "2016-01-01",
+        "until": "2018-12-31"
+      },
+      "context": "public-sector certification workflow",
+      "field_rates": {
+        "role_is_specific": 0.9,
+        "goal_is_outcome": 1.0,
+        "benefit_is_explicit": 1.0,
+        "confirmation_present": 0.4,
+        "criterion_is_testable": 0.2,
+        "negative_or_edge_path_present": 0.1,
+        "nonfunctional_constraint_addressed": 0.4,
+        "scope_boundary_present": 0.0,
+        "placeholders_replaced": 0.8,
+        "implementation_details_stay_out": 0.8
+      },
+      "median_story_score": 6
+    },
+    "alphagov/govuk-infrastructure": {
+      "count": 10,
+      "window": {
+        "since": "2024-01-01",
+        "until": "2026-12-31"
+      },
+      "context": "public infrastructure and platform backlog",
+      "field_rates": {
+        "role_is_specific": 0.9,
+        "goal_is_outcome": 1.0,
+        "benefit_is_explicit": 1.0,
+        "confirmation_present": 0.9,
+        "criterion_is_testable": 0.7,
+        "negative_or_edge_path_present": 0.5,
+        "nonfunctional_constraint_addressed": 0.7,
+        "scope_boundary_present": 0.0,
+        "placeholders_replaced": 1.0,
+        "implementation_details_stay_out": 0.8
+      },
+      "median_story_score": 7
+    },
+    "mdn/sprints": {
+      "count": 10,
+      "window": {
+        "since": "2019-01-01",
+        "until": "2020-12-31"
+      },
+      "context": "developer documentation sprint backlog",
+      "field_rates": {
+        "role_is_specific": 0.7,
+        "goal_is_outcome": 0.9,
+        "benefit_is_explicit": 0.9,
+        "confirmation_present": 1.0,
+        "criterion_is_testable": 0.7,
+        "negative_or_edge_path_present": 0.2,
+        "nonfunctional_constraint_addressed": 0.1,
+        "scope_boundary_present": 0.0,
+        "placeholders_replaced": 0.9,
+        "implementation_details_stay_out": 1.0
+      },
+      "median_story_score": 7
+    }
+  },
+  "scan_stats": {
+    "18F/cic-site": {
+      "scanned_issues": 186,
+      "matching_issues": 46,
+      "selected": 10
+    },
+    "18F/dol-whd-14c": {
+      "scanned_issues": 990,
+      "matching_issues": 74,
+      "selected": 10
+    },
+    "mdn/sprints": {
+      "scanned_issues": 3100,
+      "matching_issues": 188,
+      "selected": 10
+    },
+    "alphagov/govuk-infrastructure": {
+      "scanned_issues": 4300,
+      "matching_issues": 561,
+      "selected": 10
+    }
+  }
+}

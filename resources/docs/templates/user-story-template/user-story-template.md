@@ -1,50 +1,35 @@
-# User Story: [Short Title]
+# User Story: [short behavior title]
 
 ## Story
-As a [type of user],
-I want [some goal],
-so that [some reason / benefit].
+
+As a [specific user role],
+I want [observable outcome],
+so that [user or business benefit].
 
 ## Acceptance Criteria
 
-### Scenario 1: Happy path
-Given [context]
-When [action]
-Then [expected result]
+- Given [context], when [action], then [observable result].
+- Given [invalid input, missing permission, or failure condition], when [action], then [observable handling].
+- Given [boundary or edge case], when [action], then [observable handling].
 
-### Scenario 2: Error case
-Given [context]
-When [invalid action]
-Then [expected error / validation message]
+## Constraints and Non-Functional Notes
 
-### Scenario 3: Edge case
-Given [edge context]
-When [action]
-Then [expected handling]
+- [Only constraints that change acceptance: performance, accessibility, security, privacy, compatibility. Otherwise write: None beyond existing team standards.]
 
-## Definition of Done
-- [ ] Code reviewed and merged
-- [ ] Unit tests pass (> 80% coverage)
-- [ ] Integration tests pass
-- [ ] Documentation updated
-- [ ] Deployed to staging and verified
-- [ ] Product owner accepted
+## Out of Scope
 
-## Technical Notes
-- **API changes:** [link to spec]
-- **Database changes:** [migration required / none]
-- **Dependencies:** [blocked by / blocks]
-- **Estimated effort:** [story points or hours]
+- [Behavior explicitly excluded from this slice, or: None — small enough as written.]
 
-## UI/UX
-- **Mockups:** [link to Figma]
-- **Accessibility:** [keyboard nav / screen reader / color contrast]
-- **Responsive:** [mobile / tablet / desktop]
+## Open Questions
 
-## INVEST Check
-- [ ] Independent — could it ship by itself?
-- [ ] Negotiable — is the approach still up for debate?
-- [ ] Valuable — does a real user benefit?
-- [ ] Estimable — can the team put a number on it?
-- [ ] Small — does it fit in one sprint?
-- [ ] Testable — can someone verify each criterion?
+- [Question — owner — decision needed before implementation, or: None.]
+
+## Readiness Check
+
+- [ ] The role is concrete enough to interview or observe.
+- [ ] The benefit explains why the outcome matters.
+- [ ] Every acceptance criterion can be verified without reading the implementation.
+- [ ] At least one negative, permission, failure, or boundary path is covered.
+- [ ] Scope exclusions are explicit.
+- [ ] The slice can ship user-visible or consumer-visible value without waiting for the rest of the epic.
+- [ ] Implementation choices are linked as notes, not embedded in the story statement.

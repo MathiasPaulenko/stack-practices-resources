@@ -1,0 +1,15 @@
+examples\bad-story-mini-spec.md: FAIL (3/10)
+role: user
+goal: I want the system to use Firebase Cloud Messaging and create a notification_log table
+benefit: that notifications work.
+[missing] role_is_specific: The role names a concrete user or consumer
+[missing] goal_is_outcome: The goal is an outcome, not an implementation task
+[ok] benefit_is_explicit: The story explains why the outcome matters
+[ok] confirmation_present: Acceptance criteria or confirmation is present
+[missing] criterion_is_testable: At least one criterion is observable or measurable
+[missing] negative_or_edge_path_present: A negative, error, boundary, or permission path is considered
+[missing] nonfunctional_constraint_addressed: Relevant non-functional constraints are stated or marked absent
+[missing] scope_boundary_present: The story has an explicit scope boundary
+[ok] placeholders_replaced: Template placeholders have been replaced
+[missing] implementation_details_stay_out: Implementation details stay out of the story statement
+
