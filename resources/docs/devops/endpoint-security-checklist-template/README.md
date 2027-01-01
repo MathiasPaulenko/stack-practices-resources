@@ -22,6 +22,8 @@ validate_queries.py               — schema validator (stdlib python, no depend
 build_platform_matrix.py          — generates the verification matrix from the specs
 run_osquery_file.py               — executes a query file through osqueryi, transcripts
 run-evidence.sh                   — regenerates every evidence file in one session
+linux-lab/Dockerfile              — pinned ubuntu:24.04 + osquery 5.24.1 image
+linux-lab/run-linux-lab.sh        — runs both query files on a real linux kernel
 osquery-endpoint-matrix.json      — generated dataset: which controls verify where
 specs/osquery-5.24.1/             — pinned osquery 5.24.1 table specifications
 intune-compliance.ps1             — Intune/Graph compliance pull (parser-checked)
@@ -46,13 +48,19 @@ python run_osquery_file.py queries/endpoint-compliance.sql --osqueryi=/path/to/o
 
 # 4. Regenerate all evidence transcripts in one session
 bash run-evidence.sh /path/to/osqueryi
+
+# 5. Run both query files on a real linux kernel (docker required)
+bash linux-lab/run-linux-lab.sh
+
+# 6. Re-record the terminal video — needs bash, python, osqueryi on PATH and vhs
+vhs evidence/endpoint-verification.tape
 ```
 
 ## Verification status, honestly
 
 | Artifact | Status |
 | --- | --- |
-| osquery queries | Executed on osqueryi 5.24.1 / Windows 11 (transcripts in `evidence/`); macOS/Linux-only queries schema-validated, not executed here |
+| osquery queries | Executed on osqueryi 5.24.1 / Windows 11 (transcripts in `evidence/`); posix-tagged queries also executed on a real linux kernel via the pinned container (`linux-lab/`, transcript in `evidence/linux-container-run.txt`); the macOS-only table (`alf`) is schema-validated, not executed — no macOS host in the lab |
 | ssh-passphrase-audit.sh | Executed against fixture keys — flags exactly the unprotected one |
 | intune-compliance.ps1 | PowerShell parser clean; validated against the Graph v1.0 managedDevice reference; not run against a live tenant |
 | jamf-filevault-inventory.sh | Validated against the Jamf Pro API v4 OpenAPI definition (excerpt pinned in `evidence/`); not run against a live server |

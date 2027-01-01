@@ -1,0 +1,74 @@
+# linux container run transcript
+# image: ubuntu:24.04 + osquery 5.24.1-1.linux_amd64.deb (pinned in linux-lab/Dockerfile)
+# rows describe the container's view: its PID namespace and the docker VM's /sys
+
+## part 1: the legacy file on a real linux kernel
+
+# osquery run transcript
+# file: legacy-queries-2026.sql
+# binary: osqueryi version 5.24.1
+# host platform: Linux 6.18.58.1-microsoft-standard-WSL2 (x86_64)
+# captured: 2027-01-01 09:31 UTC
+
+## statement 1 [untagged] — SELECT si.hostname, de.name AS disk, de.encrypted FROM disk_encryption de JOIN system_info si ON si....
+[
+
+]
+
+## statement 2 [untagged] — SELECT si.hostname, alf.global_state FROM alf JOIN system_info si ON si.uuid = alf.uuid WHERE alf.gl...
+[
+
+]
+Error: no such table: alf
+
+## statement 3 [untagged] — SELECT DISTINCT si.hostname FROM system_info si WHERE si.hostname NOT IN ( SELECT DISTINCT si2.hostn...
+[
+
+]
+Error: no such column: p.uuid
+
+## statement 4 [untagged] — SELECT si.hostname, u.vendor, u.product, u.serial_number FROM usb_devices u JOIN system_info si ON s...
+[
+
+]
+Error: no such column: u.product
+
+# done: 4 statements, 3 with errors
+
+## part 2: the corrected file on a real linux kernel
+
+# osquery run transcript
+# file: endpoint-compliance.sql
+# binary: osqueryi version 5.24.1
+# host platform: Linux 6.18.58.1-microsoft-standard-WSL2 (x86_64)
+# captured: 2027-01-01 09:31 UTC
+
+## statement 1 [windows] — SELECT drive_letter, conversion_status, protection_status, encryption_method, percentage_encrypted F...
+(skipped — tagged for ['windows'], this host is linux)
+
+## statement 2 [macos+linux] — SELECT m.path, m.device, de.encryption_status FROM mounts m JOIN disk_encryption de ON de.name = m.d...
+[
+
+]
+
+## statement 3 [macos] — SELECT global_state, stealth_enabled FROM alf
+(skipped — tagged for ['macos'], this host is linux)
+
+## statement 4 [all] — SELECT name, pid FROM processes WHERE name LIKE '%csagent%' OR name LIKE '%SentinelAgent%' OR name L...
+[
+
+]
+
+## statement 5 [macos+linux] — SELECT vendor, model, serial FROM usb_devices WHERE removable = 1
+[
+
+]
+
+## statement 6 [all] — SELECT name, version, build, platform FROM os_version
+[
+  {"build":"","name":"Ubuntu","platform":"ubuntu","version":"24.04.5 LTS (Noble Numbat)"}
+]
+
+# done: 6 statements, 0 with errors
+
+container exit code: 0

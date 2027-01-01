@@ -1,10 +1,13 @@
 # Evidence methodology
 
-Everything in this directory comes from one capture session run by
-`run-evidence.sh` at the companion root. Regenerate with:
+The transcripts come from one capture session run by `run-evidence.sh` at the
+companion root; the linux transcript and the terminal video have their own
+generators. Regenerate with:
 
 ```bash
-bash run-evidence.sh /path/to/osqueryi   # osqueryi 5.24.1
+bash run-evidence.sh /path/to/osqueryi   # windows transcripts — osqueryi 5.24.1
+bash linux-lab/run-linux-lab.sh          # linux transcript — needs docker
+vhs evidence/endpoint-verification.tape  # terminal video — needs vhs + osqueryi on PATH
 ```
 
 ## What each file is
@@ -17,6 +20,9 @@ bash run-evidence.sh /path/to/osqueryi   # osqueryi 5.24.1
 | `ssh-passphrase-audit-fixture.txt` | The SSH audit script flags exactly the fixture key without a passphrase and not the protected one. |
 | `intune-powershell-parse.txt` | `intune-compliance.ps1` parses with zero errors. Syntax-level only — the script is not executed (no tenant available). |
 | `jamf-v4-openapi-excerpt.json` | Pinned excerpt of the Jamf Pro API v4 OpenAPI definition for `GET /v4/computers-inventory`, fetched 2027-01-01 from developer.jamf.com — the source the Jamf script was validated against. Shows `diskEncryption.fileVault2Enabled` in the response schema. |
+| `linux-container-run.txt` | Both query files executed inside the pinned ubuntu:24.04 + osquery 5.24.1 container (`linux-lab/`). The legacy encryption query returns zero rows with no error — the silent failure mode — while the other three error differently than on Windows; every posix-tagged corrected query runs clean and `os_version` returns real rows. |
+| `endpoint-verification.tape` | The VHS tape that records the terminal video: validator failing the legacy file, passing the corrected one, and osqueryi executing both live. Every command in it executes for real. |
+| `endpoint-verification.mp4` | 27-second terminal recording produced by the tape above — the same video embedded in the page. |
 
 ## Environment of the canonical capture
 
@@ -28,10 +34,11 @@ bash run-evidence.sh /path/to/osqueryi   # osqueryi 5.24.1
 
 ## What is NOT claimed
 
-- macOS- and Linux-only queries (`mounts`/`disk_encryption`, `alf`,
-  `usb_devices`) are schema-validated against the pinned 5.24.1 specs but were
-  not executed here — no macOS or Linux host was available in the capture
-  session. Their verification status is labeled as such wherever they appear.
+- The macOS-only table (`alf`) is schema-validated against the pinned 5.24.1
+  specs but not executed anywhere in this lab — there is no macOS host
+  available. posix-tagged queries do execute on a real linux kernel inside the
+  pinned container; rows there describe the container's view (its PID
+  namespace and the docker VM's `/sys`), not a bare-metal fleet device.
 - The Intune and Jamf scripts are validated against the current API references
   (Microsoft Graph v1.0 managedDevice, Jamf Pro API v4 OpenAPI) but were not
   run against live systems.

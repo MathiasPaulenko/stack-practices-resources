@@ -24,6 +24,8 @@ validate_queries.py               — validador de esquema (python stdlib, sin d
 build_platform_matrix.py          — genera la matriz de verificación desde los specs
 run_osquery_file.py               — ejecuta un archivo de consultas en osqueryi, transcripciones
 run-evidence.sh                   — regenera toda la evidencia en una sola sesión
+linux-lab/Dockerfile              — imagen pineada ubuntu:24.04 + osquery 5.24.1
+linux-lab/run-linux-lab.sh        — ejecuta ambos archivos de consultas en un kernel linux real
 osquery-endpoint-matrix.json      — dataset generado: qué controles se verifican dónde
 specs/osquery-5.24.1/             — especificaciones de tablas osquery 5.24.1 pineadas
 intune-compliance.ps1             — extracción de cumplimiento Intune/Graph (sintaxis comprobada)
@@ -48,13 +50,19 @@ python run_osquery_file.py queries/endpoint-compliance.sql --osqueryi=/path/to/o
 
 # 4. Regenera todas las transcripciones de evidencia en una sesión
 bash run-evidence.sh /path/to/osqueryi
+
+# 5. Ejecuta ambos archivos de consultas en un kernel linux real (requiere docker)
+bash linux-lab/run-linux-lab.sh
+
+# 6. Regraba el vídeo de terminal — necesita bash, python, osqueryi en PATH y vhs
+vhs evidence/endpoint-verification.tape
 ```
 
 ## Estado de verificación, con honestidad
 
 | Artefacto | Estado |
 | --- | --- |
-| Consultas osquery | Ejecutadas en osqueryi 5.24.1 / Windows 11 (transcripciones en `evidence/`); las consultas solo-macOS/Linux validadas contra esquema, no ejecutadas aquí |
+| Consultas osquery | Ejecutadas en osqueryi 5.24.1 / Windows 11 (transcripciones en `evidence/`); las consultas posix también ejecutadas en un kernel linux real mediante el contenedor pineado (`linux-lab/`, transcripción en `evidence/linux-container-run.txt`); la tabla solo-macOS (`alf`) está validada contra esquema pero no ejecutada — no hay host macOS en el lab |
 | ssh-passphrase-audit.sh | Ejecutado contra claves fixture — marca exactamente la desprotegida |
 | intune-compliance.ps1 | Parser de PowerShell limpio; validado contra la referencia managedDevice de Graph v1.0; no ejecutado contra un tenant real |
 | jamf-filevault-inventory.sh | Validado contra la definición OpenAPI de Jamf Pro API v4 (extracto pineado en `evidence/`); no ejecutado contra un servidor real |

@@ -11,7 +11,17 @@
     "https://stackpractices.com/es/docs/endpoint-security-checklist-template/"
   ],
   "language": "multi",
-  "tags": ["endpoint-security", "hardening", "mdm", "edr", "osquery", "intune", "jamf", "compliance", "checklist"],
+  "tags": [
+    "endpoint-security",
+    "hardening",
+    "mdm",
+    "edr",
+    "osquery",
+    "intune",
+    "jamf",
+    "compliance",
+    "checklist"
+  ],
   "files": [
     "checklist.md",
     "queries/endpoint-compliance.sql",
@@ -20,6 +30,8 @@
     "build_platform_matrix.py",
     "run_osquery_file.py",
     "run-evidence.sh",
+    "linux-lab/Dockerfile",
+    "linux-lab/run-linux-lab.sh",
     "osquery-endpoint-matrix.json",
     "specs/osquery-5.24.1/",
     "intune-compliance.ps1",
@@ -28,10 +40,13 @@
     "evidence/README.md",
     "evidence/legacy-queries-on-windows.txt",
     "evidence/corrected-queries-on-windows.txt",
+    "evidence/linux-container-run.txt",
     "evidence/validator-report.txt",
     "evidence/ssh-passphrase-audit-fixture.txt",
     "evidence/intune-powershell-parse.txt",
     "evidence/jamf-v4-openapi-excerpt.json",
+    "evidence/endpoint-verification.tape",
+    "evidence/endpoint-verification.mp4",
     "README.md",
     "README.es.md"
   ]
