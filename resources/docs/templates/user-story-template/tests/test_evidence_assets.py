@@ -53,7 +53,8 @@ class EvidenceAssetsTest(unittest.TestCase):
                 font_sizes = [int(size) for size in re.findall(r'font-size="(\d+)"', text)]
                 if "mobile" in name:
                     self.assertIn('height="740"', text)
-                    self.assertGreaterEqual(min(font_sizes), 12)
+                    self.assertIn('width="430"', text)
+                    self.assertGreaterEqual(min(font_sizes), 14)
                 else:
                     self.assertGreaterEqual(min(font_sizes), 14)
 

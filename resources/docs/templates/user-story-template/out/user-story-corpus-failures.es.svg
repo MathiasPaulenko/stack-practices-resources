@@ -3,48 +3,48 @@
 <desc id="desc">Tasas de ausencia en 40 issues públicos de GitHub con formato de historia de usuario: 10 por repositorio, espaciados uniformemente dentro de ventanas fijas. Repositorios: 18F/cic-site, 18F/dol-whd-14c, mdn/sprints y alphagov/govuk-infrastructure. Las tres líneas canónicas suelen estar presentes. Alcance y caminos de borde son las ausencias consistentes; la testabilidad varía.</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24.0" y="34.0" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#172554">Lo que las historias públicas de usuario omiten</text>
-<text x="24.0" y="59.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#475569">Tasas de ausencia en 40 issues públicos de GitHub con formato de historia de usuario: 10 por repositorio, espaciados uniformemente dentro de ventanas fijas.</text>
-<text x="24.0" y="77.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#475569">Repositorios: 18F/cic-site, 18F/dol-whd-14c, mdn/sprints y alphagov/govuk-infrastructure.</text>
-<text x="24.0" y="112.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#64748b">Porcentaje de historias de la muestra sin el campo</text>
+<text x="24.0" y="59.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#475569">Tasas de ausencia en 40 issues públicos de GitHub con formato de historia de usuario: 10 por repositorio, espaciados uniformemente dentro de ventanas fijas.</text>
+<text x="24.0" y="77.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#475569">Repositorios: 18F/cic-site, 18F/dol-whd-14c, mdn/sprints y alphagov/govuk-infrastructure.</text>
+<text x="24.0" y="112.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#64748b">Porcentaje de historias de la muestra sin el campo</text>
 <rect x="10" y="126" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="158.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Límite de alcance</text>
-<text x="24.0" y="175.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Sin límite de alcance explícito</text>
+<text x="24.0" y="175.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Sin límite de alcance explícito</text>
 <rect x="360" y="147" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="147" width="610.0" height="18" rx="4" fill="#b91c1c"/>
-<text x="980.0" y="161.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">100%</text>
+<text x="980.0" y="161.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">100%</text>
 <text x="24.0" y="216.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Camino negativo/borde</text>
-<text x="24.0" y="233.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Sin camino negativo, de fallo o borde</text>
+<text x="24.0" y="233.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Sin camino negativo, de fallo o borde</text>
 <rect x="360" y="205" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="205" width="488.0" height="18" rx="4" fill="#b91c1c"/>
-<text x="980.0" y="219.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">80%</text>
+<text x="980.0" y="219.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">80%</text>
 <rect x="10" y="242" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="274.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Restricción no funcional</text>
-<text x="24.0" y="291.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Sin restricción ni ausencia explícita</text>
+<text x="24.0" y="291.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Sin restricción ni ausencia explícita</text>
 <rect x="360" y="263" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="263" width="427.0" height="18" rx="4" fill="#b91c1c"/>
-<text x="980.0" y="277.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">70%</text>
+<text x="980.0" y="277.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">70%</text>
 <text x="24.0" y="332.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Criterio testeable</text>
-<text x="24.0" y="349.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Sin criterio observable o medible</text>
+<text x="24.0" y="349.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Sin criterio observable o medible</text>
 <rect x="360" y="321" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="321" width="259.2" height="18" rx="4" fill="#d97706"/>
-<text x="980.0" y="335.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">42,5%</text>
+<text x="980.0" y="335.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">42,5%</text>
 <rect x="10" y="358" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="390.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Criterios de aceptación</text>
-<text x="24.0" y="407.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Sin criterios de aceptación detectados</text>
+<text x="24.0" y="407.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Sin criterios de aceptación detectados</text>
 <rect x="360" y="379" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="379" width="152.5" height="18" rx="4" fill="#2563eb"/>
-<text x="980.0" y="393.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">25%</text>
-<text x="24.0" y="448.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Quedan placeholders</text>
-<text x="24.0" y="465.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Placeholders de plantilla sin resolver</text>
+<text x="980.0" y="393.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">25%</text>
+<text x="24.0" y="448.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Placeholders sin resolver</text>
+<text x="24.0" y="465.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Placeholders de plantilla sin resolver</text>
 <rect x="360" y="437" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="437" width="106.8" height="18" rx="4" fill="#2563eb"/>
-<text x="980.0" y="451.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">17,5%</text>
+<text x="980.0" y="451.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">17,5%</text>
 <rect x="10" y="474" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="506.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Implementación en el enunciado</text>
-<text x="24.0" y="523.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Implementación dentro del enunciado</text>
+<text x="24.0" y="523.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Implementación dentro del enunciado</text>
 <rect x="360" y="495" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="495" width="61.0" height="18" rx="4" fill="#2563eb"/>
-<text x="980.0" y="509.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">10%</text>
-<text x="24.0" y="602.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#475569">Las tres líneas canónicas suelen estar presentes. Alcance y caminos de borde son las ausencias consistentes; la testabilidad varía.</text>
-<text x="24.0" y="636.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Fuente: public-user-stories.csv; detección heurística; extracción: 2027-01-01</text>
+<text x="980.0" y="509.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">10%</text>
+<text x="24.0" y="602.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#475569">Las tres líneas canónicas suelen estar presentes. Alcance y caminos de borde son las ausencias consistentes; la testabilidad varía.</text>
+<text x="24.0" y="636.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Fuente: public-user-stories.csv; detección heurística; extracción: 2027-01-01</text>
 </svg>

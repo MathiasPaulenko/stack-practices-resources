@@ -3,48 +3,48 @@
 <desc id="desc">Failure rates across 40 public GitHub issues using a user-story format: 10 per repository, evenly spaced within fixed creation windows. Repositories: 18F/cic-site, 18F/dol-whd-14c, mdn/sprints, and alphagov/govuk-infrastructure. The canonical three lines are usually present. Scope and edge paths are the consistent gaps; testability is inconsistent.</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24.0" y="34.0" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#172554">What public user stories leave out</text>
-<text x="24.0" y="59.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#475569">Failure rates across 40 public GitHub issues using a user-story format: 10 per repository, evenly spaced within fixed creation windows.</text>
-<text x="24.0" y="77.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#475569">Repositories: 18F/cic-site, 18F/dol-whd-14c, mdn/sprints, and alphagov/govuk-infrastructure.</text>
-<text x="24.0" y="112.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#64748b">Share of sampled stories missing the field</text>
+<text x="24.0" y="59.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#475569">Failure rates across 40 public GitHub issues using a user-story format: 10 per repository, evenly spaced within fixed creation windows.</text>
+<text x="24.0" y="77.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#475569">Repositories: 18F/cic-site, 18F/dol-whd-14c, mdn/sprints, and alphagov/govuk-infrastructure.</text>
+<text x="24.0" y="112.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#64748b">Share of sampled stories missing the field</text>
 <rect x="10" y="126" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="158.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Scope boundary</text>
-<text x="24.0" y="175.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">No explicit scope boundary</text>
+<text x="24.0" y="175.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">No explicit scope boundary</text>
 <rect x="360" y="147" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="147" width="610.0" height="18" rx="4" fill="#b91c1c"/>
-<text x="980.0" y="161.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">100%</text>
+<text x="980.0" y="161.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">100%</text>
 <text x="24.0" y="216.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Negative/edge path</text>
-<text x="24.0" y="233.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">No failure, permission, or edge path</text>
+<text x="24.0" y="233.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">No failure, permission, or edge path</text>
 <rect x="360" y="205" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="205" width="488.0" height="18" rx="4" fill="#b91c1c"/>
-<text x="980.0" y="219.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">80%</text>
+<text x="980.0" y="219.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">80%</text>
 <rect x="10" y="242" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="274.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Non-functional constraint</text>
-<text x="24.0" y="291.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">No relevant constraint or explicit none</text>
+<text x="24.0" y="291.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">No relevant constraint or explicit none</text>
 <rect x="360" y="263" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="263" width="427.0" height="18" rx="4" fill="#b91c1c"/>
-<text x="980.0" y="277.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">70%</text>
+<text x="980.0" y="277.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">70%</text>
 <text x="24.0" y="332.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Testable criterion</text>
-<text x="24.0" y="349.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">No observable or measurable criterion</text>
+<text x="24.0" y="349.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">No observable or measurable criterion</text>
 <rect x="360" y="321" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="321" width="259.2" height="18" rx="4" fill="#d97706"/>
-<text x="980.0" y="335.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">42.5%</text>
+<text x="980.0" y="335.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">42.5%</text>
 <rect x="10" y="358" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="390.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Acceptance criteria</text>
-<text x="24.0" y="407.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">No acceptance criteria detected</text>
+<text x="24.0" y="407.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">No acceptance criteria detected</text>
 <rect x="360" y="379" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="379" width="152.5" height="18" rx="4" fill="#2563eb"/>
-<text x="980.0" y="393.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">25%</text>
+<text x="980.0" y="393.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">25%</text>
 <text x="24.0" y="448.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Placeholders remain</text>
-<text x="24.0" y="465.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Unresolved template placeholders</text>
+<text x="24.0" y="465.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Unresolved template placeholders</text>
 <rect x="360" y="437" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="437" width="106.8" height="18" rx="4" fill="#2563eb"/>
-<text x="980.0" y="451.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">17.5%</text>
+<text x="980.0" y="451.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">17.5%</text>
 <rect x="10" y="474" width="1100" height="50" rx="5" fill="#f8fafc"/>
 <text x="24.0" y="506.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Implementation in statement</text>
-<text x="24.0" y="523.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Implementation detail in the statement</text>
+<text x="24.0" y="523.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Implementation detail in the statement</text>
 <rect x="360" y="495" width="610" height="18" rx="4" fill="#e2e8f0"/>
 <rect x="360" y="495" width="61.0" height="18" rx="4" fill="#2563eb"/>
-<text x="980.0" y="509.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">10%</text>
-<text x="24.0" y="602.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#475569">The canonical three lines are usually present. Scope and edge paths are the consistent gaps; testability is inconsistent.</text>
-<text x="24.0" y="636.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">Source: public-user-stories.csv; heuristic detection; extracted 2027-01-01</text>
+<text x="980.0" y="509.0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">10%</text>
+<text x="24.0" y="602.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#475569">The canonical three lines are usually present. Scope and edge paths are the consistent gaps; testability is inconsistent.</text>
+<text x="24.0" y="636.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Source: public-user-stories.csv; heuristic detection; extracted 2027-01-01</text>
 </svg>

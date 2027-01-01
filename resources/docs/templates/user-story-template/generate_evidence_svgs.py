@@ -15,7 +15,7 @@ FIELDS = [
     ("nonfunctional_constraint_addressed", "No relevant constraint or explicit none", "Sin restricción ni ausencia explícita", "Non-functional constraint", "Restricción no funcional"),
     ("criterion_is_testable", "No observable or measurable criterion", "Sin criterio observable o medible", "Testable criterion", "Criterio testeable"),
     ("confirmation_present", "No acceptance criteria detected", "Sin criterios de aceptación detectados", "Acceptance criteria", "Criterios de aceptación"),
-    ("placeholders_replaced", "Unresolved template placeholders", "Placeholders de plantilla sin resolver", "Placeholders remain", "Quedan placeholders"),
+    ("placeholders_replaced", "Unresolved template placeholders", "Placeholders de plantilla sin resolver", "Placeholders remain", "Placeholders sin resolver"),
     ("implementation_details_stay_out", "Implementation detail in the statement", "Implementación dentro del enunciado", "Implementation in statement", "Implementación en el enunciado"),
 ]
 
@@ -51,7 +51,7 @@ TEXT = {
             "espaciados uniformemente dentro de ventanas fijas.",
         ],
         "note": "Las tres líneas canónicas suelen estar presentes. Alcance y caminos de borde son las ausencias consistentes; la testabilidad varía.",
-        "note_mobile": ["Las tres líneas canónicas suelen aparecer.", "Alcance y caminos de borde son las ausencias consistentes."],
+        "note_mobile": ["Las tres líneas canónicas suelen aparecer.", "Alcance y caminos de borde son las brechas constantes."],
         "source": "Fuente: public-user-stories.csv; detección heurística; extracción: {date}",
         "source_mobile": "Fuente: public-user-stories.csv; heurística; {date}",
         "legend": "Porcentaje de historias de la muestra sin el campo",
@@ -101,13 +101,13 @@ def evidence_svg(rows: list[dict[str, str]], extracted_at: str, lang: str, mobil
     rates = missing_rates(rows)
     t = TEXT[lang]
     if mobile:
-        width, height = 390, 740
-        left, max_bar, row_gap = 24, 235, 68
-        title_size, subtitle_size, label_size = 20, 12, 13
+        width, height = 430, 740
+        left, max_bar, row_gap = 24, 280, 68
+        title_size, subtitle_size, label_size = 24, 14, 15
     else:
         width, height = 1120, 650
         left, max_bar, row_gap = 360, 610, 58
-        title_size, subtitle_size, label_size = 22, 14, 16
+        title_size, subtitle_size, label_size = 22, 15, 16
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
@@ -128,7 +128,7 @@ def evidence_svg(rows: list[dict[str, str]], extracted_at: str, lang: str, mobil
             parts.append(svg_text(24, 59 + index * 18, line, subtitle_size, "#475569"))
         chart_start = 150
 
-    parts.append(svg_text(24, chart_start - 38, t["legend"], 12 if mobile else 14, "#64748b", 600))
+    parts.append(svg_text(24, chart_start - 38, t["legend"], 14 if mobile else 15, "#64748b", 600))
     for index, (key, en_label, es_label, short_en, short_es) in enumerate(FIELDS):
         y = chart_start + index * row_gap
         label = short_es if lang == "es" else short_en
@@ -144,24 +144,24 @@ def evidence_svg(rows: list[dict[str, str]], extracted_at: str, lang: str, mobil
             bar_x = 24
         else:
             parts.append(svg_text(24, y + 8, label, label_size, "#0f172a", 700))
-            parts.append(svg_text(24, y + 25, full_label, 14, "#64748b"))
+            parts.append(svg_text(24, y + 25, full_label, 15, "#64748b"))
             bar_y = y - 3
             bar_x = left
         bar_width = max(2, rate * max_bar)
         parts.append(f'<rect x="{bar_x}" y="{bar_y}" width="{max_bar}" height="18" rx="4" fill="#e2e8f0"/>')
         parts.append(f'<rect x="{bar_x}" y="{bar_y}" width="{bar_width:.1f}" height="18" rx="4" fill="{color}"/>')
-        parts.append(svg_text(bar_x + max_bar + 10, bar_y + 14, pct, 12 if mobile else 15, "#334155", 700))
+        parts.append(svg_text(bar_x + max_bar + 10, bar_y + 14, pct, 14 if mobile else 16, "#334155", 700))
 
     footer_y = height - (72 if mobile else 48)
     if mobile:
         for index, line in enumerate(t["note_mobile"]):
-            parts.append(svg_text(24, footer_y + index * 15, line, 12, "#475569", 600))
+            parts.append(svg_text(24, footer_y + index * 15, line, 14, "#475569", 600))
         source_lines = mobile_source_lines(t["source_mobile"].format(date=extracted_at))
-        parts.append(svg_text(24, height - 30, source_lines[0], 12, "#64748b"))
-        parts.append(svg_text(24, height - 12, source_lines[1], 12, "#64748b"))
+        parts.append(svg_text(24, height - 30, source_lines[0], 14, "#64748b"))
+        parts.append(svg_text(24, height - 12, source_lines[1], 14, "#64748b"))
     else:
-        parts.append(svg_text(24, footer_y, t["note"], 14, "#475569", 600))
-        parts.append(svg_text(24, height - 14, t["source"].format(date=extracted_at), 14, "#64748b"))
+        parts.append(svg_text(24, footer_y, t["note"], 15, "#475569", 600))
+        parts.append(svg_text(24, height - 14, t["source"].format(date=extracted_at), 15, "#64748b"))
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
