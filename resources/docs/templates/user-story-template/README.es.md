@@ -42,8 +42,9 @@ La unidad útil no son solo las tres líneas de la historia. Es el bucle de prep
 | `dataset/public-user-stories.csv` | Dataset por filas: 40 historias públicas, 10 por repositorio. |
 | `dataset/summary.json` | Tasas agregadas de campos y ausencias, conteos de escaneo, ventanas y fecha de extracción. |
 | `dataset/README.md` | Método de muestreo y caveats. Léelo antes de citar porcentajes. |
-| `generate_evidence_svgs.py` | Genera los SVG de tasas de ausencia del corpus usados en el artículo a partir del CSV y el resumen. |
-| `out/user-story-corpus-failures*.svg` | Gráficos de evidencia en inglés/español, escritorio/móvil. |
+| `generate_evidence_svgs.py` | Genera los SVG de tasas de ausencia del corpus y de puntuaciones de preparación usados en el artículo a partir del CSV y el resumen. |
+| `out/user-story-corpus-failures*.svg` | Gráficos en inglés/español, escritorio/móvil, para tasas de ausencia. |
+| `out/user-story-readiness-scores*.svg` | Gráficos en inglés/español, escritorio/móvil, con la puntuación estructural de cada issue muestreada, medias por repositorio y el umbral de 8/10. |
 
 ## Inicio rápido
 

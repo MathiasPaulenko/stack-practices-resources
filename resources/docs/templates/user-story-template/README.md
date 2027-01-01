@@ -42,8 +42,9 @@ The useful unit is not just the three-line story. It is the readiness loop: writ
 | `dataset/public-user-stories.csv` | Row-level dataset: 40 public stories, 10 per repository. |
 | `dataset/summary.json` | Aggregate field and failure rates, scan counts, windows, and extraction date. |
 | `dataset/README.md` | Sampling method and caveats. Read it before quoting percentages. |
-| `generate_evidence_svgs.py` | Generates the corpus failure-rate SVGs used in the article from the CSV and summary. |
-| `out/user-story-corpus-failures*.svg` | Generated desktop/mobile English/Spanish evidence graphics. |
+| `generate_evidence_svgs.py` | Generates the corpus failure-rate and readiness-score SVGs used in the article from the CSV and summary. |
+| `out/user-story-corpus-failures*.svg` | Generated desktop/mobile English/Spanish graphics for omission rates. |
+| `out/user-story-readiness-scores*.svg` | Generated desktop/mobile English/Spanish graphics showing each sampled issue's structural lint score, repository means, and the 8/10 threshold. |
 
 ## Quick start
 

@@ -23,6 +23,7 @@ The fixed windows are in `collect_user_story_dataset.py`. The selection is deter
 - `negative_or_edge_path_present` inspects the acceptance section when one is detected, and the whole issue otherwise. It does not count a readiness checklist merely claiming that edge cases are covered.
 - `nonfunctional_constraint_addressed` accepts explicit non-functional language, an explicitly bounded time budget, or an explicit `None`/equivalent in the constraints section.
 - `implementation_details_stay_out` only inspects the extracted story statement for implementation terms. It does not object to technical details elsewhere in the issue.
+- `story_score` is the sum of the same ten transparent checks used by `story_lint.py`. It measures structural completeness, not user value, implementation quality, or whether the team made the right product decision.
 
 ## Regenerate
 

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img" aria-labelledby="title desc">
+<title id="title">Few public stories reached readiness</title>
+<desc id="desc">Structural lint score across the same 40 public issues. Each point is one issue; diamonds show repository means; the dashed line is the 8/10 passing threshold. Median 6/10; 5 of 40 passed the full lint check. No story reached 10/10. This is a structural heuristic, not a quality ranking.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#172554">Few public stories reached readiness</text>
+<text x="24.0" y="59.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#475569">Structural lint score across the same 40 public issues. Each point is one issue; diamonds show repository means; the</text>
+<text x="24.0" y="77.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#475569">dashed line is the 8/10 passing threshold.</text>
+<line x1="875.2" y1="121" x2="903.2" y2="121" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="911.2" y="126.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#b91c1c">passing threshold: 8/10</text>
+<line x1="304.0" y1="146" x2="304.0" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="300.0" y="490.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">0</text>
+<line x1="446.8" y1="146" x2="446.8" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="442.8" y="490.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">2</text>
+<line x1="589.6" y1="146" x2="589.6" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="585.6" y="490.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">4</text>
+<line x1="732.4" y1="146" x2="732.4" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="728.4" y="490.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">6</text>
+<line x1="875.2" y1="146" x2="875.2" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="871.2" y="490.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">8</text>
+<line x1="1018.0" y1="146" x2="1018.0" y2="468" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1010.0" y="490.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">10</text>
+<text x="603.0" y="512.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#475569">story_lint structural score</text>
+<rect x="12" y="145" width="1096" height="67" rx="6" fill="#f8fafc"/>
+<text x="22.0" y="172.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a">cic-site</text>
+<text x="22.0" y="190.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">mean 5.6</text>
+<circle cx="589.6" cy="176.0" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="159.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="170.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="181.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="192.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="165.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="176.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="187.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="170.5" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="181.5" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="703.8,166 713.8,176 703.8,186 693.8,176" fill="#172554" stroke="#ffffff" stroke-width="1.5"/>
+<text x="22.0" y="252.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a">dol-whd-14c</text>
+<text x="22.0" y="270.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">mean 5.6</text>
+<circle cx="589.6" cy="256.0" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="239.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="250.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="261.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="272.5" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="245.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="256.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="267.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="250.5" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="261.5" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="703.8,246 713.8,256 703.8,266 693.8,256" fill="#172554" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="12" y="305" width="1096" height="67" rx="6" fill="#f8fafc"/>
+<text x="22.0" y="332.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a">mdn/sprints</text>
+<text x="22.0" y="350.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">mean 6.4</text>
+<circle cx="661.0" cy="325.0" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="336.0" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="661.0" cy="347.0" r="6" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="732.4" cy="336.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="314.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="325.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="336.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="347.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="358.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="875.2" cy="336.0" r="6" fill="#2563eb" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="761.0,326 771.0,336 761.0,346 751.0,336" fill="#172554" stroke="#ffffff" stroke-width="1.5"/>
+<text x="22.0" y="412.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#0f172a">govuk-infra</text>
+<text x="22.0" y="430.0" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#64748b">mean 7.5</text>
+<circle cx="732.4" cy="416.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="394.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="405.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="416.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="427.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="803.8" cy="438.0" r="6" fill="#d97706" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="875.2" cy="410.5" r="6" fill="#2563eb" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="875.2" cy="421.5" r="6" fill="#2563eb" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="946.6" cy="410.5" r="6" fill="#2563eb" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="946.6" cy="421.5" r="6" fill="#2563eb" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="839.5,406 849.5,416 839.5,426 829.5,416" fill="#172554" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="875.2" y1="142" x2="875.2" y2="468" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="24.0" y="538.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#475569">Median 6/10; 5 of 40 passed the full lint check. No story reached 10/10. This is a structural heuristic, not a quality</text>
+<text x="24.0" y="555.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#475569">ranking.</text>
+<text x="24.0" y="586.0" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="#64748b">Source: story_score in public-user-stories.csv; extracted 2027-01-01</text>
+</svg>

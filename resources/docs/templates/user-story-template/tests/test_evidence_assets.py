@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from collect_user_story_dataset import evenly_spaced
-from generate_evidence_svgs import format_percentage, missing_rates
+from generate_evidence_svgs import format_percentage, missing_rates, score_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,9 +54,35 @@ class EvidenceAssetsTest(unittest.TestCase):
                 if "mobile" in name:
                     self.assertIn('height="740"', text)
                     self.assertIn('width="430"', text)
-                    self.assertGreaterEqual(min(font_sizes), 14)
-                else:
-                    self.assertGreaterEqual(min(font_sizes), 14)
+                self.assertGreaterEqual(min(font_sizes), 14)
+
+    def test_readiness_score_svgs_embed_dataset_summary(self):
+        expected = [
+            "user-story-readiness-scores.svg",
+            "user-story-readiness-scores-mobile.svg",
+            "user-story-readiness-scores.es.svg",
+            "user-story-readiness-scores-mobile.es.svg",
+        ]
+        with (ROOT / "dataset/public-user-stories.csv").open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        summary = score_summary(rows)
+        self.assertEqual(summary["median"], 6)
+        self.assertEqual(summary["passing"], 5)
+        self.assertEqual(summary["maximum"], 9)
+        for name in expected:
+            with self.subTest(name=name):
+                path = ROOT / "out" / name
+                self.assertTrue(path.exists())
+                text = path.read_text(encoding="utf-8")
+                self.assertIn("<svg", text)
+                self.assertNotRegex(text, r"&[a-zA-Z]+;")
+                is_spanish = name.endswith(".es.svg")
+                self.assertIn("5 de 40" if is_spanish else "5 of 40", text)
+                self.assertIn('width="430"' if "mobile" in name else 'width="1120"', text)
+                self.assertIn('height="720"' if "mobile" in name else 'height="600"', text)
+                font_sizes = [int(size) for size in re.findall(r'font-size="(\d+)"', text)]
+                self.assertGreaterEqual(min(font_sizes), 14)
+                self.assertEqual(text.count('fill="#2563eb"'), 5)
 
 
 if __name__ == "__main__":
