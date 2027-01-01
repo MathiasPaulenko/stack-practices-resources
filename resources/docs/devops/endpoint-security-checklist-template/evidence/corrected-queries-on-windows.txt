@@ -2,29 +2,29 @@
 # file: endpoint-compliance.sql
 # binary: osqueryi.exe version 5.24.1
 # host platform: Windows 11 (AMD64)
-# captured: 2027-01-01 08:39 UTC
+# captured: 2027-01-01 08:58 UTC
 
-## statement 1 [windows] — SELECT drive_letter, conversion_status, protection_status, encryption_me...
+## statement 1 [windows] — SELECT drive_letter, conversion_status, protection_status, encryption_method, percentage_encrypted F...
 [
 
 ]
-W0101 16:39:57.385146 13808 bitlocker_info.cpp:111] Error retreiving information from WMI.
+W0101 16:59:00.271024 47912 bitlocker_info.cpp:111] Error retreiving information from WMI.
 
-## statement 2 [macos+linux] — SELECT m.path, m.device, de.encryption_status...
+## statement 2 [macos+linux] — SELECT m.path, m.device, de.encryption_status FROM mounts m JOIN disk_encryption de ON de.name = m.d...
 (skipped — tagged for ['linux', 'macos'], this host is windows)
 
-## statement 3 [macos] — SELECT global_state, stealth_enabled...
+## statement 3 [macos] — SELECT global_state, stealth_enabled FROM alf
 (skipped — tagged for ['macos'], this host is windows)
 
-## statement 4 [all] — SELECT name, pid...
+## statement 4 [all] — SELECT name, pid FROM processes WHERE name LIKE '%csagent%' OR name LIKE '%SentinelAgent%' OR name L...
 [
   {"name":"MsMpEng.exe","pid":"6428"}
 ]
 
-## statement 5 [macos+linux] — SELECT vendor, model, serial...
+## statement 5 [macos+linux] — SELECT vendor, model, serial FROM usb_devices WHERE removable = 1
 (skipped — tagged for ['linux', 'macos'], this host is windows)
 
-## statement 6 [all] — SELECT name, version, build, platform...
+## statement 6 [all] — SELECT name, version, build, platform FROM os_version
 [
   {"build":"26300","name":"Microsoft Windows 11 Pro","platform":"windows","version":"10.0.26300"}
 ]

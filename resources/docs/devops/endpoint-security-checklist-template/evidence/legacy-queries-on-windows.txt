@@ -2,27 +2,27 @@
 # file: legacy-queries-2026.sql
 # binary: osqueryi.exe version 5.24.1
 # host platform: Windows 11 (AMD64)
-# captured: 2027-01-01 08:39 UTC
+# captured: 2027-01-01 08:58 UTC
 
-## statement 1 [untagged] — SELECT...
+## statement 1 [untagged] — SELECT si.hostname, de.name AS disk, de.encrypted FROM disk_encryption de JOIN system_info si ON si....
 [
 
 ]
 Error: no such table: disk_encryption
 
-## statement 2 [untagged] — SELECT...
+## statement 2 [untagged] — SELECT si.hostname, alf.global_state FROM alf JOIN system_info si ON si.uuid = alf.uuid WHERE alf.gl...
 [
 
 ]
 Error: no such table: alf
 
-## statement 3 [untagged] — SELECT DISTINCT si.hostname...
+## statement 3 [untagged] — SELECT DISTINCT si.hostname FROM system_info si WHERE si.hostname NOT IN ( SELECT DISTINCT si2.hostn...
 [
 
 ]
 Error: no such column: p.uuid
 
-## statement 4 [untagged] — SELECT...
+## statement 4 [untagged] — SELECT si.hostname, u.vendor, u.product, u.serial_number FROM usb_devices u JOIN system_info si ON s...
 [
 
 ]

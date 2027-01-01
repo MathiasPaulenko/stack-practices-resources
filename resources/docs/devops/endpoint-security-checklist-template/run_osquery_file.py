@@ -68,8 +68,9 @@ def main() -> int:
     failures = 0
     for stmt in statements:
         label = stmt.label or "untagged"
-        first_line = stmt.sql.splitlines()[0][:72]
-        print(f"## statement {stmt.index} [{label}] — {first_line}...")
+        one_line = " ".join(stmt.sql.split())
+        summary = one_line if len(one_line) <= 100 else one_line[:100] + "..."
+        print(f"## statement {stmt.index} [{label}] — {summary}")
         if stmt.platforms and host_os and host_os not in stmt.platforms:
             print(f"(skipped — tagged for {sorted(stmt.platforms)}, this host is {host_os})")
             print()
