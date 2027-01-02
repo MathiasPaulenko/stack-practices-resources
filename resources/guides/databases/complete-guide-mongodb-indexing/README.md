@@ -43,6 +43,7 @@ MongoDB `8.0.40`, Docker server `29.10.1`, measured on `2027-01-02` with seed `2
 - The partial index was used only when the filter guaranteed `status: "active"`; the non-guaranteeing email-only query used `COLLSCAN`.
 - MongoDB rejected a compound multikey violation with error code `171`: `cannot index parallel arrays [categories] [tags]`.
 - Hiding `status_lookup` changed the plan from `FETCH -> IXSCAN` to `COLLSCAN`; unhiding restored the indexed plan.
+- TTL deletion lag measured `32.2` to `60.2` seconds across eight staggered expiry groups (median `46.2`s): every document waited for a sweeper pass instead of vanishing at its `expireAt`.
 - Indexed-field update throughput fell from `51,480` to `24,305` updates/s as secondary indexes increased from zero to six. Directional insert timings fell from `136,261` to `53,568` inserts/s, but low-index neighbors are noise-sensitive in this local harness. Index storage grew from `0.60` to `4.68` MB for the 100,000-document benchmark collection.
 
 These numbers are shape evidence from one local Docker run, not production capacity planning. The dataset, medians, rounds, caveats, and raw per-round rows are versioned under `outputs/`.
@@ -55,7 +56,7 @@ These numbers are shape evidence from one local Docker run, not production capac
 | `run_all.py` | One-command reproduction: lab, charts, summaries, pytest oracles |
 | `make_charts.py` | Localized desktop/mobile SVG charts derived only from measured outputs |
 | `summarize_outputs.py` | Compact text excerpts used inline in the guide |
-| `tests/test_output_contract.py` | Oracles for planner stages, coverage, partial behavior, multikey errors, hideIndex, datasets, and charts |
+| `tests/test_output_contract.py` | Oracles for planner stages, coverage, partial behavior, multikey errors, hideIndex, TTL deletion lag, datasets, and charts |
 | `indexes.js` | Copyable index creation patterns for a scratch MongoDB database |
 | `explain_plan.js` | mongosh helper for reading nested explain stages and executionStats |
 | `index_audit.js` | `$indexStats`, index sizes, and hide-before-drop commands |
@@ -69,4 +70,5 @@ These numbers are shape evidence from one local Docker run, not production capac
 - `methodology.json` freezes the measurement date and software versions. It intentionally has no volatile `generatedAt` timestamp.
 - Timings are medians of five rounds per configuration. They can differ on another machine; the planner-stage oracles are the stable part of the evidence.
 - The write benchmark updates indexed fields by `_id`. That is deliberate: filtering updates by an unindexed field would measure collection scans rather than index maintenance.
+- The TTL experiment polls every 2 seconds for up to 180 seconds while the monitor sweeps expired documents. It is the slowest experiment in the run; `--skip-ttl` skips it for faster iteration.
 - SVG charts are generated in English and Spanish, desktop and mobile variants, from the same measured run.

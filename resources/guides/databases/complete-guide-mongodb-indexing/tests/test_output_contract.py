@@ -33,6 +33,8 @@ def test_required_outputs_exist() -> None:
         "operational-summary.txt",
         "write-cost-summary.txt",
         "example-validation.json",
+        "ttl-deletion.json",
+        "ttl-summary.txt",
     ]
     missing = [name for name in required if not (OUTPUTS / name).exists()]
     assert not missing, f"missing outputs: {missing}"
@@ -182,3 +184,35 @@ def test_write_cost_summary_marks_insert_timings_as_directional() -> None:
     summary = (OUTPUTS / "write-cost-summary.txt").read_text(encoding="utf-8")
     assert "indexed-field updates are the stronger signal" in summary
     assert "insert timings are directional" in summary
+
+def test_ttl_experiment_proves_asynchronous_deletion() -> None:
+    data = load_output("ttl-deletion.json")
+    stats = data["stats"]
+    groups = data["groups"]
+
+    assert stats["insertedCount"] == sum(group["inserted"] for group in groups)
+    assert stats["deletedCount"] == stats["insertedCount"]
+    assert stats["completedWithinCap"] is True
+    for group in groups:
+        assert group["deletedAt"] is not None
+        assert group["lagSeconds"] >= 0
+
+    # The core evidence: deletion lag is tens of seconds, not milliseconds.
+    assert stats["lagMedianSeconds"] > 10
+    assert stats["lagMaxSeconds"] < stats["capSeconds"]
+
+    # The deletion happens in sweeper passes, not continuously: the timeline
+    # must show long plateaus, not a document-by-document trickle.
+    timeline = data["timeline"]
+    remaining = [point["remaining"] for point in timeline]
+    assert remaining == sorted(remaining, reverse=True)
+    plateaus = sum(1 for before, after in zip(remaining, remaining[1:]) if before == after)
+    assert plateaus > len(remaining) // 2
+
+
+def test_ttl_summary_is_copyable_excerpt_with_measured_lag() -> None:
+    summary = (OUTPUTS / "ttl-summary.txt").read_text(encoding="utf-8")
+    assert "TTL deletion experiment" in summary
+    assert "median lag" in summary
+    assert "asynchronous" in summary
+

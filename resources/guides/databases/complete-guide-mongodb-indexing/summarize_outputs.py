@@ -105,6 +105,32 @@ def main() -> None:
     )
     write("write-cost-summary.txt", "\n".join(write_lines))
 
+    ttl = load("ttl-deletion.json")
+    stats = ttl["stats"]
+    ttl_lines = [
+        f"MongoDB {ttl['mongoServerVersion']} · TTL deletion experiment · measured {ttl['measuredAt']}",
+        f"{stats['insertedCount']} documents in {len(ttl['groups'])} groups, expireAt staggered 4s apart, expireAfterSeconds: 0",
+        "",
+        "group   expires at (relative)   deletion lag after expiry",
+        "-----   ---------------------   --------------------------",
+    ]
+    for group in ttl["groups"]:
+        offset = group["group"] * 4
+        relative = f"+{offset}s"
+        ttl_lines.append(f"{group['group']:<7} {relative:<23} {group['lagSeconds']}s")
+    ttl_lines.extend(
+        [
+            "",
+            f"inserted {stats['insertedCount']}, deleted {stats['deletedCount']} within a {stats['capSeconds']}s cap",
+            f"median lag {stats['lagMedianSeconds']}s · min {stats['lagMinSeconds']}s · max {stats['lagMaxSeconds']}s",
+            "",
+            "No document vanished at its expireAt. Every deletion waited for a sweeper pass:",
+            "TTL deletion is asynchronous and the lag is tens of seconds, so a TTL index",
+            "is not a precise deletion deadline.",
+        ]
+    )
+    write("ttl-summary.txt", "\n".join(ttl_lines))
+
     print("wrote text summaries")
 
 

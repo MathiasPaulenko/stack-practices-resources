@@ -1,0 +1,20 @@
+MongoDB 8.0.40 · TTL deletion experiment · measured 2027-01-02
+24 documents in 8 groups, expireAt staggered 4s apart, expireAfterSeconds: 0
+
+group   expires at (relative)   deletion lag after expiry
+-----   ---------------------   --------------------------
+0       +0s                     60.2s
+1       +4s                     56.2s
+2       +8s                     52.2s
+3       +12s                    48.2s
+4       +16s                    44.2s
+5       +20s                    40.2s
+6       +24s                    36.2s
+7       +28s                    32.2s
+
+inserted 24, deleted 24 within a 180s cap
+median lag 46.2s · min 32.2s · max 60.2s
+
+No document vanished at its expireAt. Every deletion waited for a sweeper pass:
+TTL deletion is asynchronous and the lag is tens of seconds, so a TTL index
+is not a precise deletion deadline.

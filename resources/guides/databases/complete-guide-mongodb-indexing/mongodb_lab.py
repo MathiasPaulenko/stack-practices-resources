@@ -370,6 +370,94 @@ def run_hide_index_experiment(db: Any) -> dict[str, Any]:
     }
 
 
+def run_ttl_experiment(db: Any, poll_interval: float = 2.0, cap_seconds: int = 180) -> dict[str, Any]:
+    """Measure the real lag between TTL expiry and physical deletion.
+
+    The TTL monitor sweeps expired documents in periodic passes rather than at
+    each document's expireAt, so deletion lag is tens of seconds. Deletion
+    timestamps are upper bounds within one poll interval.
+    """
+    collection = db["lab_ttl_events"]
+    collection.drop()
+    group_count = 8
+    per_group = 3
+    stagger_seconds = 4
+    start = datetime.now(timezone.utc)
+    documents = []
+    groups = []
+    for group in range(group_count):
+        expire_at = start + timedelta(seconds=group * stagger_seconds)
+        for member in range(per_group):
+            documents.append(
+                {
+                    "group": group,
+                    "member": member,
+                    "expireAt": expire_at,
+                    "payload": f"ttl-{group}-{member}",
+                }
+            )
+        groups.append({"group": group, "inserted": per_group, "expireAt": expire_at})
+    collection.insert_many(documents)
+    collection.create_index([("expireAt", ASCENDING)], expireAfterSeconds=0, name="ttl_expireAt")
+
+    timeline: list[dict[str, Any]] = []
+    deleted_at: dict[int, datetime] = {}
+    deadline = time.monotonic() + cap_seconds
+    t0 = time.monotonic()
+    total_remaining = group_count * per_group
+    while time.monotonic() < deadline and total_remaining > 0:
+        counts = {
+            row["_id"]: row["n"]
+            for row in collection.aggregate([{"$group": {"_id": "$group", "n": {"$sum": 1}}}])
+        }
+        total_remaining = sum(counts.values())
+        timeline.append({"t": round(time.monotonic() - t0, 1), "remaining": total_remaining})
+        now = datetime.now(timezone.utc)
+        for group in range(group_count):
+            if counts.get(group, 0) == 0 and group not in deleted_at:
+                deleted_at[group] = now
+        if total_remaining > 0:
+            time.sleep(poll_interval)
+    if total_remaining == 0:
+        timeline.append({"t": round(time.monotonic() - t0, 1), "remaining": 0})
+
+    completed = total_remaining == 0
+    rows = []
+    lags = []
+    for group in groups:
+        detected = deleted_at.get(group["group"])
+        lag = round((detected - group["expireAt"]).total_seconds(), 1) if detected else None
+        if lag is not None:
+            lags.append(lag)
+        rows.append(
+            {
+                "group": group["group"],
+                "inserted": group["inserted"],
+                "expireAt": group["expireAt"],
+                "deletedAt": detected,
+                "lagSeconds": lag,
+            }
+        )
+
+    return {
+        "collection": collection.name,
+        "expireAfterSeconds": 0,
+        "pollIntervalSeconds": poll_interval,
+        "resolutionNote": "deletedAt is the first poll observing zero documents; true deletion happened within one poll interval before it.",
+        "groups": rows,
+        "timeline": timeline,
+        "stats": {
+            "insertedCount": group_count * per_group,
+            "deletedCount": sum(group["inserted"] for group in rows if group["deletedAt"] is not None),
+            "lagMinSeconds": min(lags) if lags else None,
+            "lagMedianSeconds": statistics.median(lags) if lags else None,
+            "lagMaxSeconds": max(lags) if lags else None,
+            "capSeconds": cap_seconds,
+            "completedWithinCap": completed,
+        },
+    }
+
+
 def validate_copyable_examples(container: MongoContainer, client: MongoClient) -> dict[str, Any]:
     scratch_db = client["app"]
     scratch_users = scratch_db["users"]
@@ -594,7 +682,7 @@ def measured_at(path: Path) -> str:
     return datetime.now(timezone.utc).date().isoformat()
 
 
-def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5) -> dict[str, Any]:
+def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5, include_ttl: bool = True) -> dict[str, Any]:
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     log_lines: list[str] = []
     with MongoContainer() as container:
@@ -644,6 +732,18 @@ def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5) -> dict[s
         write_json("example-validation.json", examples)
         log_lines.append(f"copyable_examples={len(examples['scripts'])}")
 
+        ttl = None
+        if include_ttl:
+            ttl = run_ttl_experiment(db)
+            ttl["seed"] = SEED
+            ttl["mongoServerVersion"] = server.get("version")
+            ttl["measuredAt"] = measured_at(OUTPUTS / "methodology.json")
+            write_json("ttl-deletion.json", ttl)
+            log_lines.append(
+                "ttl_deletion_lag_seconds="
+                f"median:{ttl['stats']['lagMedianSeconds']} max:{ttl['stats']['lagMaxSeconds']}"
+            )
+
         write_cost = run_write_cost_experiment(db, documents_per_round=write_benchmark_documents, rounds=rounds)
         write_json("write-cost.json", write_cost)
         log_lines.append(
@@ -667,6 +767,7 @@ def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5) -> dict[s
                 "lab_partial_users": 30_000,
                 "lab_multikey_products": 5_000,
                 "lab_hide_users": 10_000,
+                "lab_ttl_events": 24,
             },
             "writeBenchmark": {
                 "documentsPerRound": write_benchmark_documents,

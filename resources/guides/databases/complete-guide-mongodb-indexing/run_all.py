@@ -19,9 +19,10 @@ def main() -> int:
     parser.add_argument("--documents", type=int, default=100_000, help="insert documents per write benchmark round")
     parser.add_argument("--rounds", type=int, default=5, help="rounds per write benchmark configuration")
     parser.add_argument("--skip-tests", action="store_true", help="only regenerate lab outputs and charts")
+    parser.add_argument("--skip-ttl", action="store_true", help="skip the TTL deletion experiment for faster iteration")
     args = parser.parse_args()
 
-    result = run_lab(write_benchmark_documents=args.documents, rounds=args.rounds)
+    result = run_lab(write_benchmark_documents=args.documents, rounds=args.rounds, include_ttl=not args.skip_ttl)
     print("lab completed")
     for line in result["log"]:
         print(f"  {line}")
