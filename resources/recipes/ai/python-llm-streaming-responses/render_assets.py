@@ -41,13 +41,15 @@ def summary() -> dict[str, str]:
 
 
 def shell(width: int, height: int, title: str, subtitle: str, body: str) -> str:
+    title_size = 15 if width <= 480 else 20
+    subtitle_size = 11 if width <= 480 else 12
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}">'
         f"<title>{esc(title)}</title>"
         f'<rect width="{width}" height="{height}" fill="#ffffff"/>'
-        f'<text x="24" y="34" font-family="{FONT}" font-size="20" fill="{INK}" font-weight="700">{esc(title)}</text>'
-        f'<text x="24" y="56" font-family="{FONT}" font-size="12" fill="{MUTED}">{esc(subtitle)}</text>'
+        f'<text x="24" y="34" font-family="{FONT}" font-size="{title_size}" fill="{INK}" font-weight="700">{esc(title)}</text>'
+        f'<text x="24" y="56" font-family="{FONT}" font-size="{subtitle_size}" fill="{MUTED}">{esc(subtitle)}</text>'
         f"{body}</svg>"
     )
 
@@ -83,19 +85,25 @@ def render_cancel(lang: str, mobile: bool) -> str:
         else [("Browser", 96), ("Relay", 172), ("Upstream", 248)]
     )
 
+    es_comma = "," if lang == "es" else "."
+    cancel_str = f"{cancel_ms:.1f}".replace(".", es_comma)
     if lang == "es":
-        title = "Cancelar el stream detiene la generación upstream"
-        subtitle = (f"Corrida medida offline · cliente cerró tras 3 tokens · upstream cancelado "
-                    f"{cancel_ms:.1f} ms después · 2027-01-02")
+        title = ("Cancelar detiene la generación upstream" if mobile
+                 else "Cancelar el stream detiene la generación upstream")
+        subtitle = ((f"offline · cerró tras 3 tokens · cancelado +{cancel_str} ms · 2027-01-02") if mobile
+                    else (f"Corrida medida offline · cliente cerró tras 3 tokens · upstream cancelado "
+                          f"{cancel_str} ms después · 2027-01-02"))
         close_label = "cliente cierra la conexión"
         stop_label = f"generación detenida: {emitted}/{total} tokens"
         lanes[1] = ("Relay", lanes[1][1])
         lanes[2] = ("Upstream", lanes[2][1])
         token_note = "tokens recibidos"
     else:
-        title = "Cancelling the stream stops upstream generation"
-        subtitle = (f"Measured offline run · client disconnected after 3 tokens · upstream cancelled "
-                    f"{cancel_ms:.1f} ms later · 2027-01-02")
+        title = ("Cancelling stops upstream generation" if mobile
+                 else "Cancelling the stream stops upstream generation")
+        subtitle = ((f"offline · closed after 3 tokens · cancelled +{cancel_str} ms · 2027-01-02") if mobile
+                    else (f"Measured offline run · client disconnected after 3 tokens · upstream cancelled "
+                          f"{cancel_str} ms later · 2027-01-02"))
         close_label = "client closes the connection"
         stop_label = f"generation stopped: {emitted}/{total} tokens"
         token_note = "tokens received"
@@ -139,16 +147,19 @@ def render_cancel(lang: str, mobile: bool) -> str:
     )
     parts.append(
         f'<text x="{arrow_x + 8:.1f}" y="{(relay_y + upstream_y) / 2 + 4:.1f}" font-family="{FONT}" '
-        f'font-size="11" fill="{RED}" font-weight="700">+{cancel_ms:.1f} ms</text>'
+        f'font-size="11" fill="{RED}" font-weight="700">+{cancel_str} ms</text>'
     )
     # upstream stop marker
     parts.append(
         f'<rect x="{arrow_x - 5:.1f}" y="{upstream_y - 5}" width="10" height="10" fill="{RED}" rx="2"/>'
     )
-    label_anchor = "end" if mobile else "start"
-    label_x = x1 if mobile else arrow_x + 30
+    if mobile:
+        # below the lane, clear of the red stop marker
+        label_anchor, label_x, label_y = "end", x1, upstream_y + 18
+    else:
+        label_anchor, label_x, label_y = "start", arrow_x + 30, upstream_y + 4
     parts.append(
-        f'<text x="{label_x}" y="{upstream_y + 4}" font-family="{FONT}" font-size="11" fill="{INK}" '
+        f'<text x="{label_x}" y="{label_y}" font-family="{FONT}" font-size="11" fill="{INK}" '
         f'font-weight="600" text-anchor="{label_anchor}">{esc(stop_label)}</text>'
     )
     # token note
@@ -179,15 +190,19 @@ def render_heartbeat(lang: str, mobile: bool) -> str:
     y = 140 if mobile else 130
 
     if lang == "es":
-        title = "El keep-alive sostiene la conexión durante el silencio"
-        subtitle = "Upstream en silencio 16,5 s · ping nativo de FastAPI a los 15 s · corrida medida offline · 2027-01-02"
+        title = ("El keep-alive sostiene la conexión" if mobile
+                 else "El keep-alive sostiene la conexión durante el silencio")
+        subtitle = ("silencio 16,5 s · ping nativo a los 15 s · offline · 2027-01-02" if mobile
+                    else "Upstream en silencio 16,5 s · ping nativo de FastAPI a los 15 s · corrida medida offline · 2027-01-02")
         silence = "silencio upstream: 16,5 s"
         ping_label = ": ping (15 s)"
         token_label = "llega el primer token"
         done_label = "completed + usage"
     else:
-        title = "Keep-alive holds the connection through silence"
-        subtitle = "Upstream silent for 16.5 s · native FastAPI ping at 15 s · measured offline run · 2027-01-02"
+        title = ("Keep-alive holds through silence" if mobile
+                 else "Keep-alive holds the connection through silence")
+        subtitle = ("silent 16.5 s · native ping at 15 s · offline · 2027-01-02" if mobile
+                    else "Upstream silent for 16.5 s · native FastAPI ping at 15 s · measured offline run · 2027-01-02")
         silence = "upstream silence: 16.5 s"
         ping_label = ": ping (15 s)"
         token_label = "first token arrives"
@@ -221,10 +236,11 @@ def render_heartbeat(lang: str, mobile: bool) -> str:
         f'<text x="{sx(first_token):.1f}" y="{y - 34}" font-family="{FONT}" font-size="11" fill="{GREEN}" '
         f'font-weight="600" text-anchor="middle">{esc(token_label)}</text>'
     )
-    # completed
+    # completed (staggered below the ping label on narrow canvases)
+    done_y = y + 36 if mobile else y + 22
     parts.append(tick(sx(completed_t), y, INK, 5))
     parts.append(
-        f'<text x="{sx(completed_t):.1f}" y="{y + 22}" font-family="{FONT}" font-size="11" fill="{INK}" '
+        f'<text x="{sx(completed_t):.1f}" y="{done_y}" font-family="{FONT}" font-size="11" fill="{INK}" '
         f'text-anchor="middle">{esc(done_label)}</text>'
     )
     return shell(width, height, title, subtitle, "".join(parts))
