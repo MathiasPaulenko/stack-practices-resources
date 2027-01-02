@@ -1,0 +1,5 @@
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798895550.9788616,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"relay_cancelled","ts":1798895552.7932215,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798895552.793321,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798895552.7933445,"model":"gpt-4o-mini"}

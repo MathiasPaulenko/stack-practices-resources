@@ -1,0 +1,6 @@
+INFO:fake-upstream:{"event": "upstream_request", "ts": 1798895551.11923, "tokens": 40, "markers": "long generation \u2014 demo"}
+INFO:fake-upstream:{"event": "upstream_token", "ts": 1798895551.675225, "index": 0}
+INFO:fake-upstream:{"event": "upstream_token", "ts": 1798895552.2340896, "index": 1}
+INFO:fake-upstream:{"event": "upstream_token", "ts": 1798895552.7919242, "index": 2}
+INFO:fake-upstream:{"event": "upstream_cancelled", "ts": 1798895552.793315, "tokens_emitted": 3, "tokens_total": 40}
+INFO:fake-upstream:{"event": "upstream_generator_closed", "ts": 1798895552.793515, "tokens_emitted": 3}

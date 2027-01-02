@@ -246,6 +246,160 @@ def render_heartbeat(lang: str, mobile: bool) -> str:
     return shell(width, height, title, subtitle, "".join(parts))
 
 
+def pct(values: list[float], q: float) -> float:
+    ordered = sorted(values)
+    rank = (len(ordered) - 1) * q / 100
+    low = int(rank)
+    high = min(low + 1, len(ordered) - 1)
+    return ordered[low] + (ordered[high] - ordered[low]) * (rank - low)
+
+
+def render_cancel_distribution(lang: str, mobile: bool) -> str:
+    """Run chart: cancel latency per repetition, with median/p95 reference lines."""
+    rows = read_jsonl("dist-cancel.jsonl")
+    latencies = [r["latency_ms"] for r in rows if r.get("latency_ms") is not None]
+    emitted = [r.get("tokens_emitted") for r in rows]
+    if not latencies:
+        return ""
+    med = pct(latencies, 50)
+    p95 = pct(latencies, 95)
+    max_tokens = max((e for e in emitted if e is not None), default=0)
+    dec = "," if lang == "es" else "."
+
+    def fmt(v: float, digits: int = 2) -> str:
+        return f"{v:.{digits}f}".replace(".", dec)
+
+    width = 420 if mobile else 1120
+    height = 260 if mobile else 240
+    x0, x1 = 60, width - 30
+    y0, y1 = 90, height - 45
+    n = len(latencies)
+    y_max = max(latencies) * 1.45
+    sx = lambda i: x0 + (x1 - x0) * (i / max(n - 1, 1))  # noqa: E731
+    sy = lambda v: y1 - (y1 - y0) * min(v / y_max, 1.0)  # noqa: E731
+
+    if lang == "es":
+        title = ("Latencia de cancelación, 20 repeticiones" if mobile
+                 else "Latencia de cancelación medida en 20 repeticiones")
+        subtitle = (f"mediana {fmt(med)} ms · p95 {fmt(p95)} ms · 3/40 tokens en cada rep" if mobile
+                    else f"corrida offline medida · mediana {fmt(med)} ms · p95 {fmt(p95)} ms · generación detenida en 3/40 tokens en las 20 repeticiones · 2027-01-02")
+        y_label = "ms"
+        med_label = f"mediana {fmt(med)} ms"
+        p95_label = f"p95 {fmt(p95)} ms"
+        note = f"tokens generados tras el cierre: 3/40 en todas las reps (máx {max_tokens}/40)"
+    else:
+        title = ("Cancellation latency, 20 repetitions" if mobile
+                 else "Cancellation latency measured over 20 repetitions")
+        subtitle = (f"median {fmt(med)} ms · p95 {fmt(p95)} ms · 3/40 tokens in every rep" if mobile
+                    else f"measured offline · median {fmt(med)} ms · p95 {fmt(p95)} ms · generation stopped at 3/40 tokens in all 20 reps · 2027-01-02")
+        y_label = "ms"
+        med_label = f"median {fmt(med)} ms"
+        p95_label = f"p95 {fmt(p95)} ms"
+        note = f"tokens generated after close: 3/40 in every rep (max {max_tokens}/40)"
+
+    parts = []
+    # gridlines
+    for gv in [0.0, 0.5, 1.0]:
+        if gv > y_max:
+            continue
+        gy = sy(gv)
+        parts.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x1}" y2="{gy:.1f}" stroke="{GRID}"/>')
+        parts.append(f'<text x="{x0 - 8}" y="{gy + 4:.1f}" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="end">{fmt(gv, 1)}</text>')
+    parts.append(f'<text x="{x0 - 8}" y="{y0 - 8}" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="end">{y_label}</text>')
+
+    # median / p95 reference lines — labels on opposite sides and vertically
+    # staggered so they cannot collide when the two values are close
+    for value, color, label, anchor, lx, dy in [
+        (med, GREEN, med_label, "start", x0 + 8, 13),
+        (p95, AMBER, p95_label, "end", x1, -5),
+    ]:
+        ly = sy(value)
+        parts.append(f'<line x1="{x0}" y1="{ly:.1f}" x2="{x1}" y2="{ly:.1f}" stroke="{color}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+        parts.append(f'<text x="{lx}" y="{ly + dy:.1f}" font-family="{FONT}" font-size="11" fill="{color}" font-weight="600" text-anchor="{anchor}">{esc(label)}</text>')
+
+    # run chart: connecting line + dots in rep order
+    points = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(latencies))
+    parts.append(f'<polyline points="{points}" fill="none" stroke="{BLUE}" stroke-width="1.5" opacity="0.45"/>')
+    for i, v in enumerate(latencies):
+        parts.append(tick(sx(i), sy(v), BLUE, 4))
+    # x axis labels
+    for i in [0, n // 2, n - 1]:
+        parts.append(f'<text x="{sx(i):.1f}" y="{height - 22}" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">rep {i + 1}</text>')
+    parts.append(f'<text x="{x0}" y="{height - 4}" font-family="{FONT}" font-size="10" fill="{MUTED}">{esc(note)}</text>')
+    return shell(width, height, title, subtitle, "".join(parts))
+
+
+def render_firsttoken_distribution(lang: str, mobile: bool) -> str:
+    """Strip chart: first visible token per path (direct / nginx / manual), 20 reps each."""
+    rows = read_jsonl("dist-firsttoken.jsonl")
+    if not rows:
+        return ""
+    paths = [("direct", BLUE), ("nginx", GREEN), ("manual_direct", AMBER)]
+    series = {}
+    for key, color in paths:
+        values = sorted(r[key] * 1000 for r in rows if r.get(key) and r[key] > 0)
+        if values:
+            series[key] = (values, color)
+    if not series:
+        return ""
+    dec = "," if lang == "es" else "."
+
+    def fmt(v: float, digits: int = 0) -> str:
+        return f"{v:.{digits}f}".replace(".", dec)
+
+    width = 420 if mobile else 1120
+    height = 300 if mobile else 260
+    x0, x1 = (110 if not mobile else 100), width - 30
+    all_values = [v for values, _ in series.values() for v in values]
+    t_min = min(all_values) - 3
+    t_max = max(all_values) + 3
+    sx = lambda v: x0 + (x1 - x0) * min(max((v - t_min) / (t_max - t_min), 0), 1)  # noqa: E731
+
+    if lang == "es":
+        title = ("Primer token visible, 20 reps por camino" if mobile
+                 else "Primer token visible: 20 repeticiones por camino")
+        subtitle = (f"nginx ≈ directo +2 ms de salto · sin buffering · offline · 2027-01-02" if mobile
+                    else "nginx añade el salto de red (~2 ms de mediana), no buffering · manual sin headers protectores, misma latencia · corrida offline medida · 2027-01-02")
+        lane_names = {"direct": "directo", "nginx": "nginx", "manual_direct": "manual"}
+    else:
+        title = ("First visible token, 20 reps per path" if mobile
+                 else "First visible token: 20 repetitions per path")
+        subtitle = ("nginx ≈ direct +2 ms hop · no buffering · offline · 2027-01-02" if mobile
+                    else "nginx adds the network hop (~2 ms median), not buffering · manual without protective headers, same latency · measured offline run · 2027-01-02")
+        lane_names = {"direct": "direct", "nginx": "nginx", "manual_direct": "manual"}
+
+    lane_height = (height - 130) / len(series)
+    parts = []
+    # x gridlines every 2 ms inside the data window; skip edge ticks whose
+    # labels would crowd or clip at the plot borders
+    gv = float(int(t_min // 2) * 2 + 2)
+    while gv <= t_max - 0.5:
+        gx = sx(gv)
+        if gx - x0 > 25 and x1 - gx > 20:
+            parts.append(f'<line x1="{gx:.1f}" y1="85" x2="{gx:.1f}" y2="{height - 45}" stroke="{GRID}"/>')
+            parts.append(f'<text x="{gx:.1f}" y="{height - 25}" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">{fmt(gv)}</text>')
+        gv += 2.0
+    parts.append(f'<text x="{(x0 + x1) / 2:.1f}" y="{height - 6}" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">ms</text>')
+
+    y = 85 + lane_height / 2
+    for key, _color in paths:
+        if key not in series:
+            continue
+        values, color = series[key]
+        med = pct(values, 50)
+        parts.append(lane_label(x0 - 10, y + 4, lane_names[key]))
+        parts.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{GRID}" stroke-width="2"/>')
+        # jitter dots vertically in a deterministic pattern to reduce overlap
+        for i, v in enumerate(values):
+            offset = ((i % 5) - 2) * 5
+            parts.append(tick(sx(v), y + offset, color, 3.5))
+        # median marker
+        parts.append(f'<line x1="{sx(med):.1f}" y1="{y - lane_height / 2 + 4:.1f}" x2="{sx(med):.1f}" y2="{y + lane_height / 2 - 4:.1f}" stroke="{color}" stroke-width="2.5"/>')
+        parts.append(f'<text x="{sx(med):.1f}" y="{y - lane_height / 2 - 2:.1f}" font-family="{FONT}" font-size="10" fill="{color}" font-weight="600" text-anchor="middle">{fmt(med, 1)}</text>')
+        y += lane_height
+    return shell(width, height, title, subtitle, "".join(parts))
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     for lang in ("en", "es"):
@@ -258,6 +412,16 @@ def main() -> None:
             (OUT / f"llm-streaming-heartbeat-timeline{suffix}{lang_suffix}.svg").write_text(
                 render_heartbeat(lang, mobile), encoding="utf-8",
             )
+            cancel_dist = render_cancel_distribution(lang, mobile)
+            if cancel_dist:
+                (OUT / f"llm-streaming-cancel-distribution{suffix}{lang_suffix}.svg").write_text(
+                    cancel_dist, encoding="utf-8",
+                )
+            firsttoken_dist = render_firsttoken_distribution(lang, mobile)
+            if firsttoken_dist:
+                (OUT / f"llm-streaming-firsttoken-distribution{suffix}{lang_suffix}.svg").write_text(
+                    firsttoken_dist, encoding="utf-8",
+                )
     print("wrote", len(list(OUT.glob('*.svg'))), "svg assets")
 
 

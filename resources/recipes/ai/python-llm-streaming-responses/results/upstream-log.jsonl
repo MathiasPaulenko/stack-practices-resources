@@ -1,119 +1,382 @@
-{"event": "upstream_request", "ts": 1798893002.8922048, "tokens": 12, "markers": "hello"}
-{"event": "upstream_token", "ts": 1798893003.0191908, "index": 0}
-{"event": "upstream_token", "ts": 1798893003.1439598, "index": 1}
-{"event": "upstream_token", "ts": 1798893003.2677212, "index": 2}
-{"event": "upstream_token", "ts": 1798893003.390926, "index": 3}
-{"event": "upstream_token", "ts": 1798893003.5152268, "index": 4}
-{"event": "upstream_token", "ts": 1798893003.6393182, "index": 5}
-{"event": "upstream_token", "ts": 1798893003.7633293, "index": 6}
-{"event": "upstream_token", "ts": 1798893003.8870761, "index": 7}
-{"event": "upstream_token", "ts": 1798893004.010534, "index": 8}
-{"event": "upstream_token", "ts": 1798893004.135224, "index": 9}
-{"event": "upstream_token", "ts": 1798893004.2754204, "index": 10}
-{"event": "upstream_token", "ts": 1798893004.3991451, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893004.3994534, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893004.3995628, "tokens_emitted": 12}
-{"event": "upstream_request", "ts": 1798893004.408589, "tokens": 12, "markers": "silent probe"}
-{"event": "upstream_silence_start", "ts": 1798893004.4087825, "seconds": 16.5}
-{"event": "upstream_silence_end", "ts": 1798893020.9138112}
-{"event": "upstream_token", "ts": 1798893021.0374386, "index": 0}
-{"event": "upstream_token", "ts": 1798893021.1614137, "index": 1}
-{"event": "upstream_token", "ts": 1798893021.2845397, "index": 2}
-{"event": "upstream_token", "ts": 1798893021.408655, "index": 3}
-{"event": "upstream_token", "ts": 1798893021.5324583, "index": 4}
-{"event": "upstream_token", "ts": 1798893021.6557624, "index": 5}
-{"event": "upstream_token", "ts": 1798893021.7800612, "index": 6}
-{"event": "upstream_token", "ts": 1798893021.9037375, "index": 7}
-{"event": "upstream_token", "ts": 1798893022.0277274, "index": 8}
-{"event": "upstream_token", "ts": 1798893022.1514199, "index": 9}
-{"event": "upstream_token", "ts": 1798893022.2747984, "index": 10}
-{"event": "upstream_token", "ts": 1798893022.3982189, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893022.3985205, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893022.398634, "tokens_emitted": 12}
-{"event": "upstream_request", "ts": 1798893022.4070516, "tokens": 40, "markers": "long generation"}
-{"event": "upstream_token", "ts": 1798893022.569462, "index": 0}
-{"event": "upstream_token", "ts": 1798893022.7247465, "index": 1}
-{"event": "upstream_token", "ts": 1798893022.87948, "index": 2}
-{"event": "upstream_cancelled", "ts": 1798893022.8810284, "tokens_emitted": 3, "tokens_total": 40}
-{"event": "upstream_generator_closed", "ts": 1798893022.8811991, "tokens_emitted": 3}
-{"event": "upstream_request", "ts": 1798893023.0266795, "tokens": 40, "markers": "long generation"}
-{"event": "upstream_token", "ts": 1798893023.1900373, "index": 0}
-{"event": "upstream_token", "ts": 1798893023.3456132, "index": 1}
-{"event": "upstream_token", "ts": 1798893023.499736, "index": 2}
-{"event": "upstream_cancelled", "ts": 1798893023.5015252, "tokens_emitted": 3, "tokens_total": 40}
-{"event": "upstream_generator_closed", "ts": 1798893023.5017173, "tokens_emitted": 3}
-{"event": "upstream_request", "ts": 1798893024.5272212, "tokens": 12, "markers": "hello"}
-{"event": "upstream_token", "ts": 1798893024.6581695, "index": 0}
-{"event": "upstream_token", "ts": 1798893024.782, "index": 1}
-{"event": "upstream_token", "ts": 1798893024.9060493, "index": 2}
-{"event": "upstream_token", "ts": 1798893025.029174, "index": 3}
-{"event": "upstream_token", "ts": 1798893025.1542585, "index": 4}
-{"event": "upstream_token", "ts": 1798893025.2783172, "index": 5}
-{"event": "upstream_token", "ts": 1798893025.4024284, "index": 6}
-{"event": "upstream_token", "ts": 1798893025.526612, "index": 7}
-{"event": "upstream_token", "ts": 1798893025.6500318, "index": 8}
-{"event": "upstream_token", "ts": 1798893025.7742112, "index": 9}
-{"event": "upstream_token", "ts": 1798893025.8983731, "index": 10}
-{"event": "upstream_token", "ts": 1798893026.0224926, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893026.0228353, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893026.022955, "tokens_emitted": 12}
-{"event": "upstream_request", "ts": 1798893026.0353732, "tokens": 12, "markers": "hello"}
-{"event": "upstream_token", "ts": 1798893026.1618888, "index": 0}
-{"event": "upstream_token", "ts": 1798893026.2860086, "index": 1}
-{"event": "upstream_token", "ts": 1798893026.4100516, "index": 2}
-{"event": "upstream_token", "ts": 1798893026.5328634, "index": 3}
-{"event": "upstream_token", "ts": 1798893026.6563764, "index": 4}
-{"event": "upstream_token", "ts": 1798893026.7811308, "index": 5}
-{"event": "upstream_token", "ts": 1798893026.9045234, "index": 6}
-{"event": "upstream_token", "ts": 1798893027.0267725, "index": 7}
-{"event": "upstream_token", "ts": 1798893027.1501153, "index": 8}
-{"event": "upstream_token", "ts": 1798893027.273632, "index": 9}
-{"event": "upstream_token", "ts": 1798893027.396963, "index": 10}
-{"event": "upstream_token", "ts": 1798893027.5210645, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893027.5215209, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893027.521679, "tokens_emitted": 12}
-{"event": "upstream_request", "ts": 1798893027.6568816, "tokens": 12, "markers": "hello"}
-{"event": "upstream_token", "ts": 1798893027.784281, "index": 0}
-{"event": "upstream_token", "ts": 1798893027.9073358, "index": 1}
-{"event": "upstream_token", "ts": 1798893028.0305731, "index": 2}
-{"event": "upstream_token", "ts": 1798893028.1541452, "index": 3}
-{"event": "upstream_token", "ts": 1798893028.2778337, "index": 4}
-{"event": "upstream_token", "ts": 1798893028.4016569, "index": 5}
-{"event": "upstream_token", "ts": 1798893028.526317, "index": 6}
-{"event": "upstream_token", "ts": 1798893028.650351, "index": 7}
-{"event": "upstream_token", "ts": 1798893028.7742555, "index": 8}
-{"event": "upstream_token", "ts": 1798893028.8981595, "index": 9}
-{"event": "upstream_token", "ts": 1798893029.021943, "index": 10}
-{"event": "upstream_token", "ts": 1798893029.146107, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893029.146422, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893029.1465514, "tokens_emitted": 12}
-{"event": "upstream_request", "ts": 1798893029.1625314, "tokens": 12, "markers": "hello"}
-{"event": "upstream_token", "ts": 1798893029.2862232, "index": 0}
-{"event": "upstream_token", "ts": 1798893029.4095113, "index": 1}
-{"event": "upstream_token", "ts": 1798893029.5327725, "index": 2}
-{"event": "upstream_token", "ts": 1798893029.6572032, "index": 3}
-{"event": "upstream_token", "ts": 1798893029.7824833, "index": 4}
-{"event": "upstream_token", "ts": 1798893029.9066174, "index": 5}
-{"event": "upstream_token", "ts": 1798893030.0306623, "index": 6}
-{"event": "upstream_token", "ts": 1798893030.154078, "index": 7}
-{"event": "upstream_token", "ts": 1798893030.2783692, "index": 8}
-{"event": "upstream_token", "ts": 1798893030.4018445, "index": 9}
-{"event": "upstream_token", "ts": 1798893030.5250058, "index": 10}
-{"event": "upstream_token", "ts": 1798893030.6492796, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893030.6495528, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893030.6496806, "tokens_emitted": 12}
-{"event": "upstream_request", "ts": 1798893030.669569, "tokens": 12, "markers": "hello"}
-{"event": "upstream_token", "ts": 1798893030.803803, "index": 0}
-{"event": "upstream_token", "ts": 1798893030.9279764, "index": 1}
-{"event": "upstream_token", "ts": 1798893031.0516791, "index": 2}
-{"event": "upstream_token", "ts": 1798893031.1745632, "index": 3}
-{"event": "upstream_token", "ts": 1798893031.2980711, "index": 4}
-{"event": "upstream_token", "ts": 1798893031.4220686, "index": 5}
-{"event": "upstream_token", "ts": 1798893031.5462136, "index": 6}
-{"event": "upstream_token", "ts": 1798893031.6703813, "index": 7}
-{"event": "upstream_token", "ts": 1798893031.7943904, "index": 8}
-{"event": "upstream_token", "ts": 1798893031.9185507, "index": 9}
-{"event": "upstream_token", "ts": 1798893032.0432534, "index": 10}
-{"event": "upstream_token", "ts": 1798893032.1678822, "index": 11}
-{"event": "upstream_terminal", "ts": 1798893032.1681972, "kind": "completed", "tokens_emitted": 12}
-{"event": "upstream_generator_closed", "ts": 1798893032.1683078, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798895491.0265524, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895491.1629617, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895491.1647735, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895491.1649764, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895491.1680472, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895491.3008091, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895491.3020432, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895491.3022897, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895491.4244044, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895491.5640018, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895491.5657566, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895491.5660598, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895491.5691442, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895491.7035198, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895491.7045097, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895491.704728, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895491.7111845, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895491.842799, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895491.8459337, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895491.8461483, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895491.852631, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895491.9824438, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895491.9862392, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895491.9864538, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895491.9888008, "tokens": 40, "markers": "long generation rep00"}
+{"event": "upstream_token", "ts": 1798895492.1531103, "index": 0}
+{"event": "upstream_token", "ts": 1798895492.3081322, "index": 1}
+{"event": "upstream_token", "ts": 1798895492.4633596, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895492.464507, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895492.464687, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895492.7783496, "tokens": 40, "markers": "long generation rep01"}
+{"event": "upstream_token", "ts": 1798895492.94387, "index": 0}
+{"event": "upstream_token", "ts": 1798895493.0971842, "index": 1}
+{"event": "upstream_token", "ts": 1798895493.2513773, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895493.2528713, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895493.253067, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895493.5632424, "tokens": 40, "markers": "long generation rep02"}
+{"event": "upstream_token", "ts": 1798895493.7289402, "index": 0}
+{"event": "upstream_token", "ts": 1798895493.8837452, "index": 1}
+{"event": "upstream_token", "ts": 1798895494.0386202, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895494.0397284, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895494.0398953, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895494.3511515, "tokens": 40, "markers": "long generation rep03"}
+{"event": "upstream_token", "ts": 1798895494.5022256, "index": 0}
+{"event": "upstream_token", "ts": 1798895494.6578865, "index": 1}
+{"event": "upstream_token", "ts": 1798895494.8130546, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895494.8145912, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895494.8148737, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895495.1290433, "tokens": 40, "markers": "long generation rep04"}
+{"event": "upstream_token", "ts": 1798895495.293933, "index": 0}
+{"event": "upstream_token", "ts": 1798895495.4491339, "index": 1}
+{"event": "upstream_token", "ts": 1798895495.60381, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895495.6053321, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895495.605565, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895495.918095, "tokens": 40, "markers": "long generation rep05"}
+{"event": "upstream_token", "ts": 1798895496.0694218, "index": 0}
+{"event": "upstream_token", "ts": 1798895496.224385, "index": 1}
+{"event": "upstream_token", "ts": 1798895496.3777137, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895496.3788843, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895496.3790474, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895496.691914, "tokens": 40, "markers": "long generation rep06"}
+{"event": "upstream_token", "ts": 1798895496.856608, "index": 0}
+{"event": "upstream_token", "ts": 1798895497.0102572, "index": 1}
+{"event": "upstream_token", "ts": 1798895497.1641572, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895497.165475, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895497.1656644, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895497.4764023, "tokens": 40, "markers": "long generation rep07"}
+{"event": "upstream_token", "ts": 1798895497.6278048, "index": 0}
+{"event": "upstream_token", "ts": 1798895497.7827566, "index": 1}
+{"event": "upstream_token", "ts": 1798895497.937716, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895497.938946, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895497.9391465, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895498.2515836, "tokens": 40, "markers": "long generation rep08"}
+{"event": "upstream_token", "ts": 1798895498.4030795, "index": 0}
+{"event": "upstream_token", "ts": 1798895498.5584571, "index": 1}
+{"event": "upstream_token", "ts": 1798895498.7134387, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895498.7147748, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895498.7150822, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895499.0259569, "tokens": 40, "markers": "long generation rep09"}
+{"event": "upstream_token", "ts": 1798895499.176388, "index": 0}
+{"event": "upstream_token", "ts": 1798895499.3299212, "index": 1}
+{"event": "upstream_token", "ts": 1798895499.484665, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895499.4857864, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895499.4859622, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895499.7972949, "tokens": 40, "markers": "long generation rep10"}
+{"event": "upstream_token", "ts": 1798895499.962799, "index": 0}
+{"event": "upstream_token", "ts": 1798895500.1170452, "index": 1}
+{"event": "upstream_token", "ts": 1798895500.2710896, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895500.27219, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895500.2723598, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895500.586242, "tokens": 40, "markers": "long generation rep11"}
+{"event": "upstream_token", "ts": 1798895500.7524297, "index": 0}
+{"event": "upstream_token", "ts": 1798895500.908073, "index": 1}
+{"event": "upstream_token", "ts": 1798895501.0635118, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895501.0646513, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895501.0648746, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895501.377332, "tokens": 40, "markers": "long generation rep12"}
+{"event": "upstream_token", "ts": 1798895501.5281653, "index": 0}
+{"event": "upstream_token", "ts": 1798895501.6823869, "index": 1}
+{"event": "upstream_token", "ts": 1798895501.8372154, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895501.8383374, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895501.838519, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895502.150017, "tokens": 40, "markers": "long generation rep13"}
+{"event": "upstream_token", "ts": 1798895502.3015158, "index": 0}
+{"event": "upstream_token", "ts": 1798895502.455129, "index": 1}
+{"event": "upstream_token", "ts": 1798895502.6084356, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895502.6097739, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895502.6099968, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895502.920933, "tokens": 40, "markers": "long generation rep14"}
+{"event": "upstream_token", "ts": 1798895503.071378, "index": 0}
+{"event": "upstream_token", "ts": 1798895503.225668, "index": 1}
+{"event": "upstream_token", "ts": 1798895503.3802164, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895503.3815954, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895503.3817544, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895503.6948206, "tokens": 40, "markers": "long generation rep15"}
+{"event": "upstream_token", "ts": 1798895503.8456738, "index": 0}
+{"event": "upstream_token", "ts": 1798895504.0013876, "index": 1}
+{"event": "upstream_token", "ts": 1798895504.1565619, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895504.1578207, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895504.1580126, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895504.4692638, "tokens": 40, "markers": "long generation rep16"}
+{"event": "upstream_token", "ts": 1798895504.6200757, "index": 0}
+{"event": "upstream_token", "ts": 1798895504.7748823, "index": 1}
+{"event": "upstream_token", "ts": 1798895504.9305832, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895504.9317636, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895504.931942, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895505.2484703, "tokens": 40, "markers": "long generation rep17"}
+{"event": "upstream_token", "ts": 1798895505.4108217, "index": 0}
+{"event": "upstream_token", "ts": 1798895505.564853, "index": 1}
+{"event": "upstream_token", "ts": 1798895505.719694, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895505.720895, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895505.7210684, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895506.0323277, "tokens": 40, "markers": "long generation rep18"}
+{"event": "upstream_token", "ts": 1798895506.1979802, "index": 0}
+{"event": "upstream_token", "ts": 1798895506.3520555, "index": 1}
+{"event": "upstream_token", "ts": 1798895506.5071118, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895506.5084312, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895506.5086384, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895506.8213296, "tokens": 40, "markers": "long generation rep19"}
+{"event": "upstream_token", "ts": 1798895506.972429, "index": 0}
+{"event": "upstream_token", "ts": 1798895507.127664, "index": 1}
+{"event": "upstream_token", "ts": 1798895507.2829587, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798895507.2845285, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798895507.2847562, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798895507.5980003, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895507.7341044, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895507.7353787, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895507.7355938, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895507.7385843, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895507.8733332, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895507.8743489, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895507.874561, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895507.8809915, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.013537, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.0164511, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.0167527, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.0192413, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.1536946, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.1550186, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.155257, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.158559, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.292497, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.2936823, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.2939112, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.300139, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.4304664, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.4328828, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.4330816, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.4353502, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.5680397, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.5693562, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.569559, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.5724883, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.7073295, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.7083662, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.7085547, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.7142878, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.8453703, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.8486814, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.8489351, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.8511884, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895508.9834836, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895508.9848433, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895508.9850397, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895508.9877326, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.1217837, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.1229365, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.123142, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.1284323, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.2619412, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.265397, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.265774, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.2704809, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.4014757, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.402672, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.4028735, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.4058142, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.5416892, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.5428207, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.5430107, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.5489314, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.6812959, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.684015, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.6842341, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.6867042, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.8210857, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.822365, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.8225608, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.8269901, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895509.9607434, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895509.9616337, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895509.9618394, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895509.9675925, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.1008263, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.1034296, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.1036425, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.1059084, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.239999, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.2415, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.241778, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.2444916, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.3789713, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.3800411, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.3803258, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.3859894, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.517307, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.5201752, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.5203424, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.5233927, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.6564443, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.657617, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.6578007, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.6605358, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.7955868, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.796503, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.7966907, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.8022175, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895510.9344091, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895510.9371264, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895510.937349, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895510.9396477, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.0730221, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.0743494, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.0746338, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.078141, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.2124717, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.2134104, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.2135935, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.2203438, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.3515937, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.35412, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.3543909, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.3565836, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.4902415, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.491754, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.492166, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.4945312, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.629318, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.6303804, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.6305695, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.6366615, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.7688875, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.7715993, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.7718194, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.7741137, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895511.9071748, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895511.9084666, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895511.9087524, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895511.911399, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.0474236, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.0483394, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.0485418, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.0539188, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.1866944, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.189359, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.1895328, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.1924841, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.324968, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.326335, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.3266068, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.3292065, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.464261, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.4653082, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.4654698, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.4709702, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.6036508, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.6063764, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.606603, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.608965, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.7433686, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.744443, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.7446268, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.7473657, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895512.8832748, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895512.8842547, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895512.8844872, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895512.8910332, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.0233727, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.0257876, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.0260623, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.0290809, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.1631103, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.1644113, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.1646667, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.1681378, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.3028648, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.303907, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.3041186, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.3102906, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.4415686, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.443858, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.444056, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.4465456, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.580125, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.5814686, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.5817266, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.5848095, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.720188, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.7212827, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.7214777, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.727541, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.8597894, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895513.8623865, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895513.8626359, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895513.866462, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895513.99964, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.0008807, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.0010774, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.004027, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.1387165, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.1396973, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.1398947, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.1456184, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.2777207, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.2801256, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.280341, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.2826765, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.417156, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.4187508, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.419018, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.4225507, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.5565252, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.557705, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.5579643, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.564057, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.6967504, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.6996834, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.6998675, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.7029772, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.8359463, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.837152, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.8373682, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.8401089, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895514.9747436, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895514.9758124, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895514.976082, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895514.9817443, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.1134958, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895515.1164644, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895515.1166656, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895515.1194456, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.2521021, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895515.253379, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895515.2535641, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895515.256576, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.3905387, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895515.3915508, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895515.3918197, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895515.3975873, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.5298915, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895515.532549, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895515.5327446, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895515.535191, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.6691666, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895515.670436, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895515.6707027, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895515.6735017, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.8088973, "index": 0}
+{"event": "upstream_cancelled", "ts": 1798895515.809939, "tokens_emitted": 1, "tokens_total": 12}
+{"event": "upstream_generator_closed", "ts": 1798895515.810156, "tokens_emitted": 1}
+{"event": "upstream_request", "ts": 1798895515.8161871, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798895515.9479983, "index": 0}

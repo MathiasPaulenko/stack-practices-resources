@@ -38,6 +38,10 @@
     "naive_server.py",
     "gzip_app_server.py",
     "measure_stream.py",
+    "measure_distribution.py",
+    "demo_cancel.py",
+    "demo_server.py",
+    "demo.html",
     "render_assets.py",
     "nginx/nginx.conf",
     "tests/test_relay.py",
@@ -47,9 +51,11 @@
     "package.json",
     "pytest.ini",
     "results/summary.csv",
+    "results/distribution.csv",
     "results/methodology.json",
     "results/raw/",
     "assets/",
+    "captures/",
     "README.md"
   ]
 }

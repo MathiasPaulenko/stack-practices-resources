@@ -77,5 +77,33 @@
       "detail": "manual x-accel-buffering header: absent"
     }
   ],
-  "passed": true
+  "passed": true,
+  "distribution": {
+    "cancelReps": 20,
+    "firstTokenReps": 20,
+    "warmupReps": 2,
+    "oracles": [
+      {
+        "oracle": "cancel distribution sample complete",
+        "passed": true,
+        "detail": "20/20 reps measured"
+      },
+      {
+        "oracle": "cancel latency p95 bounded",
+        "passed": true,
+        "detail": "median 0.55ms, p95 0.7ms over 20 reps"
+      },
+      {
+        "oracle": "cancel stops generation every rep",
+        "passed": true,
+        "detail": "tokens emitted per rep: median 3.0/40, max 3/40"
+      },
+      {
+        "oracle": "nginx adds no meaningful first-token penalty",
+        "passed": true,
+        "detail": "nginx p95 141.01ms vs direct p95 139.18ms over 20 reps"
+      }
+    ],
+    "passed": true
+  }
 }

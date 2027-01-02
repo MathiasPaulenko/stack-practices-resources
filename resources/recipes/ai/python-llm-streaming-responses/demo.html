@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LLM SSE relay — browser demo</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px;
+    font-family: Inter, system-ui, sans-serif;
+    background: #f4f6fa; color: #172033;
+    display: flex; justify-content: center;
+  }
+  main { width: 100%; max-width: 720px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #5d6b82; font-size: 13px; margin-bottom: 20px; }
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 20px; box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+  }
+  .bubble {
+    min-height: 120px;
+    font-size: 17px; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .bubble .caret {
+    display: inline-block; width: 9px; height: 18px;
+    background: #2563eb; vertical-align: -3px; border-radius: 2px;
+    animation: blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  button {
+    font: inherit; font-size: 14px; font-weight: 600;
+    border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  }
+  #stop { background: #dc2626; color: #fff; }
+  #stop:disabled { background: #cbd5e1; cursor: default; }
+  #start { background: #2563eb; color: #fff; }
+  #status { font-size: 13px; color: #5d6b82; }
+  #status.warn { color: #b45309; font-weight: 600; }
+  #usage { font-size: 12px; color: #5d6b82; margin-top: 12px; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Streaming answer, cancellable</h1>
+  <p class="sub">stream-chat.js + sse-parser.js against the FastAPI SSE relay — the exact browser artifact of the recipe</p>
+  <div class="card">
+    <div class="bubble" id="out"><span class="caret"></span></div>
+    <div class="row">
+      <button id="start">Ask again</button>
+      <button id="stop" disabled>Stop generation</button>
+      <span id="status">idle</span>
+    </div>
+    <div id="usage"></div>
+  </div>
+</main>
+<script type="module">
+  import { streamChat } from "./stream-chat.js";
+
+  const out = document.getElementById("out");
+  const status = document.getElementById("status");
+  const usage = document.getElementById("usage");
+  const stopBtn = document.getElementById("stop");
+  const startBtn = document.getElementById("start");
+  let controller = null;
+
+  function setCaret() {
+    out.querySelector(".caret") || out.appendChild(Object.assign(document.createElement("span"), { className: "caret" }));
+  }
+  function dropCaret() {
+    out.querySelector(".caret")?.remove();
+  }
+
+  async function run() {
+    controller = new AbortController();
+    out.textContent = "";
+    usage.textContent = "";
+    setCaret();
+    stopBtn.disabled = false;
+    status.className = "";
+    status.textContent = "streaming…";
+    try {
+      const terminal = await streamChat({
+        url: "/chat/stream",
+        message: "long generation — browser demo",
+        signal: controller.signal,
+        onEvent(event) {
+          if (event.event === "token") {
+            const data = JSON.parse(event.data);
+            dropCaret();
+            out.appendChild(document.createTextNode(data.text));
+            setCaret();
+          } else if (event.event === "usage") {
+            const u = JSON.parse(event.data);
+            usage.textContent = `usage — input ${u.input_tokens} · output ${u.output_tokens} · total ${u.total_tokens} tokens`;
+          }
+        },
+      });
+      dropCaret();
+      status.textContent = `terminal event: ${terminal.event}`;
+    } catch (err) {
+      dropCaret();
+      if (controller.signal.aborted) {
+        status.className = "warn";
+        status.textContent = "cancelled by the user — upstream generation stops too";
+      } else {
+        status.className = "warn";
+        status.textContent = `stream ended without completion: ${err.message}`;
+      }
+    } finally {
+      stopBtn.disabled = true;
+    }
+  }
+
+  stopBtn.addEventListener("click", () => controller?.abort());
+  startBtn.addEventListener("click", () => run());
+  window.demo = { run, stop: () => controller?.abort() };
+  run();
+</script>
+</body>
+</html>
