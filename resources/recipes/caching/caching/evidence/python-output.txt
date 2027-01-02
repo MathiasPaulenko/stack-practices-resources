@@ -1,0 +1,10 @@
+python-kwargs-order: pass=True expected=functools stores both keyword orders; cachetools hashkey normalizes them observed=functoolsEntries=2; cachetoolsHashkeyNormalized=True
+python-typed-key: pass=True expected=CPython typed=False separates int/float but shares float/Decimal('1'); typed=True separates both observed=intFloatEntries=2; floatDecimalEntries=1; typedTrueEntries=2
+python-unhashable-key: pass=True expected=an unhashable argument raises TypeError before the function body runs observed=error=TypeError; loaderCalls=0
+python-none-result: pass=True expected=None is memoized as an ordinary value because a miss is detected by KeyError observed=firstIsNone=True; secondIsNone=True; loaderCalls=1
+python-mutable-result: pass=True expected=a cached mutable object is shared unless the memoizer copies on write and read observed=poisoned=True; firstCallerIsolated=True; readIsolated=True; writeIsolated=True
+python-memory-bound: pass=True expected=unbounded keeps five entries; maxsize=3 keeps three in the library and the copyable artifact observed=unboundedEntries=5; lruEntries=3; ttlEntries=3; artifactLoaderCalls=6
+python-ttl-semantics: pass=True expected=expired values are invisible before the entry is physically removed observed=beforeExpiry='value'; physicalBeforeRead=1; visibleAfterExpiry=False; physicalAfterRead=1; physicalAfterLen=0
+python-concurrent-coalescing: pass=True expected=five racing callers run five lru_cache or naive loads but one coalesced load observed=lruCacheLoaderCalls=5; naiveLoaderCalls=5; coalescedLoaderCalls=1
+python-async-coroutine-reuse: pass=True expected=a stored coroutine cannot be awaited twice; a stored Task can be shared observed=coroutineReuseError='cannot reuse already awaited coroutine'; taskLoaderCalls=1
+wrote=python-results.json; probes=9

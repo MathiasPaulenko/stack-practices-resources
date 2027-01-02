@@ -1,0 +1,9 @@
+java-key-equality: pass=true expected=immutable keys with value equality reuse logically equal lookups observed=equalKeyHit=true; differentKeyHit=false
+java-null-loader-result: pass=true expected=a null loader result is not retained; the next lookup loads again observed=firstNull=true; secondNull=true; estimatedSize=0; nullLoaderCalls=2
+java-mutable-key: pass=true expected=mutating a key after insertion makes the entry unreachable observed=sameReferenceAfterMutation=false; originalValueAfterMutation=false
+java-mutable-result: pass=true expected=a mutable cached value is shared; an immutable value rejects caller mutation observed=poisoned=true; mutationRejected=true; immutableUnchanged=true
+java-memory-bound: pass=true expected=maximumSize=3 keeps at most three entries after five inserts observed=estimatedSizeAfterFiveInserts=3
+java-ttl-semantics: pass=true expected=expired values are invisible before the entry is physically reclaimed observed=beforeExpiry=value; estimatedBeforeRead=1; visibleAfterExpiry=false; estimatedAfterRead=1; estimatedAfterCleanup=0
+java-concurrent-coalescing: pass=true expected=five racing callers run five naive loads but one computeIfAbsent load observed=naiveLoaderCalls=5; computeIfAbsentLoaderCalls=1
+java-recursive-computeifabsent: pass=true expected=recursive computeIfAbsent is rejected; get/compute/putIfAbsent completes the recursion observed=recursiveComputeError=IllegalStateException; safeFactorial5=120
+wrote=java-results.json; probes=8

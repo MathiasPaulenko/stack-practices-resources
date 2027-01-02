@@ -1,0 +1,9 @@
+js-object-identity-key: pass=true expected=object keys use identity: an equal object is a miss observed=sameReferenceHit=true; equalObjectMiss=true
+js-stable-key-serialization: pass=true expected=stable serialization reuses logically equal objects across key insertion order observed=loaderCalls=1; hitAcrossKeyOrder=true
+js-undefined-value: pass=true expected=lru-cache does not store undefined; the artifact uses a sentinel so undefined can be memoized observed=rawStoresUndefined=false; rawSize=0; artifactLoaderCalls=1
+js-mutable-result: pass=true expected=a cached object is shared unless the memoizer copies on write and read observed=poisoned=true; firstCallerIsolated=true; readIsolated=true; writeIsolated=true
+js-memory-bound: pass=true expected=max=3 keeps three entries after five inserts in the library and evicts in the copyable artifact observed=sizeAfterFiveInserts=3; retained=key-4,key-3,key-2; artifactLoaderCalls=6
+js-ttl-semantics: pass=true expected=expired values are invisible; size still counts the entry until a read removes it observed=beforeExpiry=value; sizeBeforeRead=1; peekAfterExpiry=undefined; readAfterExpiry=undefined; sizeAfterRead=0
+js-async-coalescing: pass=true expected=five racing async callers run five naive loads but one when the promise is cached immediately observed=naiveLoaderCalls=5; promiseCacheLoaderCalls=1
+js-rejection-poisoning: pass=true expected=a permanently cached rejection prevents retry; deleting inflight work allows recovery observed=poisonedLoaderCalls=1; correctLoaderCalls=2; recovered=recovered
+wrote=node-results.json; probes=8

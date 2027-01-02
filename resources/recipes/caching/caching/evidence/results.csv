@@ -1,0 +1,26 @@
+id,runtime,probe,expected,observed,pass
+python-kwargs-order,python,keys,functools stores both keyword orders; cachetools hashkey normalizes them,functoolsEntries=2; cachetoolsHashkeyNormalized=True,True
+python-typed-key,python,keys,CPython typed=False separates int/float but shares float/Decimal('1'); typed=True separates both,intFloatEntries=2; floatDecimalEntries=1; typedTrueEntries=2,True
+python-unhashable-key,python,keys,an unhashable argument raises TypeError before the function body runs,error=TypeError; loaderCalls=0,True
+python-none-result,python,keys,None is memoized as an ordinary value because a miss is detected by KeyError,firstIsNone=True; secondIsNone=True; loaderCalls=1,True
+python-mutable-result,python,mutable-result,a cached mutable object is shared unless the memoizer copies on write and read,poisoned=True; firstCallerIsolated=True; readIsolated=True; writeIsolated=True,True
+python-memory-bound,python,memory-bounds,unbounded keeps five entries; maxsize=3 keeps three in the library and the copyable artifact,unboundedEntries=5; lruEntries=3; ttlEntries=3; artifactLoaderCalls=6,True
+python-ttl-semantics,python,ttl,expired values are invisible before the entry is physically removed,beforeExpiry='value'; physicalBeforeRead=1; visibleAfterExpiry=False; physicalAfterRead=1; physicalAfterLen=0,True
+python-concurrent-coalescing,python,concurrency,five racing callers run five lru_cache or naive loads but one coalesced load,lruCacheLoaderCalls=5; naiveLoaderCalls=5; coalescedLoaderCalls=1,True
+python-async-coroutine-reuse,python,async,a stored coroutine cannot be awaited twice; a stored Task can be shared,coroutineReuseError='cannot reuse already awaited coroutine'; taskLoaderCalls=1,True
+js-object-identity-key,node,keys,object keys use identity: an equal object is a miss,sameReferenceHit=true; equalObjectMiss=true,True
+js-stable-key-serialization,node,keys,stable serialization reuses logically equal objects across key insertion order,loaderCalls=1; hitAcrossKeyOrder=true,True
+js-undefined-value,node,keys,lru-cache does not store undefined; the artifact uses a sentinel so undefined can be memoized,rawStoresUndefined=false; rawSize=0; artifactLoaderCalls=1,True
+js-mutable-result,node,mutable-result,a cached object is shared unless the memoizer copies on write and read,poisoned=true; firstCallerIsolated=true; readIsolated=true; writeIsolated=true,True
+js-memory-bound,node,memory-bounds,max=3 keeps three entries after five inserts in the library and evicts in the copyable artifact,"sizeAfterFiveInserts=3; retained=key-4,key-3,key-2; artifactLoaderCalls=6",True
+js-ttl-semantics,node,ttl,expired values are invisible; size still counts the entry until a read removes it,beforeExpiry=value; sizeBeforeRead=1; peekAfterExpiry=undefined; readAfterExpiry=undefined; sizeAfterRead=0,True
+js-async-coalescing,node,concurrency,five racing async callers run five naive loads but one when the promise is cached immediately,naiveLoaderCalls=5; promiseCacheLoaderCalls=1,True
+js-rejection-poisoning,node,async,a permanently cached rejection prevents retry; deleting inflight work allows recovery,poisonedLoaderCalls=1; correctLoaderCalls=2; recovered=recovered,True
+java-key-equality,java,keys,immutable keys with value equality reuse logically equal lookups,equalKeyHit=true; differentKeyHit=false,True
+java-null-loader-result,java,keys,a null loader result is not retained; the next lookup loads again,firstNull=true; secondNull=true; estimatedSize=0; nullLoaderCalls=2,True
+java-mutable-key,java,keys,mutating a key after insertion makes the entry unreachable,sameReferenceAfterMutation=false; originalValueAfterMutation=false,True
+java-mutable-result,java,mutable-result,a mutable cached value is shared; an immutable value rejects caller mutation,poisoned=true; mutationRejected=true; immutableUnchanged=true,True
+java-memory-bound,java,memory-bounds,maximumSize=3 keeps at most three entries after five inserts,estimatedSizeAfterFiveInserts=3,True
+java-ttl-semantics,java,ttl,expired values are invisible before the entry is physically reclaimed,beforeExpiry=value; estimatedBeforeRead=1; visibleAfterExpiry=false; estimatedAfterRead=1; estimatedAfterCleanup=0,True
+java-concurrent-coalescing,java,concurrency,five racing callers run five naive loads but one computeIfAbsent load,naiveLoaderCalls=5; computeIfAbsentLoaderCalls=1,True
+java-recursive-computeifabsent,java,keys,recursive computeIfAbsent is rejected; get/compute/putIfAbsent completes the recursion,recursiveComputeError=IllegalStateException; safeFactorial5=120,True
