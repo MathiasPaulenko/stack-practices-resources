@@ -44,6 +44,7 @@ MongoDB `8.0.40`, Docker server `29.10.1`, measured on `2027-01-02` with seed `2
 - MongoDB rejected a compound multikey violation with error code `171`: `cannot index parallel arrays [categories] [tags]`.
 - Hiding `status_lookup` changed the plan from `FETCH -> IXSCAN` to `COLLSCAN`; unhiding restored the indexed plan.
 - TTL deletion lag measured `32.2` to `60.2` seconds across eight staggered expiry groups (median `46.2`s): every document waited for a sweeper pass instead of vanishing at its `expireAt`.
+- Multikey index size scaled with array cardinality on identical collections: `11.5` bytes per document for one-element arrays, `46.3` for five, `165.1` for twenty. On the shared attributes corpus, the wildcard index cost `90.9` bytes per document against `7.4` for the targeted two-key compound.
 - Indexed-field update throughput fell from `51,480` to `24,305` updates/s as secondary indexes increased from zero to six. Directional insert timings fell from `136,261` to `53,568` inserts/s, but low-index neighbors are noise-sensitive in this local harness. Index storage grew from `0.60` to `4.68` MB for the 100,000-document benchmark collection.
 
 These numbers are shape evidence from one local Docker run, not production capacity planning. The dataset, medians, rounds, caveats, and raw per-round rows are versioned under `outputs/`.

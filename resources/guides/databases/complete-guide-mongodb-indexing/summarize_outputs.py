@@ -131,6 +131,39 @@ def main() -> None:
     )
     write("ttl-summary.txt", "\n".join(ttl_lines))
 
+    anatomy = load("index-size-anatomy.json")
+    scaling = anatomy["multikeyScaling"]
+    comparison = anatomy["wildcardVsTargeted"]
+    size_lines = [
+        f"MongoDB {anatomy['mongoServerVersion']} · index size anatomy · measured {anatomy['measuredAt']}",
+        "collStats index sizes on WiredTiger; absolute bytes depend on compression,",
+        "the comparison across shapes sharing corpus and server is the signal.",
+        "",
+        "multikey scaling: same documents, same tag pool, only array length differs",
+        "array length   documents   index size bytes   bytes per document",
+        "------------   ---------   ----------------   ------------------",
+    ]
+    for entry in scaling["collections"]:
+        size_lines.append(
+            f"{entry['arrayLength']:<12}   {entry['documents']:<9}   "
+            f"{entry['indexSizeBytes']:<16}   {entry['bytesPerDocument']}"
+        )
+    wildcard = comparison["wildcardIndex"]
+    targeted = comparison["targetedCompoundIndex"]
+    size_lines.extend(
+        [
+            "",
+            f"wildcard vs targeted compound: same {comparison['documents']} documents, "
+            f"{comparison['attributeKeysPerDocument']} attribute keys per document",
+            f"wildcard attrs.$**       {wildcard['sizeBytes']} bytes ({wildcard['bytesPerDocument']} per doc)",
+            f"compound color+size      {targeted['sizeBytes']} bytes ({targeted['bytesPerDocument']} per doc)",
+            "",
+            "Array elements multiply index entries, and the wildcard index pays for every",
+            "attribute the schema carries, not just the two the queries use.",
+        ]
+    )
+    write("index-size-summary.txt", "\n".join(size_lines))
+
     print("wrote text summaries")
 
 

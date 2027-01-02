@@ -298,6 +298,90 @@ def run_partial_index_experiment(db: Any) -> dict[str, Any]:
     }
 
 
+def index_sizes(db: Any, collection_name: str) -> dict[str, int]:
+    stats = db.command("collStats", collection_name)
+    return {name: int(size) for name, size in stats.get("indexSizes", {}).items()}
+
+
+def run_index_size_anatomy_experiment(db: Any, documents: int = 10_000) -> dict[str, Any]:
+    """Measure index size anatomy: multikey cardinality scaling and wildcard cost.
+
+    Sizes come from collStats on WiredTiger, so absolute bytes depend on
+    compression; the honest signal is the comparison across shapes that share
+    corpus, documents, and server.
+    """
+    rng = random.Random(SEED)
+    tag_pool = [f"tag-{index}" for index in range(200)]
+
+    scaling_collections: list[dict[str, Any]] = []
+    for length in (1, 5, 20):
+        name = f"lab_size_multikey_{length}"
+        collection = db[name]
+        collection.drop()
+        docs = []
+        for index in range(documents):
+            tags = rng.sample(tag_pool, length)
+            docs.append({"sku": f"sku-{index}", "tags": tags, "price": 10 + (index % 90)})
+        collection.insert_many(docs)
+        collection.create_index([("tags", ASCENDING)], name="tags_multikey")
+        sizes = index_sizes(db, name)
+        scaling_collections.append(
+            {
+                "collection": name,
+                "arrayLength": length,
+                "documents": documents,
+                "indexSizeBytes": sizes["tags_multikey"],
+                "bytesPerDocument": round(sizes["tags_multikey"] / documents, 2),
+            }
+        )
+
+    comparison_name = "lab_size_wildcard_products"
+    comparison = db[comparison_name]
+    comparison.drop()
+    rng = random.Random(SEED)
+    attrs_keys = ["color", "size", "material", "weight", "fit", "origin"]
+    extra_pool = [f"attr{index}" for index in range(30)]
+    docs = []
+    for index in range(documents):
+        attrs = {key: f"{key}-{index % 40}" for key in attrs_keys}
+        for extra in rng.sample(extra_pool, 4):
+            attrs[extra] = f"{extra}-{index % 25}"
+        docs.append({"sku": f"sku-{index}", "attrs": attrs, "price": 10 + (index % 90)})
+    comparison.insert_many(docs)
+    comparison.create_index([("attrs.$**", ASCENDING)], name="attrs_wildcard")
+    comparison.create_index(
+        [("attrs.color", ASCENDING), ("attrs.size", ASCENDING)],
+        name="attrs_targeted_compound",
+    )
+    sizes = index_sizes(db, comparison_name)
+
+    return {
+        "documentsPerCollection": documents,
+        "multikeyScaling": {
+            "documentsPerCollection": documents,
+            "tagPoolSize": len(tag_pool),
+            "collections": scaling_collections,
+        },
+        "wildcardVsTargeted": {
+            "collection": comparison_name,
+            "documents": documents,
+            "attributeKeysPerDocument": len(attrs_keys) + 4,
+            "wildcardIndex": {
+                "name": "attrs_wildcard",
+                "keyPattern": {"attrs.$**": 1},
+                "sizeBytes": sizes["attrs_wildcard"],
+                "bytesPerDocument": round(sizes["attrs_wildcard"] / documents, 2),
+            },
+            "targetedCompoundIndex": {
+                "name": "attrs_targeted_compound",
+                "keyPattern": {"attrs.color": 1, "attrs.size": 1},
+                "sizeBytes": sizes["attrs_targeted_compound"],
+                "bytesPerDocument": round(sizes["attrs_targeted_compound"] / documents, 2),
+            },
+        },
+    }
+
+
 def run_multikey_experiment(db: Any) -> dict[str, Any]:
     collection = db["lab_multikey_products"]
     collection.drop()
@@ -682,7 +766,12 @@ def measured_at(path: Path) -> str:
     return datetime.now(timezone.utc).date().isoformat()
 
 
-def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5, include_ttl: bool = True) -> dict[str, Any]:
+def run_lab(
+    write_benchmark_documents: int = 100_000,
+    rounds: int = 5,
+    include_ttl: bool = True,
+    include_write_benchmark: bool = True,
+) -> dict[str, Any]:
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     log_lines: list[str] = []
     with MongoContainer() as container:
@@ -724,6 +813,19 @@ def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5, include_t
         write_json("multikey-index.json", multikey)
         log_lines.append(f"multikey_violation_code={multikey['compoundViolation']['errorCode']}")
 
+        anatomy = run_index_size_anatomy_experiment(db)
+        anatomy["seed"] = SEED
+        anatomy["mongoServerVersion"] = server.get("version")
+        anatomy["measuredAt"] = measured_at(OUTPUTS / "methodology.json")
+        write_json("index-size-anatomy.json", anatomy)
+        scaling_sizes = {entry["arrayLength"]: entry["indexSizeBytes"] for entry in anatomy["multikeyScaling"]["collections"]}
+        log_lines.append(
+            "index_size_bytes="
+            f"multikey_len1:{scaling_sizes[1]} len5:{scaling_sizes[5]} len20:{scaling_sizes[20]} "
+            f"wildcard:{anatomy['wildcardVsTargeted']['wildcardIndex']['sizeBytes']} "
+            f"targeted:{anatomy['wildcardVsTargeted']['targetedCompoundIndex']['sizeBytes']}"
+        )
+
         hidden = run_hide_index_experiment(db)
         write_json("hide-index.json", hidden)
         log_lines.append(f"hide_index={hidden['whileHidden']['stagePath']}")
@@ -744,15 +846,21 @@ def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5, include_t
                 f"median:{ttl['stats']['lagMedianSeconds']} max:{ttl['stats']['lagMaxSeconds']}"
             )
 
-        write_cost = run_write_cost_experiment(db, documents_per_round=write_benchmark_documents, rounds=rounds)
-        write_json("write-cost.json", write_cost)
-        log_lines.append(
-            "write_cost_ops_per_second="
-            + ",".join(
-                f"{row['indexCount']}:{row['insert']['operationsPerSecond']}/{row['update']['operationsPerSecond']}"
-                for row in write_cost["configurations"]
+        if include_write_benchmark:
+            write_cost = run_write_cost_experiment(db, documents_per_round=write_benchmark_documents, rounds=rounds)
+            write_json("write-cost.json", write_cost)
+            log_lines.append(
+                "write_cost_ops_per_second="
+                + ",".join(
+                    f"{row['indexCount']}:{row['insert']['operationsPerSecond']}/{row['update']['operationsPerSecond']}"
+                    for row in write_cost["configurations"]
+                )
             )
-        )
+        else:
+            write_cost = json.loads((OUTPUTS / "write-cost.json").read_text(encoding="utf-8"))
+            log_lines.append("write_cost=preserved existing canonical outputs (--skip-write-benchmark)")
+        if not include_ttl:
+            log_lines.append("ttl=preserved existing canonical outputs (--skip-ttl)")
 
         methodology = {
             "seed": SEED,
@@ -768,6 +876,10 @@ def run_lab(write_benchmark_documents: int = 100_000, rounds: int = 5, include_t
                 "lab_multikey_products": 5_000,
                 "lab_hide_users": 10_000,
                 "lab_ttl_events": 24,
+                "lab_size_multikey_1": 10_000,
+                "lab_size_multikey_5": 10_000,
+                "lab_size_multikey_20": 10_000,
+                "lab_size_wildcard_products": 10_000,
             },
             "writeBenchmark": {
                 "documentsPerRound": write_benchmark_documents,

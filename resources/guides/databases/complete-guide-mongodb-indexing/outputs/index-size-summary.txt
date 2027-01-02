@@ -1,0 +1,17 @@
+MongoDB 8.0.40 · index size anatomy · measured 2027-01-02
+collStats index sizes on WiredTiger; absolute bytes depend on compression,
+the comparison across shapes sharing corpus and server is the signal.
+
+multikey scaling: same documents, same tag pool, only array length differs
+array length   documents   index size bytes   bytes per document
+------------   ---------   ----------------   ------------------
+1              10000       114688             11.47
+5              10000       462848             46.28
+20             10000       1650688            165.07
+
+wildcard vs targeted compound: same 10000 documents, 10 attribute keys per document
+wildcard attrs.$**       909312 bytes (90.93 per doc)
+compound color+size      73728 bytes (7.37 per doc)
+
+Array elements multiply index entries, and the wildcard index pays for every
+attribute the schema carries, not just the two the queries use.

@@ -35,6 +35,8 @@ def test_required_outputs_exist() -> None:
         "example-validation.json",
         "ttl-deletion.json",
         "ttl-summary.txt",
+        "index-size-anatomy.json",
+        "index-size-summary.txt",
     ]
     missing = [name for name in required if not (OUTPUTS / name).exists()]
     assert not missing, f"missing outputs: {missing}"
@@ -215,4 +217,30 @@ def test_ttl_summary_is_copyable_excerpt_with_measured_lag() -> None:
     assert "TTL deletion experiment" in summary
     assert "median lag" in summary
     assert "asynchronous" in summary
+
+
+def test_index_size_anatomy_proves_multikey_entry_multiplication() -> None:
+    data = load_output("index-size-anatomy.json")
+    scaling = data["multikeyScaling"]
+    assert scaling["documentsPerCollection"] >= 5000
+    sizes = {entry["arrayLength"]: entry["indexSizeBytes"] for entry in scaling["collections"]}
+    assert set(sizes) == {1, 5, 20}
+    # Same documents, same fields: only array cardinality differs, so index
+    # size must grow with it. If entries did not multiply per element,
+    # the three sizes would be statistically indistinguishable.
+    assert sizes[5] > sizes[1]
+    assert sizes[20] > sizes[5]
+    assert sizes[20] > sizes[1] * 3
+
+
+def test_index_size_anatomy_compares_wildcard_with_targeted_on_same_corpus() -> None:
+    data = load_output("index-size-anatomy.json")
+    comparison = data["wildcardVsTargeted"]
+    assert comparison["documents"] >= 5000
+    wildcard = comparison["wildcardIndex"]["sizeBytes"]
+    targeted = comparison["targetedCompoundIndex"]["sizeBytes"]
+    assert wildcard > targeted
+    summary = (OUTPUTS / "index-size-summary.txt").read_text(encoding="utf-8")
+    assert "multikey" in summary
+    assert "wildcard" in summary
 

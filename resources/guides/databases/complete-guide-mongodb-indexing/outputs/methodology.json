@@ -10,7 +10,12 @@
     "lab_covered_users": 30000,
     "lab_partial_users": 30000,
     "lab_multikey_products": 5000,
-    "lab_hide_users": 10000
+    "lab_hide_users": 10000,
+    "lab_ttl_events": 24,
+    "lab_size_multikey_1": 10000,
+    "lab_size_multikey_5": 10000,
+    "lab_size_multikey_20": 10000,
+    "lab_size_wildcard_products": 10000
   },
   "writeBenchmark": {
     "documentsPerRound": 100000,

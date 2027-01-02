@@ -1,0 +1,55 @@
+{
+  "documentsPerCollection": 10000,
+  "multikeyScaling": {
+    "documentsPerCollection": 10000,
+    "tagPoolSize": 200,
+    "collections": [
+      {
+        "collection": "lab_size_multikey_1",
+        "arrayLength": 1,
+        "documents": 10000,
+        "indexSizeBytes": 114688,
+        "bytesPerDocument": 11.47
+      },
+      {
+        "collection": "lab_size_multikey_5",
+        "arrayLength": 5,
+        "documents": 10000,
+        "indexSizeBytes": 462848,
+        "bytesPerDocument": 46.28
+      },
+      {
+        "collection": "lab_size_multikey_20",
+        "arrayLength": 20,
+        "documents": 10000,
+        "indexSizeBytes": 1650688,
+        "bytesPerDocument": 165.07
+      }
+    ]
+  },
+  "wildcardVsTargeted": {
+    "collection": "lab_size_wildcard_products",
+    "documents": 10000,
+    "attributeKeysPerDocument": 10,
+    "wildcardIndex": {
+      "name": "attrs_wildcard",
+      "keyPattern": {
+        "attrs.$**": 1
+      },
+      "sizeBytes": 909312,
+      "bytesPerDocument": 90.93
+    },
+    "targetedCompoundIndex": {
+      "name": "attrs_targeted_compound",
+      "keyPattern": {
+        "attrs.color": 1,
+        "attrs.size": 1
+      },
+      "sizeBytes": 73728,
+      "bytesPerDocument": 7.37
+    }
+  },
+  "seed": 20270102,
+  "mongoServerVersion": "8.0.40",
+  "measuredAt": "2027-01-02"
+}
