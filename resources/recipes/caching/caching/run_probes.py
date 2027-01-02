@@ -203,7 +203,6 @@ def main():
             "items",
             "referenceMedianNsPerHit",
             "copyMedianNsPerHit",
-            "copyOverheadRatio",
         ]
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
@@ -217,7 +216,6 @@ def main():
                     "items": row["items"],
                     "referenceMedianNsPerHit": row["reference"]["medianNsPerHit"],
                     "copyMedianNsPerHit": row["copy"]["medianNsPerHit"],
-                    "copyOverheadRatio": row["copyOverheadRatio"],
                 }
             )
 

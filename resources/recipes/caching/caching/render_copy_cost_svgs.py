@@ -23,7 +23,7 @@ TEXT = {
         "subtitle": "Median wall time per memoized hit for deterministic JSON-like object graphs. Copy hit clones before returning; reference hit returns the cached object.",
         "copy": "copy hit",
         "reference": "reference hit",
-        "footer": "Source: evidence/copy-cost.json · measured {date} · monotonic in-process timing, median of 7 samples. Java used JMH 1.37. Independent y scale per panel: compare growth within each runtime, not runtimes against each other.",
+        "footer": "Source: evidence/copy-cost.json · measured {date} · marker median of 7 samples, whisker min–max. Java used JMH 1.37. Independent y scale per panel: compare growth within each runtime, not runtimes against each other.",
         "desc": "Small multiples chart showing that defensive-copy hit cost grows as payload size grows in Python, JavaScript, and Java.",
         "python": "Python · deepcopy",
         "node": "JavaScript · structuredClone",
@@ -34,7 +34,7 @@ TEXT = {
         "subtitle": "Tiempo mediano por hit memoizado para grafos de objetos deterministas tipo JSON. El hit con copia clona antes de devolver; el de referencia devuelve el objeto cacheado.",
         "copy": "hit con copia",
         "reference": "hit por referencia",
-        "footer": "Fuente: evidence/copy-cost.json · medido el {date} · temporizador monotónico en proceso, mediana de 7 muestras. Java usó JMH 1.37. Escala Y independiente por panel: compara el crecimiento dentro de cada runtime, no unos runtimes contra otros.",
+        "footer": "Fuente: evidence/copy-cost.json · medido el {date} · marca con la mediana de 7 muestras, barra min–max. Java usó JMH 1.37. Escala Y independiente por panel: compara el crecimiento dentro de cada runtime, no unos runtimes contra otros.",
         "desc": "Gráfico de paneles pequeños que muestra cómo el coste del hit con copia defensiva crece al crecer el payload en Python, JavaScript y Java.",
         "python": "Python · deepcopy",
         "node": "JavaScript · structuredClone",
@@ -135,6 +135,20 @@ def draw_panel(parts, grouped, runtime, lang, x, y, width, height, mobile):
     def point(value, x_pos):
         scaled = min(value / ceiling, 1)
         return plot_bottom - (plot_bottom - plot_top) * scaled
+
+    for x_pos, row in zip(x_positions, rows):
+        copy_stats = row["copy"]
+        y_min = point(copy_stats["minNsPerHit"], x_pos)
+        y_max = point(copy_stats["maxNsPerHit"], x_pos)
+        parts.append(
+            f'<line x1="{x_pos:.1f}" y1="{y_max:.1f}" x2="{x_pos:.1f}" y2="{y_min:.1f}" '
+            f'stroke="{COLORS["copy"]}" stroke-width="1.4" stroke-opacity="0.45"/>'
+        )
+        for y_cap in (y_min, y_max):
+            parts.append(
+                f'<line x1="{x_pos - 4.5:.1f}" y1="{y_cap:.1f}" x2="{x_pos + 4.5:.1f}" y2="{y_cap:.1f}" '
+                f'stroke="{COLORS["copy"]}" stroke-width="1.4" stroke-opacity="0.45"/>'
+            )
 
     for mode, color in (("reference", COLORS["reference"]), ("copy", COLORS["copy"])):
         coordinates = []

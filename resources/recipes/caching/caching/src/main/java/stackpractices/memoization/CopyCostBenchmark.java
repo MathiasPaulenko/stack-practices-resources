@@ -112,7 +112,6 @@ public class CopyCostBenchmark {
             row.addProperty("items", ((List<?>) payload.get("items")).size());
             row.add("reference", reference);
             row.add("copy", copy);
-            row.addProperty("copyOverheadRatio", copy.get("medianNsPerHit").getAsDouble() / reference.get("medianNsPerHit").getAsDouble());
             measurements.add(row);
             System.out.println(
                     "java " + SIZE_CLASSES[index] + ": encodedBytes=" + row.get("encodedBytes").getAsInt()

@@ -75,6 +75,6 @@ The useful outputs are categorical: entry counts, loader counts, booleans, excep
 - all three runtimes reduced five naive concurrent loads to one coalesced load
 - TTL expiry hid values in all runtimes, while physical cleanup differed by runtime
 
-The copy-cost dataset answers a narrower question: how the cost of a hit that clones its result changes as the cloned object graph grows. Treat the reference-hit series as a measurement floor, not as proof that returning a reference is literally free. The charts use an independent y scale per runtime, so they support comparing growth within each runtime rather than ranking Python, Node.js, and Java against each other.
+The copy-cost dataset answers a narrower question: how the cost of a hit that clones its result changes as the cloned object graph grows. Treat the reference-hit series as a measurement floor, not as proof that returning a reference is literally free. The charts plot the median of seven samples with min-max whiskers and use an independent y scale per runtime, so they support comparing growth within each runtime rather than ranking Python, Node.js, and Java against each other. The dataset deliberately omits copy/reference ratios because dividing by that floor would produce misleadingly precise multiples.
 
 Exact outputs can change in ordering or runtime version text if dependencies move. The oracle tests care about the semantic observations recorded in `evidence/results.json` and the scaling invariants in `evidence/copy-cost.json`; do not edit those files by hand.

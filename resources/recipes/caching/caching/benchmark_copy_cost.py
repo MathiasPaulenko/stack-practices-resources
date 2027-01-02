@@ -105,7 +105,6 @@ def main():
             "items": len(payload["items"]),
             "reference": reference,
             "copy": defensive_copy,
-            "copyOverheadRatio": defensive_copy["medianNsPerHit"] / reference["medianNsPerHit"],
         }
         measurements.append(measurement)
         print(

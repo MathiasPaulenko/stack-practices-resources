@@ -13,22 +13,22 @@
 
 # Run progress: 0,00% complete, ETA 00:00:16
 # Fork: 1 of 1
-# Warmup Iteration   1: 6569,474 ns/op
-# Warmup Iteration   2: 3141,532 ns/op
-# Warmup Iteration   3: 1425,362 ns/op
-Iteration   1: 1245,150 ns/op
-Iteration   2: 1169,798 ns/op
-Iteration   3: 714,503 ns/op
-Iteration   4: 919,064 ns/op
-Iteration   5: 1194,977 ns/op
-Iteration   6: 1327,147 ns/op
-Iteration   7: 1346,246 ns/op
+# Warmup Iteration   1: 6844,334 ns/op
+# Warmup Iteration   2: 1650,299 ns/op
+# Warmup Iteration   3: 907,752 ns/op
+Iteration   1: 1352,876 ns/op
+Iteration   2: 1287,733 ns/op
+Iteration   3: 1214,159 ns/op
+Iteration   4: 1186,986 ns/op
+Iteration   5: 1185,987 ns/op
+Iteration   6: 1057,852 ns/op
+Iteration   7: 905,773 ns/op
 
 
 Result "stackpractices.memoization.CopyCostBenchmark.copyHit":
-  1130,984 ±(99.9%) 521,605 ns/op [Average]
-  (min, avg, max) = (714,503, 1130,984, 1346,246), stdev = 231,596
-  CI (99.9%): [609,379, 1652,588] (assumes normal distribution)
+  1170,195 ±(99.9%) 334,300 ns/op [Average]
+  (min, avg, max) = (905,773, 1170,195, 1352,876), stdev = 148,431
+  CI (99.9%): [835,895, 1504,495] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -44,24 +44,24 @@ Result "stackpractices.memoization.CopyCostBenchmark.copyHit":
 # Benchmark: stackpractices.memoization.CopyCostBenchmark.copyHit
 # Parameters: (targetBytes = 8192)
 
-# Run progress: 16,67% complete, ETA 00:00:16
+# Run progress: 16,67% complete, ETA 00:00:15
 # Fork: 1 of 1
-# Warmup Iteration   1: 44644,262 ns/op
-# Warmup Iteration   2: 23509,245 ns/op
-# Warmup Iteration   3: 9713,826 ns/op
-Iteration   1: 7890,577 ns/op
-Iteration   2: 7195,768 ns/op
-Iteration   3: 7527,755 ns/op
-Iteration   4: 8161,886 ns/op
-Iteration   5: 9641,274 ns/op
-Iteration   6: 8926,787 ns/op
-Iteration   7: 8969,403 ns/op
+# Warmup Iteration   1: 43634,746 ns/op
+# Warmup Iteration   2: 11008,998 ns/op
+# Warmup Iteration   3: 8652,817 ns/op
+Iteration   1: 9251,707 ns/op
+Iteration   2: 9165,739 ns/op
+Iteration   3: 8060,283 ns/op
+Iteration   4: 7689,579 ns/op
+Iteration   5: 8285,532 ns/op
+Iteration   6: 5850,799 ns/op
+Iteration   7: 5338,847 ns/op
 
 
 Result "stackpractices.memoization.CopyCostBenchmark.copyHit":
-  8330,493 ±(99.9%) 1979,705 ns/op [Average]
-  (min, avg, max) = (7195,768, 8330,493, 9641,274), stdev = 879,002
-  CI (99.9%): [6350,787, 10310,198] (assumes normal distribution)
+  7663,212 ±(99.9%) 3442,051 ns/op [Average]
+  (min, avg, max) = (5338,847, 7663,212, 9251,707), stdev = 1528,292
+  CI (99.9%): [4221,161, 11105,263] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -79,22 +79,22 @@ Result "stackpractices.memoization.CopyCostBenchmark.copyHit":
 
 # Run progress: 33,33% complete, ETA 00:00:12
 # Fork: 1 of 1
-# Warmup Iteration   1: 365994,652 ns/op
-# Warmup Iteration   2: 138799,091 ns/op
-# Warmup Iteration   3: 73095,526 ns/op
-Iteration   1: 41647,597 ns/op
-Iteration   2: 41959,984 ns/op
-Iteration   3: 46769,625 ns/op
-Iteration   4: 69782,624 ns/op
-Iteration   5: 70438,867 ns/op
-Iteration   6: 72491,335 ns/op
-Iteration   7: 65338,384 ns/op
+# Warmup Iteration   1: 418896,607 ns/op
+# Warmup Iteration   2: 86954,863 ns/op
+# Warmup Iteration   3: 70558,045 ns/op
+Iteration   1: 75519,625 ns/op
+Iteration   2: 71780,074 ns/op
+Iteration   3: 67763,607 ns/op
+Iteration   4: 69301,927 ns/op
+Iteration   5: 66520,361 ns/op
+Iteration   6: 52989,231 ns/op
+Iteration   7: 44611,637 ns/op
 
 
 Result "stackpractices.memoization.CopyCostBenchmark.copyHit":
-  58346,917 ±(99.9%) 31948,851 ns/op [Average]
-  (min, avg, max) = (41647,597, 58346,917, 72491,335), stdev = 14185,488
-  CI (99.9%): [26398,065, 90295,768] (assumes normal distribution)
+  64069,494 ±(99.9%) 24994,756 ns/op [Average]
+  (min, avg, max) = (44611,637, 64069,494, 75519,625), stdev = 11097,827
+  CI (99.9%): [39074,738, 89064,251] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -112,22 +112,22 @@ Result "stackpractices.memoization.CopyCostBenchmark.copyHit":
 
 # Run progress: 50,00% complete, ETA 00:00:09
 # Fork: 1 of 1
-# Warmup Iteration   1: 0,533 ns/op
-# Warmup Iteration   2: 0,485 ns/op
-# Warmup Iteration   3: 0,407 ns/op
-Iteration   1: 0,322 ns/op
-Iteration   2: 0,404 ns/op
-Iteration   3: 0,451 ns/op
-Iteration   4: 0,466 ns/op
-Iteration   5: 0,494 ns/op
-Iteration   6: 0,442 ns/op
-Iteration   7: 0,445 ns/op
+# Warmup Iteration   1: 0,523 ns/op
+# Warmup Iteration   2: 0,436 ns/op
+# Warmup Iteration   3: 0,464 ns/op
+Iteration   1: 0,469 ns/op
+Iteration   2: 0,414 ns/op
+Iteration   3: 0,350 ns/op
+Iteration   4: 0,392 ns/op
+Iteration   5: 0,269 ns/op
+Iteration   6: 0,227 ns/op
+Iteration   7: 0,343 ns/op
 
 
 Result "stackpractices.memoization.CopyCostBenchmark.referenceHit":
-  0,432 ±(99.9%) 0,125 ns/op [Average]
-  (min, avg, max) = (0,322, 0,432, 0,494), stdev = 0,055
-  CI (99.9%): [0,307, 0,557] (assumes normal distribution)
+  0,352 ±(99.9%) 0,188 ns/op [Average]
+  (min, avg, max) = (0,227, 0,352, 0,469), stdev = 0,083
+  CI (99.9%): [0,164, 0,540] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -145,22 +145,22 @@ Result "stackpractices.memoization.CopyCostBenchmark.referenceHit":
 
 # Run progress: 66,67% complete, ETA 00:00:06
 # Fork: 1 of 1
-# Warmup Iteration   1: 0,557 ns/op
-# Warmup Iteration   2: 0,377 ns/op
-# Warmup Iteration   3: 0,316 ns/op
-Iteration   1: 0,326 ns/op
-Iteration   2: 0,378 ns/op
-Iteration   3: 0,437 ns/op
-Iteration   4: 0,476 ns/op
-Iteration   5: 0,464 ns/op
-Iteration   6: 0,462 ns/op
-Iteration   7: 0,439 ns/op
+# Warmup Iteration   1: 0,569 ns/op
+# Warmup Iteration   2: 0,485 ns/op
+# Warmup Iteration   3: 0,472 ns/op
+Iteration   1: 0,474 ns/op
+Iteration   2: 0,383 ns/op
+Iteration   3: 0,391 ns/op
+Iteration   4: 0,408 ns/op
+Iteration   5: 0,313 ns/op
+Iteration   6: 0,352 ns/op
+Iteration   7: 0,261 ns/op
 
 
 Result "stackpractices.memoization.CopyCostBenchmark.referenceHit":
-  0,426 ±(99.9%) 0,123 ns/op [Average]
-  (min, avg, max) = (0,326, 0,426, 0,476), stdev = 0,055
-  CI (99.9%): [0,303, 0,549] (assumes normal distribution)
+  0,369 ±(99.9%) 0,154 ns/op [Average]
+  (min, avg, max) = (0,261, 0,369, 0,474), stdev = 0,069
+  CI (99.9%): [0,214, 0,523] (assumes normal distribution)
 
 
 # JMH version: 1.37
@@ -178,25 +178,25 @@ Result "stackpractices.memoization.CopyCostBenchmark.referenceHit":
 
 # Run progress: 83,33% complete, ETA 00:00:03
 # Fork: 1 of 1
-# Warmup Iteration   1: 0,588 ns/op
-# Warmup Iteration   2: 0,382 ns/op
-# Warmup Iteration   3: 0,363 ns/op
-Iteration   1: 0,396 ns/op
-Iteration   2: 0,435 ns/op
-Iteration   3: 0,483 ns/op
-Iteration   4: 0,483 ns/op
-Iteration   5: 0,471 ns/op
-Iteration   6: 0,451 ns/op
-Iteration   7: 0,460 ns/op
+# Warmup Iteration   1: 0,606 ns/op
+# Warmup Iteration   2: 0,452 ns/op
+# Warmup Iteration   3: 0,468 ns/op
+Iteration   1: 0,424 ns/op
+Iteration   2: 0,368 ns/op
+Iteration   3: 0,385 ns/op
+Iteration   4: 0,358 ns/op
+Iteration   5: 0,226 ns/op
+Iteration   6: 0,225 ns/op
+Iteration   7: 0,228 ns/op
 
 
 Result "stackpractices.memoization.CopyCostBenchmark.referenceHit":
-  0,454 ±(99.9%) 0,070 ns/op [Average]
-  (min, avg, max) = (0,396, 0,454, 0,483), stdev = 0,031
-  CI (99.9%): [0,384, 0,524] (assumes normal distribution)
+  0,316 ±(99.9%) 0,195 ns/op [Average]
+  (min, avg, max) = (0,225, 0,316, 0,424), stdev = 0,087
+  CI (99.9%): [0,121, 0,511] (assumes normal distribution)
 
 
-# Run complete. Total time: 00:00:19
+# Run complete. Total time: 00:00:18
 
 REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
 why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
@@ -211,14 +211,14 @@ different JVMs are already problematic, the performance difference caused by dif
 modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
 
 Benchmark                       (targetBytes)  Mode  Cnt      Score       Error  Units
-CopyCostBenchmark.copyHit                1024  avgt    7   1130,984 ±   521,605  ns/op
-CopyCostBenchmark.copyHit                8192  avgt    7   8330,493 ±  1979,705  ns/op
-CopyCostBenchmark.copyHit               65536  avgt    7  58346,917 ± 31948,851  ns/op
-CopyCostBenchmark.referenceHit           1024  avgt    7      0,432 ±     0,125  ns/op
-CopyCostBenchmark.referenceHit           8192  avgt    7      0,426 ±     0,123  ns/op
-CopyCostBenchmark.referenceHit          65536  avgt    7      0,454 ±     0,070  ns/op
+CopyCostBenchmark.copyHit                1024  avgt    7   1170,195 ±   334,300  ns/op
+CopyCostBenchmark.copyHit                8192  avgt    7   7663,212 ±  3442,051  ns/op
+CopyCostBenchmark.copyHit               65536  avgt    7  64069,494 ± 24994,756  ns/op
+CopyCostBenchmark.referenceHit           1024  avgt    7      0,352 ±     0,188  ns/op
+CopyCostBenchmark.referenceHit           8192  avgt    7      0,369 ±     0,154  ns/op
+CopyCostBenchmark.referenceHit          65536  avgt    7      0,316 ±     0,195  ns/op
 
 Benchmark result is saved to build\jmh-copy-cost.json
-java small: encodedBytes=1207 referenceMedianNs=0 copyMedianNs=1195
-java medium: encodedBytes=8375 referenceMedianNs=0 copyMedianNs=8162
-java large: encodedBytes=65614 referenceMedianNs=0 copyMedianNs=65338
+java small: encodedBytes=1207 referenceMedianNs=0 copyMedianNs=1187
+java medium: encodedBytes=8375 referenceMedianNs=0 copyMedianNs=8060
+java large: encodedBytes=65614 referenceMedianNs=0 copyMedianNs=67764

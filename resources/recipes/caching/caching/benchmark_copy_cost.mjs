@@ -100,7 +100,6 @@ for (const [sizeClass, targetBytes] of targets) {
     items: payload.items.length,
     reference,
     copy: defensiveCopy,
-    copyOverheadRatio: defensiveCopy.medianNsPerHit / reference.medianNsPerHit,
   }
   measurements.push(measurement)
   console.log(

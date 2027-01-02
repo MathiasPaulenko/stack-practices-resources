@@ -150,7 +150,7 @@ class CopyCostEvidenceTest(unittest.TestCase):
             copy = row["copy"]["medianNsPerHit"]
             self.assertGreater(reference, 0, row)
             self.assertGreater(copy, reference, row)
-            self.assertGreater(row["copyOverheadRatio"], 1, row)
+            self.assertNotIn("copyOverheadRatio", row)
         for runtime in ("python", "node", "java"):
             rows = {row["sizeClass"]: row for row in self.measurements if row["runtime"] == runtime}
             self.assertGreater(
@@ -167,6 +167,7 @@ class CopyCostEvidenceTest(unittest.TestCase):
         with csv_path.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle))
         self.assertEqual(9, len(rows))
+        self.assertNotIn("copyOverheadRatio", rows[0])
         self.assertEqual(
             {(row["runtime"], row["sizeClass"]) for row in self.measurements},
             {(row["runtime"], row["sizeClass"]) for row in rows},
@@ -182,6 +183,7 @@ class CopyCostEvidenceTest(unittest.TestCase):
                 self.assertIn(f'width="{width}"', text)
                 self.assertIn(self.data["methodology"]["measuredAt"], text)
                 self.assertNotIn("PLACEHOLDER", text)
+                self.assertIn('stroke-opacity="0.45"', text)
                 row = next(
                     item for item in self.measurements
                     if item["runtime"] == "python" and item["sizeClass"] == "large"
