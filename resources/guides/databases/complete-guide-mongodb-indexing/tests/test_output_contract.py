@@ -173,3 +173,7 @@ def test_localized_chart_variants_exist() -> None:
     mobile = (charts / "mongodb-indexing-write-cost-es-mobile.svg").read_text(encoding="utf-8")
     assert "Write cost grows with index count" in desktop
     assert "Coste de escritura por índices" in mobile
+    assert "Indexed-field updates are the primary signal" in desktop
+    assert "insert · directional" in desktop
+    assert "update · indexed fields" in desktop
+    assert "updates de campos indexados son la señal" in mobile

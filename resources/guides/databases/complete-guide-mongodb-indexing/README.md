@@ -43,7 +43,7 @@ MongoDB `8.0.40`, Docker server `29.10.1`, measured on `2027-01-02` with seed `2
 - The partial index was used only when the filter guaranteed `status: "active"`; the non-guaranteeing email-only query used `COLLSCAN`.
 - MongoDB rejected a compound multikey violation with error code `171`: `cannot index parallel arrays [categories] [tags]`.
 - Hiding `status_lookup` changed the plan from `FETCH -> IXSCAN` to `COLLSCAN`; unhiding restored the indexed plan.
-- Bulk throughput fell from `136,261` to `53,568` inserts/s and from `51,480` to `24,305` updates/s as secondary indexes increased from zero to six. Index storage grew from `0.60` to `4.68` MB for the 100,000-document benchmark collection.
+- Indexed-field update throughput fell from `51,480` to `24,305` updates/s as secondary indexes increased from zero to six. Directional insert timings fell from `136,261` to `53,568` inserts/s, but low-index neighbors are noise-sensitive in this local harness. Index storage grew from `0.60` to `4.68` MB for the 100,000-document benchmark collection.
 
 These numbers are shape evidence from one local Docker run, not production capacity planning. The dataset, medians, rounds, caveats, and raw per-round rows are versioned under `outputs/`.
 

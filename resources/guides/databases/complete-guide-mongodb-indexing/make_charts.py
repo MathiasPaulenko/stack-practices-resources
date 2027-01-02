@@ -57,22 +57,22 @@ WRITE_TEXT = {
     "en": {
         "title": "Write cost grows with index count",
         "mobile_title": "Write cost by index count",
-        "subtitle": "Bulk inserts and indexed-field updates, median of {rounds} rounds per configuration.",
+        "subtitle": "Indexed-field updates are the primary signal. Insert timings are directional; median of {rounds} rounds.",
         "throughput": "Operations per second",
         "size": "Total index size (MB)",
-        "insert": "insert",
-        "update": "update",
+        "insert": "insert · directional",
+        "update": "update · indexed fields",
         "xlabel": "Secondary indexes besides _id",
         "footer": "Source: write-cost.json measured {date} on MongoDB {version}; local Docker shape, not production capacity.",
     },
     "es": {
         "title": "El coste de escritura crece con el número de índices",
         "mobile_title": "Coste de escritura por índices",
-        "subtitle": "Inserts bulk y updates de campos indexados, mediana de {rounds} rondas por configuración.",
+        "subtitle": "Los updates de campos indexados son la señal principal. Los inserts son orientativos; mediana de {rounds} rondas.",
         "throughput": "Operaciones por segundo",
         "size": "Tamaño total de índices (MB)",
-        "insert": "insert",
-        "update": "update",
+        "insert": "insert · orientativo",
+        "update": "update · campos indexados",
         "xlabel": "Índices secundarios además de _id",
         "footer": "Fuente: write-cost.json medido el {date} en MongoDB {version}; forma local en Docker, no capacidad de producción.",
     },
@@ -193,8 +193,32 @@ def render_write(lang: str, mobile: bool, write_cost: dict, methodology: dict) -
         for spine in ax.spines.values():
             spine.set_visible(False)
 
-    ax_ops.plot(x_values, insert_ops, color=COLORS["insert"], marker="o", linewidth=2.2, label=text["insert"])
-    ax_ops.plot(x_values, update_ops, color=COLORS["update"], marker="o", linewidth=2.2, label=text["update"])
+    insert_round_ops = [
+        [row["insert"]["operationsPerRound"] / elapsed for elapsed in row["insert"]["timesSeconds"]]
+        for row in rows
+    ]
+    update_round_ops = [
+        [row["update"]["operationsPerRound"] / elapsed for elapsed in row["update"]["timesSeconds"]]
+        for row in rows
+    ]
+    ax_ops.fill_between(
+        x_values,
+        [min(series) for series in insert_round_ops],
+        [max(series) for series in insert_round_ops],
+        color=COLORS["insert"],
+        alpha=0.10,
+        linewidth=0,
+    )
+    ax_ops.fill_between(
+        x_values,
+        [min(series) for series in update_round_ops],
+        [max(series) for series in update_round_ops],
+        color=COLORS["update"],
+        alpha=0.12,
+        linewidth=0,
+    )
+    ax_ops.plot(x_values, insert_ops, color=COLORS["insert"], marker="o", linewidth=1.8, linestyle="--", label=text["insert"])
+    ax_ops.plot(x_values, update_ops, color=COLORS["update"], marker="o", linewidth=2.4, label=text["update"])
     ax_ops.set_xticks(x_values)
     ax_ops.set_ylabel(text["throughput"], fontsize=9 if mobile else 10, color="#5f6b7a")
     ax_ops.legend(frameon=False, fontsize=8 if mobile else 9, loc="best")
@@ -207,10 +231,10 @@ def render_write(lang: str, mobile: bool, write_cost: dict, methodology: dict) -
     ax_size.set_ylim(0, max(sizes_mb) * 1.25)
 
     left = 0.04 if mobile else 0.025
-    fig.text(left, 0.965 if mobile else 0.955, text["mobile_title"] if mobile else text["title"], fontsize=14.5 if mobile else 18, fontweight="bold", color="#172033")
+    fig.text(left, 0.972 if mobile else 0.965, text["mobile_title"] if mobile else text["title"], fontsize=14.5 if mobile else 18, fontweight="bold", color="#172033", va="top")
     subtitle_text = text["subtitle"].format(rounds=write_cost["roundsPerConfiguration"])
-    subtitle = textwrap.fill(subtitle_text, width=54) if mobile else subtitle_text
-    fig.text(left, 0.915, subtitle, fontsize=9 if mobile else 11, color="#5f6b7a", linespacing=1.35)
+    subtitle = textwrap.fill(subtitle_text, width=48 if mobile else 105)
+    fig.text(left, 0.900 if mobile else 0.895, subtitle, fontsize=9 if mobile else 11, color="#5f6b7a", linespacing=1.35, va="top")
     footer = text["footer"].format(date=methodology["measuredAt"], version=methodology["mongoServerVersion"])
     footer = textwrap.fill(footer, width=70) if mobile else footer
     fig.text(left, 0.025, footer, fontsize=7.8 if mobile else 8.2, color="#6b7280", linespacing=1.35)

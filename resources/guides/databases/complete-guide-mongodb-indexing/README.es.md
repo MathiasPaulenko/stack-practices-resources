@@ -43,7 +43,7 @@ MongoDB `8.0.40`, servidor Docker `29.10.1`, medido el `2027-01-02` con seed `20
 - El índice parcial solo se usó cuando el filtro garantizaba `status: "active"`; la query de email sin esa garantía cayó a `COLLSCAN`.
 - MongoDB rechazó la violación compound multikey con código `171`: `cannot index parallel arrays [categories] [tags]`.
 - Ocultar `status_lookup` cambió el plan de `FETCH -> IXSCAN` a `COLLSCAN`; al restaurarlo volvió el plan indexado.
-- El throughput bulk bajó de `136.261` a `53.568` inserts/s y de `51.480` a `24.305` updates/s al pasar de cero a seis índices secundarios. El almacenamiento de índices creció de `0,60` a `4,68` MB para la colección benchmark de 100.000 documentos.
+- El throughput de updates de campos indexados bajó de `51.480` a `24.305` updates/s al pasar de cero a seis índices secundarios. Los inserts orientativos bajaron de `136.261` a `53.568` inserts/s, pero los vecinos con pocos índices son sensibles al ruido en este harness local. El almacenamiento de índices creció de `0,60` a `4,68` MB para la colección benchmark de 100.000 documentos.
 
 Estas cifras son evidencia de forma en una corrida local de Docker, no capacidad de producción. Dataset, medianas, rondas, caveats y filas crudas están versionados en `outputs/`.
 
