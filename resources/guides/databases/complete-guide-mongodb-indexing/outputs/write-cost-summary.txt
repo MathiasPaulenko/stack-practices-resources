@@ -7,3 +7,4 @@ secondary indexes   insert ops/s   update ops/s   index size MB
 6                   53568.14       24305.01       4.68
 
 Scope: local Docker, bulk writes, median of 5 rounds. Use for shape and comparison, not production capacity planning.
+Note: indexed-field updates are the stronger signal; insert timings are directional because low-index neighbors are noise-sensitive in this harness.

@@ -100,6 +100,7 @@ def main() -> None:
         [
             "",
             f"Scope: local Docker, bulk writes, median of {write_cost['roundsPerConfiguration']} rounds. Use for shape and comparison, not production capacity planning.",
+            "Note: indexed-field updates are the stronger signal; insert timings are directional because low-index neighbors are noise-sensitive in this harness.",
         ]
     )
     write("write-cost-summary.txt", "\n".join(write_lines))

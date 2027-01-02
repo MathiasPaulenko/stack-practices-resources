@@ -177,3 +177,8 @@ def test_localized_chart_variants_exist() -> None:
     assert "insert · directional" in desktop
     assert "update · indexed fields" in desktop
     assert "updates de campos indexados son la señal" in mobile
+
+def test_write_cost_summary_marks_insert_timings_as_directional() -> None:
+    summary = (OUTPUTS / "write-cost-summary.txt").read_text(encoding="utf-8")
+    assert "indexed-field updates are the stronger signal" in summary
+    assert "insert timings are directional" in summary
