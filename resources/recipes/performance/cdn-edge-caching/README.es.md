@@ -50,7 +50,7 @@ Línea final esperada:
 all steps passed
 ```
 
-Actualmente la corrida muestra `16 passed`; el contrato estable de finalización es `all steps passed`.
+Actualmente la corrida muestra `18 passed`; el contrato estable de finalización es `all steps passed`.
 
 ## Verificación canónica
 

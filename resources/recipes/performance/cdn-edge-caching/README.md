@@ -50,7 +50,7 @@ Expected final line:
 all steps passed
 ```
 
-The test count is currently `16 passed`; the stable completion contract is `all steps passed`.
+The test count is currently `18 passed`; the stable completion contract is `all steps passed`.
 
 ## Canonical verification
 
