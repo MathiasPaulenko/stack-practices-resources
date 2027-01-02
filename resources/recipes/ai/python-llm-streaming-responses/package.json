@@ -1,0 +1,10 @@
+{
+  "name": "python-llm-streaming-responses",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SSE parser and streaming client for the OpenAI Responses API relay recipe",
+  "scripts": {
+    "test": "node --test"
+  }
+}

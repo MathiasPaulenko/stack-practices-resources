@@ -1,0 +1,17 @@
+{"t": 0.0052, "event": "response_headers", "x_accel_buffering": "no", "cache_control": "no-cache"}
+{"t": 0.0059, "event": "started", "data": "{\"model\": \"gpt-4o-mini\"}", "id": "0"}
+{"t": 15.0093, "event": "ping"}
+{"t": 16.6369, "event": "token", "data": "{\"text\": \"tok0 \"}", "id": "2"}
+{"t": 16.7609, "event": "token", "data": "{\"text\": \"tok1 \"}", "id": "3"}
+{"t": 16.8839, "event": "token", "data": "{\"text\": \"tok2 \"}", "id": "4"}
+{"t": 17.0079, "event": "token", "data": "{\"text\": \"tok3 \"}", "id": "5"}
+{"t": 17.1318, "event": "token", "data": "{\"text\": \"tok4 \"}", "id": "6"}
+{"t": 17.2551, "event": "token", "data": "{\"text\": \"tok5 \"}", "id": "7"}
+{"t": 17.3796, "event": "token", "data": "{\"text\": \"tok6 \"}", "id": "8"}
+{"t": 17.5031, "event": "token", "data": "{\"text\": \"tok7 \"}", "id": "9"}
+{"t": 17.627, "event": "token", "data": "{\"text\": \"tok8 \"}", "id": "10"}
+{"t": 17.7507, "event": "token", "data": "{\"text\": \"tok9 \"}", "id": "11"}
+{"t": 17.8741, "event": "token", "data": "{\"text\": \"tok10 \"}", "id": "12"}
+{"t": 17.9976, "event": "token", "data": "{\"text\": \"tok11 \"}", "id": "13"}
+{"t": 17.9981, "event": "usage", "data": "{\"input_tokens\": 12, \"input_tokens_details\": {\"cache_write_tokens\": 0, \"cached_tokens\": 0, \"cache_write_tokens_details\":", "id": "14-usage"}
+{"t": 17.9983, "event": "completed", "data": "{\"status\": \"completed\"}", "id": "14"}

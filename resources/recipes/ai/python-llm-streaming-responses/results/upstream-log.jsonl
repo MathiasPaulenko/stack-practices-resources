@@ -1,0 +1,119 @@
+{"event": "upstream_request", "ts": 1798893002.8922048, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798893003.0191908, "index": 0}
+{"event": "upstream_token", "ts": 1798893003.1439598, "index": 1}
+{"event": "upstream_token", "ts": 1798893003.2677212, "index": 2}
+{"event": "upstream_token", "ts": 1798893003.390926, "index": 3}
+{"event": "upstream_token", "ts": 1798893003.5152268, "index": 4}
+{"event": "upstream_token", "ts": 1798893003.6393182, "index": 5}
+{"event": "upstream_token", "ts": 1798893003.7633293, "index": 6}
+{"event": "upstream_token", "ts": 1798893003.8870761, "index": 7}
+{"event": "upstream_token", "ts": 1798893004.010534, "index": 8}
+{"event": "upstream_token", "ts": 1798893004.135224, "index": 9}
+{"event": "upstream_token", "ts": 1798893004.2754204, "index": 10}
+{"event": "upstream_token", "ts": 1798893004.3991451, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893004.3994534, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893004.3995628, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798893004.408589, "tokens": 12, "markers": "silent probe"}
+{"event": "upstream_silence_start", "ts": 1798893004.4087825, "seconds": 16.5}
+{"event": "upstream_silence_end", "ts": 1798893020.9138112}
+{"event": "upstream_token", "ts": 1798893021.0374386, "index": 0}
+{"event": "upstream_token", "ts": 1798893021.1614137, "index": 1}
+{"event": "upstream_token", "ts": 1798893021.2845397, "index": 2}
+{"event": "upstream_token", "ts": 1798893021.408655, "index": 3}
+{"event": "upstream_token", "ts": 1798893021.5324583, "index": 4}
+{"event": "upstream_token", "ts": 1798893021.6557624, "index": 5}
+{"event": "upstream_token", "ts": 1798893021.7800612, "index": 6}
+{"event": "upstream_token", "ts": 1798893021.9037375, "index": 7}
+{"event": "upstream_token", "ts": 1798893022.0277274, "index": 8}
+{"event": "upstream_token", "ts": 1798893022.1514199, "index": 9}
+{"event": "upstream_token", "ts": 1798893022.2747984, "index": 10}
+{"event": "upstream_token", "ts": 1798893022.3982189, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893022.3985205, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893022.398634, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798893022.4070516, "tokens": 40, "markers": "long generation"}
+{"event": "upstream_token", "ts": 1798893022.569462, "index": 0}
+{"event": "upstream_token", "ts": 1798893022.7247465, "index": 1}
+{"event": "upstream_token", "ts": 1798893022.87948, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798893022.8810284, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798893022.8811991, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798893023.0266795, "tokens": 40, "markers": "long generation"}
+{"event": "upstream_token", "ts": 1798893023.1900373, "index": 0}
+{"event": "upstream_token", "ts": 1798893023.3456132, "index": 1}
+{"event": "upstream_token", "ts": 1798893023.499736, "index": 2}
+{"event": "upstream_cancelled", "ts": 1798893023.5015252, "tokens_emitted": 3, "tokens_total": 40}
+{"event": "upstream_generator_closed", "ts": 1798893023.5017173, "tokens_emitted": 3}
+{"event": "upstream_request", "ts": 1798893024.5272212, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798893024.6581695, "index": 0}
+{"event": "upstream_token", "ts": 1798893024.782, "index": 1}
+{"event": "upstream_token", "ts": 1798893024.9060493, "index": 2}
+{"event": "upstream_token", "ts": 1798893025.029174, "index": 3}
+{"event": "upstream_token", "ts": 1798893025.1542585, "index": 4}
+{"event": "upstream_token", "ts": 1798893025.2783172, "index": 5}
+{"event": "upstream_token", "ts": 1798893025.4024284, "index": 6}
+{"event": "upstream_token", "ts": 1798893025.526612, "index": 7}
+{"event": "upstream_token", "ts": 1798893025.6500318, "index": 8}
+{"event": "upstream_token", "ts": 1798893025.7742112, "index": 9}
+{"event": "upstream_token", "ts": 1798893025.8983731, "index": 10}
+{"event": "upstream_token", "ts": 1798893026.0224926, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893026.0228353, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893026.022955, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798893026.0353732, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798893026.1618888, "index": 0}
+{"event": "upstream_token", "ts": 1798893026.2860086, "index": 1}
+{"event": "upstream_token", "ts": 1798893026.4100516, "index": 2}
+{"event": "upstream_token", "ts": 1798893026.5328634, "index": 3}
+{"event": "upstream_token", "ts": 1798893026.6563764, "index": 4}
+{"event": "upstream_token", "ts": 1798893026.7811308, "index": 5}
+{"event": "upstream_token", "ts": 1798893026.9045234, "index": 6}
+{"event": "upstream_token", "ts": 1798893027.0267725, "index": 7}
+{"event": "upstream_token", "ts": 1798893027.1501153, "index": 8}
+{"event": "upstream_token", "ts": 1798893027.273632, "index": 9}
+{"event": "upstream_token", "ts": 1798893027.396963, "index": 10}
+{"event": "upstream_token", "ts": 1798893027.5210645, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893027.5215209, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893027.521679, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798893027.6568816, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798893027.784281, "index": 0}
+{"event": "upstream_token", "ts": 1798893027.9073358, "index": 1}
+{"event": "upstream_token", "ts": 1798893028.0305731, "index": 2}
+{"event": "upstream_token", "ts": 1798893028.1541452, "index": 3}
+{"event": "upstream_token", "ts": 1798893028.2778337, "index": 4}
+{"event": "upstream_token", "ts": 1798893028.4016569, "index": 5}
+{"event": "upstream_token", "ts": 1798893028.526317, "index": 6}
+{"event": "upstream_token", "ts": 1798893028.650351, "index": 7}
+{"event": "upstream_token", "ts": 1798893028.7742555, "index": 8}
+{"event": "upstream_token", "ts": 1798893028.8981595, "index": 9}
+{"event": "upstream_token", "ts": 1798893029.021943, "index": 10}
+{"event": "upstream_token", "ts": 1798893029.146107, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893029.146422, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893029.1465514, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798893029.1625314, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798893029.2862232, "index": 0}
+{"event": "upstream_token", "ts": 1798893029.4095113, "index": 1}
+{"event": "upstream_token", "ts": 1798893029.5327725, "index": 2}
+{"event": "upstream_token", "ts": 1798893029.6572032, "index": 3}
+{"event": "upstream_token", "ts": 1798893029.7824833, "index": 4}
+{"event": "upstream_token", "ts": 1798893029.9066174, "index": 5}
+{"event": "upstream_token", "ts": 1798893030.0306623, "index": 6}
+{"event": "upstream_token", "ts": 1798893030.154078, "index": 7}
+{"event": "upstream_token", "ts": 1798893030.2783692, "index": 8}
+{"event": "upstream_token", "ts": 1798893030.4018445, "index": 9}
+{"event": "upstream_token", "ts": 1798893030.5250058, "index": 10}
+{"event": "upstream_token", "ts": 1798893030.6492796, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893030.6495528, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893030.6496806, "tokens_emitted": 12}
+{"event": "upstream_request", "ts": 1798893030.669569, "tokens": 12, "markers": "hello"}
+{"event": "upstream_token", "ts": 1798893030.803803, "index": 0}
+{"event": "upstream_token", "ts": 1798893030.9279764, "index": 1}
+{"event": "upstream_token", "ts": 1798893031.0516791, "index": 2}
+{"event": "upstream_token", "ts": 1798893031.1745632, "index": 3}
+{"event": "upstream_token", "ts": 1798893031.2980711, "index": 4}
+{"event": "upstream_token", "ts": 1798893031.4220686, "index": 5}
+{"event": "upstream_token", "ts": 1798893031.5462136, "index": 6}
+{"event": "upstream_token", "ts": 1798893031.6703813, "index": 7}
+{"event": "upstream_token", "ts": 1798893031.7943904, "index": 8}
+{"event": "upstream_token", "ts": 1798893031.9185507, "index": 9}
+{"event": "upstream_token", "ts": 1798893032.0432534, "index": 10}
+{"event": "upstream_token", "ts": 1798893032.1678822, "index": 11}
+{"event": "upstream_terminal", "ts": 1798893032.1681972, "kind": "completed", "tokens_emitted": 12}
+{"event": "upstream_generator_closed", "ts": 1798893032.1683078, "tokens_emitted": 12}

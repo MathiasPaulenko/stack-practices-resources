@@ -1,0 +1,25 @@
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798893002.7486467,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798893004.4004893,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798893004.4005542,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798893004.406194,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798893022.39918,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798893022.399246,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798893022.404909,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"relay_cancelled","ts":1798893022.880953,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798893022.881026,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798893022.8810446,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798893024.5249655,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798893026.023669,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798893026.023734,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798893026.0327723,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798893027.5224125,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798893027.522474,"model":"gpt-4o-mini"}
+INFO:llm-sse-relay:{"event":"relay_started","ts":1798893029.1601336,"model":"gpt-4o-mini"}
+INFO:httpx2:HTTP Request: POST http://127.0.0.1:8787/v1/responses "HTTP/1.1 200 OK"
+INFO:llm-sse-relay:{"event":"upstream_closed","ts":1798893030.6507611,"model":"gpt-4o-mini","close_ms":0.0}
+INFO:llm-sse-relay:{"event":"relay_finished","ts":1798893030.6508286,"model":"gpt-4o-mini"}

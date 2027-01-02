@@ -1,0 +1,6 @@
+{"t": 0.0052, "event": "response_headers", "x_accel_buffering": "no", "cache_control": "no-cache"}
+{"t": 0.0058, "event": "started", "data": "{\"model\": \"gpt-4o-mini\"}", "id": "0"}
+{"t": 0.1701, "event": "token", "data": "{\"text\": \"tok0 \"}", "id": "2"}
+{"t": 0.3253, "event": "token", "data": "{\"text\": \"tok1 \"}", "id": "3"}
+{"t": 0.4801, "event": "token", "data": "{\"text\": \"tok2 \"}", "id": "4"}
+{"t": 0.4803, "event": "client_close"}

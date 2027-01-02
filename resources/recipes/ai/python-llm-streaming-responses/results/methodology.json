@@ -1,0 +1,81 @@
+{
+  "measuredAt": "2027-01-02T12:30:32Z",
+  "machine": "MATHIASPAULENKO",
+  "python": "3.15.2",
+  "scenarios": [
+    "normal",
+    "heartbeat",
+    "cancel",
+    "proxy"
+  ],
+  "upstream": "deterministic fake Responses API (offline, no OpenAI key)",
+  "silenceSeconds": 16.5,
+  "oracles": [
+    {
+      "oracle": "normal completes with terminal event",
+      "passed": true,
+      "detail": "terminal=completed"
+    },
+    {
+      "oracle": "normal reports usage",
+      "passed": true,
+      "detail": "usage=12 output tokens"
+    },
+    {
+      "oracle": "normal first token fast",
+      "passed": true,
+      "detail": "first_token_s=0.2893"
+    },
+    {
+      "oracle": "heartbeat ping emitted during silence",
+      "passed": true,
+      "detail": "pings=1 during 16.5s silence"
+    },
+    {
+      "oracle": "heartbeat stream survives silence",
+      "passed": true,
+      "detail": "terminal=completed"
+    },
+    {
+      "oracle": "cancellation reaches upstream",
+      "passed": true,
+      "detail": "upstream_cancelled after 3/40 tokens"
+    },
+    {
+      "oracle": "cancellation fast",
+      "passed": true,
+      "detail": "upstream cancelled 0.7ms after client close"
+    },
+    {
+      "oracle": "generation actually stopped",
+      "passed": true,
+      "detail": "stopped at 3/40"
+    },
+    {
+      "oracle": "naive control measured",
+      "passed": true,
+      "detail": "naive relay upstream ended with upstream_cancelled after 3/40 tokens"
+    },
+    {
+      "oracle": "native SSE keeps pace through nginx",
+      "passed": true,
+      "detail": "first token at 0.1389s through nginx (direct: 0.1395s)"
+    },
+    {
+      "oracle": "native relay emits anti-buffering headers at origin",
+      "passed": true,
+      "detail": "x-accel-buffering=no, cache-control=no-cache"
+    },
+    {
+      "oracle": "nginx consumed x-accel-buffering (proof it was honored)",
+      "passed": true,
+      "detail": "proxied response x-accel-buffering: stripped by nginx"
+    },
+    {
+      "oracle": "manual control lacks anti-buffering headers",
+      "passed": true,
+      "detail": "manual x-accel-buffering header: absent"
+    }
+  ],
+  "passed": true
+}

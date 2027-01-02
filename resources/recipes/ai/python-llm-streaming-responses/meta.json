@@ -1,0 +1,55 @@
+{
+  "title": "Stream LLM Output with FastAPI SSE and the OpenAI Responses API",
+  "title_es": "Streaming de LLM con SSE de FastAPI y la Responses API de OpenAI",
+  "description": "Production-grade SSE relay for the OpenAI Responses API: native FastAPI SSE, a chunk-boundary-safe browser parser, measured cancellation propagation, keep-alive during upstream silence and nginx proxy verification, all reproducible offline.",
+  "description_es": "Relay SSE de producción para la Responses API de OpenAI: SSE nativo de FastAPI, parser de browser robusto, cancelación medida, keep-alive durante silencios del upstream y verificación con nginx, todo reproducible offline.",
+  "type": "recipes",
+  "topic": "ai",
+  "slug": "python-llm-streaming-responses",
+  "source_urls": [
+    "https://stackpractices.com/recipes/python-llm-streaming-responses/",
+    "https://stackpractices.com/es/recipes/python-llm-streaming-responses/",
+    "https://platform.openai.com/docs/api-reference/responses-streaming",
+    "https://fastapi.tiangolo.com/reference/sse/",
+    "https://fastapi.tiangolo.com/advanced/server-sent-events/",
+    "https://www.w3.org/TR/eventsource/"
+  ],
+  "language": [
+    "python",
+    "javascript"
+  ],
+  "tags": [
+    "llm",
+    "streaming",
+    "sse",
+    "openai",
+    "responses-api",
+    "fastapi",
+    "cancellation",
+    "keep-alive",
+    "nginx"
+  ],
+  "files": [
+    "server.py",
+    "sse-parser.js",
+    "stream-chat.js",
+    "fake_upstream.py",
+    "manual_server.py",
+    "naive_server.py",
+    "gzip_app_server.py",
+    "measure_stream.py",
+    "render_assets.py",
+    "nginx/nginx.conf",
+    "tests/test_relay.py",
+    "tests/sse-parser.test.mjs",
+    "tests/stream-chat.test.mjs",
+    "requirements.txt",
+    "package.json",
+    "pytest.ini",
+    "results/summary.csv",
+    "results/methodology.json",
+    "results/raw/",
+    "assets/",
+    "README.md"
+  ]
+}
