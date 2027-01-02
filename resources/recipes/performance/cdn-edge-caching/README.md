@@ -87,7 +87,7 @@ The toy edge in `edge_simulator.py` deliberately uses a path-only key because th
 
 ## Provider caveats
 
-- Cloudflare: use a token with permission to edit zone rulesets. Run `cloudflare_cache_rules.py` once without `--apply`, review the JSON plan, then rerun with `--apply`.
+- Cloudflare: use a token with the permissions Cloudflare currently documents for cache-rule management: Zone > Cache Rules > Edit, Account Rulesets > Edit, and Account Filter Lists > Edit. Restrict its account and zone resources as narrowly as the token UI allows. Run `cloudflare_cache_rules.py` once without `--apply`, review the JSON plan, then rerun with `--apply`.
 - Cloudflare: the static rule ignores all query strings. Use it only when asset filenames carry content hashes or immutable versions.
 - CloudFront: `bucket_name` must be globally unique. The example serves long-lived assets under `/assets/*` and short-lived HTML everywhere else.
 - Fastly: replace the `origin.example.com` backend host with your origin or adapt the subroutines to your generated service VCL. Surrogate keys are case-sensitive and spaces separate keys.

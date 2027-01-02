@@ -87,7 +87,7 @@ El edge de juguete de `edge_simulator.py` usa deliberadamente una key solo por p
 
 ## Avisos por proveedor
 
-- Cloudflare: usa un token con permiso para editar rulesets de zona. Ejecuta `cloudflare_cache_rules.py` una vez sin `--apply`, revisa el plan JSON y después vuelve a ejecutarlo con `--apply`.
+- Cloudflare: usa un token con los permisos que Cloudflare documenta actualmente para gestionar cache rules: Zone > Cache Rules > Edit, Account Rulesets > Edit y Account Filter Lists > Edit. Restringe sus recursos de cuenta y zona lo máximo que permita la interfaz de tokens. Ejecuta `cloudflare_cache_rules.py` una vez sin `--apply`, revisa el plan JSON y después vuelve a ejecutarlo con `--apply`.
 - Cloudflare: la regla de estáticos ignora toda la query string. Úsala solo cuando los nombres de archivo lleven hash de contenido o versiones inmutables.
 - CloudFront: `bucket_name` tiene que ser globalmente único. El ejemplo sirve assets longevo bajo `/assets/*` y HTML de corta vida en el resto.
 - Fastly: reemplaza el host `origin.example.com` por tu origen o adapta las subroutines al VCL generado del servicio. Las surrogate keys distinguen mayúsculas y los espacios separan keys.
