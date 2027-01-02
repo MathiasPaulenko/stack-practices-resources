@@ -1,0 +1,8 @@
+scenario: existing zone has bypass before static
+before: stackp_bypass_private_v1 -> stackp_static_assets_v1
+operation: reorder_rule
+write: PATCH zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass
+payload: {"position":{"after":"server-static"}}
+after: stackp_static_assets_v1 -> stackp_bypass_private_v1
+whole-ruleset PUT: no
+DELETE: no

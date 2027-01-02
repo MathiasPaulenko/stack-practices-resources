@@ -19,7 +19,7 @@ El companion cumple tres funciones:
 - `purge.sh` — helper mínimo de purga para paths de CloudFront, URLs de Cloudflare y surrogate keys de Fastly. `FASTLY_SOFT_PURGE=1` activa soft purge.
 - `cache_key_lab.py` — simulación determinista de fragmentación de cache keys.
 - `edge_simulator.py` — edge de juguete con dos servidores locales que produce un transcript HTTP real de hit, normalización de query, bypass autenticado y archivos versionados.
-- `make_charts.py` — genera SVG localizados desktop/mobile a partir del JSON medido.
+- `make_charts.py` — genera SVG localizados desktop/mobile a partir de los datasets medidos.
 - `validate_provider_artifacts.py` — valida Terraform y VCL de Fastly en imágenes Docker pineadas.
 - `tests/` — tests de regresión para el flujo Cloudflare, el modelo de cache keys, el probe edge y los gráficos.
 - `pytest.ini` — mantiene determinista la salida de warnings de pytest entre entornos.
@@ -50,7 +50,7 @@ Línea final esperada:
 all steps passed
 ```
 
-Actualmente la corrida muestra `18 passed`; el contrato estable de finalización es `all steps passed`.
+Actualmente la corrida muestra `22 passed`; el contrato estable de finalización es `all steps passed`.
 
 ## Verificación canónica
 
@@ -71,6 +71,8 @@ Medido el 2027-01-02 con Python 3.15.2 en Windows, usando:
 
 `outputs/cloudflare-fixture-diff.json` registra el fixture de Cloudflare antes y después de la ejecución con apply. Partiendo de un ruleset con `customer_existing_cache_rule`, el cliente emite un `GET` seguido de `POST` a nivel de regla para los dos refs faltantes. El estado final del fixture sigue conteniendo la regla del cliente, no se emite un `PUT` de ruleset completo y la regla preexistente no se devuelve en un payload de reemplazo.
 
+`outputs/cloudflare-reorder-fixture.json` y `outputs/cloudflare-reorder-transcript.txt` registran la regresión de orden por separado. Empiezan con la regla bypass antes de la de assets estáticos y terminan con `static → bypass` tras un único `PATCH` a nivel de regla usando `position.after`; no se emite `PUT` ni `DELETE`.
+
 ## Medición de cache keys
 
 `cache_key_lab.py` usa seed fija (`20270102`), 50.000 requests y 240 assets versionados. Es un modelo analítico de políticas de cache key, no una afirmación sobre internals ocultos de proveedores. Resultados canónicos:
@@ -82,6 +84,8 @@ Medido el 2027-01-02 con Python 3.15.2 en Windows, usando:
 | query ordenada | 10.131 | 79,7% |
 | tracking eliminado | 475 | 99,1% |
 | toda la query ignorada, archivos versionados | 240 | 99,5% |
+
+`outputs/cache-key-progression.json` y `outputs/cache-key-progression.csv` registran checkpoints de la misma carga cada 1.000 requests. Muestran las cache keys nuevas acumuladas durante la repetición, el dataset detrás de los SVG de progresión.
 
 El edge de juguete de `edge_simulator.py` usa deliberadamente una key solo por path porque los archivos del probe llevan versiones inmutables. Su transcript está en `outputs/probe-transcript.txt`.
 

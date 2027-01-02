@@ -105,17 +105,77 @@ $ python run_all.py internal fixture writer
   "whole_ruleset_put_used": false
 }
 
+## Cloudflare reorder fixture
+$ python run_all.py internal reorder fixture writer
+{
+  "after_rule_refs": [
+    "stackp_static_assets_v1",
+    "stackp_bypass_private_v1"
+  ],
+  "before_rule_refs": [
+    "stackp_bypass_private_v1",
+    "stackp_static_assets_v1"
+  ],
+  "correction_write": {
+    "method": "PATCH",
+    "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass",
+    "payload": {
+      "position": {
+        "after": "server-static"
+      }
+    }
+  },
+  "delete_used": false,
+  "operations": [
+    {
+      "decision": "unchanged",
+      "method": null,
+      "path": null,
+      "ref": "stackp_static_assets_v1"
+    },
+    {
+      "decision": "unchanged",
+      "method": null,
+      "path": null,
+      "ref": "stackp_bypass_private_v1"
+    },
+    {
+      "decision": "reorder_rule",
+      "method": "PATCH",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass",
+      "ref": "stackp_bypass_private_v1"
+    }
+  ],
+  "order_restored": true,
+  "request_sequence": [
+    {
+      "method": "GET",
+      "path": "zones/zone-fixture/rulesets/phases/http_request_cache_settings/entrypoint"
+    },
+    {
+      "method": "PATCH",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass"
+    }
+  ],
+  "scenario": "existing cache-rules entrypoint has the bypass rule before the static-assets rule",
+  "whole_ruleset_put_used": false
+}
+
 ## chart generation
 $ python make_charts.py
 cache-key-impact-en-mobile.svg
 cache-key-impact-en.svg
 cache-key-impact-es-mobile.svg
 cache-key-impact-es.svg
+cache-key-progression-en-mobile.svg
+cache-key-progression-en.svg
+cache-key-progression-es-mobile.svg
+cache-key-progression-es.svg
 
 ## unit and integration tests
 $ python -m pytest tests -q
-..................                                                       [100%]
-18 passed in 1.30s
+......................                                                   [100%]
+22 passed in 1.84s
 
 ## Terraform and Fastly validation
 $ python validate_provider_artifacts.py
@@ -153,10 +213,10 @@ $ falco test -I . fastly.vcl
 
 Running tests... Done.
  PASS  /work/fastly.test.vcl
-  ✓ [VCL_RECV] non-idempotent methods bypass the cache (2ms)
+  ✓ [VCL_RECV] non-idempotent methods bypass the cache (1ms)
   ✓ [VCL_RECV] session cookies bypass the cache (3ms)
   ✓ [VCL_RECV] anonymous GET requests can use the cache (0ms)
-  ✓ [VCL_FETCH] immutable static assets receive one-year TTL and purge key (1ms)
+  ✓ [VCL_FETCH] immutable static assets receive one-year TTL and purge key (0ms)
   ✓ [VCL_FETCH] upstream Age is subtracted from an explicit asset TTL (0ms)
   ✓ [VCL_FETCH] existing surrogate keys are preserved without duplication (0ms)
   ✓ [VCL_FETCH] Set-Cookie responses are never stored (0ms)

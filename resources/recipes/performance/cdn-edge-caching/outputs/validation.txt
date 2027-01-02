@@ -33,9 +33,9 @@ $ falco test -I . fastly.vcl
 Running tests... Done.
  PASS  /work/fastly.test.vcl
   ✓ [VCL_RECV] non-idempotent methods bypass the cache (1ms)
-  ✓ [VCL_RECV] session cookies bypass the cache (2ms)
+  ✓ [VCL_RECV] session cookies bypass the cache (3ms)
   ✓ [VCL_RECV] anonymous GET requests can use the cache (0ms)
-  ✓ [VCL_FETCH] immutable static assets receive one-year TTL and purge key (1ms)
+  ✓ [VCL_FETCH] immutable static assets receive one-year TTL and purge key (0ms)
   ✓ [VCL_FETCH] upstream Age is subtracted from an explicit asset TTL (0ms)
   ✓ [VCL_FETCH] existing surrogate keys are preserved without duplication (0ms)
   ✓ [VCL_FETCH] Set-Cookie responses are never stored (0ms)

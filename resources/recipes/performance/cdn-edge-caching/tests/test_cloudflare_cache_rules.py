@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -119,3 +120,30 @@ def test_reversed_matching_rules_are_reordered_so_bypass_stays_last():
 def test_canonical_rule_ignores_server_generated_id():
     desired = load_rules(ROOT / "cloudflare-rules.json")[0]
     assert canonical_rule(dict(desired, id="server-id", last_updated="2027-01-02")) == canonical_rule(desired)
+
+
+def test_reorder_evidence_files_match_the_recorded_repair():
+    data = json.loads((ROOT / "outputs" / "cloudflare-reorder-fixture.json").read_text(encoding="utf-8"))
+    transcript = (ROOT / "outputs" / "cloudflare-reorder-transcript.txt").read_text(encoding="utf-8")
+
+    assert data["before_rule_refs"] == ["stackp_bypass_private_v1", "stackp_static_assets_v1"]
+    assert data["after_rule_refs"] == ["stackp_static_assets_v1", "stackp_bypass_private_v1"]
+    assert data["order_restored"] is True
+    assert data["correction_write"] == {
+        "method": "PATCH",
+        "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass",
+        "payload": {"position": {"after": "server-static"}},
+    }
+    assert [request["method"] for request in data["request_sequence"]] == ["GET", "PATCH"]
+    assert data["whole_ruleset_put_used"] is False
+    assert data["delete_used"] is False
+    assert transcript == (
+        "scenario: existing zone has bypass before static\n"
+        "before: stackp_bypass_private_v1 -> stackp_static_assets_v1\n"
+        "operation: reorder_rule\n"
+        "write: PATCH zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass\n"
+        "payload: {\"position\":{\"after\":\"server-static\"}}\n"
+        "after: stackp_static_assets_v1 -> stackp_bypass_private_v1\n"
+        "whole-ruleset PUT: no\n"
+        "DELETE: no\n"
+    )

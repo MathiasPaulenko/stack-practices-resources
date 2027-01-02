@@ -65,6 +65,28 @@ TEXT = {
     },
 }
 
+
+PROGRESSION_TEXT = {
+    "en": {
+        "title": "Cache fragmentation accumulates over requests",
+        "mobile_title": "Fragmentation over requests",
+        "subtitle": "Cumulative first-seen cache keys while replaying the same 50,000-request run.",
+        "xlabel": "Requests replayed (thousands)",
+        "ylabel": "Origin fetches, log scale",
+        "floor": "240 assets = floor",
+        "footer": "Source: cache-key-progression.json, checkpoints every 1,000 requests; fixed seed 20270102.",
+    },
+    "es": {
+        "title": "La fragmentación acumula fetches al origen",
+        "mobile_title": "Fragmentación por requests",
+        "subtitle": "Cache keys nuevas acumuladas al repetir la misma corrida de 50.000 requests.",
+        "xlabel": "Requests repetidos (miles)",
+        "ylabel": "Fetches al origen, escala logarítmica",
+        "floor": "240 assets = suelo",
+        "footer": "Fuente: cache-key-progression.json, checkpoints cada 1.000 requests; seed fija 20270102.",
+    },
+}
+
 COLORS = ["#dc2626", "#ea580c", "#d97706", "#2563eb", "#059669"]
 
 
@@ -150,13 +172,85 @@ def render(lang: str, mobile: bool, results: dict[str, dict]) -> None:
     plt.close(fig)
 
 
+def render_progression(lang: str, mobile: bool, progression: dict[str, object]) -> None:
+    text = PROGRESSION_TEXT[lang]
+    label_source = TEXT[lang]["mobile_labels"] if mobile else TEXT[lang]["labels"]
+    series = progression["series"]
+
+    width, height = (5.0, 7.22) if mobile else (9.0, 5.2)
+    fig, ax = plt.subplots(figsize=(width, height), dpi=100)
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+
+    for policy, color in zip(POLICIES, COLORS):
+        points = series[policy]
+        x_values = [point["requests"] / 1000 for point in points]
+        y_values = [point["origin_fetches"] for point in points]
+        ax.plot(
+            x_values,
+            y_values,
+            color=color,
+            linewidth=2.0 if not mobile else 1.8,
+            marker="o",
+            markersize=2.6 if mobile else 3.0,
+            markevery=9,
+            label=label_source[policy],
+        )
+
+    ax.set_yscale("log")
+    ax.set_ylim(120, 32000)
+    ax.set_xlim(0.5, 51)
+    ax.set_xticks([0, 10, 20, 30, 40, 50])
+    ax.set_xlabel(text["xlabel"], fontsize=9 if mobile else 10, color="#5f6b7a", labelpad=8)
+    ax.set_ylabel(text["ylabel"], fontsize=9 if mobile else 10, color="#5f6b7a", labelpad=8)
+    ax.tick_params(axis="both", labelsize=8 if mobile else 9, colors="#5f6b7a")
+    ax.grid(axis="both", color="#dbe2ea", linewidth=0.8, alpha=0.85)
+    ax.set_axisbelow(True)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    ax.axhline(240, color="#059669", linestyle="--", linewidth=1.1, alpha=0.75)
+    ax.text(49.8, 260, text["floor"], fontsize=7.8 if mobile else 8.5, color="#047857", ha="right", va="bottom")
+    legend = ax.legend(
+        loc="upper left",
+        frameon=False,
+        fontsize=7.6 if mobile else 8.8,
+        handlelength=2.2,
+        borderaxespad=0.2,
+        labelspacing=0.55 if mobile else 0.7,
+    )
+    for legend_text in legend.get_texts():
+        legend_text.set_color("#172033")
+
+    title_size = 14.5 if mobile else 18
+    subtitle_size = 9 if mobile else 11
+    left = 0.04 if mobile else 0.025
+    title = text["mobile_title"] if mobile else text["title"]
+    fig.text(left, 0.965 if mobile else 0.955, title, fontsize=title_size, fontweight="bold", color="#172033")
+    subtitle = textwrap.fill(text["subtitle"], width=56) if mobile else text["subtitle"]
+    fig.text(left, 0.915, subtitle, fontsize=subtitle_size, color="#5f6b7a", linespacing=1.35)
+    footer = textwrap.fill(text["footer"], width=70) if mobile else text["footer"]
+    fig.text(left, 0.025, footer, fontsize=7.8 if mobile else 8.2, color="#6b7280", linespacing=1.35)
+
+    if mobile:
+        fig.subplots_adjust(left=0.18, right=0.96, top=0.82, bottom=0.16)
+    else:
+        fig.subplots_adjust(left=0.09, right=0.97, top=0.78, bottom=0.22)
+
+    suffix = "-mobile" if mobile else ""
+    destination = CHART_DIR / f"cache-key-progression-{lang}{suffix}.svg"
+    fig.savefig(destination, format="svg", metadata={"Date": None})
+    plt.close(fig)
+
 def main() -> int:
     data = json.loads((OUTPUT_DIR / "cache-key-results.json").read_text(encoding="utf-8"))
+    progression = json.loads((OUTPUT_DIR / "cache-key-progression.json").read_text(encoding="utf-8"))
     CHART_DIR.mkdir(parents=True, exist_ok=True)
     for lang in ("en", "es"):
         for mobile in (False, True):
             render(lang, mobile, data["results"])
-    for path in sorted(CHART_DIR.glob("cache-key-impact-*.svg")):
+            render_progression(lang, mobile, progression)
+    for path in sorted(CHART_DIR.glob("cache-key-*.svg")):
         print(path.name)
     return 0
 

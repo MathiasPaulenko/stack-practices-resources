@@ -102,6 +102,37 @@ def simulate(rows: list[dict[str, str]]) -> dict[str, dict[str, float | int]]:
     return results
 
 
+def simulate_progression(rows: list[dict[str, str]], checkpoint: int = 1000) -> dict[str, object]:
+    final_entry_counts = {policy: len({cache_key(row, policy) for row in rows}) for policy in POLICIES}
+    first_request_reaching_final = {policy: None for policy in POLICIES}
+    seen = {policy: set() for policy in POLICIES}
+    series = {policy: [] for policy in POLICIES}
+
+    for request_index, row in enumerate(rows, start=1):
+        for policy in POLICIES:
+            seen[policy].add(cache_key(row, policy))
+            if first_request_reaching_final[policy] is None and len(seen[policy]) == final_entry_counts[policy]:
+                first_request_reaching_final[policy] = request_index
+
+        if request_index % checkpoint == 0:
+            for policy in POLICIES:
+                entries = len(seen[policy])
+                series[policy].append(
+                    {
+                        "requests": request_index,
+                        "origin_fetches": entries,
+                        "cache_hits": request_index - entries,
+                        "hit_ratio": round((request_index - entries) / request_index, 6),
+                    }
+                )
+
+    return {
+        "checkpoint_requests": checkpoint,
+        "first_request_reaching_final_entries": first_request_reaching_final,
+        "series": series,
+    }
+
+
 def write_outputs(results: dict[str, dict[str, float | int]]) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     json_path = OUTPUT_DIR / "cache-key-results.json"
@@ -123,9 +154,35 @@ def write_outputs(results: dict[str, dict[str, float | int]]) -> None:
             writer.writerow({"policy": policy, **row})
 
 
+def write_progression_outputs(rows: list[dict[str, str]]) -> dict[str, object]:
+    progression = simulate_progression(rows)
+    payload = {
+        "methodology": {
+            "seed": SEED,
+            "requests": REQUEST_COUNT,
+            "asset_count": ASSET_COUNT,
+            "checkpoint_requests": progression["checkpoint_requests"],
+            "model": "single logical edge cache with no eviction; cumulative origin fetches are first-seen cache keys",
+        },
+        "first_request_reaching_final_entries": progression["first_request_reaching_final_entries"],
+        "series": progression["series"],
+    }
+    progression_json = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    (OUTPUT_DIR / "cache-key-progression.json").write_text(progression_json, encoding="utf-8")
+    with (OUTPUT_DIR / "cache-key-progression.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["policy", "requests", "origin_fetches", "cache_hits", "hit_ratio"])
+        writer.writeheader()
+        for policy, points in progression["series"].items():
+            for point in points:
+                writer.writerow({"policy": policy, **point})
+    return progression
+
+
 def main() -> int:
-    results = simulate(build_workload())
+    rows = build_workload()
+    results = simulate(rows)
     write_outputs(results)
+    write_progression_outputs(rows)
     for policy, row in results.items():
         print(f"{policy}: entries={row['cache_entries']} hits={row['cache_hits']} hit_ratio={row['hit_ratio']:.4%}")
     return 0

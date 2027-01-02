@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from cache_key_lab import build_workload, cache_key, simulate
+from cache_key_lab import build_workload, cache_key, simulate, simulate_progression
 
 
 def test_query_order_changes_raw_key_but_not_sorted_key():
@@ -40,3 +40,21 @@ def test_canonical_workload_is_deterministic_and_materially_improves_hit_ratio()
     assert results["strip-tracking"]["hit_ratio"] > 0.98
     assert results["raw-query"]["cache_entries"] > results["strip-tracking"]["cache_entries"] * 20
     assert results["raw-query+cookie"]["cache_entries"] >= results["raw-query"]["cache_entries"]
+
+
+def test_progression_checkpoints_are_monotonic_and_match_final_results():
+    rows = build_workload()
+    progression = simulate_progression(rows)
+    results = simulate(rows)
+
+    assert progression["checkpoint_requests"] == 1000
+    for policy, points in progression["series"].items():
+        assert len(points) == 50
+        entries = [point["origin_fetches"] for point in points]
+        assert entries == sorted(entries)
+        assert entries[-1] == results[policy]["cache_entries"]
+
+    ignore_all = progression["series"]["ignore-all-query"]
+    assert ignore_all[5]["requests"] == 6000
+    assert ignore_all[5]["origin_fetches"] == 240
+    assert progression["first_request_reaching_final_entries"]["ignore-all-query"] == 5840

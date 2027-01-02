@@ -1,0 +1,1528 @@
+{
+  "first_request_reaching_final_entries": {
+    "ignore-all-query": 5840,
+    "raw-query": 49999,
+    "raw-query+cookie": 50000,
+    "sorted-query": 49999,
+    "strip-tracking": 48239
+  },
+  "methodology": {
+    "asset_count": 240,
+    "checkpoint_requests": 1000,
+    "model": "single logical edge cache with no eviction; cumulative origin fetches are first-seen cache keys",
+    "requests": 50000,
+    "seed": 20270102
+  },
+  "series": {
+    "ignore-all-query": [
+      {
+        "cache_hits": 835,
+        "hit_ratio": 0.835,
+        "origin_fetches": 165,
+        "requests": 1000
+      },
+      {
+        "cache_hits": 1795,
+        "hit_ratio": 0.8975,
+        "origin_fetches": 205,
+        "requests": 2000
+      },
+      {
+        "cache_hits": 2775,
+        "hit_ratio": 0.925,
+        "origin_fetches": 225,
+        "requests": 3000
+      },
+      {
+        "cache_hits": 3767,
+        "hit_ratio": 0.94175,
+        "origin_fetches": 233,
+        "requests": 4000
+      },
+      {
+        "cache_hits": 4762,
+        "hit_ratio": 0.9524,
+        "origin_fetches": 238,
+        "requests": 5000
+      },
+      {
+        "cache_hits": 5760,
+        "hit_ratio": 0.96,
+        "origin_fetches": 240,
+        "requests": 6000
+      },
+      {
+        "cache_hits": 6760,
+        "hit_ratio": 0.965714,
+        "origin_fetches": 240,
+        "requests": 7000
+      },
+      {
+        "cache_hits": 7760,
+        "hit_ratio": 0.97,
+        "origin_fetches": 240,
+        "requests": 8000
+      },
+      {
+        "cache_hits": 8760,
+        "hit_ratio": 0.973333,
+        "origin_fetches": 240,
+        "requests": 9000
+      },
+      {
+        "cache_hits": 9760,
+        "hit_ratio": 0.976,
+        "origin_fetches": 240,
+        "requests": 10000
+      },
+      {
+        "cache_hits": 10760,
+        "hit_ratio": 0.978182,
+        "origin_fetches": 240,
+        "requests": 11000
+      },
+      {
+        "cache_hits": 11760,
+        "hit_ratio": 0.98,
+        "origin_fetches": 240,
+        "requests": 12000
+      },
+      {
+        "cache_hits": 12760,
+        "hit_ratio": 0.981538,
+        "origin_fetches": 240,
+        "requests": 13000
+      },
+      {
+        "cache_hits": 13760,
+        "hit_ratio": 0.982857,
+        "origin_fetches": 240,
+        "requests": 14000
+      },
+      {
+        "cache_hits": 14760,
+        "hit_ratio": 0.984,
+        "origin_fetches": 240,
+        "requests": 15000
+      },
+      {
+        "cache_hits": 15760,
+        "hit_ratio": 0.985,
+        "origin_fetches": 240,
+        "requests": 16000
+      },
+      {
+        "cache_hits": 16760,
+        "hit_ratio": 0.985882,
+        "origin_fetches": 240,
+        "requests": 17000
+      },
+      {
+        "cache_hits": 17760,
+        "hit_ratio": 0.986667,
+        "origin_fetches": 240,
+        "requests": 18000
+      },
+      {
+        "cache_hits": 18760,
+        "hit_ratio": 0.987368,
+        "origin_fetches": 240,
+        "requests": 19000
+      },
+      {
+        "cache_hits": 19760,
+        "hit_ratio": 0.988,
+        "origin_fetches": 240,
+        "requests": 20000
+      },
+      {
+        "cache_hits": 20760,
+        "hit_ratio": 0.988571,
+        "origin_fetches": 240,
+        "requests": 21000
+      },
+      {
+        "cache_hits": 21760,
+        "hit_ratio": 0.989091,
+        "origin_fetches": 240,
+        "requests": 22000
+      },
+      {
+        "cache_hits": 22760,
+        "hit_ratio": 0.989565,
+        "origin_fetches": 240,
+        "requests": 23000
+      },
+      {
+        "cache_hits": 23760,
+        "hit_ratio": 0.99,
+        "origin_fetches": 240,
+        "requests": 24000
+      },
+      {
+        "cache_hits": 24760,
+        "hit_ratio": 0.9904,
+        "origin_fetches": 240,
+        "requests": 25000
+      },
+      {
+        "cache_hits": 25760,
+        "hit_ratio": 0.990769,
+        "origin_fetches": 240,
+        "requests": 26000
+      },
+      {
+        "cache_hits": 26760,
+        "hit_ratio": 0.991111,
+        "origin_fetches": 240,
+        "requests": 27000
+      },
+      {
+        "cache_hits": 27760,
+        "hit_ratio": 0.991429,
+        "origin_fetches": 240,
+        "requests": 28000
+      },
+      {
+        "cache_hits": 28760,
+        "hit_ratio": 0.991724,
+        "origin_fetches": 240,
+        "requests": 29000
+      },
+      {
+        "cache_hits": 29760,
+        "hit_ratio": 0.992,
+        "origin_fetches": 240,
+        "requests": 30000
+      },
+      {
+        "cache_hits": 30760,
+        "hit_ratio": 0.992258,
+        "origin_fetches": 240,
+        "requests": 31000
+      },
+      {
+        "cache_hits": 31760,
+        "hit_ratio": 0.9925,
+        "origin_fetches": 240,
+        "requests": 32000
+      },
+      {
+        "cache_hits": 32760,
+        "hit_ratio": 0.992727,
+        "origin_fetches": 240,
+        "requests": 33000
+      },
+      {
+        "cache_hits": 33760,
+        "hit_ratio": 0.992941,
+        "origin_fetches": 240,
+        "requests": 34000
+      },
+      {
+        "cache_hits": 34760,
+        "hit_ratio": 0.993143,
+        "origin_fetches": 240,
+        "requests": 35000
+      },
+      {
+        "cache_hits": 35760,
+        "hit_ratio": 0.993333,
+        "origin_fetches": 240,
+        "requests": 36000
+      },
+      {
+        "cache_hits": 36760,
+        "hit_ratio": 0.993514,
+        "origin_fetches": 240,
+        "requests": 37000
+      },
+      {
+        "cache_hits": 37760,
+        "hit_ratio": 0.993684,
+        "origin_fetches": 240,
+        "requests": 38000
+      },
+      {
+        "cache_hits": 38760,
+        "hit_ratio": 0.993846,
+        "origin_fetches": 240,
+        "requests": 39000
+      },
+      {
+        "cache_hits": 39760,
+        "hit_ratio": 0.994,
+        "origin_fetches": 240,
+        "requests": 40000
+      },
+      {
+        "cache_hits": 40760,
+        "hit_ratio": 0.994146,
+        "origin_fetches": 240,
+        "requests": 41000
+      },
+      {
+        "cache_hits": 41760,
+        "hit_ratio": 0.994286,
+        "origin_fetches": 240,
+        "requests": 42000
+      },
+      {
+        "cache_hits": 42760,
+        "hit_ratio": 0.994419,
+        "origin_fetches": 240,
+        "requests": 43000
+      },
+      {
+        "cache_hits": 43760,
+        "hit_ratio": 0.994545,
+        "origin_fetches": 240,
+        "requests": 44000
+      },
+      {
+        "cache_hits": 44760,
+        "hit_ratio": 0.994667,
+        "origin_fetches": 240,
+        "requests": 45000
+      },
+      {
+        "cache_hits": 45760,
+        "hit_ratio": 0.994783,
+        "origin_fetches": 240,
+        "requests": 46000
+      },
+      {
+        "cache_hits": 46760,
+        "hit_ratio": 0.994894,
+        "origin_fetches": 240,
+        "requests": 47000
+      },
+      {
+        "cache_hits": 47760,
+        "hit_ratio": 0.995,
+        "origin_fetches": 240,
+        "requests": 48000
+      },
+      {
+        "cache_hits": 48760,
+        "hit_ratio": 0.995102,
+        "origin_fetches": 240,
+        "requests": 49000
+      },
+      {
+        "cache_hits": 49760,
+        "hit_ratio": 0.9952,
+        "origin_fetches": 240,
+        "requests": 50000
+      }
+    ],
+    "raw-query": [
+      {
+        "cache_hits": 585,
+        "hit_ratio": 0.585,
+        "origin_fetches": 415,
+        "requests": 1000
+      },
+      {
+        "cache_hits": 1283,
+        "hit_ratio": 0.6415,
+        "origin_fetches": 717,
+        "requests": 2000
+      },
+      {
+        "cache_hits": 2004,
+        "hit_ratio": 0.668,
+        "origin_fetches": 996,
+        "requests": 3000
+      },
+      {
+        "cache_hits": 2727,
+        "hit_ratio": 0.68175,
+        "origin_fetches": 1273,
+        "requests": 4000
+      },
+      {
+        "cache_hits": 3504,
+        "hit_ratio": 0.7008,
+        "origin_fetches": 1496,
+        "requests": 5000
+      },
+      {
+        "cache_hits": 4270,
+        "hit_ratio": 0.711667,
+        "origin_fetches": 1730,
+        "requests": 6000
+      },
+      {
+        "cache_hits": 5050,
+        "hit_ratio": 0.721429,
+        "origin_fetches": 1950,
+        "requests": 7000
+      },
+      {
+        "cache_hits": 5831,
+        "hit_ratio": 0.728875,
+        "origin_fetches": 2169,
+        "requests": 8000
+      },
+      {
+        "cache_hits": 6624,
+        "hit_ratio": 0.736,
+        "origin_fetches": 2376,
+        "requests": 9000
+      },
+      {
+        "cache_hits": 7421,
+        "hit_ratio": 0.7421,
+        "origin_fetches": 2579,
+        "requests": 10000
+      },
+      {
+        "cache_hits": 8198,
+        "hit_ratio": 0.745273,
+        "origin_fetches": 2802,
+        "requests": 11000
+      },
+      {
+        "cache_hits": 8985,
+        "hit_ratio": 0.74875,
+        "origin_fetches": 3015,
+        "requests": 12000
+      },
+      {
+        "cache_hits": 9763,
+        "hit_ratio": 0.751,
+        "origin_fetches": 3237,
+        "requests": 13000
+      },
+      {
+        "cache_hits": 10561,
+        "hit_ratio": 0.754357,
+        "origin_fetches": 3439,
+        "requests": 14000
+      },
+      {
+        "cache_hits": 11365,
+        "hit_ratio": 0.757667,
+        "origin_fetches": 3635,
+        "requests": 15000
+      },
+      {
+        "cache_hits": 12169,
+        "hit_ratio": 0.760563,
+        "origin_fetches": 3831,
+        "requests": 16000
+      },
+      {
+        "cache_hits": 12987,
+        "hit_ratio": 0.763941,
+        "origin_fetches": 4013,
+        "requests": 17000
+      },
+      {
+        "cache_hits": 13788,
+        "hit_ratio": 0.766,
+        "origin_fetches": 4212,
+        "requests": 18000
+      },
+      {
+        "cache_hits": 14583,
+        "hit_ratio": 0.767526,
+        "origin_fetches": 4417,
+        "requests": 19000
+      },
+      {
+        "cache_hits": 15383,
+        "hit_ratio": 0.76915,
+        "origin_fetches": 4617,
+        "requests": 20000
+      },
+      {
+        "cache_hits": 16196,
+        "hit_ratio": 0.771238,
+        "origin_fetches": 4804,
+        "requests": 21000
+      },
+      {
+        "cache_hits": 17005,
+        "hit_ratio": 0.772955,
+        "origin_fetches": 4995,
+        "requests": 22000
+      },
+      {
+        "cache_hits": 17818,
+        "hit_ratio": 0.774696,
+        "origin_fetches": 5182,
+        "requests": 23000
+      },
+      {
+        "cache_hits": 18606,
+        "hit_ratio": 0.77525,
+        "origin_fetches": 5394,
+        "requests": 24000
+      },
+      {
+        "cache_hits": 19393,
+        "hit_ratio": 0.77572,
+        "origin_fetches": 5607,
+        "requests": 25000
+      },
+      {
+        "cache_hits": 20173,
+        "hit_ratio": 0.775885,
+        "origin_fetches": 5827,
+        "requests": 26000
+      },
+      {
+        "cache_hits": 20981,
+        "hit_ratio": 0.777074,
+        "origin_fetches": 6019,
+        "requests": 27000
+      },
+      {
+        "cache_hits": 21778,
+        "hit_ratio": 0.777786,
+        "origin_fetches": 6222,
+        "requests": 28000
+      },
+      {
+        "cache_hits": 22593,
+        "hit_ratio": 0.779069,
+        "origin_fetches": 6407,
+        "requests": 29000
+      },
+      {
+        "cache_hits": 23420,
+        "hit_ratio": 0.780667,
+        "origin_fetches": 6580,
+        "requests": 30000
+      },
+      {
+        "cache_hits": 24244,
+        "hit_ratio": 0.782065,
+        "origin_fetches": 6756,
+        "requests": 31000
+      },
+      {
+        "cache_hits": 25049,
+        "hit_ratio": 0.782781,
+        "origin_fetches": 6951,
+        "requests": 32000
+      },
+      {
+        "cache_hits": 25853,
+        "hit_ratio": 0.783424,
+        "origin_fetches": 7147,
+        "requests": 33000
+      },
+      {
+        "cache_hits": 26671,
+        "hit_ratio": 0.784441,
+        "origin_fetches": 7329,
+        "requests": 34000
+      },
+      {
+        "cache_hits": 27479,
+        "hit_ratio": 0.785114,
+        "origin_fetches": 7521,
+        "requests": 35000
+      },
+      {
+        "cache_hits": 28285,
+        "hit_ratio": 0.785694,
+        "origin_fetches": 7715,
+        "requests": 36000
+      },
+      {
+        "cache_hits": 29103,
+        "hit_ratio": 0.786568,
+        "origin_fetches": 7897,
+        "requests": 37000
+      },
+      {
+        "cache_hits": 29886,
+        "hit_ratio": 0.786474,
+        "origin_fetches": 8114,
+        "requests": 38000
+      },
+      {
+        "cache_hits": 30700,
+        "hit_ratio": 0.787179,
+        "origin_fetches": 8300,
+        "requests": 39000
+      },
+      {
+        "cache_hits": 31496,
+        "hit_ratio": 0.7874,
+        "origin_fetches": 8504,
+        "requests": 40000
+      },
+      {
+        "cache_hits": 32315,
+        "hit_ratio": 0.788171,
+        "origin_fetches": 8685,
+        "requests": 41000
+      },
+      {
+        "cache_hits": 33135,
+        "hit_ratio": 0.788929,
+        "origin_fetches": 8865,
+        "requests": 42000
+      },
+      {
+        "cache_hits": 33982,
+        "hit_ratio": 0.790279,
+        "origin_fetches": 9018,
+        "requests": 43000
+      },
+      {
+        "cache_hits": 34796,
+        "hit_ratio": 0.790818,
+        "origin_fetches": 9204,
+        "requests": 44000
+      },
+      {
+        "cache_hits": 35612,
+        "hit_ratio": 0.791378,
+        "origin_fetches": 9388,
+        "requests": 45000
+      },
+      {
+        "cache_hits": 36421,
+        "hit_ratio": 0.791761,
+        "origin_fetches": 9579,
+        "requests": 46000
+      },
+      {
+        "cache_hits": 37233,
+        "hit_ratio": 0.792191,
+        "origin_fetches": 9767,
+        "requests": 47000
+      },
+      {
+        "cache_hits": 38064,
+        "hit_ratio": 0.793,
+        "origin_fetches": 9936,
+        "requests": 48000
+      },
+      {
+        "cache_hits": 38871,
+        "hit_ratio": 0.793286,
+        "origin_fetches": 10129,
+        "requests": 49000
+      },
+      {
+        "cache_hits": 39707,
+        "hit_ratio": 0.79414,
+        "origin_fetches": 10293,
+        "requests": 50000
+      }
+    ],
+    "raw-query+cookie": [
+      {
+        "cache_hits": 334,
+        "hit_ratio": 0.334,
+        "origin_fetches": 666,
+        "requests": 1000
+      },
+      {
+        "cache_hits": 776,
+        "hit_ratio": 0.388,
+        "origin_fetches": 1224,
+        "requests": 2000
+      },
+      {
+        "cache_hits": 1233,
+        "hit_ratio": 0.411,
+        "origin_fetches": 1767,
+        "requests": 3000
+      },
+      {
+        "cache_hits": 1690,
+        "hit_ratio": 0.4225,
+        "origin_fetches": 2310,
+        "requests": 4000
+      },
+      {
+        "cache_hits": 2206,
+        "hit_ratio": 0.4412,
+        "origin_fetches": 2794,
+        "requests": 5000
+      },
+      {
+        "cache_hits": 2689,
+        "hit_ratio": 0.448167,
+        "origin_fetches": 3311,
+        "requests": 6000
+      },
+      {
+        "cache_hits": 3210,
+        "hit_ratio": 0.458571,
+        "origin_fetches": 3790,
+        "requests": 7000
+      },
+      {
+        "cache_hits": 3737,
+        "hit_ratio": 0.467125,
+        "origin_fetches": 4263,
+        "requests": 8000
+      },
+      {
+        "cache_hits": 4271,
+        "hit_ratio": 0.474556,
+        "origin_fetches": 4729,
+        "requests": 9000
+      },
+      {
+        "cache_hits": 4847,
+        "hit_ratio": 0.4847,
+        "origin_fetches": 5153,
+        "requests": 10000
+      },
+      {
+        "cache_hits": 5396,
+        "hit_ratio": 0.490545,
+        "origin_fetches": 5604,
+        "requests": 11000
+      },
+      {
+        "cache_hits": 5948,
+        "hit_ratio": 0.495667,
+        "origin_fetches": 6052,
+        "requests": 12000
+      },
+      {
+        "cache_hits": 6498,
+        "hit_ratio": 0.499846,
+        "origin_fetches": 6502,
+        "requests": 13000
+      },
+      {
+        "cache_hits": 7068,
+        "hit_ratio": 0.504857,
+        "origin_fetches": 6932,
+        "requests": 14000
+      },
+      {
+        "cache_hits": 7636,
+        "hit_ratio": 0.509067,
+        "origin_fetches": 7364,
+        "requests": 15000
+      },
+      {
+        "cache_hits": 8216,
+        "hit_ratio": 0.5135,
+        "origin_fetches": 7784,
+        "requests": 16000
+      },
+      {
+        "cache_hits": 8803,
+        "hit_ratio": 0.517824,
+        "origin_fetches": 8197,
+        "requests": 17000
+      },
+      {
+        "cache_hits": 9384,
+        "hit_ratio": 0.521333,
+        "origin_fetches": 8616,
+        "requests": 18000
+      },
+      {
+        "cache_hits": 9975,
+        "hit_ratio": 0.525,
+        "origin_fetches": 9025,
+        "requests": 19000
+      },
+      {
+        "cache_hits": 10576,
+        "hit_ratio": 0.5288,
+        "origin_fetches": 9424,
+        "requests": 20000
+      },
+      {
+        "cache_hits": 11182,
+        "hit_ratio": 0.532476,
+        "origin_fetches": 9818,
+        "requests": 21000
+      },
+      {
+        "cache_hits": 11766,
+        "hit_ratio": 0.534818,
+        "origin_fetches": 10234,
+        "requests": 22000
+      },
+      {
+        "cache_hits": 12350,
+        "hit_ratio": 0.536957,
+        "origin_fetches": 10650,
+        "requests": 23000
+      },
+      {
+        "cache_hits": 12937,
+        "hit_ratio": 0.539042,
+        "origin_fetches": 11063,
+        "requests": 24000
+      },
+      {
+        "cache_hits": 13531,
+        "hit_ratio": 0.54124,
+        "origin_fetches": 11469,
+        "requests": 25000
+      },
+      {
+        "cache_hits": 14103,
+        "hit_ratio": 0.542423,
+        "origin_fetches": 11897,
+        "requests": 26000
+      },
+      {
+        "cache_hits": 14711,
+        "hit_ratio": 0.544852,
+        "origin_fetches": 12289,
+        "requests": 27000
+      },
+      {
+        "cache_hits": 15319,
+        "hit_ratio": 0.547107,
+        "origin_fetches": 12681,
+        "requests": 28000
+      },
+      {
+        "cache_hits": 15941,
+        "hit_ratio": 0.54969,
+        "origin_fetches": 13059,
+        "requests": 29000
+      },
+      {
+        "cache_hits": 16560,
+        "hit_ratio": 0.552,
+        "origin_fetches": 13440,
+        "requests": 30000
+      },
+      {
+        "cache_hits": 17178,
+        "hit_ratio": 0.554129,
+        "origin_fetches": 13822,
+        "requests": 31000
+      },
+      {
+        "cache_hits": 17800,
+        "hit_ratio": 0.55625,
+        "origin_fetches": 14200,
+        "requests": 32000
+      },
+      {
+        "cache_hits": 18397,
+        "hit_ratio": 0.557485,
+        "origin_fetches": 14603,
+        "requests": 33000
+      },
+      {
+        "cache_hits": 19025,
+        "hit_ratio": 0.559559,
+        "origin_fetches": 14975,
+        "requests": 34000
+      },
+      {
+        "cache_hits": 19627,
+        "hit_ratio": 0.560771,
+        "origin_fetches": 15373,
+        "requests": 35000
+      },
+      {
+        "cache_hits": 20245,
+        "hit_ratio": 0.562361,
+        "origin_fetches": 15755,
+        "requests": 36000
+      },
+      {
+        "cache_hits": 20856,
+        "hit_ratio": 0.563676,
+        "origin_fetches": 16144,
+        "requests": 37000
+      },
+      {
+        "cache_hits": 21467,
+        "hit_ratio": 0.564921,
+        "origin_fetches": 16533,
+        "requests": 38000
+      },
+      {
+        "cache_hits": 22095,
+        "hit_ratio": 0.566538,
+        "origin_fetches": 16905,
+        "requests": 39000
+      },
+      {
+        "cache_hits": 22706,
+        "hit_ratio": 0.56765,
+        "origin_fetches": 17294,
+        "requests": 40000
+      },
+      {
+        "cache_hits": 23328,
+        "hit_ratio": 0.568976,
+        "origin_fetches": 17672,
+        "requests": 41000
+      },
+      {
+        "cache_hits": 23991,
+        "hit_ratio": 0.571214,
+        "origin_fetches": 18009,
+        "requests": 42000
+      },
+      {
+        "cache_hits": 24636,
+        "hit_ratio": 0.57293,
+        "origin_fetches": 18364,
+        "requests": 43000
+      },
+      {
+        "cache_hits": 25270,
+        "hit_ratio": 0.574318,
+        "origin_fetches": 18730,
+        "requests": 44000
+      },
+      {
+        "cache_hits": 25907,
+        "hit_ratio": 0.575711,
+        "origin_fetches": 19093,
+        "requests": 45000
+      },
+      {
+        "cache_hits": 26537,
+        "hit_ratio": 0.576891,
+        "origin_fetches": 19463,
+        "requests": 46000
+      },
+      {
+        "cache_hits": 27168,
+        "hit_ratio": 0.578043,
+        "origin_fetches": 19832,
+        "requests": 47000
+      },
+      {
+        "cache_hits": 27823,
+        "hit_ratio": 0.579646,
+        "origin_fetches": 20177,
+        "requests": 48000
+      },
+      {
+        "cache_hits": 28467,
+        "hit_ratio": 0.580959,
+        "origin_fetches": 20533,
+        "requests": 49000
+      },
+      {
+        "cache_hits": 29110,
+        "hit_ratio": 0.5822,
+        "origin_fetches": 20890,
+        "requests": 50000
+      }
+    ],
+    "sorted-query": [
+      {
+        "cache_hits": 593,
+        "hit_ratio": 0.593,
+        "origin_fetches": 407,
+        "requests": 1000
+      },
+      {
+        "cache_hits": 1299,
+        "hit_ratio": 0.6495,
+        "origin_fetches": 701,
+        "requests": 2000
+      },
+      {
+        "cache_hits": 2027,
+        "hit_ratio": 0.675667,
+        "origin_fetches": 973,
+        "requests": 3000
+      },
+      {
+        "cache_hits": 2760,
+        "hit_ratio": 0.69,
+        "origin_fetches": 1240,
+        "requests": 4000
+      },
+      {
+        "cache_hits": 3543,
+        "hit_ratio": 0.7086,
+        "origin_fetches": 1457,
+        "requests": 5000
+      },
+      {
+        "cache_hits": 4315,
+        "hit_ratio": 0.719167,
+        "origin_fetches": 1685,
+        "requests": 6000
+      },
+      {
+        "cache_hits": 5101,
+        "hit_ratio": 0.728714,
+        "origin_fetches": 1899,
+        "requests": 7000
+      },
+      {
+        "cache_hits": 5885,
+        "hit_ratio": 0.735625,
+        "origin_fetches": 2115,
+        "requests": 8000
+      },
+      {
+        "cache_hits": 6681,
+        "hit_ratio": 0.742333,
+        "origin_fetches": 2319,
+        "requests": 9000
+      },
+      {
+        "cache_hits": 7481,
+        "hit_ratio": 0.7481,
+        "origin_fetches": 2519,
+        "requests": 10000
+      },
+      {
+        "cache_hits": 8263,
+        "hit_ratio": 0.751182,
+        "origin_fetches": 2737,
+        "requests": 11000
+      },
+      {
+        "cache_hits": 9051,
+        "hit_ratio": 0.75425,
+        "origin_fetches": 2949,
+        "requests": 12000
+      },
+      {
+        "cache_hits": 9834,
+        "hit_ratio": 0.756462,
+        "origin_fetches": 3166,
+        "requests": 13000
+      },
+      {
+        "cache_hits": 10637,
+        "hit_ratio": 0.759786,
+        "origin_fetches": 3363,
+        "requests": 14000
+      },
+      {
+        "cache_hits": 11447,
+        "hit_ratio": 0.763133,
+        "origin_fetches": 3553,
+        "requests": 15000
+      },
+      {
+        "cache_hits": 12253,
+        "hit_ratio": 0.765813,
+        "origin_fetches": 3747,
+        "requests": 16000
+      },
+      {
+        "cache_hits": 13074,
+        "hit_ratio": 0.769059,
+        "origin_fetches": 3926,
+        "requests": 17000
+      },
+      {
+        "cache_hits": 13876,
+        "hit_ratio": 0.770889,
+        "origin_fetches": 4124,
+        "requests": 18000
+      },
+      {
+        "cache_hits": 14678,
+        "hit_ratio": 0.772526,
+        "origin_fetches": 4322,
+        "requests": 19000
+      },
+      {
+        "cache_hits": 15484,
+        "hit_ratio": 0.7742,
+        "origin_fetches": 4516,
+        "requests": 20000
+      },
+      {
+        "cache_hits": 16298,
+        "hit_ratio": 0.776095,
+        "origin_fetches": 4702,
+        "requests": 21000
+      },
+      {
+        "cache_hits": 17109,
+        "hit_ratio": 0.777682,
+        "origin_fetches": 4891,
+        "requests": 22000
+      },
+      {
+        "cache_hits": 17926,
+        "hit_ratio": 0.779391,
+        "origin_fetches": 5074,
+        "requests": 23000
+      },
+      {
+        "cache_hits": 18715,
+        "hit_ratio": 0.779792,
+        "origin_fetches": 5285,
+        "requests": 24000
+      },
+      {
+        "cache_hits": 19504,
+        "hit_ratio": 0.78016,
+        "origin_fetches": 5496,
+        "requests": 25000
+      },
+      {
+        "cache_hits": 20285,
+        "hit_ratio": 0.780192,
+        "origin_fetches": 5715,
+        "requests": 26000
+      },
+      {
+        "cache_hits": 21099,
+        "hit_ratio": 0.781444,
+        "origin_fetches": 5901,
+        "requests": 27000
+      },
+      {
+        "cache_hits": 21897,
+        "hit_ratio": 0.782036,
+        "origin_fetches": 6103,
+        "requests": 28000
+      },
+      {
+        "cache_hits": 22720,
+        "hit_ratio": 0.783448,
+        "origin_fetches": 6280,
+        "requests": 29000
+      },
+      {
+        "cache_hits": 23549,
+        "hit_ratio": 0.784967,
+        "origin_fetches": 6451,
+        "requests": 30000
+      },
+      {
+        "cache_hits": 24375,
+        "hit_ratio": 0.78629,
+        "origin_fetches": 6625,
+        "requests": 31000
+      },
+      {
+        "cache_hits": 25184,
+        "hit_ratio": 0.787,
+        "origin_fetches": 6816,
+        "requests": 32000
+      },
+      {
+        "cache_hits": 25991,
+        "hit_ratio": 0.787606,
+        "origin_fetches": 7009,
+        "requests": 33000
+      },
+      {
+        "cache_hits": 26811,
+        "hit_ratio": 0.788559,
+        "origin_fetches": 7189,
+        "requests": 34000
+      },
+      {
+        "cache_hits": 27621,
+        "hit_ratio": 0.789171,
+        "origin_fetches": 7379,
+        "requests": 35000
+      },
+      {
+        "cache_hits": 28431,
+        "hit_ratio": 0.78975,
+        "origin_fetches": 7569,
+        "requests": 36000
+      },
+      {
+        "cache_hits": 29251,
+        "hit_ratio": 0.790568,
+        "origin_fetches": 7749,
+        "requests": 37000
+      },
+      {
+        "cache_hits": 30035,
+        "hit_ratio": 0.790395,
+        "origin_fetches": 7965,
+        "requests": 38000
+      },
+      {
+        "cache_hits": 30849,
+        "hit_ratio": 0.791,
+        "origin_fetches": 8151,
+        "requests": 39000
+      },
+      {
+        "cache_hits": 31645,
+        "hit_ratio": 0.791125,
+        "origin_fetches": 8355,
+        "requests": 40000
+      },
+      {
+        "cache_hits": 32465,
+        "hit_ratio": 0.791829,
+        "origin_fetches": 8535,
+        "requests": 41000
+      },
+      {
+        "cache_hits": 33286,
+        "hit_ratio": 0.792524,
+        "origin_fetches": 8714,
+        "requests": 42000
+      },
+      {
+        "cache_hits": 34134,
+        "hit_ratio": 0.793814,
+        "origin_fetches": 8866,
+        "requests": 43000
+      },
+      {
+        "cache_hits": 34949,
+        "hit_ratio": 0.794295,
+        "origin_fetches": 9051,
+        "requests": 44000
+      },
+      {
+        "cache_hits": 35767,
+        "hit_ratio": 0.794822,
+        "origin_fetches": 9233,
+        "requests": 45000
+      },
+      {
+        "cache_hits": 36577,
+        "hit_ratio": 0.795152,
+        "origin_fetches": 9423,
+        "requests": 46000
+      },
+      {
+        "cache_hits": 37390,
+        "hit_ratio": 0.795532,
+        "origin_fetches": 9610,
+        "requests": 47000
+      },
+      {
+        "cache_hits": 38223,
+        "hit_ratio": 0.796312,
+        "origin_fetches": 9777,
+        "requests": 48000
+      },
+      {
+        "cache_hits": 39032,
+        "hit_ratio": 0.796571,
+        "origin_fetches": 9968,
+        "requests": 49000
+      },
+      {
+        "cache_hits": 39869,
+        "hit_ratio": 0.79738,
+        "origin_fetches": 10131,
+        "requests": 50000
+      }
+    ],
+    "strip-tracking": [
+      {
+        "cache_hits": 804,
+        "hit_ratio": 0.804,
+        "origin_fetches": 196,
+        "requests": 1000
+      },
+      {
+        "cache_hits": 1732,
+        "hit_ratio": 0.866,
+        "origin_fetches": 268,
+        "requests": 2000
+      },
+      {
+        "cache_hits": 2686,
+        "hit_ratio": 0.895333,
+        "origin_fetches": 314,
+        "requests": 3000
+      },
+      {
+        "cache_hits": 3664,
+        "hit_ratio": 0.916,
+        "origin_fetches": 336,
+        "requests": 4000
+      },
+      {
+        "cache_hits": 4640,
+        "hit_ratio": 0.928,
+        "origin_fetches": 360,
+        "requests": 5000
+      },
+      {
+        "cache_hits": 5631,
+        "hit_ratio": 0.9385,
+        "origin_fetches": 369,
+        "requests": 6000
+      },
+      {
+        "cache_hits": 6621,
+        "hit_ratio": 0.945857,
+        "origin_fetches": 379,
+        "requests": 7000
+      },
+      {
+        "cache_hits": 7613,
+        "hit_ratio": 0.951625,
+        "origin_fetches": 387,
+        "requests": 8000
+      },
+      {
+        "cache_hits": 8611,
+        "hit_ratio": 0.956778,
+        "origin_fetches": 389,
+        "requests": 9000
+      },
+      {
+        "cache_hits": 9602,
+        "hit_ratio": 0.9602,
+        "origin_fetches": 398,
+        "requests": 10000
+      },
+      {
+        "cache_hits": 10596,
+        "hit_ratio": 0.963273,
+        "origin_fetches": 404,
+        "requests": 11000
+      },
+      {
+        "cache_hits": 11591,
+        "hit_ratio": 0.965917,
+        "origin_fetches": 409,
+        "requests": 12000
+      },
+      {
+        "cache_hits": 12588,
+        "hit_ratio": 0.968308,
+        "origin_fetches": 412,
+        "requests": 13000
+      },
+      {
+        "cache_hits": 13585,
+        "hit_ratio": 0.970357,
+        "origin_fetches": 415,
+        "requests": 14000
+      },
+      {
+        "cache_hits": 14579,
+        "hit_ratio": 0.971933,
+        "origin_fetches": 421,
+        "requests": 15000
+      },
+      {
+        "cache_hits": 15579,
+        "hit_ratio": 0.973688,
+        "origin_fetches": 421,
+        "requests": 16000
+      },
+      {
+        "cache_hits": 16574,
+        "hit_ratio": 0.974941,
+        "origin_fetches": 426,
+        "requests": 17000
+      },
+      {
+        "cache_hits": 17571,
+        "hit_ratio": 0.976167,
+        "origin_fetches": 429,
+        "requests": 18000
+      },
+      {
+        "cache_hits": 18570,
+        "hit_ratio": 0.977368,
+        "origin_fetches": 430,
+        "requests": 19000
+      },
+      {
+        "cache_hits": 19567,
+        "hit_ratio": 0.97835,
+        "origin_fetches": 433,
+        "requests": 20000
+      },
+      {
+        "cache_hits": 20565,
+        "hit_ratio": 0.979286,
+        "origin_fetches": 435,
+        "requests": 21000
+      },
+      {
+        "cache_hits": 21564,
+        "hit_ratio": 0.980182,
+        "origin_fetches": 436,
+        "requests": 22000
+      },
+      {
+        "cache_hits": 22562,
+        "hit_ratio": 0.980957,
+        "origin_fetches": 438,
+        "requests": 23000
+      },
+      {
+        "cache_hits": 23556,
+        "hit_ratio": 0.9815,
+        "origin_fetches": 444,
+        "requests": 24000
+      },
+      {
+        "cache_hits": 24554,
+        "hit_ratio": 0.98216,
+        "origin_fetches": 446,
+        "requests": 25000
+      },
+      {
+        "cache_hits": 25551,
+        "hit_ratio": 0.982731,
+        "origin_fetches": 449,
+        "requests": 26000
+      },
+      {
+        "cache_hits": 26551,
+        "hit_ratio": 0.98337,
+        "origin_fetches": 449,
+        "requests": 27000
+      },
+      {
+        "cache_hits": 27549,
+        "hit_ratio": 0.983893,
+        "origin_fetches": 451,
+        "requests": 28000
+      },
+      {
+        "cache_hits": 28549,
+        "hit_ratio": 0.984448,
+        "origin_fetches": 451,
+        "requests": 29000
+      },
+      {
+        "cache_hits": 29543,
+        "hit_ratio": 0.984767,
+        "origin_fetches": 457,
+        "requests": 30000
+      },
+      {
+        "cache_hits": 30541,
+        "hit_ratio": 0.985194,
+        "origin_fetches": 459,
+        "requests": 31000
+      },
+      {
+        "cache_hits": 31539,
+        "hit_ratio": 0.985594,
+        "origin_fetches": 461,
+        "requests": 32000
+      },
+      {
+        "cache_hits": 32538,
+        "hit_ratio": 0.986,
+        "origin_fetches": 462,
+        "requests": 33000
+      },
+      {
+        "cache_hits": 33538,
+        "hit_ratio": 0.986412,
+        "origin_fetches": 462,
+        "requests": 34000
+      },
+      {
+        "cache_hits": 34538,
+        "hit_ratio": 0.9868,
+        "origin_fetches": 462,
+        "requests": 35000
+      },
+      {
+        "cache_hits": 35536,
+        "hit_ratio": 0.987111,
+        "origin_fetches": 464,
+        "requests": 36000
+      },
+      {
+        "cache_hits": 36535,
+        "hit_ratio": 0.987432,
+        "origin_fetches": 465,
+        "requests": 37000
+      },
+      {
+        "cache_hits": 37534,
+        "hit_ratio": 0.987737,
+        "origin_fetches": 466,
+        "requests": 38000
+      },
+      {
+        "cache_hits": 38534,
+        "hit_ratio": 0.988051,
+        "origin_fetches": 466,
+        "requests": 39000
+      },
+      {
+        "cache_hits": 39534,
+        "hit_ratio": 0.98835,
+        "origin_fetches": 466,
+        "requests": 40000
+      },
+      {
+        "cache_hits": 40532,
+        "hit_ratio": 0.988585,
+        "origin_fetches": 468,
+        "requests": 41000
+      },
+      {
+        "cache_hits": 41532,
+        "hit_ratio": 0.988857,
+        "origin_fetches": 468,
+        "requests": 42000
+      },
+      {
+        "cache_hits": 42531,
+        "hit_ratio": 0.989093,
+        "origin_fetches": 469,
+        "requests": 43000
+      },
+      {
+        "cache_hits": 43529,
+        "hit_ratio": 0.989295,
+        "origin_fetches": 471,
+        "requests": 44000
+      },
+      {
+        "cache_hits": 44528,
+        "hit_ratio": 0.989511,
+        "origin_fetches": 472,
+        "requests": 45000
+      },
+      {
+        "cache_hits": 45527,
+        "hit_ratio": 0.989717,
+        "origin_fetches": 473,
+        "requests": 46000
+      },
+      {
+        "cache_hits": 46527,
+        "hit_ratio": 0.989936,
+        "origin_fetches": 473,
+        "requests": 47000
+      },
+      {
+        "cache_hits": 47526,
+        "hit_ratio": 0.990125,
+        "origin_fetches": 474,
+        "requests": 48000
+      },
+      {
+        "cache_hits": 48525,
+        "hit_ratio": 0.990306,
+        "origin_fetches": 475,
+        "requests": 49000
+      },
+      {
+        "cache_hits": 49525,
+        "hit_ratio": 0.9905,
+        "origin_fetches": 475,
+        "requests": 50000
+      }
+    ]
+  }
+}

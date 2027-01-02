@@ -1,0 +1,53 @@
+{
+  "after_rule_refs": [
+    "stackp_static_assets_v1",
+    "stackp_bypass_private_v1"
+  ],
+  "before_rule_refs": [
+    "stackp_bypass_private_v1",
+    "stackp_static_assets_v1"
+  ],
+  "correction_write": {
+    "method": "PATCH",
+    "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass",
+    "payload": {
+      "position": {
+        "after": "server-static"
+      }
+    }
+  },
+  "delete_used": false,
+  "operations": [
+    {
+      "decision": "unchanged",
+      "method": null,
+      "path": null,
+      "ref": "stackp_static_assets_v1"
+    },
+    {
+      "decision": "unchanged",
+      "method": null,
+      "path": null,
+      "ref": "stackp_bypass_private_v1"
+    },
+    {
+      "decision": "reorder_rule",
+      "method": "PATCH",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass",
+      "ref": "stackp_bypass_private_v1"
+    }
+  ],
+  "order_restored": true,
+  "request_sequence": [
+    {
+      "method": "GET",
+      "path": "zones/zone-fixture/rulesets/phases/http_request_cache_settings/entrypoint"
+    },
+    {
+      "method": "PATCH",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules/server-bypass"
+    }
+  ],
+  "scenario": "existing cache-rules entrypoint has the bypass rule before the static-assets rule",
+  "whole_ruleset_put_used": false
+}
