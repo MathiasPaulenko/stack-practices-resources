@@ -87,6 +87,8 @@ class ProbeOutputsTest(unittest.TestCase):
         java_output = (ROOT / "evidence" / "java-example-output.txt").read_text(encoding="utf-8")
         self.assertIn("artifactConcurrentLoaderCalls=1", java_output)
         self.assertIn("sameImmutableInstance=true", java_output)
+        self.assertNotIn("[compile stderr]", java_output)
+        self.assertNotIn("Annotation processing", java_output)
 
     def test_copyable_artifact_semantics_are_exercised(self):
         python_memory = self.probes["python-memory-bound"]["details"]
@@ -110,6 +112,81 @@ class ProbeOutputsTest(unittest.TestCase):
         java_null = self.probes["java-null-loader-result"]["details"]
         self.assertEqual(2, java_null["nullLoaderCalls"])
         self.assertEqual(0, java_null["estimatedSize"])
+
+
+class CopyCostEvidenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.path = ROOT / "evidence" / "copy-cost.json"
+        if not cls.path.exists():
+            raise AssertionError("copy-cost.json has not been generated yet")
+        cls.data = json.loads(cls.path.read_text(encoding="utf-8"))
+        cls.measurements = cls.data["measurements"]
+
+    def test_copy_cost_matrix_is_complete(self):
+        combinations = {(row["runtime"], row["sizeClass"]) for row in self.measurements}
+        expected = {
+            (runtime, size)
+            for runtime in ("python", "node", "java")
+            for size in ("small", "medium", "large")
+        }
+        self.assertEqual(expected, combinations)
+        self.assertEqual(9, len(self.measurements))
+
+    def test_copy_cost_methodology_is_traceable(self):
+        methodology = self.data["methodology"]
+        self.assertRegex(methodology["measuredAt"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertIn("median", methodology["timer"].lower())
+        self.assertIn("monotonic", methodology["timer"].lower())
+        for runtime in ("python", "node", "java"):
+            environment = methodology[runtime]
+            self.assertTrue(environment["runtime"])
+            self.assertTrue(environment["machine"])
+            self.assertGreater(environment["cpuCount"], 0)
+
+    def test_copy_cost_measurements_show_scaling_and_copy_overhead(self):
+        for row in self.measurements:
+            reference = row["reference"]["medianNsPerHit"]
+            copy = row["copy"]["medianNsPerHit"]
+            self.assertGreater(reference, 0, row)
+            self.assertGreater(copy, reference, row)
+            self.assertGreater(row["copyOverheadRatio"], 1, row)
+        for runtime in ("python", "node", "java"):
+            rows = {row["sizeClass"]: row for row in self.measurements if row["runtime"] == runtime}
+            self.assertGreater(
+                rows["large"]["copy"]["medianNsPerHit"],
+                rows["small"]["copy"]["medianNsPerHit"],
+                runtime,
+            )
+            self.assertLess(rows["small"]["encodedBytes"], rows["medium"]["encodedBytes"])
+            self.assertLess(rows["medium"]["encodedBytes"], rows["large"]["encodedBytes"])
+
+    def test_copy_cost_csv_is_materialized(self):
+        csv_path = ROOT / "evidence" / "copy-cost.csv"
+        self.assertTrue(csv_path.exists())
+        with csv_path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(9, len(rows))
+        self.assertEqual(
+            {(row["runtime"], row["sizeClass"]) for row in self.measurements},
+            {(row["runtime"], row["sizeClass"]) for row in rows},
+        )
+
+    def test_copy_cost_svgs_are_generated_from_the_dataset(self):
+        for lang in ("en", "es"):
+            for variant, width in (("", 920), ("-mobile", 390)):
+                name = f"memoization-copy-cost{variant}.{lang}.svg"
+                path = ROOT / "evidence" / name
+                self.assertTrue(path.exists(), name)
+                text = path.read_text(encoding="utf-8")
+                self.assertIn(f'width="{width}"', text)
+                self.assertIn(self.data["methodology"]["measuredAt"], text)
+                self.assertNotIn("PLACEHOLDER", text)
+                row = next(
+                    item for item in self.measurements
+                    if item["runtime"] == "python" and item["sizeClass"] == "large"
+                )
+                self.assertIn(str(round(row["copy"]["medianNsPerHit"])), text)
 
 
 if __name__ == "__main__":

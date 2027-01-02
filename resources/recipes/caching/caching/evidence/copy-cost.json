@@ -1,0 +1,381 @@
+{
+  "methodology": {
+    "measuredAt": "2027-01-02",
+    "timer": "monotonic in-process timing; median of 7 samples; Python and Node use adaptive iteration batches; Java uses JMH 1.37 with 3 warmup iterations and 7 measurement iterations",
+    "payloads": "deterministic JSON-like object graphs targeting 1024, 8192, and 65536 encoded bytes",
+    "python": {
+      "runtime": "3.15.2",
+      "implementation": "CPython",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "cpuCount": 32
+    },
+    "node": {
+      "runtime": "v26.13.1",
+      "implementation": "Node.js",
+      "platform": "Windows_NT 10.0.26300 x64",
+      "machine": "x64",
+      "processor": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+      "cpuCount": 32
+    },
+    "java": {
+      "runtime": "21.0.13.1",
+      "implementation": "OpenJDK JMH 1.37",
+      "platform": "Windows 11 10.0 amd64",
+      "machine": "amd64",
+      "processor": "amd64",
+      "cpuCount": 32
+    }
+  },
+  "measurements": [
+    {
+      "runtime": "python",
+      "sizeClass": "small",
+      "targetBytes": 1024,
+      "encodedBytes": 1207,
+      "items": 6,
+      "reference": {
+        "medianNsPerHit": 69.22016143798828,
+        "minNsPerHit": 67.71888732910156,
+        "maxNsPerHit": 69.96498107910156,
+        "iterations": 524288,
+        "samplesNsPerHit": [
+          67.71888732910156,
+          69.93484497070312,
+          69.73304748535156,
+          68.64166259765625,
+          68.19992065429688,
+          69.96498107910156,
+          69.22016143798828
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 19978.662109375,
+        "minNsPerHit": 17983.88671875,
+        "maxNsPerHit": 20816.943359375,
+        "iterations": 2048,
+        "samplesNsPerHit": [
+          18940.52734375,
+          19978.662109375,
+          19734.1796875,
+          17983.88671875,
+          20816.943359375,
+          20295.60546875,
+          20013.37890625
+        ]
+      },
+      "copyOverheadRatio": 288.6248990804959
+    },
+    {
+      "runtime": "python",
+      "sizeClass": "medium",
+      "targetBytes": 8192,
+      "encodedBytes": 8375,
+      "items": 43,
+      "reference": {
+        "medianNsPerHit": 70.98464965820312,
+        "minNsPerHit": 66.23115539550781,
+        "maxNsPerHit": 71.58985137939453,
+        "iterations": 524288,
+        "samplesNsPerHit": [
+          69.09503936767578,
+          66.23115539550781,
+          69.89326477050781,
+          71.2759017944336,
+          71.58985137939453,
+          71.29955291748047,
+          70.98464965820312
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 117970.703125,
+        "minNsPerHit": 109564.453125,
+        "maxNsPerHit": 123836.328125,
+        "iterations": 256,
+        "samplesNsPerHit": [
+          121424.21875,
+          123836.328125,
+          117970.703125,
+          109564.453125,
+          121220.3125,
+          117525.78125,
+          116206.640625
+        ]
+      },
+      "copyOverheadRatio": 1661.9185090443998
+    },
+    {
+      "runtime": "python",
+      "sizeClass": "large",
+      "targetBytes": 65536,
+      "encodedBytes": 65614,
+      "items": 337,
+      "reference": {
+        "medianNsPerHit": 70.72124481201172,
+        "minNsPerHit": 67.48161315917969,
+        "maxNsPerHit": 76.12953186035156,
+        "iterations": 524288,
+        "samplesNsPerHit": [
+          70.72124481201172,
+          70.00789642333984,
+          76.12953186035156,
+          72.38407135009766,
+          70.54119110107422,
+          71.16413116455078,
+          67.48161315917969
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 942143.75,
+        "minNsPerHit": 604478.125,
+        "maxNsPerHit": 969109.375,
+        "iterations": 32,
+        "samplesNsPerHit": [
+          942143.75,
+          955231.25,
+          953784.375,
+          969109.375,
+          805009.375,
+          604478.125,
+          638896.875
+        ]
+      },
+      "copyOverheadRatio": 13321.93391822171
+    },
+    {
+      "runtime": "node",
+      "sizeClass": "small",
+      "targetBytes": 1024,
+      "encodedBytes": 1207,
+      "items": 6,
+      "reference": {
+        "medianNsPerHit": 0.23612976074218944,
+        "minNsPerHit": 0.23069381713866954,
+        "maxNsPerHit": 0.29811859130859353,
+        "iterations": 1048576,
+        "samplesNsPerHit": [
+          0.23069381713866954,
+          0.23241043090820357,
+          0.23288726806640558,
+          0.23612976074218944,
+          0.2475738525390615,
+          0.2746582031250002,
+          0.29811859130859353
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 5007.28759765625,
+        "minNsPerHit": 4881.799316406247,
+        "maxNsPerHit": 5746.740722656251,
+        "iterations": 8192,
+        "samplesNsPerHit": [
+          4881.799316406247,
+          4911.425781249999,
+          4945.5078125,
+          5007.28759765625,
+          5072.5585937500055,
+          5371.228027343751,
+          5746.740722656251
+        ]
+      },
+      "copyOverheadRatio": 21205.660743133914
+    },
+    {
+      "runtime": "node",
+      "sizeClass": "medium",
+      "targetBytes": 8192,
+      "encodedBytes": 8375,
+      "items": 43,
+      "reference": {
+        "medianNsPerHit": 2.2219657897949308,
+        "minNsPerHit": 1.8730163574218737,
+        "maxNsPerHit": 2.9383659362792893,
+        "iterations": 1048576,
+        "samplesNsPerHit": [
+          1.8730163574218737,
+          2.0587921142577983,
+          2.1413803100586106,
+          2.2219657897949308,
+          2.4386405944824134,
+          2.559566497802729,
+          2.9383659362792893
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 29960.839843749975,
+        "minNsPerHit": 28737.207031250044,
+        "maxNsPerHit": 31715.820312499975,
+        "iterations": 1024,
+        "samplesNsPerHit": [
+          28737.207031250044,
+          28896.09375000002,
+          29485.644531250022,
+          29960.839843749975,
+          30496.777343750004,
+          30674.121093750007,
+          31715.820312499975
+        ]
+      },
+      "copyOverheadRatio": 13483.933902742541
+    },
+    {
+      "runtime": "node",
+      "sizeClass": "large",
+      "targetBytes": 65536,
+      "encodedBytes": 65614,
+      "items": 337,
+      "reference": {
+        "medianNsPerHit": 2.0060539245604896,
+        "minNsPerHit": 1.9738197326660267,
+        "maxNsPerHit": 2.0589828491210858,
+        "iterations": 1048576,
+        "samplesNsPerHit": [
+          1.9738197326660267,
+          2.0014762878418044,
+          2.003765106201147,
+          2.0060539245604896,
+          2.0181655883788445,
+          2.0415306091307874,
+          2.0589828491210858
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 337562.49999999977,
+        "minNsPerHit": 289349.21874999994,
+        "maxNsPerHit": 390046.09375000146,
+        "iterations": 128,
+        "samplesNsPerHit": [
+          289349.21874999994,
+          317232.81250000035,
+          333885.15625000093,
+          337562.49999999977,
+          372843.7500000012,
+          376179.6875000005,
+          390046.09375000146
+        ]
+      },
+      "copyOverheadRatio": 168271.89731400515
+    },
+    {
+      "runtime": "java",
+      "sizeClass": "small",
+      "targetBytes": 1024,
+      "encodedBytes": 1207,
+      "items": 6,
+      "reference": {
+        "medianNsPerHit": 0.4447336059661665,
+        "minNsPerHit": 0.32236908051940366,
+        "maxNsPerHit": 0.49401345308750155,
+        "jmhMeanNsPerHit": 0.4320561265136241,
+        "jmhErrorNsPerHit": 0.12468532189452709,
+        "samplesNsPerHit": [
+          0.32236908051940366,
+          0.4044347909355591,
+          0.44233148974434516,
+          0.4447336059661665,
+          0.4506036178327364,
+          0.46590684750965583,
+          0.49401345308750155
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 1194.976645435244,
+        "minNsPerHit": 714.5033231460343,
+        "maxNsPerHit": 1346.2461468800614,
+        "jmhMeanNsPerHit": 1130.9835356354,
+        "jmhErrorNsPerHit": 521.6047018728381,
+        "samplesNsPerHit": [
+          714.5033231460343,
+          919.0636950996461,
+          1169.7982960475133,
+          1194.976645435244,
+          1245.1497713920355,
+          1327.146871447264,
+          1346.2461468800614
+        ]
+      },
+      "copyOverheadRatio": 2686.9492869539367
+    },
+    {
+      "runtime": "java",
+      "sizeClass": "medium",
+      "targetBytes": 8192,
+      "encodedBytes": 8375,
+      "items": 43,
+      "reference": {
+        "medianNsPerHit": 0.43919968674483867,
+        "minNsPerHit": 0.32587376155728215,
+        "maxNsPerHit": 0.4760979430450497,
+        "jmhMeanNsPerHit": 0.42614638568723323,
+        "jmhErrorNsPerHit": 0.12285486265881726,
+        "samplesNsPerHit": [
+          0.32587376155728215,
+          0.37847106299133393,
+          0.4370826236108599,
+          0.43919968674483867,
+          0.4621687453238507,
+          0.464130876537417,
+          0.4760979430450497
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 8161.886206261025,
+        "minNsPerHit": 7195.76802142774,
+        "maxNsPerHit": 9641.273695022877,
+        "jmhMeanNsPerHit": 8330.492907552918,
+        "jmhErrorNsPerHit": 1979.7054979650961,
+        "samplesNsPerHit": [
+          7195.76802142774,
+          7527.755042385267,
+          7890.5772127339105,
+          8161.886206261025,
+          8926.78710346616,
+          8969.403071573457,
+          9641.273695022877
+        ]
+      },
+      "copyOverheadRatio": 18583.54286805953
+    },
+    {
+      "runtime": "java",
+      "sizeClass": "large",
+      "targetBytes": 65536,
+      "encodedBytes": 65614,
+      "items": 337,
+      "reference": {
+        "medianNsPerHit": 0.4603527935083964,
+        "minNsPerHit": 0.3958507945901543,
+        "maxNsPerHit": 0.4828579043935047,
+        "jmhMeanNsPerHit": 0.45416495408079616,
+        "jmhErrorNsPerHit": 0.0697653037611183,
+        "samplesNsPerHit": [
+          0.3958507945901543,
+          0.434823155810623,
+          0.45121981970289865,
+          0.4603527935083964,
+          0.47123321603975954,
+          0.4828169945202367,
+          0.4828579043935047
+        ]
+      },
+      "copy": {
+        "medianNsPerHit": 65338.38383838384,
+        "minNsPerHit": 41647.596606974555,
+        "maxNsPerHit": 72491.33489461358,
+        "jmhMeanNsPerHit": 58346.916517426216,
+        "jmhErrorNsPerHit": 31948.851283139476,
+        "samplesNsPerHit": [
+          41647.596606974555,
+          41959.98368900367,
+          46769.624830495704,
+          65338.38383838384,
+          69782.6243529147,
+          70438.86740959746,
+          72491.33489461358
+        ]
+      },
+      "copyOverheadRatio": 141931.11187711763
+    }
+  ]
+}

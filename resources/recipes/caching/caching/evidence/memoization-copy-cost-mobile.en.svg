@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="752" viewBox="0 0 390 752" role="img" aria-label="Defensive copies scale with result size">
+<title>Defensive copies scale with result size</title>
+<desc>Small multiples chart showing that defensive-copy hit cost grows as payload size grows in Python, JavaScript, and Java.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="14.0" y="24.0" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="750" fill="#172033" text-anchor="start">Defensive copies scale with result size</text>
+<text x="14.0" y="47.0" font-family="Inter, Arial, sans-serif" font-size="10.7" font-weight="400" fill="#5d6b82" text-anchor="start">Median wall time per memoized hit for deterministic</text>
+<text x="14.0" y="60.5" font-family="Inter, Arial, sans-serif" font-size="10.7" font-weight="400" fill="#5d6b82" text-anchor="start">JSON-like object graphs. Copy hit clones before</text>
+<text x="14.0" y="74.0" font-family="Inter, Arial, sans-serif" font-size="10.7" font-weight="400" fill="#5d6b82" text-anchor="start">returning; reference hit returns the cached object.</text>
+<rect x="14" y="84.5" width="11" height="11" rx="3" fill="#ea580c"/>
+<text x="30.0" y="94.5" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="start">copy hit</text>
+<rect x="100.8" y="84.5" width="11" height="11" rx="3" fill="#64748b"/>
+<text x="116.8" y="94.5" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5d6b82" text-anchor="start">reference hit</text>
+<rect x="14" y="112.5" width="362" height="172" rx="10" fill="#f8fafc"/>
+<text x="26.0" y="133.5" font-family="Inter, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#172033" text-anchor="start">Python · deepcopy</text>
+<line x1="56" y1="241.5" x2="362" y2="241.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="244.5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">0</text>
+<line x1="56" y1="217.8" x2="362" y2="217.8" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="220.8" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">250 µs</text>
+<line x1="56" y1="194.0" x2="362" y2="194.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="197.0" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">500 µs</text>
+<line x1="56" y1="170.2" x2="362" y2="170.2" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="173.2" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">750 µs</text>
+<line x1="56" y1="146.5" x2="362" y2="146.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="149.5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">1 ms</text>
+<text x="74.0" y="257.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1.2 KiB</text>
+<text x="209.0" y="257.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">8.2 KiB</text>
+<text x="344.0" y="257.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">64.1 KiB</text>
+<polyline points="74.0,241.5 209.0,241.5 344.0,241.5" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="241.5" r="4" fill="#64748b" data-reference-ns="69"/>
+<circle cx="209.0" cy="241.5" r="4" fill="#64748b" data-reference-ns="71"/>
+<circle cx="344.0" cy="241.5" r="4" fill="#64748b" data-reference-ns="71"/>
+<polyline points="74.0,239.6 209.0,230.3 344.0,152.0" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="239.6" r="4" fill="#ea580c" data-copy-ns="19979"/>
+<circle cx="209.0" cy="230.3" r="4" fill="#ea580c" data-copy-ns="117971"/>
+<circle cx="344.0" cy="152.0" r="4" fill="#ea580c" data-copy-ns="942144"/>
+<text x="74.0" y="231.6" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">20 µs</text>
+<text x="209.0" y="222.3" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">118 µs</text>
+<text x="344.0" y="150.5" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">942.1 µs</text>
+<rect x="14" y="302.5" width="362" height="172" rx="10" fill="#f8fafc"/>
+<text x="26.0" y="323.5" font-family="Inter, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#172033" text-anchor="start">JavaScript · structuredClone</text>
+<line x1="56" y1="431.5" x2="362" y2="431.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="434.5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">0</text>
+<line x1="56" y1="407.8" x2="362" y2="407.8" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="410.8" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">100 µs</text>
+<line x1="56" y1="384.0" x2="362" y2="384.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="387.0" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">200 µs</text>
+<line x1="56" y1="360.2" x2="362" y2="360.2" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="363.2" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">300 µs</text>
+<line x1="56" y1="336.5" x2="362" y2="336.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="339.5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">400 µs</text>
+<text x="74.0" y="447.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1.2 KiB</text>
+<text x="209.0" y="447.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">8.2 KiB</text>
+<text x="344.0" y="447.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">64.1 KiB</text>
+<polyline points="74.0,431.5 209.0,431.5 344.0,431.5" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="431.5" r="4" fill="#64748b" data-reference-ns="0"/>
+<circle cx="209.0" cy="431.5" r="4" fill="#64748b" data-reference-ns="2"/>
+<circle cx="344.0" cy="431.5" r="4" fill="#64748b" data-reference-ns="2"/>
+<polyline points="74.0,430.3 209.0,424.4 344.0,351.3" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="430.3" r="4" fill="#ea580c" data-copy-ns="5007"/>
+<circle cx="209.0" cy="424.4" r="4" fill="#ea580c" data-copy-ns="29961"/>
+<circle cx="344.0" cy="351.3" r="4" fill="#ea580c" data-copy-ns="337562"/>
+<text x="74.0" y="422.3" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">5 µs</text>
+<text x="209.0" y="416.4" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">30 µs</text>
+<text x="344.0" y="343.3" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">337.6 µs</text>
+<rect x="14" y="492.5" width="362" height="172" rx="10" fill="#f8fafc"/>
+<text x="26.0" y="513.5" font-family="Inter, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#172033" text-anchor="start">Java · object-graph copy</text>
+<line x1="56" y1="621.5" x2="362" y2="621.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="624.5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">0</text>
+<line x1="56" y1="597.8" x2="362" y2="597.8" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="600.8" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">20 µs</text>
+<line x1="56" y1="574.0" x2="362" y2="574.0" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="577.0" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">40 µs</text>
+<line x1="56" y1="550.2" x2="362" y2="550.2" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="553.2" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">60 µs</text>
+<line x1="56" y1="526.5" x2="362" y2="526.5" stroke="#d8e0ea" stroke-width="1"/>
+<text x="50.0" y="529.5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="400" fill="#5d6b82" text-anchor="end">80 µs</text>
+<text x="74.0" y="637.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">1.2 KiB</text>
+<text x="209.0" y="637.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">8.2 KiB</text>
+<text x="344.0" y="637.5" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="400" fill="#5d6b82" text-anchor="middle">64.1 KiB</text>
+<polyline points="74.0,621.5 209.0,621.5 344.0,621.5" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="621.5" r="4" fill="#64748b" data-reference-ns="0"/>
+<circle cx="209.0" cy="621.5" r="4" fill="#64748b" data-reference-ns="0"/>
+<circle cx="344.0" cy="621.5" r="4" fill="#64748b" data-reference-ns="0"/>
+<polyline points="74.0,620.1 209.0,611.8 344.0,543.9" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="620.1" r="4" fill="#ea580c" data-copy-ns="1195"/>
+<circle cx="209.0" cy="611.8" r="4" fill="#ea580c" data-copy-ns="8162"/>
+<circle cx="344.0" cy="543.9" r="4" fill="#ea580c" data-copy-ns="65338"/>
+<text x="74.0" y="612.1" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">1.2 µs</text>
+<text x="209.0" y="603.8" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">8.2 µs</text>
+<text x="344.0" y="535.9" font-family="Inter, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">65.3 µs</text>
+<text x="14.0" y="682.5" font-family="Inter, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#5d6b82" text-anchor="start">Source: evidence/copy-cost.json · measured 2027-01-02 ·</text>
+<text x="14.0" y="694.7" font-family="Inter, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#5d6b82" text-anchor="start">monotonic in-process timing, median of 7 samples. Java</text>
+<text x="14.0" y="706.9" font-family="Inter, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#5d6b82" text-anchor="start">used JMH 1.37. Independent y scale per panel: compare</text>
+<text x="14.0" y="719.1" font-family="Inter, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#5d6b82" text-anchor="start">growth within each runtime, not runtimes against each</text>
+<text x="14.0" y="731.3" font-family="Inter, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#5d6b82" text-anchor="start">other.</text>
+</svg>

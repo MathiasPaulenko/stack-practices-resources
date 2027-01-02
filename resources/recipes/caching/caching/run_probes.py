@@ -49,6 +49,7 @@ def run_java_example():
     classes = BUILD / "example-classes"
     compile_command = [
         "javac",
+        "-proc:none",
         "-cp",
         classpath,
         "-d",
@@ -78,6 +79,20 @@ def run_java_example():
         raise RuntimeError("java example failed; see evidence/java-example-output.txt")
 
 
+def run_java_copy_cost():
+    classpath_file = BUILD / "classpath.txt"
+    if not classpath_file.exists():
+        raise RuntimeError("Java classpath is missing; the probe compilation step must run first")
+    classpath = classpath_file.read_text(encoding="utf-8").strip()
+    command = [
+        "java",
+        "-cp",
+        str(ROOT / "target" / "classes") + os.pathsep + classpath,
+        "stackpractices.memoization.CopyCostBenchmark",
+    ]
+    run_command("java-copy-cost", command)
+
+
 def load_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -92,6 +107,10 @@ def main():
     run_command("python-example", [sys.executable, "examples/python_memoize_bounded.py"])
     run_command("node-example", ["node", "examples/js_memoize_bounded.mjs"])
     run_java_example()
+
+    run_command("python-copy-cost", [sys.executable, "benchmark_copy_cost.py"])
+    run_command("node-copy-cost", ["node", "benchmark_copy_cost.mjs"])
+    run_java_copy_cost()
 
     payloads = {
         "python": load_json(BUILD / "python-results.json"),
@@ -143,6 +162,67 @@ def main():
         writer.writeheader()
         for probe in probes:
             writer.writerow({key: probe[key] for key in writer.fieldnames})
+
+    copy_payloads = {
+        "python": load_json(BUILD / "python-copy-cost.json"),
+        "node": load_json(BUILD / "node-copy-cost.json"),
+        "java": load_json(BUILD / "java-copy-cost.json"),
+    }
+    copy_measurements = []
+    for runtime in ("python", "node", "java"):
+        copy_measurements.extend(copy_payloads[runtime]["measurements"])
+
+    copy_data = {
+        "methodology": {
+            "measuredAt": measured_at,
+            "timer": "monotonic in-process timing; median of 7 samples; Python and Node use adaptive iteration batches; Java uses JMH 1.37 with 3 warmup iterations and 7 measurement iterations",
+            "payloads": "deterministic JSON-like object graphs targeting 1024, 8192, and 65536 encoded bytes",
+            "python": copy_payloads["python"]["environment"],
+            "node": copy_payloads["node"]["environment"],
+            "java": copy_payloads["java"]["environment"],
+        },
+        "measurements": copy_measurements,
+    }
+    if len(copy_measurements) != 9:
+        raise RuntimeError(f"copy-cost matrix should contain 9 measurements, got {len(copy_measurements)}")
+    invalid_copy_rows = [
+        (row["runtime"], row["sizeClass"])
+        for row in copy_measurements
+        if row["copy"]["medianNsPerHit"] <= row["reference"]["medianNsPerHit"]
+    ]
+    if invalid_copy_rows:
+        raise RuntimeError("copy-cost medians do not exceed reference medians: " + repr(invalid_copy_rows))
+
+    (EVIDENCE / "copy-cost.json").write_text(json.dumps(copy_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with (EVIDENCE / "copy-cost.csv").open("w", encoding="utf-8", newline="") as handle:
+        fieldnames = [
+            "runtime",
+            "sizeClass",
+            "targetBytes",
+            "encodedBytes",
+            "items",
+            "referenceMedianNsPerHit",
+            "copyMedianNsPerHit",
+            "copyOverheadRatio",
+        ]
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in copy_measurements:
+            writer.writerow(
+                {
+                    "runtime": row["runtime"],
+                    "sizeClass": row["sizeClass"],
+                    "targetBytes": row["targetBytes"],
+                    "encodedBytes": row["encodedBytes"],
+                    "items": row["items"],
+                    "referenceMedianNsPerHit": row["reference"]["medianNsPerHit"],
+                    "copyMedianNsPerHit": row["copy"]["medianNsPerHit"],
+                    "copyOverheadRatio": row["copyOverheadRatio"],
+                }
+            )
+
+    run_command("render-copy-cost", [sys.executable, "render_copy_cost_svgs.py"])
+    print(f"copyCostMeasurements={len(copy_measurements)}")
 
     failed = [probe["id"] for probe in probes if not probe["pass"]]
     print(f"probes={len(probes)} failed={len(failed)} measuredAt={measured_at}")
