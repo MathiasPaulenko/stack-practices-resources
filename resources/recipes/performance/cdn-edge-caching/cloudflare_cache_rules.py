@@ -96,13 +96,19 @@ def ensure_rules(
         if not ruleset_id:
             raise RuntimeError("entrypoint response did not include a ruleset id")
         existing_by_ref = {rule.get("ref"): rule for rule in result.get("rules", []) if rule.get("ref")}
-        for desired in rules:
+        for rule_index, desired in enumerate(rules):
             existing = existing_by_ref.get(desired["ref"])
             path = f"zones/{zone_id}/rulesets/{ruleset_id}/rules"
             if existing is None:
+                payload = desired
+                for later_rule in rules[rule_index + 1:]:
+                    later_existing = existing_by_ref.get(later_rule["ref"])
+                    if later_existing is not None:
+                        payload = dict(desired, position={"before": later_existing["id"]})
+                        break
                 operations.append({"decision": "create_rule", "method": "POST", "path": path, "ref": desired["ref"]})
                 if apply:
-                    write_status, write_body = client.request("POST", path, desired)
+                    write_status, write_body = client.request("POST", path, payload)
                     if write_status >= 300 or not write_body.get("success", False):
                         raise api_error(write_status, write_body, f"create rule {desired['ref']}")
             elif canonical_rule(existing) != canonical_rule(desired):
@@ -114,6 +120,27 @@ def ensure_rules(
                         raise api_error(write_status, write_body, f"update rule {desired['ref']}")
             else:
                 operations.append({"decision": "unchanged", "method": None, "path": None, "ref": desired["ref"]})
+
+        ordered_refs = [rule.get("ref") for rule in result.get("rules", []) if rule.get("ref")]
+        for index in range(len(rules) - 1):
+            before_ref = rules[index]["ref"]
+            after_ref = rules[index + 1]["ref"]
+            if before_ref not in ordered_refs or after_ref not in ordered_refs:
+                continue
+            if ordered_refs.index(before_ref) < ordered_refs.index(after_ref):
+                continue
+
+            moving_rule = existing_by_ref[after_ref]
+            anchor_rule = existing_by_ref[before_ref]
+            rule_path = f"zones/{zone_id}/rulesets/{ruleset_id}/rules/{moving_rule['id']}"
+            payload = {"position": {"after": anchor_rule["id"]}}
+            operations.append({"decision": "reorder_rule", "method": "PATCH", "path": rule_path, "ref": after_ref})
+            if apply:
+                write_status, write_body = client.request("PATCH", rule_path, payload)
+                if write_status >= 300 or not write_body.get("success", False):
+                    raise api_error(write_status, write_body, f"reorder rule {after_ref}")
+            ordered_refs.remove(after_ref)
+            ordered_refs.insert(ordered_refs.index(before_ref) + 1, after_ref)
     else:
         raise api_error(status, body, "read cache-rules entrypoint")
 

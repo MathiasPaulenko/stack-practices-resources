@@ -90,6 +90,32 @@ def test_missing_entrypoint_creates_one_ruleset_in_rule_order():
     assert [rule["ref"] for rule in payload["rules"]] == [rule["ref"] for rule in rules]
 
 
+def test_missing_earlier_rule_is_inserted_before_existing_bypass():
+    desired = load_rules(ROOT / "cloudflare-rules.json")
+    existing = [dict(desired[1], id="server-bypass")]
+    result, transport, _ = run_fixture(apply=True, existing_rules=existing)
+
+    assert [operation["decision"] for operation in result["operations"]] == ["create_rule", "unchanged"]
+    write = transport.writes[0]
+    assert write["method"] == "POST"
+    assert write["payload"]["ref"] == desired[0]["ref"]
+    assert write["payload"]["position"] == {"before": "server-bypass"}
+    assert [rule.get("ref") for rule in transport.existing_rules] == [desired[0]["ref"], desired[1]["ref"]]
+
+
+def test_reversed_matching_rules_are_reordered_so_bypass_stays_last():
+    desired = load_rules(ROOT / "cloudflare-rules.json")
+    existing = [dict(desired[1], id="server-bypass"), dict(desired[0], id="server-static")]
+    result, transport, _ = run_fixture(apply=True, existing_rules=existing)
+
+    assert any(operation["decision"] == "reorder_rule" for operation in result["operations"])
+    write = transport.writes[-1]
+    assert write["method"] == "PATCH"
+    assert write["path"].endswith("/rules/server-bypass")
+    assert write["payload"] == {"position": {"after": "server-static"}}
+    assert [rule.get("ref") for rule in transport.existing_rules] == [desired[0]["ref"], desired[1]["ref"]]
+
+
 def test_canonical_rule_ignores_server_generated_id():
     desired = load_rules(ROOT / "cloudflare-rules.json")[0]
     assert canonical_rule(dict(desired, id="server-id", last_updated="2027-01-02")) == canonical_rule(desired)

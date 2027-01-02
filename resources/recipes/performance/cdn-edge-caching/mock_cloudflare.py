@@ -70,16 +70,49 @@ class RecordingCloudflareTransport:
 
         if method == "POST" and path.endswith("/rules"):
             stored = dict(payload)
+            position = stored.pop("position", None)
             stored.setdefault("id", f"server-{stored.get('ref', len(self.existing_rules))}")
-            self.existing_rules.append(stored)
+            insert_at = len(self.existing_rules)
+            if position:
+                if "before" in position:
+                    anchor = position["before"]
+                    insert_at = 0 if anchor == "" else next(
+                        i for i, rule in enumerate(self.existing_rules) if rule.get("id") == anchor
+                    )
+                elif "after" in position:
+                    anchor = position["after"]
+                    insert_at = len(self.existing_rules) if anchor == "" else next(
+                        i + 1 for i, rule in enumerate(self.existing_rules) if rule.get("id") == anchor
+                    )
+                else:
+                    insert_at = position["index"] - 1
+            self.existing_rules.insert(insert_at, stored)
             return FakeResponse({"success": True, "result": {"id": stored["id"]}})
 
         if method == "PATCH" and "/rules/" in path:
             rule_id = path.rsplit("/", 1)[-1]
             for index, existing in enumerate(self.existing_rules):
-                if existing.get("id") == rule_id:
+                if existing.get("id") != rule_id:
+                    continue
+                if set(payload or {}) == {"position"}:
+                    moved = self.existing_rules.pop(index)
+                    position = payload["position"]
+                    if "after" in position:
+                        anchor = position["after"]
+                        insert_at = len(self.existing_rules) if anchor == "" else next(
+                            i + 1 for i, rule in enumerate(self.existing_rules) if rule.get("id") == anchor
+                        )
+                    elif "before" in position:
+                        anchor = position["before"]
+                        insert_at = 0 if anchor == "" else next(
+                            i for i, rule in enumerate(self.existing_rules) if rule.get("id") == anchor
+                        )
+                    else:
+                        insert_at = position["index"] - 1
+                    self.existing_rules.insert(insert_at, moved)
+                else:
                     self.existing_rules[index] = dict(payload, id=rule_id)
-                    return FakeResponse({"success": True, "result": {"id": rule_id}})
+                return FakeResponse({"success": True, "result": {"id": rule_id}})
             return FakeResponse({"success": False, "errors": [{"message": "rule not found"}]}, 404)
 
         if method in {"POST", "PATCH"}:
