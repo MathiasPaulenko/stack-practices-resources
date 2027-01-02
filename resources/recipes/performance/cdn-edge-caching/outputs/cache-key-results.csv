@@ -1,0 +1,6 @@
+policy,requests,cache_entries,origin_fetches,cache_hits,hit_ratio,largest_entry_reuse
+raw-query+cookie,50000,20890,20890,29110,0.5822,4188
+raw-query,50000,10293,10293,39707,0.79414,6968
+sorted-query,50000,10131,10131,39869,0.79738,6968
+strip-tracking,50000,475,475,49525,0.9905,9358
+ignore-all-query,50000,240,240,49760,0.9952,10053

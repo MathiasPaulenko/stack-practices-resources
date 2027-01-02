@@ -1,0 +1,50 @@
+{
+  "methodology": {
+    "asset_count": 240,
+    "model": "single logical edge cache with no eviction; each first-seen cache key causes one origin fetch",
+    "requests": 50000,
+    "seed": 20270102
+  },
+  "results": {
+    "ignore-all-query": {
+      "cache_entries": 240,
+      "cache_hits": 49760,
+      "hit_ratio": 0.9952,
+      "largest_entry_reuse": 10053,
+      "origin_fetches": 240,
+      "requests": 50000
+    },
+    "raw-query": {
+      "cache_entries": 10293,
+      "cache_hits": 39707,
+      "hit_ratio": 0.79414,
+      "largest_entry_reuse": 6968,
+      "origin_fetches": 10293,
+      "requests": 50000
+    },
+    "raw-query+cookie": {
+      "cache_entries": 20890,
+      "cache_hits": 29110,
+      "hit_ratio": 0.5822,
+      "largest_entry_reuse": 4188,
+      "origin_fetches": 20890,
+      "requests": 50000
+    },
+    "sorted-query": {
+      "cache_entries": 10131,
+      "cache_hits": 39869,
+      "hit_ratio": 0.79738,
+      "largest_entry_reuse": 6968,
+      "origin_fetches": 10131,
+      "requests": 50000
+    },
+    "strip-tracking": {
+      "cache_entries": 475,
+      "cache_hits": 49525,
+      "hit_ratio": 0.9905,
+      "largest_entry_reuse": 9358,
+      "origin_fetches": 475,
+      "requests": 50000
+    }
+  }
+}

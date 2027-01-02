@@ -1,8 +1,8 @@
 {
-  "title": "CDN Edge Caching — Companion Code",
-  "title_es": "CDN Edge Caching — Código complementario",
-  "description": "Multi-provider CDN caching configuration: Cloudflare cache rules via the Ruleset API, an AWS CloudFront Terraform module with a minimal cache key, Fastly VCL with surrogate keys, and purge scripts for all three.",
-  "description_es": "Configuración de caché CDN multi-proveedor: cache rules de Cloudflare vía la Ruleset API, un módulo Terraform de AWS CloudFront con clave de caché mínima, VCL de Fastly con surrogate keys y scripts de purga para los tres.",
+  "title": "CDN Edge Caching — Companion Files",
+  "title_es": "CDN Edge Caching — Archivos complementarios",
+  "description": "Verified Cloudflare cache-rules deployment, private CloudFront Terraform, Fastly VCL tests, cache-key measurements, probes, and canonical outputs.",
+  "description_es": "Despliegue verificado de cache rules de Cloudflare, Terraform privado para CloudFront, tests de VCL de Fastly, mediciones de cache keys, probes y salidas canónicas.",
   "type": "recipes",
   "topic": "performance",
   "slug": "cdn-edge-caching",
@@ -19,15 +19,60 @@
     "fastly",
     "terraform",
     "vcl",
-    "cache-invalidation",
+    "cache-key",
     "performance"
   ],
   "files": [
+    "cloudflare-rules.json",
+    "cloudflare_cache_rules.py",
+    "mock_cloudflare.py",
     "cloudfront.tf",
-    "cloudflare-cache-rules.sh",
     "fastly.vcl",
+    "fastly.test.vcl",
     "purge.sh",
+    "cache_key_lab.py",
+    "edge_simulator.py",
+    "make_charts.py",
+    "validate_provider_artifacts.py",
+    "run_all.py",
+    "requirements.txt",
+    "pytest.ini",
+    "tests/test_cache_key_lab.py",
+    "tests/test_cloudflare_cache_rules.py",
+    "tests/test_edge_simulator.py",
+    "tests/test_make_charts.py",
+    "outputs/cache-key-results.json",
+    "outputs/cache-key-results.csv",
+    "outputs/cloudflare-fixture-diff.json",
+    "outputs/probe-transcript.txt",
+    "outputs/validation.txt",
+    "outputs/run-log.txt",
+    "outputs/charts/cache-key-impact-en.svg",
+    "outputs/charts/cache-key-impact-en-mobile.svg",
+    "outputs/charts/cache-key-impact-es.svg",
+    "outputs/charts/cache-key-impact-es-mobile.svg",
     "README.md",
     "README.es.md"
-  ]
+  ],
+  "methodology": {
+    "measured_at": "2027-01-02",
+    "python": "3.15.2",
+    "platform": "Windows",
+    "command": "python run_all.py",
+    "network": "local only for probes; Docker image/provider downloads only during validation; no cloud resources created",
+    "versions": {
+      "pytest": "8.3.5",
+      "matplotlib": "3.11.2",
+      "terraform": "1.17.3",
+      "terraform-aws-provider": "6.75.0",
+      "falco": "2.3.0",
+      "shellcheck": "0.12.0"
+    },
+    "cache_key_model": {
+      "seed": 20270102,
+      "requests": 50000,
+      "asset_count": 240,
+      "scope": "analytical cache-key policies, not vendor internals"
+    }
+  }
 }

@@ -1,0 +1,45 @@
+> GET /assets/app.v1.js
+< 200 OK
+< x-cache: MISS
+< age: 0
+< body-bytes: 25
+
+> GET /assets/app.v1.js
+< 200 OK
+< x-cache: HIT
+< age: 1
+< body-bytes: 25
+
+> GET /assets/app.v1.js?utm_source=newsletter&utm_medium=email
+< 200 OK
+< x-cache: HIT
+< age: 2
+< body-bytes: 25
+
+> GET /assets/app.v1.js?utm_medium=email&utm_source=newsletter
+< 200 OK
+< x-cache: HIT
+< age: 3
+< body-bytes: 25
+
+> GET /assets/app.v1.js cookie=session=abc123
+< 200 OK
+< x-cache: BYPASS
+< age: 0
+< body-bytes: 25
+
+> GET /assets/app.v2.js
+< 200 OK
+< x-cache: MISS
+< age: 0
+< body-bytes: 25
+
+> GET /assets/app.v2.js
+< 200 OK
+< x-cache: HIT
+< age: 1
+< body-bytes: 25
+
+# origin-fetches: 3
+# origin-paths: /assets/app.v1.js, /assets/app.v1.js, /assets/app.v2.js
+# toy-edge-key: path only; query strings are safe to ignore here because filenames carry immutable versions

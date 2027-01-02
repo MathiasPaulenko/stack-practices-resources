@@ -1,0 +1,41 @@
+[
+  {
+    "ref": "stackp_static_assets_v1",
+    "description": "Cache immutable static assets and ignore tracking query strings",
+    "expression": "(lower(http.request.uri.path.extension) in {\"css\" \"js\" \"png\" \"jpg\" \"jpeg\" \"webp\" \"avif\" \"svg\" \"woff2\"} and not starts_with(http.request.uri.path, \"/account/\") and not starts_with(http.request.uri.path, \"/api/private/\"))",
+    "action": "set_cache_settings",
+    "action_parameters": {
+      "cache": true,
+      "edge_ttl": {
+        "mode": "override_origin",
+        "default": 2592000
+      },
+      "browser_ttl": {
+        "mode": "override_origin",
+        "default": 2592000
+      },
+      "cache_key": {
+        "ignore_query_strings_order": true,
+        "cache_deception_armor": true,
+        "custom_key": {
+          "query_string": {
+            "exclude": {
+              "all": true
+            }
+          }
+        }
+      }
+    },
+    "enabled": true
+  },
+  {
+    "ref": "stackp_bypass_private_v1",
+    "description": "Bypass private paths and authenticated requests",
+    "expression": "(starts_with(http.request.uri.path, \"/account/\") or starts_with(http.request.uri.path, \"/api/private/\") or http.cookie contains \"session=\" or http.cookie contains \"auth=\" or any(lower(http.request.headers.names[*])[*] eq \"authorization\"))",
+    "action": "set_cache_settings",
+    "action_parameters": {
+      "cache": false
+    },
+    "enabled": true
+  }
+]

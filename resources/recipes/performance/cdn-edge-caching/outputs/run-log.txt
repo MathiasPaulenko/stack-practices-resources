@@ -1,0 +1,180 @@
+CDN edge caching companion run log
+
+## cache-key simulation
+$ python cache_key_lab.py
+raw-query+cookie: entries=20890 hits=29110 hit_ratio=58.2200%
+raw-query: entries=10293 hits=39707 hit_ratio=79.4140%
+sorted-query: entries=10131 hits=39869 hit_ratio=79.7380%
+strip-tracking: entries=475 hits=49525 hit_ratio=99.0500%
+ignore-all-query: entries=240 hits=49760 hit_ratio=99.5200%
+
+## local edge probe
+$ python edge_simulator.py
+> GET /assets/app.v1.js
+< 200 OK
+< x-cache: MISS
+< age: 0
+< body-bytes: 25
+
+> GET /assets/app.v1.js
+< 200 OK
+< x-cache: HIT
+< age: 1
+< body-bytes: 25
+
+> GET /assets/app.v1.js?utm_source=newsletter&utm_medium=email
+< 200 OK
+< x-cache: HIT
+< age: 2
+< body-bytes: 25
+
+> GET /assets/app.v1.js?utm_medium=email&utm_source=newsletter
+< 200 OK
+< x-cache: HIT
+< age: 3
+< body-bytes: 25
+
+> GET /assets/app.v1.js cookie=session=abc123
+< 200 OK
+< x-cache: BYPASS
+< age: 0
+< body-bytes: 25
+
+> GET /assets/app.v2.js
+< 200 OK
+< x-cache: MISS
+< age: 0
+< body-bytes: 25
+
+> GET /assets/app.v2.js
+< 200 OK
+< x-cache: HIT
+< age: 1
+< body-bytes: 25
+
+# origin-fetches: 3
+# origin-paths: /assets/app.v1.js, /assets/app.v1.js, /assets/app.v2.js
+# toy-edge-key: path only; query strings are safe to ignore here because filenames carry immutable versions
+
+## Cloudflare no-clobber fixture
+$ python run_all.py internal fixture writer
+{
+  "after_rule_refs": [
+    "customer_existing_cache_rule",
+    "stackp_static_assets_v1",
+    "stackp_bypass_private_v1"
+  ],
+  "before_rule_refs": [
+    "customer_existing_cache_rule"
+  ],
+  "operations": [
+    {
+      "decision": "create_rule",
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules",
+      "ref": "stackp_static_assets_v1"
+    },
+    {
+      "decision": "create_rule",
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules",
+      "ref": "stackp_bypass_private_v1"
+    }
+  ],
+  "preexisting_rule_preserved": true,
+  "preexisting_rule_resubmitted": false,
+  "request_sequence": [
+    {
+      "method": "GET",
+      "path": "zones/zone-fixture/rulesets/phases/http_request_cache_settings/entrypoint"
+    },
+    {
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules"
+    },
+    {
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules"
+    }
+  ],
+  "rule_refs_in_order": [
+    "stackp_static_assets_v1",
+    "stackp_bypass_private_v1"
+  ],
+  "scenario": "existing cache-rules entrypoint contains one unrelated customer rule",
+  "whole_ruleset_put_used": false
+}
+
+## chart generation
+$ python make_charts.py
+cache-key-impact-en-mobile.svg
+cache-key-impact-en.svg
+cache-key-impact-es-mobile.svg
+cache-key-impact-es.svg
+
+## unit and integration tests
+$ python -m pytest tests -q
+................                                                         [100%]
+16 passed in 1.22s
+
+## Terraform and Fastly validation
+$ python validate_provider_artifacts.py
+CDN edge-cache artifact validation
+
+date: 2027-01-02
+
+python: 3.15.2
+
+scope: syntax/provider validation only; no cloud resources were created
+
+## Terraform
+
+$ docker run --rm hashicorp/terraform:1.17.3 version
+
+Terraform v1.17.3
+on linux_amd64
+
+$ terraform fmt -check -diff && terraform init -backend=false -input=false && terraform validate
+
+Success! The configuration is valid.
+
+## Fastly VCL
+
+$ falco --version
+
+v2.3.0
+
+$ falco lint -v fastly.vcl
+
+🔥 0 errors, ❗ 0 warnings, 🔈 0 recommendations.
+VCL looks great ✨
+
+$ falco test -I . fastly.vcl
+
+Running tests... Done.
+ PASS  /work/fastly.test.vcl
+  ✓ [VCL_RECV] non-idempotent methods bypass the cache (1ms)
+  ✓ [VCL_RECV] session cookies bypass the cache (2ms)
+  ✓ [VCL_RECV] anonymous GET requests can use the cache (0ms)
+  ✓ [VCL_FETCH] immutable static assets receive one-year TTL and purge key (1ms)
+  ✓ [VCL_FETCH] upstream Age is subtracted from an explicit asset TTL (0ms)
+  ✓ [VCL_FETCH] existing surrogate keys are preserved without duplication (0ms)
+  ✓ [VCL_FETCH] Set-Cookie responses are never stored (0ms)
+  ✓ [VCL_FETCH] private cache-control responses are never stored (0ms)
+  ✓ [VCL_FETCH] responses without freshness headers receive a short fallback TTL (0ms)
+9 passed, 0 failed, 0 skipped, 9 total, 15 assertions
+
+## Shell scripts
+
+$ shellcheck --version
+
+ShellCheck - shell script analysis tool
+version: 0.12.0
+license: GNU General Public License, version 3
+website: https://www.shellcheck.net
+
+$ shellcheck purge.sh
+
+purge.sh: no findings
+
+all steps passed

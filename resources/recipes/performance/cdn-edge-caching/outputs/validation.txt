@@ -1,0 +1,57 @@
+CDN edge-cache artifact validation
+
+date: 2027-01-02
+
+python: 3.15.2
+
+scope: syntax/provider validation only; no cloud resources were created
+
+## Terraform
+
+$ docker run --rm hashicorp/terraform:1.17.3 version
+
+Terraform v1.17.3
+on linux_amd64
+
+$ terraform fmt -check -diff && terraform init -backend=false -input=false && terraform validate
+
+Success! The configuration is valid.
+
+## Fastly VCL
+
+$ falco --version
+
+v2.3.0
+
+$ falco lint -v fastly.vcl
+
+🔥 0 errors, ❗ 0 warnings, 🔈 0 recommendations.
+VCL looks great ✨
+
+$ falco test -I . fastly.vcl
+
+Running tests... Done.
+ PASS  /work/fastly.test.vcl
+  ✓ [VCL_RECV] non-idempotent methods bypass the cache (1ms)
+  ✓ [VCL_RECV] session cookies bypass the cache (2ms)
+  ✓ [VCL_RECV] anonymous GET requests can use the cache (0ms)
+  ✓ [VCL_FETCH] immutable static assets receive one-year TTL and purge key (1ms)
+  ✓ [VCL_FETCH] upstream Age is subtracted from an explicit asset TTL (0ms)
+  ✓ [VCL_FETCH] existing surrogate keys are preserved without duplication (0ms)
+  ✓ [VCL_FETCH] Set-Cookie responses are never stored (0ms)
+  ✓ [VCL_FETCH] private cache-control responses are never stored (0ms)
+  ✓ [VCL_FETCH] responses without freshness headers receive a short fallback TTL (0ms)
+9 passed, 0 failed, 0 skipped, 9 total, 15 assertions
+
+## Shell scripts
+
+$ shellcheck --version
+
+ShellCheck - shell script analysis tool
+version: 0.12.0
+license: GNU General Public License, version 3
+website: https://www.shellcheck.net
+
+$ shellcheck purge.sh
+
+purge.sh: no findings

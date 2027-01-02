@@ -1,0 +1,46 @@
+{
+  "after_rule_refs": [
+    "customer_existing_cache_rule",
+    "stackp_static_assets_v1",
+    "stackp_bypass_private_v1"
+  ],
+  "before_rule_refs": [
+    "customer_existing_cache_rule"
+  ],
+  "operations": [
+    {
+      "decision": "create_rule",
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules",
+      "ref": "stackp_static_assets_v1"
+    },
+    {
+      "decision": "create_rule",
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules",
+      "ref": "stackp_bypass_private_v1"
+    }
+  ],
+  "preexisting_rule_preserved": true,
+  "preexisting_rule_resubmitted": false,
+  "request_sequence": [
+    {
+      "method": "GET",
+      "path": "zones/zone-fixture/rulesets/phases/http_request_cache_settings/entrypoint"
+    },
+    {
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules"
+    },
+    {
+      "method": "POST",
+      "path": "zones/zone-fixture/rulesets/cache-entrypoint-ruleset/rules"
+    }
+  ],
+  "rule_refs_in_order": [
+    "stackp_static_assets_v1",
+    "stackp_bypass_private_v1"
+  ],
+  "scenario": "existing cache-rules entrypoint contains one unrelated customer rule",
+  "whole_ruleset_put_used": false
+}
