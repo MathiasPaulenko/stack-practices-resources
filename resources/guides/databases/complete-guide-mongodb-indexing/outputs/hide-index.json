@@ -1,0 +1,120 @@
+{
+  "indexName": "status_lookup",
+  "filter": {
+    "status": "suspended"
+  },
+  "beforeHide": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "stagePath": "FETCH -> IXSCAN",
+    "indexNames": [
+      "status_lookup"
+    ],
+    "namespace": "stackp_index_lab.lab_hide_users",
+    "hasFetch": true,
+    "executionStats": {
+      "nReturned": 2200,
+      "totalKeysExamined": 2200,
+      "totalDocsExamined": 2200,
+      "executionTimeMillis": 1
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "status": 1
+        },
+        "indexName": "status_lookup",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "status": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "status": [
+            "[\"suspended\", \"suspended\"]"
+          ]
+        }
+      }
+    },
+    "usedIndex": true
+  },
+  "whileHidden": {
+    "stages": [
+      "COLLSCAN"
+    ],
+    "stagePath": "COLLSCAN",
+    "indexNames": [],
+    "namespace": "stackp_index_lab.lab_hide_users",
+    "hasFetch": false,
+    "executionStats": {
+      "nReturned": 2200,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionTimeMillis": 1
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "status": {
+          "$eq": "suspended"
+        }
+      },
+      "direction": "forward"
+    },
+    "usedIndex": false
+  },
+  "afterUnhide": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "stagePath": "FETCH -> IXSCAN",
+    "indexNames": [
+      "status_lookup"
+    ],
+    "namespace": "stackp_index_lab.lab_hide_users",
+    "hasFetch": true,
+    "executionStats": {
+      "nReturned": 2200,
+      "totalKeysExamined": 2200,
+      "totalDocsExamined": 2200,
+      "executionTimeMillis": 1
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "status": 1
+        },
+        "indexName": "status_lookup",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "status": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "status": [
+            "[\"suspended\", \"suspended\"]"
+          ]
+        }
+      }
+    },
+    "usedIndex": true
+  }
+}

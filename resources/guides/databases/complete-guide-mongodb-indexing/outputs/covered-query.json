@@ -1,0 +1,141 @@
+{
+  "indexName": "covered_status_email_lastlogin",
+  "indexKeys": {
+    "status": 1,
+    "email": 1,
+    "lastLogin": -1
+  },
+  "filter": {
+    "status": "active"
+  },
+  "withoutId": {
+    "stages": [
+      "PROJECTION_COVERED",
+      "IXSCAN"
+    ],
+    "stagePath": "PROJECTION_COVERED -> IXSCAN",
+    "indexNames": [
+      "covered_status_email_lastlogin"
+    ],
+    "namespace": "stackp_index_lab.lab_covered_users",
+    "hasFetch": false,
+    "executionStats": {
+      "nReturned": 4500,
+      "totalKeysExamined": 4500,
+      "totalDocsExamined": 0,
+      "executionTimeMillis": 1
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_COVERED",
+      "transformBy": {
+        "email": 1,
+        "lastLogin": 1,
+        "_id": 0
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "status": 1,
+          "email": 1,
+          "lastLogin": -1
+        },
+        "indexName": "covered_status_email_lastlogin",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "status": [],
+          "email": [],
+          "lastLogin": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "status": [
+            "[\"active\", \"active\"]"
+          ],
+          "email": [
+            "[MinKey, MaxKey]"
+          ],
+          "lastLogin": [
+            "[MaxKey, MinKey]"
+          ]
+        }
+      }
+    },
+    "projection": {
+      "email": 1,
+      "lastLogin": 1,
+      "_id": 0
+    }
+  },
+  "withId": {
+    "stages": [
+      "PROJECTION_SIMPLE",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "stagePath": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+    "indexNames": [
+      "covered_status_email_lastlogin"
+    ],
+    "namespace": "stackp_index_lab.lab_covered_users",
+    "hasFetch": true,
+    "executionStats": {
+      "nReturned": 4500,
+      "totalKeysExamined": 4500,
+      "totalDocsExamined": 4500,
+      "executionTimeMillis": 3
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "email": 1,
+        "lastLogin": 1,
+        "_id": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "status": 1,
+            "email": 1,
+            "lastLogin": -1
+          },
+          "indexName": "covered_status_email_lastlogin",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "status": [],
+            "email": [],
+            "lastLogin": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "status": [
+              "[\"active\", \"active\"]"
+            ],
+            "email": [
+              "[MinKey, MaxKey]"
+            ],
+            "lastLogin": [
+              "[MaxKey, MinKey]"
+            ]
+          }
+        }
+      }
+    },
+    "projection": {
+      "email": 1,
+      "lastLogin": 1,
+      "_id": 1
+    }
+  }
+}

@@ -1,0 +1,13 @@
+MongoDB 8.0.40 · operational checks · measured 2027-01-02
+multikey array index
+tags query                    FETCH -> IXSCAN
+isMultikey                    true
+
+compound multikey violation
+error code                    171
+error                         cannot index parallel arrays [categories] [tags], full error: {'index': 0, 'code': 171, 'errmsg': 'cannot index parallel arrays [categories] [tags]'}
+
+hidden index rehearsal
+before hide                   FETCH -> IXSCAN
+while hidden                  COLLSCAN
+after unhide                  FETCH -> IXSCAN

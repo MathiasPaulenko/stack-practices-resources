@@ -1,0 +1,83 @@
+{
+  "indexName": "partial_active_email",
+  "partialFilterExpression": {
+    "status": "active"
+  },
+  "guaranteed": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "stagePath": "FETCH -> IXSCAN",
+    "indexNames": [
+      "partial_active_email"
+    ],
+    "namespace": "stackp_index_lab.lab_partial_users",
+    "hasFetch": true,
+    "executionStats": {
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionTimeMillis": 0
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "email": 1
+        },
+        "indexName": "partial_active_email",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "email": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": true,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "email": [
+            "[\"user0@example.test\", \"user0@example.test\"]"
+          ]
+        }
+      }
+    },
+    "filter": {
+      "status": "active",
+      "email": "user0@example.test"
+    },
+    "usedPartialIndex": true
+  },
+  "notGuaranteed": {
+    "stages": [
+      "COLLSCAN"
+    ],
+    "stagePath": "COLLSCAN",
+    "indexNames": [],
+    "namespace": "stackp_index_lab.lab_partial_users",
+    "hasFetch": false,
+    "executionStats": {
+      "nReturned": 1,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 30000,
+      "executionTimeMillis": 5
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "email": {
+          "$eq": "user0@example.test"
+        }
+      },
+      "direction": "forward"
+    },
+    "filter": {
+      "email": "user0@example.test"
+    },
+    "usedPartialIndex": false
+  }
+}

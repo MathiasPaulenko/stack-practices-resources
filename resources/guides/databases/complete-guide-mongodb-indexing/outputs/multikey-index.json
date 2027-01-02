@@ -1,0 +1,59 @@
+{
+  "singleArrayIndex": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "stagePath": "FETCH -> IXSCAN",
+    "indexNames": [
+      "tags_multikey"
+    ],
+    "namespace": "stackp_index_lab.lab_multikey_products",
+    "hasFetch": true,
+    "executionStats": {
+      "nReturned": 2500,
+      "totalKeysExamined": 2500,
+      "totalDocsExamined": 2500,
+      "executionTimeMillis": 1
+    },
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "tags": 1
+        },
+        "indexName": "tags_multikey",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "tags": [
+            "tags"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "tags": [
+            "[\"searchable\", \"searchable\"]"
+          ]
+        }
+      }
+    },
+    "indexName": "tags_multikey",
+    "filter": {
+      "tags": "searchable"
+    },
+    "usedIndex": true,
+    "isMultikey": true
+  },
+  "compoundIndexName": "compound_tags_categories",
+  "compoundViolation": {
+    "ok": false,
+    "errorCode": 171,
+    "errmsg": "cannot index parallel arrays [categories] [tags], full error: {'index': 0, 'code': 171, 'errmsg': 'cannot index parallel arrays [categories] [tags]'}"
+  }
+}

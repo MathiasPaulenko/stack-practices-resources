@@ -1,0 +1,11 @@
+container=stackp-index-lab-303487c4ac
+mongoImage=mongo:8.0
+mongoServer=8.0.40
+dockerServer=29.10.1
+esr=no_index_docs:80000 wrong_order_stages:FETCH -> SORT -> IXSCAN esr_stages:LIMIT -> FETCH -> IXSCAN
+covered=without_id_docs:0 with_id_docs:4500
+partial=guaranteed:FETCH -> IXSCAN not_guaranteed:COLLSCAN
+multikey_violation_code=171
+hide_index=COLLSCAN
+copyable_examples=4
+write_cost_ops_per_second=0:136261.19/51479.87,1:87818.6/42786.2,3:67311.64/32030.41,6:53568.14/24305.01

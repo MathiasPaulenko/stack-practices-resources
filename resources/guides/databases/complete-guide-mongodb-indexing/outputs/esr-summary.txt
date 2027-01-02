@@ -1,0 +1,6 @@
+MongoDB 8.0.40 · measured 2027-01-02 · 80,000 orders
+configuration                 stage path                    keys      docs      returned
+---------------------------   ---------------------------   -------   -------   --------
+no index                      SORT -> COLLSCAN              0         80000     200     
+status,total,createdAt        FETCH -> SORT -> IXSCAN       12194     200       200     
+status,createdAt,total        LIMIT -> FETCH -> IXSCAN      455       200       200

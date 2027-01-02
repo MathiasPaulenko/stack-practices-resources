@@ -1,0 +1,63 @@
+{
+  "seed": 20270102,
+  "mongoImage": "mongo:8.0",
+  "mongoServerVersion": "8.0.40",
+  "dockerServerVersion": "29.10.1",
+  "measuredAt": "2027-01-02",
+  "database": "stackp_index_lab",
+  "collections": {
+    "lab_esr_orders": 80000,
+    "lab_covered_users": 30000,
+    "lab_partial_users": 30000,
+    "lab_multikey_products": 5000,
+    "lab_hide_users": 10000
+  },
+  "writeBenchmark": {
+    "documentsPerRound": 100000,
+    "updateOperationsPerRound": 50000,
+    "rounds": 5,
+    "batchSize": 500,
+    "updatePayloadFields": [
+      "status",
+      "createdAt",
+      "customerId",
+      "total",
+      "email",
+      "region"
+    ],
+    "configurationOrder": "deterministic shuffle per round",
+    "evaluationOrders": [
+      [
+        0,
+        1,
+        6,
+        3
+      ],
+      [
+        0,
+        3,
+        6,
+        1
+      ],
+      [
+        3,
+        0,
+        6,
+        1
+      ],
+      [
+        0,
+        6,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        6,
+        0
+      ]
+    ],
+    "machineCaveat": "Single-node Docker container on one workstation; compare configurations within this run only."
+  }
+}

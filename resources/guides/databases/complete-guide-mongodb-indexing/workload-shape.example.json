@@ -1,0 +1,19 @@
+{
+  "collection": "orders",
+  "operation": "find",
+  "filter": {
+    "status": "?string",
+    "total": { "$gte": "?number" }
+  },
+  "sort": { "createdAt": -1 },
+  "projection": {
+    "status": 1,
+    "createdAt": 1,
+    "total": 1,
+    "customerId": 1
+  },
+  "limit": 200,
+  "observedReadsPerMinute": 600,
+  "observedWritesPerMinute": 40,
+  "notes": "Hot paginated endpoint; equality + sort + range candidate for ESR."
+}

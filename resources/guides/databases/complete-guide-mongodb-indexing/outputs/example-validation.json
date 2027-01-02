@@ -1,0 +1,36 @@
+{
+  "database": "app",
+  "scripts": [
+    {
+      "script": "covered-query.js",
+      "sha256": "c4114e94936e7981ff39d654e378e7cfecf74fe55ce6ee54c0fb5377bda31b66",
+      "returnCode": 0,
+      "stderr": ""
+    },
+    {
+      "script": "esr-query.js",
+      "sha256": "d5a13a3ded32f504eacf8751de428d308ab883a25084b3fbc5f135cd8c9378b5",
+      "returnCode": 0,
+      "stderr": ""
+    },
+    {
+      "script": "hide-index.js",
+      "sha256": "5d8918ba7899f545d50f6b55940631209c85e3873b41c803013b9643c324cae4",
+      "returnCode": 0,
+      "stderr": ""
+    },
+    {
+      "script": "partial-index.js",
+      "sha256": "939f7e5ac42384e4043e5bd5d048f15e55a39d56677357c8dc3a54ab5ab1dd74",
+      "returnCode": 0,
+      "stderr": ""
+    }
+  ],
+  "postChecks": {
+    "userCount": 100,
+    "statusLookupHidden": false,
+    "coveredIndexExists": true,
+    "partialIndexExists": true,
+    "esrIndexExists": true
+  }
+}

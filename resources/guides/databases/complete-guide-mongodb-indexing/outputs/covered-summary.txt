@@ -1,0 +1,5 @@
+MongoDB 8.0.40 · covered query experiment · measured 2027-01-02
+projection                    stage path                         docs examined
+---------------------------   --------------------------------   -------------
+email,lastLogin,_id:0         PROJECTION_COVERED -> IXSCAN       0
+email,lastLogin,_id:1         PROJECTION_SIMPLE -> FETCH -> IXSCAN   4500

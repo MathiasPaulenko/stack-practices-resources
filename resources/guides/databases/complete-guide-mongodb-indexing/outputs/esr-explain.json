@@ -1,0 +1,196 @@
+{
+  "query": {
+    "filter": {
+      "status": "paid",
+      "total": {
+        "$gte": 700
+      }
+    },
+    "sort": {
+      "createdAt": -1
+    },
+    "limit": 200
+  },
+  "documentCount": 80000,
+  "configurations": {
+    "no_index": {
+      "stages": [
+        "SORT",
+        "COLLSCAN"
+      ],
+      "stagePath": "SORT -> COLLSCAN",
+      "indexNames": [],
+      "namespace": "stackp_index_lab.lab_esr_orders",
+      "hasFetch": false,
+      "executionStats": {
+        "nReturned": 200,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 80000,
+        "executionTimeMillis": 20
+      },
+      "winningPlan": {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "createdAt": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 200,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "status": {
+                  "$eq": "paid"
+                }
+              },
+              {
+                "total": {
+                  "$gte": 700
+                }
+              }
+            ]
+          },
+          "direction": "forward"
+        }
+      },
+      "indexName": null,
+      "indexKeys": null
+    },
+    "wrong_order": {
+      "stages": [
+        "FETCH",
+        "SORT",
+        "IXSCAN"
+      ],
+      "stagePath": "FETCH -> SORT -> IXSCAN",
+      "indexNames": [
+        "wrong_status_total_created"
+      ],
+      "namespace": "stackp_index_lab.lab_esr_orders",
+      "hasFetch": true,
+      "executionStats": {
+        "nReturned": 200,
+        "totalKeysExamined": 12194,
+        "totalDocsExamined": 200,
+        "executionTimeMillis": 7
+      },
+      "winningPlan": {
+        "isCached": false,
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "createdAt": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 200,
+          "type": "default",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "status": 1,
+              "total": 1,
+              "createdAt": -1
+            },
+            "indexName": "wrong_status_total_created",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "total": [],
+              "createdAt": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"paid\", \"paid\"]"
+              ],
+              "total": [
+                "[700, inf.0]"
+              ],
+              "createdAt": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      },
+      "indexName": "wrong_status_total_created",
+      "indexKeys": {
+        "status": 1,
+        "total": 1,
+        "createdAt": -1
+      }
+    },
+    "esr": {
+      "stages": [
+        "LIMIT",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "stagePath": "LIMIT -> FETCH -> IXSCAN",
+      "indexNames": [
+        "esr_status_created_total"
+      ],
+      "namespace": "stackp_index_lab.lab_esr_orders",
+      "hasFetch": true,
+      "executionStats": {
+        "nReturned": 200,
+        "totalKeysExamined": 455,
+        "totalDocsExamined": 200,
+        "executionTimeMillis": 1
+      },
+      "winningPlan": {
+        "isCached": false,
+        "stage": "LIMIT",
+        "limitAmount": 200,
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "status": 1,
+              "createdAt": -1,
+              "total": 1
+            },
+            "indexName": "esr_status_created_total",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "status": [],
+              "createdAt": [],
+              "total": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "status": [
+                "[\"paid\", \"paid\"]"
+              ],
+              "createdAt": [
+                "[MaxKey, MinKey]"
+              ],
+              "total": [
+                "[700, inf.0]"
+              ]
+            }
+          }
+        }
+      },
+      "indexName": "esr_status_created_total",
+      "indexKeys": {
+        "status": 1,
+        "createdAt": -1,
+        "total": 1
+      }
+    }
+  }
+}

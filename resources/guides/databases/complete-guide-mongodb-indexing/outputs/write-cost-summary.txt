@@ -1,0 +1,9 @@
+MongoDB 8.0.40 · write benchmark · measured 2027-01-02
+secondary indexes   insert ops/s   update ops/s   index size MB
+-----------------   ------------   ------------   -------------
+0                   136261.19      51479.87       0.60
+1                   87818.60       42786.20       0.81
+3                   67311.64       32030.41       2.19
+6                   53568.14       24305.01       4.68
+
+Scope: local Docker, bulk writes, median of 5 rounds. Use for shape and comparison, not production capacity planning.
